@@ -155,13 +155,12 @@ RSpec.describe Site::Exporter do
     expect(page("en", "licenses", "index.html")).not_to(include("data-search-target=input"))
   end
 
-  it "opens the four doors into the app, the lookup box included" do
+  it "opens the landing with its own introduction and sends the visitor to the app to start" do
     html = page("ru", "index.html")
 
-    expect(html).to(
-      include("href=\"#{app_url}/ru/exams\"", "href=\"#{app_url}/ru/doors/words\"", "href=\"#{app_url}/ru/doors/text\"")
-    )
-    expect(html).to(include("action=\"#{app_url}/ru/lookup\""))
+    expect(html).to(include(I18n.t("landing.hero.lede.variety", locale: :ru).first))
+    expect(html).to(include("href=\"#{app_url}/ru/login\""))
+    expect(html).not_to(include("data-door"))
     expect(html).not_to(match(/action="\//))
   end
 

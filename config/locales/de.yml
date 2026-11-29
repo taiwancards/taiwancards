@@ -3944,7 +3944,9 @@ de:
     open_app: App öffnen
     hero:
       eyebrow: 臺灣華語 · 正體字 · 注音 · 成語 · 華語文能力測驗
-      heading: Alles für taiwanisches Mandarin an einem Ort
+      heading:
+        - Alles für taiwanisches Mandarin
+        - an einem Ort
       lede:
         variety:
           - Kein Mandarin aus China, nachträglich in Langzeichen umgewandelt.

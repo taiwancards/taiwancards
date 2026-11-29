@@ -4152,7 +4152,9 @@ vi:
     open_app: Mở ứng dụng
     hero:
       eyebrow: 臺灣華語 · 正體字 · 注音 · 成語 · 華語文能力測驗
-      heading: Mọi thứ cho tiếng Quan thoại Đài Loan ở cùng một nơi
+      heading:
+        - Mọi thứ cho tiếng Quan thoại Đài Loan
+        - ở cùng một nơi
       lede:
         variety:
           - Tiếng Quan thoại của Đài Loan, từ chữ đầu tiên.

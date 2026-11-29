@@ -50,12 +50,12 @@ RSpec.describe "Doors for a newcomer", :no_auth do
       expect(doors["lookup"].at("form")["method"]).to(eq("get"))
     end
 
-    it "puts the same doors first on the landing" do
+    it "keeps the landing on its own introduction, without the doors" do
       get("/")
 
       main = Nokogiri::HTML(response.body).at("main")
-      expect(main.at("section")["id"]).to(eq("doors"))
-      expect(main.css("[data-door]").map { |card| card["data-door"] }).to(eq(%w[exam words text lookup]))
+      expect(main.css("[data-door]")).to(be_empty)
+      expect(main.at("section").text).to(include(I18n.t("landing.hero.lede.variety").first))
     end
 
     it(

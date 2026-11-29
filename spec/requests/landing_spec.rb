@@ -7,7 +7,7 @@ RSpec.describe "Landing page" do
     get(root_path)
 
     expect(response).to(have_http_status(:ok))
-    expect(response.body).to(include(I18n.t("landing.hero.heading")))
+    expect(response.body).to(include(*I18n.t("landing.hero.heading")))
     expect(response.body).to(include(login_path))
   end
 
@@ -126,7 +126,7 @@ RSpec.describe "Landing page" do
 
     expect(response).to(redirect_to("http://www.example.com/ru"))
     follow_redirect!
-    expect(response.body).to(include(I18n.t("landing.hero.heading", locale: :ru)))
+    expect(response.body).to(include(*I18n.t("landing.hero.heading", locale: :ru)))
   end
 
   it "remembers the choice for a visitor who arrives with no prefix at all", :no_auth do
@@ -140,7 +140,7 @@ RSpec.describe "Landing page" do
   it "lets the path segment beat a locale smuggled in through the query string", :no_auth do
     get("/ru?locale=en")
 
-    expect(response.body).to(include(I18n.t("landing.hero.heading", locale: :ru)))
+    expect(response.body).to(include(*I18n.t("landing.hero.heading", locale: :ru)))
   end
 
   it "never advertises restricted material", :no_auth do
@@ -187,7 +187,7 @@ RSpec.describe "Landing page" do
   it "still states what the app is somewhere a reviewer can read it", :no_auth do
     get(root_path)
 
-    expect(response.body).to(include(CGI.escapeHTML(I18n.t("landing.hero.heading"))))
+    expect(response.body).to(include(*I18n.t("landing.hero.heading").map { |line| CGI.escapeHTML(line) }))
     expect(response.body).to(include(CGI.escapeHTML(I18n.t("landing.hero.lede.variety").last)))
   end
 

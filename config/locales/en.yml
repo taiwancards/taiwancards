@@ -4289,7 +4289,9 @@ en:
     open_app: Open the app
     hero:
       eyebrow: 臺灣華語 · 正體字 · 注音 · 成語 · 華語文能力測驗
-      heading: Your all-in-one hub for Taiwanese Mandarin
+      heading:
+        - Your all-in-one hub
+        - for Taiwanese Mandarin
       lede:
         variety:
           - Not Mandarin from China, converted into traditional characters.

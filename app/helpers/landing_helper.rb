@@ -5,6 +5,11 @@ module LandingHelper
 
   SCIENCE_POINTS = %w[corpus open linked].freeze
 
+  def landing_lines(lines, breaks: "sm:block")
+    spans = Array(lines).map { |line| tag.span(block_given? ? yield(line) : line, class: breaks) }
+    safe_join(spans, Locales.writes_han? ? "" : " ")
+  end
+
   def disclaimer_html
     t(
       "landing.disclaimer_html",
