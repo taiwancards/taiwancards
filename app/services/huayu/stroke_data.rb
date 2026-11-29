@@ -9,7 +9,7 @@ module Huayu
         offset, length = index[char]
         return nil if offset.nil?
 
-        IO.read(PATH, length, offset)
+        IO.read(PATH, length, offset).force_encoding(Encoding::UTF_8)
       end
 
       def available?

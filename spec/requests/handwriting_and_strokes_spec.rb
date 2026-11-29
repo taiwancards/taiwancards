@@ -18,6 +18,16 @@ RSpec.describe "Handwriting and stroke data" do
       expect(data["medians"]).to(be_an(Array).and(be_present))
     end
 
+    it "serves stroke JSON to a reader whose interface writes Han" do
+      get("/characters/#{CGI.escape("在")}/strokes", params: {locale: "ja"})
+      expect(response).to(have_http_status(:ok))
+      expect(JSON.parse(response.body)["character"]).to(eq("在"))
+    end
+
+    it "returns stroke data as UTF-8 text" do
+      expect(Huayu::StrokeData.raw("在").encoding).to(eq(Encoding::UTF_8))
+    end
+
     it "returns 404 for a character with no stroke data" do
       get("/characters/#{CGI.escape("𠀀")}/strokes")
       expect(response).to(have_http_status(:not_found))
