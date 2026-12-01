@@ -242,7 +242,7 @@ module Deploy
       Step.new(
         name: "phrase_drills",
         task: "huayu:import_phrase_drills",
-        paths: %w[huayu/phrase_drills.txt huayu/bigram_frequency.json],
+        paths: %w[huayu/phrase_drills.txt huayu/bigram_frequency.json textbook],
         code: %w[
           app/services/huayu/phrase_drills_importer.rb
           app/services/huayu/phrase_levels.rb

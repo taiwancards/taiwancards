@@ -55,6 +55,14 @@ RSpec.describe Deploy::SyncSteps do
     expect(step("sentence_meanings").paths).to(include("huayu/ru_glosses.json"))
   end
 
+  it "rebuilds the drill phrase links after every textbook import that appends to them" do
+    names = described_class::STEPS.map(&:name)
+
+    expect(names.index("phrase_drills")).to(be > names.index("textbook_lexemes"))
+    expect(step("phrase_drills").paths).to(include(*step("textbook_lexemes").paths))
+    expect(step("phrase_drills").code).to(include(*step("textbook_lexemes").code.grep(/lexeme_importer/)))
+  end
+
   it "derives the register mix only when the sources that feed it change" do
     expect(step("register_mix").paths).to(include("content_sources.json"))
   end
