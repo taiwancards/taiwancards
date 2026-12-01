@@ -15,6 +15,13 @@ module Render
       post({purge_everything: true})
     end
 
+    def purge_hosts(hosts)
+      list = Array(hosts).map(&:to_s).reject(&:empty?).uniq
+      return false if list.empty?
+
+      post({hosts: list})
+    end
+
     def purge(urls)
       list = Array(urls).map(&:to_s).reject(&:empty?).uniq
       return false if list.empty?

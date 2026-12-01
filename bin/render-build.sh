@@ -3,6 +3,8 @@ set -o errexit
 
 bundle install
 
+printf '%s-%s\n' "${RENDER_GIT_COMMIT:-local}" "$(date -u +%Y%m%d%H%M%S)" > REVISION
+
 mkdir -p app/assets/builds
 
 SECRET_KEY_BASE_DUMMY=1 bundle exec rails deploy:hydrate

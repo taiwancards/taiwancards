@@ -38,6 +38,13 @@ RSpec.describe "Offline packs", :no_auth do
     end
   end
 
+  it "stamps the release into the worker, so every deploy installs it afresh and refetches the fallbacks" do
+    raw_get("/sw.js")
+
+    expect(response.body).to(include("const RELEASE = \"#{AppRelease.id}\";", "?release="))
+    expect(response.body).not_to(include("§RELEASE§"))
+  end
+
   it "has the worker store the fallback for every language it knows" do
     raw_get("/sw.js")
 

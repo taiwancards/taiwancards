@@ -27,3 +27,5 @@ else
     Process.warmup
   end
 end
+
+after_booted { Deploy::EdgeRefresh.later if defined?(Deploy::EdgeRefresh) }

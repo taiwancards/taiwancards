@@ -6,6 +6,8 @@ const FALLBACK = "tc-fallback";
 
 const KEPT = [FRAGMENTS, SHELLS, ASSETS, META, FALLBACK];
 
+const RELEASE = "§RELEASE§";
+
 const TITLE_SLOT = "§TITLE§";
 const MAIN_SLOT = "§MAIN§";
 const CSS_SLOT = "§CSS§";
@@ -139,7 +141,8 @@ async function keepFallbacks() {
   await Promise.all(
     LOCALES.map(async (locale) => {
       try {
-        const response = await fetch(fallbackPath(locale), {
+        const address = `${fallbackPath(locale)}?release=${encodeURIComponent(RELEASE)}`;
+        const response = await fetch(address, {
           credentials: "omit",
           cache: "no-cache",
         });

@@ -55,24 +55,15 @@ module Deploy
 
     def refresh_caches
       if content_only?
-        @skipped << "derived_caches (content scope)" << "edge_purge (content scope)"
+        @skipped << "derived_caches (content scope)"
       elsif (@ran - SyncSteps::WARMING).any?
         attempt("derived_caches", recover: false) do
           timed("derived_caches") { DerivedCaches.refresh }
           @ran << "derived_caches"
         end
-
-        purge_edge
       else
         @skipped << "derived_caches"
       end
-    end
-
-    def purge_edge
-      return @skipped << "edge_purge (unconfigured)" unless DerivedCaches.edge_configured?
-
-      timed("edge_purge") { DerivedCaches.purge_edge }
-      @ran << "edge_purge"
     end
 
     def attempt(name, recover: true)

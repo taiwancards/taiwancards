@@ -17,7 +17,7 @@ RSpec.describe Deploy::Sync do
     report = described_class.new(scope: nil, io:).call
 
     expect(report.ran).to(eq(%w[probe derived_caches]))
-    expect(report.skipped).to(eq(["quiet", "edge_purge (unconfigured)"]))
+    expect(report.skipped).to(eq(["quiet"]))
     expect(Deploy::DerivedCaches).to(have_received(:refresh))
   end
 
@@ -37,7 +37,7 @@ RSpec.describe Deploy::Sync do
 
     expect(report.ran).to(eq(%w[probe]))
     expect(report.skipped).to(
-      eq(["google_scopes (account)", "derived_caches (content scope)", "edge_purge (content scope)"])
+      eq(["google_scopes (account)", "derived_caches (content scope)"])
     )
     expect(Deploy::DerivedCaches).not_to(have_received(:refresh))
   end
@@ -55,13 +55,13 @@ RSpec.describe Deploy::Sync do
     expect(report.to_s).to(include("FAILED [broken (ArgumentError)]"))
   end
 
-  it "purges the edge only after content really changed" do
+  it "leaves the edge to the new release, since the old one still answers while this runs" do
     stub_const("Deploy::SyncSteps::ALWAYS", {"probe" => -> { :ran }})
     allow(Deploy::DerivedCaches).to(receive(:edge_configured?).and_return(true))
 
     report = described_class.new(scope: nil, io:).call
 
-    expect(report.ran).to(include("edge_purge"))
-    expect(Deploy::DerivedCaches).to(have_received(:purge_edge))
+    expect(report.ran).not_to(include("edge_purge"))
+    expect(Deploy::DerivedCaches).not_to(have_received(:purge_edge))
   end
 end

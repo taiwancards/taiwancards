@@ -13,6 +13,16 @@ module Deploy
 
     def edge_configured? = Render::Cloudflare.configured?
 
-    def purge_edge = Render::Cloudflare.new.purge_everything
+    def purge_edge
+      host = app_host
+      host ? Render::Cloudflare.new.purge_hosts([host]) : Render::Cloudflare.new.purge_everything
+    end
+
+    def app_host
+      url = ENV["APP_URL"].to_s.strip
+      url.empty? ? nil : URI.parse(url).host.presence
+    rescue URI::InvalidURIError
+      nil
+    end
   end
 end

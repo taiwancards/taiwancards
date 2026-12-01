@@ -11,7 +11,7 @@ module Admin
     def update
       source = ContentSource.find(params[:id])
       changed = source.update(source_params) && source.saved_changes?
-      Render::Cloudflare.new.purge_everything if changed
+      Deploy::DerivedCaches.purge_edge if changed
       redirect_to(admin_content_sources_path, notice: t("admin.sources.saved", name: source.name))
     end
 

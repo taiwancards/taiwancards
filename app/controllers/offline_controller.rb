@@ -6,6 +6,7 @@ class OfflineController < ApplicationController
   skip_after_action :verify_same_origin_request, only: :worker
 
   WORKER = Rails.root.join("app/javascript/service_worker.js")
+  RELEASE_SLOT = "§RELEASE§"
 
   def show
   end
@@ -19,6 +20,6 @@ class OfflineController < ApplicationController
 
   def worker
     expires_in(0, public: true, must_revalidate: true)
-    render(plain: WORKER.read, content_type: "text/javascript")
+    render(plain: WORKER.read.sub(RELEASE_SLOT) { AppRelease.id }, content_type: "text/javascript")
   end
 end

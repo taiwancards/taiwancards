@@ -68,8 +68,12 @@ RSpec.describe Deploy::SyncSteps do
     allow(Huayu::CharacterSupplementer).to(receive(:new).and_return(double(drift?: true, call: nil)))
     allow(Huayu::CharacterEnricher).to(receive(:new).and_return(double(call: nil)))
     allow(Huayu::GlossOverrideEnricher).to(receive(:new).and_return(double(call: nil)))
-    allow(Huayu::LocaleGlossEnricher).to(receive(:new)) { |locale:| double.tap { |step| allow(step).to(receive(:call) { ran << locale }) } }
-    allow(Huayu::ReadingOverrides).to(receive(:new) { double.tap { |step| allow(step).to(receive(:call) { ran << "readings" }) } })
+    allow(Huayu::LocaleGlossEnricher).to(receive(:new)) { |locale:|
+      double.tap { |step| allow(step).to(receive(:call) { ran << locale }) }
+    }
+    allow(Huayu::ReadingOverrides).to(
+      receive(:new) { double.tap { |step| allow(step).to(receive(:call) { ran << "readings" }) } }
+    )
 
     expect(described_class::ALWAYS.fetch("characters").call).to(eq(:ran))
     expect(ran).to(eq([*described_class::GLOSS_LOCALES, "readings"]))

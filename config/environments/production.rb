@@ -9,7 +9,8 @@ Rails.application.configure do
 
   config.action_controller.perform_caching = true
 
-  config.public_file_server.headers = {"cache-control" => "public, max-age=#{1.year.to_i}"}
+  config.public_file_server.headers = {"cache-control" => "public, max-age=#{1.hour.to_i}, s-maxage=#{1.year.to_i}"}
+  config.middleware.insert_before(ActionDispatch::Static, FingerprintedAssets)
 
   COMPRESSIBLE = %r{\Atext/|\Aapplication/(json|javascript|xml|manifest\+json)}
   MIN_COMPRESSED_BYTES = 1024
@@ -33,7 +34,7 @@ Rails.application.configure do
 
   config.active_support.report_deprecations = false
 
-  config.cache_store = :solid_cache_store
+  config.cache_store = :solid_cache_store, {namespace: AppRelease.id}
 
   config.i18n.fallbacks = true
 
