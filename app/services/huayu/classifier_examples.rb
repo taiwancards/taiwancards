@@ -14,7 +14,11 @@ module Huayu
     def for_pairs(pairs, limit:)
       return [] if pairs.empty?
 
-      nouns = Lexeme.visible_to(@user).where(kind: %i[word character], text: pairs.map(&:last).uniq).index_by(&:text)
+      nouns = Lexeme
+        .visible_to(@user)
+        .where(text: pairs.map(&:last).uniq)
+        .in_order_of(:kind, %i[character word])
+        .index_by(&:text)
       return [] if nouns.empty?
 
       patterns = pairs.select { |_classifier, noun| nouns.key?(noun) }.uniq.to_h { |pair| [pair, pattern(*pair)] }

@@ -37,6 +37,16 @@ RSpec.describe Huayu::ClassifierExamples do
     expect(examples.first.noun).to(eq(book))
   end
 
+  it "reads the examples of the word when a character is written the same way" do
+    book = noun("書")
+    create(:lexeme, kind: :character, text: "書")
+    sentence("我買了三本書。", book)
+
+    examples = described_class.new(user: nil).for_pairs([%w[本 書]], limit: 12)
+
+    expect(examples.map(&:noun)).to(eq([book]))
+  end
+
   it "ignores sentences where the classifier does not count the noun" do
     book = noun("書")
     sentence("這本來是我的書。", book)

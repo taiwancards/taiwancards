@@ -77,6 +77,18 @@ RSpec.describe Huayu::PhraseLevels do
     expect(晚餐.containing_words).to(be_empty)
   end
 
+  it "links a drill to the word, not to the measure word or the character written the same way" do
+    個 = word("個")
+    create(:lexeme, kind: :measure_word, text: "個")
+    create(:lexeme, kind: :character, text: "個")
+    Huayu::TextAnalyzer.reset_vocabulary!
+    drill = phrase("個。")
+
+    described_class.new(io: StringIO.new).call
+
+    expect(drill.reload.components).to(eq([個]))
+  end
+
   it "covers textbook sentences as well as the drills" do
     word("我")
     Huayu::TextAnalyzer.reset_vocabulary!

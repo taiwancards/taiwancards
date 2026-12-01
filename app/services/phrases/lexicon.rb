@@ -2,7 +2,7 @@
 
 module Phrases
   class Lexicon
-    KINDS = %i[word collocation character].freeze
+    KINDS = %i[character collocation word].freeze
 
     Result = Data.define(:entries, :terms) do
       def for(pattern) = Array(terms[pattern.id]).filter_map { |text| entries[text] }
@@ -28,7 +28,7 @@ module Phrases
     def resolve(texts)
       return {} if texts.empty?
 
-      Lexeme.visible_to(@user).where(kind: KINDS, text: texts).index_by(&:text)
+      Lexeme.visible_to(@user).where(text: texts).in_order_of(:kind, KINDS).index_by(&:text)
     end
   end
 end

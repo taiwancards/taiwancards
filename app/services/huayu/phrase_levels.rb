@@ -3,7 +3,7 @@
 module Huayu
   class PhraseLevels
     SCALES = {"tocfl" => SentenceProfile::TOCFL_LEVELS.length, "tbcl" => SentenceProfile::TBCL_GRADES.length}.freeze
-    LINKABLE = %i[word collocation measure_word character].freeze
+    LINKABLE = %i[character measure_word collocation word].freeze
     BATCH = 2_000
 
     def initialize(io: $stdout, analyzer: TextAnalyzer.new)
@@ -83,11 +83,7 @@ module Huayu
     end
 
     def entries_by_text
-      Lexeme
-        .where(kind: LINKABLE)
-        .order(Arel.sql("(kind = #{Lexeme.kinds.fetch("character")}) DESC"))
-        .pluck(:text, :id)
-        .to_h
+      Lexeme.in_order_of(:kind, LINKABLE).pluck(:text, :id).to_h
     end
 
     def report(total, updated, graded, linked)
