@@ -3016,6 +3016,44 @@ de:
         still_due: Karten warten (7 Tage)
         last_call: Letzte Erinnerung (21 Tage)
         scheduled: Nach eigenem Zeitplan
+    reviews:
+      title: Kartenwiederholungen
+      lede: "Welche Karten jede lernende Person gewischt hat, nach ihrem eigenen Kalendertag. Aufgeführt sind nur Tage mit mindestens einer Wiederholung; jede Karte zeigt, wie sie an diesem Tag lief."
+      from: Von
+      to: Bis
+      learner: Lernende Person
+      all_learners: Alle Lernenden
+      all_facets: Alle Fertigkeiten
+      apply: Anzeigen
+      reset: Zurücksetzen
+      deleted: gelöschtes Konto
+      everyone: Alle Lernenden
+      learners: Lernende
+      reviews: Wiederholungen
+      cards: Karten
+      days_active: Aktive Tage
+      first_day: Erster Tag
+      last_day: Letzter Tag
+      frequent: Am häufigsten gewischt
+      failed: Am häufigsten „Nicht gewusst“
+      none: Noch nichts.
+      empty: Für diese Filter gibt es keine Wiederholungen.
+      more: "%{count} weitere anzeigen"
+      open: Wiederholungen nach Tag
+      outcomes:
+        failed: "mindestens einmal „%{again}“"
+        hard: "„%{hard}“, nie „%{again}“"
+        passed: "nur „%{good}“ oder „%{easy}“"
+      kinds:
+        character: Schriftzeichen
+        word: Wörter
+        phrase: Phrasen
+        radical: Radikale
+        sentence: Sätze
+        collocation: Kollokationen
+        measure_word: Zählwörter
+        grammar: Grammatik
+        particle: Partikeln
     traffic:
       title: Zugriffe
       lede: "%{count} Seitenaufrufe in %{days} Tagen, im Browser gezählt: Bots ohne JavaScript sind nicht dabei. Pfade, die mit site: beginnen, gehören zur statischen Website."

@@ -3,8 +3,8 @@ de:
     title: Foto scannen
     lede: >-
       Fotografiere eine Seite aus dem Lehrbuch, einen Aushang, eine Speisekarte oder eine Medikamententüte aus der
-      Apotheke, oder füge einen Screenshot aus einem Chat ein. Die chinesischen Schriftzeichen darauf kommen als Text
-      zurück: Du kannst ihn korrigieren und dann einen Stapel daraus machen oder ihn unter „Texte lesen“ öffnen.
+      Apotheke, oder füge einen Screenshot aus einem Chat ein. Der Text darauf kommt zurück: Du kannst ihn korrigieren,
+      Wort für Wort prüfen und einen Stapel daraus machen.
     from_reader: Oder ein Foto bzw. einen Screenshot scannen
     remaining:
       one: "Heute noch %{count} von %{daily} Scans übrig"
@@ -19,12 +19,18 @@ de:
     text_hint: Vergleiche ihn mit dem Foto und korrigiere falsch gelesene Zeichen, bevor du weitermachst.
     title_label: Name
     default_title: "Scan, %{time}"
+    check_words: Wörter prüfen
+    edit_text: Text bearbeiten
     make_deck: Stapel erstellen
-    open_reader: Unter „Texte lesen“ öffnen
+    open_reader: oder unter „Texte lesen“ öffnen
     again: Noch ein Foto scannen
     privacy_note: >-
-      Das Foto geht an Anthropic, dessen Modell den Text liest, und wird hier nicht gespeichert. Der erkannte Text
-      bleibt %{hours} Stunden erhalten, damit du in Ruhe fertig wirst, und wird dann gelöscht.
+      Das Foto speichern wir nicht. Der erkannte Text wird an niemanden weitergegeben: Wir speichern ihn nur für
+      sprachliche Statistik – in solchen Texten finden wir Wörter und Wendungen, die noch nicht im Wörterbuch stehen.
+    words:
+      unread_hint: >-
+        Gelb unterstrichene Wörter stehen nicht im Wörterbuch. Genau dort wurde am ehesten falsch gelesen, also
+        vergleiche sie mit dem Foto.
     client:
       preparing: Foto wird vorbereitet …
       sending: Wird gesendet …
@@ -65,7 +71,9 @@ de:
         oder mach ein schärferes.
       unreadable: Das Foto ist zu unscharf oder zu dunkel. Versuch es bei besserem Licht noch einmal und halte das Handy ruhig.
       no_text: Auf diesem Bild wurde kein chinesischer Text gefunden.
-      gaps: Mit □ markierte Zeichen ließen sich nicht lesen. Ergänze sie anhand des Fotos, bevor du weitermachst.
+      gaps: >-
+        Mit □ markierte Stellen ließen sich nicht lesen, und ein □ kann für mehrere Zeichen stehen. Ergänze sie anhand
+        des Fotos, bevor du weitermachst.
       changed: "Kurzzeichen wurden in Langzeichen umgewandelt: %{chars}"
     closed:
       title: Scannen pausiert
@@ -84,17 +92,67 @@ de:
           Bedingungen als Dienstleister dieser App.
         - Das Bild selbst speichert die App nie. Nichts anderes aus deinem Konto wird mitgeschickt.
         - >-
-          Der daraus gelesene Text bleibt 24 Stunden gespeichert, damit du ihn korrigieren und einen Stapel oder einen
-          Lesetext daraus machen kannst, und wird dann gelöscht. Ein Stapel oder Lesetext, den du daraus erstellst,
-          bleibt wie jeder andere in deinem Konto.
+          Der aus dem Bild gelesene Text wird in deinem Konto gespeichert und an niemanden weitergegeben. Der Autor der
+          App nutzt ihn nur für sprachliche Analysen, um Wörter und Wendungen zu finden, die noch nicht im Wörterbuch
+          stehen. Er wird zusammen mit deinem Konto gelöscht. Ein Stapel oder Lesetext, den du daraus erstellst, bleibt
+          wie jeder andere in deinem Konto.
         - >-
           Für das Tageslimit speichert die App Datum, Ergebnis und Größe jedes Scans und 24 Stunden lang einen nicht
           umkehrbaren Fingerabdruck der Netzwerkadresse, von der er kam – nie die Adresse selbst.
     admin:
       title: Scans
       lede: >-
-        Foto-Scans: %{daily} pro Person und Tag, erkannter Text bleibt %{kept} Stunden gespeichert. Die Kosten werden
-        aus den Tokens jedes Scans und dem Listenpreis des Modells geschätzt.
+        Foto-Scans: %{daily} pro Person und Tag. Erkannte Texte bleiben mit dem Konto gespeichert, der Fingerabdruck des
+        Netzwerks %{kept} Stunden. Die Kosten werden aus den Tokens jedes Scans und dem Listenpreis des Modells
+        geschätzt.
+      texts:
+        title: Gescannte Texte
+        lede: >-
+          Jeder erkannte Text in seiner endgültigen Form, die neuesten zuerst. Hat die Person ihn bearbeitet, lässt sich
+          darunter öffnen, was das Modell gelesen hat. Fotos werden nie gespeichert.
+        search: Im Text suchen
+        edited_only: Nur bearbeitete
+        found: "Gefunden: %{total}"
+        empty: Keine Texte.
+        by_learner: alle Texte dieser Person
+        edited: bearbeitet
+        recognized: Was das Modell gelesen hat
+        show_all: "Ganz anzeigen, %{chars} Zeichen"
+        legibility:
+          clear: klar
+          partly_blurred: teils unscharf
+          unreadable: unlesbar
+          none: kein Text
+      terms:
+        title: Wörter in Scans
+        lede: >-
+          Was gescannt wird und was davon das Wörterbuch nicht versteht. Kandidaten, die schon im Wörterbuch stehen,
+          erscheinen hier nie; um alles nach dem gewachsenen Wörterbuch neu zu zählen, lies alle Texte neu.
+        all_time: Gesamter Zeitraum
+        candidates: Kandidaten fürs Wörterbuch
+        candidates_hint: >-
+          Ketten einzelner Zeichen innerhalb eines Satzteils und Tokens ohne Wörterbucheintrag. So zeigt sich meist ein
+          ganzes Wort oder eine Wendung, die dem Wörterbuch fehlt. Sortiert nach der Zahl der Scans, dann der Personen.
+        download: TSV herunterladen
+        words: Häufige Wörter
+        characters: Häufige Zeichen
+        columns:
+          text: Text
+          scans: Scans
+          learners: Personen
+          example: Beispiel
+          count: Mal
+        kinds:
+          run: Kette
+          unknown: nicht im Wörterbuch
+        reread:
+          button: Alle Texte neu lesen
+          never: Die Texte wurden noch nie vollständig neu gelesen.
+          running: "Die Texte werden neu gelesen, begonnen %{at}."
+          finished: "Alle Texte neu gelesen am %{at}, Scans: %{count}."
+          interrupted: "Das Neulesen vom %{at} wurde nicht beendet. Starte es noch einmal."
+          started: Neulesen gestartet. Lade die Seite in einer Minute neu.
+          busy: Die Texte werden bereits neu gelesen.
       ceilings: Obergrenzen
       state: Status
       open: Offen

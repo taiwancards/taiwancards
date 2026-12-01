@@ -3017,6 +3017,44 @@ ja:
         still_due: カードが待っています（7日）
         last_call: 最後のリマインダー（21日）
         scheduled: 学習者のスケジュールで
+    reviews:
+      title: カードの復習
+      lede: "各学習者がどのカードをスワイプしたかを、学習者自身の暦日ごとに表示します。復習が1回以上あった日だけを並べ、各カードにはその日の結果を示します。"
+      from: 開始日
+      to: 終了日
+      learner: 学習者
+      all_learners: すべての学習者
+      all_facets: すべての練習
+      apply: 表示
+      reset: リセット
+      deleted: 削除されたアカウント
+      everyone: すべての学習者
+      learners: 学習者
+      reviews: 復習
+      cards: カード
+      days_active: 学習した日数
+      first_day: 最初の日
+      last_day: 最後の日
+      frequent: よくスワイプしたカード
+      failed: 「わからない」が多いカード
+      none: まだありません。
+      empty: この条件に合う復習はありません。
+      more: "さらに%{count}件を表示"
+      open: 日別の復習
+      outcomes:
+        failed: "「%{again}」が1回以上"
+        hard: "「%{hard}」あり、「%{again}」なし"
+        passed: "「%{good}」か「%{easy}」のみ"
+      kinds:
+        character: 漢字
+        word: 単語
+        phrase: フレーズ
+        radical: 部首
+        sentence: 例文
+        collocation: コロケーション
+        measure_word: 量詞
+        grammar: 文法
+        particle: 助詞
     traffic:
       title: トラフィック
       lede: "%{days}日間で%{count}ページビュー。ブラウザ側で計測しているため、JavaScriptを実行しないボットは含みません。site:で始まるパスは静的サイトです。"

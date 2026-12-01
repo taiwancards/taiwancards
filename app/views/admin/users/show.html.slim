@@ -45,7 +45,9 @@
             dd.truncate = value
 
   section.rounded-xl.border.border-border.p-4.space-y-2
-    h2.text-sm.font-semibold = t("admin.numbers")
+    .flex.flex-wrap.items-baseline.justify-between.gap-2
+      h2.text-sm.font-semibold = t("admin.numbers")
+      = link_to t("admin.reviews.open"), admin_reviews_path(user: @user.id), class: "text-sm text-muted-foreground underline underline-offset-2 hover:text-foreground"
     .grid.gap-3 class="grid-cols-2 sm:grid-cols-4"
       - tiles = []
       - tiles << [t("admin.decks_label"), counts[:decks]]

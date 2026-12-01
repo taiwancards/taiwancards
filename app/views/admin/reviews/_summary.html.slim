@@ -1,0 +1,33 @@
+- dash = "—"
+
+section.space-y-4.rounded-xl.border.border-border.p-4
+  .flex.flex-wrap.items-baseline.justify-between.gap-2
+    h2.min-w-0.truncate.text-lg.font-semibold
+      - if log.user
+        = link_to log.user.display_name, admin_user_path(log.user), class: "underline underline-offset-2"
+      - else
+        = review_learner_label(nil)
+    = link_to t("admin.reviews.everyone"), admin_reviews_path(filters.except(:user)), class: "text-sm text-muted-foreground underline underline-offset-2 hover:text-foreground"
+
+  .grid.gap-3 class="grid-cols-2 sm:grid-cols-5"
+    - tiles = []
+    - tiles << [t("admin.reviews.days_active"), number_with_delimiter(summary.days)]
+    - tiles << [t("admin.reviews.first_day"), summary.first_on ? l(summary.first_on) : dash]
+    - tiles << [t("admin.reviews.last_day"), summary.last_on ? l(summary.last_on) : dash]
+    - tiles << [t("admin.reviews.reviews"), number_with_delimiter(summary.reviews)]
+    - tiles << [t("admin.reviews.cards"), number_with_delimiter(summary.cards)]
+    - tiles.each do |label, value|
+      div
+        .text-xs.text-muted-foreground = label
+        .text-lg.font-semibold.tabular-nums = value
+
+  .grid.gap-4 class="sm:grid-cols-2"
+    - [[:frequent, summary.frequent, nil], [:failed, summary.failed, "failed"]].each do |key, tallies, outcome|
+      .space-y-2
+        h3.text-sm.font-semibold = t("admin.reviews.#{key}")
+        - if tallies.empty?
+          p.text-sm.text-muted-foreground = t("admin.reviews.none")
+        - else
+          .flex.flex-wrap.gap-1
+            - tallies.each do |tally|
+              = review_chip(tally.card, count: tally.count, outcome:, always_count: true)

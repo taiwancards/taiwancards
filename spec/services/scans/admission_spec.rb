@@ -48,6 +48,30 @@ RSpec.describe Scans::Admission do
     expect(admit.refusal).to(eq("quota"))
   end
 
+  it "lets the admin past the daily quota, the attempts cap and the network ceiling" do
+    stub_const("ENV", ENV.to_h.merge("SCAN_CLIENT_DAILY" => "3", "SCAN_CONCURRENCY" => "10"))
+    admin = create(:user, :admin)
+    fill(admin, Scan::DAILY)
+    fill(admin, Scan::ATTEMPTS, state: :failed, failure: "timeout", counted: false)
+    3.times { admit(create(:user)) }
+
+    expect(admit(create(:user)).refusal).to(eq("client"))
+    expect(admit(admin)).to(be_admitted)
+    expect(described_class.new(user: admin, address: "not an address", upload:).call).to(be_admitted)
+  end
+
+  it "holds the admin to the pause, the site-wide ceiling and the concurrency limit" do
+    admin = create(:user, :admin)
+    stub_const("ENV", ENV.to_h.merge("SCAN_CONCURRENCY" => "1", "SCAN_CLIENT_DAILY" => "50"))
+    fill(create(:user), 1, state: :running)
+    expect(admit(admin).refusal).to(eq("busy"))
+
+    Scan.update_all(state: Scan.states[:done])
+    stub_const("ENV", ENV.to_h.merge("SCAN_GLOBAL_DAILY" => "1", "SCAN_CONCURRENCY" => "10"))
+    expect(admit(admin).refusal).to(eq("paused"))
+    expect(admit(admin).refusal).to(eq("paused"))
+  end
+
   it "holds one network to a ceiling across accounts" do
     stub_const("ENV", ENV.to_h.merge("SCAN_CLIENT_DAILY" => "3", "SCAN_CONCURRENCY" => "10"))
     3.times { admit(create(:user)) }

@@ -1,0 +1,82 @@
+- content_for(:title) { t("scan.admin.terms.title") }
+- window = @days || "all"
+- candidates = @terms.candidates
+- head = "px-2 py-1.5 text-xs font-medium uppercase tracking-wide text-muted-foreground"
+- cell = "px-2 py-1.5 text-right tabular-nums"
+
+.py-6.space-y-6
+  header.space-y-2
+    = render "admin/nav"
+    h1.text-2xl.font-bold.tracking-tight = t("scan.admin.terms.title")
+    p.max-w-3xl.text-sm.text-muted-foreground = t("scan.admin.terms.lede")
+    p.text-sm
+      = link_to t("scan.admin.title"), admin_scans_path, class: "text-muted-foreground underline underline-offset-2 hover:text-foreground"
+      span.mx-2.text-muted-foreground ·
+      = link_to t("scan.admin.texts.title"), admin_scan_texts_path, class: "text-muted-foreground underline underline-offset-2 hover:text-foreground"
+
+  .flex.flex-wrap.items-center.gap-x-3.gap-y-1
+    span.text-xs.uppercase.tracking-wide.text-muted-foreground = t("admin.window")
+    - Admin::ScanTerms::WINDOWS.each do |days|
+      = link_to t("admin.days", count: days), admin_scan_terms_path(days:), class: "inline-flex min-h-11 items-center text-sm md:min-h-8 #{@days == days ? "font-semibold" : "text-muted-foreground hover:text-foreground"}"
+    = link_to t("scan.admin.terms.all_time"), admin_scan_terms_path(days: "all"), class: "inline-flex min-h-11 items-center text-sm md:min-h-8 #{@days.nil? ? "font-semibold" : "text-muted-foreground hover:text-foreground"}"
+
+  section.flex.flex-wrap.items-center.gap-x-4.gap-y-2.rounded-xl.border.border-border.p-4
+    p.min-w-0.flex-1.basis-64.text-sm.text-muted-foreground
+      - case @reread.state
+      - when :running
+        = t("scan.admin.terms.reread.running", at: l(@reread.started_at, format: :short))
+      - when :finished
+        = t("scan.admin.terms.reread.finished", at: l(@reread.finished_at, format: :short), count: @reread.scans.to_i)
+      - when :interrupted
+        = t("scan.admin.terms.reread.interrupted", at: l(@reread.started_at, format: :short))
+      - else
+        = t("scan.admin.terms.reread.never")
+    = button_to t("scan.admin.terms.reread.button"), admin_scans_reread_path(days: window), disabled: @reread.running?, form_class: "shrink-0", class: "min-h-11 cursor-pointer rounded-lg border border-border px-4 text-sm font-medium hover:bg-muted disabled:cursor-not-allowed disabled:opacity-50 md:min-h-9"
+
+  section.min-w-0.space-y-2.rounded-xl.border.border-border.p-4
+    .flex.flex-wrap.items-baseline.justify-between.gap-2
+      h2.text-sm.font-semibold = t("scan.admin.terms.candidates")
+      = link_to t("scan.admin.terms.download"), admin_scan_candidates_path(days: window), class: "inline-flex min-h-11 items-center text-sm font-medium text-primary underline underline-offset-2 md:min-h-8"
+    p.max-w-3xl.text-xs.leading-relaxed.text-muted-foreground = t("scan.admin.terms.candidates_hint")
+    - if candidates.empty?
+      p.text-sm.text-muted-foreground = t("admin.activity_empty")
+    - else
+      .overflow-x-auto
+        table.w-full.text-sm
+          thead
+            tr
+              th class="#{head} text-left" = t("scan.admin.terms.columns.text")
+              th class="#{head} text-right" = t("scan.admin.terms.columns.scans")
+              th class="#{head} text-right" = t("scan.admin.terms.columns.learners")
+          tbody.divide-y.divide-border
+            - candidates.each do |row|
+              tr.align-top
+                td.px-2.py-1.5.space-y-0.5
+                  .flex.flex-wrap.items-baseline.gap-x-2
+                    = link_to row.text, admin_scan_texts_path(q: row.text), lang: "zh-TW", class: "text-base font-medium underline underline-offset-2"
+                    span.text-xs.text-muted-foreground = row.kind.split(",").map { |kind| t("scan.admin.terms.kinds.#{kind}") }.join(" · ")
+                  p.text-sm.text-muted-foreground lang="zh-TW" title=t("scan.admin.terms.columns.example") = row.example
+                td class=cell = row.scans
+                td class=cell = row.learners
+
+  .grid.gap-4 class="md:grid-cols-2"
+    - [["words", @terms.words(limit: 100)], ["characters", @terms.characters(limit: 100)]].each do |list, rows|
+      section.min-w-0.space-y-2.rounded-xl.border.border-border.p-4
+        h2.text-sm.font-semibold = t("scan.admin.terms.#{list}")
+        - if rows.empty?
+          p.text-sm.text-muted-foreground = t("admin.activity_empty")
+        - else
+          .overflow-x-auto
+            table.w-full.text-sm
+              thead
+                tr
+                  th class="#{head} text-left" = t("scan.admin.terms.columns.text")
+                  th class="#{head} text-right" = t("scan.admin.terms.columns.count")
+                  th class="#{head} text-right" = t("scan.admin.terms.columns.scans")
+              tbody.divide-y.divide-border
+                - rows.each do |row|
+                  tr
+                    td.px-2.py-1
+                      = link_to row.text, (list == "words" ? dict_entry_path(text: row.text) : character_path(row.text)), lang: "zh-TW", class: "text-base underline underline-offset-2"
+                    td class=cell = row.count
+                    td class=cell = row.scans

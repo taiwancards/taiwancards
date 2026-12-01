@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_11_30_120001) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_01_140000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension("pg_catalog.plpgsql")
   enable_extension("pg_trgm")
@@ -42,7 +42,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_30_120001) do
       name: "changelog_releases_published_at"
     )
     t.check_constraint(
-      "status::text = ANY (ARRAY['draft'::character varying, 'published'::character varying]::text[])",
+      "status::text = ANY (ARRAY['draft'::character varying::text, 'published'::character varying::text])",
       name: "changelog_releases_status"
     )
   end
@@ -258,6 +258,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_30_120001) do
     t.date("reviewed_on", null: false)
     t.index(["lexeme_id", "reviewed_at"], name: "index_lexeme_reviews_on_lexeme_id_and_reviewed_at")
     t.index(["lexeme_memory_id"], name: "index_lexeme_reviews_on_lexeme_memory_id")
+    t.index(["reviewed_on", "user_id"], name: "index_lexeme_reviews_on_reviewed_on_and_user_id")
     t.index(["session_id"], name: "index_lexeme_reviews_on_session_id")
     t.index(["user_id", "reviewed_at"], name: "index_lexeme_reviews_on_user_id_and_reviewed_at")
   end
@@ -584,7 +585,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_30_120001) do
     t.datetime("updated_at", null: false)
     t.check_constraint("id = 1", name: "scan_credentials_single_row")
     t.check_constraint(
-      "state::text = ANY (ARRAY['unchecked'::character varying, 'ok'::character varying, 'rejected'::character varying]::text[])",
+      "state::text = ANY (ARRAY['unchecked'::character varying::text, 'ok'::character varying::text, 'rejected'::character varying::text])",
       name: "scan_credentials_state"
     )
   end
@@ -617,6 +618,9 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_30_120001) do
     t.datetime("finished_at")
     t.datetime("created_at", null: false)
     t.datetime("updated_at", null: false)
+    t.text("edited_text")
+    t.jsonb("terms")
+    t.datetime("terms_at")
     t.index(
       ["client_digest", "created_at"],
       name: "index_scans_on_client_digest_and_created_at",

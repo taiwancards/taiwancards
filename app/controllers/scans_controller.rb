@@ -1,6 +1,8 @@
 # frozen_string_literal: true
 
 class ScansController < ApplicationController
+  include ProgressMarks
+
   MAX_BODY = (Scans::Upload::MAX_BYTES * Scans::Submission::MAX_PARTS) + 64.kilobytes
   REFUSAL_STATUS = {
     "quota" => :too_many_requests,
@@ -10,7 +12,11 @@ class ScansController < ApplicationController
     "unavailable" => :service_unavailable
   }.freeze
 
-  prepend_before_action :refuse_foreign_upload, only: :create
+  prepend_before_action :refuse_foreign_request, only: %i[create update words]
+  prepend_before_action :refuse_oversized_upload, only: :create
+
+  rate_limit(to: 30, within: 5.minutes, only: :words, name: "scan-words", with: -> { head(:too_many_requests) })
+  rate_limit(to: 60, within: 5.minutes, only: :update, name: "scan-edit", with: -> { head(:too_many_requests) })
 
   def new
     Scan.purge_expired
@@ -25,7 +31,10 @@ class ScansController < ApplicationController
     return refuse(result.refusal, REFUSAL_STATUS.fetch(result.refusal)) unless result.admitted?
 
     start_reading(result.scan, upload)
-    render(json: {poll: scan_path(result.scan, locale: nil), **Scans::Panel.remaining(current_user)}, status: :accepted)
+    render(
+      json: {poll: scan_path(result.scan, locale: nil), **Scans::Allowance.new(current_user).to_h},
+      status: :accepted
+    )
   end
 
   def show
@@ -36,7 +45,40 @@ class ScansController < ApplicationController
     render(json: Scans::Reply.new(scan).as_json)
   end
 
+  def update
+    scan = current_user.scans.find_by(id: numeric_id(params[:id]))
+    return head(:not_found) if scan.nil?
+    return head(:conflict) unless scan.done?
+
+    text = submitted_text
+    return head(:content_too_large) if too_long?(text)
+    return head(:unprocessable_content) if text.blank?
+
+    scan.keep_edit!(text)
+    head(:no_content)
+  end
+
+  def words
+    text = submitted_text
+    return head(:content_too_large) if too_long?(text)
+
+    body = Huayu::SimpToTrad.convert(text).first
+    return head(:unprocessable_content) if body.blank?
+
+    lines = body.lines(chomp: true)
+    analyzed = lines.zip(Huayu::TextAnalyzer.new(locale: I18n.locale).analyze_lines(lines))
+    render(partial: "scans/words", locals: {lines: analyzed, known_ids: known_lexeme_ids(token_lexeme_ids(analyzed))})
+  end
+
   private
+
+  def too_long?(text) = text.length > Collections::TextPreview::MAX_CHARS
+
+  def submitted_text
+    scan = params[:scan]
+    text = scan[:text] if scan.is_a?(ActionController::Parameters)
+    text.is_a?(String) ? text : ""
+  end
 
   def require_authentication
     return super if action_name == "new"
@@ -44,9 +86,12 @@ class ScansController < ApplicationController
     head(:unauthorized) unless authenticated?
   end
 
-  def refuse_foreign_upload
+  def refuse_oversized_upload
     length = request.content_length.to_i
-    return head(:content_too_large) if length.zero? || length > MAX_BODY
+    head(:content_too_large) if length.zero? || length > MAX_BODY
+  end
+
+  def refuse_foreign_request
     return head(:forbidden) unless request.origin.present? && request.origin == request.base_url
 
     head(:forbidden) unless request.headers["Sec-Fetch-Site"].in?([nil, "same-origin"])

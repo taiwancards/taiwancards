@@ -1,0 +1,4 @@
+- unread = lines.any? { |_line, tokens| tokens.any? { |token| unread_token?(token) } }
+- hint = (tag.p(t("scan.words.unread_hint"), class: "text-xs leading-relaxed text-muted-foreground") if unread)
+
+= render("shared/annotated_text", lines: lines, known_ids: known_ids, mark_unread: true, lead: hint)

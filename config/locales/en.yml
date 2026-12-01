@@ -3111,6 +3111,44 @@ en:
         still_due: Cards waiting (7 days)
         last_call: Last reminder (21 days)
         scheduled: On the learner's schedule
+    reviews:
+      title: Card reviews
+      lede: "Which cards each learner swiped, by the learner's own calendar day. Only days with at least one review are listed; every card shows how it went that day."
+      from: From
+      to: To
+      learner: Learner
+      all_learners: All learners
+      all_facets: All skills
+      apply: Show
+      reset: Reset
+      deleted: deleted account
+      everyone: All learners
+      learners: Learners
+      reviews: Reviews
+      cards: Cards
+      days_active: Days active
+      first_day: First day
+      last_day: Last day
+      frequent: Swiped most often
+      failed: Most often “Don't know”
+      none: Nothing yet.
+      empty: No reviews match these filters.
+      more: "Show %{count} more"
+      open: Reviews by day
+      outcomes:
+        failed: "“%{again}” at least once"
+        hard: "“%{hard}”, never “%{again}”"
+        passed: "only “%{good}” or “%{easy}”"
+      kinds:
+        character: Characters
+        word: Words
+        phrase: Phrases
+        radical: Radicals
+        sentence: Sentences
+        collocation: Collocations
+        measure_word: Measure words
+        grammar: Grammar
+        particle: Particles
     traffic:
       title: Traffic
       lede: "%{count} page views over %{days} days, counted in the browser: bots without JavaScript are not included. Paths starting with site: are the static site."

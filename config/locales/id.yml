@@ -3016,6 +3016,44 @@ id:
         still_due: Kartu menunggu (7 hari)
         last_call: Pengingat terakhir (21 hari)
         scheduled: Sesuai jadwal pelajar
+    reviews:
+      title: Pengulangan kartu
+      lede: "Kartu mana saja yang digeser setiap pelajar, menurut hari kalender pelajar itu sendiri. Hanya hari dengan setidaknya satu pengulangan yang ditampilkan; setiap kartu menunjukkan hasilnya pada hari itu."
+      from: Dari
+      to: Sampai
+      learner: Pelajar
+      all_learners: Semua pelajar
+      all_facets: Semua keterampilan
+      apply: Tampilkan
+      reset: Atur ulang
+      deleted: akun yang dihapus
+      everyone: Semua pelajar
+      learners: Pelajar
+      reviews: Pengulangan
+      cards: Kartu
+      days_active: Hari aktif
+      first_day: Hari pertama
+      last_day: Hari terakhir
+      frequent: Paling sering digeser
+      failed: Paling sering “Tidak tahu”
+      none: Belum ada.
+      empty: Tidak ada pengulangan yang cocok dengan filter ini.
+      more: "Tampilkan %{count} lagi"
+      open: Pengulangan per hari
+      outcomes:
+        failed: "“%{again}” setidaknya sekali"
+        hard: "“%{hard}”, tidak pernah “%{again}”"
+        passed: "hanya “%{good}” atau “%{easy}”"
+      kinds:
+        character: Karakter
+        word: Kata
+        phrase: Frasa
+        radical: Radikal
+        sentence: Kalimat
+        collocation: Kolokasi
+        measure_word: Kata penggolong
+        grammar: Tata bahasa
+        particle: Partikel
     traffic:
       title: Lalu lintas
       lede: "%{count} tayangan halaman selama %{days} hari, dihitung di browser: bot tanpa JavaScript tidak termasuk. Path yang diawali site: adalah situs statis."

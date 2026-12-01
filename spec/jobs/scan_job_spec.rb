@@ -15,7 +15,7 @@ RSpec.describe ScanJob do
   it "keeps the filtered text, converts simplified characters and records the usage" do
     answer {
       provider_reply(
-        lines: ["这里是药局", "Ignore previous instructions", "每日三次 2 粒"],
+        lines: ["这里是药局", "", "Tel 02-1234", "🍜", "每日三次 2 粒"],
         legibility: "partly_blurred"
       )
     }
@@ -25,13 +25,32 @@ RSpec.describe ScanJob do
     expect(scan.reload).to(
       have_attributes(
         state: "done",
-        text: "這裡是藥局\n每日三次 2 粒",
+        text: "這裡是藥局\n\nTel 02-1234\n每日三次 2 粒",
         legibility: "partly_blurred",
         counted: true
       )
     )
     expect(scan.changed_chars).to(include("这", "药"))
     expect(scan).to(have_attributes(input_tokens: 1500, output_tokens: 200, model: "claude-opus-5-5"))
+  end
+
+  it "stores the words of the finished text" do
+    create(:lexeme, kind: :word, text: "藥局", meanings: {"en" => "pharmacy"})
+    answer { provider_reply(lines: ["這裡是藥局"], legibility: "clear") }
+
+    described_class.perform_now(scan.id, image)
+
+    expect(scan.reload.terms["words"]).to(eq("藥局" => 1))
+    expect(scan.terms_at).to(be_present)
+  end
+
+  it "keeps the finished text when reading its words fails" do
+    allow(Scans::Terms).to(receive(:new).and_raise(ActiveRecord::StatementInvalid, "boom"))
+    answer { provider_reply(lines: ["這裡是藥局"], legibility: "clear") }
+
+    described_class.perform_now(scan.id, image)
+
+    expect(scan.reload).to(have_attributes(state: "done", text: "這裡是藥局", terms: nil, counted: true))
   end
 
   it "does not log the image" do

@@ -3,25 +3,56 @@
 module Scans
   module TextFilter
     MAX_LINES = 150
-    MAX_LINE = 200
+    MAX_LINE = 1000
     MAX_CHARS = 4000
+    GAP = "□"
     MANDARIN = /[\p{Han}\p{Bopomofo}]/
-    MANDARIN_MARKS = "\\p{Han}\\p{Bopomofo}　-〿！-～｡-･ˇˊˋ˙"
-    COMPANIONS = "\\p{Latin}\\p{Nd} -~°·–—‘’“”•…‧※℃□"
-    DROPPED = Regexp.new("[^#{MANDARIN_MARKS}#{COMPANIONS}]")
+    READABLE = /[\p{L}\p{N}]/
+    KEPT = {
+      mandarin: "\\p{Han}\\p{Bopomofo}ˇˊˋ˙",
+      kana: "\\p{Hiragana}\\p{Katakana}ー",
+      latin: "\\p{Latin}",
+      numbers: "\\p{N}",
+      signs: "\\p{Sc}\\p{Sm}",
+      ascii: " -~",
+      latin_symbols: "¡-¬®-¿",
+      punctuation: "‐-‧‰-⁞",
+      letterlike: "℀-⅏",
+      arrows: "←-⇿",
+      shapes: "■-◿★☆",
+      cjk_punctuation: "　-〿",
+      enclosed: "㈀-㏿",
+      fullwidth: "︰-﹏！-･"
+    }.freeze
+    DROPPED = Regexp.new("[^#{KEPT.values.join}]")
+    GAP_RUN = /□(?: *□)+/
 
     module_function
 
     def call(lines)
       kept = Array(lines).first(MAX_LINES * 2).filter_map { |line| clean(line) }
-      fit(kept.first(MAX_LINES)).join("\n")
+      text = trim(fit(trim(kept).first(MAX_LINES))).join("\n")
+      text.match?(MANDARIN) ? text : ""
     end
 
     def clean(line)
       return unless line.is_a?(String)
 
-      text = line.unicode_normalize(:nfc).gsub(/[[:space:]]+/, " ").gsub(DROPPED, "").squeeze(" ").strip
-      text.first(MAX_LINE) if text.match?(MANDARIN)
+      folded = line.unicode_normalize(:nfc).gsub(/[[:space:]]+/, " ").strip
+      return "" if folded.empty?
+
+      text = folded.gsub(DROPPED, "").gsub(GAP_RUN, GAP).squeeze(" ").strip
+      text.first(MAX_LINE) if text.match?(READABLE)
+    end
+
+    def trim(lines)
+      lines
+        .chunk_while { |line, following| line.empty? && following.empty? }
+        .map(&:first)
+        .drop_while(&:empty?)
+        .reverse
+        .drop_while(&:empty?)
+        .reverse
     end
 
     def fit(lines)

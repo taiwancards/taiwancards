@@ -19,11 +19,43 @@ RSpec.describe "Scanning a photo" do
       get("/en/scan")
 
       expect(response).to(have_http_status(:ok))
-      expect(response.body).to(include("10 of 10 scans left today", "data-controller=\"scan\"", "Anthropic"))
-      expect(response.body).not_to(include("claude-", "api.anthropic.com", Scans::Recognizer::INSTRUCTION))
+      expect(response.body).to(include("10 of 10 scans left today", "data-controller=\"scan\""))
+      expect(response.body).not_to(include("Anthropic", "claude-", "api.anthropic.com", Scans::Recognizer::INSTRUCTION))
+      expect(response.body).to(include(I18n.t("scan.privacy_note", locale: :en)))
 
       get("/en/desks/new", params: {tab: "photo"})
       expect(response.body).to(include("data-controller=\"scan\""))
+    end
+
+    it "offers checking the words first, the deck second and another scan last, with the reader as a quiet link" do
+      get("/en/scan")
+
+      page = Nokogiri::HTML(response.body)
+      row = page.at_css("[data-scan-target=check]").parent
+      labels = row.css("button").map { |button| button.text.strip }
+      expect(labels).to(eq(["Check the words", "Edit the text", "Make a deck", "Scan another"]))
+      expect(row.at_css("[data-scan-target=edit]")["hidden"]).not_to(be_nil)
+      expect(page.css("[data-scan-role=needs-text]").map { |button| button.text.strip }).to(
+        eq(["Check the words", "Make a deck", "or open it in the reader"])
+      )
+      expect(page.at_css("form[action='/en/reader'] button").text.strip).to(eq("or open it in the reader"))
+      expect(page.at_css("[data-scan-words-url-value]")["data-scan-words-url-value"]).to(eq("/scans/words"))
+    end
+
+    it "shows the admin no daily count and never hides the picker" do
+      admin = create(:user, :admin)
+      sign_in(admin)
+      Scan::DAILY.times {
+        Scan.create!(user: admin, day: Scan.learner_day(admin), bytes: 1, width: 1, height: 1, state: :done)
+      }
+
+      get("/en/scan")
+
+      page = Nokogiri::HTML(response.body)
+      expect(response.body).not_to(include("scans left today", I18n.t("scan.refusals.quota")))
+      expect(page.at_css("[data-scan-target=remaining]")).to(be_nil)
+      expect(page.at_css("[data-controller=scan]")["data-scan-remaining-value"]).to(be_nil)
+      expect(page.at_css("[data-scan-target=picker]")["hidden"]).to(be_nil)
     end
 
     it "explains calmly when scanning is switched off" do
@@ -289,6 +321,199 @@ RSpec.describe "Scanning a photo" do
 
       expect(response).to(have_http_status(:not_found))
       expect(response.body).not_to(include("秘密"))
+    end
+  end
+
+  describe "saving the learner's corrections" do
+    let(:scan) do
+      Scan.create!(
+        user: current_user,
+        day: Scan.learner_day(current_user),
+        bytes: 1,
+        width: 1,
+        height: 1,
+        state: :done,
+        text: "溫泉"
+      )
+    end
+
+    def correct(text, target = scan, extra = {})
+      patch("/scans/#{target.id}", params: {scan: {text:}}, headers: headers.merge(extra))
+    end
+
+    it "keeps a changed text and its words, and nothing when the text is unchanged" do
+      create(:lexeme, kind: :word, text: "溫泉", meanings: {"en" => "hot spring"})
+
+      correct("溫泉")
+      expect(response).to(have_http_status(:no_content))
+      expect(scan.reload.edited_text).to(be_nil)
+
+      correct("溫泉 湯屋")
+      expect(response).to(have_http_status(:no_content))
+      expect(scan.reload).to(have_attributes(text: "溫泉", edited_text: "溫泉 湯屋", final_text: "溫泉 湯屋"))
+      expect(scan.terms["words"]).to(eq("溫泉" => 1))
+    end
+
+    it "touches only the learner's own finished scan" do
+      other = Scan.create!(
+        user: create(:user),
+        day: Date.current,
+        bytes: 1,
+        width: 1,
+        height: 1,
+        state: :done,
+        text: "秘密"
+      )
+      correct("改了", other)
+      expect(response).to(have_http_status(:not_found))
+      expect(other.reload.edited_text).to(be_nil)
+
+      scan.update!(state: :running)
+      correct("改了")
+      expect(response).to(have_http_status(:conflict))
+      expect(scan.reload.edited_text).to(be_nil)
+    end
+
+    it "refuses another origin, empty text and text longer than the text box" do
+      correct("改了", scan, "Origin" => "https://evil.example")
+      expect(response).to(have_http_status(:forbidden))
+
+      correct("  ")
+      expect(response).to(have_http_status(:unprocessable_content))
+
+      correct("字" * (Collections::TextPreview::MAX_CHARS + 1))
+      expect(response).to(have_http_status(:content_too_large))
+      expect(scan.reload.edited_text).to(be_nil)
+    end
+
+    it "refuses guests", :no_auth do
+      learner = create(:user)
+      record = Scan.create!(
+        user: learner,
+        day: Date.current,
+        bytes: 1,
+        width: 1,
+        height: 1,
+        state: :done,
+        text: "溫泉"
+      )
+
+      correct("改了", record)
+
+      expect(response).to(have_http_status(:unauthorized))
+      expect(record.reload.edited_text).to(be_nil)
+    end
+  end
+
+  describe "the admin's replies" do
+    it "carry no allowance, so nothing is counted down or hidden" do
+      admin = create(:user, :admin)
+      sign_in(admin)
+      Scan::DAILY.times {
+        Scan.create!(user: admin, day: Scan.learner_day(admin), bytes: 1, width: 1, height: 1, state: :done)
+      }
+
+      upload
+
+      expect(response).to(have_http_status(:accepted))
+      expect(response.parsed_body.keys).to(eq(["poll"]))
+
+      scan_of(admin).update!(state: :done, text: "這裡", legibility: "clear")
+      get(response.parsed_body["poll"], headers:)
+      expect(response.parsed_body).to(include("state" => "done", "text" => "這裡"))
+      expect(response.parsed_body).not_to(include("remaining", "remaining_label"))
+
+      scan_of(admin).update!(state: :failed, failure: "unavailable", counted: false)
+      get("/scans/#{scan_of(admin).id}", headers:)
+      expect(response.parsed_body.keys).to(contain_exactly("state", "message"))
+    end
+  end
+
+  describe "checking the words" do
+    let!(:word) { create(:lexeme, kind: :word, text: "溫泉", meanings: {"en" => "hot spring"}) }
+    let!(:char) { create(:lexeme, kind: :character, text: "湯", meanings: {"en" => "soup"}) }
+
+    def check(text, extra = {})
+      post("/scans/words", params: {scan: {text:}}, headers: headers.merge("Accept" => "text/html").merge(extra))
+    end
+
+    it "returns the text split into tappable words, marking what the dictionary does not know" do
+      check("溫泉湯屋\n\nTel 02-1234")
+
+      expect(response).to(have_http_status(:ok))
+      expect(response.media_type).to(eq("text/html"))
+      page = Nokogiri::HTML.fragment(response.body)
+      words = page.css("[data-analyzer-target=word]")
+      expect(words.map { |node| JSON.parse(node["data-token"])["text"] }).to(eq(%w[溫泉 湯 屋]))
+      expect(words.find { |node| node.text.include?("溫泉") }["data-lexeme-id"]).to(eq(word.id.to_s))
+      unread = words.select { |node| node["class"].include?("decoration-amber-500") }
+      expect(unread.map { |node| node.text.strip }).to(eq(["屋"]))
+      expect(response.body).to(include(I18n.t("scan.words.unread_hint"), "Tel 02-1234", "data-controller=\"analyzer"))
+      expect(response.body).not_to(include("<html"))
+    end
+
+    it "says nothing about unknown words when every word is known, and reads simplified text as traditional" do
+      create(:lexeme, kind: :word, text: "這裡", meanings: {"en" => "here"})
+      create(:lexeme, kind: :character, text: "是", meanings: {"en" => "to be"})
+      create(:lexeme, kind: :word, text: "藥局", meanings: {"en" => "pharmacy"})
+      check("这里是药局 溫泉")
+
+      page = Nokogiri::HTML.fragment(response.body)
+      expect(page.css("[data-analyzer-target=word]").map(&:text).map(&:strip)).to(eq(%w[這裡 是 藥局 溫泉]))
+      expect(response.body).not_to(include(I18n.t("scan.words.unread_hint"), "decoration-amber-500"))
+    end
+
+    it "follows the reading switch" do
+      cookies[:readings] = "pinyin"
+      check("溫泉")
+      expect(response.body).to(include("py-line"))
+
+      cookies[:readings] = "off"
+      check("溫泉")
+      expect(response.body).not_to(include("py-line"))
+    end
+
+    it "refuses guests, other origins, empty text and text longer than the text box" do
+      check("溫泉", "Origin" => "https://evil.example")
+      expect(response).to(have_http_status(:forbidden))
+
+      check("   ")
+      expect(response).to(have_http_status(:unprocessable_content))
+
+      check("字" * (Collections::TextPreview::MAX_CHARS + 1))
+      expect(response).to(have_http_status(:content_too_large))
+
+      post("/scans/words", params: {scan: "溫泉"}, headers:)
+      expect(response).to(have_http_status(:unprocessable_content))
+    end
+
+    it "refuses guests without a redirect", :no_auth do
+      check("溫泉")
+
+      expect(response).to(have_http_status(:unauthorized))
+    end
+
+    it "keeps the text out of the log, here and when a correction is saved" do
+      scan = Scan.create!(
+        user: current_user,
+        day: Date.current,
+        bytes: 1,
+        width: 1,
+        height: 1,
+        state: :done,
+        text: "藥"
+      )
+      log = StringIO.new
+      logger = ActiveSupport::Logger.new(log)
+      allow(Rails).to(receive(:logger).and_return(logger))
+      ActionController::Base.logger = logger
+
+      check("藥袋 王小明")
+      patch("/scans/#{scan.id}", params: {scan: {text: "藥袋 王小明"}}, headers:)
+
+      expect(log.string).not_to(include("藥袋", "王小明"))
+    ensure
+      ActionController::Base.logger = Rails.application.config.logger || ActiveSupport::Logger.new(nil)
     end
   end
 

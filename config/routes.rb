@@ -19,7 +19,9 @@ Rails.application.routes.draw do
   get("pronunciation/health", to: "pronunciation#health", defaults: {format: :json})
   post("pronunciation/grade", to: "pronunciation#grade", defaults: {format: :json})
   post("scans", to: "scans#create", as: :scans, defaults: {format: :json})
+  post("scans/words", to: "scans#words", as: :scan_words)
   get("scans/:id", to: "scans#show", as: :scan, defaults: {format: :json}, constraints: {id: /\d+/})
+  patch("scans/:id", to: "scans#update", constraints: {id: /\d+/})
   get("pronunciation/thresholds", to: "pronunciation#thresholds", defaults: {format: :json})
   get(
     "pronunciation/templates/:key",
@@ -118,8 +120,13 @@ Rails.application.routes.draw do
       get("reminders", to: "reminders#index")
       patch("reminders", to: "reminders#update")
       get("mail", to: "mail#index")
+      get("reviews", to: "reviews#index")
       get("traffic", to: "traffic#index")
       get("scans", to: "scans#index")
+      get("scans/texts", to: "scans#texts", as: :scan_texts)
+      get("scans/terms", to: "scans#terms", as: :scan_terms)
+      get("scans/candidates", to: "scans#candidates", as: :scan_candidates)
+      post("scans/reread", to: "scans#reread", as: :scans_reread)
       post("scans/reopen", to: "scans#reopen", as: :scans_reopen)
       resource(:scan_key, only: %i[create destroy]) { post(:check) }
       resource(:scan_model, only: :create)

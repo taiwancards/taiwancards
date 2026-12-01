@@ -1,0 +1,62 @@
+- content_for(:title) { t("scan.admin.texts.title") }
+- filters = {user_id: @user&.id, q: @query.presence, edited: ("1" if @edited)}.compact
+- field = "min-h-10 rounded-lg border border-border bg-card px-3 text-sm"
+- long = 400
+
+.py-6.space-y-6
+  header.space-y-2
+    = render "admin/nav"
+    h1.text-2xl.font-bold.tracking-tight = t("scan.admin.texts.title")
+    p.max-w-3xl.text-sm.text-muted-foreground = t("scan.admin.texts.lede")
+    p.text-sm
+      = link_to t("scan.admin.title"), admin_scans_path, class: "text-muted-foreground underline underline-offset-2 hover:text-foreground"
+      span.mx-2.text-muted-foreground ·
+      = link_to t("scan.admin.terms.title"), admin_scan_terms_path, class: "text-muted-foreground underline underline-offset-2 hover:text-foreground"
+
+  = form_with url: admin_scan_texts_path, method: :get, class: "flex flex-wrap items-center gap-2" do
+    - if @user
+      = hidden_field_tag :user_id, @user.id
+    = search_field_tag :q, @query, placeholder: t("scan.admin.texts.search"), lang: "zh-TW", class: "#{field} min-w-0 flex-1 basis-56"
+    label.inline-flex.min-h-10.items-center.gap-2.text-sm
+      = check_box_tag :edited, "1", @edited, class: "size-4"
+      = t("scan.admin.texts.edited_only")
+    = submit_tag t("admin.mail.apply"), name: nil, class: "min-h-10 cursor-pointer rounded-lg bg-primary px-4 text-sm font-semibold text-primary-foreground hover:opacity-90"
+    - if filters.any?
+      = link_to t("admin.mail.reset"), admin_scan_texts_path, class: "min-h-10 content-center px-2 text-sm text-muted-foreground underline underline-offset-2 hover:text-foreground"
+
+  - if @user
+    p.text-sm
+      = t("admin.mail.for_account")
+      =< link_to @user.email, admin_user_path(@user), class: "font-medium underline underline-offset-2"
+
+  section.space-y-2
+    p.text-xs.tabular-nums.text-muted-foreground = t("scan.admin.texts.found", total: @total)
+    - if @scans.empty?
+      p.rounded-lg.border.border-dashed.border-border.px-4.py-8.text-center.text-sm.text-muted-foreground = t("scan.admin.texts.empty")
+    - else
+      .divide-y.divide-border.rounded-xl.border.border-border
+        - @scans.each do |scan|
+          - text = scan.final_text
+          article.min-w-0.space-y-2.px-3.py-3.text-sm data-scan-id=scan.id
+            .flex.flex-wrap.items-baseline.gap-x-3.gap-y-1
+              span.shrink-0.text-xs.tabular-nums.text-muted-foreground = l(scan.created_at, format: :long)
+              = link_to scan.user.email, admin_user_path(scan.user), class: "min-w-0 max-w-64 truncate font-medium underline underline-offset-2"
+              - unless @user
+                = link_to t("scan.admin.texts.by_learner"), admin_scan_texts_path(user_id: scan.user_id), class: "shrink-0 text-xs text-muted-foreground underline underline-offset-2 hover:text-foreground"
+              - if scan.legibility.present?
+                span.shrink-0.rounded.bg-muted.px-1.5.text-xs = t("scan.admin.texts.legibility.#{scan.legibility}", default: scan.legibility)
+              - if scan.edited?
+                span.shrink-0.rounded.bg-brand-soft.px-1.5.text-xs.font-medium.text-brand = t("scan.admin.texts.edited")
+            - if text.length > long
+              details.group
+                summary.cursor-pointer.list-none.space-y-1
+                  p.line-clamp-4.whitespace-pre-wrap.break-words.text-base.leading-relaxed class="group-open:hidden" lang="zh-TW" = text
+                  span.text-xs.font-medium.text-primary class="group-open:hidden" = t("scan.admin.texts.show_all", chars: text.length)
+                p.whitespace-pre-wrap.break-words.text-base.leading-relaxed lang="zh-TW" = text
+            - else
+              p.whitespace-pre-wrap.break-words.text-base.leading-relaxed lang="zh-TW" = text
+            - if scan.edited?
+              details.rounded-lg.bg-muted.px-3.py-2
+                summary.cursor-pointer.text-xs.font-medium.text-muted-foreground = t("scan.admin.texts.recognized")
+                p.mt-2.whitespace-pre-wrap.break-words.text-sm.leading-relaxed.text-muted-foreground lang="zh-TW" = scan.text
+    = render("shared/pager", page: @page, pages: @pages, path: -> (n) { admin_scan_texts_path(filters.merge(page: n)) })

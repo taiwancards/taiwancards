@@ -22,6 +22,7 @@ module Scans
       @upload = upload
       @now = now
       @day = Scan.learner_day(user, at: now)
+      @allowance = Allowance.new(user, day: @day)
     end
 
     def call
@@ -38,9 +39,8 @@ module Scans
     def refusal_reason
       return "unavailable" unless Settings.usable?
       return "paused" if ScanPause.active.exists?
-      return "quota" if Scan.used(@user, day: @day) >= Scan::DAILY
-      return "quota" if Scan.where(user: @user, day: @day).count >= Scan::ATTEMPTS
-      return "client" if @digest.nil? || from_client >= Settings.client_daily
+      return "quota" if @allowance.exhausted?
+      return "client" if @allowance.limited? && (@digest.nil? || from_client >= Settings.client_daily)
       if Scan.where(created_at: @now.in_time_zone(Time.zone_default).all_day).count >= Settings.global_daily
         return trip_ceiling
       end

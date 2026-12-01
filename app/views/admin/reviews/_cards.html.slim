@@ -1,0 +1,17 @@
+- shown = swipes.first(AdminHelper::REVIEW_CHIPS_VISIBLE)
+- hidden = swipes.drop(AdminHelper::REVIEW_CHIPS_VISIBLE)
+- chip = -> (swipe) { review_chip(swipe.card, count: swipe.times, outcome: swipe.outcome, facets: swipe.facets) }
+
+.space-y-1
+  .flex.flex-wrap.items-center.gap-1
+    span.me-1.text-xs.text-muted-foreground
+      = "#{t("admin.reviews.kinds.#{kind}")} "
+      span.tabular-nums = swipes.size
+    - shown.each do |swipe|
+      = chip.call(swipe)
+  - if hidden.any?
+    details
+      summary.min-h-8.cursor-pointer.content-center.text-xs.text-muted-foreground.hover:text-foreground = t("admin.reviews.more", count: hidden.size)
+      .flex.flex-wrap.items-center.gap-1.pt-1
+        - hidden.each do |swipe|
+          = chip.call(swipe)

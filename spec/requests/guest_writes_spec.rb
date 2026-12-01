@@ -21,7 +21,7 @@ RSpec.describe "Writing routes for a visitor with no account", :no_auth do
 
   def token_guarded = %w[reminders#run]
 
-  def script_only = %w[scans#create]
+  def script_only = %w[scans#create scans#update scans#words]
 
   def framework = %w[rails/ active_storage action_mailbox turbo]
 

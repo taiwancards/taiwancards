@@ -4,6 +4,7 @@ import { shrinkImage } from "lib/image_shrink";
 
 const POLL_DELAYS = [1200, 1200, 1500, 2000, 2000, 3000];
 const POLL_LIMIT_MS = 200000;
+const KEEPALIVE_BYTES = 60000;
 
 export default class extends Controller {
   static targets = [
@@ -18,11 +19,16 @@ export default class extends Controller {
     "note",
     "changed",
     "text",
+    "editor",
+    "words",
+    "check",
+    "edit",
     "title",
     "again",
   ];
   static values = {
     uploadUrl: String,
+    wordsUrl: String,
     edge: Number,
     maxBytes: Number,
     minEdge: Number,
@@ -34,7 +40,7 @@ export default class extends Controller {
 
   connect() {
     this.busy = false;
-    this.remaining = this.remainingValue;
+    this.remaining = this.hasRemainingValue ? this.remainingValue : null;
     this.onPaste = this.paste.bind(this);
     document.addEventListener("paste", this.onPaste);
   }
@@ -86,6 +92,7 @@ export default class extends Controller {
       return this.fail(this.say("not_image"));
 
     this.busy = true;
+    this.scanUrl = null;
     this.clear();
     this.pickerTarget.hidden = true;
     this.showProgress(file, this.say("preparing"));
@@ -131,6 +138,7 @@ export default class extends Controller {
     if (!response.ok) return this.fail(reply.message || this.say("generic"));
 
     this.statusTarget.textContent = this.say("reading");
+    this.scanUrl = reply.poll;
     this.poll(reply.poll, 0, Date.now());
   }
 
@@ -167,14 +175,93 @@ export default class extends Controller {
     this.forgetPreview();
     this.resultTarget.hidden = false;
     this.textTarget.value = reply.text || "";
+    this.kept = reply.text || "";
     this.reveal(this.noteTarget, reply.note);
     this.reveal(this.changedTarget, reply.changed);
     this.againTarget.hidden = this.remaining === 0;
-    const empty = !reply.text;
+    this.edit();
+    this.edited();
+    if (reply.text) this.textTarget.focus({ preventScroll: true });
+  }
+
+  edited() {
+    this.forgetWords();
+    const empty = !this.textTarget.value.trim();
     this.resultTarget
-      .querySelectorAll("form button[type=submit]")
+      .querySelectorAll("[data-scan-role=needs-text]")
       .forEach((button) => (button.disabled = empty));
-    if (!empty) this.textTarget.focus({ preventScroll: true });
+  }
+
+  async check() {
+    const text = this.textTarget.value.trim();
+    if (!text || this.checking) return;
+    this.keep(text);
+    if (this.checked === text) return this.showWords();
+
+    this.checking = true;
+    this.checkTarget.disabled = true;
+    this.checkTarget.setAttribute("aria-busy", "true");
+    this.clear();
+    const body = new FormData();
+    body.append("scan[text]", text);
+
+    let html;
+    try {
+      const response = await fetch(this.wordsUrlValue, {
+        method: "POST",
+        credentials: "same-origin",
+        headers: { Accept: "text/html", "X-CSRF-Token": csrfToken() },
+        body,
+      });
+      if (!response.ok) throw new Error(String(response.status));
+      html = await response.text();
+    } catch (_) {
+      this.reveal(this.errorTarget, this.say("generic"));
+    } finally {
+      this.checking = false;
+      this.checkTarget.removeAttribute("aria-busy");
+      this.checkTarget.disabled = !this.textTarget.value.trim();
+    }
+
+    if (html === undefined || this.textTarget.value.trim() !== text) return;
+    this.wordsTarget.innerHTML = html;
+    this.checked = text;
+    this.showWords();
+  }
+
+  keep(text) {
+    if (!this.scanUrl || text === this.kept) return;
+    this.kept = text;
+    const body = new FormData();
+    body.append("scan[text]", text);
+    fetch(this.scanUrl, {
+      method: "PATCH",
+      credentials: "same-origin",
+      keepalive: new Blob([text]).size < KEEPALIVE_BYTES,
+      headers: { "X-CSRF-Token": csrfToken() },
+      body,
+    }).catch(() => {});
+  }
+
+  showWords() {
+    this.editorTarget.hidden = true;
+    this.wordsTarget.hidden = false;
+    this.checkTarget.hidden = true;
+    this.editTarget.hidden = false;
+  }
+
+  edit() {
+    const open = !this.wordsTarget.hidden;
+    this.wordsTarget.hidden = true;
+    this.editorTarget.hidden = false;
+    this.editTarget.hidden = true;
+    this.checkTarget.hidden = false;
+    if (open) this.textTarget.focus({ preventScroll: true });
+  }
+
+  forgetWords() {
+    this.checked = null;
+    this.wordsTarget.innerHTML = "";
   }
 
   fill(event) {
@@ -183,6 +270,7 @@ export default class extends Controller {
       event.preventDefault();
       return;
     }
+    this.keep(text);
     const form = event.target;
     const file = form.querySelector("[data-scan-role=file]");
     if (file && this.attach(file, text)) {
@@ -210,6 +298,9 @@ export default class extends Controller {
     this.clear();
     this.resultTarget.hidden = true;
     this.textTarget.value = "";
+    this.scanUrl = null;
+    this.edit();
+    this.forgetWords();
     this.pickerTarget.hidden = this.remaining === 0;
   }
 
@@ -225,7 +316,7 @@ export default class extends Controller {
   count(reply) {
     if (typeof reply?.remaining !== "number") return;
     this.remaining = reply.remaining;
-    if (reply.remaining_label)
+    if (reply.remaining_label && this.hasRemainingTarget)
       this.remainingTarget.textContent = reply.remaining_label;
   }
 

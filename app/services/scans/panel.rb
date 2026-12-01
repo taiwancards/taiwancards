@@ -2,22 +2,16 @@
 
 module Scans
   class Panel
-    attr_reader :remaining, :pause
+    attr_reader :allowance, :pause
 
-    def self.remaining(user)
-      count = Scan.remaining(user)
-      {remaining: count, remaining_label: label(count)}
-    end
-
-    def self.label(count) = I18n.t("scan.remaining", count:, daily: Scan::DAILY)
+    delegate :limited?, :remaining, :none_left?, to: :allowance
+    delegate :label, to: :allowance, prefix: :remaining
 
     def initialize(user)
-      @remaining = Scan.remaining(user)
+      @allowance = Allowance.new(user)
       @pause = ScanPause.current
       @usable = Settings.usable?
     end
-
-    def remaining_label = self.class.label(remaining)
 
     def open? = @usable && pause.nil?
 

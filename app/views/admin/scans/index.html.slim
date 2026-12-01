@@ -7,7 +7,10 @@
   header.space-y-2
     = render "admin/nav"
     h1.text-2xl.font-bold.tracking-tight = t("scan.admin.title")
-    p.max-w-3xl.text-sm.text-muted-foreground = t("scan.admin.lede", daily: Scan::DAILY, kept: Scan::KEPT_FOR.in_hours.to_i)
+    p.max-w-3xl.text-sm.text-muted-foreground = t("scan.admin.lede", daily: Scan::DAILY, kept: Scan::RETENTION.fingerprint_hours)
+    p.flex.flex-wrap.gap-x-4.gap-y-1.text-sm
+      = link_to t("scan.admin.texts.title"), admin_scan_texts_path, class: "inline-flex min-h-11 items-center font-medium text-primary underline underline-offset-2 md:min-h-8"
+      = link_to t("scan.admin.terms.title"), admin_scan_terms_path, class: "inline-flex min-h-11 items-center font-medium text-primary underline underline-offset-2 md:min-h-8"
 
   = render "admin/scans/key", health: scan_health
 

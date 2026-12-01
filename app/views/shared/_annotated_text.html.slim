@@ -1,6 +1,7 @@
 - translated = lines.any? { |_line, _tokens, translation| translation.present? }
 - annotated = lines.any? { |_line, _tokens, _translation, _speaker, grammar| grammar.present? }
 - persona = local_assigns.fetch(:persona, false)
+- mark_unread = local_assigns.fetch(:mark_unread, false)
 - if show_pinyin?
   - readings = persona ? persona_readings(lines.map(&:first)) : sentence_readings(lines.map(&:first).compact_blank)
 - counts = reading_word_counts(lines, known_ids) if authenticated?
@@ -34,7 +35,7 @@
                     - unknown = token.lexeme && !known
                     - zhuyin = (reader_zhuyin(token.lexeme) if unknown)
                     span.cursor-pointer.rounded.transition-colors[class="mx-0.5"
-                      class=reader_token_classes(token, known_ids) class="hover:bg-primary/10"
+                      class=reader_token_classes(token, known_ids, mark_unread:) class="hover:bg-primary/10"
                       data-analyzer-target="word" data-token=analyze_token_payload(token).to_json
                       data-lexeme-id=token.lexeme&.id data-saved=("true" if known)
                       data-action="click->analyzer#open" ]

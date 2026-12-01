@@ -18,13 +18,22 @@ class ScanJob < ApplicationJob
     reader = recognizer.call
     reading = reader.call(images)
     text, changed = Huayu::SimpToTrad.convert(Scans::TextFilter.call(reading.lines))
-    scan.finish!(text:, legibility: reading.legibility, changed:, usage: reading.usage)
+    finished = scan.finish!(text:, legibility: reading.legibility, changed:, usage: reading.usage)
     Scans::Credentials.succeeded(reader.key)
+    analyze(scan) if finished
   rescue Scans::Recognizer::Failure => failure
     scan&.fail!(failure.code, usage: failure.usage)
     Scans::Incidents.report(failure, reader&.key)
   rescue StandardError => error
     Rails.logger.error("scan #{scan_id} failed: #{error.class.name}")
     scan&.fail!("unavailable")
+  end
+
+  private
+
+  def analyze(scan)
+    scan.analyze!
+  rescue StandardError => error
+    Rails.logger.error("scan #{scan.id} analysis failed: #{error.class.name}")
   end
 end

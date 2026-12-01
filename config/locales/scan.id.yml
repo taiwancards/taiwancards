@@ -2,8 +2,8 @@ id:
   scan:
     title: Pindai foto
     lede: >-
-      Foto halaman buku pelajaran, pengumuman, menu, atau kantong obat, atau tempel tangkapan layar obrolan. Hanzi di
-      dalamnya kembali sebagai teks yang bisa kamu perbaiki, lalu kamu jadikan dek atau buka di pembaca teks.
+      Foto halaman buku pelajaran, pengumuman, menu, atau kantong obat, atau tempel tangkapan layar obrolan. Teks di
+      dalamnya kembali supaya bisa kamu perbaiki, periksa kata demi kata, lalu jadikan dek.
     from_reader: Atau pindai foto maupun tangkapan layar
     remaining:
       one: "Sisa %{count} dari %{daily} pindaian hari ini"
@@ -18,12 +18,18 @@ id:
     text_hint: Bandingkan dengan fotonya dan perbaiki hanzi yang salah terbaca sebelum lanjut.
     title_label: Nama
     default_title: "Pindaian, %{time}"
+    check_words: Periksa kata
+    edit_text: Sunting teks
     make_deck: Buat dek
-    open_reader: Buka di pembaca teks
+    open_reader: atau buka di pembaca teks
     again: Pindai lagi
     privacy_note: >-
-      Foto dikirim ke Anthropic, yang modelnya membaca teks itu, dan tidak disimpan di sini. Teks hasilnya disimpan
-      %{hours} jam supaya kamu sempat menyelesaikannya, lalu dihapus.
+      Kami tidak menyimpan fotonya. Teks hasil pengenalan tidak diberikan kepada siapa pun: kami menyimpannya hanya
+      untuk statistik kebahasaan, dan dari teks seperti ini kami menemukan kata dan ungkapan yang belum ada di kamus.
+    words:
+      unread_hint: >-
+        Kata yang bergaris bawah kuning tidak ada di kamus. Di situlah teks paling mungkin salah terbaca, jadi
+        bandingkan dengan fotonya.
     client:
       preparing: Menyiapkan foto…
       sending: Mengirim…
@@ -62,7 +68,9 @@ id:
         Foto terlalu buram atau terlalu gelap untuk dibaca. Coba lagi di tempat yang lebih terang dan pegang ponselmu
         dengan stabil.
       no_text: Tidak ditemukan teks hanzi di gambar ini.
-      gaps: Karakter yang ditandai □ tidak terbaca. Lengkapi dari foto sebelum melanjutkan.
+      gaps: >-
+        Tanda □ menandai bagian yang tidak terbaca, dan satu □ bisa mewakili beberapa karakter. Lengkapi dari foto
+        sebelum melanjutkan.
       changed: "Hanzi sederhana sudah diubah ke hanzi tradisional: %{chars}"
     closed:
       title: Pemindaian dijeda
@@ -81,16 +89,66 @@ id:
           ketentuan komersialnya, sebagai penyedia layanan untuk aplikasi ini.
         - Gambarnya sendiri tidak pernah disimpan oleh aplikasi. Tidak ada data lain dari akunmu yang ikut dikirim.
         - >-
-          Teks yang terbaca disimpan 24 jam supaya kamu bisa memperbaikinya dan menjadikannya dek atau teks di pembaca
-          teks, lalu dihapus. Dek atau teks yang kamu buat darinya tetap ada di akunmu seperti yang lain.
+          Teks yang terbaca dari gambar disimpan bersama akunmu dan tidak diberikan kepada siapa pun. Pembuat aplikasi
+          memakainya hanya untuk analisis kebahasaan, untuk menemukan kata dan ungkapan yang belum ada di kamus. Teks
+          itu dihapus bersama akunmu. Dek atau teks yang kamu buat darinya tetap ada di akunmu seperti yang lain.
         - >-
           Untuk batas harian, aplikasi menyimpan tanggal, hasil, dan ukuran setiap pindaian, serta selama 24 jam
           menyimpan sidik jari satu arah dari alamat jaringan asalnya, tidak pernah alamat itu sendiri.
     admin:
       title: Pindaian
       lede: >-
-        Pindaian foto: %{daily} per pelajar per hari, teks hasil pengenalan disimpan %{kept} jam. Biaya diperkirakan
-        dari token yang dipakai setiap pindaian dan harga resmi model.
+        Pindaian foto: %{daily} per pelajar per hari. Teks hasil pengenalan disimpan bersama akun, sidik jari jaringan
+        selama %{kept} jam. Biaya diperkirakan dari token yang dipakai setiap pindaian dan harga resmi model.
+      texts:
+        title: Teks pindaian
+        lede: >-
+          Setiap teks hasil pengenalan dalam bentuk akhirnya, yang terbaru di atas. Jika pelajar menyuntingnya, hasil
+          bacaan model bisa dibuka di bawahnya. Foto tidak pernah disimpan.
+        search: Cari di teks
+        edited_only: Hanya yang disunting
+        found: "Ditemukan: %{total}"
+        empty: Tidak ada teks.
+        by_learner: semua teks pelajar ini
+        edited: disunting
+        recognized: Hasil bacaan model
+        show_all: "Tampilkan semua, %{chars} karakter"
+        legibility:
+          clear: jelas
+          partly_blurred: sebagian buram
+          unreadable: tidak terbaca
+          none: tanpa teks
+      terms:
+        title: Kata dalam pindaian
+        lede: >-
+          Apa yang dipindai pelajar dan bagian mana yang tidak dipahami kamus. Kandidat yang sudah ada di kamus tidak
+          pernah muncul di sini; untuk menghitung ulang semuanya dengan kamus yang sudah bertambah, baca ulang semua
+          teks.
+        all_time: Sepanjang waktu
+        candidates: Kandidat untuk kamus
+        candidates_hint: >-
+          Rangkaian karakter tunggal dalam satu klausa, dan token yang tidak ada di kamus. Biasanya begitulah kata atau
+          ungkapan utuh yang belum ada di kamus muncul. Diurutkan menurut jumlah pindaian, lalu jumlah pelajar.
+        download: Unduh TSV
+        words: Kata teratas
+        characters: Karakter teratas
+        columns:
+          text: Teks
+          scans: Pindaian
+          learners: Pelajar
+          example: Contoh
+          count: Kali
+        kinds:
+          run: rangkaian
+          unknown: tidak ada di kamus
+        reread:
+          button: Baca ulang semua teks
+          never: Teks belum pernah dibaca ulang secara keseluruhan.
+          running: "Teks sedang dibaca ulang, dimulai %{at}."
+          finished: "Semua teks dibaca ulang %{at}, pindaian: %{count}."
+          interrupted: "Pembacaan ulang yang dimulai %{at} tidak selesai. Jalankan lagi."
+          started: Pembacaan ulang dimulai. Muat ulang halaman sebentar lagi.
+          busy: Teks sedang dibaca ulang.
       ceilings: Batas atas
       state: Status
       open: Aktif

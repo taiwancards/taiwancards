@@ -2,8 +2,8 @@ en:
   scan:
     title: Scan a photo
     lede: >-
-      Photograph a textbook page, a notice, a menu or a medicine bag, or paste a screenshot of a chat. The Chinese in it
-      comes back as text you can correct, then turn into a deck or open in the reader.
+      Photograph a textbook page, a notice, a menu or a medicine bag, or paste a screenshot of a chat. The text in it
+      comes back for you to correct, check word by word and turn into a deck.
     from_reader: Or scan a photo or a screenshot
     remaining:
       one: "%{count} of %{daily} scans left today"
@@ -17,12 +17,18 @@ en:
     text_hint: Compare it with the photo and fix any misread character before you go on.
     title_label: Name
     default_title: "Scan, %{time}"
+    check_words: Check the words
+    edit_text: Edit the text
     make_deck: Make a deck
-    open_reader: Open in the reader
+    open_reader: or open it in the reader
     again: Scan another
     privacy_note: >-
-      The photo is sent to Anthropic, whose model reads the text, and it is not stored here. The text that comes back
-      is kept for %{hours} hours so you can finish, then deleted.
+      We do not store the photo. The recognized text is not passed on to anyone: we keep it only for linguistic
+      statistics, and from such texts we find words and expressions the dictionary does not have yet.
+    words:
+      unread_hint: >-
+        Words underlined in amber are not in the dictionary. That is where the text was most likely misread, so compare
+        them with the photo.
     client:
       preparing: Getting the photo ready…
       sending: Sending…
@@ -57,7 +63,9 @@ en:
         sharper one.
       unreadable: The photo is too blurred or too dark to read. Try again in better light, holding the phone still.
       no_text: No Chinese text was found in this picture.
-      gaps: Characters marked □ could not be read. Fill them in from the photo before you go on.
+      gaps: >-
+        □ marks places that could not be read, and one □ may stand for several characters. Fill them in from the photo
+        before you go on.
       changed: "Simplified characters were changed to traditional: %{chars}"
     closed:
       title: Scanning is paused
@@ -75,16 +83,66 @@ en:
           provider to this app.
         - The image itself is never stored by the app. Nothing else from your account is sent with it.
         - >-
-          The text read from it is kept for 24 hours so you can correct it and turn it into a deck or a reader text,
-          then deleted. A deck or a reader text you make from it stays in your account like any other.
+          The text read from the image is saved with your account and is not passed on to anyone. The author of the app
+          uses it only for linguistic analysis, to find words and expressions the dictionary does not have yet. It is
+          deleted together with your account. A deck or a reader text you make from it stays in your account like any
+          other.
         - >-
           For the daily limit, the app keeps the date of each scan, its outcome and its size, and for 24 hours a
           one-way fingerprint of the network address it came from, never the address itself.
     admin:
       title: Scans
       lede: >-
-        Photo scans: %{daily} per learner per day, recognized text kept %{kept} hours. Cost is estimated from the
-        tokens each scan used and the model's list price.
+        Photo scans: %{daily} per learner per day. Recognized texts are kept with the account, the network fingerprint
+        for %{kept} hours. Cost is estimated from the tokens each scan used and the model's list price.
+      texts:
+        title: Scanned texts
+        lede: >-
+          Every recognized text in its final form, newest first. When the learner edited it, what the model read can be
+          opened below it. Photos are never stored.
+        search: Search the text
+        edited_only: Edited only
+        found: "Found: %{total}"
+        empty: No texts.
+        by_learner: all texts by this learner
+        edited: edited
+        recognized: What the model read
+        show_all: "Show all, %{chars} characters"
+        legibility:
+          clear: clear
+          partly_blurred: partly blurred
+          unreadable: unreadable
+          none: no text
+      terms:
+        title: Words in scans
+        lede: >-
+          What learners scan and what of it the dictionary does not understand. Candidates already in the dictionary
+          never show up here; to recount everything against the grown dictionary, re-read all texts.
+        all_time: All time
+        candidates: Dictionary candidates
+        candidates_hint: >-
+          Runs of single characters inside one clause, and tokens the dictionary has no entry for. This is usually how a
+          whole word or expression the dictionary lacks shows up. Sorted by the number of scans, then of learners.
+        download: Download TSV
+        words: Top words
+        characters: Top characters
+        columns:
+          text: Text
+          scans: Scans
+          learners: Learners
+          example: Example
+          count: Times
+        kinds:
+          run: run
+          unknown: not in the dictionary
+        reread:
+          button: Re-read all texts
+          never: The texts have never been re-read as a whole.
+          running: "Re-reading the texts, started %{at}."
+          finished: "All texts re-read %{at}, scans: %{count}."
+          interrupted: "The re-read started %{at} did not finish. Start it again."
+          started: Re-reading started. Reload the page in a minute.
+          busy: The texts are already being re-read.
       ceilings: Ceilings
       state: State
       open: Open

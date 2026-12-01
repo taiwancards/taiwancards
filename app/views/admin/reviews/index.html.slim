@@ -1,0 +1,44 @@
+- content_for(:title) { t("admin.reviews.title") }
+- learner = @log.deleted? ? Admin::ReviewLog::DELETED : @log.user&.id
+- filters = {user: learner, from: @log.from&.iso8601, to: @log.to&.iso8601, facet: @log.facet}.compact
+- field = "min-h-10 rounded-lg border border-border bg-card px-3 text-sm"
+- learner_options = @learners.map { |user| [user.display_name, user.id] }
+- learner_options << [t("admin.reviews.deleted"), Admin::ReviewLog::DELETED] if @deleted_reviews
+- grades = Admin::ReviewLog::RATINGS.keys.index_with { |name| t("study.grade.#{name}") }
+
+.py-6.space-y-6
+  header.space-y-2
+    = render "admin/nav"
+    h1.text-2xl.font-bold.tracking-tight = t("admin.reviews.title")
+    p.max-w-3xl.text-sm.text-muted-foreground = t("admin.reviews.lede")
+
+  = form_with url: admin_reviews_path, method: :get, class: "flex flex-wrap items-end gap-2" do
+    label.flex.flex-col.gap-1.text-xs.text-muted-foreground
+      = t("admin.reviews.from")
+      = date_field_tag :from, @log.from, class: "#{field} text-foreground"
+    label.flex.flex-col.gap-1.text-xs.text-muted-foreground
+      = t("admin.reviews.to")
+      = date_field_tag :to, @log.to, class: "#{field} text-foreground"
+    = select_tag :user, options_for_select(learner_options, learner), include_blank: t("admin.reviews.all_learners"), aria: {label: t("admin.reviews.learner")}, class: "#{field} min-w-0 max-w-full basis-48 flex-1"
+    = select_tag :facet, options_for_select(LexemeReview.facets.keys.map { |facet| [t("memories.#{facet}"), facet] }, @log.facet), include_blank: t("admin.reviews.all_facets"), class: field
+    = submit_tag t("admin.reviews.apply"), name: nil, class: "min-h-10 cursor-pointer rounded-lg bg-primary px-4 text-sm font-semibold text-primary-foreground hover:opacity-90"
+    - if filters.any?
+      = link_to t("admin.reviews.reset"), admin_reviews_path, class: "min-h-10 content-center px-2 text-sm text-muted-foreground underline underline-offset-2 hover:text-foreground"
+
+  - if @result.summary
+    = render "admin/reviews/summary", summary: @result.summary, log: @log, filters:
+
+  section.space-y-3
+    ul.flex.flex-wrap.gap-x-4.gap-y-1.text-xs.text-muted-foreground
+      - Admin::ReviewLog::OUTCOMES.each do |outcome|
+        li.flex.items-center.gap-1.5
+          span.inline-block.size-3.rounded.border class=AdminHelper::REVIEW_OUTCOME_CLASSES.fetch(outcome)
+          = review_outcome_label(outcome)
+
+    - if @result.days.empty?
+      p.rounded-lg.border.border-dashed.border-border.px-4.py-8.text-center.text-sm.text-muted-foreground
+        = t("admin.reviews.empty")
+    - else
+      - @result.days.each do |day|
+        = render "admin/reviews/day", day:, filters:, grades:, single: @log.learner.present?
+    = render("shared/pager", page: @page, pages: @pages, path: -> (n) { admin_reviews_path(filters.merge(page: n)) })

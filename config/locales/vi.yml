@@ -3050,6 +3050,44 @@ vi:
         still_due: Thẻ đang chờ (7 ngày)
         last_call: Lời nhắc cuối (21 ngày)
         scheduled: Theo lịch của người học
+    reviews:
+      title: Lượt ôn thẻ
+      lede: "Mỗi người học đã lướt những thẻ nào, theo ngày lịch của chính người học. Chỉ liệt kê những ngày có ít nhất một lượt ôn; mỗi thẻ cho biết hôm đó thẻ được trả lời ra sao."
+      from: Từ
+      to: Đến
+      learner: Người học
+      all_learners: Tất cả người học
+      all_facets: Mọi kỹ năng
+      apply: Hiện
+      reset: Đặt lại
+      deleted: tài khoản đã xóa
+      everyone: Tất cả người học
+      learners: Người học
+      reviews: Lượt ôn
+      cards: Thẻ
+      days_active: Số ngày có học
+      first_day: Ngày đầu tiên
+      last_day: Ngày gần nhất
+      frequent: Lướt nhiều nhất
+      failed: Nhiều lần “Không biết” nhất
+      none: Chưa có gì.
+      empty: Không có lượt ôn nào khớp với bộ lọc này.
+      more: "Hiện thêm %{count}"
+      open: Lượt ôn theo ngày
+      outcomes:
+        failed: "“%{again}” ít nhất một lần"
+        hard: "“%{hard}”, chưa lần nào “%{again}”"
+        passed: "chỉ “%{good}” hoặc “%{easy}”"
+      kinds:
+        character: Chữ Hán
+        word: Từ
+        phrase: Cụm từ
+        radical: Bộ thủ
+        sentence: Câu
+        collocation: Kết hợp từ
+        measure_word: Lượng từ
+        grammar: Ngữ pháp
+        particle: Trợ từ
     traffic:
       title: Lưu lượng
       lede: "%{count} lượt xem trang trong %{days} ngày, đếm trong trình duyệt: không tính robot không chạy JavaScript. Đường dẫn bắt đầu bằng site: là trang tĩnh."

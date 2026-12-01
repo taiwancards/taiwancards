@@ -13,5 +13,6 @@ Rails.application.config.filter_parameters += [
   :cvc,
   /\Aphotos?\z/,
   /\Areading_text\.body\z/,
+  /\Ascan\.text\z/,
   /\Ahandover\./
 ]

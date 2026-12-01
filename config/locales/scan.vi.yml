@@ -2,8 +2,8 @@ vi:
   scan:
     title: Quét ảnh
     lede: >-
-      Chụp một trang giáo trình, một tờ thông báo, thực đơn hay túi thuốc, hoặc dán ảnh chụp màn hình đoạn chat. Chữ Hán
-      trong ảnh sẽ trở về thành văn bản để bạn sửa, rồi tạo bộ thẻ hoặc mở trong công cụ đọc.
+      Chụp một trang giáo trình, một tờ thông báo, thực đơn hay túi thuốc, hoặc dán ảnh chụp màn hình đoạn chat. Chữ
+      trong ảnh sẽ trở về thành văn bản để bạn sửa, kiểm tra từng từ rồi tạo bộ thẻ.
     from_reader: Hoặc quét ảnh chụp hay ảnh chụp màn hình
     remaining:
       other: "Hôm nay còn %{count}/%{daily} lượt quét"
@@ -17,12 +17,18 @@ vi:
     text_hint: Hãy đối chiếu với ảnh và sửa những chữ bị đọc sai trước khi làm tiếp.
     title_label: Tên
     default_title: "Bản quét, %{time}"
+    check_words: Kiểm tra từng từ
+    edit_text: Sửa văn bản
     make_deck: Tạo bộ thẻ
-    open_reader: Mở trong công cụ đọc
+    open_reader: hoặc mở trong công cụ đọc
     again: Quét ảnh khác
     privacy_note: >-
-      Ảnh được gửi tới Anthropic để mô hình của họ đọc chữ, và không được lưu ở đây. Văn bản trả về được giữ %{hours} giờ
-      để bạn kịp làm xong, sau đó sẽ bị xóa.
+      Chúng tôi không lưu ảnh. Văn bản nhận dạng được không được chuyển cho bất kỳ ai: chúng tôi chỉ lưu lại để làm
+      thống kê ngôn ngữ, và nhờ những văn bản như vậy mà tìm ra các từ và cụm từ từ điển chưa có.
+    words:
+      unread_hint: >-
+        Những từ được gạch chân màu vàng không có trong từ điển. Đó thường là chỗ dễ bị đọc sai nhất, hãy đối chiếu với
+        ảnh.
     client:
       preparing: Đang chuẩn bị ảnh…
       sending: Đang gửi…
@@ -59,7 +65,9 @@ vi:
         hơn.
       unreadable: Ảnh quá mờ hoặc quá tối, không đọc được. Hãy thử lại ở chỗ sáng hơn và giữ yên điện thoại.
       no_text: Không tìm thấy chữ Hán nào trong ảnh này.
-      gaps: Những chữ không đọc được được đánh dấu □. Hãy điền lại theo ảnh trước khi tiếp tục.
+      gaps: >-
+        Dấu □ đánh dấu những chỗ không đọc được, và một dấu □ có thể thay cho nhiều chữ. Hãy điền lại theo ảnh trước khi
+        tiếp tục.
       changed: "Chữ giản thể đã được đổi sang phồn thể: %{chars}"
     closed:
       title: Tính năng quét đang tạm dừng
@@ -77,16 +85,66 @@ vi:
           vai trò nhà cung cấp dịch vụ cho ứng dụng này.
         - Ứng dụng không bao giờ lưu bản thân hình ảnh. Không có dữ liệu nào khác từ tài khoản của bạn được gửi kèm.
         - >-
-          Văn bản đọc được từ ảnh được giữ 24 giờ để bạn sửa và biến thành bộ thẻ hoặc bài đọc trong công cụ đọc, sau
-          đó sẽ bị xóa. Bộ thẻ hay bài đọc bạn tạo từ đó vẫn nằm trong tài khoản của bạn như mọi bộ thẻ, bài đọc khác.
+          Văn bản đọc được từ ảnh được lưu cùng tài khoản của bạn và không được chuyển cho bất kỳ ai. Tác giả ứng dụng
+          chỉ dùng văn bản này để phân tích ngôn ngữ, nhằm tìm các từ và cụm từ mà từ điển chưa có. Văn bản bị xóa cùng
+          với tài khoản của bạn. Bộ thẻ hay bài đọc bạn tạo từ đó vẫn nằm trong tài khoản của bạn như mọi bộ thẻ, bài
+          đọc khác.
         - >-
           Để tính giới hạn hằng ngày, ứng dụng lưu ngày, kết quả và kích thước của mỗi lượt quét, và trong 24 giờ lưu
           một mã băm một chiều của địa chỉ mạng gửi lượt quét đó, không bao giờ lưu chính địa chỉ ấy.
     admin:
       title: Lượt quét
       lede: >-
-        Quét ảnh: %{daily} lượt mỗi người học mỗi ngày, văn bản nhận dạng được giữ %{kept} giờ. Chi phí được ước tính
-        từ số token mỗi lượt quét đã dùng và giá niêm yết của mô hình.
+        Quét ảnh: %{daily} lượt mỗi người học mỗi ngày. Văn bản nhận dạng được lưu cùng tài khoản, mã băm địa chỉ mạng
+        được giữ %{kept} giờ. Chi phí được ước tính từ số token mỗi lượt quét đã dùng và giá niêm yết của mô hình.
+      texts:
+        title: Văn bản đã quét
+        lede: >-
+          Mọi văn bản nhận dạng được ở dạng cuối cùng, mới nhất ở trên. Nếu người học đã sửa, có thể mở phần mô hình đọc
+          được ngay bên dưới. Ảnh không bao giờ được lưu.
+        search: Tìm trong văn bản
+        edited_only: Chỉ bản đã sửa
+        found: "Tìm thấy: %{total}"
+        empty: Không có văn bản nào.
+        by_learner: mọi văn bản của người học này
+        edited: đã sửa
+        recognized: Mô hình đọc được
+        show_all: "Xem toàn bộ, %{chars} ký tự"
+        legibility:
+          clear: rõ
+          partly_blurred: mờ một phần
+          unreadable: không đọc được
+          none: không có chữ
+      terms:
+        title: Từ trong các lượt quét
+        lede: >-
+          Người học quét gì và từ điển không hiểu phần nào trong đó. Ứng viên đã có trong từ điển không bao giờ hiện ở
+          đây; để đếm lại mọi thứ theo từ điển đã được bổ sung, hãy đọc lại mọi văn bản.
+        all_time: Toàn bộ
+        candidates: Ứng viên cho từ điển
+        candidates_hint: >-
+          Chuỗi các chữ đơn lẻ đứng liền nhau trong một vế câu, và những token không có trong từ điển. Một từ hay cụm từ
+          trọn vẹn mà từ điển còn thiếu thường hiện ra như vậy. Sắp xếp theo số lượt quét, sau đó theo số người học.
+        download: Tải TSV
+        words: Từ thường gặp
+        characters: Chữ thường gặp
+        columns:
+          text: Văn bản
+          scans: Lượt quét
+          learners: Người học
+          example: Ví dụ
+          count: Số lần
+        kinds:
+          run: chuỗi
+          unknown: không có trong từ điển
+        reread:
+          button: Đọc lại mọi văn bản
+          never: Chưa lần nào đọc lại toàn bộ văn bản.
+          running: "Đang đọc lại các văn bản, bắt đầu lúc %{at}."
+          finished: "Đã đọc lại mọi văn bản lúc %{at}, số lượt quét: %{count}."
+          interrupted: "Lần đọc lại bắt đầu lúc %{at} chưa xong. Hãy chạy lại."
+          started: Đã bắt đầu đọc lại. Hãy tải lại trang sau một phút.
+          busy: Các văn bản đang được đọc lại.
       ceilings: Giới hạn
       state: Trạng thái
       open: Đang mở

@@ -1,0 +1,32 @@
+- stat = -> (key, value) { tag.span { safe_join([t("admin.reviews.#{key}"), " ", tag.span(number_with_delimiter(value), class: "font-medium text-foreground")]) } }
+
+article.space-y-3.rounded-xl.border.border-border.p-3 class="sm:p-4" id="day-#{day.date.iso8601}"
+  header.flex.flex-wrap.items-baseline.gap-x-3.gap-y-1
+    h2.text-base.font-semibold = l(day.date, format: :long)
+    span.text-sm.text-muted-foreground = t("date.day_names")[day.date.wday]
+    .flex.flex-wrap.gap-x-3.text-xs.text-muted-foreground.tabular-nums class="sm:ms-auto"
+      - unless single
+        = stat.call(:learners, day.learners)
+      = stat.call(:reviews, day.reviews)
+      = stat.call(:cards, day.cards)
+
+  .divide-y.divide-border
+    - day.blocks.each do |block|
+      section.space-y-2.py-3 class="first:pt-0 last:pb-0"
+        - unless single
+          .flex.flex-wrap.items-baseline.gap-x-3.gap-y-1
+            - if block.user
+              = link_to block.user.display_name, admin_reviews_path(filters.merge(user: block.user_id)), class: "min-w-0 truncate text-sm font-medium underline underline-offset-2"
+              = link_to t("admin.account"), admin_user_path(block.user), class: "shrink-0 text-xs text-muted-foreground underline underline-offset-2 hover:text-foreground"
+            - else
+              = link_to review_learner_label(nil), admin_reviews_path(filters.merge(user: Admin::ReviewLog::DELETED)), class: "min-w-0 truncate text-sm font-medium text-muted-foreground underline underline-offset-2"
+        .flex.flex-wrap.gap-x-3.gap-y-1.text-xs.text-muted-foreground.tabular-nums
+          - unless single
+            = stat.call(:reviews, block.reviews)
+            = stat.call(:cards, block.cards)
+          - block.ratings.each do |name, count|
+            span class=("text-destructive" if name == :again && count.positive?)
+              = "#{grades.fetch(name)} "
+              span.font-medium = count
+        - block.by_kind.each do |kind, swipes|
+          = render "admin/reviews/cards", kind:, swipes:

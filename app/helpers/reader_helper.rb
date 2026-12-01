@@ -10,15 +10,19 @@ module ReaderHelper
     6 => "text-amber-600",
     7 => "text-rose-600"
   }.freeze
+  UNREAD_CLASSES = "underline decoration-amber-500 underline-offset-4"
+  WORD_KINDS = %i[word char].freeze
 
-  def reader_token_classes(token, known_ids)
-    return "text-muted-foreground" if token.lexeme.nil?
+  def reader_token_classes(token, known_ids, mark_unread: false)
+    return (mark_unread ? UNREAD_CLASSES : "text-muted-foreground") if token.lexeme.nil?
     return "text-muted-foreground" if known_ids.include?(token.lexeme.id)
 
     [LEVEL_COLORS[reader_level(token.lexeme)] || "text-foreground", "underline decoration-dotted underline-offset-4"].join(
       " "
     )
   end
+
+  def unread_token?(token) = WORD_KINDS.include?(token.kind) && token.lexeme.nil?
 
   def reading_word_counts(lines, known_ids)
     ids = lines.flat_map { |_line, tokens| Array(tokens).filter_map { |token| token.lexeme&.id } }.uniq

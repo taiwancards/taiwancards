@@ -19,7 +19,7 @@ module Scans
     private
 
     def failed
-      {state: "failed", message: I18n.t("scan.failures.#{@scan.failure}"), **Panel.remaining(@scan.user)}
+      {state: "failed", message: I18n.t("scan.failures.#{@scan.failure}"), **Allowance.new(@scan.user).to_h}
     end
 
     def done
@@ -30,7 +30,7 @@ module Scans
         text:,
         changed: (I18n.t("scan.notes.changed", chars: changed_chars) if @scan.changed_chars.any?),
         note: (I18n.t("scan.notes.#{note}") if note),
-        **Panel.remaining(@scan.user)
+        **Allowance.new(@scan.user).to_h
       }
     end
 
