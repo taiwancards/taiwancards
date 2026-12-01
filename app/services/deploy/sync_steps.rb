@@ -371,6 +371,7 @@ module Deploy
           app/services/huayu/bigram_frequency.rb
           app/services/huayu/segmentation_vocabulary.rb
           app/services/huayu/variant_forms.rb
+          app/services/huayu/sentence_word_linker.rb
         ]
       ),
       Step.new(

@@ -19,7 +19,7 @@ module Huayu
     def call
       SentenceWord.delete_all
 
-      word_ids = Lexeme.where(kind: %i[word character collocation]).pluck(:text, :id).to_h
+      word_ids = Lexeme.in_order_of(:kind, %i[character collocation word]).pluck(:text, :id).to_h
       best = Hash.new { |memo, key| memo[key] = [] }
       scanned = 0
 

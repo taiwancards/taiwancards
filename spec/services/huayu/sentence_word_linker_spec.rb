@@ -26,6 +26,17 @@ RSpec.describe Huayu::SentenceWordLinker do
     expect(linked(sentence)).not_to(include("台"))
   end
 
+  it "gives a one-character example to the word, not to the character of the same spelling" do
+    word = Lexeme.create!(kind: :word, text: "是")
+    character = Lexeme.create!(kind: :character, text: "是")
+    sentence = sentence!("我們住的地方是臺北縣。", %w[我們 住 的 地方 是 臺北縣])
+
+    link!
+
+    expect(SentenceWord.where(sentence:, lexeme: word)).to(exist)
+    expect(SentenceWord.where(sentence:, lexeme: character)).not_to(exist)
+  end
+
   it "links one sentence to one entry when it writes the word both ways" do
     beer = Lexeme.create!(kind: :word, text: "台啤")
     sentence = sentence!("先喝台啤再喝臺啤。", %w[先 喝 台啤 再 喝 臺啤])
