@@ -63,6 +63,24 @@ RSpec.describe Deploy::SyncSteps do
     expect(step("phrase_drills").code).to(include(*step("textbook_lexemes").code.grep(/lexeme_importer/)))
   end
 
+  it "gives a newly supplemented character the glosses and readings the earlier steps could not" do
+    ran = []
+    allow(Huayu::CharacterSupplementer).to(receive(:new).and_return(double(drift?: true, call: nil)))
+    allow(Huayu::CharacterEnricher).to(receive(:new).and_return(double(call: nil)))
+    allow(Huayu::GlossOverrideEnricher).to(receive(:new).and_return(double(call: nil)))
+    allow(Huayu::LocaleGlossEnricher).to(receive(:new)) { |locale:| double.tap { |step| allow(step).to(receive(:call) { ran << locale }) } }
+    allow(Huayu::ReadingOverrides).to(receive(:new) { double.tap { |step| allow(step).to(receive(:call) { ran << "readings" }) } })
+
+    expect(described_class::ALWAYS.fetch("characters").call).to(eq(:ran))
+    expect(ran).to(eq([*described_class::GLOSS_LOCALES, "readings"]))
+  end
+
+  it "names every language that has a gloss step" do
+    tasks = described_class::STEPS.map(&:task).grep(/\Ahuayu:enrich_[a-z]{2}\z/) - %w[huayu:enrich_ru]
+
+    expect(tasks).to(match_array(described_class::GLOSS_LOCALES.map { |locale| "huayu:enrich_#{locale}" }))
+  end
+
   it "derives the register mix only when the sources that feed it change" do
     expect(step("register_mix").paths).to(include("content_sources.json"))
   end

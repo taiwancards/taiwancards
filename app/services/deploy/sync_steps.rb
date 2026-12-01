@@ -42,6 +42,8 @@ module Deploy
       DICTIONARY_SOURCES)
       .freeze
 
+    GLOSS_LOCALES = %w[vi de id ja].freeze
+
     STEPS = [
       Step.new(
         name: "textbook",
@@ -512,6 +514,8 @@ module Deploy
         supplementer.call
         Huayu::CharacterEnricher.new.call
         Huayu::GlossOverrideEnricher.new.call
+        GLOSS_LOCALES.each { |locale| Huayu::LocaleGlossEnricher.new(locale:).call }
+        Huayu::ReadingOverrides.new(io: StringIO.new).call
         :ran
       },
       "character_glosses" => -> {
