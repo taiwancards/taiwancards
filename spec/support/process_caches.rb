@@ -6,6 +6,5 @@ RSpec.configure do |config|
     ContentCache.process.clear
     Setting.reset_cache!
     Huayu::TextAnalyzer.reset_vocabulary!
-    MockExam::Bank.reset!
   end
 end

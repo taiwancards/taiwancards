@@ -7,6 +7,7 @@ module Huayu
     def initialize(io: $stdout, curated_paths: CURATED_PATHS)
       @io = io
       @curated = CuratedGlosses.new(paths: curated_paths)
+      @overrides = CuratedGlosses.new(paths: curated_paths - CuratedGlosses::PATHS)
     end
 
     def call
@@ -33,7 +34,7 @@ module Huayu
           entry = by_text[lexeme.text]
           fresh = {"en" => entry.en.presence, "ru" => entry.ru.presence}
             .compact
-            .except(*@curated.owned(lexeme.text))
+            .except(*(lexeme.page_side? ? @overrides : @curated).owned(lexeme.text))
           meanings = lexeme.meanings.merge(fresh)
           next if meanings == lexeme.meanings
 

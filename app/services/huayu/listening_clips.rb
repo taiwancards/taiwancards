@@ -5,12 +5,10 @@ module Huayu
     DATA = JsonData.new("listening/manifest.json", root: :media, watch: true)
     EXCLUDED = JsonData.new("huayu/listening_excluded.json", default: [])
 
-    Row = Data.define(:text, :level, :clip, :en, :ru, :vi, :de, :ind, :ja, :emoji, :emoji_word, :emoji_category) do
+    Row = Data.define(:text, :level, :clip, :en, :ru, :vi, :de, :ind, :ja) do
       def translations = Locales::STORED.to_h { |key| [key, public_send(key)] }
 
       def translation(locale) = Locales.sentence(translations, locale)
-
-      def emoji? = emoji.present?
     end
 
     class << self
@@ -30,14 +28,6 @@ module Huayu
       def by_clip(clip)
         rows = payload
         (@by_clip ||= rows.index_by(&:clip))[clip]
-      end
-
-      def pool(max_level:)
-        payload.select { |row| row.level <= max_level }
-      end
-
-      def with_emoji(max_level:)
-        pool(max_level:).select(&:emoji?)
       end
 
       def available? = payload.any?
@@ -102,10 +92,7 @@ module Huayu
             vi: row["vi"],
             de: row["de"],
             ind: row["ind"],
-            ja: row["ja"],
-            emoji: row["emoji"],
-            emoji_word: row["emoji_word"],
-            emoji_category: row["emoji_category"]
+            ja: row["ja"]
           )
         end
       end

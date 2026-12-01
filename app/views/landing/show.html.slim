@@ -47,6 +47,37 @@ main.pb-16
                       span.size-2.rounded-full class=(dot < filled ? "bg-brand" : "bg-border")
             p.mt-5.text-center.text-xs.leading-relaxed.text-muted-foreground = t("landing.hero.specimen.caption")
 
+  section#start.border-b.border-border class="bg-muted/40" aria-labelledby="start-heading"
+    .mx-auto.w-full.max-w-5xl.px-4.py-14 class="md:py-16"
+      h2#start-heading.text-3xl.font-bold.tracking-tight = t("landing.start.heading")
+      p.mt-3.max-w-2xl.text-muted-foreground = t("landing.start.lede")
+      .mt-8.grid.gap-3 class="md:grid-cols-3 lg:grid-cols-[1.55fr_1fr]"
+        article.flex.flex-col.rounded-2xl.border.border-border.bg-card.p-6.shadow-sm class="md:col-span-3 md:p-8 lg:col-span-1 lg:row-span-3"
+          h3.text-2xl.font-bold.tracking-tight
+            = link_to course_path, class: "group inline-flex min-h-11 items-center gap-2 hover:text-brand md:min-h-0" do
+              = t("nav.course")
+              span.text-lg.text-muted-foreground.transition-colors class="group-hover:text-brand" aria-hidden="true" →
+          p.mt-3.max-w-xl.text-base.leading-relaxed class="text-foreground/80" = t("landing.start.course", count: @starts.count(:course))
+          - if (lesson = @starts.first_named_lesson)
+            .mt-auto.pt-6
+              .border-t.border-border.pt-4 data-controller="name-hook"
+                label.block.text-sm.text-muted-foreground for="start-name" = t("landing.start.hook.question")
+                .mt-2.flex.flex-col.gap-2 class="sm:flex-row sm:items-center sm:gap-3"
+                  input#start-name.h-11.w-full.rounded-lg.border.border-border.bg-background.px-3.text-sm[
+                    type="text" maxlength="40" autocomplete="given-name" enterkeyhint="go" spellcheck="false"
+                    placeholder=t("landing.start.hook.placeholder") class="sm:h-9 sm:w-52"
+                    data-name-hook-target="name" data-action="input->name-hook#update keydown.enter->name-hook#open" ]
+                  = link_to t("landing.start.hook.open"), course_lesson_path(lesson),
+                    class: "inline-flex min-h-11 items-center gap-1.5 self-start text-sm font-medium text-brand underline-offset-4 hover:underline sm:min-h-9",
+                    data: {name_hook_target: "link", action: "click->name-hook#update"}
+                p.mt-2.text-xs.text-muted-foreground = t("landing.start.hook.note")
+        - {exams: exams_path, graded: graded_path, grammar: grammar_path}.each do |key, path|
+          = link_to path, class: "group flex flex-col rounded-2xl border border-border bg-card p-5 transition-colors hover:border-brand/40" do
+            span.flex.items-baseline.justify-between.gap-3
+              span.font-semibold.leading-snug = t("nav.#{key}")
+              span.text-muted-foreground.transition-colors class="group-hover:text-brand" aria-hidden="true" →
+            span.mt-1.text-sm.leading-relaxed.text-muted-foreground = t("landing.start.#{key}", count: @starts.count(key))
+
   section.border-b.border-border
     .mx-auto.w-full.max-w-5xl.px-4.py-16 class="md:py-20"
       .grid.gap-6 class="md:grid-cols-2"

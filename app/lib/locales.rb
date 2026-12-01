@@ -50,6 +50,10 @@ module Locales
     source[key(locale)].presence || fallback(source[DEFAULT], locale)
   end
 
+  def picked(source, locale = I18n.locale)
+    source.to_h[key(locale)].present? ? key(locale) : DEFAULT
+  end
+
   def sentence(source, locale = I18n.locale)
     return pick(source, locale) unless OWN_SENTENCES_ONLY.include?(locale.to_s)
 
@@ -112,7 +116,7 @@ module Locales
 
   BARE = %r{\A/(?:up|auth|audio|manifest|\.well-known|configurations|assets|rails|locale|time_zone|sitemap|sitemaps|
     textbook/audio|listening/clips|word_clips|export|tones/refill|n|l|u|hit|unsubscribe|reminders/run|newsletter_images|letter_opener|
-    characters/[^/]+/strokes|scans|
+    characters/[^/]+/strokes|scans|course/countries|changelog/(?:news|seen)|
     pronunciation/(?:health|grade|thresholds|templates))(?:/|\.|\z|\?)}x
 
   def prefixable?(path)

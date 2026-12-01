@@ -3,11 +3,12 @@
 class PageView < ApplicationRecord
   PATH_LIMIT = 200
   SITE = "site:"
+  ENTRY = "/login"
   SEARCH_ENGINES = %w[google bing duckduckgo yandex yahoo baidu naver ecosia qwant].freeze
   MOBILE = /Mobi|iPhone|Android.+Mobile/i
   TABLET = /iPad|Tablet|Android(?!.*Mobile)/i
 
-  def self.count!(path:, referrer:, host:, user_agent:, country:, locale:, day: Date.current)
+  def self.count!(path:, referrer:, host:, user_agent:, country:, locale:, signed_in: false, via: "", day: Date.current)
     upsert_all(
       [
         {
@@ -17,6 +18,8 @@ class PageView < ApplicationRecord
           source: source_of(referrer, host),
           device: device_of(user_agent),
           country: country.to_s.upcase.first(2),
+          signed_in: signed_in == true,
+          via: path == ENTRY ? via.to_s.first(PATH_LIMIT) : "",
           views: 1
         }
       ],
@@ -35,6 +38,23 @@ class PageView < ApplicationRecord
     engine ? "search:#{engine}" : referring.first(100)
   rescue URI::InvalidURIError
     "direct"
+  end
+
+  def self.entry_from(referrer, host)
+    return "" unless source_of(referrer, host) == "internal"
+
+    path = URI(referrer.to_s).path.to_s
+    return "" unless route?(path)
+
+    Locales.strip(path).then { |entry| entry == ENTRY ? "" : entry }
+  end
+
+  def self.route?(path)
+    return false unless path.start_with?("/") && !path.start_with?("//") && path.length <= PATH_LIMIT
+
+    Rails.application.routes.recognize_path(path).present?
+  rescue ActionController::RoutingError
+    false
   end
 
   def self.ours?(referring, host)

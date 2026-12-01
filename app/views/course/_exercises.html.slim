@@ -3,7 +3,8 @@
 - heading = local_assigns.fetch(:heading, t("course.exercises"))
 - explainer = local_assigns[:explainer]
 - score_form = local_assigns[:score_form]
-- option_classes = "w-full rounded-lg border border-border px-3 py-2 text-left text-sm transition-colors hover:bg-muted"
+- option_classes = "min-h-11 w-full rounded-lg border border-border px-3 py-2 text-left text-sm transition-colors hover:bg-muted md:min-h-0"
+- tile_classes = "min-h-11 min-w-11 rounded-lg border border-border px-3 py-1.5 hover:bg-muted md:min-h-0 md:min-w-0"
 
 - replies = exercises.any? { |exercise| exercise.kind == "reply" }
 
@@ -20,6 +21,7 @@ section.space-y-3 data-controller="course-quiz layers" data-course-quiz-total-va
       li.space-y-3.rounded-xl.border.border-border.bg-card.p-4[
         data-controller="course-task" data-course-task-kind-value=exercise.kind
         data-course-task-answer-value=exercise.answer.to_i
+        data-course-task-chunks-value=(exercise.chunks.to_json if exercise.kind == "order")
         data-course-task-right-label-value=t("course.right")
         data-course-task-wrong-label-value=t("course.wrong")
         data-action="course-task:done->course-quiz#record" ]
@@ -27,24 +29,23 @@ section.space-y-3 data-controller="course-quiz layers" data-course-quiz-total-va
           span.shrink-0.text-xs.tabular-nums.text-muted-foreground = "#{index + 1}."
           .min-w-0.flex-1.space-y-1
             - if exercise.zh.present?
-              p.break-words.text-xl.font-semibold lang="zh-TW" = exercise.zh
+              p.break-words.text-xl.font-semibold lang="zh-TW" = persona_text(exercise.zh, Huayu::CoursePersona::MANDARIN)
             - if exercise.prompt(I18n.locale).present? && exercise.kind != "meaning"
-              p.text-base.leading-relaxed = exercise.prompt(I18n.locale)
+              p.text-base.leading-relaxed = persona_text(exercise.prompt(I18n.locale), exercise.prompt_in(I18n.locale))
             p.text-xs.text-muted-foreground = t("course.tasks.#{exercise.kind}")
 
         - if exercise.kind == "order"
           .flex.min-h-11.flex-wrap.gap-2.rounded-lg.border.border-dashed.border-border.p-2 data-course-task-target="tray"
           .flex.flex-wrap.gap-2
+            - tiles = exercise.tiles
             - exercise.order.each do |slot|
-              button.rounded-lg.border.border-border.px-3.py-1.5.text-base.font-medium[
-                type="button" lang="zh-TW" data-course-task-target="chunk" data-slot=slot
-                data-action="course-task#place" class="hover:bg-muted" ]
-                = exercise.chunks[slot]
+              button.text-base.font-medium[
+                class=tile_classes type="button" lang="zh-TW" data-course-task-target="chunk" data-slot=slot
+                data-action="course-task#place" ]
+                = tiles[slot]
           .flex.gap-2
-            button.rounded-lg.border.border-border.px-3.py-1.5.text-xs[
-              type="button" data-action="course-task#check" class="hover:bg-muted" ] = t("course.check")
-            button.rounded-lg.border.border-border.px-3.py-1.5.text-xs[
-              type="button" data-action="course-task#reset" class="hover:bg-muted" ] = t("course.again")
+            button.text-xs class=tile_classes type="button" data-action="course-task#check" = t("course.check")
+            button.text-xs class=tile_classes type="button" data-action="course-task#reset" = t("course.again")
         - elsif exercise.kind == "pair"
           .grid.gap-2 class="sm:grid-cols-2"
             .space-y-2
@@ -56,15 +57,23 @@ section.space-y-3 data-controller="course-quiz layers" data-course-quiz-total-va
                 button class=option_classes type="button" data-course-task-target="right" data-slot=slot data-action="course-task#pickRight"
                   = exercise.option_text(exercise.pairs[slot], I18n.locale)
         - else
-          - option_lang = exercise.kind == "meaning" ? I18n.locale.to_s : "zh-TW"
+          - meaning = exercise.kind == "meaning"
+          - option_lang = meaning ? I18n.locale.to_s : "zh-TW"
           - if exercise.kind == "reply"
             = render("shared/aloud_gate", action: "course-task#reveal")
           .space-y-2 class=("aloud-options" if exercise.kind == "reply")
             - exercise.options.each_with_index do |option, slot|
               button class=option_classes type="button" data-course-task-target="option" data-slot=slot data-action="course-task#choose"
-                span lang=option_lang = exercise.option_text(option, I18n.locale)
+                span lang=option_lang
+                  - if meaning
+                    = exercise.option_text(option, I18n.locale)
+                  - else
+                    = persona_text(exercise.option_text(option, I18n.locale), Huayu::CoursePersona::MANDARIN, interactive: false)
 
         p.text-sm data-course-task-target="feedback"
+        - if exercise.kind == "order"
+          p.break-words.text-xl.font-semibold.text-emerald-600 lang="zh-TW" data-course-task-target="solution" hidden=true
+            = exercise.chunks.join
         - if (note = explainer&.call(exercise, I18n.locale))
           = render("course/task_note", note:)
 

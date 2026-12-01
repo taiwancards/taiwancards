@@ -17,15 +17,23 @@ RSpec.describe Learn::NextStep do
     )
   end
 
-  it "starts a beginner on the first-steps track" do
-    expect(step_for("goal" => "guided", "start_level" => "zero"))
-      .to(have_attributes(kind: "starter", subject: Huayu::StarterTrack.lessons.first.slug))
-  end
-
-  it "falls back to the sounds when no track is loaded" do
-    allow(Huayu::StarterTrack).to(receive(:available?).and_return(false))
+  it "never puts a pre-course lesson ahead of anything, in any goal" do
+    %w[guided tocfl classes].each do |goal|
+      expect(step_for("goal" => goal, "start_level" => "zero").kind).not_to(eq("starter"))
+    end
 
     expect(step_for("goal" => "guided", "start_level" => "zero").kind).to(eq("zhuyin"))
+  end
+
+  it "offers course lesson 1 straight after the last pre-course lesson, not the sounds again" do
+    use_starter_fixture
+    user = create(:user, prefs: {"goal" => "guided", "start_level" => "zero"})
+    finish_starter(user)
+    allow_any_instance_of(Study::DailyLoad).to(receive(:reached?).and_return(false))
+
+    expect(described_class.new(user).call).to(
+      have_attributes(kind: "lesson", subject: Huayu::CourseLessons.lessons.first.slug)
+    )
   end
 
   it "sends anyone with due cards to review before anything new" do
@@ -43,6 +51,36 @@ RSpec.describe Learn::NextStep do
     step = described_class.new(user).call
 
     expect(step).to(have_attributes(kind: "grammar", subject: 3))
+  end
+
+  it "offers a B1 exam candidate the B1 grammar although the course ends at A2" do
+    user = create(:user, prefs: {"goal" => "tocfl", "level" => "5"})
+    StudyPlan.create!(user:, target_level: "B1", target_date: 60.days.from_now.to_date)
+    allow_any_instance_of(Study::DailyLoad).to(receive(:reached?).and_return(true))
+
+    expect(described_class.new(user).call).to(have_attributes(kind: "grammar", subject: 5))
+  end
+
+  it "sends a guided learner to the next course lesson up to A2" do
+    allow_any_instance_of(Study::DailyLoad).to(receive(:reached?).and_return(true))
+
+    step = step_for("goal" => "guided", "level" => "4", "start_level" => "experienced")
+
+    expect(step).to(have_attributes(kind: "lesson", subject: Huayu::CourseLessons.lessons.first.slug))
+  end
+
+  it "sends a guided learner above A2 to graded reading instead of the course" do
+    allow_any_instance_of(Study::DailyLoad).to(receive(:reached?).and_return(true))
+
+    expect(step_for("goal" => "guided", "level" => "5", "start_level" => "experienced").kind).to(eq("graded"))
+  end
+
+  it "does not count the starter track or a TOCFL paper as a course lesson done today" do
+    user = create(:user, prefs: {"goal" => "guided", "level" => "3", "start_level" => "experienced"})
+    CourseCompletion.record(user:, slug: "tocfl:novice-reading-1", score: 1, total: 2)
+    allow_any_instance_of(Study::DailyLoad).to(receive(:reached?).and_return(false))
+
+    expect(described_class.new(user).call.kind).to(eq("lesson"))
   end
 
   it "recycles a class-goer's own deck when nothing is due or new" do

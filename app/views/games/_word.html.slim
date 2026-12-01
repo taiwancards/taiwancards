@@ -1,6 +1,6 @@
 - lexeme = local_assigns.fetch(:lexeme)
-- note = Locales.pick(lexeme.data["note"])
+- note = lexeme.page_note
 
-= render(layout: "shared/word_tile", locals: {lexeme:, tier: lexeme.data.dig("game", "tier"), meaning_class: "text-[12px]"}) do
+= render(layout: "shared/word_tile", locals: {lexeme:, tier: lexeme.data.dig("game", "tier"), meaning_class: "text-[12px]", page: true}) do
   - if note.present?
     p.leading-snug.text-muted-foreground class="text-[11px]" = note

@@ -17,6 +17,7 @@
       - if @lesson.supplementary?
         span.ml-2.rounded-full.border.border-border.px-2.py-0.5.text-xs.text-muted-foreground
           = t("grammar.supplementary")
+    = render("shared/course_taught", lesson: @taught_in)
 
   - point = grammar_syllabus(@lesson)
   - source = Huayu::TbclGrammar.source

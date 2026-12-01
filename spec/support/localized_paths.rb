@@ -2,7 +2,7 @@
 
 module LocalizedPaths
   MACHINE = %r{\A/(?:up|auth|audio|manifest|\.well-known|configurations|assets|rails|s/|locale|time_zone|zhuyin|
-    sitemap|sitemaps|scans|
+    sitemap|sitemaps|scans|course/countries|changelog/(?:news|seen)|
     textbook/audio|listening/clips|word_clips|export|tones/refill|n|l|u|hit|unsubscribe|reminders/run|newsletter_images|
     pronunciation/(?:health|grade|thresholds|templates))(?:/|\.|\z|\?)}x
 

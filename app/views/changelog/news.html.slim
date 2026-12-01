@@ -1,0 +1,3 @@
+= turbo_frame_tag("changelog") do
+  - if @releases.any?
+    = render("changelog/dialog", releases: @releases)

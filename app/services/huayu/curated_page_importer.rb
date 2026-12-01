@@ -10,7 +10,7 @@ module Huayu
     MIN_PRUNE_RATIO = 0.9
 
     Result = Data.define(:imported, :skipped, :dropped)
-    PAGE_KEYS = %w[note tag domain placements].freeze
+    PAGE_KEYS = (%w[note tag domain placements] + [Lexeme::PAGE_KEY]).freeze
 
     def initialize(path: self.class::PATH)
       @path = Pathname(path)
@@ -55,7 +55,7 @@ module Huayu
       lexemes.each do |lexeme|
         next if pages.owned(lexeme.text).any?
 
-        lexeme.update!(data: lexeme.data.except(*PAGE_KEYS))
+        lexeme.update!(data: lexeme.data.except(*PAGE_KEYS), sources: lexeme.sources - [self.class::SOURCE])
       end
     end
 
@@ -69,14 +69,17 @@ module Huayu
     end
 
     def import(entry, index)
-      guarded = guarded?(entry["text"])
+      existing = @upserter.find_word(entry["text"])
+      guarded = guarded?(existing)
+      homonym = guarded ? existing.page_side? : homonym?(entry, existing)
+      owns = !guarded && !homonym
       lexeme = @upserter.word(
         entry["text"],
-        readings: guarded ? {} : readings(entry),
-        meanings: guarded ? {} : meanings(entry),
+        readings: owns ? readings(entry) : {},
+        meanings: owns ? meanings(entry) : {},
         source: self.class::SOURCE
       )
-      lexeme.data = merged_data(lexeme, entry, guarded)
+      lexeme.data = merged_data(lexeme, entry, guarded, homonym)
       lexeme.save! if lexeme.changed?
 
       @upserter.link_characters(lexeme)
@@ -88,19 +91,46 @@ module Huayu
 
     def meanings(entry) = Locales::STORED.to_h { |key| [key, entry[key]] }
 
-    def guarded?(text)
-      existing = Lexeme.where(kind: Lexeme::DICTIONARY_KINDS, text:).order(:kind).first
-      existing.present? && existing.data["placements"].present?
+    def homonym?(entry, existing)
+      return entry["homonym"] if [true, false].include?(entry["homonym"])
+
+      existing.present? && existing.dictionary_word?
     end
 
-    def merged_data(lexeme, entry, guarded)
+    def guarded?(existing) = existing.present? && existing.data["placements"].present?
+
+    def page_side(entry)
+      {
+        "source" => self.class::SOURCE,
+        "meanings" => meanings(entry).compact_blank,
+        "readings" => readings(entry).compact_blank
+      }
+    end
+
+    def split(data, entry, metadata)
+      data
+        .merge(metadata.except(*Lexeme::PAGE_DESCRIPTIONS))
+        .merge(Lexeme::PAGE_KEY => page_side(entry).merge(metadata.slice(*Lexeme::PAGE_DESCRIPTIONS)).compact)
+    end
+
+    def merged_data(lexeme, entry, guarded, homonym)
       data = lexeme.data.merge(payload(entry))
-      refresh_examples(data, entry, guarded)
-      shared_metadata(entry).each do |key, value|
-        data[key] = guarded && data[key].present? ? completed(data[key], value) : value
+      unless homonym
+        data = described(data, entry, guarded)
+        return (guarded ? data : data.except(Lexeme::PAGE_KEY)).compact
       end
 
-      data.compact
+      side = guarded ? data.fetch(Lexeme::PAGE_KEY, {}).dup : page_side(entry)
+      data.merge(Lexeme::PAGE_KEY => described(side, entry, guarded).compact).compact
+    end
+
+    def described(target, entry, guarded)
+      refresh_examples(target, entry, guarded)
+      shared_metadata(entry).each do |key, value|
+        target[key] = guarded && target[key].present? ? completed(target[key], value) : value
+      end
+
+      target
     end
 
     def completed(stored, fresh)

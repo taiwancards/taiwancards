@@ -2,7 +2,9 @@
 
 module Huayu
   class StrokeData
-    PATH = AppData.path("dictionaries/makemeahanzi/graphics.txt")
+    PATH = AppData.path(StrokeBuild::TARGET)
+    ATTRIBUTION = "教育部 國字標準字體筆順學習網"
+    SOURCE_URL = "https://stroke-order.learningweb.moe.edu.tw/"
 
     class << self
       def raw(char)
@@ -10,6 +12,11 @@ module Huayu
         return nil if offset.nil?
 
         IO.read(PATH, length, offset).force_encoding(Encoding::UTF_8)
+      end
+
+      def count(char)
+        line = raw(char)
+        line && JSON.parse(line).fetch("strokes").size
       end
 
       def available?
@@ -20,8 +27,13 @@ module Huayu
         index.key?(char)
       end
 
+      def version
+        @version ||= PATH.exist? ? Digest::SHA256.file(PATH).hexdigest.first(8) : "0"
+      end
+
       def reset!
         @index = nil
+        @version = nil
       end
 
       private

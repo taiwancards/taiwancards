@@ -39,6 +39,10 @@ class Lexeme < ApplicationRecord
   )
 
   DICTIONARY_KINDS = %i[word collocation].freeze
+  DICTIONARY_SOURCES = %w[TBCL TOCFL Textbook].freeze
+  PAGE_SOURCES = ["Taiwan everyday", "Taiwan medicine", "Taiwan games", "Taiwan places"].freeze
+  PAGE_KEY = "page"
+  PAGE_DESCRIPTIONS = %w[taiwan_only register origin note tier facets china hokkien examples abbr full capital].freeze
   PUBLIC_ID_KINDS = %i[sentence].freeze
   PUBLIC_ID_FORMAT = /\A[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\z/i
 
@@ -73,7 +77,28 @@ class Lexeme < ApplicationRecord
   )
   scope :unrestricted, -> { where(restricted: false) }
 
-  MATCHING_SQL = (["lexemes.text"] + Locales::STORED.map { |key| "lexemes.meanings ->> '#{key}'" })
+  def self.page_value_sql(key)
+    "(CASE WHEN jsonb_exists(lexemes.data, '#{PAGE_KEY}') THEN lexemes.data -> '#{PAGE_KEY}' ->> '#{key}' " \
+      "ELSE lexemes.data ->> '#{key}' END)"
+  end
+
+  PAGE_ORIGIN_SQL = page_value_sql("origin").freeze
+  PAGE_TIER_SQL = page_value_sql("tier").freeze
+
+  scope :with_page_side, -> { where("jsonb_exists(lexemes.data, :key)", key: PAGE_KEY) }
+  scope(
+    :page_headlines,
+    -> {
+      where(kind: DICTIONARY_KINDS)
+        .where
+        .not("jsonb_exists(lexemes.data, :key)", key: PAGE_KEY)
+        .where("jsonb_exists_any(lexemes.sources, array[:pages])", pages: PAGE_SOURCES)
+    }
+  )
+
+  MATCHING_SQL = (["lexemes.text"] +
+    Locales::STORED.map { |key| "lexemes.meanings ->> '#{key}'" } +
+    Locales::STORED.map { |key| "lexemes.data -> '#{PAGE_KEY}' -> 'meanings' ->> '#{key}'" })
     .map { |column| "#{column} ILIKE :q" }
     .join(" OR ")
     .freeze
@@ -178,10 +203,54 @@ class Lexeme < ApplicationRecord
     self.search_text = Huayu::ReadingForms.search_bag(
       text: text,
       readings: reading_set,
-      meanings: meanings.values,
+      meanings: meanings.values + (page_side? ? page_meanings.values : []),
       hokkien: data["hokkien"]
     )
   end
+
+  def dictionary_kind? = DICTIONARY_KINDS.include?(kind&.to_sym)
+
+  def dictionary_word?
+    return false unless dictionary_kind?
+    return true if sources.any? { |tag| tag.start_with?(*DICTIONARY_SOURCES) }
+
+    persisted? && (senses.loaded? ? senses.any? : senses.exists?)
+  end
+
+  def page_side? = data[PAGE_KEY].is_a?(Hash)
+
+  def page_headline? = dictionary_kind? && !page_side? && sources.intersect?(PAGE_SOURCES)
+
+  def page_source = (data[PAGE_KEY]["source"] if page_side?)
+
+  def page_meanings = page_side? ? data[PAGE_KEY].fetch("meanings", {}) : meanings
+
+  def page_gloss?(key, value)
+    return false unless page_side? && value.to_s.strip.present?
+
+    data[PAGE_KEY].fetch("meanings", {})[key.to_s].to_s.strip == value.to_s.strip
+  end
+
+  def self.page_gloss_sql(key)
+    "(lexemes.data -> '#{PAGE_KEY}' -> 'meanings' ->> #{connection.quote(key.to_s)})"
+  end
+
+  def page_meaning(locale = I18n.locale)
+    value = Locales.pick(page_meanings, locale).presence || page_meanings.values.find(&:present?)
+    value.is_a?(Array) ? value.join("; ") : value
+  end
+
+  def page_readings = page_side? ? data[PAGE_KEY].fetch("readings", {}) : readings
+
+  def page_value(key) = page_side? ? data[PAGE_KEY][key.to_s] : data[key.to_s]
+
+  def page_note(locale = I18n.locale) = Locales.pick(page_value("note"), locale)
+
+  def page_taiwan_only? = page_value("taiwan_only") == true
+
+  def page_register = page_value("register")
+
+  def page_origin = page_value("origin")
 
   def reading(system = nil)
     return readings if system.nil?

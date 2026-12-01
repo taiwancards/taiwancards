@@ -344,7 +344,6 @@ en:
       writing: "Writing"
       practice-typing: "Typing"
       cangjie: "Cangjie"
-      mock: "Mock"
       everyday: "Daily"
       phrases: "Phrases"
       notices: "Paperwork"
@@ -356,7 +355,6 @@ en:
       profile: "Profile"
       progress: "Progress"
       settings-edit: "Settings"
-    mock: TOCFL simulator
     more: More
     radicals: Radicals
     today: Today
@@ -459,7 +457,7 @@ en:
       taiwan: Everyday vocabulary, the phrases people say, the Taipei metro and the calendar.
       settings: Your profile, statistics, display preferences and the help pages.
     item_lede:
-      course: 'Sixty lessons from "hello" to B1 — dialogue, words, grammar, exercises.'
+      course: 'One story from "hello" to A2: dialogues, how people really say it, words, grammar, exercises.'
       path: "Your roadmap: what to work through in order, and which step you are on."
       desk: "The day's screen — how much is due, how much is new, and one button to the right place."
       desks: "Your own decks from a text, a file, a song or a lesson, with groups and share links."
@@ -497,7 +495,6 @@ en:
       writing: "Write a character from memory with no prompt; the result feeds the writing facet."
       practice-typing: "The Taiwanese zhuyin layout, until typing becomes muscle memory."
       cangjie: "Cangjie input: break a character into components and type its code."
-      mock: "A mock TOCFL — plain, picture and audio formats, reproducible from a seed."
       everyday: "Vocabulary by scene: food, drinks, transport, paperwork, weather, slang."
       phrases: "186 patterns across 17 scenes, including the half you only need to understand."
       notices: "Medicine bags, payslips, bills, leases, contact books and building notices, read field by field."
@@ -556,10 +553,11 @@ en:
   course:
     why_grammar: Grammar
     title: Course
-    lede: "A lesson-by-lesson path from your first hello to TOCFL Band B. Every lesson has a text from real life in Taipei and New Taipei, the words behind it, the grammar it runs on, a note on what people say on the street versus what the exam wants, and drills that grade themselves."
+    lede: "A lesson-by-lesson story of your first months in Taiwan, from the first hello to TOCFL A2. Every lesson has a dialogue from everyday life, a note on how people really say it, the words and grammar behind it, and drills that grade themselves."
     empty: The course has not been loaded yet.
     resume: Continue where you left off
     lesson_number: "Lesson %{number}"
+    taught_in: "In the course: lesson %{number}"
     dialogue: Dialogue
     passage: Text
     vocabulary: Words
@@ -568,7 +566,7 @@ en:
     in_word_html: "in %{word}"
     sound_family: "Same sound part:"
     grammar: Grammar
-    usage: Street and exam
+    usage: "How people really say it"
     culture: About Taiwan
     exercises: Practice
     make_deck: Make a deck
@@ -610,8 +608,8 @@ en:
     level_exam_hint: "%{count} tasks over the whole level"
     exam_lede: "%{count} mixed tasks drawn from all %{lessons} lessons of this level — words, fill-in-the-blank, word order and matching."
     exam_tasks: Test
-    exam_disclaimer: This is a check on the course material, not a TOCFL paper. For a simulation of the real exam format see
-    exam_disclaimer_link: the TOCFL simulator
+    exam_disclaimer: "This is a check on the course material, not a TOCFL paper. To practice in the real exam format, sit an official paper in"
+    exam_disclaimer_link: "the TOCFL exam hall"
     registers:
       spoken: spoken only
       written: written only
@@ -624,10 +622,42 @@ en:
       street: What would you actually hear?
       order: Put the sentence in order
       pair: Match the pairs
+      situation: "What would you say?"
+    cast:
+      heading: "Who's in this lesson"
+    persona:
+      heading: "Write yourself into the textbook"
+      lede: "Your name, country and age go into the dialogues: the hero of the story is you."
+      open: "Write yourself in"
+      edit: "Change"
+      name: "Name"
+      country: "Country"
+      no_country: "Not chosen"
+      age: "Age"
+      save: "Save"
+      clear: "Clear"
+      close: "Close"
+      privacy: "Only for the textbook dialogues. It stays in your browser: it never reaches us and is shared with no one."
+      name_hint_html: "A Taiwanese name in characters works best. If you don't have one yet, pick one %{link}."
+      name_tool: "with our name tool"
+      reading: "Reading"
+      reading_hint: "We suggest a reading. Where a character has more than one, pick the right one."
+      groups:
+        top: "Most common"
+        asia: "Asia"
+        europe: "Europe"
+        world: "Rest of the world"
+      fallback:
+        name: "Xiaohua"
+    tiers:
+      list: "Words of the level"
+      life: "For life in Taiwan"
+      later: "For later"
+      later_hint: "No need to learn these now: they come back at a higher level."
 
   exams:
     title: "TOCFL exam hall"
-    lede: "The official TOCFL mock papers, sat the way the real test runs: practice at your own pace, or take a paper under exam conditions with the official audio, order and timing. Everything happens on your device and is marked against the official key."
+    lede: "The official TOCFL mock papers, complete and unchanged: the same questions, recordings, time limits and score tables the TOCFL committee publishes. Practice at your own pace, or sit a paper in exam mode. Everything runs on your device and is marked against the official key. In Taiwan the test is now also given in a computer-adaptive form, which picks fewer questions to match your answers and does not let you go back."
     credit: "The papers are official TOCFL mock tests © 國家華語測驗推動工作委員會 (Steering Committee for the Test of Proficiency – Huayu), offered here free for study."
     empty: "No paper is ready yet. They are being prepared one by one."
     band: "Band %{band}"
@@ -652,11 +682,11 @@ en:
     plays_many: "heard %{count} times"
     setup_title: "How do you want to sit it?"
     practice_hint: "Move freely between questions, replay the audio as often as you like and check any answer as you go."
-    exam_hint_listening: "As on the day: the recording runs by itself in the official order, with the official number of plays and pauses. No pausing, skipping or replaying, but you can still mark answers while it moves on."
-    exam_hint_reading: "As on the day: the whole paper under a %{minutes}-minute countdown. Move around the paper freely; it is handed in automatically when time runs out."
-    exam_hint_reading_untimed: "As on the day: the whole paper at once. This paper does not state its time, so there is no countdown; hand it in when you are done."
-    adaptive_label: "Ten-second rule (exam mode only)"
-    adaptive_hint: "The computer-based test taken in Taiwan gives you ten seconds after each recording and never lets you go back. This switch copies that timing only: the questions are still this paper's, and the score stays on this paper's scale."
+    exam_hint_listening: "The official recording runs by itself in the official order, with the official number of plays and pauses. No pausing, skipping or replaying, but you can still mark answers while it moves on."
+    exam_hint_reading: "The whole paper under its official %{minutes}-minute countdown. Move around the paper freely; it is handed in automatically when time runs out."
+    exam_time_missing: "Exam mode is not available for this paper: its time limit is missing from our copy. Practice works as usual."
+    adaptive_label: "No going back (exam mode only)"
+    adaptive_hint: "The computer-based test taken in Taiwan never lets you return to a question. With this switch each question closes when the pause after its recording ends, timed as on this paper, and you cannot go back to it. The questions are still this paper's, and the score stays on this paper's scale."
     start: "Start"
     start_hint: "In exam mode the audio starts as soon as you tap."
     resume: "Resume"
@@ -668,7 +698,7 @@ en:
     player:
       practice: "Practice"
       exam: "Exam"
-      adaptive: "Exam · ten-second rule"
+      adaptive: "Exam · no going back"
       part: "Part %{n}"
       question: "Question %{n}"
       questions_range: "Questions %{from}–%{to}"
@@ -693,7 +723,11 @@ en:
       finish_yes: "Hand in"
       finish_no: "Keep going"
       answered: "%{count}/%{total} answered"
-      audio_error: "A recording could not be played; the paper moves on."
+      audio_loading: "Loading the recording…"
+      audio_paused: "The recording was paused. Continue to hear the rest from where it stopped."
+      audio_failed: "The recording could not be loaded, so the exam has stopped here. Nothing has been handed in. Check your connection and try again."
+      audio_continue: "Continue"
+      audio_retry: "Try again"
       resume_note: "Unfinished attempt on this device (%{mode}): %{count} of %{total} answered."
       result_title: "Your result"
       raw: "%{score} of %{total} answers correct"
@@ -712,12 +746,17 @@ en:
       again: "Take it again"
       all_papers: "All papers"
       saved: "Saved to your account. Your best: %{best}/%{total}."
-      save_failed: "The result could not be saved to your account; it is kept on this device."
+      save_failed: "The result has not reached your account yet. It is kept on this device and will be sent as soon as the connection returns."
+      save_retry: "Try again"
+      saved_later: "An earlier result of this paper has now been saved to your account. Your best: %{best}/%{total}."
+      outbox_saved: "Results kept on this device have now been saved to your account."
+      outbox_waiting: "Some results have not reached your account yet. They are kept on this device and will be sent as soon as the connection returns."
+      save_rejected: "Your account could not accept a result kept on this device, because the paper is no longer available in this form. It stays in the history on this device."
       device_note: "This result is kept on this device. Sign in to keep your best scores in your account."
       history: "On this device"
       level_n: "Level %{n}"
       novice_n: "Novice %{n}"
-      level_source: "Pass marks from the TOCFL brochure published by the board; the mock-test tables do not print them."
+      level_source: "Pass marks from the official TOCFL website; the mock-test tables do not print them."
     paper_link: "Open the original paper (PDF)"
 
   common:
@@ -729,7 +768,6 @@ en:
     someone: Someone
   desk:
     next_step:
-      starter: "Right now: a first-steps lesson"
       zhuyin: "Right now: get the hang of the zhuyin sounds"
       drill: "Right now: practice recognizing the sounds"
       typing: "Right now: typing in zhuyin"
@@ -765,11 +803,9 @@ en:
       set_plan: Set level and date
       readiness: "%{level} vocabulary"
       edit_plan: Change the plan
-      mock_title: "%{level} mock test"
-      mock_body: A TOCFL-style sheet, graded for you. A fresh set of questions every time.
-      mock_start: Take the mock test
-      mock_formats: Pictures and audio
       papers: Real TOCFL papers
+      papers_body: "The official mock papers with their recordings and time limits, marked against the official key."
+      papers_open: "Open the exam hall"
       grammar_title: "%{level} grammar"
       grammar_body:
         one: "%{count} pattern at this level, explained with examples."
@@ -808,7 +844,7 @@ en:
       lesson_open: Open the lesson
       course_all: All lessons
       course_done_title: Course finished
-      course_done_body: Sixty lessons behind you. Next come graded reading and the day's cards.
+      course_done_body: "The whole course is behind you. Next come graded reading and the day's cards."
       course_done_cta: Graded reading
       course_title: Course by stage
       course_overall: "%{percent}% done"
@@ -816,6 +852,8 @@ en:
       practice_body: Ten minutes on sound and writing on top of the cards.
       level_title: Your level
       graded: Graded reading
+      beyond_course_title: "Past the course level"
+      beyond_course_body: "The course runs to A2 and your level is higher, so the day starts with graded reading and cards. The lessons stay open if you want the dialogues and the notes on how people really talk."
   discovery:
     title: Also for you
     kinds:
@@ -836,9 +874,6 @@ en:
       title: Say a few words aloud
       body: A minute at the microphone shows how your tones land.
   next_step:
-    starter:
-      title: First-steps lesson
-      body: "Three to five minutes: zhuyin by ear and words for daily life in Taiwan."
     zhuyin:
       title: Learn the zhuyin sounds
       body: Start with the sounds; everything after them goes faster.
@@ -888,9 +923,9 @@ en:
     wrong: Not this one. Listen again.
     tones:
       first: "First tone: high and level, like a sung note."
-      second: "Second tone: rising, like a surprised “yeah?”"
-      third: "Third tone: low, the voice dips down."
-      fourth: "Fourth tone: a sharp fall, like a firm “No!”"
+      second: "Second tone: rises gently, like a surprised “yeah?”"
+      third: "Third tone: low; the voice goes down and stays there."
+      fourth: "Fourth tone: a short, decisive fall, like a firm “No!”"
       neutral: "Neutral tone: short and light."
     tone_shift_third: "Two third tones in a row: the first one rises like a second tone. Say it in one breath: %{word}."
     tone_shift: "The tone shifts inside this word. Say it in one breath: %{word}."
@@ -912,9 +947,15 @@ en:
     track_done: All the first lessons are done. The course continues from here.
     to_course: Open the course
     home: Back to home
-    hero_kicker: "First steps · lesson %{number} of %{total}"
-    hero_body: "Three to five minutes, no theory to read: sounds by ear, then words you can use today."
-    hero_start: Start the lesson
+    precourse:
+      title: "First steps: sounds and zhuyin"
+      size:
+        one: "%{count} short lesson"
+        other: "%{count} short lessons"
+      hint: "Can't read zhuyin yet? Start with the sounds"
+      skip: "Skip"
+      sign_in: "Sign in to use these: they save your words"
+      restore: "Show again"
   mail_links:
     note: Links in this email open TaiwanCards already signed in to your account, so one click takes you to the right page. Please don't forward this email.
     opening:
@@ -1042,7 +1083,7 @@ en:
         home:
           - Countdown to the exam and the day's quota
           - Readiness by level, Novice 1 to B1
-          - Mock test and grammar for your level
+          - Official TOCFL papers and grammar for your level
       classes:
         title: Bring your own words
         short: Your words
@@ -1487,6 +1528,7 @@ en:
     strokes:
       one: "%{count} stroke"
       other: "%{count} strokes"
+    indexed_strokes: "%{count} in dictionaries"
     moe_index: "MOE #%{number}"
     moe_index_hint: "Position in the MOE frequency list: the lower, the more common"
     not_studied: Not studied yet.
@@ -2011,6 +2053,7 @@ en:
     etymology: Origin
     taiwan_specific: Taiwanese
     taiwan_specific_hint: Marked as specifically used in Taiwan
+    page_use: "On a topic page:"
     variant_forms: "Spellings:"
     variant_main: main
     score_hint: "Difficulty rank across the whole dictionary: 1 is the simplest and most frequent, 999 the rarest and hardest"
@@ -2333,7 +2376,6 @@ en:
       practice_title: Get ready here
       practice:
         placement: Find your level
-        mock: Mock papers in the exam format
         lists: Word lists for each level
         grammar: Grammar by level
         official: Free past papers from SC-TOP
@@ -2768,59 +2810,6 @@ en:
       words2000: First 2000 words
       words3000: First 3000 words
       words4808: First 4808 words
-  mock:
-    title: TOCFL simulator
-    lede: Timed practice in the format of the real exam, built entirely from our own corpus.
-    disclaimer: This is an unofficial practice mode. It follows the publicly documented TOCFL format (sections, question style, timing) but is not affiliated with or endorsed by SC-TOP, and no real exam questions are used. For the official mock papers, use the SC-TOP downloads below.
-    pick_band: Choose a band
-    exam_section: Reading — exam format
-    exam_lede: All five official item types of the 閱讀測驗 section. Every run draws 10 fresh questions from a bank of 50; the items are written by us and checked against the word list for the level.
-    exam_title: "Reading · %{level}"
-    exam_paper_lede: "%{count} questions · %{minutes} minutes. The timer submits automatically."
-    levels:
-      novice1: Novice 1 準備級一級
-      novice2: Novice 2 準備級二級
-      a1: A1 入門級
-      a2: A2 基礎級
-      b1: B1 進階級
-    level_hint: "%{count} questions drawn from a bank of %{bank} · %{minutes} min"
-    formats:
-      sentence: 單句理解 · Sentence comprehension
-      sign: 看圖釋義 · Signs and notices
-      paragraph: 完成段落 · Complete the paragraph
-      cloze: 選詞填空 · Choose the word
-      passage: 閱讀理解 · Reading comprehension
-    short_formats:
-      sentence: 單句理解
-      sign: 看圖釋義
-      paragraph: 完成段落
-      cloze: 選詞填空
-      passage: 閱讀理解
-    practice_section: Listening — our own drills
-    practice_lede: These are not TOCFL formats. They are our drills on real native recordings (Common Voice, CC0). We do not record audio for the exam items — we have no way to voice them at exam quality.
-    pictures_section: Pictures
-    pictures_title: Pictures · %{band}
-    pictures_paper_lede: "%{count} questions · %{minutes} minutes. Read each sentence and pick the matching picture."
-    listening_section: Listening
-    listening_title: Listening · %{band}
-    listening_paper_lede: "%{count} questions · %{minutes} minutes. Play each clip as many times as you like."
-    listening_hint: Play the clip, then answer.
-    bands:
-      novice: Novice 準備級
-      a: Band A 入門基礎
-      b: Band B 進階高階
-      c: Band C 流利精通
-    band_hint: "%{count} questions · %{minutes} min"
-    official_title: The real thing
-    official_lede: Before exam day, take at least one official mock paper — free from SC-TOP, with answer keys and audio.
-    question_n: Question %{n}
-    submit: Finish and check
-    abort: Quit
-    results_title: Your result
-    results_percent: "%{percent}% correct"
-    results_note: Green marks the correct answer, red marks yours where it differed. As a rough guide, a steady 60–70%% at %{level} is a good sign before registering for the exam.
-    try_again: New set
-    back: All levels
   grammar:
     for_form: Grammar points built on
     as_grammar_point: as a grammar point
@@ -2911,11 +2900,12 @@ en:
     subtitle: Draw a traditional character stroke by stroke — it's recognized offline and linked to the dictionary.
     loading: Loading recognizer…
     failed: Failed to load data
+    too_long: Too many strokes to recognize. Undo or clear.
     matches: Best matches
     hint: Draw in roughly the right stroke order for best results. Tap a match to open its dictionary entry.
     undo: Undo
     clear: Clear
-    data_missing: "Handwriting data isn't downloaded yet. Run: rake lang:zh_tw:fetch"
+    data_missing: "Handwriting data isn't built yet. Run: bin/rails huayu:build_handwriting"
   radicals:
     title: Radicals
     subtitle: The 214 Kangxi radicals — the building blocks every character is filed under.
@@ -3131,6 +3121,10 @@ en:
       devices: Devices
       countries: Countries
       locales: Interface language
+      visitors: Visitors
+      signed_in: Signed in
+      guests: Guests
+      entries: Pages leading to sign-in
       signups:
         one: 1 signup
         other: "%{count} signups"
@@ -3382,9 +3376,9 @@ en:
     items:
       moe_audio: Audio for characters and words. Recordings by Taiwan's Ministry of Education, data version 20260626. Files are served unmodified; the app only limits playback to the headword.
       cc_cedict: Community Chinese–English dictionary — readings, meanings and traditional/simplified pairs.
-      makemeahanzi: Stroke-order graphics, radical decomposition and character etymology.
+      makemeahanzi: Radical decomposition and character etymology.
       hanzi_writer: The stroke-by-stroke writing and animation engine used in writing practice.
-      hanzilookup: Handwriting recognition that turns your drawn strokes into a character, fully offline. Its recognition data (mmah.json) is derived from Make Me a Hanzi stroke data and carries that project's LGPL / Arphic PL terms, not the MIT of the engine itself.
+      hanzilookup: Handwriting recognition that turns your drawn strokes into a character, fully offline. The engine is MIT-licensed; its recognition data is built from the Ministry of Education's standard stroke order, the one taught in Taiwan.
       unihan: The Unicode Han database — canonical readings and character properties, plus the Japanese readings, new-form variants and Jōyō and Jinmeiyō kanji lists the Japanese edition is built on. © 1991–2026 Unicode, Inc., under the Unicode License V3.
       opencc: The STCharacters table, used to convert simplified characters into traditional ones when you paste in text. Every substitution it makes is listed back to you. Its Japanese variant tables (JPVariants, JPShinjitaiCharacters) pair Taiwan's characters with their Japanese forms for the Japanese edition.
       roboto: The interface face, used for Latin text and for pinyin. Self-hosted rather than loaded from Google, so no request leaves for a third party when you open a page.
@@ -3395,6 +3389,8 @@ en:
       tocfl: The official TOCFL graded vocabulary lists, level by level.
       naer: National Academy for Educational Research — the TBCL benchmark, COCT corpus and general word-frequency table.
       moe_strokes: The normative list of stroke names behind the basic and compound stroke inventory.
+      moe_stroke_order: "Stroke order and stroke shapes for the animations, the writing trainer and the stroke counts: the standard taught in Taiwan."
+      cns11643: "Taiwan's official character tables: stroke counts and stroke types, the syllable recordings, and the readings of rare characters the Ministry dictionaries do not include."
       moe_idioms: "The official dictionary of 成語: definition, classical source, origin story and examples for every idiom. The original text is shown verbatim — the license forbids adaptation; the English and Russian glosses and notes are written by us."
       cwa: Rainfall scales, typhoon categories and the UV index bands.
       tbrs: Tea classification, processing stages and oxidation levels for Taiwanese cultivars.
@@ -3752,10 +3748,12 @@ en:
     attribution: Map drawn from open station coordinates — OpenStreetMap contributors, and station data published by Taipei Rapid Transit Corporation under Taiwan's Open Government Data License. Positions are real; hollow circles are transfer stations. Branch lines are drawn as separate segments, so a gap in a color is a branch, not missing track.
   culture:
     title: Taiwan culture notes
-    lede: Sixty short notes from the course about how everyday life in Taiwan actually works. Each one belongs to a lesson, and the lessons go from first words to B1.
+    lede: "Short notes about how everyday life in Taiwan actually works. Most of them come with a lesson of the course, from first words to A2."
     stages: Course stages
     empty: No notes yet.
     from_lesson: "Lesson %{number}"
+    more: "Other notes"
+    also_in: "also in lessons"
   medicine:
     title: Medicine and hospitals
     hint: Tap any label on the pictures to see how the word is read.
@@ -3887,7 +3885,7 @@ en:
       left unmarked.</p>
     desk_html: >-
       <p>The home screen follows the mode you picked. <strong>TOCFL</strong> shows the countdown to the exam,
-      readiness by level, a mock test and the level's grammar. <strong>Your words</strong> shows reviews of your
+      readiness by level, the official TOCFL papers and the level's grammar. <strong>Your words</strong> shows reviews of your
       own decks and a quick way to add words from class. <strong>Our method</strong> shows the next step in phonetics
       or the course, plus the day's cards. Switch modes in your profile or with the “change” link next to the
       heading.</p><p>Counters: <strong>due</strong> is how many cards came up today on the FSRS schedule,
@@ -4315,6 +4313,26 @@ en:
       specimen:
         meaning: pineapple
         caption: One word. Five separate things to remember, each with its own review date.
+    start:
+      heading: Where to start
+      lede: These sections are open without an account.
+      course:
+        one: "My own course: %{count} lesson from Novice 1 to A2. One story — you've just landed in Taiwan — told in real-life dialogues. Every TOCFL word and grammar point level by level, characters, culture notes and exercises."
+        other: "My own course: %{count} lessons from Novice 1 to A2. One story — you've just landed in Taiwan — told in real-life dialogues. Every TOCFL word and grammar point level by level, characters, culture notes and exercises."
+      exams:
+        one: "%{count} official practice test with the original recordings, a timer and a score on the official scale."
+        other: "%{count} official practice tests with the original recordings, a timer and a score on the official scale."
+      graded:
+        one: "%{count} story written for the words you know."
+        other: "%{count} stories written for the words you know."
+      grammar:
+        one: "%{count} topic in plain language, by TOCFL level."
+        other: "%{count} topics in plain language, by TOCFL level."
+      hook:
+        question: You are the main character. What's your name?
+        placeholder: Name (optional)
+        open: Open the first lesson
+        note: Your name stays in your browser.
     is:
       heading: What this is
       items:

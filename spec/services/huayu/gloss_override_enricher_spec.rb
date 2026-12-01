@@ -71,4 +71,44 @@ RSpec.describe Huayu::GlossOverrideEnricher do
 
     expect(offenders).to(be_empty, "#{offenders.size} words carry ru in both files: #{offenders.first(10).join(", ")}")
   end
+
+  describe "and the curated pages" do
+    let(:page) { Rails.root.join("tmp/spec-override-page-#{SecureRandom.hex(4)}.json") }
+
+    after { page.delete if page.exist? }
+
+    def enrich
+      described_class.new(path:, curated: Huayu::CuratedGlosses.new(paths: [page.to_s])).call
+    end
+
+    it "leaves a headline that a page owns alone, even when the override asks to replace it" do
+      lexeme = Lexeme.create!(
+        kind: :word,
+        text: "捷運",
+        meanings: {"en" => "metro, MRT"},
+        sources: ["Taiwan everyday"]
+      )
+      page.write(JSON.generate([{"text" => "捷運", "en" => "metro, MRT"}]))
+      write({"捷運" => {"en" => "mass rapid transit", "replace" => true}})
+
+      enrich
+
+      expect(lexeme.reload.meanings["en"]).to(eq("metro, MRT"))
+    end
+
+    it "applies an override to a homonym as to any word" do
+      lexeme = Lexeme.create!(
+        kind: :word,
+        text: "幸福",
+        meanings: {"en" => "Xingfu (MRT station)"},
+        data: {"page" => {"meanings" => {"en" => "Xingfu (MRT station)"}}}
+      )
+      page.write(JSON.generate([{"text" => "幸福", "en" => "Xingfu (MRT station)"}]))
+      write({"幸福" => {"en" => "happiness; happy", "replace" => true}})
+
+      enrich
+
+      expect(lexeme.reload.meanings["en"]).to(eq("happiness; happy"))
+    end
+  end
 end

@@ -35,6 +35,14 @@ RSpec.describe Deploy::ContentTables do
     expect(described_class.names).not_to(include("scan_credentials", "scan_pauses", "scans"))
   end
 
+  it "never carries what the owner writes in production" do
+    owned = %w[newsletters newsletter_deliveries newsletter_images changelog_releases]
+
+    owned.each { |name| expect(connection.table_exists?(name)).to(be(true), name) }
+    expect(described_class.names & owned).to(be_empty)
+    expect(described_class::BOOKKEEPING & owned).to(be_empty)
+  end
+
   it "compares a wholesale-rebuilt table on its natural key" do
     words = described_class.find("sentence_words")
 

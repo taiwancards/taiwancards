@@ -337,7 +337,6 @@ vi:
       writing: "Viết"
       practice-typing: "Gõ chữ"
       cangjie: "Thương Hiệt"
-      mock: "Thi thử"
       everyday: "Đời sống"
       phrases: "Mẫu câu"
       notices: "Giấy tờ"
@@ -349,7 +348,6 @@ vi:
       profile: "Hồ sơ"
       progress: "Tiến độ"
       settings-edit: "Cài đặt"
-    mock: Thi thử TOCFL
     more: Thêm
     radicals: Bộ thủ
     today: Hôm nay
@@ -451,7 +449,7 @@ vi:
       taiwan: Từ vựng đời thường, những câu người ta hay nói, tàu điện Đài Bắc và lịch.
       settings: Hồ sơ, thống kê, tùy chọn hiển thị và trang trợ giúp.
     item_lede:
-      course: "Sáu mươi bài, từ “xin chào” đến B1 — hội thoại, từ vựng, ngữ pháp, bài tập."
+      course: "Một câu chuyện từ “xin chào” đến A2 — hội thoại, cách nói thật, từ vựng, ngữ pháp, bài tập."
       path: "Lộ trình của bạn: học gì theo thứ tự nào, và bạn đang ở bước nào."
       desk: "Tổng quan hôm nay — bao nhiêu thẻ đến hạn, bao nhiêu thẻ mới, và một nút đưa bạn tới đúng chỗ."
       desks: "Bộ thẻ riêng từ văn bản, tệp, bài hát hay bài học, có nhóm và liên kết chia sẻ."
@@ -489,7 +487,6 @@ vi:
       writing: "Viết chữ từ trí nhớ, không có gợi ý; kết quả được tính vào kỹ năng viết."
       practice-typing: "Bàn phím chú âm kiểu Đài Loan, luyện cho tới khi gõ thành phản xạ."
       cangjie: "Gõ Thương Hiệt: tách chữ thành bộ phận và gõ mã của chữ."
-      mock: "Thi thử TOCFL — dạng thường, dạng tranh và dạng nghe, tái tạo được từ một mã khởi tạo."
       everyday: "Từ vựng theo tình huống: ăn uống, đồ uống, đi lại, giấy tờ, thời tiết, tiếng lóng."
       phrases: "186 mẫu câu trong 17 tình huống, kèm nửa còn lại bạn chỉ cần nghe hiểu."
       notices: "Túi thuốc, phiếu lương, hóa đơn, hợp đồng thuê nhà, sổ liên lạc và thông báo trong tòa nhà, đọc từng ô."
@@ -545,10 +542,11 @@ vi:
   course:
     why_grammar: Ngữ pháp
     title: Khóa học
-    lede: "Lộ trình từng bài, từ câu chào đầu tiên đến TOCFL Band B. Mỗi bài có một đoạn văn lấy từ đời sống thật ở Đài Bắc và Tân Bắc, các từ làm nên đoạn văn đó, ngữ pháp mà nó dựa vào, ghi chú về chỗ khác nhau giữa cách người ta nói ngoài phố và cách đề thi yêu cầu, cùng bài luyện tự chấm điểm."
+    lede: "Câu chuyện về những tháng đầu tiên của bạn ở Đài Loan, từng bài một, từ câu chào đầu tiên đến TOCFL A2. Mỗi bài có một đoạn hội thoại đời thường, ghi chú về cách người ta thật sự nói, từ vựng và ngữ pháp trong bài, cùng bài luyện tự chấm điểm."
     empty: Khóa học chưa được tải.
     resume: Tiếp tục từ chỗ đã dừng
     lesson_number: "Bài %{number}"
+    taught_in: "Trong khóa học: bài %{number}"
     dialogue: Hội thoại
     passage: Bài đọc
     vocabulary: Từ vựng
@@ -557,7 +555,7 @@ vi:
     in_word_html: "trong từ %{word}"
     sound_family: "Cùng phần chỉ âm:"
     grammar: Ngữ pháp
-    usage: Ngoài phố và trong đề thi
+    usage: "Người ta thật sự nói thế nào"
     culture: Về Đài Loan
     exercises: Luyện tập
     make_deck: Tạo bộ thẻ
@@ -599,8 +597,8 @@ vi:
     level_exam_hint: "%{count} bài tập cho toàn cấp độ"
     exam_lede: "%{count} bài tập tổng hợp lấy từ cả %{lessons} bài của cấp này — từ vựng, điền vào chỗ trống, sắp xếp trật tự từ và nối cặp."
     exam_tasks: Kiểm tra
-    exam_disclaimer: Đây là bài kiểm tra kiến thức của khóa học, không phải đề TOCFL. Để làm quen với dạng đề thi thật, hãy xem
-    exam_disclaimer_link: phần thi thử TOCFL
+    exam_disclaimer: "Đây là bài kiểm tra kiến thức của khóa học, không phải đề TOCFL. Để luyện đúng dạng đề thi thật, hãy làm một đề chính thức trong"
+    exam_disclaimer_link: "Phòng thi TOCFL"
     registers:
       spoken: chỉ dùng trong khẩu ngữ
       written: chỉ dùng trong văn viết
@@ -613,9 +611,41 @@ vi:
       street: Thực tế bạn sẽ nghe gì?
       order: Sắp xếp câu cho đúng
       pair: Nối các cặp
+      situation: "Bạn sẽ nói gì?"
+    cast:
+      heading: "Nhân vật trong bài này"
+    persona:
+      heading: "Đưa chính bạn vào giáo trình"
+      lede: "Tên, quốc gia và tuổi của bạn sẽ xuất hiện trong các đoạn hội thoại — nhân vật chính của câu chuyện là bạn."
+      open: "Điền thông tin của bạn"
+      edit: "Sửa"
+      name: "Tên"
+      country: "Quốc gia"
+      no_country: "Chưa chọn"
+      age: "Tuổi"
+      save: "Lưu"
+      clear: "Xóa"
+      close: "Đóng"
+      privacy: "Chỉ dùng cho các đoạn hội thoại trong giáo trình. Thông tin nằm trong trình duyệt của bạn: không gửi đến chúng tôi và không chia sẻ với ai."
+      name_hint_html: "Tốt nhất là điền một tên Đài Loan viết bằng chữ Hán. Nếu chưa có, bạn có thể chọn %{link}."
+      name_tool: "bằng công cụ chọn tên của chúng tôi"
+      reading: "Cách đọc"
+      reading_hint: "Chúng tôi đã gợi ý sẵn cách đọc. Nếu một chữ có nhiều cách đọc, hãy chọn cách đúng."
+      groups:
+        top: "Thường gặp nhất"
+        asia: "Châu Á"
+        europe: "Châu Âu"
+        world: "Các nơi khác"
+      fallback:
+        name: "Tiểu Hoa"
+    tiers:
+      list: "Từ của cấp độ"
+      life: "Cho cuộc sống ở Đài Loan"
+      later: "Để sau"
+      later_hint: "Chưa cần học những từ này: chúng sẽ quay lại ở cấp cao hơn."
   exams:
     title: "Phòng thi TOCFL"
-    lede: "Các đề thi thử chính thức của TOCFL, làm đúng như kỳ thi thật: luyện theo nhịp của bạn, hoặc làm bài trong điều kiện thi với âm thanh, thứ tự và thời gian chính thức. Mọi thứ diễn ra trên thiết bị của bạn và được chấm theo đáp án chính thức."
+    lede: "Các đề thi thử chính thức của TOCFL, đầy đủ và không chỉnh sửa: đúng những câu hỏi, bản ghi, thời gian làm bài và bảng quy đổi điểm mà ủy ban TOCFL công bố. Luyện tập theo nhịp của bạn, hoặc làm một đề ở chế độ thi. Mọi thứ chạy trên thiết bị của bạn và được chấm theo đáp án chính thức. Ở Đài Loan, kỳ thi hiện cũng được tổ chức dưới dạng thích ứng trên máy tính: ít câu hơn, câu hỏi được chọn theo câu trả lời của bạn và không cho quay lại."
     credit: "Các đề là đề thi thử chính thức của TOCFL © 國家華語測驗推動工作委員會 (Ủy ban Công tác Thúc đẩy Kỳ thi Năng lực Hoa ngữ Quốc gia), được cung cấp miễn phí tại đây để học tập."
     empty: "Chưa có đề nào sẵn sàng. Các đề đang được chuẩn bị lần lượt."
     band: "Band %{band}"
@@ -639,11 +669,11 @@ vi:
     plays_many: "nghe %{count} lần"
     setup_title: "Bạn muốn làm bài theo cách nào?"
     practice_hint: "Chuyển qua lại giữa các câu, nghe lại bao nhiêu lần tùy thích và kiểm tra đáp án bất cứ lúc nào."
-    exam_hint_listening: "Như ngày thi thật: bản ghi tự chạy theo thứ tự chính thức, với số lần nghe và khoảng dừng chính thức. Không thể dừng, tua hay nghe lại, nhưng bạn vẫn đánh dấu được đáp án trong khi bản ghi chạy tiếp."
-    exam_hint_reading: "Như ngày thi thật: cả đề với đồng hồ đếm ngược %{minutes} phút. Bạn di chuyển tự do trong đề; hết giờ, bài sẽ tự nộp."
-    exam_hint_reading_untimed: "Như ngày thi thật: làm cả đề cùng lúc. Đề này không ghi thời gian làm bài nên không có đồng hồ đếm ngược; làm xong thì nộp bài."
-    adaptive_label: "Quy tắc mười giây (chỉ ở chế độ thi)"
-    adaptive_hint: "Bài thi trên máy tính ở Đài Loan cho bạn mười giây sau mỗi bản ghi và không cho quay lại. Công tắc này chỉ mô phỏng cách tính giờ đó: câu hỏi vẫn là của đề này, và điểm vẫn tính theo thang điểm của đề."
+    exam_hint_listening: "Bản ghi chính thức tự chạy theo thứ tự chính thức, với số lần nghe và khoảng dừng chính thức. Không thể dừng, tua hay nghe lại, nhưng bạn vẫn đánh dấu được đáp án trong khi bản ghi chạy tiếp."
+    exam_hint_reading: "Cả đề với đồng hồ đếm ngược %{minutes} phút theo thời gian chính thức. Bạn di chuyển tự do trong đề; hết giờ, bài sẽ tự nộp."
+    exam_time_missing: "Đề này không dùng được chế độ thi: bản của chúng tôi thiếu thời gian làm bài của đề. Chế độ luyện tập vẫn dùng bình thường."
+    adaptive_label: "Không quay lại (chỉ ở chế độ thi)"
+    adaptive_hint: "Bài thi trên máy tính ở Đài Loan không cho quay lại câu đã qua. Khi bật công tắc này, mỗi câu sẽ đóng lại khi khoảng dừng sau bản ghi của câu đó kết thúc, đúng theo thời gian của đề này, và bạn không thể quay lại câu đó. Câu hỏi vẫn là của đề này, và điểm vẫn tính theo thang điểm của đề."
     start: "Bắt đầu"
     start_hint: "Ở chế độ thi, âm thanh bắt đầu ngay khi bạn chạm."
     resume: "Làm tiếp"
@@ -655,7 +685,7 @@ vi:
     player:
       practice: "Luyện tập"
       exam: "Thi"
-      adaptive: "Thi · quy tắc mười giây"
+      adaptive: "Thi · không quay lại"
       part: "Phần %{n}"
       question: "Câu %{n}"
       questions_range: "Câu %{from}–%{to}"
@@ -680,7 +710,11 @@ vi:
       finish_yes: "Nộp bài"
       finish_no: "Làm tiếp"
       answered: "Đã trả lời %{count}/%{total}"
-      audio_error: "Không phát được một bản ghi; bài thi vẫn tiếp tục."
+      audio_loading: "Đang tải bản ghi…"
+      audio_paused: "Bản ghi đã dừng. Bấm Tiếp tục để nghe phần còn lại từ chỗ đã dừng."
+      audio_failed: "Không tải được bản ghi nên bài thi dừng ở đây. Chưa có gì được nộp. Hãy kiểm tra kết nối rồi thử lại."
+      audio_continue: "Tiếp tục"
+      audio_retry: "Thử lại"
       resume_note: "Trên thiết bị này còn một lượt làm dở (%{mode}): đã trả lời %{count}/%{total} câu."
       result_title: "Kết quả của bạn"
       raw: "Đúng %{score}/%{total} câu"
@@ -699,12 +733,17 @@ vi:
       again: "Làm lại"
       all_papers: "Tất cả các đề"
       saved: "Đã lưu vào tài khoản. Điểm cao nhất: %{best}/%{total}."
-      save_failed: "Không lưu được kết quả vào tài khoản; kết quả vẫn được giữ trên thiết bị này."
+      save_failed: "Kết quả chưa được lưu vào tài khoản. Kết quả vẫn được giữ trên thiết bị này và sẽ được gửi ngay khi có kết nối trở lại."
+      save_retry: "Thử lại"
+      saved_later: "Một kết quả trước đây của đề này đã được lưu vào tài khoản. Điểm cao nhất: %{best}/%{total}."
+      outbox_saved: "Các kết quả được giữ trên thiết bị này giờ đã được lưu vào tài khoản."
+      outbox_waiting: "Một số kết quả chưa được lưu vào tài khoản. Chúng vẫn được giữ trên thiết bị này và sẽ được gửi ngay khi có kết nối trở lại."
+      save_rejected: "Tài khoản không nhận được một kết quả từ thiết bị này vì đề thi không còn ở dạng đó nữa. Kết quả vẫn nằm trong lịch sử trên thiết bị này."
       device_note: "Kết quả này được lưu trên thiết bị này. Hãy đăng nhập để lưu điểm cao nhất vào tài khoản."
       history: "Trên thiết bị này"
       level_n: "Cấp %{n}"
       novice_n: "Novice %{n}"
-      level_source: "Điểm đạt lấy từ tài liệu giới thiệu TOCFL do ủy ban phát hành; bảng quy đổi của đề thi thử không ghi điểm này."
+      level_source: "Điểm đạt lấy từ trang web chính thức của TOCFL; bảng quy đổi của đề thi thử không ghi điểm này."
     paper_link: "Mở đề gốc (PDF)"
   common:
     search: Tìm kiếm…
@@ -715,7 +754,6 @@ vi:
     someone: Ai đó
   desk:
     next_step:
-      starter: "Ngay bây giờ: một bài nhập môn"
       zhuyin: "Ngay bây giờ: làm quen với các âm chú âm"
       drill: "Ngay bây giờ: luyện nhận diện âm"
       typing: "Ngay bây giờ: gõ chữ bằng chú âm"
@@ -747,11 +785,9 @@ vi:
       set_plan: Chọn cấp độ và ngày thi
       readiness: "Từ vựng %{level}"
       edit_plan: Đổi kế hoạch
-      mock_title: "Thi thử %{level}"
-      mock_body: Đề kiểu TOCFL có chấm điểm. Mỗi lần một bộ câu hỏi mới.
-      mock_start: Làm bài thi thử
-      mock_formats: Dạng tranh và dạng nghe
       papers: Đề thi TOCFL thật
+      papers_body: "Đề thi thử chính thức kèm âm thanh và thời gian làm bài, chấm theo đáp án chính thức."
+      papers_open: "Vào phòng thi"
       grammar_title: "Ngữ pháp %{level}"
       grammar_body:
         other: "%{count} mẫu ngữ pháp của cấp này, có giải thích và ví dụ."
@@ -786,7 +822,7 @@ vi:
       lesson_open: Mở bài học
       course_all: Tất cả các bài
       course_done_title: Đã hoàn thành khóa học
-      course_done_body: Bạn đã học xong sáu mươi bài. Tiếp theo là đọc truyện theo cấp độ và thẻ của mỗi ngày.
+      course_done_body: "Bạn đã học xong cả khóa. Tiếp theo là đọc truyện theo cấp độ và thẻ của mỗi ngày."
       course_done_cta: Đọc theo cấp độ
       course_title: Khóa học theo giai đoạn
       course_overall: "Đã xong %{percent}%"
@@ -794,6 +830,8 @@ vi:
       practice_body: Mười phút luyện âm và luyện viết, bên cạnh phần thẻ.
       level_title: Trình độ của bạn
       graded: Đọc theo cấp độ
+      beyond_course_title: "Bạn đã vượt cấp độ của khóa học"
+      beyond_course_body: "Khóa học đi đến A2, còn trình độ của bạn cao hơn, nên mỗi ngày bắt đầu bằng đọc theo cấp độ và thẻ học. Các bài vẫn mở nếu bạn muốn xem hội thoại và ghi chú về cách người ta nói thật."
   discovery:
     title: Cũng dành cho bạn
     kinds:
@@ -814,9 +852,6 @@ vi:
       title: Đọc to vài từ
       body: Một phút trước micrô cho thấy thanh điệu của bạn chuẩn đến đâu.
   next_step:
-    starter:
-      title: Bài nhập môn
-      body: "Ba đến năm phút: nghe chú âm và từ vựng cho đời sống hằng ngày ở Đài Loan."
     zhuyin:
       title: Học các âm chú âm
       body: Bắt đầu từ các âm; mọi thứ sau đó sẽ nhanh hơn.
@@ -863,10 +898,10 @@ vi:
     phrase: Một câu dùng ngay được
     next: Tiếp
     right: Đúng rồi!
-    wrong: Không phải ký hiệu này. Nghe lại nhé.
+    wrong: Chưa đúng. Nghe lại nhé.
     tones:
       first: "Thanh 1: cao và bằng. Như thanh ngang nhưng nâng hẳn lên cao và giữ thẳng tới cuối, không để giọng rơi."
-      second: "Thanh 2: đi lên — gần như thanh sắc của bạn."
+      second: "Thanh 2: đi lên, gần với thanh sắc nhưng lên thoải hơn."
       third: "Thanh 3: thấp và trầm, hơi rè. Như đầu thanh hỏi, nhưng không vút lên lại."
       fourth: "Thanh 4: bắt đầu cao rồi rơi dứt khoát. Không phải thanh huyền: huyền bắt đầu thấp, thanh 4 bắt đầu từ trên cao."
       neutral: "Thanh nhẹ: ngắn và nhẹ, đọc lướt. Không phải thanh ngang."
@@ -888,9 +923,14 @@ vi:
     track_done: Đã xong mọi bài nhập môn. Khóa học tiếp tục từ đây.
     to_course: Mở khóa học
     home: Về trang chủ
-    hero_kicker: "Bước đầu · bài %{number}/%{total}"
-    hero_body: "Ba đến năm phút, không phải đọc lý thuyết: nghe âm trước, rồi học những từ dùng được ngay hôm nay."
-    hero_start: Bắt đầu bài học
+    precourse:
+      title: "Bước đầu: âm và chú âm"
+      size:
+        other: "%{count} bài ngắn"
+      hint: "Chưa đọc được chú âm? Hãy bắt đầu từ các âm"
+      skip: "Bỏ qua"
+      sign_in: "Cần đăng nhập: các bài này lưu lại từ vựng của bạn"
+      restore: "Hiện lại"
   mail_links:
     note: Các liên kết trong email này mở TaiwanCards với tài khoản của bạn đã đăng nhập sẵn, nên chỉ một cú bấm là tới đúng trang. Vui lòng không chuyển tiếp email này.
     opening:
@@ -1012,7 +1052,7 @@ vi:
         home:
           - Đếm ngược đến kỳ thi và lượng học của ngày
           - Mức sẵn sàng theo cấp độ, từ Novice 1 đến B1
-          - Thi thử và ngữ pháp đúng cấp độ của bạn
+          - Đề thi TOCFL chính thức và ngữ pháp đúng cấp độ của bạn
       classes:
         title: Học từ vựng của riêng bạn
         short: Từ của tôi
@@ -1441,6 +1481,7 @@ vi:
     back: Chữ Hán
     strokes:
       other: "%{count} nét"
+    indexed_strokes: "trong từ điển: %{count}"
     moe_index: "Bộ GD #%{number}"
     moe_index_hint: "Vị trí trong danh sách tần suất của Bộ Giáo dục Đài Loan: số càng nhỏ, chữ càng thông dụng"
     not_studied: Chưa học.
@@ -1960,6 +2001,7 @@ vi:
     etymology: Nguồn gốc
     taiwan_specific: Đài Loan
     taiwan_specific_hint: Được đánh dấu là dùng riêng ở Đài Loan
+    page_use: "Trên trang chủ đề:"
     variant_forms: "Cách viết:"
     variant_main: chính
     score_hint: "Xếp hạng độ khó trong toàn bộ từ điển: 1 — đơn giản và thông dụng nhất, 999 — hiếm và khó nhất"
@@ -2280,7 +2322,6 @@ vi:
       practice_title: Chuẩn bị ngay tại đây
       practice:
         placement: Xác định trình độ
-        mock: Đề thử theo dạng đề thi
         lists: Danh sách từ theo từng cấp
         grammar: Ngữ pháp theo cấp
         official: Đề thi cũ miễn phí của SC-TOP
@@ -2715,59 +2756,6 @@ vi:
       words2000: 2000 từ đầu tiên
       words3000: 3000 từ đầu tiên
       words4808: 4808 từ đầu tiên
-  mock:
-    title: Thi thử TOCFL
-    lede: Luyện tập có giờ theo đúng dạng đề thi thật, xây dựng hoàn toàn từ kho ngữ liệu của chúng tôi.
-    disclaimer: Đây là chế độ luyện tập không chính thức. Nó theo dạng đề TOCFL được công bố công khai (các phần, kiểu câu hỏi, thời gian) nhưng không liên kết với SC-TOP, không được SC-TOP xác nhận, và không dùng câu hỏi thi thật nào. Để làm đề mẫu chính thức, hãy dùng các tệp tải từ SC-TOP bên dưới.
-    pick_band: Chọn cấp
-    exam_section: Đọc hiểu — theo dạng đề thi
-    exam_lede: Cả năm dạng câu hỏi chính thức của phần 閱讀測驗. Mỗi lượt lấy 10 câu mới từ ngân hàng 50 câu; câu hỏi do chúng tôi soạn và đối chiếu với danh sách từ của cấp đó.
-    exam_title: "Đọc hiểu · %{level}"
-    exam_paper_lede: "%{count} câu · %{minutes} phút. Hết giờ bài sẽ tự nộp."
-    levels:
-      novice1: Novice 1 準備級一級
-      novice2: Novice 2 準備級二級
-      a1: A1 入門級
-      a2: A2 基礎級
-      b1: B1 進階級
-    level_hint: "%{count} câu lấy từ ngân hàng %{bank} câu · %{minutes} phút"
-    formats:
-      sentence: 單句理解 · Hiểu câu đơn
-      sign: 看圖釋義 · Biển báo và thông báo
-      paragraph: 完成段落 · Hoàn thành đoạn văn
-      cloze: 選詞填空 · Chọn từ điền vào chỗ trống
-      passage: 閱讀理解 · Đọc hiểu đoạn văn
-    short_formats:
-      sentence: 單句理解
-      sign: 看圖釋義
-      paragraph: 完成段落
-      cloze: 選詞填空
-      passage: 閱讀理解
-    practice_section: Nghe — bài luyện của chúng tôi
-    practice_lede: Đây không phải dạng đề TOCFL. Đây là bài luyện của chúng tôi trên bản ghi thật của người bản ngữ (Common Voice, CC0). Chúng tôi không tự thu âm cho các câu hỏi thi — chúng tôi không có cách nào đọc chúng với chất lượng như đề thi.
-    pictures_section: Tranh
-    pictures_title: Tranh · %{band}
-    pictures_paper_lede: "%{count} câu · %{minutes} phút. Đọc từng câu và chọn bức tranh phù hợp."
-    listening_section: Nghe
-    listening_title: Nghe · %{band}
-    listening_paper_lede: "%{count} câu · %{minutes} phút. Nghe mỗi đoạn bao nhiêu lần tùy ý."
-    listening_hint: Nghe đoạn ghi âm, rồi trả lời.
-    bands:
-      novice: Novice 準備級
-      a: Band A 入門基礎
-      b: Band B 進階高階
-      c: Band C 流利精通
-    band_hint: "%{count} câu · %{minutes} phút"
-    official_title: Đề thật
-    official_lede: Trước ngày thi, hãy làm ít nhất một đề mẫu chính thức — miễn phí từ SC-TOP, có đáp án và âm thanh.
-    question_n: Câu %{n}
-    submit: Nộp bài và kiểm tra
-    abort: Thoát
-    results_title: Kết quả của bạn
-    results_percent: "Đúng %{percent}%"
-    results_note: Màu xanh lá là đáp án đúng, màu đỏ là lựa chọn của bạn nếu khác. Để tham khảo, đạt ổn định 60–70%% ở %{level} là dấu hiệu tốt trước khi đăng ký thi.
-    try_again: Bộ câu hỏi mới
-    back: Tất cả các cấp
   grammar:
     for_form: Điểm ngữ pháp dựa trên
     as_grammar_point: là một điểm ngữ pháp
@@ -2857,11 +2845,12 @@ vi:
     subtitle: Vẽ một chữ phồn thể từng nét — chữ được nhận dạng ngay trên máy và dẫn tới từ điển.
     loading: Đang tải bộ nhận dạng…
     failed: Không tải được dữ liệu
+    too_long: Quá nhiều nét để nhận dạng. Hãy hoàn tác hoặc xóa.
     matches: Kết quả khớp nhất
     hint: Vẽ theo thứ tự nét gần đúng để có kết quả tốt nhất. Chạm vào kết quả để mở mục từ điển.
     undo: Hoàn tác
     clear: Xóa
-    data_missing: "Chưa tải dữ liệu viết tay. Hãy chạy: rake lang:zh_tw:fetch"
+    data_missing: "Chưa tạo dữ liệu viết tay. Hãy chạy: bin/rails huayu:build_handwriting"
   radicals:
     title: Bộ thủ
     subtitle: 214 bộ thủ Khang Hy — những khối nền mà mọi chữ Hán được xếp vào.
@@ -3071,6 +3060,10 @@ vi:
       devices: Thiết bị
       countries: Quốc gia
       locales: Ngôn ngữ giao diện
+      visitors: Khách truy cập
+      signed_in: Đã đăng nhập
+      guests: Khách
+      entries: Trang dẫn đến đăng nhập
       signups:
         other: "%{count} lượt đăng ký"
     funnel:
@@ -3320,9 +3313,9 @@ vi:
     items:
       moe_audio: Âm thanh cho chữ và từ. Bản ghi của Bộ Giáo dục Đài Loan, phiên bản dữ liệu 20260626. Các tệp được cung cấp nguyên trạng; ứng dụng chỉ giới hạn phần phát ở mục từ.
       cc_cedict: Từ điển Hán–Anh của cộng đồng — cách đọc, nghĩa và các cặp phồn thể/giản thể.
-      makemeahanzi: Hình thứ tự nét, phân tích bộ thủ và nguồn gốc chữ Hán.
+      makemeahanzi: Phân tích bộ thủ và nguồn gốc chữ Hán.
       hanzi_writer: Bộ máy viết từng nét và hoạt ảnh dùng trong bài luyện viết.
-      hanzilookup: Nhận dạng chữ viết tay, biến các nét bạn vẽ thành chữ Hán, hoàn toàn ngoại tuyến. Dữ liệu nhận dạng (mmah.json) được tạo từ dữ liệu nét của Make Me a Hanzi và mang điều khoản LGPL / Arphic PL của dự án đó, chứ không phải giấy phép MIT của bộ máy.
+      hanzilookup: Nhận dạng chữ viết tay, biến các nét bạn vẽ thành chữ Hán, hoàn toàn ngoại tuyến. Bộ máy dùng giấy phép MIT; dữ liệu nhận dạng được xây dựng từ thứ tự nét chuẩn của Bộ Giáo dục, thứ tự được dạy ở Đài Loan.
       unihan: Cơ sở dữ liệu chữ Hán của Unicode — cách đọc chuẩn và thuộc tính của chữ, cùng cách đọc tiếng Nhật, dạng chữ mới và danh sách chữ Jōyō, Jinmeiyō làm nền cho bản tiếng Nhật. © 1991–2026 Unicode, Inc., theo giấy phép Unicode License V3.
       opencc: Bảng STCharacters, dùng để đổi chữ giản thể sang phồn thể khi bạn dán văn bản. Mọi thay thế đều được liệt kê lại cho bạn. Các bảng biến thể tiếng Nhật của dự án (JPVariants, JPShinjitaiCharacters) đối chiếu chữ dùng ở Đài Loan với dạng chữ Nhật cho bản tiếng Nhật.
       roboto: Phông chữ giao diện, dùng cho chữ Latinh và bính âm, có đủ dấu tiếng Việt. Được tự lưu trữ thay vì tải từ Google, nên khi bạn mở trang không có yêu cầu nào gửi tới bên thứ ba.
@@ -3333,6 +3326,8 @@ vi:
       tocfl: Danh sách từ vựng TOCFL chính thức theo từng cấp.
       naer: Viện Nghiên cứu Giáo dục Quốc gia — bộ chuẩn TBCL, kho ngữ liệu COCT và bảng tần suất từ chung.
       moe_strokes: Danh sách chuẩn tên các nét, cơ sở của danh mục nét cơ bản và nét phức.
+      moe_stroke_order: "Thứ tự và hình dạng nét cho hoạt ảnh, bài luyện viết và số nét: chuẩn được dạy ở Đài Loan."
+      cns11643: "Bảng chữ chính thức của Đài Loan: số nét và loại nét, bản ghi âm các âm tiết, và cách đọc của những chữ hiếm không có trong từ điển của Bộ Giáo dục."
       moe_idioms: "Từ điển thành ngữ 成語 chính thức: định nghĩa, xuất xứ cổ điển, điển tích và ví dụ cho mỗi thành ngữ. Văn bản gốc được hiển thị nguyên văn — giấy phép không cho phép cải biên; phần nghĩa và ghi chú tiếng Việt, tiếng Anh, tiếng Nga do chúng tôi viết."
       cwa: Thang lượng mưa, cấp bão và các mức chỉ số tia UV.
       tbrs: Phân loại trà, các công đoạn chế biến và mức độ oxy hóa của các giống trà Đài Loan.
@@ -3685,10 +3680,12 @@ vi:
     attribution: Bản đồ vẽ từ tọa độ ga mở — những người đóng góp OpenStreetMap, và dữ liệu ga do Công ty Tàu điện Đài Bắc (Taipei Rapid Transit Corporation) công bố theo Giấy phép Dữ liệu Mở của Chính phủ Đài Loan. Vị trí là thật; vòng tròn rỗng là ga chuyển tuyến. Các nhánh được vẽ thành đoạn riêng, nên chỗ đứt trong một màu là một nhánh, không phải thiếu đường ray.
   culture:
     title: Ghi chú văn hóa Đài Loan
-    lede: Sáu mươi ghi chú ngắn trong khóa học về cách cuộc sống hằng ngày ở Đài Loan thực sự vận hành. Mỗi ghi chú thuộc một bài, và các bài đi từ những từ đầu tiên tới B1.
+    lede: "Những ghi chú ngắn về cách cuộc sống hằng ngày ở Đài Loan thực sự vận hành. Phần lớn gắn với một bài trong khóa học, từ những từ đầu tiên tới A2."
     stages: Các giai đoạn của khóa học
     empty: Chưa có ghi chú nào.
     from_lesson: "Bài %{number}"
+    more: "Ghi chú khác"
+    also_in: "cũng có ở bài"
   medicine:
     title: Thuốc men và bệnh viện
     hint: Chạm vào nhãn bất kỳ trên hình để xem cách đọc của từ.
@@ -3814,7 +3811,7 @@ vi:
       âm ngay tại đây: bật ㄅㄆㄇ và nhấn các phím theo bố cục Đài Loan hoặc các nút trên màn hình. Dấu thanh là
       6, 3, 4 và 7; thanh 1 không cần dấu.</p>
     desk_html: >-
-      <p>Trang chủ thay đổi theo chế độ bạn chọn. <strong>TOCFL</strong> hiện đếm ngược tới kỳ thi, mức sẵn sàng theo cấp, bài thi thử và ngữ pháp của cấp. <strong>Từ của tôi</strong> hiện lượt ôn bộ thẻ của riêng bạn và cách nhanh để thêm từ học trên lớp. <strong>Theo lộ trình</strong> hiện bước tiếp theo về ngữ âm hoặc khóa học, cùng thẻ của ngày. Đổi chế độ trong hồ sơ hoặc bằng liên kết “đổi” cạnh tiêu đề.</p><p>Các bộ đếm: <strong>đến hạn</strong> là số thẻ tới lượt hôm nay theo lịch FSRS, <strong>mới</strong> là lượng tài liệu chưa xem mà ứng dụng sẵn sàng thêm vào (hạn mức lấy từ kế hoạch của bạn, hoặc từ cài đặt nếu chưa có kế hoạch), còn <strong>đang học</strong> là tổng số thẻ đang được dùng. Nút lớn luôn dẫn tới chỗ hợp lý nhất để học tiếp.</p>
+      <p>Trang chủ thay đổi theo chế độ bạn chọn. <strong>TOCFL</strong> hiện đếm ngược tới kỳ thi, mức sẵn sàng theo cấp, đề thi TOCFL chính thức và ngữ pháp của cấp. <strong>Từ của tôi</strong> hiện lượt ôn bộ thẻ của riêng bạn và cách nhanh để thêm từ học trên lớp. <strong>Theo lộ trình</strong> hiện bước tiếp theo về ngữ âm hoặc khóa học, cùng thẻ của ngày. Đổi chế độ trong hồ sơ hoặc bằng liên kết “đổi” cạnh tiêu đề.</p><p>Các bộ đếm: <strong>đến hạn</strong> là số thẻ tới lượt hôm nay theo lịch FSRS, <strong>mới</strong> là lượng tài liệu chưa xem mà ứng dụng sẵn sàng thêm vào (hạn mức lấy từ kế hoạch của bạn, hoặc từ cài đặt nếu chưa có kế hoạch), còn <strong>đang học</strong> là tổng số thẻ đang được dùng. Nút lớn luôn dẫn tới chỗ hợp lý nhất để học tiếp.</p>
     progress_html: >-
       <p><strong>Chuỗi ngày học</strong> là số ngày liên tiếp có ôn tập. Một ngày tính từ nửa đêm tới nửa đêm theo múi giờ của thiết bị; khi bạn đi xa, những ngày đã tính vẫn giữ nguyên. Sau 30 ngày liên tiếp, nghỉ tối đa 2 ngày sẽ không làm đứt chuỗi; sau 90 ngày liên tiếp không nghỉ, có thể nghỉ tối đa 4 ngày. Ngày nghỉ không được cộng vào chuỗi, và sau mỗi lần nghỉ, việc đếm tới lần nghỉ tiếp theo bắt đầu lại từ đầu. <strong>Tỷ lệ ghi nhớ</strong> là tỷ lệ đánh giá “Biết” trở lên trong số thẻ mà FSRS cho là đã đến lúc ôn: nếu nó thấp hơn hẳn mục tiêu trong cài đặt, khoảng cách ôn đang quá dài.</p><p>Trạng thái: <strong>mới</strong> là chưa từng hiện, <strong>đang học</strong> là còn trong các bước học, <strong>mới nhớ</strong> có khoảng cách dưới ba tuần, <strong>vững</strong> là trên ba tuần. <strong>Thẻ hay quên</strong> là những thẻ bạn quên đi quên lại; tự học lại chúng đỡ tốn công hơn là để chúng chạy theo lịch.</p>
     plan_html: >-
@@ -4178,6 +4175,22 @@ vi:
       specimen:
         meaning: quả dứa
         caption: Một từ. Năm điều riêng biệt cần nhớ, mỗi điều có ngày ôn của riêng nó.
+    start:
+      heading: Bắt đầu từ đâu
+      lede: Những mục này mở cho tất cả mọi người, không cần tài khoản.
+      course:
+        other: "Khóa học do chính tôi biên soạn: %{count} bài, từ Novice 1 đến A2. Một câu chuyện xuyên suốt — bạn vừa đặt chân đến Đài Loan — kể qua những đoạn hội thoại đời thường. Toàn bộ từ vựng và ngữ pháp TOCFL theo từng cấp độ, chữ Hán, ghi chú văn hóa và bài tập."
+      exams:
+        other: "%{count} đề thi thử chính thức, kèm bản ghi âm gốc, đồng hồ đếm giờ và điểm quy đổi theo thang chính thức."
+      graded:
+        other: "%{count} truyện viết vừa với vốn từ bạn đã có."
+      grammar:
+        other: "%{count} chủ điểm ngữ pháp giải thích dễ hiểu, xếp theo cấp độ TOCFL."
+      hook:
+        question: Nhân vật chính của các bài học là bạn. Bạn tên là gì?
+        placeholder: Tên (không bắt buộc)
+        open: Mở bài đầu tiên
+        note: Tên chỉ được lưu trong trình duyệt của bạn.
     is:
       heading: Đây là gì
       items:

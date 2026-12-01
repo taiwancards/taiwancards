@@ -3,35 +3,12 @@
 require "rails_helper"
 
 RSpec.describe "Start dispatch" do
-  def finish_track!
-    Huayu::StarterTrack.lessons.each do |lesson|
-      CourseCompletion.record(
-        user: @authenticated_user,
-        slug: "#{Learn::Starter::PREFIX}#{lesson.slug}",
-        score: 1,
-        total: 1
-      )
-    end
-  end
-
-  it "sends a complete beginner to the first lesson of the first-steps track" do
-    expect(desk_start_path).to(eq(starter_lesson_path(Huayu::StarterTrack.lessons.first)))
-  end
-
-  it "keeps a beginner on the track while lessons remain" do
-    first, second = Huayu::StarterTrack.lessons.first(2)
-    CourseCompletion.record(
-      user: @authenticated_user,
-      slug: "#{Learn::Starter::PREFIX}#{first.slug}",
-      score: 1,
-      total: 1
-    )
-
-    expect(desk_start_path).to(eq(starter_lesson_path(second)))
+  it "starts a complete beginner on the sounds, never on a pre-course lesson" do
+    expect(desk_start_path).to(eq(zhuyin_training_path))
   end
 
   it "goes to cards once the track and the roadmap are behind the beginner" do
-    finish_track!
+    finish_starter(@authenticated_user)
     Onboarding::Path.new(@authenticated_user).steps.each { |step| @authenticated_user.mark_path_step!(step[:key]) }
 
     expect(desk_start_path).to(eq(study_path(mode: "today")))
@@ -54,11 +31,5 @@ RSpec.describe "Start dispatch" do
     patch("/profile", params: {user: {level: "99"}})
 
     expect(@authenticated_user.reload.level).to(eq("zero"))
-  end
-
-  it "puts someone switching from pinyin on the same track" do
-    @authenticated_user.update!(prefs: {"goal" => "guided", "level" => "phonetics"})
-
-    expect(desk_start_path).to(eq(starter_lesson_path(Huayu::StarterTrack.lessons.first)))
   end
 end

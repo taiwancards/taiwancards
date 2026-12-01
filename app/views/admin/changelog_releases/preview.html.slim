@@ -1,0 +1,20 @@
+- title = t("changelog.admin.preview_title", version: @release.version)
+- content_for(:title) { title }
+
+.py-6.space-y-5
+  header.space-y-2
+    = link_to t("changelog.admin.back_to_edit"), edit_admin_changelog_release_path(@release), class: "text-sm text-muted-foreground hover:text-foreground"
+    .flex.flex-wrap.items-center.gap-3
+      h1.text-2xl.font-bold.tracking-tight = title
+      = render "admin/changelog_releases/status", release: @release
+    = render "admin/nav"
+    p.max-w-prose.text-sm.text-muted-foreground = t("changelog.admin.preview_hint")
+
+  nav.flex.flex-wrap.gap-1 aria-label=t("changelog.admin.languages")
+    - ChangelogRelease::LANGUAGES.each do |code|
+      = link_to t("locales.#{code}"), preview_admin_changelog_release_path(@release, lang: code), lang: code, aria: {current: (code == @language ? "page" : nil)}, class: class_names("inline-flex min-h-11 items-center rounded-full px-4 text-sm font-semibold md:min-h-8", code == @language ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:bg-muted")
+
+  = link_to t("changelog.admin.preview_again"), preview_admin_changelog_release_path(@release, lang: @language), class: "inline-flex min-h-11 items-center rounded-lg border border-border px-4 text-sm font-medium hover:bg-muted md:min-h-9"
+
+  - I18n.with_locale(@language) do
+    = render "changelog/dialog", releases: @releases, seen_url: nil

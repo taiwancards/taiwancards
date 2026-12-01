@@ -6,11 +6,8 @@ module Huayu
       "novice1" => "TOCFL Novice 1",
       "novice2" => "TOCFL Novice 2",
       "a1" => "TOCFL Band A · A1",
-      "a2" => "TOCFL Band A · A2",
-      "b1" => "TOCFL Band B · B1"
+      "a2" => "TOCFL Band A · A2"
     }.freeze
-
-    GRAMMAR_LEVELS = {"novice1" => 1, "novice2" => 2, "a1" => 3, "a2" => 4, "b1" => 5}.freeze
 
     WORDS = ProcessCache.new(ttl: 600, limit: BANDS.size)
 
@@ -78,7 +75,7 @@ module Huayu
     end
 
     def completions
-      @completions ||= CourseCompletion.owned_by(@user).index_by(&:slug)
+      @completions ||= CourseCompletion.owned_by(@user).of_course.index_by(&:slug)
     end
 
     def pace
@@ -109,7 +106,7 @@ module Huayu
       lessons = CourseLessons.by_stage[stage.slug].to_a
       finished = lessons.select { |lesson| completions.key?(lesson.slug) }
       band = self.class.band_words(stage.slug)
-      level = GRAMMAR_LEVELS[stage.slug]
+      level = GrammarLessons.level_for(stage.slug)
 
       Slice.new(
         stage: stage,

@@ -3,28 +3,34 @@
 require "rails_helper"
 
 RSpec.describe "Culture notes" do
-  let(:lesson) { Huayu::CourseLessons.lessons.find(&:culture?) }
+  before { use_course_fixture }
 
-  it "lists every note under its course stage", :no_auth do
+  def page = Nokogiri::HTML(response.body)
+
+  it "lists a note shared by two lessons once, under the stage of the first, with links to both", :no_auth do
     get("/en/culture")
 
     expect(response).to(have_http_status(:ok))
-    expect(response.body).to(include(lesson.culture_for(:en)["title"]))
-    expect(response.body).to(include("id=\"#{lesson.slug}\""))
     expect(response.headers["Cache-Control"]).to(include("public"))
+    note = page.at_css("section#novice1 article#line-app")
+    expect(page.css("article#line-app").size).to(eq(1))
+    expect(note.text).to(include("Everyone is on LINE"))
+    expect(note.css("a").map { |link| link["href"] }).to(eq(%w[/en/course/hello /en/course/where-from]))
   end
 
-  it "keeps a guest away from the login-only lesson link", :no_auth do
+  it "puts a note no lesson links to last, under a neutral heading", :no_auth do
     get("/en/culture")
 
-    expect(response.body).not_to(include("/en/course/#{lesson.slug}\""))
+    section = page.at_css("section#more")
+    expect(section.at_css("h2").text).to(eq(I18n.t("culture.more")))
+    expect(section.at_css("article#night-markets").text).to(include("Night markets"))
+    expect(page.css("section[id]").last["id"]).to(eq("more"))
   end
 
-  it "links a signed-in learner to the lesson the note comes from" do
+  it "keeps the reader's language in the lesson links" do
     read_in("ru")
     get("/ru/culture")
 
-    expect(response.body).to(include(lesson.culture_for(:ru)["title"]))
-    expect(response.body).to(include("/ru/course/#{lesson.slug}"))
+    expect(response.body).to(include("/ru/course/hello"))
   end
 end

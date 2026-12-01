@@ -28,6 +28,20 @@ RSpec.describe Huayu::StarterTrack do
     end
   end
 
+  it "finds a card for every word of the track, whatever kind of dictionary entry holds it" do
+    kinds = Huayu::StarterTrack::LOOKUP_KINDS
+    texts = described_class.lessons.flat_map(&:words).map(&:zh).uniq
+    texts.each_with_index do |text, index|
+      create(:lexeme, kind: kinds[index % kinds.size], text:, readings: {"pinyin" => "a"})
+      create(:lexeme, kind: :phrase, text:, readings: {})
+    end
+
+    found = described_class.lexemes_for(described_class.lessons.flat_map(&:words))
+
+    expect(texts - found.keys).to(be_empty)
+    expect(found.values.map(&:kind).uniq).to(match_array(kinds))
+  end
+
   it "spells every phrase with one zhuyin syllable per character" do
     described_class.lessons.filter_map(&:phrase).each do |phrase|
       expect(phrase.zhuyin.split.size).to(eq(phrase.zh.scan(/\p{Han}/).size), phrase.zh)

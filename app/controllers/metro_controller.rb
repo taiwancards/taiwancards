@@ -86,12 +86,12 @@ class MetroController < ApplicationController
   def card_for(lexeme)
     {
       text: lexeme.text,
-      zhuyin: lexeme.readings["zhuyin"],
-      pinyin: lexeme.readings["pinyin"],
-      meaning: lexeme.meaning(I18n.locale),
+      zhuyin: lexeme.page_readings["zhuyin"],
+      pinyin: lexeme.page_readings["pinyin"],
+      meaning: lexeme.page_meaning(I18n.locale),
       lines: line_names(lexeme),
-      abbr: lexeme.data.dig("abbr", "text"),
-      abbrReading: lexeme.data.dig("abbr", "zhuyin") || lexeme.data.dig("abbr", "pinyin"),
+      abbr: lexeme.page_value("abbr")&.dig("text"),
+      abbrReading: lexeme.page_value("abbr")&.dig("zhuyin") || lexeme.page_value("abbr")&.dig("pinyin"),
       href: dict_entry_path(lexeme.text)
     }
   end

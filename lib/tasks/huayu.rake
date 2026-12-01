@@ -59,6 +59,11 @@ namespace(:huayu) do
     pp(Huayu::CangjieImporter.new.call)
   end
 
+  desc("Build the browser table of character readings for names written in characters (upload with bin/distribute assets)")
+  task(name_readings: :environment) do
+    pp(Huayu::NameReadings.new.call)
+  end
+
   desc("Backfill missing pinyin/zhuyin/English on every lexeme from CC-CEDICT (idempotent, non-destructive)")
   task(enrich_cedict: :environment) do
     pp(Huayu::CedictEnricher.new.call)
@@ -273,12 +278,13 @@ namespace(:huayu) do
         "huayu:import_radicals",
         "huayu:enrich_cedict",
         "huayu:import_readings",
-        "huayu:enrich_ru",
-        "huayu:enrich_gloss_overrides",
         "huayu:import_everyday",
         "huayu:import_medicine",
         "huayu:import_games",
         "huayu:import_common_words",
+        "huayu:repair_homonyms",
+        "huayu:enrich_ru",
+        "huayu:enrich_gloss_overrides",
         "huayu:compute_difficulty",
         "huayu:reorder_readings",
         "huayu:reading_overrides",
@@ -294,7 +300,9 @@ namespace(:huayu) do
       RakeProgress.finish("huayu:build:open", started)
     end
 
-    desc("Add the owner-only textbook layer: lessons, vocabulary and audio (idempotent; requires the private data repository)")
+    desc(
+      "Add the owner-only textbook layer: lessons, vocabulary and audio (idempotent; requires the private data repository)"
+    )
     task(restricted: :environment) do
       started = RakeProgress.clock
       steps = [
@@ -363,6 +371,29 @@ namespace(:huayu) do
   task(import_song_vocabulary: :environment) do
     result = Huayu::SongVocabularyImporter.new.call
     puts("song vocabulary: #{result.imported} imported, #{result.skipped} skipped")
+  end
+
+  desc("Give homonym page entries back their dictionary headline, readings and senses (idempotent)")
+  task(repair_homonyms: :environment) do
+    repair = Huayu::HomonymRepair.new
+    repair.drift? ? repair.call : puts("homonyms: nothing to repair")
+  end
+
+  desc("List, per locale, the homonym page entries whose dictionary word has no headline gloss")
+  task(homonym_gaps: :environment) do
+    Huayu::HomonymRepair.new(io: StringIO.new).gaps.each do |locale, texts|
+      puts("#{locale}: #{texts.size}")
+      texts.each_slice(20) { |slice| puts("  #{slice.join(" ")}") }
+    end
+  end
+
+  desc("Report page entries without a homonym decision and same-word entries whose gloss shares nothing with the word")
+  task(homonym_audit: :environment) do
+    report = Huayu::HomonymAudit.new.call
+    {"undecided" => report.undecided, "suspicious" => report.suspicious}.each do |label, rows|
+      puts("#{label}: #{rows.size}")
+      rows.each { |row| puts("  #{row.file}\t#{row.text}\t#{row.gloss}") }
+    end
   end
 end
 

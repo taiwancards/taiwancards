@@ -1,63 +1,101 @@
 - content_for(:title, t("course.title"))
-= render("course/progress_bar", slice: @slice)
 
-.py-6.space-y-6
-  header.space-y-2
+.pt-4.pb-6.space-y-4 data=persona_attributes
+  header.space-y-1
     h1.text-2xl.font-bold.tracking-tight = t("course.title")
     p.text-sm.leading-relaxed.text-muted-foreground = t("course.lede")
 
-  - if @resume
-    = link_to course_lesson_path(@resume), class: "flex items-center justify-between gap-3 rounded-xl border border-primary bg-card px-4 py-3 hover:bg-muted" do
-      div
-        .text-xs.uppercase.tracking-wide.text-muted-foreground = t("course.resume")
-        .text-sm.font-semibold
+  .space-y-2
+    section.rounded-xl.border.border-border.bg-card.px-3 aria-labelledby="persona-heading"
+      h2.sr-only#persona-heading = t("course.persona.heading")
+      .flex.min-h-11.items-center.justify-between.gap-3
+        p.min-w-0.truncate.text-sm.font-medium[
+          title=t("course.persona.lede")
+          data-persona-target="summary" data-persona-empty-text=t("course.persona.heading") ] = t("course.persona.heading")
+        button.inline-flex.min-h-11.shrink-0.items-center.text-sm.font-medium.text-primary.underline-offset-2[
+          type="button" hidden=true data-persona-target="opener" data-action="persona#edit" class="hover:underline md:min-h-9" ]
+          = t("course.persona.open")
+      .pb-3 hidden=true data-persona-target="panel"
+        = render("course/persona_form")
+
+    - if @resume
+      = link_to course_lesson_path(@resume), class: "flex min-h-11 items-center gap-2 rounded-xl border border-primary bg-card px-3 text-sm hover:bg-muted" do
+        span.shrink-0.text-xs.text-muted-foreground = "#{t("course.resume")}:"
+        span.min-w-0.truncate.font-semibold
           span.tabular-nums = course_lesson_number(@resume)
           span.mx-1 ·
-          = @resume.title_for(I18n.locale)
-      span.text-muted-foreground →
+          = @resume.heading(I18n.locale)
+        span.ml-auto.shrink-0.text-muted-foreground aria-hidden="true" →
 
   - if @stages.empty?
     p.rounded-lg.border.border-dashed.border-border.px-4.py-10.text-center.text-sm.text-muted-foreground
       = t("course.empty")
+  - else
+    .space-y-6[
+      data-controller="tabs" data-tabs-fragment-value="true" data-tabs-active-value=@stage_tab
+      data-tabs-active-class="border-primary bg-primary text-primary-foreground shadow-sm"
+      data-tabs-inactive-class="border-border bg-card text-foreground hover:bg-muted"
+      data-action="hashchange@window->tabs#follow" ]
+      nav.overflow-x-auto aria-label=t("course.title")
+        .flex.gap-1.5 class="sm:gap-2" role="tablist"
+          - @stages.each do |stage|
+            - lessons = @by_stage[stage.slug].to_a
+            - slice = @progress&.slice_for(stage.slug)
+            a.flex.min-h-11.min-w-20.flex-1.basis-0.flex-col.justify-start.rounded-xl.border-2.border-border.bg-card.px-1.5.py-2.text-left.transition-colors[
+              class="sm:px-3"
+              href="#stage-#{stage.slug}" id="tab-#{stage.slug}" role="tab" aria-controls="stage-#{stage.slug}"
+              data-tabs-target="tab" data-tab-name=stage.slug data-action="tabs#select keydown->tabs#move" ]
+              span.whitespace-nowrap.text-sm.font-bold.tabular-nums = stage.band.to_s.delete_prefix("TOCFL ")
+              span.sr-only.truncate.whitespace-nowrap.text-sm.font-medium class="lg:not-sr-only lg:mt-0.5" = stage.title(I18n.locale)
+              span.mt-0.5.whitespace-nowrap.text-2xs.tabular-nums.opacity-75 = t("course.stage_lessons", count: lessons.size)
+              - if slice
+                span.mt-1.block.h-1.w-full.overflow-hidden.rounded-full.bg-current/15 title="#{slice.done}/#{slice.lessons}"
+                  span.block.h-full.rounded-full.bg-current.opacity-70 style="width: #{slice.percent}%"
 
-  - @stages.each do |stage|
-    - lessons = @by_stage[stage.slug].to_a
-    - next if lessons.empty?
-    - slice = @progress&.slice_for(stage.slug)
-    section.space-y-3
-      header.space-y-1
-        .flex.flex-wrap.items-baseline.gap-2
-          h2.text-lg.font-semibold = stage.title(I18n.locale)
-          span.rounded-full.border.border-border.px-2.py-0.5.text-xs.text-muted-foreground = stage.band
-          - if slice
-            span.ml-auto.text-sm.font-semibold.tabular-nums = "#{slice.percent}%"
-          - else
-            span.ml-auto.text-xs.tabular-nums.text-muted-foreground = t("course.stage_lessons", count: lessons.size)
-        - if slice
-          .h-1.5.w-full.overflow-hidden.rounded-full.bg-muted
-            .h-full.rounded-full.bg-primary style="width: #{slice.percent}%"
-          p.text-xs.tabular-nums.text-muted-foreground
-            = "#{t("course.bar_lessons")} #{slice.done}/#{slice.lessons} · #{t("course.bar_words")} #{slice.words_met}/#{slice.words_total} · #{t("course.bar_grammar")} #{slice.grammar_met}/#{slice.grammar_total}"
-        p.text-sm.leading-relaxed.text-muted-foreground = stage.body(I18n.locale)
-      .grid.gap-3 class="sm:grid-cols-2 xl:grid-cols-3"
-        - lessons.each do |lesson|
-          - completion = @completions[lesson.slug]
-          = link_to course_lesson_path(lesson), class: "block min-w-0 rounded-xl border border-border bg-card p-4 hover:bg-muted" do
-            .flex.items-baseline.justify-between.gap-3
-              span.text-xs.tabular-nums.text-muted-foreground = course_lesson_number(lesson)
-              - if completion
-                span.shrink-0.text-xs.text-emerald-600 = "✓ #{completion.score}/#{completion.total}"
-            .mt-1.flex.min-w-0.flex-wrap.items-baseline.gap-x-2
-              span.min-w-0.break-words.text-base.font-semibold = lesson.title_for(I18n.locale)
-              span.break-all.text-sm.text-muted-foreground lang="zh-TW" = lesson.zh_title
-            .mt-1.line-clamp-2.text-sm.text-muted-foreground = lesson.goal_for(I18n.locale)
-      - if stage.exam.any?
-        - exam_done = @completions["#{CourseController::EXAM_PREFIX}#{stage.slug}"]
-        = link_to course_exam_path(stage), class: "flex items-center justify-between gap-3 rounded-xl border border-dashed border-border px-4 py-3 text-sm hover:bg-muted" do
-          span
-            span.font-medium = t("course.level_exam")
-            span.ml-2.text-xs.text-muted-foreground = t("course.level_exam_hint", count: stage.exam.size)
-          - if exam_done
-            span.shrink-0.text-xs.text-emerald-600 = "✓ #{exam_done.score}/#{exam_done.total}"
-          - else
-            span.text-muted-foreground →
+      - @stages.each_with_index do |stage, index|
+        - lessons = @by_stage[stage.slug].to_a
+        - slice = @progress&.slice_for(stage.slug)
+        section.space-y-3[
+          id="stage-#{stage.slug}" role="tabpanel" aria-labelledby="tab-#{stage.slug}"
+          data-tabs-target="panel" data-tab-name=stage.slug ]
+          - if index.zero? && @starter.shown? && Huayu::StarterTrack.available?
+            = render("starter_lessons/precourse", starter: @starter)
+          header.space-y-1
+            .flex.flex-wrap.items-baseline.gap-2
+              h2.text-lg.font-semibold = stage.title(I18n.locale)
+              span.rounded-full.border.border-border.px-2.py-0.5.text-xs.text-muted-foreground = stage.band
+              - if slice
+                span.ml-auto.text-sm.font-semibold.tabular-nums = "#{slice.percent}%"
+                = link_to t("course.details"), course_progress_path, class: "inline-flex min-h-11 items-center text-xs text-muted-foreground hover:text-foreground md:min-h-0"
+              - else
+                span.ml-auto.text-xs.tabular-nums.text-muted-foreground = t("course.stage_lessons", count: lessons.size)
+            - if slice
+              .h-1.5.w-full.overflow-hidden.rounded-full.bg-muted
+                .h-full.rounded-full.bg-primary style="width: #{slice.percent}%"
+              p.text-xs.tabular-nums.text-muted-foreground
+                = "#{t("course.bar_lessons")} #{slice.done}/#{slice.lessons} · #{t("course.bar_words")} #{slice.words_met}/#{slice.words_total} · #{t("course.bar_grammar")} #{slice.grammar_met}/#{slice.grammar_total}"
+            p.text-sm.leading-relaxed.text-muted-foreground = stage.body(I18n.locale)
+          .grid.gap-3 class="sm:grid-cols-2 xl:grid-cols-3"
+            - lessons.each do |lesson|
+              - completion = @completions[lesson.slug]
+              = link_to course_lesson_path(lesson), class: "block min-w-0 rounded-xl border border-border bg-card p-4 hover:bg-muted" do
+                .flex.items-baseline.justify-between.gap-3
+                  span.text-xs.tabular-nums.text-muted-foreground = course_lesson_number(lesson)
+                  - if completion
+                    span.shrink-0.text-xs.text-emerald-600 = "✓ #{completion.score}/#{completion.total}"
+                .mt-1.flex.min-w-0.flex-wrap.items-baseline.gap-x-2
+                  - if (title = lesson.title_for(I18n.locale)).present?
+                    span.min-w-0.break-words.text-base.font-semibold = persona_text(title, lesson.title_in(I18n.locale), interactive: false)
+                  span.break-all.text-sm.text-muted-foreground lang="zh-TW" = lesson.zh_title
+                - if (situation = lesson.situation_for(I18n.locale)).present?
+                  .mt-1.line-clamp-2.text-sm.text-muted-foreground = persona_text(situation, lesson.situation_in(I18n.locale), interactive: false)
+          - if stage.exam.any?
+            - exam_done = @completions[stage.exam_slug]
+            = link_to course_exam_path(stage), class: "flex items-center justify-between gap-3 rounded-xl border border-dashed border-border px-4 py-3 text-sm hover:bg-muted" do
+              span
+                span.font-medium = t("course.level_exam")
+                span.ml-2.text-xs.text-muted-foreground = t("course.level_exam_hint", count: stage.exam.size)
+              - if exam_done
+                span.shrink-0.text-xs.text-emerald-600 = "✓ #{exam_done.score}/#{exam_done.total}"
+              - else
+                span.text-muted-foreground →

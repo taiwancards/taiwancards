@@ -44,3 +44,5 @@ html lang=I18n.locale class=html_preference_classes
           div hidden=true data-controller="time-zone" data-time-zone-current-value=current_user.time_zone data-time-zone-url-value=time_zone_path(locale: nil)
         - if goal_picker?
           = render "shared/goal_picker"
+        - if changelog_announcement?
+          = turbo_frame_tag("changelog", src: changelog_news_path(locale: nil), target: "_top")

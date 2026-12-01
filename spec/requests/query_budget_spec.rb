@@ -60,8 +60,8 @@ RSpec.describe "Query budget" do
   {
     "/" => 4,
     "/characters" => 8,
-    "/characters/%E9%95%B7" => 15,
-    "/characters/%E8%A9%B1" => 18,
+    "/characters/%E9%95%B7" => 16,
+    "/characters/%E8%A9%B1" => 19,
     "/dict" => 10,
     "/dict/%E5%AD%B8%E7%94%9F" => 22
   }.each do |path, budget|

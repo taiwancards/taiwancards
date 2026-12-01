@@ -3,61 +3,53 @@
 require "rails_helper"
 
 RSpec.describe Huayu::CourseExplainer do
+  let(:languages) { {en: nil, ru: nil, vi: nil, de: nil, ind: nil, ja: nil} }
+
   let(:words) do
     [
       Huayu::CourseLessons::Word.new(
+        **languages,
         zh: "晚上",
         zhuyin: "ㄨㄢˇ ˙ㄕㄤ",
         pinyin: "wǎnshang",
         pos: "n.",
         en: "evening",
         ru: "вечер",
-        vi: "buổi tối",
-        de: nil,
-        ind: nil,
-        ja: nil,
         register: "standard",
-        note: {"en" => "After dark, until bedtime.", "ru" => "От темноты до сна."}
+        tier: "list",
+        form_of: nil
       )
     ]
   end
 
-  let(:grammar) {
-    [
-      Huayu::CourseLessons::GrammarRef.new(
-        slug: "weekdays",
-        note: {"en" => "Sunday is 禮拜天.", "ru" => "Воскресенье — 禮拜天."}
-      )
-    ]
-  }
-  let(:usage) {
+  let(:usage) do
     [
       Huayu::CourseLessons::Usage.new(
+        **languages,
+        zh: "禮拜六",
         street: "禮拜六",
         standard: "星期六",
         en: "Say 禮拜 in speech.",
-        ru: "В речи — 禮拜.",
-        vi: "Khi nói dùng 禮拜.",
-        de: nil,
-        ind: nil,
-        ja: nil
+        ru: "В речи — 禮拜."
+      ),
+      Huayu::CourseLessons::Usage.new(
+        **languages,
+        zh: "不會",
+        street: nil,
+        standard: nil,
+        en: "The answer to thanks."
       )
     ]
-  }
+  end
+
   let(:lines) do
     [
       Huayu::CourseLessons::Line.new(
+        **languages,
         who: "安安",
         zh: "你禮拜六有空嗎？",
         en: "Free on Saturday?",
-        ru: "В субботу свободен?",
-        vi: "Thứ Bảy rảnh không?",
-        de: nil,
-        ind: nil,
-        ja: nil,
-        zhuyin: nil,
-        pinyin: nil,
-        grammar: ["weekdays"]
+        grammar: ["ma"]
       )
     ]
   end
@@ -69,13 +61,13 @@ RSpec.describe Huayu::CourseExplainer do
       stage: "novice1",
       zh_title: "",
       title: {},
-      goal: {},
+      situation: {},
       say: nil,
       kind: "dialogue",
       lines:,
       vocabulary: words,
-      grammar:,
-      culture: {},
+      grammar: [Huayu::CourseLessons::GrammarRef.new(slug: "ma")],
+      culture_note: nil,
       usage:,
       exercises: []
     )
@@ -92,38 +84,46 @@ RSpec.describe Huayu::CourseExplainer do
       answer: fields.fetch(:answer, 0),
       chunks: fields.fetch(:chunks, []),
       order: [],
-      pairs: []
+      pairs: [],
+      grammar: fields[:grammar]
     )
   end
 
-  it "gives a word task the word with its reading, gloss and note" do
-    note = explainer.call(task("reading", options: ["早上", "晚上"], answer: 1), :ru)
+  it "gives a word task the word with its reading and gloss" do
+    note = explainer.call(task("reading", options: %w[早上 晚上], answer: 1), :ru)
 
-    expect([note.kind, note.zh, note.reading, note.body, note.detail]).to(
-      eq([:word, "晚上", "ㄨㄢˇ ˙ㄕㄤ · wǎnshang", "вечер", "От темноты до сна."])
+    expect([note.kind, note.zh, note.reading, note.body]).to(
+      eq([:word, "晚上", "ㄨㄢˇ ˙ㄕㄤ · wǎnshang", "вечер"])
     )
   end
 
-  it "explains a sentence task with the teacher's note for the line's grammar point" do
+  it "links a sentence task to the grammar lesson its line carries" do
     note = explainer.call(task("order", chunks: %w[你 禮拜 六 有空 嗎]), :en)
 
-    expect([note.kind, note.body]).to(eq([:grammar, "Sunday is 禮拜天."]))
+    expect([note.kind, note.grammar.slug]).to(eq([:grammar, "ma"]))
   end
 
-  it "finds the line of a cloze once the blank is filled with the answer" do
-    note = explainer.call(task("cloze", zh: "你＿＿六有空嗎？", options: %w[晚上 禮拜], answer: 1), :ru)
+  it "links an authored cloze to the grammar lesson it names" do
+    note = explainer.call(task("cloze", zh: "我＿＿學生。", options: %w[是 很], grammar: "shi"), :en)
 
-    expect(note.body).to(eq("Воскресенье — 禮拜天."))
+    expect([note.kind, note.grammar.slug]).to(eq([:grammar, "shi"]))
   end
 
-  it "explains a street task with the usage note" do
+  it "explains a street task with its usage note" do
     note = explainer.call(task("street", zh: "星期六", options: %w[晚上 禮拜六], answer: 1), :en)
 
     expect([note.kind, note.zh, note.body]).to(eq([:usage, "星期六 → 禮拜六", "Say 禮拜 in speech."]))
   end
 
+  it "explains a situation task with the note about the phrase its answer uses" do
+    note = explainer.call(task("situation", options: ["謝謝！", "不會啦！"], answer: 1), :en)
+
+    expect([note.kind, note.zh, note.body]).to(eq([:usage, "不會", "The answer to thanks."]))
+  end
+
   it "stays silent when there is nothing true to say" do
     expect(explainer.call(task("pair"), :en)).to(be_nil)
     expect(explainer.call(task("order", chunks: %w[我 很 好]), :en)).to(be_nil)
+    expect(explainer.call(task("situation", options: %w[好 對]), :en)).to(be_nil)
   end
 end

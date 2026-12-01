@@ -1,0 +1,9 @@
+- lexeme = local_assigns.fetch(:lexeme)
+- linked = local_assigns.fetch(:linked, false)
+- gloss = lexeme.page_meaning if lexeme.page_side?
+- if gloss.present?
+  p.flex.flex-wrap.items-baseline.gap-x-2.gap-y-1.text-sm.text-muted-foreground class=local_assigns[:css]
+    span.font-medium = t("words.page_use")
+    span = gloss
+    - if linked && SourceBadgesHelper::SECTIONS.key?(lexeme.page_source)
+      span.text-xs = source_badge(lexeme.page_source)

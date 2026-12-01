@@ -1,0 +1,83 @@
+de:
+  date:
+    formats:
+      changelog: "%-d. %B %Y"
+  activerecord:
+    attributes:
+      changelog_release:
+        version: Version
+        released_on: Datum
+    errors:
+      models:
+        changelog_release:
+          incomplete: "Zum Veröffentlichen braucht jede Sprache mindestens einen Punkt. Noch leer: %{languages}"
+          published: Eine veröffentlichte Ausgabe kann nicht gelöscht werden. Nimm sie zuerst zurück.
+          attributes:
+            version:
+              invalid: "muss aus Zahlen mit Punkten bestehen, etwa 5.0"
+              locked: lässt sich nicht ändern, solange die Ausgabe veröffentlicht ist
+  changelog:
+    link: Neuigkeiten
+    unseen: es gibt Neues
+    version: Version %{version}
+    dialog:
+      title: Neuigkeiten
+      close: Schließen
+      done: Verstanden
+      history: Alle Neuigkeiten
+    page:
+      title: Neuigkeiten
+      description: Alle Updates von TaiwanCards, die neuesten zuerst.
+      empty: Hier ist noch nichts. Neue Funktionen und Korrekturen erscheinen auf dieser Seite, sobald sie da sind.
+    admin:
+      title: Neuigkeiten
+      lede: Ausgaben für das Fenster „Was ist neu“ und die Verlaufsseite. Ein Entwurf ist nur hier zu sehen. Nach dem Veröffentlichen öffnet eine Ausgabe mit eingeschaltetem Fenster dieses einmal für alle angemeldeten Lernenden, die sie noch nicht gesehen haben.
+      new: Neue Ausgabe
+      new_title: Neue Ausgabe
+      empty: Noch keine Ausgaben.
+      back: ← Alle Ausgaben
+      back_to_edit: ← Zurück zum Bearbeiten
+      status:
+        draft: Entwurf
+        published: Veröffentlicht
+      published_on: "veröffentlicht %{at}"
+      popup_on: Fenster
+      popup_off: Nur Verlauf
+      version: Version
+      released_on: Datum
+      version_hint: Zahlen mit Punkten, etwa 5.0 oder 4.12; danach werden die Ausgaben sortiert, 1.10 kommt also nach 1.9.
+      version_locked: Solange die Ausgabe veröffentlicht ist, bleibt die Version fest; nimm sie zurück, um die Version zu ändern.
+      announce: Fenster für Nutzer öffnen
+      announce_hint: Ausgeschaltet erscheint die Ausgabe nur auf der Verlaufsseite, und der Link „Neuigkeiten“ bekommt einen Punkt.
+      languages: Texte
+      languages_hint: Jeder Punkt in eine eigene Zeile; eine einzelne Zeile wird als Absatz gezeigt. Nur reiner Text. Eine Überschrift ersetzt in dieser Sprache die Zeile „Version · Datum“. Zum Veröffentlichen braucht jede Sprache Punkte.
+      heading: Überschrift (optional)
+      items: Punkte, einer pro Zeile
+      items_hint: "Einzige Ausnahme vom reinen Text ist ein Link auf eine Seite der Website: [Text](/Pfad), etwa [Kurs](/course). Er öffnet sich in der Sprache der Lernenden."
+      lines:
+        one: "%{count} Punkt"
+        other: "%{count} Punkte"
+      empty_language: leer
+      missing: "Noch leer: %{languages}"
+      complete: Alle Sprachen haben Text.
+      save_draft: Entwurf speichern
+      save: Änderungen speichern
+      live_hint: Diese Ausgabe ist veröffentlicht. Gespeicherte Änderungen sehen die Lernenden sofort, das Fenster öffnet sich dadurch nicht noch einmal.
+      publish: Veröffentlichen
+      publish_confirm: Diese Ausgabe veröffentlichen? Die Lernenden sehen sie sofort, und bei eingeschaltetem Fenster bekommt es jeder, der sie noch nicht gesehen hat, einmal.
+      unpublish: Zurücknehmen
+      unpublish_confirm: Diese Ausgabe zurück zu den Entwürfen legen? Die Lernenden sehen sie dann nicht mehr.
+      preview: Speichern und ansehen
+      delete: Entwurf löschen
+      delete_confirm: Diesen Entwurf löschen?
+      locked: Eine veröffentlichte Ausgabe kann nicht gelöscht werden. Nimm sie zuerst zurück.
+      notice_save: Gespeichert.
+      notice_publish: Veröffentlicht.
+      notice_unpublish: Zurück bei den Entwürfen.
+      notice_preview: Gespeichert.
+      notice_deleted: Entwurf gelöscht.
+      edge_stale: Gespeichert, aber der Cloudflare-Cache ließ sich nicht leeren; Gäste sehen den alten Verlauf womöglich noch bis zu einem Tag.
+      below_newest: "Version %{version} ist niedriger als die veröffentlichte %{newest} und erscheint deshalb nur im Verlauf: Wer %{newest} schon gesehen hat, bekommt dazu kein Fenster."
+      preview_title: "Vorschau · %{version}"
+      preview_hint: Das Fenster genau so, wie Lernende es sehen, mit dem zuletzt gespeicherten Text. Schließen markiert nichts als gesehen.
+      preview_again: Fenster erneut öffnen

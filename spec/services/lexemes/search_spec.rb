@@ -249,4 +249,24 @@ RSpec.describe Lexemes::Search do
       expect(texts("paise").index("派色")).to(be < texts("paise").index("歹勢"))
     end
   end
+
+  describe "a homonym" do
+    it "is found by the gloss of its page entry while it shows the dictionary headline" do
+      lexeme = create(
+        :lexeme,
+        kind: :word,
+        text: "幸福",
+        score: 5,
+        readings: {"pinyin" => "xìngfú", "zhuyin" => "ㄒㄧㄥˋ ㄈㄨˊ"},
+        meanings: {"en" => "happiness"},
+        data: {"page" => {"meanings" => {"en" => "Xingfu (MRT station)"}}}
+      )
+
+      results = described_class.new.call("MRT station").results
+
+      expect(results.map(&:lexeme)).to(include(lexeme))
+      expect(results.find { |result| result.lexeme == lexeme }.tier).to(eq(described_class::MEANING))
+      expect(lexeme.meaning(:en)).to(eq("happiness"))
+    end
+  end
 end

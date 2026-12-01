@@ -64,6 +64,11 @@ class DictController < ApplicationController
     @sketch = @profile.sketch
     @sketch_lexemes = resolve_collocates(@sketch)
     @revised = @profile.revised_senses(level: current_user&.level_grade)
+    @taught_in = Huayu::CourseLessons.taught_word(
+      course_spellings(lexeme),
+      page: lexeme.kind,
+      kinds: [lexeme.kind, ("measure_word" if @liangci.measure_word)].compact
+    )
   end
 
   def activate
@@ -79,6 +84,11 @@ class DictController < ApplicationController
     return {} if texts.empty?
 
     Lexeme.visible_to(current_user).where(kind: %i[word collocation character], text: texts).index_by(&:text)
+  end
+
+  def course_spellings(lexeme)
+    forms = Huayu::VariantForms.new(user: current_user).spellings(lexeme.text)
+    [lexeme.text, @spelling, *@variants.map(&:text), *forms].uniq
   end
 
   def content_key

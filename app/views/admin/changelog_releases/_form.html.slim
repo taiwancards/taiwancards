@@ -1,0 +1,71 @@
+- field = "w-full rounded-lg border border-border bg-card px-3 py-2 text-sm"
+- secondary = "inline-flex min-h-11 cursor-pointer items-center rounded-lg border border-border px-4 text-sm font-medium hover:bg-muted disabled:cursor-not-allowed disabled:opacity-50 md:min-h-9"
+- primary = "inline-flex min-h-11 cursor-pointer items-center rounded-lg bg-primary px-4 text-sm font-semibold text-primary-foreground hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50 md:min-h-9"
+- live = release.status_in_database == "published"
+- missing = release.missing_languages.map { |code| t("locales.#{code}") }
+- url = release.persisted? ? admin_changelog_release_path(release) : admin_changelog_releases_path
+
+- if release.errors.any?
+  ul.list-disc.space-y-1.rounded-lg.border.px-3.py-2.pl-8.text-sm.text-destructive[
+    class="border-destructive/40 bg-destructive/10" role="alert" ]
+    - release.errors.full_messages.each do |message|
+      li = message
+
+- editor = {controller: "changelog-editor", changelog_editor_lines_value: t("changelog.admin.lines").to_json, changelog_editor_empty_value: t("changelog.admin.empty_language"), changelog_editor_missing_value: t("changelog.admin.missing", languages: "%{languages}"), changelog_editor_complete_value: t("changelog.admin.complete")}
+
+= form_with model: release, url:, class: "space-y-5", data: editor do |form|
+  section.space-y-3.rounded-xl.border.border-border.bg-card.p-4
+    .grid.gap-4 class="sm:grid-cols-[minmax(0,11rem)_minmax(0,13rem)_minmax(0,1fr)] sm:items-end"
+      .min-w-0.space-y-1
+        = form.label :version, t("changelog.admin.version"), class: "text-sm font-medium"
+        = form.text_field :version, required: true, disabled: live, autocomplete: "off", pattern: "\\d+(\\.\\d+)*", placeholder: "5.0", class: "#{field} tabular-nums disabled:opacity-60"
+      .min-w-0.space-y-1
+        = form.label :released_on, t("changelog.admin.released_on"), class: "text-sm font-medium"
+        = form.date_field :released_on, required: true, class: field
+      label.flex.min-h-11.cursor-pointer.items-center.gap-3.md:min-h-9
+        = form.check_box :announce, class: "size-5 shrink-0 accent-primary"
+        span.text-sm.font-medium = t("changelog.admin.announce")
+    p.text-xs.leading-relaxed.text-muted-foreground
+      = t(live ? "changelog.admin.version_locked" : "changelog.admin.version_hint")
+      = " "
+      = t("changelog.admin.announce_hint")
+
+  fieldset.min-w-0.space-y-3
+    legend.text-base.font-semibold = t("changelog.admin.languages")
+    p.text-xs.leading-relaxed.text-muted-foreground = t("changelog.admin.languages_hint")
+    .grid.gap-4 class="md:grid-cols-2 xl:grid-cols-3"
+      - ChangelogRelease::LANGUAGES.each do |code|
+        - key = Locales.key(code)
+        - count = release.items(code).size
+        - language = t("locales.#{code}")
+        section.min-w-0.space-y-2.rounded-xl.border.border-border.bg-card.p-3
+          .flex.items-center.justify-between.gap-2
+            h2.min-w-0.truncate.text-sm.font-semibold
+              = language
+              span.ms-1.text-xs.font-normal.uppercase.text-muted-foreground = code
+            span.shrink-0.rounded-full.px-2.py-0.5.text-xs.font-medium.tabular-nums[
+              class="bg-muted text-muted-foreground data-[state=empty]:bg-destructive/10 data-[state=empty]:text-destructive"
+              data-changelog-editor-target="count" data-state=(count.zero? ? "empty" : "filled") aria-live="polite" ]
+              = count.zero? ? t("changelog.admin.empty_language") : t("changelog.admin.lines", count:)
+          .space-y-1
+            = label_tag "changelog_release_texts_#{key}_heading", t("changelog.admin.heading"), class: "text-xs font-medium text-muted-foreground"
+            = text_field_tag "changelog_release[texts][#{key}][heading]", release.heading(code), id: "changelog_release_texts_#{key}_heading", lang: code, maxlength: 200, autocomplete: "off", class: field
+          .space-y-1
+            = label_tag "changelog_release_texts_#{key}_items", t("changelog.admin.items"), class: "text-xs font-medium text-muted-foreground"
+            = text_area_tag "changelog_release[texts][#{key}][items]", release.items_text(code), id: "changelog_release_texts_#{key}_items", lang: code, rows: 7, class: "#{field} min-h-40 leading-relaxed", aria: {describedby: "changelog_release_texts_#{key}_items_hint"}, data: {changelog_editor_target: "items", language:, action: "input->changelog-editor#count"}
+            p.text-xs.leading-relaxed.text-muted-foreground id="changelog_release_texts_#{key}_items_hint" = t("changelog.admin.items_hint")
+
+  - if live
+    p.text-xs.leading-relaxed.text-muted-foreground = t("changelog.admin.live_hint")
+  .flex.flex-wrap.items-center.gap-2
+    = form.button t(live ? "changelog.admin.save" : "changelog.admin.save_draft"), name: "step", value: "save", class: secondary
+    - if live
+      = form.button t("changelog.admin.unpublish"), name: "step", value: "unpublish", class: secondary, data: {turbo_confirm: t("changelog.admin.unpublish_confirm")}
+    - else
+      = form.button t("changelog.admin.publish"), name: "step", value: "publish", disabled: missing.any?, class: primary, data: {changelog_editor_target: "publish", turbo_confirm: t("changelog.admin.publish_confirm")}
+    = form.button t("changelog.admin.preview"), name: "step", value: "preview", class: secondary
+    p.text-sm class="data-[state=missing]:text-destructive" data-changelog-editor-target="missing" data-state=(missing.any? ? "missing" : "complete") aria-live="polite"
+      = missing.any? ? t("changelog.admin.missing", languages: missing.join(", ")) : t("changelog.admin.complete")
+
+- if release.persisted? && !live
+  = button_to t("changelog.admin.delete"), admin_changelog_release_path(release), method: :delete, form: {data: {turbo_confirm: t("changelog.admin.delete_confirm")}}, class: "min-h-11 cursor-pointer rounded-lg border border-red-500 px-4 text-sm font-medium text-red-600 hover:bg-red-500/10 md:min-h-9"

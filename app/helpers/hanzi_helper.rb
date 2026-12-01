@@ -25,6 +25,8 @@ module HanziHelper
     "scripts/#{char}-#{era}.svg"
   end
 
+  def strokes_url_for(char) = character_strokes_path(char, locale: nil, v: Huayu::StrokeData.version)
+
   IDS = {
     "⿰" => "left_right",
     "⿱" => "top_bottom",

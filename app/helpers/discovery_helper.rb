@@ -36,7 +36,7 @@ module DiscoveryHelper
     when "phrases"
       "#{subject.zh} · #{subject.name(I18n.locale)}"
     when "culture"
-      subject.culture_for(I18n.locale)["title"]
+      subject.title(I18n.locale)
     else
       t("discovery.pronunciation.title")
     end

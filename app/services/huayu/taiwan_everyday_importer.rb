@@ -36,8 +36,19 @@ module Huayu
     def accepted?(entry) = ORIGINS.include?(entry["origin"].to_s) && REGISTERS.include?(entry["register"].to_s)
 
     def import(entry, index)
-      lexeme = @upserter.word(entry["text"], readings: readings(entry), meanings: meanings(entry), source: SOURCE)
-      lexeme.data = lexeme.data.merge(metadata(entry))
+      homonym = homonym?(entry, @upserter.find_word(entry["text"]))
+      lexeme = @upserter.word(
+        entry["text"],
+        readings: homonym ? {} : readings(entry),
+        meanings: homonym ? {} : meanings(entry),
+        source: SOURCE
+      )
+      lexeme.data = if homonym
+        split(lexeme.data, entry, metadata(entry))
+      else
+        lexeme.data.merge(metadata(entry)).except(Lexeme::PAGE_KEY)
+      end
+
       lexeme.save! if lexeme.changed?
 
       @upserter.link_characters(lexeme)
@@ -52,11 +63,13 @@ module Huayu
         next if form.nil?
         next if form["text"] == lexeme.text
 
+        current = @upserter.find_word(form["text"])
         variant = @upserter.word(
           form["text"],
           readings: {"pinyin" => form["pinyin"], "zhuyin" => form["zhuyin"]}.compact_blank,
           meanings: meanings(entry).compact_blank,
-          source: SOURCE
+          source: SOURCE,
+          fill: current.present? && (current.dictionary_word? || current.page_side?)
         )
         counterpart = kind == "abbr" ? "full" : "abbr"
         variant.data = variant.data.merge("variant_of" => lexeme.text, counterpart => back_reference(lexeme))
@@ -68,8 +81,8 @@ module Huayu
     def back_reference(lexeme)
       {
         "text" => lexeme.text,
-        "pinyin" => lexeme.readings["pinyin"],
-        "zhuyin" => lexeme.readings["zhuyin"]
+        "pinyin" => lexeme.page_readings["pinyin"],
+        "zhuyin" => lexeme.page_readings["zhuyin"]
       }.compact_blank
     end
 

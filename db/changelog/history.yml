@@ -1,0 +1,316 @@
+- version: "5.0"
+  released_on: "2026-12-01"
+  announce: true
+  texts:
+    en:
+      items: |-
+        The site is now also available in Vietnamese, German, Indonesian, and Japanese
+        TOCFL exam hall: 30 official practice tests with the original recordings, a timer, and a score on the official scale
+        Scan a photo: snap a menu or a sign and get text you can turn into a deck or open in the reader
+        Taiwan culture notes: 125 of them now
+        Stroke order now follows the standard of Taiwan's Ministry of Education
+        Taiwan on paper: real documents, explained line by line
+        [Course](/course): my own course of 137 lessons from Novice 1 to A2. One story — you've just landed in Taiwan — told in dialogues from real life, not from a textbook. Every TOCFL word and grammar point, strictly level by level, plus the words you can't get by without in Taiwan. Every lesson tells you who says it, to whom and when, and comes with characters, a culture note and ten exercises
+    ru:
+      items: |-
+        Сайт теперь доступен и на вьетнамском, немецком, индонезийском и японском
+        Официальные работы TOCFL: 30 пробных работ с оригинальными аудиозаписями, таймером и баллом по официальной шкале
+        Сканировать фото: снимите меню или вывеску — и получите текст, из которого можно сделать колоду или открыть его в читалке
+        Заметки о культуре Тайваня: теперь их 125
+        Порядок черт — по стандарту Министерства образования Тайваня
+        Тайвань на бумаге: настоящие документы, разобранные по строчкам
+        [Учебник](/course): мой авторский курс из 137 уроков от Novice 1 до A2. Одна история — вы только что прилетели в Тайвань — в живых диалогах, а не в учебниковых. Вся лексика и грамматика TOCFL строго по уровням и слова, без которых в Тайване не обойтись. В каждом уроке — кто так говорит, кому и когда, иероглифы, заметка о культуре и десять упражнений
+    vi:
+      items: |-
+        Trang web nay có thêm giao diện tiếng Việt, tiếng Đức, tiếng Indonesia và tiếng Nhật
+        Phòng thi TOCFL: 30 đề thi thử chính thức, có bản ghi âm gốc, đồng hồ tính giờ và chấm điểm theo thang chính thức
+        Quét ảnh: chụp thực đơn hay biển hiệu là có ngay văn bản để tạo bộ thẻ hoặc mở ra đọc
+        Ghi chú văn hóa Đài Loan: nay đã có 125 bài
+        Thứ tự nét theo chuẩn của Bộ Giáo dục Đài Loan
+        Giấy tờ ở Đài Loan: giấy tờ thật, giải thích từng dòng
+        [Khóa học](/course): khóa học do chính tôi biên soạn, 137 bài từ Novice 1 đến A2. Một câu chuyện xuyên suốt — bạn vừa đặt chân đến Đài Loan — kể bằng những đoạn hội thoại đời thường chứ không phải kiểu sách giáo khoa. Đủ toàn bộ từ vựng và ngữ pháp TOCFL theo đúng từng cấp, thêm những từ không thể thiếu khi sống ở Đài Loan. Bài nào cũng cho biết ai nói câu đó, nói với ai và khi nào, kèm chữ Hán, một ghi chú văn hóa và mười bài tập
+    de:
+      items: |-
+        Die Website gibt es jetzt auch auf Deutsch, Vietnamesisch, Indonesisch und Japanisch
+        TOCFL-Prüfungssaal: 30 offizielle Probeprüfungen mit Originalaufnahmen, Timer und Punktzahl nach der offiziellen Skala
+        Foto scannen: Fotografiere eine Speisekarte oder ein Schild und mach aus dem Text einen Stapel – oder öffne ihn unter „Texte lesen“
+        Kulturnotizen zu Taiwan: jetzt sind es 125
+        Strichfolge nach dem Standard des taiwanischen Bildungsministeriums
+        Taiwan schwarz auf weiß: echte Dokumente, Zeile für Zeile erklärt
+        [Kurs](/course): mein eigener Kurs mit 137 Lektionen von Novice 1 bis A2. Eine Geschichte – du bist gerade in Taiwan gelandet – in Dialogen aus dem echten Leben statt aus dem Lehrbuch. Der gesamte TOCFL-Wortschatz und die gesamte Grammatik, streng nach Stufen, dazu die Wörter, ohne die man in Taiwan nicht auskommt. Jede Lektion zeigt, wer etwas zu wem und wann sagt, und bringt Schriftzeichen, eine Kulturnotiz und zehn Übungen mit
+    ind:
+      items: |-
+        Situs ini kini juga tersedia dalam bahasa Indonesia, Vietnam, Jerman, dan Jepang
+        Ruang ujian TOCFL: 30 set soal latihan resmi dengan audio asli, timer, dan skor sesuai skala resmi
+        Pindai foto: foto menu atau papan nama, lalu jadikan teksnya dek atau buka di pembaca teks
+        Catatan budaya Taiwan: kini ada 125
+        Urutan goresan mengikuti standar Kementerian Pendidikan Taiwan
+        Dokumen sehari-hari: dokumen asli dari Taiwan, dijelaskan baris demi baris
+        [Kursus](/course): kursus yang saya susun sendiri, 137 pelajaran dari Novice 1 sampai A2. Satu cerita — kamu baru saja tiba di Taiwan — lewat dialog dari kehidupan nyata, bukan dialog ala buku pelajaran. Seluruh kosakata dan tata bahasa TOCFL, urut level demi level, ditambah kata-kata yang wajib kamu tahu untuk hidup di Taiwan. Tiap pelajaran menjelaskan siapa yang mengucapkannya, kepada siapa, dan kapan, lengkap dengan hanzi, catatan budaya, dan sepuluh latihan
+    ja:
+      items: |-
+        サイトの表示言語に日本語・ベトナム語・ドイツ語・インドネシア語を追加
+        TOCFL公式模試：30回分を収録。実際の試験音声、タイマー、公式の換算表によるスコアつき
+        写真から読み取る：メニューや看板を撮影すると文字をテキスト化。そのままデッキにしたり、リーダーで開いたりも可能
+        台湾カルチャーノート：全125本に
+        筆順は台湾教育部の標準に準拠
+        書類と掲示：本物の書類を一行ずつ解説
+        [コース](/course)：私が一から作ったオリジナルコース。Novice 1からA2まで全137課。台湾に着いたばかりのあなたが主人公の、ひと続きの物語。教科書調ではない、実際の暮らしの会話で学習。TOCFLの語彙と文法をレベル順にすべてカバーし、台湾の暮らしに欠かせない言葉も収録。各課に「だれが、だれに、いつ使うか」の解説、漢字、カルチャーノート、練習問題10問つき
+- version: "4.0"
+  released_on: "2026-10-22"
+  announce: false
+  texts:
+    en:
+      items: |-
+        First steps: lessons of 3–5 minutes for absolute beginners
+        The site adapts to your goal: TOCFL prep, your own words, or our method
+        Dictation with native-speaker recordings
+        Confusable words: 34 sets everyone mixes up (的 and 得, 再 and 又)
+        A more accurate pronunciation check
+    ru:
+      items: |-
+        Первые шаги: уроки по 3–5 минут для тех, кто начинает с нуля
+        Сайт подстраивается под вашу цель: подготовка к TOCFL, свои слова или наша методика
+        Диктант по записям носителей
+        Трудные пары: 34 набора слов, которые все путают (的 и 得, 再 и 又)
+        Оценка произношения стала точнее
+    vi:
+      items: |-
+        Bước đầu: những bài học 3–5 phút cho người bắt đầu từ con số không
+        Trang web tự điều chỉnh theo mục tiêu của bạn: ôn thi TOCFL, học từ vựng của riêng bạn hoặc học theo phương pháp của chúng tôi
+        Nghe chép với bản ghi âm của người bản ngữ
+        Cặp từ dễ nhầm: 34 nhóm từ ai cũng hay nhầm (的 và 得, 再 và 又)
+        Kiểm tra phát âm: nay chính xác hơn
+    de:
+      items: |-
+        Erste Schritte: Lektionen à 3–5 Minuten für alle, die bei null anfangen
+        Die Website passt sich deinem Ziel an: TOCFL-Vorbereitung, eigene Wörter oder unsere Methode
+        Diktat mit Aufnahmen von Muttersprachlern
+        Verwechselbare Wörter: 34 Gruppen, die alle durcheinanderbringen (的 und 得, 再 und 又)
+        Aussprache prüfen: jetzt genauer
+    ind:
+      items: |-
+        Langkah pertama: pelajaran singkat 3–5 menit untuk kamu yang mulai dari nol
+        Situs menyesuaikan diri dengan tujuanmu: persiapan TOCFL, kata-katamu sendiri, atau metode kami
+        Dikte dengan rekaman penutur asli
+        Kata yang mudah tertukar: 34 set kata yang sering membuat bingung (的 dan 得, 再 dan 又)
+        Cek pelafalan kini lebih akurat
+    ja:
+      items: |-
+        はじめの一歩：ゼロから始める人のための短いレッスン（1課3〜5分）
+        目標に合わせてサイトの内容が変化：TOCFL対策、自分の単語、おまかせ
+        ネイティブの音声を使ったディクテーション
+        まぎらわしい言葉：だれもが迷う34組（的と得、再と又）
+        発音チェックの精度が向上
+- version: "3.0"
+  released_on: "2026-09-30"
+  announce: false
+  texts:
+    en:
+      items: |-
+        Offline: the dictionary and grammar open without a connection
+        Deck import from Pleco, Anki, and Quizlet
+        Progress: how many words you know and how much of each TOCFL level you've covered
+    ru:
+      items: |-
+        Офлайн: словарь и грамматика открываются без сети
+        Импорт колод из Pleco, Anki и Quizlet
+        Прогресс: сколько слов вы знаете и какую часть каждого уровня TOCFL уже прошли
+    vi:
+      items: |-
+        Ngoại tuyến: từ điển và ngữ pháp mở được khi không có mạng
+        Nhập bộ thẻ từ Pleco, Anki và Quizlet
+        Tiến độ: bạn đã biết bao nhiêu từ và đã đi được bao xa ở từng cấp TOCFL
+    de:
+      items: |-
+        Offline: Wörterbuch und Grammatik lassen sich ohne Netz öffnen
+        Stapel aus Pleco, Anki und Quizlet importieren
+        Fortschritt: wie viele Wörter du kennst und wie viel von jeder TOCFL-Stufe du schon geschafft hast
+    ind:
+      items: |-
+        Offline: kamus dan tata bahasa bisa dibuka tanpa internet
+        Impor dek dari Pleco, Anki, dan Quizlet
+        Progres: berapa kata yang sudah kamu kuasai dan sudah sejauh mana kamu di tiap level TOCFL
+    ja:
+      items: |-
+        オフライン：辞書と文法がネット接続なしで閲覧可能に
+        Pleco・Anki・Quizletからデッキをインポート可能に
+        学習状況：覚えた語数と、TOCFL各レベルの進み具合を表示
+- version: "2.0"
+  released_on: "2026-08-30"
+  announce: false
+  texts:
+    en:
+      items: |-
+        Graded reader: 86 stories written for the words you know
+        Work begins on a course of my own
+        Medicine & hospitals: over 400 words with diagrams
+        Cangjie textbook: 40 lessons
+        A tool for choosing a Taiwanese name
+    ru:
+      items: |-
+        Чтение по ступеням: 86 рассказов под ваш словарный запас
+        Начата работа над собственным учебником
+        Медицина и больницы: больше 400 слов со схемами
+        Учебник цанцзе: 40 уроков
+        Подбор тайваньского имени
+    vi:
+      items: |-
+        Truyện đọc theo cấp độ: 86 truyện viết vừa với vốn từ của bạn
+        Bắt tay vào biên soạn khóa học riêng
+        Thuốc men và bệnh viện: hơn 400 từ kèm sơ đồ
+        Giáo trình Thương Hiệt: 40 bài
+        Công cụ chọn tên kiểu Đài Loan
+    de:
+      items: |-
+        Stufenlektüre: 86 Geschichten, passend zu deinem Wortschatz
+        Die Arbeit an einem eigenen Kurs beginnt
+        Medizin und Krankenhaus: über 400 Wörter mit Schaubildern
+        Cangjie-Lehrbuch: 40 Lektionen
+        Hilfe bei der Wahl eines taiwanischen Namens
+    ind:
+      items: |-
+        Bacaan bertingkat: 86 cerita yang ditulis sesuai kosakatamu
+        Mulai menyusun kursus sendiri
+        Medis dan rumah sakit: lebih dari 400 kata dengan diagram
+        Buku ajar Cangjie: 40 pelajaran
+        Alat bantu memilih nama Taiwan
+    ja:
+      items: |-
+        レベル別多読：語彙レベルに合わせて書かれた物語86編
+        オリジナルコースの制作を開始
+        薬局と病院：図解つきで400語以上
+        倉頡入力の教科書：全40課
+        台湾風の名前選びをサポート
+- version: "1.0"
+  released_on: "2026-08-03"
+  announce: false
+  texts:
+    en:
+      items: |-
+        A dictionary of Mandarin as it's spoken in Taiwan, no account needed
+        Pronunciation check
+        Zhuyin and tone trainers
+        Grammar in plain language
+        Taiwan around you: everyday life, phrasebook, Taipei metro, festivals
+    ru:
+      items: |-
+        Словарь мандарина, на котором говорят в Тайване, — открыт без регистрации
+        Оценка произношения
+        Тренажёры чжуиня и тонов
+        Грамматика простым языком
+        Тайвань вокруг вас: быт, разговорник, метро Тайбэя, праздники
+    vi:
+      items: |-
+        Từ điển tiếng Quan thoại đúng như người Đài Loan nói, xem được mà không cần đăng ký
+        Kiểm tra phát âm
+        Luyện chú âm và thanh điệu
+        Ngữ pháp giải thích dễ hiểu
+        Đài Loan quanh bạn: đời sống hằng ngày, sổ tay mẫu câu, tàu điện Đài Bắc, lễ tết
+    de:
+      items: |-
+        Ein Wörterbuch des Mandarin, wie man es in Taiwan spricht – frei zugänglich, ohne Anmeldung
+        Aussprache prüfen
+        Trainer für Zhuyin und Töne
+        Grammatik, einfach erklärt
+        Taiwan um dich herum: Alltag, Sprachführer, MRT Taipeh, Feste
+    ind:
+      items: |-
+        Kamus bahasa Mandarin seperti yang dipakai di Taiwan, bisa dibuka tanpa mendaftar
+        Cek pelafalan
+        Latihan zhuyin dan nada
+        Tata bahasa dengan penjelasan sederhana
+        Taiwan di sekitarmu: kehidupan sehari-hari, buku frasa, MRT Taipei, festival
+    ja:
+      items: |-
+        台湾で話されている華語の辞書（登録不要）
+        発音チェック
+        注音と声調のトレーニング
+        やさしい言葉で説明した文法
+        身のまわりの台湾：暮らし、フレーズ集、台北MRT、祝祭日
+- version: "0.5"
+  released_on: "2026-08-02"
+  announce: false
+  texts:
+    en:
+      heading: "Dozens of small releases over a year and a half"
+      items: |-
+        Flashcards with spaced repetition: one word, five skills — recognize, recall, read, hear the tone, write
+        Finding authoritative dictionaries and data
+        Building out the dictionary and its translations
+        Weeding out words that don't belong, refining etymologies
+        Genres and registers, difficulty scores for words and sentences, search by level
+        Open-source libraries for Taiwanese Mandarin
+        Draft lessons and texts, checked by native speakers
+    ru:
+      heading: "Десятки небольших версий за полтора года"
+      items: |-
+        Карточки с умным повторением: одно слово — пять навыков (узнать, вспомнить, прочитать, услышать тон, написать)
+        Поиск надёжных источников — словарей и данных
+        Наполнение словаря и переводы
+        Отсев лишних слов, уточнение этимологий
+        Жанры и стили, оценка сложности слов и предложений, поиск по уровням
+        Библиотеки с открытым кодом для тайваньского мандарина
+        Черновики уроков и текстов, проверка носителями
+    vi:
+      heading: "Hàng chục phiên bản nhỏ trong một năm rưỡi"
+      items: |-
+        Thẻ ghi nhớ với phương pháp lặp lại ngắt quãng: một từ, năm kỹ năng — nhận mặt chữ, nhớ lại, đọc, nghe thanh điệu, viết
+        Tìm các từ điển và nguồn dữ liệu đáng tin cậy
+        Bổ sung từ điển và bản dịch
+        Lọc bỏ từ thừa, chỉnh lại phần từ nguyên
+        Thể loại và văn phong, đánh giá độ khó của từ và câu, tìm kiếm theo cấp độ
+        Các thư viện mã nguồn mở cho tiếng Quan thoại Đài Loan
+        Bản nháp bài học và bài đọc, có người bản ngữ kiểm tra
+    de:
+      heading: "Dutzende kleiner Versionen in anderthalb Jahren"
+      items: |-
+        Karteikarten mit verteilter Wiederholung: ein Wort, fünf Fertigkeiten – erkennen, abrufen, lesen, den Ton hören, schreiben
+        Suche nach verlässlichen Wörterbüchern und Daten
+        Aufbau des Wörterbuchs und der Übersetzungen
+        Überflüssige Wörter aussortiert, Etymologien präzisiert
+        Genres und Stilebenen, Schwierigkeitswerte für Wörter und Sätze, Suche nach Stufe
+        Open-Source-Bibliotheken für taiwanisches Mandarin
+        Entwürfe für Lektionen und Texte, von Muttersprachlern geprüft
+    ind:
+      heading: "Puluhan versi kecil selama satu setengah tahun"
+      items: |-
+        Kartu hafalan dengan pengulangan berjarak: satu kata, lima keterampilan — mengenali, mengingat, membaca, mendengar nada, menulis
+        Mencari kamus dan data yang tepercaya
+        Mengisi kamus dan terjemahannya
+        Menyaring kata yang tidak perlu, merapikan etimologi
+        Genre dan gaya bahasa, skor kesulitan kata dan kalimat, pencarian menurut level
+        Pustaka sumber terbuka untuk bahasa Mandarin Taiwan
+        Draf pelajaran dan teks, diperiksa penutur asli
+    ja:
+      heading: "1年半にわたる数十回の小さな更新"
+      items: |-
+        間隔反復の単語カード：1つの語を5つの力で覚える（見てわかる、思い出す、読む、声調を聞き分ける、書く）
+        信頼できる辞書とデータの調査
+        辞書の充実と翻訳
+        不要な語の整理、語源の見直し
+        ジャンルと文体、語と文の難易度スコア、レベル別検索
+        台湾華語のためのオープンソースライブラリ
+        レッスンと読み物の下書き、ネイティブによるチェック
+- version: "0.1"
+  released_on: "2024-11-24"
+  announce: false
+  texts:
+    en:
+      items: |-
+        A personal tool on one computer, offline: flashcards for Taiwanese Mandarin, Korean, and Romanian
+    ru:
+      items: |-
+        Личный инструмент на одном компьютере, без интернета: карточки для тайваньского мандарина, корейского и румынского
+    vi:
+      items: |-
+        Công cụ cá nhân chạy trên một máy tính, không cần mạng: thẻ ghi nhớ cho tiếng Quan thoại Đài Loan, tiếng Hàn và tiếng Rumani
+    de:
+      items: |-
+        Ein persönliches Werkzeug auf einem einzigen Rechner, ohne Internet: Karteikarten für taiwanisches Mandarin, Koreanisch und Rumänisch
+    ind:
+      items: |-
+        Alat pribadi di satu komputer, tanpa internet: kartu hafalan untuk bahasa Mandarin Taiwan, Korea, dan Rumania
+    ja:
+      items: |-
+        1台のパソコンだけで動く、ネット接続なしの個人用ツール。台湾華語・韓国語・ルーマニア語の単語カード

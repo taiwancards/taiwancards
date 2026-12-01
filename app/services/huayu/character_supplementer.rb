@@ -4,29 +4,38 @@ module Huayu
   class CharacterSupplementer
     HAN = /\p{Han}/
     SOURCE = "corpus"
+    STROKE_SOURCE = "MOE 筆順"
 
-    def initialize(io: $stdout)
+    def initialize(io: $stdout, list: StrokeBuild::LIST, readings: nil)
       @io = io
+      @list = Pathname(list)
+      @readings = readings || CharacterReadings.new(io:)
     end
 
     def call
       known = Lexeme.where(kind: :character).pluck(:text).to_set
-      missing, rejected = split(*characters_in_use, known)
+      used, rejected = split(*characters_in_use, known)
+      listed = unlisted(known)
+      rejected -= listed
+      missing = (used | listed).sort
 
       adopt_existing_without_set
       base = next_index
-      missing.each_with_index do |text, offset|
+      created = missing.each_with_index.map do |text, offset|
         Lexeme.create!(
           kind: :character,
           text: text,
-          sources: [SOURCE],
+          sources: [(SOURCE if used.include?(text)), (STROKE_SOURCE if listed.include?(text))].compact,
           data: {"moe_index" => base + offset, "char_set" => "補遺"}
         )
       end
 
+      @readings.call(Lexeme.where(id: created.map(&:id))) if created.any?
+
       @io.puts(
         "characters supplemented: #{missing.length}#{missing.any? ? " (#{missing.join})" : ""}"
       )
+      @io.puts("from the Ministry stroke list: #{listed.length} (#{listed.join})") if listed.any?
       if rejected.any?
         @io.puts(
           "rejected as simplified: #{rejected.length} (#{rejected.join}) — corpus leakage"
@@ -36,7 +45,7 @@ module Huayu
       missing.length
     end
 
-    def drift? = orphans.any?
+    def drift? = orphans.any? || ministry_orphans.any?
 
     private
 
@@ -56,6 +65,14 @@ module Huayu
         )
       )
     end
+
+    def ministry_characters
+      @ministry_characters ||= @list.file? ? JSON.parse(@list.read).map(&:first).uniq : []
+    end
+
+    def unlisted(known) = ministry_characters.reject { |char| known.include?(char) }.sort
+
+    def ministry_orphans = unlisted(Lexeme.where(kind: :character, text: ministry_characters).pluck(:text).to_set)
 
     def characters_in_use
       trusted = Set.new

@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_11_24_190001) do
+ActiveRecord::Schema[8.1].define(version: 2026_11_30_120001) do
   # These are extensions that must be enabled in order to support this database
   enable_extension("pg_catalog.plpgsql")
   enable_extension("pg_trgm")
@@ -25,6 +25,26 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_24_190001) do
     t.string("verb", null: false)
     t.index(["created_at"], name: "index_activity_events_on_created_at")
     t.index(["user_id", "created_at"], name: "index_activity_events_on_user_id_and_created_at")
+  end
+
+  create_table("changelog_releases", force: :cascade) do |t|
+    t.string("version", null: false)
+    t.date("released_on", null: false)
+    t.string("status", default: "draft", null: false)
+    t.datetime("published_at")
+    t.boolean("announce", default: true, null: false)
+    t.jsonb("texts", default: {}, null: false)
+    t.datetime("created_at", null: false)
+    t.datetime("updated_at", null: false)
+    t.index(["version"], name: "index_changelog_releases_on_version", unique: true)
+    t.check_constraint(
+      "(status::text = 'published'::text) = (published_at IS NOT NULL)",
+      name: "changelog_releases_published_at"
+    )
+    t.check_constraint(
+      "status::text = ANY (ARRAY['draft'::character varying, 'published'::character varying]::text[])",
+      name: "changelog_releases_status"
+    )
   end
 
   create_table("china_markers", force: :cascade) do |t|
@@ -435,8 +455,10 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_24_190001) do
     t.string("device", default: "", null: false)
     t.string("country", default: "", null: false)
     t.integer("views", default: 0, null: false)
+    t.boolean("signed_in", default: false, null: false)
+    t.string("via", default: "", null: false)
     t.index(
-      ["day", "path", "locale", "source", "device", "country"],
+      ["day", "path", "locale", "source", "device", "country", "signed_in", "via"],
       name: "index_page_views_on_dimensions",
       unique: true
     )
@@ -757,6 +779,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_24_190001) do
     t.string("previous_time_zone")
     t.datetime("reminders_off_at")
     t.string("country")
+    t.string("changelog_seen_version")
     t.index("lower((email)::text)", name: "index_users_on_lower_email", unique: true)
     t.index(["google_uid"], name: "index_users_on_google_uid", unique: true, where: "(google_uid IS NOT NULL)")
   end

@@ -26,6 +26,10 @@ module Admin
 
     def locales = top(:locale)
 
+    def visitors = {true => 0, false => 0}.merge(scope.group(:signed_in).sum(:views))
+
+    def entries = top(:via, scope.where(path: PageView::ENTRY).where.not(via: ""))
+
     def signups
       User
         .where(admin: false, created_at: @range.begin.beginning_of_day..)
@@ -37,6 +41,6 @@ module Admin
 
     def scope = PageView.where(day: @range)
 
-    def top(column) = scope.group(column).order(Arel.sql("SUM(views) DESC")).limit(TOP).sum(:views)
+    def top(column, rows = scope) = rows.group(column).order(Arel.sql("SUM(views) DESC")).limit(TOP).sum(:views)
   end
 end

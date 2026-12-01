@@ -1,0 +1,8 @@
+ul.flex.gap-1 aria-label=t("changelog.admin.languages")
+  - ChangelogRelease::LANGUAGES.each do |code|
+    - written = release.written?(code)
+    li.inline-flex.min-w-7.justify-center.rounded.px-1.py-0.5.text-xs.font-semibold.uppercase.tabular-nums[
+      class=(written ? "bg-muted text-foreground" : "border border-dashed border-destructive/60 text-destructive")
+      title=t(written ? "changelog.admin.lines" : "changelog.admin.empty_language", count: release.items(code).size)
+      aria-label="#{t("locales.#{code}")}: #{t(written ? "changelog.admin.lines" : "changelog.admin.empty_language", count: release.items(code).size)}" ]
+      = code

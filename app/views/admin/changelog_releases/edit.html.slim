@@ -1,0 +1,14 @@
+- title = t("changelog.version", version: @release.version_in_database)
+- content_for(:title) { title }
+
+.py-6.space-y-5
+  header.space-y-2
+    = link_to t("changelog.admin.back"), admin_changelog_releases_path, class: "text-sm text-muted-foreground hover:text-foreground"
+    .flex.flex-wrap.items-center.gap-3
+      h1.text-2xl.font-bold.tracking-tight = title
+      = render "admin/changelog_releases/status", release: @release
+      - if @release.published_at_in_database
+        span.text-xs.text-muted-foreground = t("changelog.admin.published_on", at: l(@release.published_at_in_database, format: :short))
+    = render "admin/nav"
+
+  = render "admin/changelog_releases/form", release: @release

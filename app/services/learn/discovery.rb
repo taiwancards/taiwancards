@@ -64,7 +64,7 @@ module Learn
     end
 
     def culture_suggestion
-      notes = Huayu::CourseLessons.lessons.select(&:culture?)
+      notes = Huayu::CourseLessons.culture_notes.select { |note| note.present_in?(I18n.locale) }
       return nil if notes.empty?
 
       Suggestion.new(kind: "culture", subject: notes[(@now.to_date.cweek + @user.id) % notes.size], level: nil)
@@ -75,7 +75,7 @@ module Learn
       practiced ? nil : Suggestion.new(kind: "pronunciation", subject: nil, level: nil)
     end
 
-    def beginner? = Learn::Starter.new(@user).active?
+    def beginner? = Learn::Starter.new(@user).underway?
 
     def card_grade
       Huayu::TocflReadiness.new(user: @user).levels.take_while { |stat| stat.readiness >= KNOWN_SHARE }.size

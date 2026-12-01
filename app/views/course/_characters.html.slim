@@ -18,9 +18,9 @@ section.space-y-3
           - if entry.semantic || entry.phonetic
             p.flex.flex-wrap.gap-x-3.text-muted-foreground
               - if entry.semantic
-                span
+                span.min-w-0.break-words
                   = "#{t("characters.semantic")}: "
-                  span.whitespace-nowrap
+                  span
                     = link_to entry.semantic, character_path(entry.semantic), class: "text-foreground hover:text-primary", lang: "zh-TW"
                     - if entry.semantic_gloss
                       = " (#{entry.semantic_gloss})"

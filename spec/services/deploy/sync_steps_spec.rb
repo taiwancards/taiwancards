@@ -105,4 +105,21 @@ RSpec.describe Deploy::SyncSteps do
       expect(names.index(name)).to(be > names.index("pruned_rejected_sentences"), "#{name} would see stale rows")
     }
   end
+
+  it "repairs homonym headlines after every writer of headlines and before the enrichers and the sense filler" do
+    names = described_class::STEPS.map(&:name)
+    %w[taiwan_everyday medicine games common_words places song_vocabulary textbook_lexemes].each do |name|
+      expect(names.index(name)).to(be < names.index("homonyms"), "#{name} writes headlines")
+    end
+
+    %w[ru_glosses gloss_overrides sense_meanings collocation_meanings vi_glosses de_glosses ind_glosses ja_glosses]
+      .each do |name|
+        expect(names.index(name)).to(be > names.index("homonyms"), "#{name} must see the repaired headlines")
+      end
+  end
+
+  it "re-runs the homonym repair and the sense filler when a page file changes" do
+    expect(step("homonyms").paths).to(include(*described_class::CURATED_PAGE_SOURCES))
+    expect(step("sense_meanings").paths).to(include(*described_class::CURATED_PAGE_SOURCES))
+  end
 end

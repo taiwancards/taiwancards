@@ -243,6 +243,99 @@ RSpec.describe "Landing page" do
     end
   end
 
+  describe "where to start", :no_auth do
+    let(:starts) { Site::Starts.new }
+
+    def start_section(locale)
+      get("/#{locale}")
+      Nokogiri::HTML5(response.body).at_css("#start")
+    end
+
+    it "follows the introduction and opens the course, the exam hall, the reader and grammar" do
+      get("/en")
+      sections = Nokogiri::HTML5(response.body).css("main > section")
+      lesson = starts.first_named_lesson
+
+      expect(sections[1]["id"]).to(eq("start"))
+      expect(sections[1].at_css("h2").text).to(eq(I18n.t("landing.start.heading")))
+      expect(sections[1].css("a").pluck("href")).to(
+        eq(["/en/course", "/en/course/#{lesson.slug}", "/en/exams", "/en/graded", "/en/grammar"])
+      )
+    end
+
+    it "lets a guest into every section it links" do
+      start_section(:en).css("a").pluck("href").each do |href|
+        get(href)
+        expect(response).to(have_http_status(:ok), href)
+      end
+    end
+
+    it "names each section as the navigation does, in every language" do
+      I18n.available_locales.each do |locale|
+        titles = start_section(locale).css("h3 a, a > span > span:first-child").map { |node|
+          node.text.delete("→").strip
+        }
+
+        expect(titles).to(eq(%w[course exams graded grammar].map { |key| I18n.t("nav.#{key}", locale:) }), locale.to_s)
+      end
+    end
+
+    it "counts what each section holds from the data behind it" do
+      text = start_section(:en).text
+      counts = {
+        course: Huayu::CourseLessons.lessons.size,
+        exams: Huayu::TocflPapers.published.size,
+        graded: Graded::Library.all.size,
+        grammar: Huayu::GrammarLessons.taught.size
+      }
+
+      expect(counts.values).to(all(be_positive))
+      counts.each do |key, count|
+        expect(starts.count(key)).to(eq(count))
+        expect(text).to(include(I18n.t("landing.start.#{key}", count:)))
+      end
+    end
+
+    def russian(key, count) = I18n.t("landing.start.#{key}", count:, locale: :ru)
+
+    it "agrees the counts in Russian" do
+      expect(russian(:course, 137)).to(include("137 уроков от Novice 1 до A2"))
+      expect(russian(:exams, 30)).to(start_with("30 настоящих пробных"))
+      expect(russian(:graded, 86)).to(start_with("86 рассказов"))
+      expect(russian(:grammar, 582)).to(start_with("582 темы"))
+      expect(russian(:grammar, 585)).to(start_with("585 тем "))
+      expect(russian(:graded, 81)).to(start_with("81 рассказ, написанный "))
+    end
+
+    it "links the first lesson in which the learner is called by name" do
+      lesson = starts.first_named_lesson
+      slots = lesson.lines.flat_map { |line| Huayu::CoursePersona.pieces(line.zh) }.grep(Huayu::CoursePersona::Slot)
+
+      expect(lesson.number).to(eq(1))
+      expect(slots.map(&:name)).to(include("name"))
+    end
+
+    it "asks for a name without a form, so nothing typed can be sent anywhere" do
+      hook = start_section(:en).at_css("[data-controller='name-hook']")
+      field = hook.at_css("input[data-name-hook-target='name']")
+      link = hook.at_css("a[data-name-hook-target='link']")
+
+      expect(hook.ancestors("form")).to(be_empty)
+      expect(field["name"]).to(be_nil)
+      expect(field["placeholder"]).to(eq(I18n.t("landing.start.hook.placeholder")))
+      expect(hook.at_css("label[for='#{field["id"]}']").text).to(eq(I18n.t("landing.start.hook.question")))
+      expect(link["href"]).not_to(include("?", "#"))
+      expect(link.text.strip).to(eq(I18n.t("landing.start.hook.open")))
+      expect(hook.text).to(include(I18n.t("landing.start.hook.note")))
+    end
+
+    it "keeps the promise that nothing has to be sat through" do
+      get("/en")
+
+      expect(response.body).to(include(CGI.escapeHTML(I18n.t("landing.isnt.items.course"))))
+    end
+  end
+
   it "keeps marketing words out of the share text" do
     %i[en ru].each do |locale|
       text = "#{I18n.t("meta.share_title", locale:)} #{I18n.t("meta.share_description", locale:)}"

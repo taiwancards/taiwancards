@@ -24,6 +24,11 @@ class LiangciController < ApplicationController
     @examples = examples_for(@entry, @nouns)
     @character = Lexeme.visible_to(current_user).find_by(kind: %i[character radical], text: @entry.text)
     @word = Lexeme.visible_to(current_user).where(kind: Lexeme::DICTIONARY_KINDS, text: @entry.text).order(:kind).first
+    @taught_in = Huayu::CourseLessons.taught_word(
+      [@entry.text],
+      page: @entry.kind,
+      kinds: [@entry.kind, ("character" if @character&.character?), @word&.kind].compact
+    )
   end
 
   def game

@@ -3,41 +3,6 @@
 require "rails_helper"
 
 RSpec.describe "Starter lessons" do
-  let(:track) do
-    {
-      "lessons" => [
-        {
-          "slug" => "hello",
-          "title" => {"en" => "Hello", "ru" => "Привет"},
-          "symbols" => %w[ㄋ ㄧ ㄏ ㄠ],
-          "words" => [
-            {"zh" => "你", "en" => "you"},
-            {"zh" => "好", "en" => "good"},
-            {"zh" => "你好", "en" => "hello"}
-          ],
-          "capsule" => {"en" => "Third tone dips.", "ru" => "Третий тон ныряет."},
-          "phrase" => {"zh" => "你好！", "zhuyin" => "ㄋㄧˇ ㄏㄠˇ", "en" => "Hello!", "ru" => "Привет!"}
-        },
-        {
-          "slug" => "goodbye",
-          "title" => {"en" => "Goodbye", "ru" => "Пока"},
-          "symbols" => %w[ㄗ ㄞ ㄐ ㄢ],
-          "words" => [{"zh" => "再見", "en" => "goodbye"}],
-          "capsule" => {},
-          "phrase" => nil
-        },
-        {
-          "slug" => "again",
-          "title" => {"en" => "Again", "ru" => "Снова"},
-          "symbols" => [],
-          "words" => [{"zh" => "你好", "en" => "hello"}],
-          "capsule" => {},
-          "phrase" => nil
-        }
-      ]
-    }
-  end
-
   let(:user) { sign_in(create(:user, prefs: {"goal" => "guided", "start_level" => "zero"})) }
 
   let!(:words) do
@@ -66,10 +31,9 @@ RSpec.describe "Starter lessons" do
     }
   end
 
-  before do
-    Huayu::StarterTrack.reset!
-    allow(Huayu::StarterTrack::DATA).to(receive(:value).and_return(track))
-  end
+  def page = Nokogiri::HTML(response.body)
+
+  before { use_starter_fixture }
 
   it "plays the lesson as symbols, a capsule, words and a phrase" do
     user
@@ -109,7 +73,7 @@ RSpec.describe "Starter lessons" do
     expect(LexemeMemory.find_by(user:, lexeme: words["你"], facet: :recognition)).not_to(be_state_unseen)
 
     follow_redirect!
-    expect(response.body).to(include("Lesson complete", "Next: Goodbye"))
+    expect(response.body).to(include("Lesson complete", "Next: Goodbye", "Lesson 1 of 3"))
   end
 
   it "brings back the learner's weakest symbols once a lesson has no new ones" do
@@ -127,35 +91,128 @@ RSpec.describe "Starter lessons" do
     )
   end
 
-  it "leaves out a learner who already studies plenty of cards" do
-    learner = create(:user, prefs: {"goal" => "guided", "start_level" => "phonetics", "level" => "phonetics"})
-    Learn::Starter::FRESH_CARDS.times do |index|
-      word = create(:lexeme, kind: :word, text: "詞#{index}")
-      LexemeMemory.create!(
-        user: learner,
-        lexeme: word,
-        facet: :recognition,
-        state: :review,
-        due_at: 1.day.from_now,
-        activated_at: 1.week.ago
-      )
-    end
+  it "hands the learner over to course lesson 1 after the last lesson" do
+    use_course_fixture
+    finish_starter(user, "hello", "goodbye")
 
-    expect(Learn::Starter.new(learner)).not_to(be_active)
+    post("/starter/again", params: {symbols: "{}", words: {words["你好"].id => true}.to_json})
+    follow_redirect!
+
+    expect(response.body).to(include("Lesson 3 of 3", "Lesson 1. Hello"))
+    expect(page.at_css("#starter-handover")["href"]).to(eq("/en/course/hello"))
+    expect(Learn::Starter.new(user.reload)).to(be_done)
+    expect(user.path_steps_done).to(include(*Learn::Starter::TRACK_STEPS))
   end
 
-  it "makes the next lesson the next step for a beginner and leaves experienced learners alone" do
-    expect(Learn::NextStep.new(user).call).to(have_attributes(kind: "starter", subject: "hello"))
+  it "offers course lesson 1 as the next step once the track is done" do
+    use_course_fixture
+    finish_starter(user)
+    allow_any_instance_of(Study::DailyLoad).to(receive(:reached?).and_return(true))
 
-    expert = create(:user, prefs: {"goal" => "guided", "start_level" => "experienced", "level" => "3"})
-    expect(Learn::NextStep.new(expert).call.kind).not_to(eq("starter"))
+    expect(Learn::NextStep.new(user).call).to(have_attributes(kind: "lesson", subject: "hello"))
   end
 
-  it "puts the lesson on a beginner's home screen" do
+  it "shows a card for a word whatever kind of dictionary entry it is" do
+    use_starter_fixture(
+      {
+        "lessons" => [
+          {
+            "slug" => "store",
+            "title" => {"en" => "Store"},
+            "symbols" => [],
+            "words" => [
+              {"zh" => "超商", "en" => "convenience store"},
+              {"zh" => "便利商店", "en" => "convenience store (formal name)"},
+              {"zh" => "茶", "en" => "tea"}
+            ],
+            "capsule" => {},
+            "phrase" => nil
+          }
+        ]
+      }
+    )
+    store = create(
+      :lexeme,
+      kind: :collocation,
+      text: "超商",
+      readings: {"pinyin" => "chāo shāng", "zhuyin" => "ㄔㄠ ㄕㄤ"}
+    )
+    shop = create(:lexeme, kind: :word, text: "便利商店", readings: {"pinyin" => "biàn lì shāng diàn"})
+    create(:lexeme, kind: :phrase, text: "便利商店", readings: {})
+    tea = create(:lexeme, kind: :character, text: "茶", readings: {"pinyin" => "chá", "zhuyin" => "ㄔㄚˊ"})
     user
-    get("/desk")
 
-    expect(response.body).to(include("First steps · lesson 1 of 3", "/starter/hello"))
-    expect(Nokogiri::HTML(response.body).at_css("#desk-start")["href"]).to(eq("/en/starter/hello"))
+    get("/starter/store")
+
+    subjects = page.css("[data-group='words']").map { |button| button["data-subject"].to_i }.uniq
+    expect(subjects).to(contain_exactly(store.id, shop.id, tea.id))
+  end
+
+  it "never offers a distractor that means the same as the answer once the brackets are gone" do
+    glosses = {
+      "超商" => "convenience store",
+      "便利商店" => "convenience store (formal name)",
+      "塊" => "Taiwan dollar (spoken)",
+      "元" => "Taiwan dollar (on price tags)",
+      "茶" => "tea",
+      "水" => "water",
+      "咖啡" => "coffee"
+    }
+
+    20.times do |seed|
+      picked = Huayu::StarterTrack.distractors("超商", glosses, count: 3, random: Random.new(seed))
+      bases = picked.map { |key| Huayu::StarterTrack.base_gloss(glosses[key]) }
+
+      expect(picked).not_to(include("便利商店"))
+      expect(bases.uniq.size).to(eq(picked.size))
+      expect(picked.size).to(eq(3))
+    end
+  end
+
+  it "prints the phrase the way it is spoken, through the same tone rule as the cards" do
+    use_starter_fixture(
+      {
+        "lessons" => [
+          {
+            "slug" => "store",
+            "title" => {"en" => "Store"},
+            "symbols" => [],
+            "words" => [],
+            "capsule" => {},
+            "phrase" => {
+              "zh" => "不要，你好！一、二",
+              "zhuyin" => "ㄅㄨˋ ㄧㄠˋ ㄋㄧˇ ㄏㄠˇ ㄧ ㄦˋ",
+              "en" => "No."
+            }
+          }
+        ]
+      }
+    )
+    user
+
+    get("/starter/store")
+
+    phrase = page.css("section").find { |section| section.text.include?("No.") }
+    readings = phrase.css("rt").map(&:text).join(" ")
+    expect(readings).to(include("ㄅㄨˊ", "ㄋㄧˊ", "ㄏㄠˇ"))
+    expect(readings).not_to(include("ㄅㄨˋ"))
+    expect(readings.split).to(include("ㄧ"))
+  end
+
+  it "keeps the lessons behind the sign-in", :no_auth do
+    get("/starter/hello")
+
+    expect(response).to(redirect_to("/en/login"))
+  end
+
+  it "lets a learner skip the track and bring it back" do
+    user
+
+    post("/starter/skip", headers: {"HTTP_REFERER" => "/en/course"})
+    expect(response).to(redirect_to("/en/course"))
+    expect(Learn::Starter.new(user.reload)).to(be_skipped)
+
+    delete("/starter/skip", headers: {"HTTP_REFERER" => "/en/course"})
+    expect(Learn::Starter.new(user.reload)).to(be_offered)
   end
 end

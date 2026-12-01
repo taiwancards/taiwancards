@@ -14,10 +14,7 @@ RSpec.describe Huayu::ListeningClips do
           "ru" => "Я иду в школу.",
           "vi" => "Tôi đi học.",
           "de" => "Ich gehe zur Schule.",
-          "ind" => "Saya pergi ke sekolah.",
-          "emoji" => "🏫",
-          "emoji_word" => "學校",
-          "emoji_category" => "place"
+          "ind" => "Saya pergi ke sekolah."
         },
         {"text" => "他喝咖啡。", "level" => 2, "clip" => "b.mp3", "en" => "He drinks coffee.", "ru" => nil},
         {
@@ -74,7 +71,7 @@ RSpec.describe Huayu::ListeningClips do
       reject("經濟成長很快。", "pun")
 
       expect(described_class.for_text("經濟成長很快。")).to(be_nil)
-      expect(described_class.pool(max_level: 9).map(&:clip)).to(eq(%w[a.mp3 b.mp3]))
+      expect(described_class.all.map(&:clip)).to(eq(%w[a.mp3 b.mp3]))
     end
   end
 
@@ -93,7 +90,6 @@ RSpec.describe Huayu::ListeningClips do
     row = described_class.for_text("我去學校。")
 
     expect(row.clip).to(eq("a.mp3"))
-    expect(row.emoji?).to(be(true))
     expect(row.translation(:ru)).to(eq("Я иду в школу."))
     expect(row.translation(:vi)).to(eq("Tôi đi học."))
     expect(described_class.for_text("他喝咖啡。").translation(:ru)).to(eq("He drinks coffee."))
@@ -104,11 +100,6 @@ RSpec.describe Huayu::ListeningClips do
     expect(row.translations).to(include("ind" => "Saya pergi ke sekolah."))
     expect(row.translations).not_to(have_key("id"))
     expect(described_class.for_text("他喝咖啡。").translation(:id)).to(eq("He drinks coffee."))
-  end
-
-  it "filters pools by level" do
-    expect(described_class.pool(max_level: 2).map(&:clip)).to(contain_exactly("a.mp3", "b.mp3"))
-    expect(described_class.with_emoji(max_level: 2).map(&:clip)).to(eq(["a.mp3"]))
   end
 
   it "builds CDN urls when MEDIA_BASE_URL is set and local routes otherwise" do

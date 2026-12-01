@@ -31,6 +31,35 @@ RSpec.describe "Characters" do
     expect(response.body).not_to(include("pronunciation?lexeme_id="))
   end
 
+  it "shows a character the stroke-order file does not hold without the animation" do
+    allow(Huayu::StrokeData).to(receive_messages(has?: false, count: nil))
+
+    get(character_path(text: "長", locale: :en))
+
+    expect(response).to(have_http_status(:ok))
+    expect(response.body).not_to(include("data-controller=\"hanzi-writer\""))
+  end
+
+  it "shows the animation and the dictionary count when the two counts differ" do
+    allow(Huayu::StrokeData).to(receive_messages(has?: true, count: 7))
+    allow(Huayu::CnsStrokes).to(receive(:count).and_return(8))
+
+    get(character_path(text: "長", locale: :en))
+
+    expect(response.body).to(include("data-controller=\"hanzi-writer\""))
+    expect(response.body).to(
+      include(I18n.t("characters.strokes", count: 7), I18n.t("characters.indexed_strokes", count: 8))
+    )
+  end
+
+  it "versions the stroke-data address by the content of the stroke file" do
+    allow(Huayu::StrokeData).to(receive_messages(has?: true, count: 8, version: "0a1b2c3d"))
+
+    get(character_path(text: "長", locale: :en))
+
+    expect(response.body).to(include("data-hanzi-writer-url-value=\"/characters/%E9%95%B7/strokes?v=0a1b2c3d\""))
+  end
+
   it "lists characters and filters by radical" do
     get("/characters")
     expect(response).to(have_http_status(:ok))
@@ -81,5 +110,32 @@ RSpec.describe "Characters" do
     Huayu::ReadingRank.new.order(zhang.reload).then do |ordered|
       expect(ordered.first["zhuyin"]).to(eq("ㄓㄤˇ"))
     end
+  end
+
+  it "shows a character that has only Ministry strokes, with the animation and the quiz" do
+    create(
+      :lexeme,
+      :character,
+      text: "𥑮",
+      readings: {},
+      meanings: {},
+      sources: ["MOE 筆順"],
+      data: {"moe_index" => 6062, "char_set" => "補遺"}
+    )
+    allow(Huayu::StrokeData).to(receive(:has?).and_call_original)
+    allow(Huayu::StrokeData).to(receive(:has?).with("𥑮").and_return(true))
+    allow(Huayu::StrokeData).to(receive(:count).and_call_original)
+    allow(Huayu::StrokeData).to(receive(:count).with("𥑮").and_return(14))
+
+    get(character_path(text: "𥑮", locale: :en))
+
+    expect(response).to(have_http_status(:ok))
+    expect(response.body).to(
+      include(
+        "data-controller=\"hanzi-writer\"",
+        "data-action=\"hanzi-writer#quiz\"",
+        I18n.t("characters.strokes", count: 14)
+      )
+    )
   end
 end

@@ -23,7 +23,7 @@ class DesksController < ApplicationController
     study_path(mode: "today")
   end
 
-  def guiding_step? = [*Learn::NextStep::PHONETIC_STEPS, "starter"].include?(@next_step.kind)
+  def guiding_step? = Learn::NextStep::PHONETIC_STEPS.include?(@next_step.kind)
 
   def own_decks_path
     @home.decks_count.zero? ? new_desk_path : study_path(mode: "decks")

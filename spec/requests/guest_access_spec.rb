@@ -28,7 +28,6 @@ RSpec.describe "Guest access", :no_auth do
     /medicine
     /grammar
     /graded
-    /mock
     /handwriting
     /liangci/game
     /practice/drill

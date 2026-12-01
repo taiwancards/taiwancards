@@ -8,9 +8,12 @@ const KEYS = [
   "cangjie.progress",
   "audio.rate",
   "reading.size",
+  "course-persona",
+  "exams.history",
+  "exams.outbox",
 ];
 
-const PREFIXES = ["layers."];
+const PREFIXES = ["layers.", "exams.attempt."];
 
 export default class extends Controller {
   connect() {

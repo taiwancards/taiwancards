@@ -14,12 +14,6 @@ RSpec.describe "CNS11643 reference data" do
       expect(described_class.strokes("之")).to(eq(%i[dian heng pie dian]))
     end
 
-    it "reports divergence against another count" do
-      expect(described_class).to(be_diverges("之", 3))
-      expect(described_class).not_to(be_diverges("之", 4))
-      expect(described_class).not_to(be_diverges("之", nil))
-    end
-
     it "returns nothing for an unknown glyph" do
       expect(described_class.count("Z")).to(be_nil)
       expect(described_class).not_to(be_known("Z"))

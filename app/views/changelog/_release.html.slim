@@ -1,0 +1,13 @@
+- heading ||= :h3
+- featured = local_assigns.fetch(:featured, false)
+- link_data = local_assigns.fetch(:link_data, nil)
+- items = release.items
+- text = class_names("leading-relaxed [line-break:strict]", featured ? "text-[0.9375rem] text-foreground" : "text-sm text-muted-foreground")
+.min-w-0.space-y-2
+  = content_tag(heading, release.heading || changelog_dateline(release), class: class_names("font-semibold leading-snug break-words", featured ? "text-lg" : "text-sm"))
+  - if items.one?
+    p class="#{text} break-words" = changelog_line(items.first, link: link_data)
+  - elsif items.any?
+    ul class="#{text} list-disc space-y-1.5 pl-5 marker:text-muted-foreground"
+      - items.each do |item|
+        li.break-words = changelog_line(item, link: link_data)

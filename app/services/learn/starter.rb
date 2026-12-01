@@ -4,27 +4,65 @@ module Learn
   class Starter
     PREFIX = "starter:"
     TRACK_STEPS = %w[zhuyin_theory zhuyin drill].freeze
-    FRESH_CARDS = 30
+    READS_ZHUYIN = %w[zhuyin].freeze
+    STATES = %i[guest not_offered offered in_progress done skipped].freeze
+    UNDERWAY = %i[offered in_progress].freeze
 
     attr_reader :user
+
+    def self.slug_for(lesson) = "#{PREFIX}#{lesson.slug}"
+
+    def self.completion_slugs = Huayu::StarterTrack.lessons.map { |lesson| slug_for(lesson) }
 
     def initialize(user)
       @user = user
     end
 
-    def eligible?
-      return @eligible if defined?(@eligible)
-
-      @eligible = user.beginner? && Huayu::StarterTrack.available? && (completed.any? || fresh?)
+    def state
+      @state ||= if user.nil?
+        :guest
+      elsif !Huayu::StarterTrack.available?
+        :not_offered
+      elsif done_count == total
+        :done
+      elsif reads_zhuyin?
+        :not_offered
+      elsif user.starter_skipped_at.present?
+        :skipped
+      elsif done_count.positive?
+        :in_progress
+      else
+        :offered
+      end
     end
 
-    def active? = eligible? && next_lesson.present?
+    STATES.each { |name| define_method(:"#{name}?") { state == name } }
 
-    def done?(lesson) = completed.include?(lesson.slug)
+    def underway? = UNDERWAY.include?(state)
+
+    def shown? = !not_offered?
+
+    def total = Huayu::StarterTrack.total
 
     def done_count = completed.size
 
-    def next_lesson = Huayu::StarterTrack.lessons.find { |lesson| !done?(lesson) }
+    def lesson_done?(lesson) = completed.include?(lesson.slug)
+
+    def next_lesson = Huayu::StarterTrack.lessons.find { |lesson| !lesson_done?(lesson) }
+
+    def first_lesson = Huayu::StarterTrack.lessons.first
+
+    def skip!
+      user.starter_skipped_at = Time.current.iso8601
+      user.save!
+      forget
+    end
+
+    def restore!
+      user.starter_skipped_at = nil
+      user.save!
+      forget
+    end
 
     def complete!(lesson, symbols:, words:)
       lexemes = Lexeme.where(id: words.keys).to_a
@@ -35,12 +73,12 @@ module Learn
         deck.add_lexemes(lexemes.map(&:id))
         CourseCompletion.record(
           user:,
-          slug: "#{PREFIX}#{lesson.slug}",
+          slug: self.class.slug_for(lesson),
           score: words.count { |_id, correct| correct },
           total: words.size
         )
-        @completed = nil
-        finish_track if next_lesson.nil?
+        forget
+        finish_track if done?
       end
 
       lexemes
@@ -54,12 +92,23 @@ module Learn
 
     private
 
-    def fresh? = LexemeMemory.active.owned_by(user).where.not(state: :unseen).distinct.count(:lexeme_id) < FRESH_CARDS
+    def reads_zhuyin? = !user.beginner? || READS_ZHUYIN.include?(user.start_level)
 
-    def scope = CourseCompletion.owned_by(user).where("slug LIKE ?", "#{PREFIX}%")
+    def forget
+      @state = nil
+      @completed = nil
+    end
 
     def completed
-      @completed ||= scope.pluck(:slug).to_set { |slug| slug.delete_prefix(PREFIX) }
+      @completed ||= if user.nil?
+        Set.new
+      else
+        CourseCompletion
+          .owned_by(user)
+          .where(slug: self.class.completion_slugs)
+          .pluck(:slug)
+          .to_set { |slug| slug.delete_prefix(PREFIX) }
+      end
     end
 
     def record_symbols(results)

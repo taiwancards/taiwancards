@@ -73,6 +73,7 @@ module Deploy
           app/services/huayu/taiwan_everyday_importer.rb
           app/services/huayu/curated_page_importer.rb
           app/services/lexemes/upserter.rb
+          app/models/lexeme.rb
         ]
       ),
       Step.new(
@@ -83,6 +84,7 @@ module Deploy
           app/services/huayu/medicine_importer.rb
           app/services/huayu/curated_page_importer.rb
           app/services/lexemes/upserter.rb
+          app/models/lexeme.rb
         ]
       ),
       Step.new(
@@ -93,6 +95,7 @@ module Deploy
           app/services/huayu/games_importer.rb
           app/services/huayu/curated_page_importer.rb
           app/services/lexemes/upserter.rb
+          app/models/lexeme.rb
         ]
       ),
       Step.new(
@@ -140,13 +143,17 @@ module Deploy
         name: "common_words",
         task: "huayu:import_common_words",
         paths: %w[huayu/common_words.json],
-        code: %w[app/services/huayu/common_words_importer.rb app/services/lexemes/bulk_upserter.rb]
+        code: %w[
+          app/services/huayu/common_words_importer.rb
+          app/services/lexemes/bulk_upserter.rb
+          app/services/lexemes/upserter.rb
+        ]
       ),
       Step.new(
         name: "places",
         task: "huayu:import_places",
         paths: %w[huayu/taiwan_places.json],
-        code: %w[app/services/huayu/place_importer.rb]
+        code: %w[app/services/huayu/place_importer.rb app/services/lexemes/upserter.rb]
       ),
       Step.new(
         name: "no_segment",
@@ -185,6 +192,23 @@ module Deploy
         code: %w[app/services/huayu/radical_importer.rb]
       ),
       Step.new(
+        name: "homonyms",
+        task: "huayu:repair_homonyms",
+        paths: CURATED_PAGE_SOURCES +
+          %w[
+            huayu/gloss_overrides.json
+            huayu/ru_glosses.json
+            huayu/vi_glosses.json
+            huayu/de_glosses.json
+            huayu/ind_glosses.json
+            huayu/ja_glosses.json
+            huayu/sense_glosses.jsonl
+            huayu/school_levels.json
+            textbook
+          ],
+        code: %w[app/services/huayu/homonym_repair.rb app/models/lexeme.rb]
+      ),
+      Step.new(
         name: "ru_glosses",
         task: "huayu:enrich_ru",
         paths: %w[huayu/ru_glosses.json] + CURATED_PAGE_SOURCES,
@@ -194,7 +218,7 @@ module Deploy
         name: "gloss_overrides",
         task: "huayu:enrich_gloss_overrides",
         paths: %w[huayu/gloss_overrides.json] + CURATED_PAGE_SOURCES,
-        code: %w[app/services/huayu/gloss_override_enricher.rb]
+        code: %w[app/services/huayu/gloss_override_enricher.rb app/services/huayu/curated_glosses.rb]
       ),
       Step.new(
         name: "etymology_translations",
@@ -228,7 +252,7 @@ module Deploy
       Step.new(
         name: "sense_meanings",
         task: "huayu:fill_sense_meanings",
-        paths: %w[huayu/sense_glosses.jsonl],
+        paths: %w[huayu/sense_glosses.jsonl] + CURATED_PAGE_SOURCES,
         code: %w[app/services/huayu/sense_meaning_filler.rb]
       ),
       Step.new(

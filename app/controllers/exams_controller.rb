@@ -8,7 +8,7 @@ class ExamsController < ApplicationController
   before_action :set_paper, only: %i[show record]
 
   def index
-    @papers = Huayu::TocflPapers.all.select { |paper| Huayu::TocflBundles.available?(paper.slug) }
+    @papers = Huayu::TocflPapers.published
     @by_band = @papers.group_by(&:band)
     @scores = recorded_scores
   end

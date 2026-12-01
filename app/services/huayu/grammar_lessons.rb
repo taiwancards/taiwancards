@@ -69,8 +69,12 @@ module Huayu
       end
     end
 
+    TOCFL_LEVELS = {"novice1" => 1, "novice2" => 2, "a1" => 3, "a2" => 4, "b1" => 5}.freeze
+
     class << self
       def all = lessons
+
+      def level_for(tocfl) = TOCFL_LEVELS[tocfl.to_s.downcase]
 
       def taught = payload[:taught]
 

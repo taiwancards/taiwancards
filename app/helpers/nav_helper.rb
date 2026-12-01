@@ -30,7 +30,7 @@ module NavHelper
 
   LEARN_ORDER = {
     nil => %i[course roadmap today decks reader graded placement plan triage],
-    "tocfl" => %i[today plan mock exams placement course decks graded reader triage roadmap],
+    "tocfl" => %i[today plan exams placement course decks graded reader triage roadmap],
     "classes" => %i[today decks triage reader graded course placement plan roadmap],
     "guided" => %i[today course roadmap graded reader decks placement plan triage]
   }.freeze
@@ -46,12 +46,11 @@ module NavHelper
       placement: [:stats, t("nav.placement"), placement_path],
       plan: [:stats, t("nav.plan"), study_plan_path],
       triage: [:study, t("nav.triage"), triage_path],
-      mock: [:stats, t("nav.mock"), mock_exams_path],
       exams: [:stats, t("nav.exams"), exams_path]
     }
   end
 
-  GUEST_LEARN = %i[course placement graded mock exams].freeze
+  GUEST_LEARN = %i[course placement graded exams].freeze
 
   def learn_items
     catalog = learn_catalog
@@ -107,7 +106,6 @@ module NavHelper
       [:keyboard, t("nav.typing"), practice_typing_path],
       [:speaker, t("nav.dictation"), practice_dictation_path],
       [:keyboard, t("nav.cangjie"), cangjie_path],
-      [:stats, t("nav.mock"), mock_exams_path],
       [:stats, t("nav.exams"), exams_path]
     ]
   end
@@ -138,7 +136,7 @@ module NavHelper
 
     @recommended_paths = case current_user&.goal
     when "tocfl"
-      [study_plan_path, mock_exams_path, grammar_path]
+      [study_plan_path, exams_path, grammar_path]
     when "classes"
       [desks_path, triage_path, dict_path]
     when "guided"
@@ -174,7 +172,7 @@ module NavHelper
 
     case current_user.goal
     when "tocfl"
-      [desk_path, mock_exams_path, grammar_path, dict_path]
+      [desk_path, exams_path, grammar_path, dict_path]
     when "classes"
       [desk_path, desks_path, dict_path, reader_path]
     when "guided"

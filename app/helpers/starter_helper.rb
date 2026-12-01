@@ -40,7 +40,7 @@ module StarterHelper
   end
 
   def starter_phrase(phrase)
-    syllables = phrase.zhuyin.split
+    syllables = starter_phrase_syllables(phrase)
     runs = phrase.zh.chars.chunk_while { |a, b| a.match?(HAN) == b.match?(HAN) }
 
     tag.span(lang: "zh-TW") do
@@ -54,13 +54,31 @@ module StarterHelper
     end
   end
 
+  def starter_phrase_syllables(phrase)
+    syllables = phrase.zhuyin.split
+    chars = phrase.zh.scan(HAN)
+    return syllables if syllables.size != chars.size
+
+    tones = syllables.map { |syllable| starter_zhuyin_tone(syllable) }
+    surface = Huayu::ToneSandhi.surface_tones(
+      chars:,
+      base_tones: tones,
+      phrase_starts: Huayu::TextReading.phrase_starts(phrase.zh)
+    )
+    syllables.each_with_index.map do |syllable, index|
+      spoken_zhuyin({"zhuyin" => syllable, "tone" => surface[index], "base_tone" => tones[index]})
+    end
+  end
+
   private
+
+  def starter_zhuyin_tone(syllable) = syllable.start_with?(NEUTRAL) ? 5 : TONE_MARKS.fetch(syllable[-1], 1)
 
   def starter_sequence(lexeme)
     syllables = lexeme.headline_zhuyin.to_s.split
     return nil if syllables.empty? || syllables.size != lexeme.text.length
 
-    tones = syllables.map { |syllable| syllable.start_with?(NEUTRAL) ? 5 : TONE_MARKS.fetch(syllable[-1], 1) }
+    tones = syllables.map { |syllable| starter_zhuyin_tone(syllable) }
     surface = Huayu::ToneSandhi.surface_tones(chars: lexeme.text.chars, base_tones: tones)
     approximate = false
 

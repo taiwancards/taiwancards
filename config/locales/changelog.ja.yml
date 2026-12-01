@@ -1,0 +1,83 @@
+ja:
+  date:
+    formats:
+      changelog: "%Y年%-m月%-d日"
+  activerecord:
+    attributes:
+      changelog_release:
+        version: バージョン
+        released_on: 日付
+    errors:
+      models:
+        changelog_release:
+          incomplete: "公開するには、すべての言語に項目が1つ以上必要です。未入力: %{languages}"
+          published: 公開中のリリースは削除できません。先に公開を取り下げてください。
+          attributes:
+            version:
+              invalid: "は5.0のように、数字をピリオドで区切って入力してください"
+              locked: は公開中は変更できません
+  changelog:
+    link: 更新情報
+    unseen: 新しい更新があります
+    version: バージョン%{version}
+    dialog:
+      title: 更新情報
+      close: 閉じる
+      done: わかった
+      history: すべての更新情報
+    page:
+      title: 更新情報
+      description: TaiwanCardsのこれまでの更新を、新しい順に並べています。
+      empty: まだ何もありません。新しい機能や修正は、出るたびにこのページに載ります。
+    admin:
+      title: 更新情報
+      lede: 「最近の更新」ウィンドウと履歴ページに載せるリリースです。下書きはここでしか見えません。ウィンドウをオンにしたリリースを公開すると、まだ見ていないログイン中の学習者全員に一度だけウィンドウが開きます。
+      new: 新しいリリース
+      new_title: 新しいリリース
+      empty: リリースはまだありません。
+      back: ← リリース一覧
+      back_to_edit: ← 編集に戻る
+      status:
+        draft: 下書き
+        published: 公開中
+      published_on: "%{at}に公開"
+      popup_on: ウィンドウあり
+      popup_off: 履歴のみ
+      version: バージョン
+      released_on: 日付
+      version_hint: 5.0や4.12のように、数字をピリオドで区切ります。リリースはこの番号順に並ぶので、1.10は1.9の後になります。
+      version_locked: 公開中はバージョンを変更できません。変更するには公開を取り下げてください。
+      announce: ユーザーにウィンドウを開く
+      announce_hint: オフにすると、リリースは履歴ページにだけ載り、「更新情報」のリンクに点が付きます。
+      languages: テキスト
+      languages_hint: 項目は1行に1つずつ書きます。1行だけなら段落として表示されます。プレーンテキストのみです。見出しを入れると、その言語では「バージョン · 日付」の行の代わりに表示されます。公開するには、すべての言語に項目が必要です。
+      heading: 見出し（任意）
+      items: 項目（1行に1つ）
+      items_hint: "プレーンテキストの例外はサイト内ページへのリンクだけです：[テキスト](/パス)。例：[コース](/course)。リンクは学習者の表示言語で開きます。"
+      lines:
+        one: "%{count}項目"
+        other: "%{count}項目"
+      empty_language: 未入力
+      missing: "未入力: %{languages}"
+      complete: すべての言語にテキストがあります。
+      save_draft: 下書きを保存
+      save: 変更を保存
+      live_hint: このリリースは公開中です。保存した変更はすぐに学習者に表示され、それによってウィンドウが再び開くことはありません。
+      publish: 公開する
+      publish_confirm: このリリースを公開しますか？学習者にはすぐに表示され、ウィンドウがオンなら、まだ見ていない人全員に一度だけ開きます。
+      unpublish: 公開を取り下げる
+      unpublish_confirm: このリリースを下書きに戻しますか？学習者には表示されなくなります。
+      preview: 保存してプレビュー
+      delete: 下書きを削除
+      delete_confirm: この下書きを削除しますか？
+      locked: 公開中のリリースは削除できません。先に公開を取り下げてください。
+      notice_save: 保存しました。
+      notice_publish: 公開しました。
+      notice_unpublish: 下書きに戻しました。
+      notice_preview: 保存しました。
+      notice_deleted: 下書きを削除しました。
+      edge_stale: 保存しましたが、Cloudflareのキャッシュを消去できなかったため、ゲストには最大1日、以前の履歴が表示されることがあります。
+      below_newest: "バージョン%{version}は公開済みの%{newest}より低いため、履歴にだけ表示されます。%{newest}をすでに見た人には、この更新のウィンドウは表示されません。"
+      preview_title: "プレビュー · %{version}"
+      preview_hint: 学習者に見えるとおりのウィンドウを、最後に保存したテキストで表示します。閉じても既読にはなりません。
+      preview_again: もう一度ウィンドウを開く

@@ -60,9 +60,13 @@ module Lexemes
     end
 
     def apply(lexeme, entry)
-      lexeme.readings = lexeme.readings.merge(entry.readings.compact_blank) if entry.readings.present?
-      lexeme.meanings = lexeme.meanings.merge(entry.meanings.compact_blank) if entry.meanings.present?
-      lexeme.data = lexeme.data.merge(entry.data) if entry.data.present?
+      Upserter.headline(
+        lexeme,
+        readings: entry.readings,
+        meanings: entry.meanings,
+        data: entry.data,
+        fill: Upserter.fill?(lexeme, entry.source)
+      )
       lexeme.audio_url = entry.audio_url if entry.audio_url.present? && lexeme.audio_url.blank?
       lexeme.add_source(entry.source) if entry.source.present?
     end

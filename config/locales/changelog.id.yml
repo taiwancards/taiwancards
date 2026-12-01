@@ -1,0 +1,83 @@
+id:
+  date:
+    formats:
+      changelog: "%-d %B %Y"
+  activerecord:
+    attributes:
+      changelog_release:
+        version: Versi
+        released_on: Tanggal
+    errors:
+      models:
+        changelog_release:
+          incomplete: "Untuk diterbitkan, setiap bahasa perlu minimal satu poin. Masih kosong: %{languages}"
+          published: Rilis yang sudah terbit tidak bisa dihapus. Tarik dulu dari terbitan.
+          attributes:
+            version:
+              invalid: "harus berupa angka yang dipisah titik, misalnya 5.0"
+              locked: tidak bisa diubah selama rilis masih terbit
+  changelog:
+    link: Yang baru
+    unseen: ada pembaruan baru
+    version: Versi %{version}
+    dialog:
+      title: Yang baru
+      close: Tutup
+      done: Paham
+      history: Semua pembaruan
+    page:
+      title: Yang baru
+      description: Semua pembaruan TaiwanCards, yang terbaru di atas.
+      empty: Belum ada apa-apa di sini. Fitur baru dan perbaikan akan dicantumkan di halaman ini begitu tersedia.
+    admin:
+      title: Yang baru
+      lede: Rilis untuk jendela "Yang baru" dan halaman riwayat. Draf hanya terlihat di sini. Setelah terbit, rilis dengan jendela yang dinyalakan akan membukanya sekali untuk setiap pelajar yang masuk dan belum melihatnya.
+      new: Rilis baru
+      new_title: Rilis baru
+      empty: Belum ada rilis.
+      back: ← Semua rilis
+      back_to_edit: ← Kembali menyunting
+      status:
+        draft: Draf
+        published: Terbit
+      published_on: "terbit %{at}"
+      popup_on: Jendela
+      popup_off: Hanya riwayat
+      version: Versi
+      released_on: Tanggal
+      version_hint: Angka yang dipisah titik, misalnya 5.0 atau 4.12; rilis diurutkan menurut angka ini, jadi 1.10 datang setelah 1.9.
+      version_locked: Selama rilis masih terbit, versinya tetap; tarik dulu dari terbitan untuk mengubahnya.
+      announce: Buka jendela untuk pengguna
+      announce_hint: Jika dimatikan, rilis hanya muncul di halaman riwayat dan tautan "Yang baru" mendapat titik.
+      languages: Teks
+      languages_hint: Setiap poin di baris sendiri; satu baris saja ditampilkan sebagai paragraf. Hanya teks biasa. Judul, jika diisi, menggantikan baris "Versi · tanggal" dalam bahasa itu. Untuk diterbitkan, setiap bahasa perlu poin.
+      heading: Judul (opsional)
+      items: Poin, satu per baris
+      items_hint: "Satu-satunya pengecualian dari teks biasa adalah tautan ke halaman situs: [teks](/alamat), misalnya [Kursus](/course). Tautan terbuka dalam bahasa pelajar."
+      lines:
+        one: "%{count} poin"
+        other: "%{count} poin"
+      empty_language: kosong
+      missing: "Masih kosong: %{languages}"
+      complete: Semua bahasa sudah ada teksnya.
+      save_draft: Simpan draf
+      save: Simpan perubahan
+      live_hint: Rilis ini sudah terbit. Perubahan yang disimpan langsung terlihat oleh pelajar dan tidak membuka jendela lagi.
+      publish: Terbitkan
+      publish_confirm: Terbitkan rilis ini? Pelajar langsung melihatnya, dan bila jendela dinyalakan, setiap orang yang belum melihatnya mendapat jendela sekali.
+      unpublish: Tarik dari terbitan
+      unpublish_confirm: Kembalikan rilis ini ke draf? Pelajar tidak akan melihatnya lagi.
+      preview: Simpan dan pratinjau
+      delete: Hapus draf
+      delete_confirm: Hapus draf ini?
+      locked: Rilis yang sudah terbit tidak bisa dihapus. Tarik dulu dari terbitan.
+      notice_save: Tersimpan.
+      notice_publish: Sudah terbit.
+      notice_unpublish: Dikembalikan ke draf.
+      notice_preview: Tersimpan.
+      notice_deleted: Draf dihapus.
+      edge_stale: Tersimpan, tetapi cache Cloudflare gagal dibersihkan, jadi tamu mungkin masih melihat riwayat lama hingga satu hari.
+      below_newest: "Versi %{version} lebih rendah dari %{newest} yang sudah terbit, jadi hanya muncul di riwayat: pengguna yang sudah melihat %{newest} tidak akan mendapat jendela untuk versi ini."
+      preview_title: "Pratinjau · %{version}"
+      preview_hint: Jendela persis seperti yang dilihat pelajar, dengan teks yang terakhir disimpan. Menutupnya tidak menandai apa pun sebagai sudah dilihat.
+      preview_again: Buka jendela lagi

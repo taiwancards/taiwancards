@@ -66,5 +66,13 @@ RSpec.describe Content::Wipe do
       expect(Lexeme.count).to(eq(0))
       expect(LexemeMemory.count).to(eq(0))
     end
+
+    it "keeps the changelog the owner writes in production" do
+      release = create(:changelog_release, :published)
+
+      described_class.new(full: true, io:).call
+
+      expect(ChangelogRelease.pluck(:id)).to(eq([release.id]))
+    end
   end
 end

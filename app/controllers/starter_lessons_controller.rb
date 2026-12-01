@@ -5,7 +5,7 @@ class StarterLessonsController < ApplicationController
   POOL = 12
   REFRESH = 3
 
-  before_action :set_lesson
+  before_action :set_lesson, except: %i[skip restore]
 
   def show
     @entries = entries
@@ -25,6 +25,17 @@ class StarterLessonsController < ApplicationController
     @learned = Lexeme.where(id: ids).index_by(&:id).values_at(*ids).compact
     @starter = starter
     @next = @starter.next_lesson
+    @course_lesson = course_lesson if @next.nil?
+  end
+
+  def skip
+    starter.skip!
+    redirect_back(fallback_location: course_path)
+  end
+
+  def restore
+    starter.restore!
+    redirect_back(fallback_location: course_path)
   end
 
   private
@@ -36,6 +47,11 @@ class StarterLessonsController < ApplicationController
 
   def starter = @starter ||= Learn::Starter.new(current_user)
 
+  def course_lesson
+    done = Huayu::CourseProgress.new(current_user).completions
+    Huayu::CourseLessons.lessons.find { |lesson| done[lesson.slug].nil? }
+  end
+
   def weakest_symbols
     mastery = current_user.zhuyin_mastery.to_h
     @symbols.min_by(REFRESH) { |symbol|
@@ -46,11 +62,7 @@ class StarterLessonsController < ApplicationController
 
   def entries
     @entries ||= begin
-      found = Lexeme
-        .where(kind: %i[word character], text: @lesson.words.map(&:zh))
-        .sort_by { |lexeme| lexeme.word? ? 0 : 1 }
-        .uniq(&:text)
-        .index_by(&:text)
+      found = Huayu::StarterTrack.lexemes_for(@lesson.words)
       @lesson.words.filter_map { |word| found[word.zh] && [word, found[word.zh]] }
     end
   end

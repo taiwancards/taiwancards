@@ -27,6 +27,7 @@
         = link_to t("zhuci.as_word"), dict_entry_path(@entry.text), class: "rounded-full border border-border px-2.5 py-1 text-muted-foreground hover:bg-muted"
       - if @lesson
         = link_to t("zhuci.as_grammar"), grammar_lesson_path(@lesson.slug), class: "rounded-full border border-border px-2.5 py-1 text-muted-foreground hover:bg-muted"
+    = render("shared/course_taught", lesson: @taught_in)
     p.text-base.leading-relaxed = @entry.meaning
 
   - force = @entry.data.dig("force", locale).presence

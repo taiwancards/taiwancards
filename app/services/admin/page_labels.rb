@@ -100,7 +100,7 @@ module Admin
 
     def course_pages(keys)
       keys.index_with do |slug, stage|
-        slug ? Huayu::CourseLessons.find(slug)&.title_for(locale) : Huayu::CourseLessons.stage(stage)&.title(locale)
+        slug ? Huayu::CourseLessons.find(slug)&.heading(locale) : Huayu::CourseLessons.stage(stage)&.title(locale)
       end
     end
 

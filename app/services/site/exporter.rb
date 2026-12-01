@@ -178,7 +178,27 @@ module Site
           var stored = localStorage.getItem("hanzi_font");
           if (stored !== null) root.classList.toggle("font-kai", stored === "kai");
 
+          var hookLink = function (field) {
+            var hook = field.closest("[data-controller~='name-hook']");
+            var link = hook && hook.querySelector("[data-name-hook-target=link]");
+            if (!link) return null;
+            var base = link.href.split("#")[0];
+            var name = field.value.trim();
+            link.href = name ? base + "#name=" + encodeURIComponent(name) : base;
+            return link;
+          };
+
+          document.addEventListener("input", function (event) {
+            if (event.target.matches("[data-name-hook-target=name]")) hookLink(event.target);
+          });
+
           document.addEventListener("keydown", function (event) {
+            if (event.key === "Enter" && !event.isComposing && event.target.matches("[data-name-hook-target=name]")) {
+              event.preventDefault();
+              var link = hookLink(event.target);
+              if (link) link.click();
+              return;
+            }
             if (event.key !== "Escape") return;
             document.querySelectorAll("[data-menu-target=panel]").forEach(function (panel) {
               panel.classList.add("hidden");
@@ -186,6 +206,10 @@ module Site
           });
 
           document.addEventListener("click", function (event) {
+            var hooked = event.target.closest("[data-name-hook-target=link]");
+            var field = hooked && hooked.closest("[data-controller~='name-hook']").querySelector("[data-name-hook-target=name]");
+            if (field) hookLink(field);
+
             var opener = event.target.closest("[data-action~='menu#toggle']");
             var panels = document.querySelectorAll("[data-menu-target=panel]");
             var wanted = opener && opener.parentElement.querySelector("[data-menu-target=panel]");

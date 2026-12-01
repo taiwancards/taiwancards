@@ -29,6 +29,13 @@ Rails.application.routes.draw do
     constraints: {key: /[a-z]+[1-5]/}
   )
   get("listening/clips/:id", to: "media_clips#show", defaults: {collection: "listening"}, as: :listening_clip)
+  get(
+    "course/countries/:lang",
+    to: "course#countries",
+    as: :course_countries,
+    defaults: {format: :json},
+    constraints: {lang: Locales::PATTERN}
+  )
   if Rails.env.development?
     mount(Rack::Files.new(Huayu::TocflBundles.source_root.to_s), at: "/#{Huayu::TocflBundles::ASSET_MOUNT}")
     mount(Rack::Files.new(Huayu::TocflBundles.audio_root.to_s), at: "/#{Huayu::TocflBundles::MEDIA_MOUNT}")
@@ -67,6 +74,8 @@ Rails.application.routes.draw do
 
   post("locale/:code", to: "locales#update", as: :locale, constraints: {code: Locales::PATTERN})
   put("time_zone", to: "time_zones#update", as: :time_zone)
+  get("changelog/news", to: "changelog#news", as: :changelog_news)
+  patch("changelog/seen", to: "changelog#seen", as: :changelog_seen, defaults: {format: :json})
 
   get(
     "textbook/audio/:name",
@@ -91,6 +100,7 @@ Rails.application.routes.draw do
 
     get("licenses", to: "pages#licenses")
     get("support", to: "pages#support")
+    get("changelog", to: "changelog#index", as: :changelog)
     get("privacy", to: "pages#privacy_policy")
     get("terms", to: "pages#terms_of_service")
     get("menu", to: "pages#menu")
@@ -120,6 +130,10 @@ Rails.application.routes.draw do
         end
 
         resources(:images, only: :create, controller: "newsletter_images")
+      end
+
+      resources(:changelog_releases, path: "changelog", except: :show) do
+        get(:preview, on: :member)
       end
 
       post("impersonate/:user_id", to: "impersonations#create", as: :impersonate)
@@ -251,13 +265,6 @@ Rails.application.routes.draw do
     get("graded/:tier/:id", to: "graded#show", as: :graded_text)
     post("graded/:tier/:id/done", to: "graded#complete", as: :graded_text_done)
     post("graded/:tier/:id/words", to: "graded#words", as: :graded_text_words)
-    get("mock", to: "mock_exams#index", as: :mock_exams)
-    get("mock/pictures", to: "mock_exams#pictures", as: :mock_pictures)
-    post("mock/pictures", to: "mock_exams#grade_pictures", as: :grade_mock_pictures)
-    get("mock/listening", to: "mock_exams#listening", as: :mock_listening)
-    post("mock/listening", to: "mock_exams#grade_listening", as: :grade_mock_listening)
-    get("mock/:level", to: "mock_exams#show", as: :mock_exam, constraints: {level: MockExam::Bank::SLUGS})
-    post("mock/:level", to: "mock_exams#grade", as: :grade_mock_exam, constraints: {level: MockExam::Bank::SLUGS})
     get("grammar", to: "grammar#index", as: :grammar)
     get("grammar/:id", to: "grammar#show", as: :grammar_lesson)
     get("pairs", to: "word_pairs#index", as: :word_pairs)
@@ -343,6 +350,8 @@ Rails.application.routes.draw do
     end
 
     scope("starter", constraints: {slug: /[a-z0-9-]+/}) do
+      post("skip", to: "starter_lessons#skip", as: :starter_skip)
+      delete("skip", to: "starter_lessons#restore")
       get(":slug", to: "starter_lessons#show", as: :starter_lesson)
       post(":slug", to: "starter_lessons#complete")
       get(":slug/done", to: "starter_lessons#done", as: :starter_lesson_done)

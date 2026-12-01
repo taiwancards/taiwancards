@@ -1,22 +1,23 @@
 - lexeme = local_assigns.fetch(:lexeme)
 - tier = local_assigns.fetch(:tier)
 - meaning_class = local_assigns.fetch(:meaning_class, "text-muted-foreground line-clamp-2 text-[11px]")
+- page = local_assigns.fetch(:page, false)
 - audio = audio_for(lexeme)
-- data = lexeme.data
+- readings = page ? lexeme.page_readings : lexeme.readings
 - marks = []
 - marks << [t("everyday.tier_core"), "bg-brand"] if tier.to_i == 1
-- marks << [t("everyday.taiwan_marked"), "bg-emerald-500"] if data["taiwan_only"]
-- marks << [t("everyday.registers.vulgar"), "bg-red-500"] if data["register"] == "vulgar"
+- marks << [t("everyday.taiwan_marked"), "bg-emerald-500"] if page ? lexeme.page_taiwan_only? : lexeme.data["taiwan_only"]
+- marks << [t("everyday.registers.vulgar"), "bg-red-500"] if (page ? lexeme.page_register : lexeme.data["register"]) == "vulgar"
 
 .flex.items-start.gap-1.rounded-lg.border.border-border.px-2.py-1.transition-colors class="hover:bg-muted/40"
   = link_to dict_entry_path(lexeme.text), class: "min-w-0 flex-1" do
     .flex.flex-wrap.items-baseline.gap-x-2
       span.font-semibold.leading-tight lang="zh-TW" class="text-[17px]" = lexeme.text
-      span.zhuyin.leading-tight.text-brand lang="zh-TW" class="text-[11px]" = lexeme.readings["zhuyin"]
-      span.pinyin.leading-tight.text-muted-foreground class="text-[10px]" = lexeme.readings["pinyin"]
+      span.zhuyin.leading-tight.text-brand lang="zh-TW" class="text-[11px]" = readings["zhuyin"]
+      span.pinyin.leading-tight.text-muted-foreground class="text-[10px]" = readings["pinyin"]
       - marks.each do |label, tone|
         span.inline-block.shrink-0.rounded-full class="size-[5px] #{tone}" title=label
-    p.leading-snug class=meaning_class = lexeme.meaning
+    p.leading-snug class=meaning_class = page ? lexeme.page_meaning : lexeme.meaning
     = yield
 
   .flex.shrink-0.items-center

@@ -1,0 +1,83 @@
+vi:
+  date:
+    formats:
+      changelog: "ngày %-d tháng %-m năm %Y"
+  activerecord:
+    attributes:
+      changelog_release:
+        version: Phiên bản
+        released_on: Ngày
+    errors:
+      models:
+        changelog_release:
+          incomplete: "Muốn đăng thì mỗi ngôn ngữ cần ít nhất một mục. Còn trống: %{languages}"
+          published: Không thể xóa bản cập nhật đã đăng. Hãy gỡ đăng trước.
+          attributes:
+            version:
+              invalid: "phải là các số cách nhau bằng dấu chấm, ví dụ 5.0"
+              locked: không thể đổi khi bản cập nhật đang được đăng
+  changelog:
+    link: Có gì mới
+    unseen: có bản cập nhật mới
+    version: Phiên bản %{version}
+    dialog:
+      title: Có gì mới
+      close: Đóng
+      done: Đã hiểu
+      history: Tất cả bản cập nhật
+    page:
+      title: Có gì mới
+      description: Tất cả các bản cập nhật của TaiwanCards, mới nhất ở trên cùng.
+      empty: Ở đây chưa có gì. Các tính năng mới và bản sửa lỗi sẽ được liệt kê trên trang này khi ra mắt.
+    admin:
+      title: Có gì mới
+      lede: Các bản cập nhật cho cửa sổ “Có gì mới” và trang lịch sử. Bản nháp chỉ hiện ở đây. Khi đã đăng, bản cập nhật có bật cửa sổ sẽ mở cửa sổ một lần cho mọi người học đã đăng nhập mà chưa xem bản đó.
+      new: Bản cập nhật mới
+      new_title: Bản cập nhật mới
+      empty: Chưa có bản cập nhật nào.
+      back: ← Tất cả bản cập nhật
+      back_to_edit: ← Quay lại chỉnh sửa
+      status:
+        draft: Bản nháp
+        published: Đã đăng
+      published_on: "đăng lúc %{at}"
+      popup_on: Cửa sổ
+      popup_off: Chỉ lịch sử
+      version: Phiên bản
+      released_on: Ngày
+      version_hint: Các số cách nhau bằng dấu chấm, ví dụ 5.0 hoặc 4.12; các bản cập nhật được xếp theo số này, nên 1.10 đứng sau 1.9.
+      version_locked: Khi bản cập nhật đang được đăng thì không đổi được phiên bản; hãy gỡ đăng nếu muốn đổi.
+      announce: Mở cửa sổ cho người dùng
+      announce_hint: Nếu tắt, bản cập nhật chỉ hiện trên trang lịch sử và liên kết “Có gì mới” có thêm một chấm.
+      languages: Nội dung
+      languages_hint: Mỗi mục một dòng; nếu chỉ có một dòng thì hiện thành một đoạn văn. Chỉ dùng văn bản thuần. Tiêu đề, nếu có, sẽ thay cho dòng “Phiên bản · ngày” ở ngôn ngữ đó. Muốn đăng thì mọi ngôn ngữ đều phải có mục.
+      heading: Tiêu đề (không bắt buộc)
+      items: Các mục, mỗi dòng một mục
+      items_hint: "Ngoại lệ duy nhất của văn bản thuần là liên kết tới một trang của trang web: [chữ](/đường-dẫn), ví dụ [Khóa học](/course). Liên kết mở bằng ngôn ngữ của người học."
+      lines:
+        one: "%{count} mục"
+        other: "%{count} mục"
+      empty_language: trống
+      missing: "Còn trống: %{languages}"
+      complete: Ngôn ngữ nào cũng đã có nội dung.
+      save_draft: Lưu nháp
+      save: Lưu thay đổi
+      live_hint: Bản cập nhật này đã được đăng. Thay đổi sau khi lưu người học thấy ngay, và cửa sổ không mở lại vì chúng.
+      publish: Đăng
+      publish_confirm: Đăng bản cập nhật này? Người học sẽ thấy ngay, và khi bật cửa sổ thì ai chưa xem sẽ nhận cửa sổ một lần.
+      unpublish: Gỡ đăng
+      unpublish_confirm: Đưa bản cập nhật này về bản nháp? Người học sẽ không thấy nó nữa.
+      preview: Lưu và xem trước
+      delete: Xóa bản nháp
+      delete_confirm: Xóa bản nháp này?
+      locked: Không thể xóa bản cập nhật đã đăng. Hãy gỡ đăng trước.
+      notice_save: Đã lưu.
+      notice_publish: Đã đăng.
+      notice_unpublish: Đã đưa về bản nháp.
+      notice_preview: Đã lưu.
+      notice_deleted: Đã xóa bản nháp.
+      edge_stale: Đã lưu, nhưng không xóa được bộ nhớ đệm Cloudflare, nên khách có thể vẫn thấy lịch sử cũ trong tối đa một ngày.
+      below_newest: "Phiên bản %{version} thấp hơn bản %{newest} đã công bố, nên chỉ xuất hiện trong trang lịch sử: người đã xem %{newest} sẽ không thấy cửa sổ thông báo cho bản này."
+      preview_title: "Xem trước · %{version}"
+      preview_hint: Cửa sổ đúng như người học nhìn thấy, với nội dung đã lưu gần nhất. Đóng cửa sổ không đánh dấu gì là đã xem.
+      preview_again: Mở lại cửa sổ

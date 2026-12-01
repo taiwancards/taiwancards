@@ -8,7 +8,8 @@ class PageViewsController < ApplicationController
   def create
     request.session_options[:skip] = true
     payload = JSON.parse(request.raw_post.presence || "{}")
-    return head(:no_content) unless payload.is_a?(Hash) && known?(path = payload["path"].to_s.split("?").first.to_s)
+    path = payload["path"].to_s.split("?").first.to_s if payload.is_a?(Hash)
+    return head(:no_content) unless path && PageView.route?(path)
 
     PageView.count!(
       path: "#{payload["site"] == true ? PageView::SITE : ""}#{Locales.strip(path)}",
@@ -16,7 +17,9 @@ class PageViewsController < ApplicationController
       referrer: payload["referrer"],
       host: request.host,
       user_agent: request.user_agent,
-      country: request.headers["CF-IPCountry"]
+      country: request.headers["CF-IPCountry"],
+      signed_in: cookies.signed[:user_id].present?,
+      via: PageView.entry_from(payload["referrer"], request.host)
     )
     head(:no_content)
   rescue JSON::ParserError
@@ -26,12 +29,4 @@ class PageViewsController < ApplicationController
   private
 
   def any_browser? = true
-
-  def known?(path)
-    return false unless path.start_with?("/") && !path.start_with?("//") && path.length <= PageView::PATH_LIMIT
-
-    Rails.application.routes.recognize_path(path).present?
-  rescue ActionController::RoutingError
-    false
-  end
 end

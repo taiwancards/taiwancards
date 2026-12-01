@@ -11,5 +11,6 @@ class LandingController < ApplicationController
     end
 
     @counts = Site::Counts.fetch
+    @starts = Site::Starts.new
   end
 end

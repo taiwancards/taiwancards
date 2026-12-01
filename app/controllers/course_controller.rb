@@ -3,33 +3,35 @@
 class CourseController < ApplicationController
   include ProgressMarks
 
-  EXAM_PREFIX = "exam:"
-
-  allow_unauthenticated_access only: %i[index show exam]
-  publicly_cacheable only: %i[index show exam]
+  allow_unauthenticated_access only: %i[index show exam countries]
+  publicly_cacheable only: %i[index show exam countries]
 
   before_action :set_lesson, only: %i[show complete deck]
   before_action :set_stage, only: %i[exam complete_exam]
 
   def index
-    @stages = Huayu::CourseLessons.stages
     @by_stage = Huayu::CourseLessons.by_stage
+    @stages = Huayu::CourseLessons.stages.select { |stage| @by_stage[stage.slug].present? }
     @progress = learner_progress
     @completions = completions
     @resume = Huayu::CourseLessons.lessons.find { |lesson| @completions[lesson.slug].nil? } if @progress
-    @slice = @progress&.slice_for(@resume&.stage || @stages.last&.slug)
+    @stage_tab = @resume&.stage || @stages.first&.slug
+    @starter = Learn::Starter.new(current_user)
   end
 
   def show
-    @lines = annotated_lines
-    @known_ids = started_lexeme_ids(token_lexeme_ids(@lines))
+    text = Huayu::CourseText.new(locale: I18n.locale)
+    @tokens = text.tokens(@lesson.lines)
+    @labels = text.labels(@lesson.lines.map(&:who))
+    @known_ids = started_lexeme_ids(@tokens.flatten.filter_map { |token| token.lexeme&.id }.uniq)
     @entries = vocabulary_entries
     @characters = Huayu::LessonCharacters.new(@lesson).call
-    @grammar = @lesson.grammar.filter_map { |ref| [ref, ref.lesson] if ref.lesson }
+    @grammar = @lesson.grammar.filter_map { |ref| [ref.lesson, @lesson.carrier(ref.slug)] if ref.lesson }
     @completion = completions[@lesson.slug]
     @slice = learner_progress&.slice_for(@lesson.stage)
     @previous, @next = Huayu::CourseLessons.neighbors(@lesson)
     @explainer = Huayu::CourseExplainer.new([@lesson])
+    @starter_hint = starter_hint
   end
 
   def progress_report
@@ -47,6 +49,15 @@ class CourseController < ApplicationController
     @explainer = Huayu::CourseExplainer.new(@lessons)
   end
 
+  def countries
+    locale = Locales.known?(params[:lang]) ? params[:lang] : Locales::DEFAULT
+    I18n.with_locale(locale) do
+      rows = Huayu::CourseCountries.for(locale)
+      words = Huayu::CourseText.new(locale:).words(rows.map { |row| row["zh"] })
+      render(json: rows.map { |row| with_word(row, words[row["zh"]]) })
+    end
+  end
+
   def complete
     total = @lesson.exercises.size
     CourseCompletion.record(user: current_user, slug: @lesson.slug, score: params[:score].to_i.clamp(0, total), total:)
@@ -61,7 +72,11 @@ class CourseController < ApplicationController
 
   def deck
     desk = Collections::DeskBuilder.new(user: current_user).call(
-      lexeme_ids: vocabulary_entries.values.map(&:id),
+      lexeme_ids: @lesson
+        .vocabulary
+        .select(&:for_deck?)
+        .filter_map { |word| vocabulary_entries[word.lexeme_key]&.id }
+        .uniq,
       name: deck_name
     )
     redirect_to(my_desk_path(desk), notice: t("desks.created"))
@@ -87,7 +102,24 @@ class CourseController < ApplicationController
     raise ActiveRecord::RecordNotFound if @stage.nil? || @stage.exam.empty?
   end
 
-  def exam_slug = "#{EXAM_PREFIX}#{@stage.slug}"
+  def exam_slug = @stage.exam_slug
+
+  def with_word(row, token)
+    return row if token.nil?
+
+    row.merge(
+      "token" => helpers.analyze_token_payload(token).merge(row.slice("zhuyin", "pinyin").compact.symbolize_keys)
+    )
+  end
+
+  def starter_hint
+    return nil unless @lesson == Huayu::CourseLessons.lessons.first && Huayu::StarterTrack.available?
+
+    starter = Learn::Starter.new(current_user)
+    return course_path(anchor: @lesson.stage) if starter.guest?
+
+    starter_lesson_path(starter.next_lesson) if starter.underway?
+  end
 
   def remaining_lessons
     Huayu::CourseLessons.lessons.count { |lesson| progress.completions[lesson.slug].nil? }
@@ -113,23 +145,13 @@ class CourseController < ApplicationController
   end
 
   def deck_name
-    "#{t("course.deck_prefix", number: @lesson.number)} · #{@lesson.title_for(I18n.locale)}"
+    "#{t("course.deck_prefix", number: @lesson.number)} · #{@lesson.heading(I18n.locale)}"
   end
-
-  def annotated_lines
-    tokens = Huayu::TextAnalyzer.new(locale: I18n.locale).analyze_lines(@lesson.lines.map(&:zh))
-    @lesson.lines.each_with_index.map do |line, index|
-      grammar = line.grammar.filter_map { |slug| Huayu::GrammarLessons.find(slug) }
-      [line.zh, tokens[index] || [], line.translation(I18n.locale), line.who, grammar]
-    end
-  end
-
-  KIND_PREFERENCE = %w[word collocation measure_word phrase character].freeze
 
   def vocabulary_entries
-    @vocabulary_entries ||= Lexeme
-      .visible_to(current_user)
-      .where(kind: KIND_PREFERENCE)
-      .index_by_spelling(@lesson.words, preference: KIND_PREFERENCE)
+    @vocabulary_entries ||= Huayu::CourseLessons.lexemes_for(
+      @lesson.vocabulary.map { |word| [word.zh, word.pos] },
+      scope: Lexeme.visible_to(current_user)
+    )
   end
 end

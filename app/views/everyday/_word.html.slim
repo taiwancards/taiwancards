@@ -1,2 +1,2 @@
 - lexeme = local_assigns.fetch(:lexeme)
-= render("shared/word_tile", lexeme:, tier: lexeme.data["tier"])
+= render("shared/word_tile", lexeme:, tier: lexeme.page_value("tier"), page: true)

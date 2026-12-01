@@ -6,7 +6,6 @@ RSpec.describe "German in the data loaders" do
   after do
     Huayu::CourseLessons.reset!
     Huayu::GrammarLessons.reset!
-    MockExam::Bank.reset!
   end
 
   describe Huayu::CourseLessons do
@@ -88,52 +87,6 @@ RSpec.describe "German in the data loaders" do
 
     it "finds a lesson by its German title" do
       expect(Huayu::GrammarLessons.search("gleichsetzung").map(&:slug)).to(eq(["shi"]))
-    end
-  end
-
-  describe MockExam::Bank do
-    let(:path) { Pathname(Dir.mktmpdir("exam")).join("novice1.json") }
-
-    before do
-      path.write(
-        JSON.generate(
-          "level" => "Novice1",
-          "blocks" => [
-            {
-              "id" => "n1-1",
-              "format" => "sentence",
-              "zh" => "我喝茶。",
-              "en" => "I drink tea.",
-              "de" => "Ich trinke Tee.",
-              "questions" => [
-                {
-                  "ask" => "他喝什麼？",
-                  "options" => %w[茶 水 酒],
-                  "answer" => 0,
-                  "en" => "What does he drink?",
-                  "de" => "Was trinkt er?",
-                  "why_en" => "He says tea.",
-                  "why_de" => "Er sagt Tee."
-                }
-              ]
-            }
-          ]
-        )
-      )
-      allow(AppData).to(receive(:path).and_call_original)
-      allow(AppData).to(receive(:path).with("huayu/exam/novice1.json").and_return(path))
-      MockExam::Bank.reset!
-    end
-
-    after { FileUtils.remove_entry(path.dirname) }
-
-    it "reads the German names and explanations of a block and its questions" do
-      block = MockExam::Bank.blocks("Novice1").sole
-      question = block.questions.sole
-
-      expect(block.name(:de)).to(eq("Ich trinke Tee."))
-      expect([question.ask_name(:de), question.note(:de)]).to(eq(["Was trinkt er?", "Er sagt Tee."]))
-      expect(question.note(:vi)).to(eq("He says tea."))
     end
   end
 

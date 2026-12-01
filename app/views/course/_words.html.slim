@@ -1,0 +1,26 @@
+- tier = local_assigns.fetch(:tier)
+- words = local_assigns.fetch(:words)
+- entries = local_assigns.fetch(:entries)
+
+- if tier == "later"
+  p.text-xs.leading-relaxed.text-muted-foreground = t("course.tiers.later_hint")
+ul.grid.overflow-hidden.rounded-xl.border.border-border.bg-card class="sm:grid-cols-2"
+  - words.each do |word|
+    li.flex.min-w-0.items-baseline.gap-3.border-b.border-border.px-3.py-2 class="-mb-px sm:odd:border-r"
+      .w-24.shrink-0.break-words
+        - path = course_word_path(word, entries)
+        - if path
+          = link_to path, class: "text-lg font-semibold hover:underline" do
+            = zhuyin_ruby(word.zh, word.zhuyin, context: :entry)
+        - else
+          span.text-lg.font-semibold = zhuyin_ruby(word.zh, word.zhuyin, context: :entry)
+        - if word.pinyin.present?
+          .py-line.text-xs.text-muted-foreground lang="zh-Latn" = word.pinyin
+      .min-w-0.flex-1.text-sm.leading-snug
+        .flex.flex-wrap.items-baseline.gap-x-2.gap-y-1
+          - if word.form_of
+            span.shrink-0.text-muted-foreground lang="zh-TW" = "= #{word.form_of}"
+          span.min-w-0.break-words = word.gloss(I18n.locale)
+          - if word.pos.present?
+            span.text-xs.text-muted-foreground = word.pos
+          = course_register_chip(word)

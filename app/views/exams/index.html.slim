@@ -1,9 +1,16 @@
 - content_for(:title, t("exams.title"))
-.py-6.space-y-6 data-controller="exam-history" data-exam-history-template-value=t("exams.best", score: "%{score}", total: "%{total}")
+.py-6.space-y-6[
+  data-controller="exam-history"
+  data-exam-history-template-value=t("exams.best", score: "%{score}", total: "%{total}")
+  data-exam-history-account-value=current_user&.id
+  data-exam-history-exams-value=exams_path
+  data-exam-history-strings-value=(current_user && {saved: t("exams.player.outbox_saved"), waiting: t("exams.player.outbox_waiting"), rejected: t("exams.player.save_rejected"), retry: t("exams.player.save_retry")}.to_json) ]
   header.space-y-2
     h1.text-2xl.font-bold.tracking-tight = t("exams.title")
     p.text-sm.leading-relaxed.text-muted-foreground = t("exams.lede")
     = link_to t("doors.exam.lists"), tocfl_levels_path, class: "inline-flex min-h-11 items-center text-sm font-medium text-primary underline-offset-2 hover:underline md:min-h-8"
+
+  div role="status" data-exam-history-target="note" hidden=true
 
   p.rounded-xl.border.border-border.px-4.py-3.text-xs.leading-relaxed.text-muted-foreground class="bg-muted/30"
     = t("exams.credit")
@@ -21,9 +28,9 @@
           = band == "Novice" ? band : t("exams.band", band: band)
           span.text-xs.font-normal.normal-case = papers.first.level
         p.text-sm.leading-relaxed = t("exams.bands.#{band}")
-      details.rounded-xl.border.border-border.px-4.py-2.text-sm
-        summary.cursor-pointer.font-medium = t("exams.format_title")
-        .mt-2.space-y-3
+      details.rounded-xl.border.border-border.px-4.text-sm
+        summary.cursor-pointer.py-3.font-medium = t("exams.format_title")
+        .space-y-3.pb-3
           - Huayu::TocflPapers::SKILLS.each do |skill|
             - sample = papers.select { |paper| paper.skill == skill }.filter_map { |paper| Huayu::TocflBundles.find(paper.slug) }.max_by(&:minutes)
             - next unless sample

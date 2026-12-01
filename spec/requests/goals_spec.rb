@@ -67,7 +67,7 @@ RSpec.describe "Study goals" do
 
     get("/menu")
 
-    expect(response.body.index("href=\"#{mock_exams_path}\"")).to(be < response.body.index("href=\"#{course_path}\""))
+    expect(response.body.index("href=\"#{exams_path}\"")).to(be < response.body.index("href=\"#{course_path}\""))
   end
 
   it "puts the course first for a guided learner and the decks first for a class-goer" do

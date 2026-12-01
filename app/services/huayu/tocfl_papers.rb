@@ -27,6 +27,8 @@ module Huayu
     class << self
       def all = payload
 
+      def published = payload.select { |paper| TocflBundles.available?(paper.slug) }
+
       def find(slug) = payload.find { |paper| paper.slug == slug.to_s }
 
       def by_band = payload.group_by(&:band)

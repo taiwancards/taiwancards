@@ -4,10 +4,13 @@
 
 .grid.gap-4.lg:grid-cols-3
   .min-w-0.space-y-4.lg:col-span-2
-    - if (starter = home.starter_lesson)
-      = render("desks/starter", lesson: starter)
-    - else
-      = render("desks/guided_hero", home:)
+    = render("desks/guided_hero", home:)
+
+    - if home.path_step
+      = render("desks/course_card", home:)
+
+    - if home.starter.underway?
+      = render("starter_lessons/precourse", starter: home.starter)
 
     = render("desks/action",
       href: @start_path,
@@ -20,7 +23,7 @@
         h2.text-sm.font-semibold.uppercase.tracking-wide.text-muted-foreground = t("desk.guided.course_title")
         span.text-xs.tabular-nums.text-muted-foreground = t("desk.guided.course_overall", percent: home.course.overall)
       - home.course.slices.each do |slice|
-        = render "progress/bar", label: slice.stage.title(I18n.locale), known: slice.done, total: slice.lessons, href: course_path
+        = render "progress/bar", label: slice.stage.title(I18n.locale), known: slice.done, total: slice.lessons, href: course_path(anchor: slice.stage.slug)
 
   .min-w-0.space-y-4
     = render("shared/discovery", suggestion: @discovery)

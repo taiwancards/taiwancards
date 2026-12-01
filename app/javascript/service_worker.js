@@ -42,7 +42,12 @@ const ASSET_PATHS = [
   /^\/apple-touch-icon/,
 ];
 
-const NEVER = [/^\/auth\//, new RegExp(`^/(${LANG})/login$`), /^\/up$/];
+const NEVER = [
+  /^\/auth\//,
+  new RegExp(`^/(${LANG})/login$`),
+  /^\/up$/,
+  /^\/changelog\//,
+];
 
 const PACKS = /\/packs\//;
 

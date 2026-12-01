@@ -31,12 +31,7 @@ module Learn
       road.milestones.find { |milestone| milestone.level_tag == target_level } || road.current
     end
 
-    def mock_level
-      level = target_level.to_s.downcase
-      level if MockExam::Bank::LEVELS.map(&:downcase).include?(level)
-    end
-
-    def grammar_level = Huayu::CourseProgress::GRAMMAR_LEVELS[target_level.to_s.downcase]
+    def grammar_level = Huayu::GrammarLessons.level_for(target_level)
 
     def decks = @decks ||= Collection.desks_for(user).recent.limit(RECENT_DECKS).to_a
 
@@ -44,10 +39,14 @@ module Learn
 
     def course = @course ||= Huayu::CourseProgress.new(user)
 
+    def beyond_course? = Huayu::CourseLessons.beyond?(user.level_grade)
+
     def resume_lesson
       return @resume_lesson if defined?(@resume_lesson)
 
-      @resume_lesson = Huayu::CourseLessons.lessons.find { |lesson| course.completions[lesson.slug].nil? }
+      @resume_lesson = beyond_course? ? nil : Huayu::CourseLessons.lessons.find { |lesson|
+        course.completions[lesson.slug].nil?
+      }
     end
 
     def resume_slice = resume_lesson && course.slice_for(resume_lesson.stage)
@@ -55,8 +54,6 @@ module Learn
     def path = @path ||= Onboarding::Path.new(user)
 
     def starter = @starter ||= Learn::Starter.new(user)
-
-    def starter_lesson = starter.active? ? starter.next_lesson : nil
 
     def path_step
       return nil if path.complete?

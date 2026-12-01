@@ -1,0 +1,9 @@
+- content_for(:title) { t("changelog.admin.new_title") }
+
+.py-6.space-y-5
+  header.space-y-2
+    = link_to t("changelog.admin.back"), admin_changelog_releases_path, class: "text-sm text-muted-foreground hover:text-foreground"
+    h1.text-2xl.font-bold.tracking-tight = t("changelog.admin.new_title")
+    = render "admin/nav"
+
+  = render "admin/changelog_releases/form", release: @release

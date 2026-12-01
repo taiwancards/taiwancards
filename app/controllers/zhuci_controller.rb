@@ -22,6 +22,9 @@ class ZhuciController < ApplicationController
     @word = word_beyond_particle(@entry)
     @lesson = Huayu::GrammarLessons.find(@entry.data["grammar"]) if @entry.data["grammar"].present?
     @neighbors = neighbors_of(@entry)
+    if @entry.data["sole_sense"]
+      @taught_in = Huayu::CourseLessons.taught_word([@entry.text], page: "word", kinds: %w[word])
+    end
   end
 
   private

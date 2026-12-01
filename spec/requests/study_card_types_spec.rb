@@ -81,5 +81,21 @@ RSpec.describe "Card types per facet" do
       expect(response.body).to(include("data-controller=\"swipe-card\""))
       expect(response.body).not_to(include("card-writing"))
     end
+
+    it "shows the dictionary headline and adds the page use of a homonym on the back" do
+      lexeme = create(
+        :lexeme,
+        kind: :word,
+        text: "幸福",
+        meanings: {"en" => "happiness"},
+        data: {"page" => {"source" => "Taiwan everyday", "meanings" => {"en" => "Xingfu (MRT station)"}}}
+      )
+      deck.add_lexemes([lexeme.id])
+
+      study
+
+      back = Nokogiri::HTML(response.body).at("[data-swipe-card-target='back']")
+      expect(back.text).to(include("happiness", I18n.t("words.page_use"), "Xingfu (MRT station)"))
+    end
   end
 end

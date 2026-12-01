@@ -43,16 +43,3 @@ RSpec.describe "Draft notices" do
     expect(Lexeme.exists?(kind: :sentence, text: NoticeDrafts::DRAFT_LINE)).to(be(false))
   end
 end
-
-RSpec.describe "Draft notices on the mock test", :no_auth do
-  it "cannot reach a sign block, which is written from the exam bank alone" do
-    drafts = Huayu::TaiwanNotices.drafts.flat_map(&:sentences)
-    signs = MockExam::Bank
-      .all
-      .select(&:sign?)
-      .flat_map { |block| [block.sign.title, *block.sign.lines, block.sign.foot] }
-      .compact
-
-    expect(signs & drafts).to(be_empty)
-  end
-end

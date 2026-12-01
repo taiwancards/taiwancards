@@ -1,0 +1,17 @@
+- lesson = local_assigns.fetch(:lesson)
+- slice = local_assigns.fetch(:slice)
+- compact = local_assigns.fetch(:compact, false)
+
+div
+  p.text-xs.font-medium.uppercase.tracking-wide class=(compact ? "text-muted-foreground" : "text-brand")
+    = t("desk.guided.lesson_label", stage: Huayu::CourseLessons.stage(lesson.stage)&.title(I18n.locale))
+  p.mt-1 class=(compact ? "text-base font-semibold leading-snug" : "text-lg font-bold leading-snug")
+    = t("desk.guided.lesson_title", number: lesson.number, title: lesson.heading(I18n.locale))
+  - if !compact && (situation = lesson.situation_for(I18n.locale)).present?
+    p.mt-1.text-sm.leading-relaxed.text-muted-foreground data=persona_attributes
+      = persona_text(situation, lesson.situation_in(I18n.locale), interactive: false)
+- if slice && (!compact || slice.started?)
+  div
+    .h-2.overflow-hidden.rounded-full class=(compact ? "bg-muted" : "bg-background")
+      .h-full.rounded-full.bg-primary style="width: #{slice.percent}%"
+    p.mt-1.text-xs.tabular-nums.text-muted-foreground = t("desk.guided.stage_progress", done: slice.done, total: slice.lessons)

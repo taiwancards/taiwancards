@@ -4,9 +4,12 @@ class EverydayController < ApplicationController
   allow_unauthenticated_access
   publicly_cacheable
   SORTS = %w[category freq difficulty].freeze
-  ORDER = %i[rank tier difficulty freq]
-    .index_with { |key| "(lexemes.data->>'#{key == :freq ? "freq_rank" : key}')::int NULLS LAST" }
-    .freeze
+  ORDER = {
+    rank: "(lexemes.data->>'rank')::int NULLS LAST",
+    tier: "#{Lexeme::PAGE_TIER_SQL}::int NULLS LAST",
+    difficulty: "(lexemes.data->>'difficulty')::int NULLS LAST",
+    freq: "(lexemes.data->>'freq_rank')::int NULLS LAST"
+  }.freeze
   PLACEMENTS_SQL = "lexemes.data->'placements'"
 
   def index
@@ -58,7 +61,7 @@ class EverydayController < ApplicationController
   def filtered
     scope = base_scope
     scope = scope.where("lexemes.data->'placements' @> ?", [{domain: @area}].to_json) if @area
-    scope = scope.where("lexemes.data->>'origin' = ?", @origin) if @origin
+    scope = scope.where("#{Lexeme::PAGE_ORIGIN_SQL} = ?", @origin) if @origin
     if @tag
       scope = scope.where("lexemes.data->'placements' @> ?", [{tag: @tag}.merge(@area ? {domain: @area} : {})].to_json)
     end
@@ -96,7 +99,7 @@ class EverydayController < ApplicationController
 
   def count_tags
     scope = base_scope.where("lexemes.data->'placements' @> ?", [{domain: @area}].to_json)
-    scope = scope.where("lexemes.data->>'origin' = ?", @origin) if @origin
+    scope = scope.where("#{Lexeme::PAGE_ORIGIN_SQL} = ?", @origin) if @origin
     scope
       .reorder(nil)
       .pluck(Arel.sql(PLACEMENTS_SQL))
@@ -114,7 +117,7 @@ class EverydayController < ApplicationController
 
   def collect_samples
     base_scope
-      .where("(lexemes.data->>'tier')::int = 1")
+      .where("#{Lexeme::PAGE_TIER_SQL}::int = 1")
       .reorder(Arel.sql("collection_items.position"))
       .pluck(:text, Arel.sql(PLACEMENTS_SQL))
       .each_with_object(Hash.new { |hash, key| hash[key] = [] }) do |(text, placements), index|

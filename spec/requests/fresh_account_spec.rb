@@ -70,23 +70,117 @@ RSpec.describe "Coming back after the account was deleted" do
     expect(response.body).not_to(include("data-controller=\"local-reset\""))
   end
 
-  it "clears every key the app writes, with none left behind" do
-    written = Rails
-      .root
-      .glob("app/javascript/**/*.js")
-      .flat_map { |file| file.read.scan(/localStorage\.setItem\(\s*([A-Z_]+|"[^"]+")/) }
-      .flatten
-      .uniq
+  describe "the keys kept in the browser" do
+    def sources = Rails.root.glob("app/javascript/**/*.js").to_h { |file| [file, file.read] }
 
-    constants = Rails
-      .root
-      .glob("app/javascript/**/*.js")
-      .flat_map { |file| file.read.scan(/const\s+([A-Z_]+)\s*=\s*"([^"]+)"/) }
-      .to_h
+    def constants(text) = text.scan(/const\s+([A-Z_]+)\s*=\s*"([^"]+)"/).to_h
 
-    keys = written.map { |token| token.start_with?("\"") ? token.delete("\"") : constants[token] }.compact
-    cleared = Rails.root.join("app/javascript/controllers/local_reset_controller.js").read
+    def constant(name, file)
+      own = constants(sources[file])[name]
+      return own if own
 
-    keys.each { |key| expect(cleared).to(include("\"#{key}\""), "#{key} survives a fresh registration") }
+      found = sources.values.filter_map { |text| constants(text)[name] }.uniq
+      found.first if found.one?
+    end
+
+    def builders
+      sources
+        .values
+        .flat_map { |text|
+          text
+            .scan(/(?:const\s+(\w+)\s*=\s*\([^)]*\)\s*=>|function\s+(\w+)\s*\([^)]*\)\s*\{\s*return)\s*`([^`$]*)\$\{/)
+            .map { |arrow, named, prefix| [arrow || named, prefix] }
+        }
+        .to_h
+    end
+
+    def writers
+      sources.flat_map { |file, text|
+        text.enum_for(:scan, /\.setItem\(\s*([a-z]\w*)\s*,/).filter_map {
+          param = Regexp.last_match(1)
+          name, first = text[0...Regexp.last_match.begin(0)].scan(/function\s+(\w+)\s*\(\s*(\w+)/).last
+          {name:, param:, file:} if first == param
+        }
+      }
+    end
+
+    def writer_in_scope?(writer, file, text)
+      return true if writer[:file] == file
+
+      module_name = writer[:file].basename(".js").to_s
+      text.match?(/import\s*\{[^}]*\b#{writer[:name]}\b[^}]*\}\s*from\s*"[^"]*\b#{module_name}"/)
+    end
+
+    def arguments
+      sources.flat_map { |file, text|
+        direct = text.scan(/\.setItem\(\s*([^,]+?)\s*,/).flatten
+        wrapped = writers.select { |writer| writer_in_scope?(writer, file, text) }.flat_map { |writer|
+          text.scan(/(?<![.\w])#{writer[:name]}\(\s*([^,]+?)\s*,/).flatten - [writer[:param]]
+        }
+        (direct + wrapped).map { |argument| [argument, file] }
+      }
+    end
+
+    def resolve(argument, file)
+      case argument
+      when /\A"([^"]+)"\z/
+        [:key, Regexp.last_match(1)]
+      when /\A([A-Z_]+)\z/
+        constant(Regexp.last_match(1), file)&.then { [:key, _1] }
+      when /\A([A-Z_]+)\s*\+/
+        constant(Regexp.last_match(1), file)&.then { [:prefix, _1] }
+      when /\A`([^`$]*)\$\{/
+        [:prefix, Regexp.last_match(1)]
+      when /\A(\w+)\(/
+        builders[Regexp.last_match(1)]&.then { [:prefix, _1] }
+      end
+    end
+
+    def parameters = writers.map { |writer| writer[:param] }
+
+    def written
+      arguments
+        .reject { |argument, _| parameters.include?(argument) }
+        .map { |argument, file|
+          resolve(argument, file) || [:unknown, "#{argument} in #{file.relative_path_from(Rails.root)}"]
+        }
+        .uniq
+    end
+
+    def reset = Rails.root.join("app/javascript/controllers/local_reset_controller.js").read
+
+    def cleared(list) = reset[/const #{list} = \[(.*?)\]/m, 1].to_s.scan(/"([^"]+)"/).flatten
+
+    def cleared?(kind, key)
+      prefixes = cleared("PREFIXES")
+      return prefixes.any? { |prefix| key.start_with?(prefix) } if kind == :prefix
+
+      cleared("KEYS").include?(key) || prefixes.any? { |prefix| key.start_with?(prefix) }
+    end
+
+    def handovers = %w[exams.pending doors.pending]
+
+    it "can tell which key every write goes to" do
+      expect(written.select { |kind, _| kind == :unknown }.map(&:last)).to(be_empty)
+    end
+
+    it "sees keys built from a prefix or written through a helper" do
+      expect(written).to(
+        include([:key, "exams.history"], [:prefix, "exams.attempt."], [:prefix, "layers."], [:key, "audio.rate"])
+      )
+    end
+
+    it "clears every key the app writes, with none left behind" do
+      kept = written.reject { |kind, key| kind == :unknown || handovers.include?(key) || cleared?(kind, key) }
+
+      expect(kept).to(be_empty, "#{kept.map(&:last).join(", ")} survive a fresh registration")
+    end
+
+    it "leaves a guest's unsent work for the account that signs up to collect" do
+      handovers.each do |key|
+        expect(written).to(include([:key, key]))
+        expect(cleared?(:key, key)).to(be(false), "#{key} would be wiped before its hand-over")
+      end
+    end
   end
 end

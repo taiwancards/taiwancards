@@ -6,7 +6,6 @@ RSpec.describe "Indonesian in the data loaders" do
   after do
     Huayu::CourseLessons.reset!
     Huayu::GrammarLessons.reset!
-    MockExam::Bank.reset!
   end
 
   describe Huayu::GrammarLessons do
@@ -106,52 +105,6 @@ RSpec.describe "Indonesian in the data loaders" do
       expect(lesson.lines.first.translation(:id)).to(eq("Saya minum teh."))
       expect(lesson.vocabulary.first.gloss(:id)).to(eq("teh"))
       expect(lesson.usage.first.body(:id)).to(eq("Katakan 禮拜."))
-    end
-  end
-
-  describe MockExam::Bank do
-    let(:path) { Pathname(Dir.mktmpdir("exam")).join("novice1.json") }
-
-    before do
-      path.write(
-        JSON.generate(
-          "level" => "Novice1",
-          "blocks" => [
-            {
-              "id" => "n1-1",
-              "format" => "sentence",
-              "zh" => "我喝茶。",
-              "en" => "I drink tea.",
-              "questions" => [
-                {
-                  "ask" => "他喝什麼？",
-                  "options" => %w[茶 水 酒],
-                  "answer" => 0,
-                  "en" => "What does he drink?",
-                  "ind" => "Apa yang dia minum?",
-                  "why_en" => "He says tea.",
-                  "why_ind" => "Dia bilang teh."
-                }
-              ]
-            }
-          ]
-        )
-      )
-      allow(AppData).to(receive(:path).and_call_original)
-      allow(AppData).to(receive(:path).with("huayu/exam/novice1.json").and_return(path))
-      MockExam::Bank.reset!
-    end
-
-    after { FileUtils.remove_entry(path.dirname) }
-
-    it "never takes the block identifier for its Indonesian name" do
-      block = MockExam::Bank.blocks("Novice1").sole
-      question = block.questions.sole
-
-      expect(block.id).to(eq("n1-1"))
-      expect(block.names).not_to(have_key("id"))
-      expect(block.name(:id)).to(eq("I drink tea."))
-      expect([question.ask_name(:id), question.note(:id)]).to(eq(["Apa yang dia minum?", "Dia bilang teh."]))
     end
   end
 

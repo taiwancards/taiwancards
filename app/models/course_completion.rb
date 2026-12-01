@@ -7,6 +7,7 @@ class CourseCompletion < ApplicationRecord
 
   scope :owned_by, -> (user) { where(user:) }
   scope :finished, -> { where.not(completed_at: nil) }
+  scope :of_course, -> { where(slug: Huayu::CourseLessons.completion_slugs) }
 
   def self.record(user:, slug:, score:, total:)
     row = find_or_initialize_by(user:, slug:)

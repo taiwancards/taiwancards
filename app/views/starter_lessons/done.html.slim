@@ -3,7 +3,7 @@
 
 .mx-auto.max-w-xl.py-6.space-y-5
   section.space-y-5.rounded-3xl.border.border-brand.px-5.py-6.text-center.sm:px-8 class="bg-brand-soft"
-    p.text-xs.font-medium.uppercase.tracking-wide.text-brand = t("starter.done_kicker", done: @starter.done_count, total: Huayu::StarterTrack.total)
+    p.text-xs.font-medium.uppercase.tracking-wide.text-brand = t("starter.done_kicker", done: @starter.done_count, total: @starter.total)
     p.text-2xl.font-bold = t("starter.done_title")
     - if @learned.any?
       p.text-sm.text-muted-foreground = t("starter.done_body", count: @learned.size)
@@ -17,5 +17,9 @@
       = link_to t("starter.next_lesson", title: @next.title_for(I18n.locale)), starter_lesson_path(@next), class: primary
     - else
       p.text-center.text-sm = t("starter.track_done")
-      = link_to t("starter.to_course"), course_path, class: primary
+      - if @course_lesson
+        p.text-center.text-sm.font-semibold = t("desk.guided.lesson_title", number: @course_lesson.number, title: @course_lesson.heading(I18n.locale))
+        = link_to t("starter.to_course"), course_lesson_path(@course_lesson), id: "starter-handover", class: primary
+      - else
+        = link_to t("starter.to_course"), course_path, id: "starter-handover", class: primary
     = link_to t("starter.home"), desk_path, class: "inline-flex min-h-11 items-center text-sm text-muted-foreground underline underline-offset-2 hover:text-foreground"

@@ -87,6 +87,16 @@ RSpec.describe Huayu::ReadingImporter do
     expect(lexeme.readings).to(eq({"pinyin" => "qì", "zhuyin" => "ㄑㄧˋ"}))
   end
 
+  it "touches only the rows of a scope it is given" do
+    inside = character("企", {})
+    outside = character("唭", {})
+
+    described_class.new(io: StringIO.new, concised:, revised:, scope: Lexeme.where(id: inside.id)).call
+
+    expect(inside.reload.reading_set).to(eq([{"pinyin" => "qì", "zhuyin" => "ㄑㄧˋ"}]))
+    expect(outside.reload.reading_set).to(be_empty)
+  end
+
   it "falls back to the revised dictionary for characters the learner edition skips" do
     lexeme = character("唭", {})
 

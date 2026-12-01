@@ -309,7 +309,6 @@ id:
       writing: Menulis
       practice-typing: Mengetik
       cangjie: Cangjie
-      mock: Simulasi
       everyday: Sehari-hari
       phrases: Frasa
       notices: Dokumen
@@ -321,7 +320,6 @@ id:
       profile: Profil
       progress: Progres
       settings-edit: Pengaturan
-    mock: Simulasi TOCFL
     more: Lainnya
     radicals: Radikal
     today: Hari ini
@@ -408,7 +406,7 @@ id:
       taiwan: Kosakata sehari-hari, frasa yang benar-benar diucapkan orang, MRT Taipei, dan kalender.
       settings: Profilmu, statistik, preferensi tampilan, dan halaman bantuan.
     item_lede:
-      course: Enam puluh pelajaran dari “halo” sampai B1 — dialog, kata, tata bahasa, latihan.
+      course: "Satu cerita dari “halo” sampai A2 — dialog, cara orang benar-benar bicara, kata, tata bahasa, latihan."
       path: "Peta jalanmu: apa yang dikerjakan secara berurutan, dan kamu sedang di langkah mana."
       desk: Layar harian — berapa yang perlu diulang, berapa yang baru, dan satu tombol ke tempat yang tepat.
       desks: Dekmu sendiri dari teks, file, lagu, atau pelajaran, dengan grup dan tautan berbagi.
@@ -446,7 +444,6 @@ id:
       writing: Tulis hanzi dari ingatan tanpa petunjuk; hasilnya masuk ke aspek menulis.
       practice-typing: Tata letak papan ketik zhuyin Taiwan, sampai jarimu hafal sendiri.
       cangjie: "Input Cangjie: pecah hanzi menjadi komponen dan ketik kodenya."
-      mock: Simulasi TOCFL — format biasa, bergambar, dan audio, bisa diulang persis dari seed.
       everyday: "Kosakata per situasi: makanan, minuman, transportasi, urusan dokumen, cuaca, bahasa gaul."
       phrases: 186 pola dalam 17 situasi, termasuk separuh yang cukup kamu pahami saja.
       notices: Kantong obat, slip gaji, tagihan, kontrak sewa, buku penghubung, dan pengumuman gedung, dibaca kolom demi kolom.
@@ -505,10 +502,11 @@ id:
   course:
     why_grammar: Tata bahasa
     title: Kursus
-    lede: Jalur pelajaran demi pelajaran dari “halo” pertamamu sampai TOCFL Band B. Setiap pelajaran berisi teks dari kehidupan nyata di Taipei dan New Taipei, kata-kata di dalamnya, tata bahasa yang menopangnya, catatan tentang apa yang diucapkan orang di jalan dibandingkan dengan yang diminta ujian, dan latihan yang langsung dinilai otomatis.
+    lede: "Kisah bulan-bulan pertamamu di Taiwan, pelajaran demi pelajaran, dari “halo” pertama sampai TOCFL A2. Setiap pelajaran berisi dialog dari kehidupan sehari-hari, catatan tentang cara orang benar-benar mengatakannya, kata dan tata bahasa di dalamnya, serta latihan yang langsung dinilai otomatis."
     empty: Kursus belum dimuat.
     resume: Lanjutkan dari terakhir kali
     lesson_number: Pelajaran %{number}
+    taught_in: "Di kursus: pelajaran %{number}"
     dialogue: Dialog
     passage: Teks
     vocabulary: Kata
@@ -517,7 +515,7 @@ id:
     in_word_html: dalam %{word}
     sound_family: "Komponen bunyi yang sama:"
     grammar: Tata bahasa
-    usage: Di jalan dan di ujian
+    usage: "Cara orang benar-benar mengatakannya"
     culture: Tentang Taiwan
     exercises: Latihan
     make_deck: Buat dek
@@ -559,8 +557,8 @@ id:
     level_exam_hint: "%{count} tugas dari seluruh level"
     exam_lede: "%{count} tugas campuran dari semua %{lessons} pelajaran di level ini — kata, isian, susun kalimat, dan menjodohkan."
     exam_tasks: Tes
-    exam_disclaimer: Ini pengecekan materi kursus, bukan soal TOCFL. Untuk simulasi format ujian yang sebenarnya, lihat
-    exam_disclaimer_link: simulasi TOCFL
+    exam_disclaimer: "Ini pengecekan materi kursus, bukan soal TOCFL. Untuk berlatih dengan format ujian yang sebenarnya, kerjakan soal resmi di"
+    exam_disclaimer_link: "Ruang ujian TOCFL"
     registers:
       spoken: hanya lisan
       written: hanya tulisan
@@ -573,9 +571,41 @@ id:
       street: Apa yang sebenarnya akan kamu dengar?
       order: Susun kalimatnya
       pair: Jodohkan pasangannya
+      situation: "Apa yang akan kamu katakan?"
+    cast:
+      heading: "Siapa saja di pelajaran ini"
+    persona:
+      heading: "Tulis dirimu ke dalam kursus"
+      lede: "Nama, negara, dan usiamu muncul di dialog — tokoh utama ceritanya adalah kamu."
+      open: "Isi datamu"
+      edit: "Ubah"
+      name: "Nama"
+      country: "Negara"
+      no_country: "Belum dipilih"
+      age: "Usia"
+      save: "Simpan"
+      clear: "Hapus"
+      close: "Tutup"
+      privacy: "Hanya untuk dialog di kursus. Tersimpan di browsermu: tidak sampai ke kami dan tidak dibagikan kepada siapa pun."
+      name_hint_html: "Paling cocok memakai nama Taiwan dalam hanzi. Kalau belum punya, pilih %{link}."
+      name_tool: "dengan alat pemilih nama kami"
+      reading: "Cara baca"
+      reading_hint: "Cara bacanya sudah kami isi. Kalau satu hanzi punya beberapa cara baca, pilih yang tepat."
+      groups:
+        top: "Paling umum"
+        asia: "Asia"
+        europe: "Eropa"
+        world: "Wilayah lain"
+      fallback:
+        name: "Xiaohua"
+    tiers:
+      list: "Kata di level ini"
+      life: "Untuk hidup di Taiwan"
+      later: "Untuk nanti"
+      later_hint: "Belum perlu dipelajari sekarang: kata-kata ini muncul lagi di level yang lebih tinggi."
   exams:
     title: "Ruang ujian TOCFL"
-    lede: "Soal latihan resmi TOCFL, dikerjakan seperti ujian sungguhan: berlatih dengan tempomu sendiri, atau kerjakan satu set dalam mode ujian dengan audio, urutan, dan waktu resmi. Semuanya berjalan di perangkatmu dan dinilai dengan kunci jawaban resmi."
+    lede: "Soal latihan resmi TOCFL, lengkap dan tanpa diubah: soal, rekaman, batas waktu, dan tabel skor yang sama dengan yang diterbitkan panitia TOCFL. Berlatihlah sesuai kecepatanmu, atau kerjakan satu set dalam mode ujian. Semuanya berjalan di perangkatmu dan dinilai dengan kunci jawaban resmi. Di Taiwan, tes ini sekarang juga diselenggarakan dalam bentuk adaptif berbasis komputer, yang memilih lebih sedikit soal sesuai jawabanmu dan tidak membolehkan kembali ke soal sebelumnya."
     credit: "Soal-soal ini adalah soal latihan resmi TOCFL © 國家華語測驗推動工作委員會 (Steering Committee for the Test of Proficiency – Huayu), disediakan gratis di sini untuk belajar."
     empty: "Belum ada soal yang siap. Soal sedang disiapkan satu per satu."
     band: "Band %{band}"
@@ -600,11 +630,11 @@ id:
     plays_many: "diputar %{count} kali"
     setup_title: "Mau mengerjakan dengan cara apa?"
     practice_hint: "Pindah antarsoal dengan bebas, putar ulang audionya sesukamu, dan cek jawaban kapan saja."
-    exam_hint_listening: "Seperti saat ujian: rekaman berjalan sendiri sesuai urutan resmi, dengan jumlah pemutaran dan jeda resmi. Rekaman tidak bisa dijeda, dilompati, atau diputar ulang, tetapi kamu tetap bisa menandai jawaban selagi rekaman berlanjut."
-    exam_hint_reading: "Seperti saat ujian: seluruh soal dengan hitung mundur %{minutes} menit. Kamu bebas berpindah antarsoal; saat waktu habis, jawabanmu dikumpulkan otomatis."
-    exam_hint_reading_untimed: "Seperti saat ujian: seluruh soal sekaligus. Set ini tidak mencantumkan waktu pengerjaan, jadi tidak ada hitung mundur; kumpulkan setelah kamu selesai."
-    adaptive_label: "Aturan sepuluh detik (hanya mode ujian)"
-    adaptive_hint: "Tes berbasis komputer di Taiwan memberi sepuluh detik setelah setiap rekaman dan tidak membolehkan kembali ke soal sebelumnya. Pilihan ini hanya meniru pengaturan waktunya: soalnya tetap dari set ini, dan skornya tetap memakai skala set ini."
+    exam_hint_listening: "Rekaman resmi berjalan sendiri sesuai urutan resmi, dengan jumlah pemutaran dan jeda resmi. Rekaman tidak bisa dijeda, dilompati, atau diputar ulang, tetapi kamu tetap bisa menandai jawaban selagi rekaman berlanjut."
+    exam_hint_reading: "Seluruh soal dengan hitung mundur resmi %{minutes} menit. Kamu bebas berpindah antarsoal; saat waktu habis, jawabanmu dikumpulkan otomatis."
+    exam_time_missing: "Mode ujian tidak tersedia untuk set ini: batas waktunya tidak ada di salinan kami. Mode latihan tetap bisa dipakai seperti biasa."
+    adaptive_label: "Tanpa kembali (hanya mode ujian)"
+    adaptive_hint: "Tes berbasis komputer di Taiwan tidak membolehkan kembali ke soal sebelumnya. Dengan pilihan ini, setiap soal ditutup saat jeda setelah rekamannya berakhir, sesuai waktu pada set ini, dan kamu tidak bisa kembali ke soal itu. Soalnya tetap dari set ini, dan skornya tetap memakai skala set ini."
     start: "Mulai"
     start_hint: "Dalam mode ujian, audio langsung diputar begitu kamu mengetuk."
     resume: "Lanjutkan"
@@ -616,7 +646,7 @@ id:
     player:
       practice: "Latihan"
       exam: "Ujian"
-      adaptive: "Ujian · aturan sepuluh detik"
+      adaptive: "Ujian · tanpa kembali"
       part: "Bagian %{n}"
       question: "Soal %{n}"
       questions_range: "Soal %{from}–%{to}"
@@ -641,7 +671,11 @@ id:
       finish_yes: "Kumpulkan"
       finish_no: "Lanjut mengerjakan"
       answered: "%{count}/%{total} dijawab"
-      audio_error: "Satu rekaman tidak bisa diputar; ujian tetap berlanjut."
+      audio_loading: "Memuat rekaman…"
+      audio_paused: "Rekaman terhenti. Ketuk Lanjutkan untuk mendengar sisanya dari titik berhentinya."
+      audio_failed: "Rekaman tidak bisa dimuat, jadi ujian berhenti di sini. Belum ada yang dikumpulkan. Periksa koneksimu, lalu coba lagi."
+      audio_continue: "Lanjutkan"
+      audio_retry: "Coba lagi"
       resume_note: "Ada percobaan yang belum selesai di perangkat ini (%{mode}): %{count} dari %{total} soal sudah dijawab."
       result_title: "Hasilmu"
       raw: "%{score} dari %{total} jawaban benar"
@@ -660,12 +694,17 @@ id:
       again: "Kerjakan lagi"
       all_papers: "Semua soal"
       saved: "Tersimpan di akunmu. Skor terbaikmu: %{best}/%{total}."
-      save_failed: "Hasil tidak bisa disimpan ke akunmu; hasilnya tetap tersimpan di perangkat ini."
+      save_failed: "Hasilnya belum masuk ke akunmu. Hasil tetap tersimpan di perangkat ini dan akan dikirim begitu koneksi kembali."
+      save_retry: "Coba lagi"
+      saved_later: "Hasil sebelumnya untuk set ini kini sudah tersimpan di akunmu. Skor terbaikmu: %{best}/%{total}."
+      outbox_saved: "Hasil yang tersimpan di perangkat ini kini sudah tersimpan di akunmu."
+      outbox_waiting: "Beberapa hasil belum masuk ke akunmu. Hasil itu tetap tersimpan di perangkat ini dan akan dikirim begitu koneksi kembali."
+      save_rejected: "Akunmu tidak bisa menerima satu hasil dari perangkat ini karena set soal itu sudah tidak tersedia dalam bentuk tersebut. Hasilnya tetap ada di riwayat perangkat ini."
       device_note: "Hasil ini tersimpan di perangkat ini. Masuk agar skor terbaikmu tersimpan di akun."
       history: "Di perangkat ini"
       level_n: "Level %{n}"
       novice_n: "Novice %{n}"
-      level_source: "Nilai kelulusan diambil dari brosur TOCFL terbitan panitia; tabel konversi soal latihan tidak mencantumkannya."
+      level_source: "Nilai kelulusan diambil dari situs resmi TOCFL; tabel konversi soal latihan tidak mencantumkannya."
     paper_link: "Buka soal asli (PDF)"
   common:
     search: Cari…
@@ -676,7 +715,6 @@ id:
     someone: Seseorang
   desk:
     next_step:
-      starter: "Sekarang: pelajaran langkah pertama"
       zhuyin: "Sekarang: kenali bunyi-bunyi zhuyin"
       drill: "Sekarang: latih pengenalan bunyi"
       typing: "Sekarang: mengetik dengan zhuyin"
@@ -712,11 +750,9 @@ id:
       set_plan: Atur level dan tanggal
       readiness: Kosakata %{level}
       edit_plan: Ubah rencana
-      mock_title: Simulasi ujian %{level}
-      mock_body: Lembar soal gaya TOCFL yang langsung dinilai. Soalnya baru setiap kali.
-      mock_start: Mulai simulasi ujian
-      mock_formats: Gambar dan audio
       papers: Soal TOCFL asli
+      papers_body: "Soal latihan resmi lengkap dengan audio dan batas waktunya, dinilai dengan kunci jawaban resmi."
+      papers_open: "Buka ruang ujian"
       grammar_title: Tata bahasa %{level}
       grammar_body:
         one: "%{count} pola di level ini, dijelaskan dengan contoh."
@@ -755,7 +791,7 @@ id:
       lesson_open: Buka pelajaran
       course_all: Semua pelajaran
       course_done_title: Kursus selesai
-      course_done_body: "Enam puluh pelajaran sudah kamu lewati. Berikutnya: bacaan bertingkat dan kartu harian."
+      course_done_body: "Seluruh kursus sudah kamu lewati. Berikutnya: bacaan bertingkat dan kartu harian."
       course_done_cta: Bacaan bertingkat
       course_title: Kursus per tahap
       course_overall: "%{percent}% selesai"
@@ -763,6 +799,8 @@ id:
       practice_body: Sepuluh menit latihan bunyi dan menulis, di luar kartu.
       level_title: Levelmu
       graded: Bacaan bertingkat
+      beyond_course_title: "Levelmu sudah di atas kursus"
+      beyond_course_body: "Kursus ini sampai A2, sedangkan levelmu lebih tinggi, jadi harimu dimulai dengan bacaan bertingkat dan kartu. Pelajarannya tetap terbuka kalau kamu ingin dialog dan catatan tentang cara orang benar-benar bicara."
   discovery:
     title: Juga untukmu
     kinds:
@@ -783,9 +821,6 @@ id:
       title: Ucapkan beberapa kata
       body: Semenit di depan mikrofon memperlihatkan seberapa tepat nadamu.
   next_step:
-    starter:
-      title: Pelajaran langkah pertama
-      body: "Tiga sampai lima menit: zhuyin lewat pendengaran dan kata-kata untuk hidup sehari-hari di Taiwan."
     zhuyin:
       title: Pelajari bunyi zhuyin
       body: Mulailah dari bunyi; semua yang sesudahnya jadi lebih cepat.
@@ -822,22 +857,22 @@ id:
   starter:
     title: Pelajaran %{number} · %{title}
     deck: Kata pertama
-    leave: Tinggalkan pelajaran
+    leave: Keluar dari pelajaran
     new_symbol: Simbol baru
     which_symbol: Simbol mana yang kamu dengar?
     capsule: Dalam dua baris
     got_it: Paham
     new_word: Kata baru
     which_meaning: Apa artinya?
-    phrase: Frasa untuk kehidupan nyata
+    phrase: Kalimat yang langsung bisa dipakai
     next: Lanjut
     right: Benar!
     wrong: Bukan yang ini. Dengarkan lagi.
     tones:
       first: "Nada pertama: tinggi dan datar, seperti menahan satu nada saat bernyanyi."
-      second: "Nada kedua: naik, seperti “Hah?” saat kaget."
+      second: "Nada kedua: naik dengan landai, seperti “Hah?” saat kaget."
       third: "Nada ketiga: rendah, suara turun dan tertahan di bawah, seperti “Hmm…” yang ragu."
-      fourth: "Nada keempat: turun tajam, seperti “Bukan!” yang tegas."
+      fourth: "Nada keempat: turun, pendek dan tegas, seperti “Bukan!” yang mantap."
       neutral: "Nada netral: pendek dan ringan, seperti ‑lah atau ‑nya."
     tone_shift_third: "Dua nada ketiga berturut-turut: yang pertama naik seperti nada kedua. Ucapkan dalam satu napas: %{word}."
     tone_shift: "Nada berubah di dalam kata ini. Ucapkan dalam satu napas: %{word}."
@@ -847,7 +882,7 @@ id:
     finish_title:
       one: Kamu sudah mengenal %{count} kata baru
       other: Kamu sudah mengenal %{count} kata baru
-    finish_body: Kata-kata itu masuk ke dek “Kata pertama”-mu, dan aplikasi akan memunculkannya lagi tepat sebelum kamu lupa.
+    finish_body: Kata-kata itu masuk ke dekmu, “Kata pertama”, dan aplikasi akan memunculkannya lagi tepat sebelum kamu lupa.
     finish: Selesaikan pelajaran
     done_kicker: Pelajaran %{done} dari %{total}
     done_title: Pelajaran selesai
@@ -859,9 +894,15 @@ id:
     track_done: Semua pelajaran awal sudah selesai. Kursus berlanjut dari sini.
     to_course: Buka kursus
     home: Kembali ke beranda
-    hero_kicker: Langkah pertama · pelajaran %{number} dari %{total}
-    hero_body: "Tiga sampai lima menit, tanpa teori untuk dibaca: bunyi lewat pendengaran, lalu kata-kata yang bisa kamu pakai hari ini."
-    hero_start: Mulai pelajaran
+    precourse:
+      title: "Langkah pertama: bunyi dan zhuyin"
+      size:
+        one: "%{count} pelajaran singkat"
+        other: "%{count} pelajaran singkat"
+      hint: "Belum bisa membaca zhuyin? Mulailah dari bunyinya"
+      skip: "Lewati"
+      sign_in: "Perlu masuk: pelajaran ini menyimpan kata-katamu"
+      restore: "Tampilkan lagi"
   mail_links:
     note: Tautan di email ini membuka TaiwanCards dalam keadaan sudah masuk ke akunmu, jadi sekali klik kamu langsung sampai di halaman yang tepat. Jangan teruskan email ini ke orang lain, ya.
     opening:
@@ -989,7 +1030,7 @@ id:
         home:
           - Hitung mundur ke ujian dan jatah hari ini
           - Kesiapan per level, Novice 1 sampai B1
-          - Simulasi ujian dan tata bahasa untuk levelmu
+          - Soal TOCFL resmi dan tata bahasa untuk levelmu
       classes:
         title: Bawa kata-katamu sendiri
         short: Kata-katamu
@@ -1422,6 +1463,7 @@ id:
     strokes:
       one: "%{count} goresan"
       other: "%{count} goresan"
+    indexed_strokes: "di kamus: %{count}"
     moe_index: "MOE #%{number}"
     moe_index_hint: "Posisi dalam daftar frekuensi MOE: makin kecil, makin umum"
     not_studied: Belum dipelajari.
@@ -1939,6 +1981,7 @@ id:
     etymology: Asal-usul
     taiwan_specific: Khas Taiwan
     taiwan_specific_hint: Ditandai sebagai kata yang khas dipakai di Taiwan
+    page_use: "Di halaman topik:"
     variant_forms: "Ejaan:"
     variant_main: utama
     score_hint: "Peringkat kesulitan di seluruh kamus: 1 paling sederhana dan paling sering, 999 paling jarang dan paling sulit"
@@ -2245,7 +2288,6 @@ id:
       practice_title: Bersiaplah di sini
       practice:
         placement: Cari tahu levelmu
-        mock: Simulasi ujian dengan format asli
         lists: Daftar kata setiap level
         grammar: Tata bahasa per level
         official: Soal-soal lama gratis dari SC-TOP
@@ -2678,59 +2720,6 @@ id:
       words2000: 2000 kata pertama
       words3000: 3000 kata pertama
       words4808: 4808 kata pertama
-  mock:
-    title: Simulasi TOCFL
-    lede: Latihan berwaktu dengan format ujian sungguhan, seluruhnya dibuat dari korpus kami sendiri.
-    disclaimer: Ini mode latihan tidak resmi. Mode ini mengikuti format TOCFL yang dipublikasikan (bagian, gaya soal, waktu), tetapi tidak berafiliasi dengan atau didukung oleh SC-TOP, dan tidak memakai soal ujian asli. Untuk paket simulasi resmi, pakai unduhan SC-TOP di bawah.
-    pick_band: Pilih band
-    exam_section: Membaca — format ujian
-    exam_lede: Kelima jenis soal resmi bagian 閱讀測驗. Setiap putaran mengambil 10 soal baru dari bank berisi 50 soal; soalnya kami tulis sendiri dan dicek dengan daftar kosakata level tersebut.
-    exam_title: Membaca · %{level}
-    exam_paper_lede: "%{count} soal · %{minutes} menit. Jawaban terkirim otomatis saat waktu habis."
-    levels:
-      novice1: Novice 1 準備級一級
-      novice2: Novice 2 準備級二級
-      a1: A1 入門級
-      a2: A2 基礎級
-      b1: B1 進階級
-    level_hint: "%{count} soal diambil dari bank berisi %{bank} · %{minutes} mnt"
-    formats:
-      sentence: 單句理解 · Pemahaman kalimat
-      sign: 看圖釋義 · Rambu dan pengumuman
-      paragraph: 完成段落 · Melengkapi paragraf
-      cloze: 選詞填空 · Memilih kata
-      passage: 閱讀理解 · Pemahaman bacaan
-    short_formats:
-      sentence: 單句理解
-      sign: 看圖釋義
-      paragraph: 完成段落
-      cloze: 選詞填空
-      passage: 閱讀理解
-    practice_section: Mendengarkan — latihan buatan kami
-    practice_lede: Ini bukan format TOCFL. Ini latihan kami dengan rekaman asli penutur asli (Common Voice, CC0). Kami tidak merekam audio untuk soal ujian — kami tidak punya cara menyuarakannya dengan kualitas setara ujian.
-    pictures_section: Gambar
-    pictures_title: Gambar · %{band}
-    pictures_paper_lede: "%{count} soal · %{minutes} menit. Baca setiap kalimat, lalu pilih gambar yang cocok."
-    listening_section: Mendengarkan
-    listening_title: Mendengarkan · %{band}
-    listening_paper_lede: "%{count} soal · %{minutes} menit. Putar setiap klip sesering yang kamu mau."
-    listening_hint: Putar klipnya, lalu jawab.
-    bands:
-      novice: Novice 準備級
-      a: Band A 入門基礎
-      b: Band B 進階高階
-      c: Band C 流利精通
-    band_hint: "%{count} soal · %{minutes} mnt"
-    official_title: Yang resmi
-    official_lede: Sebelum hari ujian, kerjakan setidaknya satu paket simulasi resmi — gratis dari SC-TOP, lengkap dengan kunci jawaban dan audio.
-    question_n: Soal %{n}
-    submit: Selesai dan periksa
-    abort: Berhenti
-    results_title: Hasilmu
-    results_percent: "%{percent}% benar"
-    results_note: Hijau menandai jawaban yang benar, merah menandai jawabanmu kalau berbeda. Sebagai patokan kasar, skor yang stabil di 60–70%% pada %{level} adalah tanda bagus sebelum mendaftar ujian.
-    try_again: Set baru
-    back: Semua level
   grammar:
     for_form: Poin tata bahasa yang memakai
     as_grammar_point: sebagai poin tata bahasa
@@ -2820,11 +2809,12 @@ id:
     subtitle: Tulis hanzi tradisional goresan demi goresan — dikenali secara offline dan langsung tertaut ke kamus.
     loading: Memuat pengenal tulisan…
     failed: Data gagal dimuat
+    too_long: Terlalu banyak goresan untuk dikenali. Urungkan atau hapus.
     matches: Paling cocok
     hint: Supaya hasilnya bagus, tulis dengan urutan goresan yang kurang lebih benar. Ketuk hasil yang cocok untuk membuka entrinya di kamus.
     undo: Urungkan
     clear: Hapus
-    data_missing: "Data tulisan tangan belum diunduh. Jalankan: rake lang:zh_tw:fetch"
+    data_missing: "Data tulisan tangan belum dibuat. Jalankan: bin/rails huayu:build_handwriting"
   radicals:
     title: Radikal
     subtitle: 214 radikal Kangxi — komponen dasar yang menjadi tempat setiap hanzi dikelompokkan.
@@ -3036,6 +3026,10 @@ id:
       devices: Perangkat
       countries: Negara
       locales: Bahasa antarmuka
+      visitors: Pengunjung
+      signed_in: Sudah masuk
+      guests: Tamu
+      entries: Halaman menuju masuk
       signups:
         one: 1 pendaftaran
         other: "%{count} pendaftaran"
@@ -3274,9 +3268,9 @@ id:
     items:
       moe_audio: Audio untuk hanzi dan kata. Rekaman Kementerian Pendidikan Taiwan, versi data 20260626. Berkas disajikan tanpa diubah; aplikasi hanya membatasi pemutaran pada kata entri.
       cc_cedict: Kamus komunitas Mandarin–Inggris — bacaan, arti, dan pasangan hanzi tradisional/sederhana.
-      makemeahanzi: Grafik urutan goresan, penguraian radikal, dan etimologi hanzi.
+      makemeahanzi: Penguraian radikal dan etimologi hanzi.
       hanzi_writer: Mesin penulisan dan animasi goresan demi goresan yang dipakai dalam latihan menulis.
-      hanzilookup: Pengenalan tulisan tangan yang mengubah goresanmu menjadi hanzi, sepenuhnya offline. Data pengenalnya (mmah.json) diturunkan dari data goresan Make Me a Hanzi dan tunduk pada ketentuan LGPL / Arphic PL proyek itu, bukan MIT seperti mesinnya sendiri.
+      hanzilookup: Pengenalan tulisan tangan yang mengubah goresanmu menjadi hanzi, sepenuhnya offline. Mesinnya berlisensi MIT; data pengenalnya dibangun dari urutan goresan standar Kementerian Pendidikan, urutan yang diajarkan di Taiwan.
       unihan: Database Han dari Unicode — bacaan kanonis dan properti hanzi, serta bacaan Jepang, bentuk baru, dan daftar kanji Jōyō dan Jinmeiyō yang menjadi dasar edisi bahasa Jepang. © 1991–2026 Unicode, Inc., dengan lisensi Unicode License V3.
       opencc: Tabel STCharacters, dipakai untuk mengubah hanzi sederhana menjadi hanzi tradisional saat kamu menempelkan teks. Setiap penggantian yang dilakukannya ditampilkan kembali kepadamu. Tabel varian Jepangnya (JPVariants, JPShinjitaiCharacters) memasangkan hanzi Taiwan dengan bentuk Jepangnya untuk edisi bahasa Jepang.
       roboto: Fon antarmuka, dipakai untuk huruf Latin dan pinyin. Kami hosting sendiri, tidak dimuat dari Google, jadi tidak ada permintaan yang terkirim ke pihak ketiga saat kamu membuka halaman.
@@ -3287,6 +3281,8 @@ id:
       tocfl: Daftar kosakata bertingkat resmi TOCFL, level demi level.
       naer: National Academy for Educational Research — tolok ukur TBCL, korpus COCT, dan tabel frekuensi kata umum.
       moe_strokes: Daftar baku nama goresan yang menjadi dasar inventaris goresan dasar dan goresan gabungan.
+      moe_stroke_order: "Urutan dan bentuk goresan untuk animasi, latihan menulis, dan jumlah goresan: standar yang diajarkan di Taiwan."
+      cns11643: "Tabel aksara resmi Taiwan: jumlah dan jenis goresan, rekaman suku kata, serta bacaan aksara langka yang tidak ada di kamus Kementerian Pendidikan."
       moe_idioms: "Kamus resmi 成語: definisi, sumber klasik, kisah asal-usul, dan contoh untuk setiap idiom. Teks aslinya ditampilkan apa adanya — lisensinya melarang adaptasi; arti dan catatan dalam bahasa lain kami tulis sendiri."
       cwa: Skala curah hujan, kategori topan, dan rentang indeks UV.
       tbrs: Klasifikasi teh, tahap pengolahan, dan tingkat oksidasi kultivar Taiwan.
@@ -3625,10 +3621,12 @@ id:
     attribution: Peta digambar dari koordinat stasiun yang terbuka — kontributor OpenStreetMap, serta data stasiun yang diterbitkan Taipei Rapid Transit Corporation di bawah Open Government Data License Taiwan. Posisinya nyata; lingkaran kosong adalah stasiun transit. Jalur cabang digambar sebagai segmen terpisah, jadi celah pada satu warna berarti cabang, bukan rel yang hilang.
   culture:
     title: Catatan budaya Taiwan
-    lede: Enam puluh catatan singkat dari kursus tentang bagaimana kehidupan sehari-hari di Taiwan sebenarnya berjalan. Tiap catatan terkait dengan satu pelajaran, dan pelajarannya bergerak dari kata-kata pertama sampai B1.
+    lede: "Catatan singkat tentang bagaimana kehidupan sehari-hari di Taiwan sebenarnya berjalan. Sebagian besar terkait dengan satu pelajaran kursus, dari kata-kata pertama sampai A2."
     stages: Tahap kursus
     empty: Belum ada catatan.
     from_lesson: Pelajaran %{number}
+    more: "Catatan lainnya"
+    also_in: "juga di pelajaran"
   medicine:
     title: Kesehatan dan rumah sakit
     hint: Ketuk label mana pun di gambar untuk melihat cara baca katanya.
@@ -3747,7 +3745,7 @@ id:
   page_help:
     word_pairs_html: "<p>Pasangan dan trio kata yang mudah tertukar karena bahasa Indonesia memakai satu kata untuk semuanya: “bisa” untuk 會, 能 dan sering juga 可以, “tidak” untuk 不 dan 沒, “lagi” untuk 再 dan 又. Pertama aturannya, lalu contoh untuk tiap kata, lalu kesalahan yang paling sering dibuat orang.</p><p>Latihan di bagian bawah tidak menyimpan apa pun: jawab, dan kamu langsung melihat kenapa kata itulah yang benar. Halaman kamus untuk kata-kata ini menautkan ke set masing-masing.</p>"
     dictation_html: "<p>Dengarkan rekaman asli dan tulis apa yang kamu dengar. Suaranya dari penutur asli Taiwan, dan kalimatnya diurutkan menurut level kata: 1 yang paling mudah.</p><p>Dengarkan sesering yang kamu perlukan. Kalau terlalu cepat, perlambat dengan tombol di sebelahnya. Terjemahan membuka artinya kalau kamu benar-benar tidak bisa menangkapnya.</p><p>Kamu bisa mengetik zhuyin langsung di sini: nyalakan ㄅㄆㄇ lalu tekan tombol tata letak Taiwan atau tombol di layar. Nada ditulis dengan 6, 3, 4, dan 7; nada 1 tidak diberi tanda.</p>"
-    desk_html: "<p>Layar beranda mengikuti mode yang kamu pilih. <strong>TOCFL</strong> menampilkan hitung mundur ke ujian, kesiapan per level, simulasi ujian, dan tata bahasa level itu. <strong>Kata-katamu</strong> menampilkan pengulangan dek milikmu sendiri dan cara cepat menambahkan kata dari kelas. <strong>Metode kami</strong> menampilkan langkah berikutnya di fonetik atau kursus, ditambah kartu hari ini. Ganti mode di profilmu atau lewat tautan “ubah” di sebelah judul.</p><p>Penghitung: <strong>perlu diulang</strong> adalah jumlah kartu yang jatuh tempo hari ini menurut jadwal FSRS, <strong>baru</strong> adalah berapa banyak materi yang belum pernah dilihat yang siap ditambahkan aplikasi (kuotanya dari rencanamu, atau dari pengaturan kalau tidak punya rencana), dan <strong>aktif</strong> adalah jumlah semua kartu yang sedang berjalan. Tombol besar selalu membawamu ke tempat yang paling masuk akal untuk melanjutkan.</p>"
+    desk_html: "<p>Layar beranda mengikuti mode yang kamu pilih. <strong>TOCFL</strong> menampilkan hitung mundur ke ujian, kesiapan per level, soal TOCFL resmi, dan tata bahasa level itu. <strong>Kata-katamu</strong> menampilkan pengulangan dek milikmu sendiri dan cara cepat menambahkan kata dari kelas. <strong>Metode kami</strong> menampilkan langkah berikutnya di fonetik atau kursus, ditambah kartu hari ini. Ganti mode di profilmu atau lewat tautan “ubah” di sebelah judul.</p><p>Penghitung: <strong>perlu diulang</strong> adalah jumlah kartu yang jatuh tempo hari ini menurut jadwal FSRS, <strong>baru</strong> adalah berapa banyak materi yang belum pernah dilihat yang siap ditambahkan aplikasi (kuotanya dari rencanamu, atau dari pengaturan kalau tidak punya rencana), dan <strong>aktif</strong> adalah jumlah semua kartu yang sedang berjalan. Tombol besar selalu membawamu ke tempat yang paling masuk akal untuk melanjutkan.</p>"
     progress_html: "<p><strong>Runtunan</strong> adalah jumlah hari berturut-turut yang ada pengulangannya. Satu hari dihitung dari tengah malam ke tengah malam menurut zona waktu perangkatmu; kalau kamu bepergian, hari yang sudah terhitung tidak berubah. Setelah 30 hari berturut-turut, jeda sampai 2 hari tidak lagi memutus runtunan, dan setelah 90 hari berturut-turut tanpa istirahat, jeda sampai 4 hari. Hari istirahat tidak ditambahkan ke hitungan, dan setelah istirahat, hitungan menuju hari istirahat berikutnya mulai dari awal. <strong>Retensi</strong> adalah persentase jawaban “Tahu” atau lebih di antara kartu yang menurut FSRS sudah waktunya: kalau angkanya jauh di bawah target di pengaturan, intervalnya terlalu panjang.</p><p>Status: <strong>belum dilihat</strong> berarti belum pernah muncul, <strong>sedang dipelajari</strong> masih dalam langkah belajar, <strong>muda</strong> punya interval di bawah tiga minggu, <strong>matang</strong> di atasnya. <strong>Kartu bandel</strong> adalah kartu yang kamu lupakan berulang kali; mempelajarinya ulang secara manual lebih hemat daripada terus memutarnya lewat jadwal.</p>"
     plan_html: "<p>Tentukan target level TOCFL dan tanggalnya, lalu aplikasi menghitung berapa banyak materi baru per hari yang dibutuhkan untuk menuntaskan level itu tepat waktu. Kuotanya dihitung ulang setiap hari dari apa yang sudah dipelajari, jadi satu hari terlewat tidak merusak rencana — kuotanya hanya naik sedikit.</p><p>Kalau kuotanya terlalu berat, angkanya ditandai kuning: level itu tidak akan tuntas sebelum tanggal tersebut, jadi mundurkan tanggalnya atau turunkan targetnya satu level.</p>"
     cangjie_lessons_html: "<p>Cangjie adalah cara orang Taiwan mengetik hanzi tradisional berdasarkan bentuk, bukan bunyi: satu hanzi dipotong menjadi bagian-bagian yang terlihat, dan tiap bagian adalah satu tombol huruf Latin. Buku pelajaran ini hanya membahas generasi kelima metode ini (倉頡五代) — bukan Cangjie 3, dan bukan Cangjie versi sederhana.</p><p>Urutannya begini: empat pelajaran tentang cara kode disusun, lalu satu pelajaran per tombol untuk kedua puluh enam tombol, lalu aturan pemotongan dan daftar tertutup pengecualiannya. Bukunya ditutup dengan hanzi khas Taiwan dan seluruh Novice 1–2.</p><p>Setiap pelajaran punya latihannya sendiri: sebutkan tombol dari suatu bentuk, sebutkan tombol pertama sebuah hanzi, pilih potongan yang benar, dan ketik kode lengkapnya. Mengetik bebas ada di tempat terpisah, di <strong>Latihan Cangjie</strong> pada menu Latihan.</p>"
@@ -3970,6 +3968,22 @@ id:
       specimen:
         meaning: nanas
         caption: Satu kata. Lima hal terpisah untuk diingat, masing-masing dengan jadwal pengulangannya sendiri.
+    start:
+      heading: Mulai dari mana
+      lede: Bagian-bagian ini bisa kamu buka tanpa akun.
+      course:
+        other: "Kursus yang saya susun sendiri: %{count} pelajaran dari Novice 1 sampai A2. Satu cerita utuh — kamu baru saja mendarat di Taiwan — lewat dialog dari kehidupan sehari-hari. Semua kosakata dan tata bahasa TOCFL per level, hanzi, catatan budaya, dan latihan."
+      exams:
+        other: "%{count} set soal latihan resmi dengan rekaman aslinya, pengatur waktu, dan skor menurut skala resmi."
+      graded:
+        other: "%{count} cerita yang ditulis sesuai kosakata yang sudah kamu kenal."
+      grammar:
+        other: "%{count} topik dengan bahasa yang mudah dipahami, per level TOCFL."
+      hook:
+        question: Tokoh utama pelajarannya adalah kamu. Siapa namamu?
+        placeholder: Nama (opsional)
+        open: Buka pelajaran pertama
+        note: Namamu hanya tersimpan di browsermu.
     is:
       heading: Apa itu TaiwanCards
       items:

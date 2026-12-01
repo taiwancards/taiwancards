@@ -216,7 +216,6 @@ Disallow: /*/practice/drill
 Disallow: /*/practice/typing
 Disallow: /*/practice/zhuyin-trainer
 Disallow: /*/practice/progress
-Disallow: /*/mock/
 Disallow: /s/
 Disallow: /auth/
 Disallow: /export

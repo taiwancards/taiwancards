@@ -85,12 +85,14 @@
           span.pinyin.text-sm.text-muted-foreground = taigi_reading["pinyin"]
       - if @profile.show_flat_meaning? && @profile.meaning.present?
         p.text-base = @profile.meaning
+      = render("shared/page_use", lexeme:, linked: true)
       = render("shared/short_form", lexeme:)
       - if Locales.kanji_bridge?
         = render("kanji/word_badge", text: lexeme.text, note: true)
       - if @variants.present?
         = render("shared/variant_forms", variants: @variants, current: @spelling)
       = render("shared/erhua_note", text: lexeme.text)
+      = render("shared/course_taught", lesson: @taught_in)
 
   - hokkien = lexeme.data["hokkien"]
   - if hokkien.present?

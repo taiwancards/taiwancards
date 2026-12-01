@@ -1,0 +1,8 @@
+- lesson = local_assigns.fetch(:lesson)
+
+- if lesson
+  = link_to course_lesson_path(lesson), class: "inline-flex min-h-11 max-w-full items-center gap-1.5 text-xs text-muted-foreground hover:text-foreground md:min-h-8" do
+    = icon(:book, css: "size-4 shrink-0")
+    span.min-w-0
+      span.tabular-nums = "#{t("course.taught_in", number: lesson.number)} · "
+      span lang="zh-TW" = lesson.zh_title

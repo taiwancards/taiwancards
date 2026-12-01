@@ -36,7 +36,7 @@ RSpec.describe "Desks" do
     collection
   end
 
-  it "shows an exam candidate the countdown, readiness by level and the mock test" do
+  it "shows an exam candidate the countdown, readiness by level and the exam papers" do
     collection = tocfl_level
     user = sign_in(create(:user, prefs: {"goal" => "tocfl"}))
     StudyPlan.create!(user:, target_level: "Novice1", target_date: 30.days.from_now.to_date)
@@ -45,7 +45,7 @@ RSpec.describe "Desks" do
 
     expect(response).to(have_http_status(:ok))
     expect(response.body).to(include("Readiness by TOCFL level", "30 days to the exam"))
-    expect(response.body).to(include("/tocfl/#{collection.id}", "/mock/novice1", "/grammar?level=1"))
+    expect(response.body).to(include("/tocfl/#{collection.id}", "Open the exam hall", "/grammar?level=1"))
   end
 
   it "asks an exam candidate without a plan for the level and date" do
@@ -84,5 +84,16 @@ RSpec.describe "Desks" do
 
     expect(response.body).to(include("Course by stage", "Your level", "/course"))
     expect(response.body).not_to(include("Readiness by TOCFL level"))
+  end
+
+  it "tells a guided learner above A2 that the course is below their level and points to graded reading" do
+    learner = create(:user, prefs: {"goal" => "guided", "start_level" => "experienced", "level" => "5"})
+    Onboarding::Path.new(learner).steps.each { |step| learner.mark_path_step!(step[:key]) }
+    sign_in(learner)
+
+    get("/desk")
+
+    expect(response.body).to(include(I18n.t("desk.guided.beyond_course_title"), "/en/graded"))
+    expect(response.body).not_to(include(I18n.t("desk.guided.lesson_open")))
   end
 end

@@ -6,7 +6,7 @@ let dataPromise = null;
 function loadData(url) {
   if (!dataPromise) {
     dataPromise = new Promise((resolve, reject) => {
-      HanziLookup.init("mmah", url, (success) =>
+      HanziLookup.init("moe", url, (success) =>
         success ? resolve(true) : reject(new Error("data")),
       );
     });
@@ -40,10 +40,18 @@ export default class extends Controller {
     this.canvasTarget.addEventListener("pointercancel", this.pointerCancel);
     this.observer = new ResizeObserver(() => this.refit());
     this.observer.observe(this.canvasTarget);
-    this.setStatus(this.statusTarget?.dataset.loading || "…");
+    this.dataState = "loading";
+    this.tooLong = false;
+    this.revision = 0;
+    this.showStatus();
     loadData(this.urlValue)
-      .then(() => this.setStatus(""))
-      .catch(() => this.setStatus(this.statusTarget?.dataset.failed || "!"));
+      .then(() => this.settle("ready"))
+      .catch(() => this.settle("failed"));
+  }
+
+  settle(state) {
+    this.dataState = state;
+    this.showStatus();
   }
 
   disconnect() {
@@ -129,11 +137,51 @@ export default class extends Controller {
   recognize() {
     if (this.strokes.length === 0) return;
     const analyzed = new HanziLookup.AnalyzedCharacter(this.strokes);
-    new HanziLookup.Matcher("mmah", this.looseness()).match(
+    const revision = ++this.revision;
+    this.tooLong =
+      analyzed.subStrokeCount > HanziLookup.MAX_CHARACTER_SUB_STROKE_COUNT;
+    this.showStatus();
+    if (this.tooLong) {
+      this.resultsTarget.replaceChildren();
+      return;
+    }
+
+    loadData(this.urlValue).then(
+      () => {
+        if (revision === this.revision) this.match(analyzed);
+      },
+      () => {},
+    );
+  }
+
+  match(analyzed) {
+    new HanziLookup.Matcher("moe", this.looseness()).match(
       analyzed,
       this.limitValue,
       (matches) => this.render(matches),
     );
+  }
+
+  forget() {
+    this.revision++;
+    this.tooLong = false;
+    this.resultsTarget.replaceChildren();
+    this.showStatus();
+  }
+
+  showStatus() {
+    if (!this.hasStatusTarget) return;
+
+    const { loading, failed, tooLong } = this.statusTarget.dataset;
+    if (this.dataState === "failed") {
+      this.setStatus(failed || "!");
+    } else if (this.tooLong) {
+      this.setStatus(tooLong || "!");
+    } else if (this.dataState === "loading") {
+      this.setStatus(loading || "…");
+    } else {
+      this.setStatus("");
+    }
   }
 
   looseness() {
@@ -175,15 +223,13 @@ export default class extends Controller {
   undo() {
     this.strokes.pop();
     this.repaint();
-    this.strokes.length
-      ? this.recognize()
-      : this.resultsTarget.replaceChildren();
+    this.strokes.length ? this.recognize() : this.forget();
   }
 
   clear() {
     this.strokes = [];
     this.repaint();
-    this.resultsTarget.replaceChildren();
+    this.forget();
   }
 
   repaint() {

@@ -148,15 +148,12 @@ module Huayu
     end
 
     def strokes
-      CnsStrokes.count(lexeme.text) || lexeme.data["strokes"]
+      drawn_strokes || CnsStrokes.count(lexeme.text) || lexeme.data["strokes"]
     end
 
-    def stroke_sequence
-      CnsStrokes.strokes(lexeme.text)
-    end
-
-    def animation_diverges?
-      CnsStrokes.diverges?(lexeme.text, lexeme.data["strokes"])
+    def indexed_strokes
+      indexed = CnsStrokes.count(lexeme.text)
+      indexed if drawn_strokes && indexed && indexed != drawn_strokes
     end
 
     def moe_index
@@ -176,6 +173,12 @@ module Huayu
     end
 
     private
+
+    def drawn_strokes
+      return @drawn_strokes if defined?(@drawn_strokes)
+
+      @drawn_strokes = StrokeData.count(lexeme.text)
+    end
 
     def translated(field)
       EtymologyTranslations.translated(lexeme, field)

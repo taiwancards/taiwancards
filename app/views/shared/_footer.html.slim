@@ -18,6 +18,12 @@ footer.border-t.border-border.text-muted-foreground class="mt-10"
     = link_to t("footer.terms"), terms_path, class: "text-foreground hover:underline"
     span ·
     = link_to t("offline.title"), offline_path, class: "text-foreground hover:underline"
+    span ·
+    = link_to changelog_path, class: "inline-flex items-center gap-1 text-foreground hover:underline" do
+      = t("changelog.link")
+      - if changelog_dot?
+        span.size-2.rounded-full.bg-primary aria-hidden="true"
+        span.sr-only = t("changelog.unseen")
     - if Donate.offered?
       span ·
       = link_to t("footer.support"), support_path, class: "text-foreground hover:underline"

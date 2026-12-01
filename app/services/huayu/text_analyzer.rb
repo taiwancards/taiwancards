@@ -108,6 +108,12 @@ module Huayu
       analyze_lines(lines).each_with_index.to_h { |tokens, index| [lines[index], tokens] }
     end
 
+    def analyze_cuts(cuts)
+      batches = Array(cuts).map { |pieces| pieces.map { |text| [text.length > 1 ? :word : :char, text] } }
+      index = index_for(batches)
+      batches.map { |tokens| build(tokens, index) }
+    end
+
     def segment(text, excluding: nil)
       segment_lines([text], excluding:).first || []
     end

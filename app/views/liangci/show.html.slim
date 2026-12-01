@@ -18,6 +18,7 @@
         = link_to t("liangci.as_character"), character_path(@entry.text), class: "rounded-full border border-border px-2.5 py-1 text-muted-foreground hover:bg-muted"
       - if @word
         = link_to t("liangci.as_word"), dict_entry_path(@entry.text), class: "rounded-full border border-border px-2.5 py-1 text-muted-foreground hover:bg-muted"
+    = render("shared/course_taught", lesson: @taught_in)
     p.text-base = @entry.meaning
     - if @entry.data.dig("notes", Locales.key).present?
       p.rounded-lg.border.border-border.bg-card.px-3.py-2.text-sm.text-muted-foreground

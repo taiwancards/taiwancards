@@ -277,7 +277,7 @@ do_tocfl_audio() {
 RUNTIME_PAIRS=(
   "data/huayu|huayu"
   "data/textbook|textbook"
-  "dict_and_corpora/dictionaries/makemeahanzi|dictionaries/makemeahanzi"
+  "data/dictionaries/moe_strokes|dictionaries/moe_strokes"
   "media/audio/textbook|media/audio/textbook"
 )
 
@@ -290,6 +290,7 @@ RUNTIME_FILES=(
   "data/fonts.json|fonts.json"
   "dict_and_corpora/dictionaries/cedict.json|dictionaries/cedict.json"
   "dict_and_corpora/dictionaries/simp_to_trad.txt|dictionaries/simp_to_trad.txt"
+  "dict_and_corpora/dictionaries/makemeahanzi/dictionary.txt|dictionaries/makemeahanzi/dictionary.txt"
   "data/pronunciation/thresholds.json|pronunciation/thresholds.json"
   "data/pronunciation/inventory.json|pronunciation/inventory.json"
   "data/pronunciation/drills.json|pronunciation/drills.json"

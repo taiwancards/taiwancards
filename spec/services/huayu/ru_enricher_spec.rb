@@ -65,4 +65,19 @@ RSpec.describe Huayu::RuEnricher do
 
     expect(character.reload.meanings["ru"]).to(eq("помост, сцена"))
   end
+
+  it "treats a homonym that keeps its page gloss apart as an ordinary word" do
+    lexeme = create(
+      :lexeme,
+      kind: :word,
+      text: "幸福",
+      meanings: {"ru" => "станция метро Xingfu"},
+      data: {"page" => {"meanings" => {"ru" => "станция метро Xingfu"}}}
+    )
+    page.write(JSON.generate([{"text" => "幸福", "ru" => "станция метро Xingfu"}]))
+
+    run({"幸福" => "счастье"}, curated: [page.to_s])
+
+    expect(lexeme.reload.meanings["ru"]).to(eq("счастье"))
+  end
 end

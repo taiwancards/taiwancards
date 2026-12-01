@@ -39,7 +39,7 @@ RSpec.describe Learn::Discovery do
 
   it "keeps grammar and reading away from a learner still on the first steps" do
     beginner = create(:user, prefs: {"goal" => "guided", "start_level" => "zero"})
-    allow(Learn::Starter).to(receive(:new).and_return(instance_double(Learn::Starter, active?: true)))
+    allow(Learn::Starter).to(receive(:new).and_return(instance_double(Learn::Starter, underway?: true)))
 
     expect(described_class.new(beginner, now:).options.map(&:kind)).to(eq(%w[phrases culture pronunciation]))
   end

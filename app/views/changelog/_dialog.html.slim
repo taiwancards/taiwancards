@@ -1,0 +1,28 @@
+- link_data = {action: "changelog#dismiss"}
+- seen_url = local_assigns.fetch(:seen_url) { changelog_seen_path(locale: nil) }
+- height = "max-h-[calc(100dvh-1.5rem)] sm:max-h-[min(calc(100dvh-4rem),48rem)]"
+dialog.m-auto.w-full.overflow-hidden.rounded-2xl.border.border-border.bg-card.p-0.text-foreground.shadow-xl[
+  class="#{height} max-w-[calc(100vw-1.5rem)] backdrop:bg-black/50 sm:max-w-xl"
+  aria-labelledby="changelog-title"
+  data-turbo-temporary=true
+  data-controller="changelog"
+  data-changelog-version-value=releases.first.version
+  data-changelog-url-value=seen_url
+  data-action="close->changelog#settle pointerdown->changelog#press click->changelog#backdrop" ]
+  .flex.flex-col class=height
+    header.flex.shrink-0.items-center.justify-between.gap-3.border-b.border-border.py-2.pl-4.pr-2.sm:pl-6
+      h2#changelog-title.text-lg.font-semibold = t("changelog.dialog.title")
+      button.inline-flex.size-11.shrink-0.items-center.justify-center.rounded-full.text-muted-foreground.hover:bg-muted.hover:text-foreground.md:size-9[
+        type="button" aria-label=t("changelog.dialog.close") title=t("changelog.dialog.close") data-action="changelog#dismiss" ]
+        span.text-xl aria-hidden="true" = "×"
+    ol.min-h-0.flex-1.divide-y.divide-border.overflow-y-auto.overscroll-contain.px-4.sm:px-6
+      - releases.each_with_index do |release, index|
+        li.py-4.sm:py-5
+          = render("changelog/release", release:, featured: index.zero?, link_data:)
+    footer.flex.shrink-0.flex-wrap.items-center.justify-between.gap-2.border-t.border-border.px-4.py-3.sm:px-6[
+      class="pb-[max(0.75rem,env(safe-area-inset-bottom))]" ]
+      = link_to t("changelog.dialog.history"), changelog_path(locale: I18n.locale), data: link_data,
+        class: "inline-flex min-h-11 items-center text-sm font-medium text-primary underline-offset-2 hover:underline md:min-h-9"
+      button.inline-flex.min-h-11.items-center.rounded-xl.bg-primary.px-5.text-sm.font-semibold.text-primary-foreground.hover:opacity-90.md:min-h-9[
+        type="button" data-action="changelog#dismiss" ]
+        = t("changelog.dialog.done")

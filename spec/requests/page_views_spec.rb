@@ -44,6 +44,44 @@ RSpec.describe "Page views", :no_auth do
     expect(PageView.count).to(eq(0))
   end
 
+  it "keeps guests and signed-in visitors apart without loading the account" do
+    hit("/en/dict")
+    sign_in(create(:user))
+    hit("/en/dict")
+
+    expect(PageView.pluck(:path, :signed_in, :views)).to(contain_exactly(["/dict", false, 1], ["/dict", true, 1]))
+  end
+
+  it "does not take a forged user cookie for a signed-in visitor" do
+    cookies[:user_id] = "1"
+    hit("/en/dict")
+
+    expect(PageView.sole.signed_in).to(be(false))
+  end
+
+  it "records the page of ours that sent a visitor to the login page" do
+    hit("/en/login", referrer: "http://www.example.com/en/search?q=x")
+    hit("/en/login", referrer: "http://www.example.com/en/characters/#{"a" * 180}")
+
+    expect(PageView.pluck(:path, :via)).to(
+      contain_exactly(["/login", "/search"], ["/login", "/characters/#{"a" * 180}"])
+    )
+  end
+
+  it "records no entry for a foreign, unknown or oversized referrer" do
+    hit("/en/login", referrer: "https://evil.example.org/en/search")
+    hit("/en/login", referrer: "http://www.example.com/wp-admin")
+    hit("/en/login", referrer: "http://www.example.com/en/characters/#{"a" * 190}")
+
+    expect(PageView.where(path: "/login").pluck(:via).uniq).to(eq([""]))
+  end
+
+  it "records no entry for a page other than the login page" do
+    hit("/en/dict", referrer: "http://www.example.com/en/search")
+
+    expect(PageView.sole.via).to(eq(""))
+  end
+
   it "shows the counts to an admin" do
     hit("/en/dict")
     sign_in(create(:user, :admin))
@@ -52,5 +90,30 @@ RSpec.describe "Page views", :no_auth do
 
     expect(response).to(have_http_status(:ok))
     expect(response.body).to(include("/dict", "dict"))
+  end
+
+  it "shows an admin how many views came from guests and from signed-in visitors" do
+    hit("/en/dict")
+    sign_in(create(:user, :admin))
+    2.times { hit("/en/dict") }
+
+    get("/admin/traffic")
+
+    expect(Admin::Traffic.new(days: 7).visitors).to(eq(true => 2, false => 1))
+    expect(response.body).to(
+      include(I18n.t("admin.traffic.visitors"), I18n.t("admin.traffic.guests"), I18n.t("admin.traffic.signed_in"))
+    )
+  end
+
+  it "shows an admin which pages sent visitors to the login page" do
+    2.times { hit("/en/login", referrer: "http://www.example.com/en/search?q=x") }
+    hit("/en/login", referrer: "http://www.example.com/ru/dict")
+    hit("/en/login")
+    sign_in(create(:user, :admin))
+
+    get("/admin/traffic")
+
+    expect(Admin::Traffic.new(days: 7).entries).to(eq("/search" => 2, "/dict" => 1))
+    expect(response.body).to(include(I18n.t("admin.traffic.entries"), "/search"))
   end
 end

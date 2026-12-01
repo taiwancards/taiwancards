@@ -3,6 +3,8 @@
 module Huayu
   class StarterTrack
     DATA = JsonData.new("huayu/starter_track.json", default: {}, watch: true)
+    LOOKUP_KINDS = [*Lexeme::DICTIONARY_KINDS, :character].map(&:to_s).freeze
+    BRACKETED = /\s*[(（][^)）]*[)）]/
 
     extend LessonData
 
@@ -36,6 +38,26 @@ module Huayu
       def symbols_through(lesson) = lessons.take_while { |entry| entry.number <= lesson.number }.flat_map(&:symbols)
 
       def words_before(lesson) = lessons.take_while { |entry| entry.number < lesson.number }.flat_map(&:words)
+
+      def lexemes_for(words)
+        Lexeme.where(kind: LOOKUP_KINDS).index_by_spelling(words.map(&:zh), preference: LOOKUP_KINDS)
+      end
+
+      def base_gloss(text) = text.to_s.gsub(BRACKETED, "").squish.downcase
+
+      def distractors(answer, glosses, count:, random:)
+        taken = Set[base_gloss(glosses[answer])]
+        candidates = glosses.keys.excluding(answer).shuffle(random:)
+        candidates.each_with_object([]) do |key, picked|
+          break picked if picked.size == count
+
+          base = base_gloss(glosses[key])
+          next if base.empty? || taken.include?(base)
+
+          taken << base
+          picked << key
+        end
+      end
 
       private
 

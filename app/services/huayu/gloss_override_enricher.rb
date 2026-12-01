@@ -6,8 +6,9 @@ module Huayu
 
     OWNED_ELSEWHERE = %i[measure_word radical particle grammar].freeze
 
-    def initialize(path: PATH)
+    def initialize(path: PATH, curated: CuratedGlosses.new)
       @path = Pathname(path)
+      @curated = curated
     end
 
     def call
@@ -25,6 +26,8 @@ module Huayu
           %w[en ru].each do |locale|
             fresh = data[locale].to_s.strip
             next if fresh.empty?
+            next if owned_by_a_page?(lexeme, locale)
+            next if lexeme.page_gloss?(locale, fresh)
 
             current = meanings[locale].to_s.strip
             next if current == fresh
@@ -39,6 +42,12 @@ module Huayu
       end
 
       counts
+    end
+
+    private
+
+    def owned_by_a_page?(lexeme, locale)
+      lexeme.dictionary_kind? && !lexeme.page_side? && @curated.owns?(lexeme.text, locale)
     end
   end
 end

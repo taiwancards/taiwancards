@@ -1,8 +1,9 @@
-export const ADAPTIVE_SECONDS = 10;
 export const HISTORY_KEY = "exams.history";
 export const HISTORY_LIMIT = 20;
 export const PENDING_KEY = "exams.pending";
 export const PENDING_TTL_MS = 24 * 60 * 60 * 1000;
+export const OUTBOX_KEY = "exams.outbox";
+export const OUTBOX_LIMIT = 50;
 
 const BARE_PART_TITLE = /^第[一二三四五六七八九十]+部分(?:\s*Part\s+\w+)?$/i;
 
@@ -32,67 +33,106 @@ export function listeningSchedule(bundle, { adaptive = false } = {}) {
   const clip = (name, details) =>
     steps.push({ kind: "clip", clip: name, ...details });
 
-  for (const name of bundle.opening_clips || [])
-    clip(name, { phase: "opening", part: null, group: null });
+  (bundle.opening_clips || []).forEach((name, slot) =>
+    clip(name, { phase: "opening", part: null, group: null, slot }),
+  );
 
   let groupIndex = 0;
   bundle.parts.forEach((part, partIndex) => {
-    for (const name of part.intro?.clips || [])
-      clip(name, { phase: "intro", part: partIndex, group: null });
+    (part.intro?.clips || []).forEach((name, slot) =>
+      clip(name, { phase: "intro", part: partIndex, group: null, slot }),
+    );
 
+    const gap = Math.max(0, Number(part.pause_seconds) || 0);
+    const after = Math.max(
+      0,
+      Number(part.pause_after_seconds ?? part.pause_seconds) || 0,
+    );
     for (const group of part.groups) {
-      const pause = group.pause_in_clip
-        ? 0
-        : Math.max(0, Number(part.pause_seconds) || 0);
+      const inClip = Boolean(group.pause_in_clip);
       const plays = group.repeat_in_clip
         ? 1
         : Math.max(1, Number(part.plays) || 1);
+      const names = group.clips || [];
       for (let play = 1; play <= plays; play += 1) {
-        for (const name of group.clips || [])
+        const last = play === plays;
+        names.forEach((name, slot) =>
           clip(name, {
             phase: "group",
             part: partIndex,
             group: groupIndex,
             play,
             plays,
-          });
-        if (adaptive && play === plays) {
+            slot,
+            answerTail:
+              adaptive && inClip && last && slot === names.length - 1
+                ? after
+                : null,
+          }),
+        );
+        const seconds = inClip ? 0 : last ? after : gap;
+        if (seconds > 0)
           steps.push({
-            kind: "answer",
-            seconds: ADAPTIVE_SECONDS,
+            kind: adaptive && last ? "answer" : "pause",
+            seconds,
             part: partIndex,
             group: groupIndex,
+            play,
           });
-        } else if (pause > 0) {
-          steps.push({
-            kind: "pause",
-            seconds: pause,
-            part: partIndex,
-            group: groupIndex,
-          });
-        }
       }
       if (adaptive)
-        steps.push({ kind: "lock", part: partIndex, group: groupIndex });
+        steps.push({
+          kind: "lock",
+          part: partIndex,
+          group: groupIndex,
+          play: plays + 1,
+        });
       groupIndex += 1;
     }
   });
 
-  for (const name of bundle.closing_clips || [])
-    clip(name, { phase: "closing", part: null, group: null });
+  (bundle.closing_clips || []).forEach((name, slot) =>
+    clip(name, { phase: "closing", part: null, group: null, slot }),
+  );
   return steps;
 }
 
-export function resumeStep(steps, index) {
-  const target = Math.min(Math.max(0, index), steps.length);
-  if (target >= steps.length) return target;
+const SECTION = { opening: 0, closing: 2 };
+const ORDER = { clip: 0, pause: 1, answer: 1, lock: 2 };
 
-  const group = steps[target].group;
-  if (group === null || group === undefined) return target;
+export function stepMark(step) {
+  return [
+    SECTION[step.phase] ?? 1,
+    step.part ?? 0,
+    step.phase === "intro" ? 0 : 1,
+    step.group ?? 0,
+    step.play ?? 0,
+    ORDER[step.kind] ?? 0,
+    step.slot ?? 0,
+  ];
+}
 
-  let first = target;
-  while (first > 0 && steps[first - 1].group === group) first -= 1;
-  return first;
+function compareMarks(a, b) {
+  for (let i = 0; i < Math.max(a.length, b.length); i += 1) {
+    const difference = (Number(a[i]) || 0) - (Number(b[i]) || 0);
+    if (difference) return difference;
+  }
+  return 0;
+}
+
+export function resumeIndex(steps, mark) {
+  if (!Array.isArray(mark)) return 0;
+  const index = steps.findIndex(
+    (step) => compareMarks(stepMark(step), mark) >= 0,
+  );
+  return index === -1 ? steps.length : index;
+}
+
+export function resumeOffset(step, cursor) {
+  if (!step || !cursor || !Array.isArray(cursor.mark)) return 0;
+  if (compareMarks(stepMark(step), cursor.mark) !== 0) return 0;
+  if ((step.clip ?? null) !== (cursor.clip ?? null)) return 0;
+  return Math.max(0, Number(cursor.at) || 0);
 }
 
 export function nextClipAfter(steps, index) {
@@ -161,6 +201,7 @@ export function withEdition(bundle, code) {
 
   const copy = structuredClone(bundle);
   copy.edition = own ? code : null;
+  const overrides = own?.item_overrides || {};
   copy.opening_clips = local(own?.opening_clips, bundle.opening_clips);
   copy.closing_clips = local(own?.closing_clips, bundle.closing_clips);
   for (const part of copy.parts) {
@@ -173,6 +214,16 @@ export function withEdition(bundle, code) {
     else if (part.intro)
       part.intro.clips = (part.intro.clips || []).map((name) => at(base, name));
     for (const group of part.groups) {
+      for (const item of group.items) {
+        const override = overrides[String(item.n)];
+        if (!override) continue;
+        if (override.stem) item.stem = { ...item.stem, ...override.stem };
+        item.options = item.options.map((option) =>
+          override.options?.[option.k]
+            ? { ...option, ...override.options[option.k] }
+            : option,
+        );
+      }
       group.clips = (group.clips || []).map(shared);
       if (group.timeline)
         group.timeline = group.timeline.map((entry) => ({
@@ -253,4 +304,19 @@ export function takePending(slug, now = Date.now()) {
   )
     return null;
   return answers;
+}
+
+export function outbox() {
+  const stored = readStore(OUTBOX_KEY, []);
+  return Array.isArray(stored) ? stored : [];
+}
+
+export function queueResult(entry) {
+  const kept = outbox().filter((other) => other.id !== entry.id);
+  writeStore(OUTBOX_KEY, [...kept, entry].slice(-OUTBOX_LIMIT));
+}
+
+export function settleResult(id) {
+  const kept = outbox().filter((entry) => entry.id !== id);
+  writeStore(OUTBOX_KEY, kept.length ? kept : null);
 }

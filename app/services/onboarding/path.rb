@@ -119,7 +119,7 @@ module Onboarding
     def course_started?
       return @course_started if defined?(@course_started)
 
-      @course_started = CourseCompletion.owned_by(user).finished.exists?
+      @course_started = CourseCompletion.owned_by(user).of_course.finished.exists?
     end
   end
 end

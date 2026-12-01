@@ -39,7 +39,6 @@ module Site
       /metro
       /variants
       /kanji
-      /mock
       /course
       /graded
       /menu
@@ -159,8 +158,15 @@ module Site
     end
 
     def optional_pages
-      (Huayu::TaiwanNames.available? ? ["/names"] : []) + cangjie_paths + pair_paths + course_paths + notice_paths
+      (Huayu::TaiwanNames.available? ? ["/names"] : []) +
+        changelog_paths +
+        cangjie_paths +
+        pair_paths +
+        course_paths +
+        notice_paths
     end
+
+    def changelog_paths = Changelog.new.any? ? ["/changelog"] : []
 
     def notice_paths = Huayu::TaiwanNotices.situations.map { |situation| "/notices/#{situation}" }
 

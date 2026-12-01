@@ -1,10 +1,15 @@
-- content_for(:title, @lesson.title_for(I18n.locale))
+- locale = I18n.locale
+- content_for(:title, @lesson.heading(locale))
 = render("course/progress_bar", slice: @slice)
 
-.py-6.space-y-6
-  = link_to course_path, class: "inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground" do
+.py-6.space-y-6 data=persona_attributes
+  = link_to course_path(anchor: @lesson.stage), class: "inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground" do
     span ←
     span = t("course.title")
+
+  - if @starter_hint
+    p#starter-hint.-mt-3.text-sm.text-muted-foreground
+      = link_to t("starter.precourse.hint"), @starter_hint, class: "inline-flex min-h-11 items-center underline underline-offset-2 hover:text-foreground md:min-h-8"
 
   header.space-y-2
     .flex.flex-wrap.items-center.gap-2.text-xs.text-muted-foreground
@@ -12,45 +17,46 @@
       span.rounded-full.border.border-border.px-2.py-0.5 = Huayu::CourseLessons.stage(@lesson.stage)&.band
       - if @completion
         span.text-emerald-600 = "✓ #{@completion.score}/#{@completion.total}"
-    h1.text-2xl.font-bold.tracking-tight = @lesson.title_for(I18n.locale)
-    p.text-lg.font-semibold lang="zh-TW" = @lesson.zh_title
-    p.text-sm.leading-relaxed.text-muted-foreground = @lesson.goal_for(I18n.locale)
+    - if (title = @lesson.title_for(locale)).present?
+      h1.break-words.text-2xl.font-bold.tracking-tight = persona_text(title, @lesson.title_in(locale))
+      p.break-words.text-lg.font-semibold lang="zh-TW" = @lesson.zh_title
+    - else
+      h1.break-words.text-2xl.font-bold.tracking-tight lang="zh-TW" = @lesson.zh_title
+    - if (situation = @lesson.situation_for(locale)).present?
+      p.text-base.leading-relaxed = persona_text(situation, @lesson.situation_in(locale))
     - if (line = @lesson.key_line)
       .space-y-1.rounded-xl.border.border-border.bg-card.px-4.py-3
         p.text-xs.font-medium.uppercase.tracking-wide.text-muted-foreground = t("course.you_will_say")
-        p.break-words.text-xl.font-semibold lang="zh-TW" = line.zh
-        = reading_lines(line.zh)
-        p.text-sm.leading-relaxed.text-muted-foreground = line.translation(I18n.locale)
+        p.break-words.text-xl.font-semibold lang="zh-TW" = persona_text(line.zh, Huayu::CoursePersona::MANDARIN)
+        = persona_reading_lines(line.zh)
+        - if (translation = line.translation(locale)).present?
+          p.text-sm.leading-relaxed.text-muted-foreground = persona_text(translation, line.translated_in(locale))
 
   section.space-y-3
-    h2.text-sm.font-semibold.uppercase.tracking-wide.text-muted-foreground
-      = @lesson.dialogue? ? t("course.dialogue") : t("course.passage")
-    = render("shared/annotated_text", lines: @lines, known_ids: @known_ids)
+    .flex.flex-wrap.items-center.justify-between.gap-x-3.gap-y-1
+      h2.text-sm.font-semibold.uppercase.tracking-wide.text-muted-foreground
+        = @lesson.dialogue? ? t("course.dialogue") : t("course.passage")
+      button.inline-flex.min-h-11.items-center.text-xs.font-medium.text-primary.underline-offset-2[
+        type="button" hidden=true data-persona-target="opener" data-action="persona#edit" class="hover:underline md:min-h-0" ]
+        = t("course.persona.open")
+    - newcomers = course_newcomers(@lesson, @labels)
+    = render("shared/annotated_text", lines: course_lines(@lesson, @tokens, @labels), known_ids: @known_ids, persona: true, lead: (render("course/cast", members: newcomers) if newcomers.any?))
+    dialog.w-full.max-w-lg.rounded-2xl.border.border-border.bg-card.p-4.text-foreground.shadow-xl[
+      class="backdrop:bg-black/40 sm:p-5" aria-label=t("course.persona.heading")
+      data-persona-target="panel" data-action="close->persona#cancel" ]
+      h2.mb-3.text-base.font-semibold = t("course.persona.heading")
+      = render("course/persona_form")
 
-  section.space-y-3
-    .flex.flex-wrap.items-center.justify-between.gap-3
-      h2.text-sm.font-semibold.uppercase.tracking-wide.text-muted-foreground = t("course.vocabulary")
-      - if authenticated?
-        = button_to t("course.make_deck"), course_lesson_deck_path(@lesson), class: "rounded-lg border border-border px-3 py-1.5 text-xs font-medium hover:bg-muted"
-    ul.divide-y.divide-border.overflow-hidden.rounded-xl.border.border-border.bg-card
-      - @lesson.vocabulary.each do |word|
-        li.flex.items-start.gap-3.px-4.py-3
-          .min-w-0.flex-1
-            .flex.flex-wrap.items-baseline.gap-2
-              - path = course_word_path(word, @entries)
-              - if path
-                = link_to path, class: "text-lg font-semibold hover:underline" do
-                  = zhuyin_ruby(word.zh, word.zhuyin, context: :entry)
-              - else
-                span.text-lg.font-semibold = zhuyin_ruby(word.zh, word.zhuyin, context: :entry)
-              - if word.pinyin.present?
-                span.py-line.text-xs.text-muted-foreground lang="zh-Latn" = word.pinyin
-              - if word.pos.present?
-                span.text-xs.text-muted-foreground = word.pos
-              = course_register_chip(word)
-            .text-sm = word.gloss(I18n.locale)
-            - if word.note_for(I18n.locale).present?
-              .mt-1.text-xs.leading-relaxed.text-muted-foreground = word.note_for(I18n.locale)
+  - if @lesson.usage.any?
+    = render("course/usage", notes: @lesson.usage)
+
+  - if @lesson.vocabulary.any?
+    section.space-y-3
+      .flex.flex-wrap.items-center.justify-between.gap-3
+        h2.text-sm.font-semibold.uppercase.tracking-wide.text-muted-foreground = t("course.vocabulary")
+        - if authenticated?
+          = button_to t("course.make_deck"), course_lesson_deck_path(@lesson), class: "rounded-lg border border-border px-3 py-1.5 text-xs font-medium hover:bg-muted"
+      = render("course/vocabulary", tiers: @lesson.tiers, entries: @entries)
 
   - if @characters.any?
     = render("course/characters", entries: @characters)
@@ -59,42 +65,31 @@
     section.space-y-3
       h2.text-sm.font-semibold.uppercase.tracking-wide.text-muted-foreground = t("course.grammar")
       ul.space-y-2
-        - @grammar.each do |ref, lesson|
-          li.rounded-xl.border.border-border.bg-card.px-4.py-3
+        - @grammar.each do |lesson, carrier|
+          li.min-w-0.rounded-xl.border.border-border.bg-card.px-4.py-3
             = link_to grammar_lesson_path(lesson.slug), class: "flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 hover:underline" do
-              span.min-w-0.break-words.font-semibold = lesson.title(I18n.locale)
-              span.max-w-full.break-all.rounded-lg.bg-muted.px-2.py-0.5.text-xs.font-medium lang="zh-TW" = lesson.formula_for(I18n.locale)
-            - if ref.note_for(I18n.locale).present?
-              p.mt-1.text-sm.leading-relaxed.text-muted-foreground = ref.note_for(I18n.locale)
+              span.min-w-0.break-words.font-semibold = lesson.title(locale)
+              span.max-w-full.break-all.rounded-lg.bg-muted.px-2.py-0.5.text-xs.font-medium lang="zh-TW" = lesson.formula_for(locale)
+            - if carrier
+              .mt-2.space-y-0.5.border-l-2.border-border.pl-3
+                p.break-words.text-base lang="zh-TW" = persona_text(carrier.zh, Huayu::CoursePersona::MANDARIN)
+                - if (translation = carrier.translation(locale)).present?
+                  p.text-sm.leading-relaxed.text-muted-foreground = persona_text(translation, carrier.translated_in(locale))
 
-  - if @lesson.usage.any?
-    section.space-y-3
-      h2.text-sm.font-semibold.uppercase.tracking-wide.text-muted-foreground = t("course.usage")
-      ul.space-y-2
-        - @lesson.usage.each do |entry|
-          li.rounded-xl.border.border-amber-400.px-4.py-3.text-sm.leading-relaxed class="bg-amber-500/10"
-            .flex.flex-wrap.items-baseline.gap-2
-              span.font-semibold lang="zh-TW" = entry.street
-              span.text-xs.text-muted-foreground = t("course.on_the_street")
-              span.mx-1 ↔
-              span.font-semibold lang="zh-TW" = entry.standard
-              span.text-xs.text-muted-foreground = t("course.in_the_exam")
-            p.mt-1 = entry.body(I18n.locale)
-
-  - if @lesson.culture_for(I18n.locale).present?
+  - if (note = @lesson.culture_note)&.present_in?(locale)
     section.space-y-3
       h2.text-sm.font-semibold.uppercase.tracking-wide.text-muted-foreground = t("course.culture")
       .rounded-xl.border.border-border.bg-card.px-4.py-3
-        h3.font-semibold = @lesson.culture_for(I18n.locale)["title"]
-        p.mt-1.text-sm.leading-relaxed = @lesson.culture_for(I18n.locale)["body"]
+        h3.font-semibold = note.title(locale)
+        p.mt-1.text-sm.leading-relaxed = note.body(locale)
 
   - if @lesson.exercises.any?
     = render("course/exercises", exercises: @lesson.exercises, url: (course_lesson_done_path(@lesson) if authenticated?), course_guest: !authenticated?, explainer: @explainer)
 
   nav.flex.justify-between.gap-3.text-sm
     - if @previous
-      = link_to "← #{@previous.title_for(I18n.locale)}", course_lesson_path(@previous), class: "text-muted-foreground hover:text-foreground"
+      = link_to "← #{@previous.heading(locale)}", course_lesson_path(@previous), class: "min-w-0 break-words text-muted-foreground hover:text-foreground"
     - else
       span
     - if @next
-      = link_to "#{@next.title_for(I18n.locale)} →", course_lesson_path(@next), class: "text-muted-foreground hover:text-foreground"
+      = link_to "#{@next.heading(locale)} →", course_lesson_path(@next), class: "min-w-0 break-words text-right text-muted-foreground hover:text-foreground"

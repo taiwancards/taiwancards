@@ -4,6 +4,7 @@ class Current < ActiveSupport::CurrentAttributes
   attribute :user
   attribute :user_resolved
   attribute :visible_source_ids
+  attribute :changelog
 
   def user=(person)
     self.user_resolved = true

@@ -33,6 +33,7 @@ module Huayu
         scope(texts).find_each do |lexeme|
           fresh = (page_gloss(lexeme) || glosses[lexeme.text]).to_s.strip
           next if fresh.empty? || lexeme.meanings[@key] == fresh
+          next if lexeme.page_gloss?(@key, fresh)
 
           lexeme.update!(meanings: lexeme.meanings.merge(@key => fresh))
           written += 1
@@ -44,7 +45,9 @@ module Huayu
 
     def fill_senses(by_text, glosses)
       texts = (by_text.keys + glosses.keys).uniq
-      ids = scope(texts).pluck(:id, :text).to_h
+      rows = scope(texts).pluck(:id, :text, Arel.sql(Lexeme.page_gloss_sql(@key)))
+      ids = rows.to_h { |id, text, _page| [id, text] }
+      paged = rows.to_h { |id, _text, page| [id, page.to_s.strip.presence] }
       senses = LexemeSense.where(lexeme_id: ids.keys).pluck(:id, :lexeme_id, :gloss_zh, :meanings).group_by(&:second)
 
       rows = senses.flat_map do |lexeme_id, rows_for|
@@ -56,6 +59,7 @@ module Huayu
             (cleaned[ConcisedMarkup.definition(gloss_zh)].presence if gloss_zh.present?) ||
             (glosses[text].presence if rows_for.one?)
           next if fresh.blank? || stored[@key] == fresh
+          next if rows_for.one? && paged[lexeme_id] == fresh.strip
 
           [id, stored.merge(@key => fresh.strip)]
         end
@@ -78,7 +82,8 @@ module Huayu
     end
 
     def page_gloss(lexeme)
-      return nil unless Lexeme::DICTIONARY_KINDS.include?(lexeme.kind.to_sym)
+      return nil unless lexeme.dictionary_kind?
+      return nil if lexeme.page_side?
 
       @curated.gloss(lexeme.text, @key)
     end

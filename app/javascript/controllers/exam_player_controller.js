@@ -1,6 +1,5 @@
 import { Controller } from "@hotwired/stimulus";
 import { applyAudioRate } from "lib/audio_rate";
-import { csrfToken } from "lib/csrf";
 import {
   attemptKey,
   best,
@@ -11,19 +10,26 @@ import {
   listeningSchedule,
   mark,
   nextClipAfter,
+  queueResult,
   withEdition,
   partTitle,
   readStore,
   remember,
-  resumeStep,
+  resumeIndex,
+  resumeOffset,
   scaled,
   secondsLeft,
+  stepMark,
   takePending,
   writeStore,
 } from "lib/exam_paper";
+import { drainOutbox, postResult } from "lib/exam_outbox";
 
 const RATE_CHANGED = "audio-rate:changed";
-const CLIP_FAILURE_GRACE_MS = 1500;
+const STALL_MS = 20000;
+const LOADING_NOTICE_MS = 800;
+const SAVE_EVERY_MS = 1000;
+const PAGE_SCALE = 96 / 200;
 const ZOOMED = ["w-[200%]", "max-w-none"];
 const MANDARIN_RUN =
   /([\p{Script=Han}\u3000-\u303f\uff01-\uff0f\uff1a-\uff20\u2026\u2014]+(?:[\s(（A-D)）]*[\p{Script=Han}\u3000-\u303f\uff01-\uff0f\uff1a-\uff20\u2026\u2014]+)*)/u;
@@ -49,6 +55,7 @@ const encodePath = (path) =>
 export default class extends Controller {
   static targets = [
     "loading",
+    "ready",
     "failed",
     "setup",
     "resume",
@@ -67,6 +74,7 @@ export default class extends Controller {
     media: String,
     slug: String,
     record: String,
+    account: String,
     save: String,
     index: String,
     locale: String,
@@ -79,19 +87,32 @@ export default class extends Controller {
     this.preloader = new Audio();
     this.preloader.preload = "auto";
     this.rateHandler = () => this.practiceRate();
+    this.leaveHandler = () => this.save();
+    this.visibilityHandler = () => this.visibilityChanged();
+    this.onlineHandler = () => this.sendQueued();
+    this.flow = "idle";
+    this.introOpen = new Map();
+    this.warmed = new Set();
     document.addEventListener(RATE_CHANGED, this.rateHandler);
+    window.addEventListener("pagehide", this.leaveHandler);
+    document.addEventListener("visibilitychange", this.visibilityHandler);
+    window.addEventListener("online", this.onlineHandler);
     for (const node of [this.stageTarget, this.resultTarget]) {
       node.replaceChildren();
       this.toggle(node, false);
     }
-    this.toggle(this.setupTarget, false);
     this.renderHistory();
     this.handOver();
+    this.sendQueued();
     this.load();
   }
 
   disconnect() {
     document.removeEventListener(RATE_CHANGED, this.rateHandler);
+    window.removeEventListener("pagehide", this.leaveHandler);
+    document.removeEventListener("visibilitychange", this.visibilityHandler);
+    window.removeEventListener("online", this.onlineHandler);
+    this.save();
     this.halt();
     clearInterval(this.ticker);
     this.releaseWakeLock();
@@ -110,9 +131,17 @@ export default class extends Controller {
     });
   }
 
+  ready(loaded) {
+    this.toggle(this.loadingTarget, !loaded);
+    this.toggle(this.readyTarget, loaded);
+    const button = this.setupTarget.querySelector("[data-exam-start]");
+    if (button) button.disabled = !loaded;
+  }
+
   async load() {
-    this.toggle(this.loadingTarget, true);
+    this.ready(false);
     this.toggle(this.failedTarget, false);
+    this.toggle(this.setupTarget, true);
     try {
       const address = new URL(this.bundleValue, window.location.href);
       const response = await fetch(address, {
@@ -130,11 +159,10 @@ export default class extends Controller {
       this.digest = address.searchParams.get("v") || "";
       this.groups = groupsOf(this.bundle);
       this.listening = this.bundle.skill === "listening";
-      this.toggle(this.loadingTarget, false);
-      this.toggle(this.setupTarget, true);
+      this.ready(true);
       this.offerResume();
     } catch {
-      this.toggle(this.loadingTarget, false);
+      this.toggle(this.setupTarget, false);
       this.toggle(this.failedTarget, true);
     }
   }
@@ -171,6 +199,7 @@ export default class extends Controller {
 
   start(event) {
     event.preventDefault();
+    if (!this.bundle) return;
     const form = event.target.closest("form") || this.setupTarget;
     const mode = form.querySelector("input[name=mode]:checked")?.value;
     const adaptive =
@@ -178,6 +207,7 @@ export default class extends Controller {
       mode === "exam" &&
       this.hasAdaptiveTarget &&
       this.adaptiveTarget.checked;
+    if (mode === "exam" && !this.timed()) return;
     const now = Date.now();
     this.schedule = null;
     this.state = {
@@ -186,17 +216,22 @@ export default class extends Controller {
       adaptive: Boolean(adaptive),
       startedAt: now,
       deadline:
-        mode === "exam" && !this.listening && Number(this.bundle.minutes) > 0
+        mode === "exam" && !this.listening
           ? now + Number(this.bundle.minutes) * 60000
           : null,
       answers: {},
       revealed: [],
       locked: [],
       view: 0,
-      step: 0,
+      cursor: null,
+      confirming: false,
       finished: false,
     };
     this.begin(0);
+  }
+
+  timed() {
+    return this.listening || Number(this.bundle.minutes) > 0;
   }
 
   resume(event) {
@@ -204,8 +239,11 @@ export default class extends Controller {
     const state = this.saved();
     if (!state) return this.offerResume();
     this.schedule = null;
-    this.state = state;
-    this.begin(this.examListening() ? resumeStep(this.steps(), state.step) : 0);
+    this.state = { ...state, confirming: false };
+    if (!this.examListening()) return this.begin(0);
+    const steps = this.steps();
+    const index = resumeIndex(steps, state.cursor?.mark);
+    this.begin(index, resumeOffset(steps[index], state.cursor));
   }
 
   discard(event) {
@@ -225,7 +263,7 @@ export default class extends Controller {
     return this.schedule;
   }
 
-  begin(stepIndex) {
+  begin(stepIndex, from = 0) {
     this.unlockAudio();
     this.toggle(this.setupTarget, false);
     this.toggle(this.resultTarget, false);
@@ -236,7 +274,7 @@ export default class extends Controller {
 
     if (this.examListening()) {
       this.holdWakeLock();
-      this.runFrom(stepIndex);
+      this.runFrom(stepIndex, from);
     } else if (this.state.deadline) {
       this.ticker = setInterval(() => this.tick(), 1000);
       this.tick();
@@ -263,13 +301,36 @@ export default class extends Controller {
   }
 
   save() {
-    if (this.state && !this.state.finished)
-      writeStore(attemptKey(this.slugValue), this.state);
+    if (!this.state || this.state.finished) return;
+    this.savedAt = Date.now();
+    writeStore(attemptKey(this.slugValue), this.state);
+  }
+
+  saveSoon() {
+    if (Date.now() - (this.savedAt || 0) >= SAVE_EVERY_MS) this.save();
+  }
+
+  visibilityChanged() {
+    if (document.visibilityState === "hidden") {
+      this.save();
+      return;
+    }
+    if (this.run && this.examListening() && !this.state.finished) {
+      this.holdWakeLock();
+      this.clip?.check();
+    }
+  }
+
+  setFlow(flow) {
+    if (this.flow === flow) return;
+    this.flow = flow;
+    this.flowSince = Date.now();
+    this.renderStatus();
   }
 
   tick() {
     const left = secondsLeft(this.state.deadline);
-    this.renderStatus();
+    this.paintClock();
     if (left <= 0) this.finish();
   }
 
@@ -292,44 +353,136 @@ export default class extends Controller {
     this.preloader.load();
   }
 
-  playClip(name, { practice = false } = {}) {
+  playClip(name) {
     return new Promise((resolve) => {
       const sound = this.player;
       const done = () => {
         sound.removeEventListener("ended", done);
-        sound.removeEventListener("error", failed);
+        sound.removeEventListener("error", done);
         this.finishClip = null;
         resolve();
       };
-      const failed = () => {
-        this.clipFailed = true;
-        this.renderStatus();
-        setTimeout(done, CLIP_FAILURE_GRACE_MS);
-      };
       this.finishClip = done;
       sound.addEventListener("ended", done);
-      sound.addEventListener("error", failed);
+      sound.addEventListener("error", done);
       sound.src = this.clipUrl(name);
-      if (practice) applyAudioRate(sound);
-      else {
+      applyAudioRate(sound);
+      sound.play().catch(done);
+    });
+  }
+
+  examClip(name, from) {
+    return new Promise((resolve) => {
+      const sound = this.player;
+      const url = this.clipUrl(name);
+      let position = from;
+      let settled = false;
+      let progressAt = Date.now();
+      const fail = () => {
+        if (this.clip !== control) return;
+        sound.pause();
+        this.setFlow("failed");
+      };
+      const attempt = () => {
+        progressAt = Date.now();
+        this.setFlow("loading");
+        sound.play().catch((error) => {
+          if (this.clip !== control || error?.name === "AbortError") return;
+          if (error?.name === "NotAllowedError") this.setFlow("interrupted");
+          else fail();
+        });
+      };
+      const load = () => {
+        settled = false;
+        sound.src = url;
         sound.defaultPlaybackRate = 1;
         sound.playbackRate = 1;
-      }
-      sound.play().catch(failed);
+        if (position > 0) sound.currentTime = position;
+        attempt();
+      };
+      const seek = () => {
+        if (position > 0 && sound.currentTime < position - 0.25)
+          sound.currentTime = position;
+      };
+      const listeners = {
+        loadedmetadata: seek,
+        playing: () => {
+          seek();
+          settled = true;
+          progressAt = Date.now();
+          this.setFlow("playing");
+        },
+        waiting: () => {
+          if (this.flow === "playing") this.setFlow("loading");
+        },
+        timeupdate: () => {
+          if (!settled || sound.seeking) return;
+          if (sound.currentTime !== position) {
+            if (sound.currentTime > position) progressAt = Date.now();
+            position = sound.currentTime;
+          }
+          if (this.state?.cursor) this.state.cursor.at = position;
+          this.saveSoon();
+          this.refreshStatus();
+        },
+        pause: () => {
+          if (!sound.ended && this.flow === "playing")
+            this.setFlow("interrupted");
+        },
+        ended: () => finish("ended"),
+        error: fail,
+      };
+      const finish = (outcome) => {
+        for (const [type, listener] of Object.entries(listeners))
+          sound.removeEventListener(type, listener);
+        clearInterval(this.watchdog);
+        if (this.clip === control) this.clip = null;
+        resolve(outcome);
+      };
+      const control = {
+        retry: load,
+        resume: load,
+        stop: () => finish("halted"),
+        check: () => {
+          if (this.flow === "playing" && sound.paused && !sound.ended)
+            this.setFlow("interrupted");
+          else if (
+            (this.flow === "loading" || this.flow === "playing") &&
+            Date.now() - progressAt > STALL_MS
+          )
+            fail();
+          else this.refreshStatus();
+        },
+      };
+      this.clip = control;
+      for (const [type, listener] of Object.entries(listeners))
+        sound.addEventListener(type, listener);
+      this.watchdog = setInterval(() => control.check(), 1000);
+      load();
     });
+  }
+
+  retryClip() {
+    this.clip?.retry();
+  }
+
+  continueClip() {
+    this.clip?.resume();
   }
 
   halt() {
     this.run = null;
+    this.clip?.stop();
     this.player.pause();
     this.finishClip?.();
     clearInterval(this.waiter);
     this.waitDone?.();
+    if (this.flow !== "idle") this.flow = "idle";
   }
 
-  wait(seconds) {
+  wait(seconds, from = 0) {
     return new Promise((resolve) => {
-      const until = Date.now() + seconds * 1000;
+      const until = Date.now() + Math.max(0, seconds - from) * 1000;
       this.waitDone = () => {
         clearInterval(this.waiter);
         this.waitDone = null;
@@ -337,36 +490,48 @@ export default class extends Controller {
       };
       const update = () => {
         this.remaining = secondsLeft(until);
+        if (this.state?.cursor)
+          this.state.cursor.at = Math.max(
+            0,
+            seconds - (until - Date.now()) / 1000,
+          );
+        this.saveSoon();
         this.renderStatus();
         if (this.remaining <= 0) this.waitDone?.();
       };
+      this.setFlow("waiting");
       this.waiter = setInterval(update, 250);
       update();
     });
   }
 
-  async runFrom(index) {
+  async runFrom(index, from = 0) {
     const run = {};
     this.run = run;
     const steps = this.steps();
     for (let i = index; i < steps.length; i += 1) {
       if (this.run !== run) return;
       const step = steps[i];
-      this.state.step = i;
+      const offset = i === index ? from : 0;
+      this.state.cursor = {
+        mark: stepMark(step),
+        clip: step.clip ?? null,
+        at: offset,
+      };
       this.save();
       const spoken = this.speaking;
       this.current = step;
+      this.remaining = null;
       this.speaking = this.itemSpoken(step);
-      this.clipFailed = false;
       this.follow(step);
       if (spoken !== this.speaking && step.group === this.state.view)
-        this.renderGroup();
+        this.paintSpeaking();
       this.renderStatus();
       if (step.kind === "clip") {
         this.preload(nextClipAfter(steps, i));
-        await this.playClip(step.clip);
+        if ((await this.examClip(step.clip, offset)) === "halted") return;
       } else if (step.kind === "pause" || step.kind === "answer") {
-        await this.wait(step.seconds);
+        await this.wait(step.seconds, offset);
       } else if (step.kind === "lock") {
         if (!this.state.locked.includes(step.group))
           this.state.locked.push(step.group);
@@ -374,7 +539,10 @@ export default class extends Controller {
         this.renderGroup();
       }
     }
-    if (this.run === run) this.finish();
+    if (this.run === run) {
+      this.flow = "idle";
+      this.finish();
+    }
   }
 
   itemSpoken(step) {
@@ -422,7 +590,7 @@ export default class extends Controller {
     this.refreshPlayButtons();
     for (const name of this.groups[index].group.clips || []) {
       if (this.run !== run) break;
-      await this.playClip(name, { practice: true });
+      await this.playClip(name);
     }
     if (this.run === run) {
       this.run = null;
@@ -437,7 +605,7 @@ export default class extends Controller {
     this.run = run;
     for (const name of this.bundle.parts[partIndex].intro?.clips || []) {
       if (this.run !== run) break;
-      await this.playClip(name, { practice: true });
+      await this.playClip(name);
     }
     if (this.run === run) this.run = null;
   }
@@ -450,7 +618,11 @@ export default class extends Controller {
 
   refreshPlayButtons() {
     if (this.state?.finished) this.renderReviewButtons();
-    else this.renderGroup();
+    else
+      for (const button of this.groupNode?.querySelectorAll(
+        "[data-exam-play]",
+      ) || [])
+        button.replaceWith(this.playButton(Number(button.dataset.examPlay)));
   }
 
   canView(index) {
@@ -473,28 +645,28 @@ export default class extends Controller {
   }
 
   choose(n, letter) {
-    const index = this.groups.findIndex((entry) => entry.numbers.includes(n));
+    const index = this.groupIndexOf(n);
     if (this.groupLocked(index) || this.state.revealed.includes(n)) return;
+    if (this.state.answers[String(n)] === letter) return;
     this.state.answers[String(n)] = letter;
     this.save();
-    this.renderGroup();
-    this.renderStatus();
+    this.paintAnswer(n);
   }
 
   reveal(n) {
     if (!this.state.revealed.includes(n)) this.state.revealed.push(n);
     this.save();
-    this.renderGroup();
+    this.paintItem(n);
   }
 
   askFinish() {
-    this.confirming = true;
-    this.renderStatus();
+    this.state.confirming = true;
+    this.paintStatus();
   }
 
   keepGoing() {
-    this.confirming = false;
-    this.renderStatus();
+    this.state.confirming = false;
+    this.paintStatus();
   }
 
   finish() {
@@ -502,6 +674,7 @@ export default class extends Controller {
     this.halt();
     clearInterval(this.ticker);
     this.releaseWakeLock();
+    this.state.confirming = false;
     this.state.finished = true;
     writeStore(attemptKey(this.slugValue), null);
 
@@ -521,6 +694,18 @@ export default class extends Controller {
     });
     if (!this.recordValue && this.saveValue)
       keepPending(this.slugValue, this.state.answers);
+    this.currentResult = null;
+    if (this.recordValue && this.accountValue) {
+      const at = Date.now();
+      this.currentResult = `${this.slugValue}:${at}`;
+      queueResult({
+        id: this.currentResult,
+        owner: this.accountValue,
+        slug: this.slugValue,
+        answers: this.state.answers,
+        at,
+      });
+    }
 
     this.toggle(this.stageTarget, false);
     this.stageTarget.replaceChildren();
@@ -528,35 +713,83 @@ export default class extends Controller {
     this.renderResult();
     this.renderHistory();
     this.resultTarget.scrollIntoView({ block: "start" });
-    this.submit();
+    this.sendQueued();
   }
 
-  async post(answers) {
-    const response = await fetch(this.recordValue, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        Accept: "application/json",
-        "X-CSRF-Token": csrfToken(),
-      },
-      body: JSON.stringify({ answers }),
-      credentials: "same-origin",
-    });
-    if (!response.ok) throw new Error(String(response.status));
-    return response.json();
-  }
-
-  async submit() {
-    if (!this.recordValue) return;
-    try {
-      const payload = await this.post(this.state.answers);
-      this.recordNote(
-        this.t("saved", { best: payload.best, total: payload.total }),
-        false,
+  async sendQueued() {
+    if (!this.recordValue || !this.accountValue) return;
+    const options = {
+      account: this.accountValue,
+      exams: this.indexValue,
+      onResult: (entry, result) => this.resultArrived(entry, result),
+    };
+    if (
+      this.currentResult &&
+      !["saved", "rejected"].includes(this.recordNode?.dataset.examRecord)
+    )
+      this.recordState("sending");
+    let summary = await drainOutbox(options);
+    const pending = (list) =>
+      list?.some((entry) => entry.id === this.currentResult);
+    const tried = (summary) =>
+      [...summary.saved, ...summary.rejected, ...summary.failed].some(
+        (row) => row.entry.id === this.currentResult,
       );
-    } catch {
-      this.recordNote(this.t("save_failed"), true);
-    }
+    if (summary && pending(summary.waiting) && !tried(summary))
+      summary = await drainOutbox(options);
+    if (!summary) return;
+    if (pending(summary.waiting)) this.recordState("failed");
+    this.noteOutbox(summary);
+  }
+
+  resultArrived(entry, result) {
+    if (entry.id === this.currentResult)
+      this.recordState(result.outcome, result.payload);
+  }
+
+  noteOutbox(summary) {
+    if (!this.hasHandoverTarget) return;
+    const others = (rows) =>
+      rows.filter((row) => (row.entry || row).id !== this.currentResult);
+    const rejected = others(summary.rejected);
+    const waiting = others(summary.waiting);
+    const earlier = others(summary.saved).find(
+      (row) => row.entry.slug === this.slugValue,
+    );
+    if (rejected.length) this.handoverNote(this.t("save_rejected"), "amber");
+    else if (waiting.length)
+      this.handoverNote(this.t("outbox_waiting"), "amber", true);
+    else if (earlier)
+      this.handoverNote(
+        this.t("saved_later", {
+          best: earlier.payload.best,
+          total: earlier.payload.total,
+        }),
+        "emerald",
+      );
+  }
+
+  handoverNote(text, tone, retry = false) {
+    const node = this.handoverTarget;
+    node.className =
+      tone === "emerald"
+        ? "rounded-xl border border-emerald-500/50 px-4 py-3 text-sm text-emerald-800 dark:text-emerald-300"
+        : "flex flex-wrap items-center gap-2 rounded-xl border border-amber-400 px-4 py-3 text-sm";
+    node.replaceChildren(
+      h("span", { class: "min-w-0 flex-1", text }),
+      retry
+        ? h("button", {
+            type: "button",
+            class:
+              "min-h-11 rounded-lg border border-border px-3 text-sm font-medium hover:bg-muted md:min-h-9",
+            "data-exam-outbox-retry": "",
+            text: this.t("save_retry"),
+            onclick: () => this.sendQueued(),
+          })
+        : null,
+    );
+    node.dataset.examNote = tone;
+    node.hidden = false;
   }
 
   async handOver() {
@@ -564,30 +797,54 @@ export default class extends Controller {
     const answers = takePending(this.slugValue);
     if (!answers) return;
 
-    const node = this.handoverTarget;
-    try {
-      const payload = await this.post(answers);
-      node.textContent = this.t("door_saved", {
-        score: payload.score,
-        best: payload.best,
-        total: payload.total,
-      });
-      node.className =
-        "rounded-xl border border-emerald-500/50 px-4 py-3 text-sm text-emerald-800 dark:text-emerald-300";
-    } catch {
+    const result = await postResult(this.recordValue, answers);
+    if (result.outcome === "saved")
+      this.handoverNote(
+        this.t("door_saved", {
+          score: result.payload.score,
+          best: result.payload.best,
+          total: result.payload.total,
+        }),
+        "emerald",
+      );
+    else if (result.outcome === "rejected")
+      this.handoverNote(this.t("save_rejected"), "amber");
+    else {
       keepPending(this.slugValue, answers);
-      node.textContent = this.t("door_save_failed");
-      node.className = "rounded-xl border border-amber-400 px-4 py-3 text-sm";
+      this.handoverNote(this.t("door_save_failed"), "amber");
     }
-    node.hidden = false;
   }
 
-  recordNote(text, failed) {
-    if (!this.recordNode) return;
-    this.recordNode.textContent = text;
-    this.recordNode.className = failed
-      ? "text-sm text-amber-700 dark:text-amber-400"
-      : "text-sm text-emerald-700 dark:text-emerald-400";
+  recordState(state, payload) {
+    const node = this.recordNode;
+    if (!node || !node.isConnected) return;
+    node.dataset.examRecord = state;
+    if (state === "sending") return;
+    if (state === "saved") {
+      node.className = "text-sm text-emerald-700 dark:text-emerald-400";
+      node.replaceChildren(
+        this.t("saved", { best: payload.best, total: payload.total }),
+      );
+      return;
+    }
+    node.className =
+      "flex flex-wrap items-center gap-2 text-sm text-amber-700 dark:text-amber-400";
+    node.replaceChildren(
+      h("span", {
+        class: "min-w-0 flex-1",
+        text: this.t(state === "rejected" ? "save_rejected" : "save_failed"),
+      }),
+      state === "rejected"
+        ? null
+        : h("button", {
+            type: "button",
+            class:
+              "min-h-11 rounded-lg border border-border px-3 text-sm font-medium text-foreground hover:bg-muted md:min-h-9",
+            "data-exam-save-retry": "",
+            text: this.t("save_retry"),
+            onclick: () => this.sendQueued(),
+          }),
+    );
   }
 
   again() {
@@ -599,18 +856,22 @@ export default class extends Controller {
     this.setupTarget.scrollIntoView({ block: "start" });
   }
 
-  openZoom(sources) {
+  openZoom(paths) {
     this.zoomFrameTarget.replaceChildren(
-      ...sources.map((src) =>
-        h("img", { src, alt: "", class: "block h-auto max-w-full" }),
+      ...paths.map((path) =>
+        this.picture(path, { cls: "block h-auto max-w-full" }),
       ),
     );
     this.zoomTarget.showModal();
   }
 
   toggleZoom() {
-    for (const image of this.zoomFrameTarget.querySelectorAll("img"))
-      for (const name of ZOOMED) image.classList.toggle(name);
+    for (const image of this.zoomFrameTarget.querySelectorAll("img")) {
+      const zoomed = image.classList.toggle("max-w-none");
+      if (image.dataset.fit)
+        image.style.width = zoomed ? "200%" : image.dataset.fit;
+      else image.classList.toggle(ZOOMED[0], zoomed);
+    }
   }
 
   closeZoom() {
@@ -618,6 +879,7 @@ export default class extends Controller {
   }
 
   renderStage() {
+    this.statusParts = null;
     this.statusNode = h("div");
     this.chipNode = h("div");
     this.groupNode = h("section");
@@ -639,12 +901,25 @@ export default class extends Controller {
 
   statusText() {
     if (!this.examListening() || !this.current) return null;
-    if (this.clipFailed) return this.t("audio_error");
+    if (this.flow === "failed") return this.t("audio_failed");
+    if (this.flow === "interrupted") return this.t("audio_paused");
     const step = this.current;
     const seconds = this.remaining ?? step.seconds;
     if (step.kind === "pause") return this.t("pause", { seconds });
     if (step.kind === "answer") return this.t("answer_window", { seconds });
     if (step.kind === "lock") return this.t("locked");
+    const label = this.clipLabel(step);
+    if (
+      this.flow === "loading" &&
+      Date.now() - (this.flowSince || 0) >= LOADING_NOTICE_MS
+    )
+      return `${label} · ${this.t("audio_loading")}`;
+    const tail = this.answerTail(step);
+    if (tail !== null) return this.t("answer_window", { seconds: tail });
+    return label;
+  }
+
+  clipLabel(step) {
     if (step.phase === "opening") return this.t("opening");
     if (step.phase === "closing") return this.t("closing");
     if (step.phase === "intro")
@@ -659,6 +934,31 @@ export default class extends Controller {
       : label;
   }
 
+  answerTail(step) {
+    if (!step.answerTail || this.flow !== "playing") return null;
+    const left = this.player.duration - this.player.currentTime;
+    if (!Number.isFinite(left) || left > step.answerTail) return null;
+    return Math.max(0, Math.ceil(left));
+  }
+
+  refreshStatus() {
+    if (this.statusText() !== this.statusShown) this.paintStatus();
+  }
+
+  flowControl() {
+    if (!this.examListening() || this.state.finished) return null;
+    const failed = this.flow === "failed";
+    if (!failed && this.flow !== "interrupted") return null;
+    return h("button", {
+      type: "button",
+      class:
+        "min-h-11 rounded-lg bg-primary px-4 text-sm font-semibold text-primary-foreground hover:opacity-90 md:min-h-9",
+      [failed ? "data-exam-retry" : "data-exam-continue"]: "",
+      text: this.t(failed ? "audio_retry" : "audio_continue"),
+      onclick: () => (failed ? this.retryClip() : this.continueClip()),
+    });
+  }
+
   questionsLabel(numbers) {
     if (numbers.length === 1) return this.t("question", { n: numbers[0] });
     return this.t("questions_range", {
@@ -669,84 +969,136 @@ export default class extends Controller {
 
   renderStatus() {
     if (!this.statusNode || !this.state || this.state.finished) return;
+    if (!this.statusParts) this.buildStatus();
+    this.paintStatus();
+  }
+
+  buildStatus() {
     const badge = h("span", {
       class:
         "rounded-full border border-border px-2 py-0.5 text-xs font-medium",
-      text: this.modeLabel(this.state),
     });
     const answered = h("span", {
       class: "text-xs tabular-nums text-muted-foreground",
-      text: this.t("answered", {
-        count: this.answeredCount(),
-        total: this.bundle.count,
-      }),
     });
-    const parts = [badge, answered];
-    if (this.state.deadline) {
-      const left = secondsLeft(this.state.deadline);
-      parts.push(
-        h("span", {
-          class: `ml-auto text-lg font-bold tabular-nums ${left <= 60 ? "text-red-600" : ""}`,
-          role: "timer",
-          text: clock(left),
-        }),
-      );
-    }
-    const status = this.statusText();
+    const timer = this.state.deadline
+      ? h("span", { role: "timer", "data-exam-clock": "" })
+      : null;
     const finishButton = h("button", {
       type: "button",
-      class: `${this.state.deadline ? "" : "ml-auto "}min-h-11 rounded-lg border border-border px-3 text-sm font-medium hover:bg-muted md:min-h-9`,
+      class: `${timer ? "" : "ml-auto "}min-h-11 rounded-lg border border-border px-3 text-sm font-medium hover:bg-muted md:min-h-9`,
       "data-exam-hand-in": "",
       text: this.t("finish"),
       onclick: () => this.askFinish(),
     });
-    const row = h(
+    const live = h("div");
+    const confirmText = h("span", { class: "min-w-0 flex-1" });
+    const confirm = h(
       "div",
-      { class: "flex flex-wrap items-center gap-2" },
-      parts,
-      finishButton,
+      {
+        class:
+          "flex flex-wrap items-center gap-2 rounded-lg border border-amber-400 bg-amber-500/10 px-3 py-2 text-sm",
+        hidden: true,
+      },
+      confirmText,
+      h("button", {
+        type: "button",
+        class:
+          "min-h-11 rounded-lg bg-primary px-3 text-sm font-semibold text-primary-foreground hover:opacity-90 md:min-h-9",
+        "data-exam-finish": "",
+        text: this.t("finish_yes"),
+        onclick: () => this.finish(),
+      }),
+      h("button", {
+        type: "button",
+        class:
+          "min-h-11 rounded-lg border border-border px-3 text-sm font-medium hover:bg-muted md:min-h-9",
+        "data-exam-keep-going": "",
+        text: this.t("finish_no"),
+        onclick: () => this.keepGoing(),
+      }),
     );
-    const live = status
-      ? h("p", {
-          class: "text-sm font-medium",
-          "aria-live": "polite",
-          "data-exam-status": this.current?.kind || "",
-          text: status,
-        })
-      : null;
-    const confirm = this.confirming
-      ? h(
-          "div",
-          {
-            class:
-              "flex flex-wrap items-center gap-2 rounded-lg border border-amber-400 bg-amber-500/10 px-3 py-2 text-sm",
-          },
-          h("span", {
-            class: "min-w-0 flex-1",
-            text: this.t("finish_confirm", {
-              count: this.bundle.count - this.answeredCount(),
-            }),
-          }),
-          h("button", {
-            type: "button",
-            class:
-              "min-h-11 rounded-lg bg-primary px-3 text-sm font-semibold text-primary-foreground hover:opacity-90 md:min-h-9",
-            "data-exam-finish": "",
-            text: this.t("finish_yes"),
-            onclick: () => this.finish(),
-          }),
-          h("button", {
-            type: "button",
-            class:
-              "min-h-11 rounded-lg border border-border px-3 text-sm font-medium hover:bg-muted md:min-h-9",
-            text: this.t("finish_no"),
-            onclick: () => this.keepGoing(),
-          }),
-        )
-      : null;
+    this.statusParts = { badge, answered, timer, live, confirm, confirmText };
     this.statusNode.className =
       "sticky top-14 z-20 -mx-4 space-y-2 border-b border-border bg-background/95 px-4 py-2 backdrop-blur md:top-[6.1rem]";
-    this.statusNode.replaceChildren(...[row, live, confirm].filter(Boolean));
+    this.statusNode.replaceChildren(
+      h(
+        "div",
+        { class: "flex flex-wrap items-center gap-2" },
+        badge,
+        answered,
+        timer,
+        finishButton,
+      ),
+      live,
+      confirm,
+    );
+  }
+
+  paintStatus() {
+    const parts = this.statusParts;
+    if (!parts || !this.state || this.state.finished) return;
+    parts.badge.textContent = this.modeLabel(this.state);
+    parts.answered.textContent = this.t("answered", {
+      count: this.answeredCount(),
+      total: this.bundle.count,
+    });
+    this.paintClock();
+    this.paintLive();
+    parts.confirm.hidden = !this.state.confirming;
+    parts.confirmText.textContent = this.t("finish_confirm", {
+      count: this.bundle.count - this.answeredCount(),
+    });
+  }
+
+  paintClock() {
+    const timer = this.statusParts?.timer;
+    if (!timer || !this.state?.deadline) return;
+    const left = secondsLeft(this.state.deadline);
+    const text = clock(left);
+    if (timer.textContent !== text) timer.textContent = text;
+    timer.className = `ml-auto text-lg font-bold tabular-nums ${left <= 60 ? "text-red-600" : ""}`;
+  }
+
+  paintLive() {
+    const parts = this.statusParts;
+    const status = this.statusText();
+    this.statusShown = status;
+    this.statusNode.dataset.examFlow = this.examListening() ? this.flow : "";
+    const trouble = this.flow === "failed" || this.flow === "interrupted";
+    const shape = status
+      ? `${trouble && this.examListening() ? this.flow : "plain"}`
+      : "none";
+    if (shape !== parts.liveShape) {
+      parts.liveShape = shape;
+      const control = this.flowControl();
+      parts.message = status
+        ? h("p", {
+            class: `text-sm font-medium ${control ? "min-w-0 flex-1" : ""}`,
+            "aria-live": trouble ? "assertive" : "polite",
+          })
+        : null;
+      parts.live.replaceChildren(
+        ...(control
+          ? [
+              h(
+                "div",
+                {
+                  class: `flex flex-wrap items-center gap-2 rounded-lg border px-3 py-2 ${this.flow === "failed" ? "border-amber-400 bg-amber-500/10" : "border-primary/40 bg-primary/10"}`,
+                  role: this.flow === "failed" ? "alert" : null,
+                },
+                parts.message,
+                control,
+              ),
+            ]
+          : [parts.message].filter(Boolean)),
+      );
+    }
+    if (parts.message) {
+      parts.message.dataset.examStatus = this.current?.kind || "";
+      if (parts.message.textContent !== status)
+        parts.message.textContent = status;
+    }
   }
 
   renderChip() {
@@ -785,25 +1137,141 @@ export default class extends Controller {
     );
   }
 
-  pictures(piece) {
+  paths(piece) {
     const paths = piece?.images?.length ? piece.images : [piece?.image];
-    return paths.filter(Boolean).map((path) => this.imageUrl(path));
+    return paths.filter(Boolean);
   }
 
-  zoomButton(piece, label) {
+  size(path) {
+    const size = this.bundle.image_sizes?.[path];
+    return Array.isArray(size) && size[0] > 0 && size[1] > 0 ? size : null;
+  }
+
+  frameWidth(paths, scale = 1) {
+    const sizes = paths.map((path) => this.size(path));
+    if (!sizes.length || sizes.some((size) => !size)) return null;
+    return `width: min(100%, ${Math.round(Math.max(...sizes.map((size) => size[0])) * scale) + 2}px)`;
+  }
+
+  picture(path, { cls, lazy = false, scale = 1 }) {
+    const size = this.size(path);
+    const fit = size ? `min(100%, ${Math.round(size[0] * scale)}px)` : null;
+    return h("img", {
+      src: this.imageUrl(path),
+      alt: "",
+      class: cls,
+      decoding: "async",
+      loading: lazy ? "lazy" : null,
+      "data-fit": fit,
+      style: size
+        ? `width: ${fit}; aspect-ratio: ${size[0]} / ${size[1]}`
+        : null,
+    });
+  }
+
+  shownPictures(piece) {
+    return piece && !piece.text ? this.paths(piece) : [];
+  }
+
+  warm(index) {
+    const entry = this.groups?.[index];
+    if (!entry) return;
+    const group = entry.group;
+    const pieces = [
+      group.context,
+      ...group.items.flatMap((item) => [item.stem, ...item.options]),
+    ];
+    const first = this.groups.findIndex(
+      (candidate) => candidate.partIndex === entry.partIndex,
+    );
+    const paths = pieces.flatMap((piece) => this.shownPictures(piece));
+    if (first === index) paths.push(...this.paths(entry.part.intro));
+    for (const path of paths) {
+      const url = this.imageUrl(path);
+      if (this.warmed.has(url)) continue;
+      this.warmed.add(url);
+      const image = new Image();
+      image.decoding = "async";
+      image.src = url;
+    }
+  }
+
+  zoomButton(piece, label, extra = "") {
     return h("button", {
       type: "button",
-      class:
-        "min-h-11 shrink-0 rounded-md px-2 text-xs font-medium text-primary underline underline-offset-2 md:min-h-8",
+      class: `min-h-11 shrink-0 rounded-md px-2 text-xs font-medium text-primary underline underline-offset-2 md:min-h-8 ${extra}`,
       text: label,
       onclick: (event) => {
         event.stopPropagation();
-        this.openZoom(this.pictures(piece));
+        this.openZoom(this.paths(piece));
       },
     });
   }
 
-  content(piece, { large = false, inert = false } = {}) {
+  lines(text, emphasis) {
+    const characters = Array.from(String(text));
+    const bold = characters.map(() => false);
+    const underline = characters.map(() => false);
+    for (const span of Array.isArray(emphasis) ? emphasis : []) {
+      const [start, length, kind] = span;
+      for (let i = Number(start); i < Number(start) + Number(length); i += 1) {
+        if (i < 0 || i >= characters.length) continue;
+        if (kind !== "underline") bold[i] = true;
+        if (kind !== "bold") underline[i] = true;
+      }
+    }
+    const rows = [[]];
+    characters.forEach((character, index) => {
+      if (character === "\n") rows.push([]);
+      else
+        rows[rows.length - 1].push({
+          character,
+          look: `${bold[index] ? "b" : ""}${underline[index] ? "u" : ""}`,
+        });
+    });
+    return rows
+      .filter((row) => row.some(({ character }) => character.trim()))
+      .map((row) => {
+        const runs = [];
+        for (const { character, look } of row) {
+          const last = runs[runs.length - 1];
+          if (last && last.look === look) last.text += character;
+          else runs.push({ text: character, look });
+        }
+        return h(
+          "p",
+          {},
+          runs.map((run) => this.emphasized(run.text, run.look)),
+        );
+      });
+  }
+
+  emphasized(text, look) {
+    if (!look) return document.createTextNode(text);
+    const underlined = look.includes("u")
+      ? h("u", {
+          class: "underline decoration-1 underline-offset-4",
+          "data-exam-emphasis": look.includes("b") ? null : "underline",
+          text,
+        })
+      : null;
+    if (!look.includes("b")) return underlined;
+    return h(
+      "strong",
+      {
+        class:
+          "font-bold [.font-kai_&]:[-webkit-text-stroke:0.035em_currentColor]",
+        "data-exam-emphasis": look.includes("u") ? "bold underline" : "bold",
+      },
+      underlined || text,
+    );
+  }
+
+  content(
+    piece,
+    { large = false, inert = false, lazy = false, page = false } = {},
+  ) {
+    const scale = page ? PAGE_SCALE : 1;
     if (!piece) return null;
     const nodes = [];
     if (piece.text) {
@@ -814,53 +1282,44 @@ export default class extends Controller {
             class: `space-y-1 break-words ${large ? "text-lg leading-relaxed" : "text-base leading-relaxed"}`,
             lang: "zh-TW",
           },
-          String(piece.text)
-            .split("\n")
-            .filter((line) => line.trim())
-            .map((line) => h("p", { text: line })),
+          this.lines(piece.text, piece.emphasis),
         ),
       );
       if (piece.image && !inert)
         nodes.push(this.zoomButton(piece, this.t("original")));
     } else if (piece.image && inert) {
       nodes.push(
-        this.pictures(piece).map((src) =>
-          h("img", {
-            src,
-            alt: "",
-            class: "block h-auto max-w-full rounded-md bg-white",
-            decoding: "async",
+        this.paths(piece).map((path) =>
+          this.picture(path, {
+            cls: "block h-auto max-w-full rounded-md bg-white",
+            lazy,
           }),
         ),
       );
     } else if (piece.image) {
-      const sources = this.pictures(piece);
+      const paths = this.paths(piece);
       nodes.push(
         h(
           "button",
           {
             type: "button",
             class:
-              "block max-w-full space-y-1 overflow-hidden rounded-md border border-border bg-white",
+              "block min-h-11 max-w-full space-y-1 rounded-md border border-border bg-white",
+            style: this.frameWidth(paths, scale),
             "aria-label": this.t("zoom"),
             onclick: (event) => {
               event.stopPropagation();
-              this.openZoom(sources);
+              this.openZoom(paths);
             },
           },
-          sources.map((src) =>
-            h("img", {
-              src,
-              alt: "",
-              class: "block h-auto max-w-full",
-              decoding: "async",
-            }),
+          paths.map((path) =>
+            this.picture(path, { cls: "block h-auto max-w-full", lazy, scale }),
           ),
         ),
       );
     }
     return nodes.length
-      ? h("div", { class: "min-w-0 space-y-1" }, nodes)
+      ? h("div", { class: "w-full min-w-0 space-y-1" }, nodes)
       : null;
   }
 
@@ -889,34 +1348,71 @@ export default class extends Controller {
     return item.options.every((option) => !option.text && !option.image);
   }
 
-  optionNodes(item, { review = false } = {}) {
+  optionContext(item, review) {
     const n = item.n;
-    const chosen = this.state.answers[String(n)] ?? null;
-    const expected = this.bundle.key?.[String(n)] ?? null;
+    const index = this.groupIndexOf(n);
     const shown = review || this.state.revealed.includes(n);
-    const index = this.groups.findIndex((entry) => entry.numbers.includes(n));
-    const frozen = review || shown || this.groupLocked(index);
-    const bare =
-      this.optionsBare(item) ||
-      Boolean(this.groups[index].group.options_shared);
+    return {
+      n,
+      review,
+      shown,
+      chosen: this.state.answers[String(n)] ?? null,
+      expected: this.bundle.key?.[String(n)] ?? null,
+      frozen: review || shown || this.groupLocked(index),
+      bare:
+        this.optionsBare(item) ||
+        Boolean(this.groups[index].group.options_shared),
+    };
+  }
+
+  optionLook(context, option) {
+    const selected = context.chosen === option.k;
+    const right = context.shown && option.k === context.expected;
+    const wrong = context.shown && selected && option.k !== context.expected;
+    const pictured = !context.bare && !option.text && Boolean(option.image);
+    const tone = right
+      ? "border-emerald-500 bg-emerald-500/10"
+      : wrong
+        ? "border-red-500 bg-red-500/10"
+        : selected
+          ? "border-primary bg-primary/10"
+          : "border-border bg-card hover:bg-muted";
+    const cursor = context.frozen ? "cursor-default" : "cursor-pointer";
+    return {
+      selected,
+      right,
+      wrong,
+      pictured,
+      button: pictured
+        ? `flex w-full min-w-0 flex-col items-stretch gap-1 rounded-lg border p-1.5 text-left ${tone} ${cursor}`
+        : `flex min-h-11 min-w-0 items-center gap-2 rounded-lg border px-2 py-1.5 text-left ${context.bare ? "" : "flex-1"} ${tone} ${cursor}`,
+      letter: `inline-flex size-8 shrink-0 items-center justify-center rounded-full border text-sm font-semibold ${selected ? "border-primary bg-primary text-primary-foreground" : "border-border"}`,
+    };
+  }
+
+  groupIndexOf(n) {
+    return this.groups.findIndex((entry) => entry.numbers.includes(n));
+  }
+
+  itemOf(n) {
+    return this.groups[this.groupIndexOf(n)]?.group.items.find(
+      (item) => item.n === n,
+    );
+  }
+
+  optionNodes(item, { review = false } = {}) {
+    const context = this.optionContext(item, review);
+    const n = item.n;
 
     const nodes = item.options.map((option) => {
-      const selected = chosen === option.k;
-      const right = shown && option.k === expected;
-      const wrong = shown && selected && option.k !== expected;
-      const tone = right
-        ? "border-emerald-500 bg-emerald-500/10"
-        : wrong
-          ? "border-red-500 bg-red-500/10"
-          : selected
-            ? "border-primary bg-primary/10"
-            : "border-border bg-card hover:bg-muted";
+      const look = this.optionLook(context, option);
       const letter = h("span", {
-        class: `inline-flex size-8 shrink-0 items-center justify-center rounded-full border text-sm font-semibold ${selected ? "border-primary bg-primary text-primary-foreground" : "border-border"}`,
+        class: look.letter,
+        "data-exam-letter": "",
         text: option.k,
       });
       const marks = [];
-      if (right)
+      if (look.right)
         marks.push(
           h("span", {
             class:
@@ -924,7 +1420,7 @@ export default class extends Controller {
             text: this.t("correct_answer"),
           }),
         );
-      if (wrong || (review && selected && !right))
+      if (look.wrong || (review && look.selected && !look.right))
         marks.push(
           h("span", {
             class:
@@ -932,42 +1428,90 @@ export default class extends Controller {
             text: this.t("your_answer"),
           }),
         );
+      const body = context.bare
+        ? null
+        : this.content(option, { inert: true, lazy: review });
       const choice = h(
         "button",
         {
           type: "button",
           role: "radio",
-          "aria-checked": String(selected),
+          "aria-checked": String(look.selected),
           "data-exam-option": `${n}${option.k}`,
-          disabled: frozen,
-          class: `flex min-h-11 min-w-0 items-center gap-2 rounded-lg border px-2 py-1.5 text-left ${bare ? "" : "flex-1"} ${tone} ${frozen ? "cursor-default" : "cursor-pointer"}`,
+          disabled: context.frozen,
+          class: look.button,
           onclick: () => this.choose(n, option.k),
         },
-        letter,
-        bare ? null : this.content(option, { inert: true }),
-        marks,
+        look.pictured
+          ? [
+              h(
+                "span",
+                { class: "flex min-h-11 items-center gap-2 pr-16" },
+                letter,
+                marks,
+              ),
+              body,
+            ]
+          : [letter, body, marks],
       );
-      if (bare || !option.image) return choice;
+      if (context.bare || !option.image) return choice;
+      if (look.pictured)
+        return h(
+          "div",
+          { class: "relative" },
+          choice,
+          this.zoomButton(option, this.t("zoom"), "absolute right-1 top-1.5"),
+        );
       return h(
         "div",
         { class: "flex items-center gap-1" },
         choice,
-        this.zoomButton(
-          option,
-          option.text ? this.t("original") : this.t("zoom"),
-        ),
+        this.zoomButton(option, this.t("original")),
       );
     });
 
     return h(
       "div",
       {
-        class: bare ? "flex flex-wrap gap-2" : "grid gap-2",
+        class: context.bare ? "flex flex-wrap gap-2" : "grid gap-2",
         role: "radiogroup",
         "aria-label": this.t("question", { n }),
       },
       nodes,
     );
+  }
+
+  paintAnswer(n) {
+    const item = this.itemOf(n);
+    if (item && this.groupNode) {
+      const context = this.optionContext(item, false);
+      for (const option of item.options) {
+        const button = this.groupNode.querySelector(
+          `[data-exam-option="${n}${option.k}"]`,
+        );
+        if (!button) continue;
+        const look = this.optionLook(context, option);
+        button.setAttribute("aria-checked", String(look.selected));
+        button.className = look.button;
+        const letter = button.querySelector("[data-exam-letter]");
+        if (letter) letter.className = look.letter;
+      }
+    }
+    this.paintCell(n);
+    this.paintStatus();
+  }
+
+  paintItem(n) {
+    const item = this.itemOf(n);
+    const node = this.groupNode?.querySelector(`#exam-q${n}`);
+    if (item && node) node.replaceWith(this.itemNode(item));
+    this.paintCell(n);
+  }
+
+  paintSpeaking() {
+    if (!this.groupNode) return;
+    for (const node of this.groupNode.querySelectorAll("[data-exam-item]"))
+      node.className = this.itemClass(Number(node.dataset.examItem), false);
   }
 
   itemNode(item, { review = false } = {}) {
@@ -977,7 +1521,7 @@ export default class extends Controller {
         class: "text-xs font-semibold tabular-nums text-muted-foreground",
         text: this.t("question", { n }),
       }),
-      this.content(item.stem, { large: true }),
+      this.content(item.stem, { large: true, lazy: review }),
       this.optionNodes(item, { review }),
     ];
     if (review) {
@@ -1014,18 +1558,28 @@ export default class extends Controller {
     return h(
       "div",
       {
-        class: `space-y-3 rounded-xl border bg-card p-3 sm:p-4 ${!review && this.examListening() && this.speaking === n ? "border-primary ring-2 ring-primary/40" : "border-border"}`,
+        class: this.itemClass(n, review),
         id: `exam-q${n}`,
+        "data-exam-item": String(n),
       },
       children,
     );
   }
 
+  itemClass(n, review) {
+    const speaking = !review && this.examListening() && this.speaking === n;
+    return `space-y-3 rounded-xl border bg-card p-3 sm:p-4 ${speaking ? "border-primary ring-2 ring-primary/40" : "border-border"}`;
+  }
+
   introContent(intro) {
     const language = this.bundle.edition || "en";
-    if (language === "ja" && intro.image)
-      return this.content({ image: intro.image, images: intro.images });
-    if (!intro.text) return this.content(intro);
+    const picture = intro.image
+      ? this.content(
+          { image: intro.image, images: intro.images },
+          { page: true },
+        )
+      : null;
+    if (!intro.text) return picture;
 
     const runs = String(intro.text)
       .split("\n")
@@ -1047,15 +1601,18 @@ export default class extends Controller {
     return h(
       "div",
       { class: "min-w-0 space-y-1" },
+      picture,
       h(
         "div",
         {
-          class: "space-y-1 break-words text-base leading-relaxed",
+          class: picture
+            ? "sr-only"
+            : "space-y-1 break-words text-base leading-relaxed",
           lang: language,
+          "data-exam-intro-text": "",
         },
         runs,
       ),
-      intro.image ? this.zoomButton(intro, this.t("original")) : null,
     );
   }
 
@@ -1096,21 +1653,34 @@ export default class extends Controller {
       h(
         "details",
         {
-          class: "rounded-lg border border-border px-3 py-2",
-          open: this.examListening() && this.current?.phase === "intro",
+          class: "rounded-lg border border-border px-3",
+          "data-exam-intro": String(entry.partIndex),
+          open: this.introShown(entry.partIndex),
+          ontoggle: (event) =>
+            this.introOpen.set(entry.partIndex, event.target.open),
         },
         h("summary", {
-          class: "cursor-pointer text-sm font-medium",
+          class: "cursor-pointer py-3 text-sm font-medium md:py-2",
           text: this.t("instructions"),
         }),
         h(
           "div",
-          { class: "mt-2 space-y-2" },
+          { class: "space-y-2 pb-3" },
           this.introContent(part.intro),
           playIntro,
         ),
       ),
     );
+  }
+
+  introShown(partIndex) {
+    if (
+      this.examListening() &&
+      this.current?.phase === "intro" &&
+      this.current.part === partIndex
+    )
+      return true;
+    return this.introOpen.get(partIndex) ?? true;
   }
 
   playButton(index) {
@@ -1152,6 +1722,7 @@ export default class extends Controller {
     this.groupNode.replaceChildren(...children.flat(Infinity).filter(Boolean));
     this.renderChip();
     this.renderNav();
+    this.warm(index + 1);
   }
 
   renderNav() {
@@ -1183,38 +1754,56 @@ export default class extends Controller {
       : null;
 
     const cells = this.groups.flatMap((entry) =>
-      entry.numbers.map((n) => {
-        const answered = Boolean(this.state.answers[String(n)]);
-        const current = entry.index === index;
-        const revealed = this.state.revealed.includes(n);
-        const correct =
-          revealed &&
-          this.state.answers[String(n)] === this.bundle.key?.[String(n)];
-        const tone = revealed
-          ? correct
-            ? "border-emerald-500 bg-emerald-500/15"
-            : "border-red-500 bg-red-500/15"
-          : answered
-            ? "border-primary bg-primary text-primary-foreground"
-            : "border-border bg-card";
-        return h("button", {
+      entry.numbers.map((n) =>
+        h("button", {
           type: "button",
-          class: `h-9 min-w-0 rounded-md border text-xs font-medium tabular-nums ${tone} ${current ? "ring-2 ring-primary ring-offset-1 ring-offset-background" : ""} disabled:opacity-60`,
+          class: this.cellClass(entry, n),
           disabled: !free,
-          "aria-current": current ? "true" : null,
+          "aria-current": entry.index === index ? "true" : null,
+          "data-exam-cell": String(n),
           text: String(n),
           onclick: () => this.view(entry.index),
-        });
-      }),
+        }),
+      ),
     );
 
     this.navNode.className = "space-y-3";
     this.navNode.replaceChildren(
       ...[
         stepper,
-        h("div", { class: "grid grid-cols-10 gap-1" }, cells),
+        h(
+          "div",
+          {
+            class: "grid grid-cols-7 gap-1 sm:grid-cols-10",
+            "data-exam-nav": "",
+          },
+          cells,
+        ),
       ].filter(Boolean),
     );
+  }
+
+  cellClass(entry, n) {
+    const answered = Boolean(this.state.answers[String(n)]);
+    const current = entry.index === this.state.view;
+    const revealed = this.state.revealed.includes(n);
+    const correct =
+      revealed &&
+      this.state.answers[String(n)] === this.bundle.key?.[String(n)];
+    const tone = revealed
+      ? correct
+        ? "border-emerald-500 bg-emerald-500/15"
+        : "border-red-500 bg-red-500/15"
+      : answered
+        ? "border-primary bg-primary text-primary-foreground"
+        : "border-border bg-card";
+    return `h-11 min-w-0 rounded-md border text-sm font-medium tabular-nums md:h-9 md:text-xs ${tone} ${current ? "ring-2 ring-primary ring-offset-1 ring-offset-background" : ""} disabled:opacity-60`;
+  }
+
+  paintCell(n) {
+    const cell = this.navNode?.querySelector(`[data-exam-cell="${n}"]`);
+    const entry = this.groups[this.groupIndexOf(n)];
+    if (cell && entry) cell.className = this.cellClass(entry, n);
   }
 
   renderResult() {
@@ -1269,7 +1858,7 @@ export default class extends Controller {
         }),
       );
     }
-    this.recordNode = h("p", {
+    this.recordNode = h("div", {
       class: "text-sm text-muted-foreground",
       text: this.recordValue || this.saveValue ? "" : this.t("device_note"),
     });
@@ -1392,30 +1981,11 @@ export default class extends Controller {
       }
       if (this.listening)
         children.push(h("div", {}, this.playButton(entry.index)));
-      children.push(this.content(entry.group.context, { large: true }));
+      children.push(
+        this.content(entry.group.context, { large: true, lazy: true }),
+      );
       children.push(this.sharedOptions(entry.group));
-      if (this.listening && entry.group.transcript)
-        children.push(
-          h(
-            "details",
-            { class: "rounded-lg border border-border px-3 py-2" },
-            h("summary", {
-              class: "cursor-pointer text-sm font-medium",
-              text: this.t("transcript"),
-            }),
-            h(
-              "div",
-              {
-                class: "mt-2 space-y-1 text-base leading-relaxed",
-                lang: "zh-TW",
-              },
-              String(entry.group.transcript)
-                .split("\n")
-                .filter((line) => line.trim())
-                .map((line) => h("p", { text: line })),
-            ),
-          ),
-        );
+      if (this.listening) children.push(this.transcript(entry.group));
       children.push(
         entry.group.items.map((item) => this.itemNode(item, { review: true })),
       );
@@ -1426,6 +1996,36 @@ export default class extends Controller {
       );
     });
     this.reviewNode.replaceChildren(...blocks);
+  }
+
+  transcript(group) {
+    const picture = group.transcript
+      ? null
+      : this.content(
+          {
+            image: group.transcript_image || group.transcript_images?.[0],
+            images: group.transcript_images,
+          },
+          { lazy: true, page: true },
+        );
+    if (!group.transcript && !picture) return null;
+    return h(
+      "details",
+      { class: "rounded-lg border border-border px-3" },
+      h("summary", {
+        class: "cursor-pointer py-3 text-sm font-medium md:py-2",
+        text: this.t("transcript"),
+      }),
+      h(
+        "div",
+        {
+          class: "space-y-1 pb-3 text-base leading-relaxed",
+          lang: "zh-TW",
+          "data-exam-transcript": picture ? "picture" : "text",
+        },
+        picture || this.lines(group.transcript, group.transcript_emphasis),
+      ),
+    );
   }
 
   renderReviewButtons() {

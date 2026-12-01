@@ -1,0 +1,25 @@
+- content_for(:title) { t("changelog.admin.title") }
+
+.py-6.space-y-5
+  header.space-y-2
+    h1.text-2xl.font-bold.tracking-tight = t("changelog.admin.title")
+    = render "admin/nav"
+    p.max-w-prose.text-sm.text-muted-foreground = t("changelog.admin.lede")
+
+  = link_to t("changelog.admin.new"), new_admin_changelog_release_path, class: "inline-flex min-h-11 items-center rounded-lg bg-primary px-4 text-sm font-semibold text-primary-foreground hover:opacity-90 md:min-h-9"
+
+  - if @releases.empty?
+    p.rounded-xl.border.border-dashed.border-border.px-4.py-10.text-center.text-sm.text-muted-foreground = t("changelog.admin.empty")
+  - else
+    .divide-y.divide-border.rounded-xl.border.border-border
+      - @releases.each do |release|
+        = link_to edit_admin_changelog_release_path(release), class: "flex flex-wrap items-center justify-between gap-x-4 gap-y-2 p-3 hover:bg-muted/50" do
+          .min-w-0.space-y-0.5
+            .flex.flex-wrap.items-baseline.gap-x-2
+              span.text-sm.font-semibold.tabular-nums = release.version
+              span.text-xs.text-muted-foreground = l(release.released_on, format: :changelog)
+            .truncate.text-xs.text-muted-foreground = release.heading || changelog_plain(release.items.first.to_s)
+          .flex.flex-wrap.items-center.gap-2
+            = render "admin/changelog_releases/status", release:
+            span.text-xs.text-muted-foreground = t(release.announce ? "changelog.admin.popup_on" : "changelog.admin.popup_off")
+            = render "admin/changelog_releases/languages", release:

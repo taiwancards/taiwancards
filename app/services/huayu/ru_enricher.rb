@@ -23,6 +23,7 @@ module Huayu
           ru = texts[lexeme.text].to_s.strip
           next if ru.empty? || lexeme.meanings["ru"] == ru
           next if owned_by_a_page?(lexeme)
+          next if lexeme.page_gloss?("ru", ru)
 
           counts[lexeme.meanings["ru"].to_s.empty? ? :filled : :replaced] += 1
           lexeme.meanings = lexeme.meanings.merge("ru" => ru)
@@ -37,7 +38,7 @@ module Huayu
     private
 
     def owned_by_a_page?(lexeme)
-      Lexeme::DICTIONARY_KINDS.include?(lexeme.kind.to_sym) && @curated.owns?(lexeme.text, "ru")
+      lexeme.dictionary_kind? && !lexeme.page_side? && @curated.owns?(lexeme.text, "ru")
     end
   end
 end

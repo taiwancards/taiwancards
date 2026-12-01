@@ -1,0 +1,18 @@
+- notes = local_assigns.fetch(:notes)
+
+section.space-y-3
+  h2.text-sm.font-semibold.uppercase.tracking-wide.text-muted-foreground = t("course.usage")
+  ul.space-y-2
+    - notes.each do |note|
+      li.min-w-0.space-y-1.rounded-xl.border.border-amber-400.px-4.py-3.text-sm.leading-relaxed class="bg-amber-500/10"
+        - if !note.pair? || note.zh != note.street
+          p.break-words.text-lg.font-semibold lang="zh-TW" = note.zh
+        - if note.pair?
+          .flex.flex-wrap.items-baseline.gap-x-2.gap-y-1
+            span.break-words.text-lg.font-semibold lang="zh-TW" = note.street
+            span.text-xs.text-muted-foreground = t("course.on_the_street")
+            span.mx-1 aria-hidden="true" ↔
+            span.break-words.text-lg.font-semibold lang="zh-TW" = note.standard
+            span.text-xs.text-muted-foreground = t("course.in_the_exam")
+        - if (body = note.body(I18n.locale)).present?
+          p = body

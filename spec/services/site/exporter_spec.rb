@@ -222,6 +222,20 @@ RSpec.describe Site::Exporter do
     )
   end
 
+  it "sends every place to start to the app, and carries the name hook without Stimulus" do
+    html = page("en", "index.html")
+    start = Nokogiri::HTML5(html).at_css("#start")
+    lesson = Site::Starts.new.first_named_lesson
+
+    expect(start.css("a").pluck("href")).to(
+      eq(["course", "course/#{lesson.slug}", "exams", "graded", "grammar"].map { |path| "#{app_url}/en/#{path}" })
+    )
+    expect(start.at_css("[data-controller='name-hook'] input[data-name-hook-target='name']")).to(be_present)
+    expect(html).to(include("[data-name-hook-target=name]", "[data-name-hook-target=link]"))
+    expect(html).to(include("base + \"#name=\" + encodeURIComponent(name)", "link.click()", "event.isComposing"))
+    expect(html).not_to(include("?name="))
+  end
+
   it "publishes no asset links while the Android app is not configured" do
     expect(root.join(described_class::ASSET_LINKS)).not_to(exist)
   end

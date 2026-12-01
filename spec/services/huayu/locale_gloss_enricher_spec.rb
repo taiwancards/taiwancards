@@ -137,4 +137,19 @@ RSpec.describe Huayu::LocaleGlossEnricher do
 
     expect(lexeme.reload.meanings).not_to(have_key("vi"))
   end
+
+  it "writes the gloss file, not the page gloss, onto a homonym" do
+    lexeme = create(
+      :lexeme,
+      kind: :word,
+      text: "幸福",
+      meanings: {"en" => "happiness"},
+      data: {"page" => {"meanings" => {"vi" => "ga Hạnh Phúc"}}}
+    )
+    page.write(JSON.generate([{"text" => "幸福", "vi" => "ga Hạnh Phúc"}]))
+
+    run(lexemes: {"幸福" => "hạnh phúc"}, curated: [page.to_s])
+
+    expect(lexeme.reload.meanings["vi"]).to(eq("hạnh phúc"))
+  end
 end

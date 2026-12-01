@@ -10,6 +10,7 @@
   data-exam-player-locale-value=I18n.locale
   data-exam-player-thresholds-value=@bundle.thresholds.to_json
   data-exam-player-record-value=(exam_result_path(@paper) if current_user)
+  data-exam-player-account-value=current_user&.id
   data-exam-player-save-value=(door_continue_path(door: "exam", paper: @paper.slug) unless current_user)
   data-exam-player-strings-value=t("exams.player").merge(t("doors.exam.player")).to_json ]
   = link_to exams_path, class: "inline-flex min-h-11 items-center gap-1 text-sm text-muted-foreground hover:text-foreground md:min-h-8" do
@@ -35,14 +36,12 @@
 
   p role="status" data-exam-player-target="handover" hidden=true
 
-  p.text-sm.text-muted-foreground data-exam-player-target="loading" = t("exams.loading")
-
   .space-y-2.rounded-xl.border.border-amber-400.px-4.py-3.text-sm class="bg-amber-500/10" data-exam-player-target="failed" hidden=true
     p = t("exams.load_failed")
     button.min-h-11.rounded-lg.border.border-border.bg-card.px-4.text-sm.font-medium type="button" data-action="exam-player#retry" class="md:min-h-9 hover:bg-muted"
       = t("exams.retry")
 
-  form.space-y-4 data-exam-player-target="setup" data-action="submit->exam-player#start" hidden=true
+  form.space-y-4 data-exam-player-target="setup" data-action="submit->exam-player#start"
     .space-y-2.rounded-xl.border.px-4.py-3 class="border-primary/40 bg-primary/5" data-exam-player-target="resume" hidden=true
       p.text-sm data-exam-player-target="resumeNote"
       .flex.flex-wrap.gap-2
@@ -58,17 +57,17 @@
         span.min-w-0.space-y-1
           span.block.font-semibold = t("exams.player.practice")
           span.block.text-sm.leading-relaxed.text-muted-foreground = t("exams.practice_hint")
-      label.flex.cursor-pointer.items-start.gap-3.rounded-xl.border.border-border.bg-card.p-4 class="has-[:checked]:border-primary has-[:checked]:bg-primary/5"
-        input.mt-1.shrink-0 type="radio" name="mode" value="exam"
+      - timed = listening || @bundle.minutes.positive?
+      label.flex.items-start.gap-3.rounded-xl.border.border-border.bg-card.p-4 class=(timed ? "cursor-pointer has-[:checked]:border-primary has-[:checked]:bg-primary/5" : "cursor-not-allowed") data-exam-time-missing=(timed ? nil : "")
+        input.mt-1.shrink-0 type="radio" name="mode" value="exam" disabled=!timed
         span.min-w-0.space-y-1
-          span.block.font-semibold = t("exams.player.exam")
-          span.block.text-sm.leading-relaxed.text-muted-foreground
-            - if listening
-              = t("exams.exam_hint_listening")
-            - elsif @bundle.minutes.positive?
-              = t("exams.exam_hint_reading", minutes: @bundle.minutes)
-            - else
-              = t("exams.exam_hint_reading_untimed")
+          span.block.font-semibold class=("text-muted-foreground" unless timed) = t("exams.player.exam")
+          - if listening
+            span.block.text-sm.leading-relaxed.text-muted-foreground = t("exams.exam_hint_listening")
+          - elsif timed
+            span.block.text-sm.leading-relaxed.text-muted-foreground = t("exams.exam_hint_reading", minutes: @bundle.minutes)
+          - else
+            span.block.text-sm.font-medium.leading-relaxed.text-amber-700 class="dark:text-amber-400" role="alert" = t("exams.exam_time_missing")
       - if listening
         label.ml-7.flex.cursor-pointer.items-start.gap-3.rounded-xl.border.border-dashed.border-border.p-4
           input.mt-1.shrink-0 type="checkbox" data-exam-player-target="adaptive"
@@ -76,11 +75,12 @@
             span.block.text-sm.font-semibold = t("exams.adaptive_label")
             span.block.text-xs.leading-relaxed.text-muted-foreground = t("exams.adaptive_hint")
 
-    .flex.flex-wrap.items-center.gap-3
-      button.min-h-11.rounded-lg.bg-primary.px-6.text-sm.font-semibold.text-primary-foreground type="submit" data-exam-start="" class="hover:opacity-90"
-        = t("exams.start")
+    .space-y-2
+      button.min-h-11.rounded-lg.bg-primary.px-6.text-sm.font-semibold.text-primary-foreground type="submit" data-exam-start="" disabled=true class="hover:opacity-90 disabled:cursor-wait disabled:opacity-70"
+        span data-exam-player-target="loading" = t("exams.loading")
+        span data-exam-player-target="ready" hidden=true = t("exams.start")
       - if listening
-        span.text-xs.text-muted-foreground = t("exams.start_hint")
+        p.text-xs.text-muted-foreground = t("exams.start_hint")
 
     .space-y-2 data-exam-player-target="history" hidden=true
 

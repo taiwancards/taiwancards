@@ -1,0 +1,83 @@
+en:
+  date:
+    formats:
+      changelog: "%B %-d, %Y"
+  activerecord:
+    attributes:
+      changelog_release:
+        version: Version
+        released_on: Date
+    errors:
+      models:
+        changelog_release:
+          incomplete: "Publishing needs at least one item in every language. Still empty: %{languages}"
+          published: A published release cannot be deleted. Unpublish it first.
+          attributes:
+            version:
+              invalid: must be numbers with dots, such as 5.0
+              locked: cannot change while the release is published
+  changelog:
+    link: What's new
+    unseen: new updates
+    version: Version %{version}
+    dialog:
+      title: What's new
+      close: Close
+      done: Got it
+      history: All updates
+    page:
+      title: What's new
+      description: Every update to TaiwanCards, newest first.
+      empty: Nothing here yet. New features and fixes will be listed on this page as they arrive.
+    admin:
+      title: What's new
+      lede: Releases for the "What's new" pop-up and the history page. A draft is seen only here. Once published, a release with the pop-up switched on opens it once for every signed-in learner who has not seen it.
+      new: New release
+      new_title: New release
+      empty: No releases yet.
+      back: ← All releases
+      back_to_edit: ← Back to editing
+      status:
+        draft: Draft
+        published: Published
+      published_on: "published %{at}"
+      popup_on: Pop-up
+      popup_off: History only
+      version: Version
+      released_on: Date
+      version_hint: Numbers with dots, such as 5.0 or 4.12; releases are ordered by it, so 1.10 comes after 1.9.
+      version_locked: The version is fixed while the release is published; unpublish it to change the version.
+      announce: Open the pop-up for users
+      announce_hint: Switched off, the release appears only on the history page and puts a dot on the "What's new" link.
+      languages: Texts
+      languages_hint: Each item goes on its own line; a single line shows as a paragraph. Plain text only. A heading, if given, replaces the "Version · date" line in that language. Publishing needs items in every language.
+      heading: Heading (optional)
+      items: Items, one per line
+      items_hint: "The one exception to plain text is a link to a page of the site: [text](/path), such as [Course](/course). It opens in the learner's language."
+      lines:
+        one: "%{count} item"
+        other: "%{count} items"
+      empty_language: empty
+      missing: "Still empty: %{languages}"
+      complete: Every language has text.
+      save_draft: Save draft
+      save: Save changes
+      live_hint: This release is published. Saved changes are visible to learners at once and do not open the pop-up again.
+      publish: Publish
+      publish_confirm: Publish this release? Learners see it at once, and with the pop-up switched on everyone who has not seen it gets the pop-up once.
+      unpublish: Unpublish
+      unpublish_confirm: Return this release to drafts? Learners stop seeing it.
+      preview: Save and preview
+      delete: Delete draft
+      delete_confirm: Delete this draft?
+      locked: A published release cannot be deleted. Unpublish it first.
+      notice_save: Saved.
+      notice_publish: Published.
+      notice_unpublish: Returned to drafts.
+      notice_preview: Saved.
+      notice_deleted: Draft deleted.
+      edge_stale: Saved, but the Cloudflare cache could not be cleared, so guests may see the previous history for up to a day.
+      below_newest: "Version %{version} is lower than the published %{newest}, so it only appears in the history: users who have already seen %{newest} will not get a pop-up for it."
+      preview_title: "Preview · %{version}"
+      preview_hint: The dialog exactly as a learner sees it, with the last saved text. Closing it marks nothing as seen.
+      preview_again: Open the dialog again

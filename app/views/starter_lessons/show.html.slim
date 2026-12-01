@@ -66,7 +66,7 @@
       button type="button" class=primary data-action="starter-lesson#next" = t("starter.next")
 
   - @entries.shuffle(random:).each do |word, lexeme|
-    - others = (glosses.keys - [word.zh]).reject { |key| glosses[key] == glosses[word.zh] }.sample(StarterLessonsController::OPTIONS - 1, random:)
+    - others = Huayu::StarterTrack.distractors(word.zh, glosses, count: StarterLessonsController::OPTIONS - 1, random:)
     - audio = starter_audio(lexeme)
     section class=card data-starter-lesson-target="step" hidden=true
       p class=kicker = t("starter.which_meaning")

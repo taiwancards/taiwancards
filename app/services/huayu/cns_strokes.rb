@@ -15,11 +15,6 @@ module Huayu
 
       def known?(char) = table.key?(char)
 
-      def diverges?(char, count)
-        official = count(char)
-        official.present? && count.present? && official != count
-      end
-
       def available? = table.any?
 
       def size = table.size

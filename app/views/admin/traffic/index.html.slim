@@ -23,19 +23,21 @@
           .min-w-0.flex-1.rounded-t-sm.bg-primary title="#{l(day, format: :short)}: #{views}" style="height: #{(views * 100.0 / peak).round}%"
 
   .grid.gap-4.md:grid-cols-2.xl:grid-cols-3
-    - {sections: @traffic.sections, sources: @traffic.sources, paths: @traffic.paths, devices: @traffic.devices, countries: @traffic.countries, locales: @traffic.locales}.each do |key, rows|
+    - {sections: @traffic.sections, sources: @traffic.sources, paths: @traffic.paths, devices: @traffic.devices, countries: @traffic.countries, locales: @traffic.locales, visitors: @traffic.visitors, entries: @traffic.entries}.each do |key, rows|
       section.min-w-0.rounded-xl.border.border-border.p-4.space-y-2
         h2.text-sm.font-semibold = t("admin.traffic.#{key}")
         - if rows.empty?
           p.text-sm.text-muted-foreground = t("admin.activity_empty")
         ul.space-y-1
           - top = rows.values.max.to_i
-          - pages = visited_pages(rows.keys) if key == :paths
+          - pages = visited_pages(rows.keys) if key.in?(%i[paths entries])
           - rows.each do |label, views|
             li.space-y-1
               .flex.items-baseline.justify-between.gap-2.text-sm
                 - if pages && label.present?
                   = visited_page_link(pages.fetch(label), class: "min-w-0 truncate")
+                - elsif key == :visitors
+                  span.min-w-0.truncate = t(label ? "admin.traffic.signed_in" : "admin.traffic.guests")
                 - else
                   span.min-w-0.truncate = label.presence || "—"
                 span.shrink-0.tabular-nums.text-muted-foreground

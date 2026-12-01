@@ -45,8 +45,11 @@ module Huayu
     end
 
     def import(entry)
+      text = entry["text"].to_s.strip
+      current = @upserter.find_word(text)
       lexeme = @upserter.word(
-        entry["text"].to_s.strip,
+        text,
+        fill: current.present? && current.dictionary_word?,
         readings: {"pinyin" => entry["pinyin"], "zhuyin" => entry["zhuyin"]}.compact_blank,
         meanings: {"en" => entry["en"], "ru" => entry["ru"]}.compact_blank,
         pos: entry["pos"].presence,

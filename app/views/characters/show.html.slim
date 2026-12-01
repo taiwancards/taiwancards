@@ -18,6 +18,7 @@
           p.text-xs.text-muted-foreground = t("characters.several_readings", count: @profile.readings.size)
         - if lexeme.meaning.present?
           p.text-base = lexeme.meaning
+        = render("shared/course_taught", lesson: @taught_in)
         = render("shared/erhua_note", text: lexeme.text)
         = render("shared/pronounce", lexeme:)
     .flex.flex-wrap.items-center.text-xs class="gap-1.5 sm:max-w-sm sm:justify-end"
@@ -40,7 +41,10 @@
           span.inline-flex.items-center.rounded-full.bg-muted class="gap-1.5 px-2.5 py-1"
             = radical_body
       - if @profile.strokes.present?
-        span.rounded-full.bg-muted class="px-2.5 py-1" = t("characters.strokes", count: @profile.strokes)
+        span.rounded-full.bg-muted class="px-2.5 py-1"
+          = t("characters.strokes", count: @profile.strokes)
+          - if (indexed = @profile.indexed_strokes)
+            span.text-muted-foreground = " · #{t("characters.indexed_strokes", count: indexed)}"
       - if detailed? && (cangjie = lexeme.data["cangjie"]).present?
         span.inline-flex.items-center.rounded-full.bg-muted class="gap-1.5 px-2.5 py-1"
           span.text-muted-foreground = t("characters.cangjie")
@@ -70,7 +74,7 @@
   - if @profile.strokes_available?
     section.rounded-2xl.border.border-border.bg-card.p-4[
       data-controller="hanzi-writer" data-hanzi-writer-char-value=lexeme.text
-      data-hanzi-writer-url-value=character_strokes_path(lexeme.text, locale: nil) ]
+      data-hanzi-writer-url-value=strokes_url_for(lexeme.text) ]
       .flex.flex-wrap.items-center.gap-4
         .flex.shrink-0.items-center.justify-center.rounded-xl.border.border-dashed.border-border[
           class="size-72 sm:size-56" data-hanzi-writer-target="canvas" ]

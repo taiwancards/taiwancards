@@ -6,10 +6,13 @@ module Huayu
     REVISED = "corpora/moedict/dict-revised.json"
     KINDS = %i[character word collocation].freeze
 
-    def initialize(io: $stdout, concised: nil, revised: nil)
+    def self.available? = [AppData.path(CONCISED), AppData.path(REVISED)].all?(&:exist?)
+
+    def initialize(io: $stdout, concised: nil, revised: nil, scope: nil)
       @io = io
       @concised_path = Pathname(concised || AppData.path(CONCISED))
       @revised_path = Pathname(revised || AppData.path(REVISED))
+      @scope = scope
     end
 
     def call
@@ -17,7 +20,7 @@ module Huayu
       @revised = revised
       stats = {written: 0, several: 0, voiced: 0, replaced: 0}
 
-      Lexeme.where(kind: KINDS).find_each do |lexeme|
+      (@scope || Lexeme.where(kind: KINDS)).find_each do |lexeme|
         readings = readings_for(lexeme, stats)
         next if readings.blank?
 

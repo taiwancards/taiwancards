@@ -7,7 +7,7 @@ module Content
       "bigram_frequency" => -> { Huayu::BigramFrequency.instance },
       "segmentation_vocabulary" => -> { Huayu::SegmentationVocabulary.words },
       "text_analyzer_vocabulary" => -> { Huayu::TextAnalyzer.vocabulary },
-      "stroke_data" => -> { Huayu::StrokeData.has?("一") },
+      "stroke_data" => -> { [Huayu::StrokeData.has?("一"), Huayu::StrokeData.version] },
       "character_tiers" => -> { Huayu::CharacterTiers.instance }
     }.freeze
 

@@ -35,6 +35,7 @@ class CharactersController < ApplicationController
     @particle = Zhuci::Finder.call(@text)
     @word = nil if @particle&.data&.dig("sole_sense") && @particle.text == @text
     @thesaurus = Lexemes::Thesaurus.new(user: current_user).call(lexeme)
+    @taught_in = Huayu::CourseLessons.taught_character(@text)
   end
 
   def strokes

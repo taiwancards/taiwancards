@@ -1,0 +1,31 @@
+- field = "mt-1 block min-h-11 w-full min-w-0 rounded-lg border border-border bg-background px-3 text-base md:min-h-9 md:text-sm"
+- label = "block min-w-0 text-xs font-medium text-muted-foreground"
+
+form.space-y-3 method="dialog" data-action="submit->persona#save"
+  p.text-sm.leading-relaxed.text-muted-foreground
+    = t("course.persona.name_hint_html", link: link_to(t("course.persona.name_tool"), names_path, class: "font-medium text-primary underline-offset-2 hover:underline"))
+  .grid.gap-3 class="sm:grid-cols-[minmax(0,2fr)_minmax(0,2fr)_minmax(0,1fr)]"
+    label class=label
+      = t("course.persona.name")
+      input class=field type="text" maxlength="40" autocomplete="off" spellcheck="false" data-persona-target="name" data-action="input->persona#nameChanged"
+    label class=label
+      = t("course.persona.country")
+      select class=field data-persona-target="country"
+        option value="" = t("course.persona.no_country")
+        - Huayu::CourseCountries::GROUPS.each do |group|
+          optgroup label=t("course.persona.groups.#{group}") data-group=group
+    label class=label
+      = t("course.persona.age")
+      input class=field type="number" inputmode="numeric" min="1" max="120" step="1" autocomplete="off" data-persona-target="age"
+  .space-y-1 hidden=true data-persona-target="readingRow"
+    p.text-xs.font-medium.text-muted-foreground = t("course.persona.reading")
+    .flex.flex-wrap.gap-2 lang="zh-TW" data-persona-target="reading"
+    p.text-xs.leading-relaxed.text-muted-foreground = t("course.persona.reading_hint")
+  .flex.flex-wrap.items-center.gap-2
+    button.inline-flex.min-h-11.items-center.rounded-lg.bg-primary.px-4.text-sm.font-semibold.text-primary-foreground[
+      type="submit" class="hover:opacity-90 md:min-h-9" ] = t("course.persona.save")
+    button.inline-flex.min-h-11.items-center.rounded-lg.border.border-border.px-4.text-sm.font-medium[
+      type="button" data-action="persona#clear" class="hover:bg-muted md:min-h-9" ] = t("course.persona.clear")
+    button.inline-flex.min-h-11.items-center.rounded-lg.px-3.text-sm.text-muted-foreground[
+      type="button" data-action="persona#cancel" class="hover:text-foreground md:min-h-9" ] = t("course.persona.close")
+  p.text-xs.leading-relaxed.text-muted-foreground = t("course.persona.privacy")

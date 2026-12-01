@@ -31,7 +31,8 @@ namespace(:data) do
     %w[
       huayu/moe4808.json
       huayu/sense_glosses.jsonl
-      dictionaries/makemeahanzi/graphics.txt
+      huayu/course_cast.json
+      dictionaries/moe_strokes/graphics.txt
     ].each do |probe|
       puts(format("%-46s %s", probe, AppData.path(probe).exist? ? "ok" : "MISSING"))
     end

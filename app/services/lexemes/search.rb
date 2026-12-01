@@ -189,7 +189,8 @@ module Lexemes
     def meaning_hit?(lexeme, parsed)
       return false if parsed.lower.length < 2
 
-      lexeme.meanings.values.any? { |meaning| Array(meaning).join(" ").downcase.include?(parsed.lower) }
+      glosses = lexeme.meanings.values + (lexeme.page_side? ? lexeme.page_meanings.values : [])
+      glosses.any? { |meaning| Array(meaning).join(" ").downcase.include?(parsed.lower) }
     end
   end
 end

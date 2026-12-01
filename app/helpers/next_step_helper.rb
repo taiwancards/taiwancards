@@ -9,8 +9,6 @@ module NextStepHelper
       zhuyin_training_path
     when "typing"
       practice_typing_path
-    when "starter"
-      starter_lesson_path(step.subject)
     when "lesson"
       course_lesson_path(step.subject)
     when "graded"
@@ -33,7 +31,7 @@ module NextStepHelper
   def next_step_body(step) = t("next_step.#{next_step_key(step)}.body")
 
   def desk_start_hint(step)
-    key = [*Learn::NextStep::PHONETIC_STEPS, "starter"].include?(step.kind) ? next_step_key(step) : "study"
+    key = Learn::NextStep::PHONETIC_STEPS.include?(step.kind) ? next_step_key(step) : "study"
     t("desk.next_step.#{key}")
   end
 

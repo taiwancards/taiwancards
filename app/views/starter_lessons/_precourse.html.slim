@@ -1,0 +1,25 @@
+- starter = local_assigns.fetch(:starter)
+- lesson = starter.next_lesson || starter.first_lesson
+- action = "inline-flex min-h-11 min-w-0 items-center text-sm text-primary underline underline-offset-2 hover:opacity-80 md:min-h-8"
+- quiet = "inline-flex min-h-11 shrink-0 cursor-pointer items-center text-xs text-muted-foreground underline underline-offset-2 hover:text-foreground md:min-h-8"
+
+section.rounded-xl.border.border-dashed.border-border.px-4.pt-2.pb-1[
+  id="precourse" aria-labelledby="precourse-title" data-precourse=starter.state ]
+  .flex.flex-wrap.items-center.justify-between.gap-x-4
+    .min-w-0
+      p.text-sm.font-medium#precourse-title = t("starter.precourse.title")
+      p.text-xs.tabular-nums.text-muted-foreground
+        = t("starter.precourse.size", count: starter.total)
+        - if starter.in_progress? || starter.done?
+          = " · #{t("course.bar_lessons")} #{starter.done_count}/#{starter.total}"
+        - if starter.done?
+          span.ml-1.text-emerald-600 ✓
+    .flex.min-w-0.flex-wrap.items-center.justify-between.gap-x-4 class="max-md:w-full"
+      - case starter.state
+      - when :guest
+        = link_to t("starter.precourse.sign_in"), starter_lesson_path(lesson), class: action
+      - when :offered, :in_progress
+        = link_to t("starter.title", number: lesson.number, title: lesson.title_for(I18n.locale)), starter_lesson_path(lesson), class: action
+        = button_to t("starter.precourse.skip"), starter_skip_path, class: quiet, form_class: "contents"
+      - when :skipped
+        = button_to t("starter.precourse.restore"), starter_skip_path, method: :delete, class: quiet, form_class: "contents"

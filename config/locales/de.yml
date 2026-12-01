@@ -121,7 +121,7 @@ de:
     zhuyin: Zhuyin
     pinyin: Pinyin
     putonghua: Putonghua
-    hokkien: Taiwanisch (Hokkien)
+    hokkien: Taiwanisches Hokkien
     hanzi: Langzeichen
   glossary:
     fsrs: "Ein Algorithmus für verteilte Wiederholung: Aus deinen eigenen Bewertungen berechnet er den Moment, kurz bevor du eine Karte vergisst, und zeigt sie dir genau dann."
@@ -130,7 +130,7 @@ de:
     zhuyin: Taiwans Lautschrift, ㄅㄆㄇㄈ. Kinder lernen sie statt Pinyin, und mit ihr wird getippt.
     pinyin: Mandarin-Silben in lateinischen Buchstaben. In China die maßgebliche Umschrift, in Taiwan nur ein zusätzliches Hilfsmittel.
     putonghua: Die Standardform des Mandarin in China.
-    hokkien: Taiwanisch (Taigi, Hokkien) ist eine südliche Min-Sprache, die ein großer Teil der Bevölkerung Taiwans spricht. Es ist eine eigene Sprache, kein Dialekt des Mandarin.
+    hokkien: Taiwanisches Hokkien (Taigi) ist eine südliche Min-Sprache, die ein großer Teil der Bevölkerung Taiwans spricht. Es ist eine eigene Sprache, kein Dialekt des Mandarin.
     hanzi: Die vollständigen Zeichenformen, die in Taiwan, Hongkong und Macau weiter verwendet werden – im Unterschied zu den Kurzzeichen in China.
   locales:
     en: English
@@ -309,7 +309,6 @@ de:
       writing: Schreiben
       practice-typing: Tippen
       cangjie: Cangjie
-      mock: Probeprüfung
       everyday: Alltag
       phrases: Sprachführer
       notices: Papierkram
@@ -321,7 +320,6 @@ de:
       profile: Profil
       progress: Fortschritt
       settings-edit: Einstellungen
-    mock: TOCFL-Simulator
     more: Mehr
     radicals: Radikale
     today: Heute
@@ -408,7 +406,7 @@ de:
       taiwan: Wortschatz für den Alltag, was die Leute wirklich sagen, die MRT in Taipeh und der Kalender.
       settings: Dein Profil, Statistiken, Anzeigeoptionen und die Hilfeseiten.
     item_lede:
-      course: Sechzig Lektionen von „Hallo“ bis B1 – Dialoge, Wörter, Grammatik, Übungen.
+      course: "Eine Geschichte von „Hallo“ bis A2 – Dialoge, echte Umgangssprache, Wörter, Grammatik, Übungen."
       path: "Dein Fahrplan: was du der Reihe nach durcharbeitest und bei welchem Schritt du gerade bist."
       desk: Die Tagesübersicht – wie viel fällig ist, wie viel neu ist, und ein Button, der dich an die richtige Stelle bringt.
       desks: Eigene Stapel aus einem Text, einer Datei, einem Lied oder einer Lektion – mit Gruppen und Links zum Teilen.
@@ -446,7 +444,6 @@ de:
       writing: Schreib ein Zeichen aus dem Gedächtnis, ganz ohne Vorlage; das Ergebnis fließt in die Fertigkeit Schreiben ein.
       practice-typing: Die taiwanische Zhuyin-Tastaturbelegung, bis das Tippen im Muskelgedächtnis sitzt.
       cangjie: "Cangjie-Eingabe: Zerlege ein Zeichen in Komponenten und tippe seinen Code."
-      mock: Eine TOCFL-Probeprüfung – Text-, Bild- und Audioformat, reproduzierbar über einen Startwert.
       everyday: "Wortschatz nach Situation: Essen, Getränke, Verkehr, Behördengänge, Wetter, Slang."
       phrases: 186 Satzmuster in 17 Situationen, darunter die Hälfte, die du nur verstehen musst.
       notices: Medikamententüten, Lohnzettel, Rechnungen, Mietverträge, Mitteilungshefte und Hausaushänge, Feld für Feld gelesen.
@@ -505,10 +502,11 @@ de:
   course:
     why_grammar: Grammatik
     title: Kurs
-    lede: Lektion für Lektion vom ersten Hallo bis TOCFL Band B. Jede Lektion hat einen Text aus dem echten Leben in Taipeh und Neu-Taipeh, die Wörter dazu, die Grammatik, auf der er aufbaut, eine Notiz dazu, was man auf der Straße sagt und was die Prüfung verlangt, und Übungen, die sich selbst auswerten.
+    lede: "Lektion für Lektion die Geschichte deiner ersten Monate in Taiwan, vom ersten Hallo bis TOCFL A2. Jede Lektion hat einen Dialog aus dem Alltag, eine Notiz dazu, wie man es wirklich sagt, die Wörter und die Grammatik dazu und Übungen, die sich selbst auswerten."
     empty: Der Kurs ist noch nicht geladen.
     resume: Weitermachen, wo du aufgehört hast
     lesson_number: Lektion %{number}
+    taught_in: "Im Kurs: Lektion %{number}"
     dialogue: Dialog
     passage: Text
     vocabulary: Wörter
@@ -517,7 +515,7 @@ de:
     in_word_html: in %{word}
     sound_family: "Gleicher Lautträger:"
     grammar: Grammatik
-    usage: Straße und Prüfung
+    usage: "Wie man es wirklich sagt"
     culture: Über Taiwan
     exercises: Übungen
     make_deck: Stapel erstellen
@@ -559,8 +557,8 @@ de:
     level_exam_hint: "%{count} Aufgaben zur ganzen Stufe"
     exam_lede: "%{count} gemischte Aufgaben aus allen %{lessons} Lektionen dieser Stufe – Wörter, Lückentexte, Satzstellung und Zuordnen."
     exam_tasks: Test
-    exam_disclaimer: Das ist eine Kontrolle des Kursstoffs, keine TOCFL-Prüfung. Eine Simulation des echten Prüfungsformats findest du im
-    exam_disclaimer_link: TOCFL-Simulator
+    exam_disclaimer: "Das ist eine Kontrolle des Kursstoffs, keine TOCFL-Prüfung. Das echte Prüfungsformat übst du mit einer offiziellen Prüfung im"
+    exam_disclaimer_link: "TOCFL-Prüfungssaal"
     registers:
       spoken: nur gesprochen
       written: nur geschrieben
@@ -573,9 +571,41 @@ de:
       street: Was würdest du tatsächlich hören?
       order: Bring den Satz in die richtige Reihenfolge
       pair: Ordne die Paare zu
+      situation: "Was sagst du?"
+    cast:
+      heading: "Wer in dieser Lektion vorkommt"
+    persona:
+      heading: "Schreib dich selbst ins Lehrbuch"
+      lede: "Dein Name, dein Land und dein Alter erscheinen in den Dialogen – die Hauptfigur der Geschichte bist du."
+      open: "Mich eintragen"
+      edit: "Ändern"
+      name: "Name"
+      country: "Land"
+      no_country: "Nicht gewählt"
+      age: "Alter"
+      save: "Speichern"
+      clear: "Löschen"
+      close: "Schließen"
+      privacy: "Nur für die Dialoge im Lehrbuch. Es bleibt in deinem Browser: Es erreicht uns nie und wird an niemanden weitergegeben."
+      name_hint_html: "Am besten passt ein taiwanischer Name in Schriftzeichen. Wenn du noch keinen hast, such dir einen %{link} aus."
+      name_tool: "mit unserer Namenssuche"
+      reading: "Lesung"
+      reading_hint: "Wir schlagen eine Lesung vor. Hat ein Zeichen mehrere, wähl die richtige."
+      groups:
+        top: "Am häufigsten"
+        asia: "Asien"
+        europe: "Europa"
+        world: "Übrige Welt"
+      fallback:
+        name: "Xiaohua"
+    tiers:
+      list: "Wörter der Stufe"
+      life: "Für den Alltag in Taiwan"
+      later: "Für später"
+      later_hint: "Die musst du jetzt nicht lernen – sie kommen auf einer höheren Stufe wieder."
   exams:
     title: "TOCFL-Prüfungssaal"
-    lede: "Die offiziellen TOCFL-Probeprüfungen, so bearbeitet wie die echte Prüfung: Üb in deinem Tempo oder schreib eine Prüfung unter Prüfungsbedingungen – mit den offiziellen Aufnahmen, der offiziellen Reihenfolge und der offiziellen Zeit. Alles läuft auf deinem Gerät und wird nach dem offiziellen Schlüssel ausgewertet."
+    lede: "Die offiziellen TOCFL-Probeprüfungen, vollständig und unverändert: dieselben Fragen, Aufnahmen, Bearbeitungszeiten und Punktetabellen, die das TOCFL-Komitee veröffentlicht. Übe in deinem Tempo oder leg eine Prüfung im Prüfungsmodus ab. Alles läuft auf deinem Gerät und wird mit dem offiziellen Lösungsschlüssel bewertet. In Taiwan wird der Test inzwischen auch computeradaptiv angeboten: Er wählt weniger Fragen passend zu deinen Antworten aus und lässt dich nicht zurückgehen."
     credit: "Die Prüfungen sind offizielle TOCFL-Probeprüfungen © 國家華語測驗推動工作委員會 (Steering Committee for the Test of Proficiency – Huayu) und stehen hier kostenlos zum Lernen bereit."
     empty: "Noch ist keine Prüfung fertig. Sie werden nach und nach vorbereitet."
     band: "Band %{band}"
@@ -600,11 +630,11 @@ de:
     plays_many: "%{count}-mal zu hören"
     setup_title: "Wie möchtest du die Prüfung bearbeiten?"
     practice_hint: "Wechsle frei zwischen den Fragen, hör dir die Aufnahmen so oft an, wie du willst, und prüf jede Antwort gleich nach."
-    exam_hint_listening: "Wie am Prüfungstag: Die Aufnahme läuft von selbst in der offiziellen Reihenfolge, mit der offiziellen Zahl an Durchgängen und Pausen. Anhalten, Spulen oder Wiederholen geht nicht, Antworten markieren kannst du aber auch, während die Aufnahme weiterläuft."
-    exam_hint_reading: "Wie am Prüfungstag: die ganze Prüfung mit einem Countdown von %{minutes} Minuten. Du bewegst dich frei darin; wenn die Zeit abläuft, wird automatisch abgegeben."
-    exam_hint_reading_untimed: "Wie am Prüfungstag: die ganze Prüfung auf einmal. Diese Prüfung nennt keine Bearbeitungszeit, deshalb gibt es keinen Countdown; gib ab, wenn du fertig bist."
-    adaptive_label: "Zehn-Sekunden-Regel (nur im Prüfungsmodus)"
-    adaptive_hint: "Beim computerbasierten Test in Taiwan hast du nach jeder Aufnahme zehn Sekunden und kannst nicht zurück. Dieser Schalter übernimmt nur dieses Timing: Die Fragen bleiben die dieser Prüfung, und das Ergebnis bleibt auf ihrer Skala."
+    exam_hint_listening: "Die offizielle Aufnahme läuft von selbst in der offiziellen Reihenfolge, mit der offiziellen Zahl an Durchgängen und Pausen. Anhalten, Spulen oder Wiederholen geht nicht, Antworten markieren kannst du aber auch, während die Aufnahme weiterläuft."
+    exam_hint_reading: "Die ganze Prüfung mit dem offiziellen Countdown von %{minutes} Minuten. Du bewegst dich frei darin; wenn die Zeit abläuft, wird automatisch abgegeben."
+    exam_time_missing: "Der Prüfungsmodus ist für diese Prüfung nicht verfügbar: In unserer Kopie fehlt ihre Bearbeitungszeit. Der Übungsmodus funktioniert wie gewohnt."
+    adaptive_label: "Kein Zurück (nur im Prüfungsmodus)"
+    adaptive_hint: "Beim computerbasierten Test in Taiwan kannst du nie zu einer Frage zurück. Mit diesem Schalter wird jede Frage geschlossen, sobald die Pause nach ihrer Aufnahme endet, getaktet wie in dieser Prüfung, und du kannst nicht mehr zu ihr zurück. Die Fragen bleiben die dieser Prüfung, und das Ergebnis bleibt auf ihrer Skala."
     start: "Starten"
     start_hint: "Im Prüfungsmodus beginnt die Aufnahme, sobald du tippst."
     resume: "Fortsetzen"
@@ -616,7 +646,7 @@ de:
     player:
       practice: "Übung"
       exam: "Prüfung"
-      adaptive: "Prüfung · Zehn-Sekunden-Regel"
+      adaptive: "Prüfung · kein Zurück"
       part: "Teil %{n}"
       question: "Frage %{n}"
       questions_range: "Fragen %{from}–%{to}"
@@ -641,7 +671,11 @@ de:
       finish_yes: "Abgeben"
       finish_no: "Weitermachen"
       answered: "%{count}/%{total} beantwortet"
-      audio_error: "Eine Aufnahme ließ sich nicht abspielen; die Prüfung läuft weiter."
+      audio_loading: "Aufnahme wird geladen …"
+      audio_paused: "Die Aufnahme wurde angehalten. Tippe auf „Weiter“, dann läuft sie an derselben Stelle weiter."
+      audio_failed: "Die Aufnahme ließ sich nicht laden, deshalb ist die Prüfung hier angehalten. Es wurde nichts abgegeben. Prüf deine Verbindung und versuch es noch einmal."
+      audio_continue: "Weiter"
+      audio_retry: "Erneut versuchen"
       resume_note: "Auf diesem Gerät gibt es einen unfertigen Versuch (%{mode}): %{count} von %{total} beantwortet."
       result_title: "Dein Ergebnis"
       raw: "%{score} von %{total} Antworten richtig"
@@ -660,12 +694,17 @@ de:
       again: "Noch einmal"
       all_papers: "Alle Prüfungen"
       saved: "In deinem Konto gespeichert. Dein Bestwert: %{best}/%{total}."
-      save_failed: "Das Ergebnis ließ sich nicht im Konto speichern; es bleibt auf diesem Gerät."
+      save_failed: "Das Ergebnis ist noch nicht in deinem Konto angekommen. Es bleibt auf diesem Gerät und wird gesendet, sobald die Verbindung wieder steht."
+      save_retry: "Erneut versuchen"
+      saved_later: "Ein früheres Ergebnis dieser Prüfung ist jetzt in deinem Konto gespeichert. Dein Bestwert: %{best}/%{total}."
+      outbox_saved: "Die auf diesem Gerät aufbewahrten Ergebnisse sind jetzt in deinem Konto gespeichert."
+      outbox_waiting: "Einige Ergebnisse sind noch nicht in deinem Konto angekommen. Sie bleiben auf diesem Gerät und werden gesendet, sobald die Verbindung wieder steht."
+      save_rejected: "Dein Konto konnte ein Ergebnis von diesem Gerät nicht annehmen, weil es die Prüfung in dieser Form nicht mehr gibt. Das Ergebnis bleibt im Verlauf auf diesem Gerät."
       device_note: "Dieses Ergebnis bleibt auf diesem Gerät. Melde dich an, damit deine Bestwerte im Konto gespeichert werden."
       history: "Auf diesem Gerät"
       level_n: "Stufe %{n}"
       novice_n: "Novice %{n}"
-      level_source: "Die Bestehensgrenzen stammen aus der TOCFL-Broschüre des Prüfungskomitees; die Tabellen der Probeprüfungen nennen sie nicht."
+      level_source: "Die Bestehensgrenzen stammen von der offiziellen TOCFL-Website; die Tabellen der Probeprüfungen nennen sie nicht."
     paper_link: "Originalprüfung öffnen (PDF)"
   common:
     search: Suchen …
@@ -676,7 +715,6 @@ de:
     someone: Jemand
   desk:
     next_step:
-      starter: "Jetzt dran: eine Lektion „Erste Schritte“"
       zhuyin: "Jetzt dran: die Zhuyin-Laute kennenlernen"
       drill: "Jetzt dran: Laute erkennen üben"
       typing: "Jetzt dran: auf Zhuyin tippen"
@@ -712,11 +750,9 @@ de:
       set_plan: Stufe und Termin festlegen
       readiness: Wortschatz %{level}
       edit_plan: Plan ändern
-      mock_title: Probeprüfung %{level}
-      mock_body: Ein Prüfungsbogen im TOCFL-Format, automatisch ausgewertet. Jedes Mal neue Aufgaben.
-      mock_start: Probeprüfung starten
-      mock_formats: Bilder und Audio
       papers: Echte TOCFL-Prüfungen
+      papers_body: "Die offiziellen Probeprüfungen mit Audio und Zeitlimit, ausgewertet nach dem offiziellen Lösungsschlüssel."
+      papers_open: "Zum Prüfungssaal"
       grammar_title: Grammatik %{level}
       grammar_body:
         one: "%{count} Struktur auf dieser Stufe, erklärt mit Beispielen."
@@ -755,7 +791,7 @@ de:
       lesson_open: Lektion öffnen
       course_all: Alle Lektionen
       course_done_title: Kurs abgeschlossen
-      course_done_body: Sechzig Lektionen liegen hinter dir. Als Nächstes kommen Stufenlektüre und die Karten des Tages.
+      course_done_body: "Der ganze Kurs liegt hinter dir. Als Nächstes kommen Stufenlektüre und die Karten des Tages."
       course_done_cta: Stufenlektüre
       course_title: Kurs nach Abschnitten
       course_overall: "%{percent} % geschafft"
@@ -763,6 +799,8 @@ de:
       practice_body: Zehn Minuten Laute und Schreiben zusätzlich zu den Karten.
       level_title: Deine Stufe
       graded: Stufenlektüre
+      beyond_course_title: "Über dem Niveau des Kurses"
+      beyond_course_body: "Der Kurs reicht bis A2, dein Niveau liegt darüber. Darum beginnt dein Tag mit Stufenlektüre und Karten. Die Lektionen bleiben offen, wenn du die Dialoge und die Notizen zur echten Umgangssprache willst."
   discovery:
     title: Auch für dich
     kinds:
@@ -783,9 +821,6 @@ de:
       title: Sprich ein paar Wörter laut aus
       body: Eine Minute am Mikrofon zeigt dir, wie deine Töne ankommen.
   next_step:
-    starter:
-      title: Lektion „Erste Schritte“
-      body: "Drei bis fünf Minuten: Zhuyin nach Gehör und Wörter für den Alltag in Taiwan."
     zhuyin:
       title: Die Zhuyin-Laute lernen
       body: Fang mit den Lauten an, danach geht alles schneller.
@@ -834,12 +869,12 @@ de:
     right: Richtig!
     wrong: Das ist es nicht. Hör noch einmal hin.
     tones:
-      first: "1. Ton: hoch und gleichbleibend, wie beim Singen gehalten."
-      second: "2. Ton: steigend, wie ein erstauntes „Echt?“"
-      third: "3. Ton: tief, die Stimme sinkt ab."
-      fourth: "4. Ton: fällt scharf ab, wie ein bestimmtes „Nein!“"
+      first: "1. Ton: hoch und eben, wie ein lang gesungener Ton."
+      second: "2. Ton: steigt sanft, wie ein erstauntes „Echt?“"
+      third: "3. Ton: tief, die Stimme geht nach unten und bleibt dort."
+      fourth: "4. Ton: fällt kurz und bestimmt, wie ein festes „Nein!“"
       neutral: "Neutraler Ton: kurz und leicht."
-    tone_shift_third: "Zwei 3. Töne hintereinander: Der erste steigt wie ein 2. Ton. Sprich es in einem Atemzug: %{word}."
+    tone_shift_third: "Zwei dritte Töne hintereinander: Der erste steigt wie ein 2. Ton. Sprich es in einem Atemzug: %{word}."
     tone_shift: "In diesem Wort ändert sich der Ton. Sprich es in einem Atemzug: %{word}."
     say_it: Laut sprechen
     say_hint: Freiwillig, aber wenn du das Wort einmal laut sagst, bleibt es viel besser hängen.
@@ -859,9 +894,15 @@ de:
     track_done: Alle ersten Lektionen sind geschafft. Ab hier geht es mit dem Kurs weiter.
     to_course: Kurs öffnen
     home: Zur Startseite
-    hero_kicker: Erste Schritte · Lektion %{number} von %{total}
-    hero_body: "Drei bis fünf Minuten, keine Theorie zum Lesen: erst Laute nach Gehör, dann Wörter, die du heute schon brauchen kannst."
-    hero_start: Lektion starten
+    precourse:
+      title: "Erste Schritte: Laute und Zhuyin"
+      size:
+        one: "%{count} kurze Lektion"
+        other: "%{count} kurze Lektionen"
+      hint: "Du kannst noch kein Zhuyin lesen? Fang mit den Lauten an"
+      skip: "Überspringen"
+      sign_in: "Nur mit Anmeldung: Die Lektionen speichern deine Wörter"
+      restore: "Wieder anzeigen"
   mail_links:
     note: Die Links in dieser E-Mail öffnen TaiwanCards direkt in deinem Konto, ein Klick bringt dich also gleich auf die richtige Seite. Bitte leite diese E-Mail deshalb nicht weiter.
     opening:
@@ -989,7 +1030,7 @@ de:
         home:
           - Countdown bis zur Prüfung und das Pensum des Tages
           - Prüfungsreife je Stufe, von Novice 1 bis B1
-          - Probeprüfung und Grammatik für deine Stufe
+          - Offizielle TOCFL-Prüfungen und Grammatik für deine Stufe
       classes:
         title: Ich lerne meine eigenen Wörter
         short: Eigene Wörter
@@ -1422,6 +1463,7 @@ de:
     strokes:
       one: "%{count} Strich"
       other: "%{count} Striche"
+    indexed_strokes: "in Wörterbüchern: %{count}"
     moe_index: MOE Nr. %{number}
     moe_index_hint: "Platz in der Häufigkeitsliste des MOE: je niedriger, desto häufiger"
     not_studied: Noch nicht gelernt.
@@ -1927,9 +1969,9 @@ de:
     pronounce: Aussprechen
     filters: Filter
     filters_none: alle Stufen
-    hokkien_source: "Auf Taiwanisch:"
-    taigi_native: "Die Zeichen werden nicht auf Mandarin gelesen: So schreibt man das Wort auf Taiwanisch (Hokkien), und in dieser Sprache wird es auch gesprochen. Den ungefähren Mandarin-Klang siehst du neben dem Stichwort."
-    taigi_phonetic: "Die Zeichen wurden nach ihrem Klang ausgewählt, nicht nach ihrer Bedeutung: Lies sie mit ihren gewöhnlichen Mandarin-Lesungen, und heraus kommt das Wort auf Taiwanisch (Hokkien). Was die Zeichen selbst bedeuten, spielt keine Rolle."
+    hokkien_source: "Auf taiwanischem Hokkien:"
+    taigi_native: "Die Zeichen werden nicht auf Mandarin gelesen: So schreibt man das Wort auf taiwanischem Hokkien, und in dieser Sprache wird es auch gesprochen. Den ungefähren Mandarin-Klang siehst du neben dem Stichwort."
+    taigi_phonetic: "Die Zeichen wurden nach ihrem Klang ausgewählt, nicht nach ihrer Bedeutung: Lies sie mit ihren gewöhnlichen Mandarin-Lesungen, und heraus kommt das Wort auf taiwanischem Hokkien. Was die Zeichen selbst bedeuten, spielt keine Rolle."
     taigi_say: Klingt ungefähr wie
     no_corpus: keine Schriftdaten
     no_corpus_hint: "Dieses Wort lebt in der gesprochenen Sprache: In unseren schriftlichen Korpora kommt es nicht vor, deshalb gibt es keine gemessene Korpushäufigkeit."
@@ -1939,6 +1981,7 @@ de:
     etymology: Herkunft
     taiwan_specific: Taiwan-typisch
     taiwan_specific_hint: Als speziell in Taiwan gebräuchlich markiert
+    page_use: "Auf einer Themenseite:"
     variant_forms: "Schreibungen:"
     variant_main: Hauptform
     score_hint: "Schwierigkeitsrang im ganzen Wörterbuch: 1 ist das einfachste und häufigste Wort, 999 das seltenste und schwerste"
@@ -2245,7 +2288,6 @@ de:
       practice_title: Hier vorbereiten
       practice:
         placement: Deine Stufe ermitteln
-        mock: Probeprüfungen im Prüfungsformat
         lists: Wortlisten für jede Stufe
         grammar: Grammatik nach Stufen
         official: Kostenlose frühere Prüfungen vom SC-TOP
@@ -2430,7 +2472,7 @@ de:
       adopted: Taiwan hat das System 1945 übernommen, und bis heute lernen Kinder in der Grundschule die Mandarin-Aussprache vor allem damit.
       size: "Mit 37 Zeichen und fünf Tonzeichen lässt sich jeder Laut des Mandarin schreiben. Der 1. Ton bleibt meist unmarkiert, ein Punkt vor der Silbe – in senkrechter Schrift über ihr – steht für den neutralen Ton."
       today: Heute ist Zhuyin in Taiwan die gängigste Art, Schriftzeichen am Computer oder Handy einzugeben und im Wörterbuch nachzuschlagen. Lehrbücher drucken es als kleine Lesehilfe direkt an die Zeichen.
-      hokkien: Für Taiwanisch (Hokkien) kamen 23 weitere Zeichen hinzu – dasselbe System, erweitert für eine andere Sprache Taiwans.
+      hokkien: Für taiwanisches Hokkien kamen 23 weitere Zeichen hinzu – dasselbe System, erweitert für eine andere Sprache Taiwans.
     practice_now:
       title: Gleich üben
       initials: 21 Anlaute, in Blöcken nach der Stelle im Mund, an der sie entstehen. Lies weiter, sobald du sie ohne Zögern am Klang erkennst.
@@ -2678,59 +2720,6 @@ de:
       words2000: Die ersten 2000 Wörter
       words3000: Die ersten 3000 Wörter
       words4808: Die ersten 4808 Wörter
-  mock:
-    title: TOCFL-Simulator
-    lede: Üben unter Zeitdruck im Format der echten Prüfung – komplett mit Material aus unserem eigenen Korpus.
-    disclaimer: Das ist ein inoffizieller Übungsmodus. Er folgt dem öffentlich beschriebenen TOCFL-Format (Teile, Aufgabenstil, Zeitvorgaben), steht aber in keiner Verbindung zu SC-TOP und ist von SC-TOP nicht autorisiert. Echte Prüfungsfragen werden nicht verwendet. Die offiziellen Probeprüfungen findest du unten bei den Downloads von SC-TOP.
-    pick_band: Band wählen
-    exam_section: Leseverstehen – Prüfungsformat
-    exam_lede: Alle fünf offiziellen Aufgabentypen des Teils 閱讀測驗. Jeder Durchgang zieht 10 neue Fragen aus einem Pool von 50; die Aufgaben schreiben wir selbst und gleichen sie mit der Wortliste der Stufe ab.
-    exam_title: Leseverstehen · %{level}
-    exam_paper_lede: "%{count} Fragen · %{minutes} Minuten. Wenn die Zeit abläuft, wird automatisch abgegeben."
-    levels:
-      novice1: Novice 1 準備級一級
-      novice2: Novice 2 準備級二級
-      a1: A1 入門級
-      a2: A2 基礎級
-      b1: B1 進階級
-    level_hint: "%{count} Fragen aus einem Pool von %{bank} · %{minutes} Min."
-    formats:
-      sentence: 單句理解 · Satzverständnis
-      sign: 看圖釋義 · Schilder und Aushänge
-      paragraph: 完成段落 · Absatz vervollständigen
-      cloze: 選詞填空 · Passendes Wort wählen
-      passage: 閱讀理解 · Textverständnis
-    short_formats:
-      sentence: 單句理解
-      sign: 看圖釋義
-      paragraph: 完成段落
-      cloze: 選詞填空
-      passage: 閱讀理解
-    practice_section: Hörverstehen – unsere eigenen Übungen
-    practice_lede: Das sind keine TOCFL-Formate, sondern unsere Übungen mit echten Aufnahmen von Muttersprachlern (Common Voice, CC0). Für die Prüfungsaufgaben nehmen wir kein Audio auf – in Prüfungsqualität könnten wir sie nicht vertonen.
-    pictures_section: Bilder
-    pictures_title: Bilder · %{band}
-    pictures_paper_lede: "%{count} Fragen · %{minutes} Minuten. Lies jeden Satz und wähle das passende Bild."
-    listening_section: Hörverstehen
-    listening_title: Hörverstehen · %{band}
-    listening_paper_lede: "%{count} Fragen · %{minutes} Minuten. Du kannst jeden Clip so oft abspielen, wie du willst."
-    listening_hint: Spiel den Clip ab und antworte dann.
-    bands:
-      novice: Novice 準備級
-      a: Band A 入門基礎
-      b: Band B 進階高階
-      c: Band C 流利精通
-    band_hint: "%{count} Fragen · %{minutes} Min."
-    official_title: Das Original
-    official_lede: Mach vor dem Prüfungstag mindestens eine offizielle Probeprüfung – kostenlos bei SC-TOP, mit Lösungen und Audio.
-    question_n: Frage %{n}
-    submit: Beenden und auswerten
-    abort: Abbrechen
-    results_title: Dein Ergebnis
-    results_percent: "%{percent} % richtig"
-    results_note: "Grün markiert die richtige Antwort, Rot deine, wo sie abweicht. Als grobe Orientierung: Stabile 60–70 %% auf %{level} sind ein gutes Zeichen, bevor du dich zur Prüfung anmeldest."
-    try_again: Neue Runde
-    back: Alle Stufen
   grammar:
     for_form: Grammatikpunkte mit dem Wort
     as_grammar_point: als Grammatikpunkt
@@ -2820,11 +2809,12 @@ de:
     subtitle: Zeichne ein Langzeichen Strich für Strich – es wird offline erkannt und mit dem Wörterbuch verknüpft.
     loading: Erkennung wird geladen …
     failed: Daten konnten nicht geladen werden
+    too_long: Zu viele Striche für die Erkennung. Mach etwas rückgängig oder lösche.
     matches: Beste Treffer
     hint: Die besten Ergebnisse bekommst du, wenn du ungefähr in der richtigen Strichfolge zeichnest. Tippe auf einen Treffer, um den Wörterbucheintrag zu öffnen.
     undo: Rückgängig
     clear: Löschen
-    data_missing: "Die Handschriftdaten sind noch nicht heruntergeladen. Ausführen: rake lang:zh_tw:fetch"
+    data_missing: "Die Handschriftdaten sind noch nicht erstellt. Ausführen: bin/rails huayu:build_handwriting"
   radicals:
     title: Radikale
     subtitle: Die 214 Kangxi-Radikale – die Bausteine, nach denen jedes Schriftzeichen eingeordnet ist.
@@ -3036,6 +3026,10 @@ de:
       devices: Geräte
       countries: Länder
       locales: Sprache der Oberfläche
+      visitors: Besucher
+      signed_in: Angemeldet
+      guests: Gäste
+      entries: Seiten vor der Anmeldung
       signups:
         one: 1 Registrierung
         other: "%{count} Registrierungen"
@@ -3274,9 +3268,9 @@ de:
     items:
       moe_audio: Audio zu Zeichen und Wörtern. Aufnahmen des taiwanischen Bildungsministeriums, Datenversion 20260626. Die Dateien werden unverändert ausgeliefert; die App beschränkt die Wiedergabe lediglich auf das Stichwort.
       cc_cedict: Von der Community gepflegtes Chinesisch-Englisch-Wörterbuch – Lesungen, Bedeutungen und Paare aus Lang- und Kurzzeichen.
-      makemeahanzi: Grafiken zur Strichfolge, Zerlegung in Radikale und Etymologie der Zeichen.
+      makemeahanzi: Zerlegung in Radikale und Etymologie der Zeichen.
       hanzi_writer: Die Engine für das Schreiben Strich für Strich und die Animationen im Schreibtraining.
-      hanzilookup: Handschrifterkennung, die deine gezeichneten Striche in ein Zeichen verwandelt, komplett offline. Ihre Erkennungsdaten (mmah.json) stammen aus den Strichdaten von Make Me a Hanzi und stehen unter dessen Bedingungen (LGPL / Arphic PL), nicht unter der MIT-Lizenz der Engine selbst.
+      hanzilookup: Handschrifterkennung, die deine gezeichneten Striche in ein Zeichen verwandelt, komplett offline. Die Engine steht unter der MIT-Lizenz; ihre Erkennungsdaten beruhen auf der Standard-Strichfolge des Bildungsministeriums, nach der in Taiwan unterrichtet wird.
       unihan: Die Unicode-Han-Datenbank – maßgebliche Lesungen und Zeicheneigenschaften, dazu die japanischen Lesungen, die neuen Zeichenformen und die Jōyō- und Jinmeiyō-Listen, auf denen die japanische Ausgabe aufbaut. © 1991–2026 Unicode, Inc., unter der Unicode License V3.
       opencc: Die Tabelle STCharacters, mit der Kurzzeichen in Langzeichen umgewandelt werden, wenn du Text einfügst. Jede Ersetzung wird dir aufgelistet. Ihre japanischen Variantentabellen (JPVariants, JPShinjitaiCharacters) ordnen den taiwanischen Zeichen für die japanische Ausgabe ihre japanischen Formen zu.
       roboto: Die Schrift der Oberfläche, für lateinischen Text und Pinyin. Sie liegt auf unserem Server statt bei Google, deshalb geht beim Öffnen einer Seite keine Anfrage an Dritte.
@@ -3287,6 +3281,8 @@ de:
       tocfl: Die offiziellen TOCFL-Wortschatzlisten, Stufe für Stufe.
       naer: National Academy for Educational Research – der TBCL-Standard, das COCT-Korpus und die allgemeine Worthäufigkeitstabelle.
       moe_strokes: Die amtliche Liste der Strichnamen, auf der das Inventar der Grund- und zusammengesetzten Striche beruht.
+      moe_stroke_order: "Strichfolge und Strichformen für die Animationen, das Schreibtraining und die Strichzahlen: der Standard, der in Taiwan gelehrt wird."
+      cns11643: "Taiwans amtliche Zeichentabellen: Strichzahlen und Stricharten, die Silbenaufnahmen und die Lesungen seltener Zeichen, die in den Wörterbüchern des Bildungsministeriums fehlen."
       moe_idioms: "Das offizielle Wörterbuch der 成語: Definition, klassische Quelle, Entstehungsgeschichte und Beispiele zu jeder Redewendung. Der Originaltext erscheint wortgetreu – die Lizenz verbietet Bearbeitungen; Übersetzungen und Erläuterungen schreiben wir selbst."
       cwa: Niederschlagsskalen, Taifun-Kategorien und die Stufen des UV-Index.
       tbrs: Teeklassifikation, Verarbeitungsschritte und Oxidationsgrade taiwanischer Sorten.
@@ -3587,7 +3583,7 @@ de:
       leisure: Freizeit und Ausflüge
       faith: Tempel und Feste
     origins:
-      hokkien: aus dem Taiwanischen (Hokkien)
+      hokkien: aus dem taiwanischen Hokkien
       japanese: aus dem Japanischen
       internet: Internet
       abbreviation: Abkürzung
@@ -3625,10 +3621,12 @@ de:
     attribution: Die Karte beruht auf offenen Stationskoordinaten – von den Mitwirkenden bei OpenStreetMap und aus Stationsdaten der Taipei Rapid Transit Corporation unter Taiwans Open Government Data License. Die Stationen sind lagegetreu eingezeichnet; leere Kreise sind Umsteigestationen. Zweiglinien sind als eigene Abschnitte gezeichnet – eine Lücke in einer Farbe ist also ein Abzweig, keine fehlende Strecke.
   culture:
     title: Kulturnotizen zu Taiwan
-    lede: Sechzig kurze Notizen aus dem Kurs darüber, wie der Alltag in Taiwan tatsächlich funktioniert. Jede gehört zu einer Lektion, und die Lektionen reichen von den ersten Wörtern bis B1.
+    lede: "Kurze Notizen darüber, wie der Alltag in Taiwan tatsächlich funktioniert. Die meisten gehören zu einer Lektion des Kurses, von den ersten Wörtern bis A2."
     stages: Kursabschnitte
     empty: Noch keine Notizen.
     from_lesson: Lektion %{number}
+    more: "Weitere Notizen"
+    also_in: "auch in Lektion"
   medicine:
     title: Medizin und Krankenhaus
     hint: Tippe auf eine Beschriftung in den Bildern, um zu sehen, wie das Wort gelesen wird.
@@ -3747,7 +3745,7 @@ de:
   page_help:
     word_pairs_html: "<p>Wortpaare und -trios, die man leicht verwechselt, weil im Deutschen für alle ein einziges Wort steht: „können“ für 會, 能 und 可以, „nicht“ für 不 und 沒, „wieder“ für 再 und 又. Zuerst die Regel, dann Beispiele für jedes Wort, dann die häufigsten Fehler.</p><p>Die Übungen unten speichern nichts: Antworte, und du siehst sofort, warum genau dieses Wort richtig ist. Die Wörterbuchseiten dieser Wörter verlinken auf ihre Gruppe.</p>"
     dictation_html: "<p>Hör dir eine echte Aufnahme an und schreib auf, was du hörst. Es sprechen Muttersprachler aus Taiwan, und die Sätze sind nach Wortstufe sortiert: 1 ist am leichtesten.</p><p>Hör so oft zu, wie du willst. Ist es zu schnell, verlangsame es mit dem Button daneben. „Übersetzung“ verrät die Bedeutung, wenn du gar nichts verstehst.</p><p>Zhuyin kannst du direkt hier tippen: Schalte ㄅㄆㄇ ein und drück die Tasten der taiwanischen Belegung oder die Buttons auf dem Bildschirm. Die Tonzeichen liegen auf den Tasten 6, 3, 4 und 7; der erste Ton bleibt unmarkiert.</p>"
-    desk_html: "<p>Die Startseite richtet sich nach dem Modus, den du gewählt hast. <strong>TOCFL</strong> zeigt den Countdown bis zur Prüfung, deinen Stand pro Stufe, eine Probeprüfung und die Grammatik der Stufe. <strong>Eigene Wörter</strong> zeigt die Wiederholungen deiner eigenen Stapel und einen schnellen Weg, Wörter aus dem Unterricht hinzuzufügen. <strong>Unsere Methode</strong> zeigt den nächsten Schritt in der Phonetik oder im Kurs und dazu die Karten des Tages. Den Modus wechselst du im Profil oder über den Link „ändern“ neben der Überschrift.</p><p>Die Zähler: <strong>fällig</strong> heißt, wie viele Karten heute laut FSRS-Plan dran sind, <strong>neu</strong>, wie viel ungesehenen Stoff die App zusätzlich hinzunehmen würde (das Pensum kommt aus deinem Prüfungsplan, ohne Plan aus den Einstellungen), und <strong>im Stapel</strong>, wie viele Karten überhaupt im Spiel sind. Der große Button führt immer dorthin, wo es sinnvoll weitergeht.</p>"
+    desk_html: "<p>Die Startseite richtet sich nach dem Modus, den du gewählt hast. <strong>TOCFL</strong> zeigt den Countdown bis zur Prüfung, deinen Stand pro Stufe, die offiziellen TOCFL-Prüfungen und die Grammatik der Stufe. <strong>Eigene Wörter</strong> zeigt die Wiederholungen deiner eigenen Stapel und einen schnellen Weg, Wörter aus dem Unterricht hinzuzufügen. <strong>Unsere Methode</strong> zeigt den nächsten Schritt in der Phonetik oder im Kurs und dazu die Karten des Tages. Den Modus wechselst du im Profil oder über den Link „ändern“ neben der Überschrift.</p><p>Die Zähler: <strong>fällig</strong> heißt, wie viele Karten heute laut FSRS-Plan dran sind, <strong>neu</strong>, wie viel ungesehenen Stoff die App zusätzlich hinzunehmen würde (das Pensum kommt aus deinem Prüfungsplan, ohne Plan aus den Einstellungen), und <strong>im Stapel</strong>, wie viele Karten überhaupt im Spiel sind. Der große Button führt immer dorthin, wo es sinnvoll weitergeht.</p>"
     progress_html: "<p>Die <strong>Serie</strong> zählt, an wie vielen Tagen in Folge du wiederholt hast. Ein Tag geht von Mitternacht bis Mitternacht in der Zeitzone deines Geräts; wenn du verreist, bleiben die schon gezählten Tage, wie sie sind. Nach 30 Tagen in Folge beendet eine Pause von bis zu 2 Tagen die Serie nicht mehr, nach 90 Tagen in Folge ohne Ruhetag eine Pause von bis zu 4 Tagen. Ruhetage werden nicht mitgezählt, und nach einem Ruhetag beginnt die Zählung bis zum nächsten von vorn. Die <strong>Behaltensrate</strong> ist der Anteil von „Gut“ oder besser unter den Karten, die laut FSRS fällig waren: Liegt sie deutlich unter dem Zielwert in den Einstellungen, sind die Abstände zu lang.</p><p>Zustände: <strong>ungesehen</strong> wurde noch nie gezeigt, <strong>in Lernphase</strong> steckt noch in den Lernschritten, <strong>jung</strong> hat einen Abstand unter drei Wochen, <strong>ausgereift</strong> darüber. <strong>Problemkarten</strong> sind die, die du immer wieder vergisst; sie gezielt neu zu lernen ist günstiger, als sie weiter durch den Plan laufen zu lassen.</p>"
     plan_html: "<p>Nenne eine TOCFL-Zielstufe und ein Datum, und die App rechnet aus, wie viel neuer Stoff pro Tag nötig ist, um die Stufe bis dahin abzuschließen. Das Pensum wird täglich aus dem bereits Gelernten neu berechnet; ein ausgelassener Tag wirft den Plan also nicht um, er hebt das Pensum nur etwas an.</p><p>Ist das Pensum nicht zu schaffen, wird es orange markiert: Bis zu diesem Datum lässt sich die Stufe nicht abschließen. Verschieb dann das Datum oder nimm dir eine niedrigere Stufe vor.</p>"
     cangjie_lessons_html: "<p>Cangjie ist die taiwanische Art, Langzeichen nach ihrer Form statt nach ihrem Klang zu tippen: Ein Zeichen wird in sichtbare Teile zerlegt, und jedem Teil entspricht eine Buchstabentaste. Dieses Lehrbuch behandelt nur die fünfte Generation der Methode (倉頡五代) – nicht Cangjie 3 und nicht das vereinfachte Cangjie.</p><p>Die Reihenfolge: zuerst vier Lektionen dazu, wie ein Code aufgebaut ist, dann je eine Lektion für jede der sechsundzwanzig Tasten, dann die Zerlegungsregeln und die geschlossenen Ausnahmelisten. Am Ende stehen Taiwans eigene Zeichen und der gesamte Stoff von Novice 1–2.</p><p>Jede Lektion hat ihre eigenen Übungen: die Taste zu einer Form nennen, die erste Taste eines Zeichens nennen, die richtige Zerlegung wählen und einen vollständigen Code tippen. Freies Tippen gibt es getrennt davon im <strong>Cangjie-Trainer</strong> unter „Üben“.</p>"
@@ -3764,13 +3762,13 @@ de:
     reader_html: "<p>Lies echtes Mandarin mit eingebautem Wörterbuch. Wörter, die du schon kennst, sind ausgegraut; alles Neue ist nach Stufe eingefärbt und unterstrichen, die Lesung steht darüber.</p><p>Tippe auf ein Wort, und du bekommst den ganzen Eintrag, das Audio und einen Button, um es zu lernen. Den ganzen Text machst du mit einem Klick zu einem Stapel.</p><p>Füge selbst beliebigen Text ein oder importiere Liedtexte. Kurzzeichen werden immer zuerst in Langzeichen umgewandelt.</p>"
     placement_html: "<p>Ein adaptiver Test, der in etwa fünf Minuten deine Stufe ermittelt und dann anbietet, alles bis einschließlich dieser Stufe als bekannt zu markieren.</p><p>Die Fragen werden schwerer, solange du richtig antwortest, und leichter, wenn du danebenliegst. Die Schätzung ist absichtlich grob – auf dem Ergebnisbildschirm kannst du sie vor dem Übernehmen anpassen.</p><p>Das Markieren ist sicher: Was du schon lernst, behält seinen Fortschritt, und die markierten Einträge werden über die nächsten Wochen verteilt, damit sich die Wiederholungen nie zu einem Berg auftürmen.</p>"
     phrases_html: "<p>Ganze Äußerungen statt einzelner Vokabeln. Jede Karte ist ein Muster mit Lücken, die du aus dem Wörterbuch füllst – so deckt eine Zeile hundert Bestellungen im Teeladen ab.</p><p>Karten mit <strong>Du hörst</strong> sind die Hälfte, die jeder Sprachführer weglässt: die Fragen, die das Personal an der Theke auf dich abfeuert. Sie zu verstehen, ist wichtiger, als perfekte Sätze zu bilden.</p><p>Wo eine Form aus China zwar verstanden wird, aber importiert klingt, steht die taiwanische Form da und die andere ist durchgestrichen.</p>"
-    everyday_html: "<p>Wortschatz, der wirklich taiwanisch ist und auf keiner Prüfungsliste steht – Kürzel zum Bestellen von Getränken, Slang aus dem Taiwanischen (Hokkien), die Wörter, die man in Taiwan benutzt, wo man in China etwas anderes sagt.</p><p>Filtere nach Lebensbereich oder nach der Herkunft des Worts. Was als derb markiert ist, ist auch derb. Wo China eine Entsprechung hat, wird sie gezeigt, damit du den Unterschied siehst, statt nur eine Form auswendig zu lernen.</p>"
+    everyday_html: "<p>Wortschatz, der wirklich taiwanisch ist und auf keiner Prüfungsliste steht – Kürzel zum Bestellen von Getränken, Slang aus dem taiwanischen Hokkien, die Wörter, die man in Taiwan benutzt, wo man in China etwas anderes sagt.</p><p>Filtere nach Lebensbereich oder nach der Herkunft des Worts. Was als derb markiert ist, ist auch derb. Wo China eine Entsprechung hat, wird sie gezeigt, damit du den Unterschied siehst, statt nur eine Form auswendig zu lernen.</p>"
     variants_html: "<p>Wo Taiwan von China, Hongkong und Singapur abweicht – darin, wie ein Wort gelesen wird, welches Zeichen man schreibt oder welches Wort man überhaupt wählt.</p><p>Genau diese Unterschiede verraten, dass jemand sein Mandarin anderswo gelernt hat. Was umstritten ist oder sich kürzlich geändert hat, ist im Text gekennzeichnet und wird nicht als entschieden hingestellt.</p>"
     calendar_html: "<p>Die zwölf Feste, die in Taiwan wirklich den Rhythmus des Jahres bestimmen – jedes mit der Regel, die sein Datum festlegt, statt eines Datums, das du nächstes Jahr wieder nachschlagen müsstest.</p><p>Der Abschnitt zum Mondkalender erklärt die Zählung selbst – warum 初五 bedeutet, was es bedeutet, und warum 春節 wandert. Beide Umrechner laufen im Browser: Der für 民國 ist reine Arithmetik, der für den Mondkalender nutzt eine mit dem Hong Kong Observatory abgeglichene Tabelle.</p><p>Wörter zu jedem Fest kannst du direkt aus der Liste zum Lernen hinzufügen, sofern das Wörterbuch sie schon hat.</p>"
     metro_html: "<p>Alle Linien des Netzes von Taipeh und Neu-Taipeh mit ihren Stationen in offizieller Reihenfolge. Tippe auf eine Station, und die Infokarte oben zeigt Zhuyin, Pinyin und Bedeutung; von dort aus kannst du den ganzen Wörterbucheintrag öffnen oder die Station zu einem Stapel hinzufügen.</p><p>Leere Punkte sind Umsteigestationen – die Infokarte nennt jede Linie, zu der die Station gehört. Der Plan ist nicht schematisch, sondern lagegetreu: Jede Station steht dort, wo sie wirklich liegt.</p>"
     games_html: "<p>Der Wortschatz zu taiwanischem Mahjong, Mahjong nach den offiziellen chinesischen Regeln, Xiangqi, Go und Brettspielen – jedes Wort erklärt durch das, was es im Spiel bewirkt. Ein Regelbuch ist das nicht: Ziel ist, dem Gespräch am Tisch zu folgen und Schilder, Apps und Streams zu verstehen.</p><p>Die Tabs teilen den Wortschatz nach Spiel und innerhalb jedes Spiels nach Funktion: Steine und Figuren, Spielablauf, Ansagen, Kombinationen, Strategie, was am Tisch gesagt wird. Ein grüner Punkt markiert, was man außerhalb Taiwans anders sagt, und wo China ein anderes Wort verwendet, steht es neben dem Eintrag. Die Bedeutungen sind mit dem Wörterbuch des Bildungsministeriums, den taiwanischen Regeln für das Spiel mit sechzehn Steinen und den offiziellen chinesischen Regeln von 1998 abgeglichen.</p>"
     notices_html: "<p>Die Papiere, die man als Neuankömmling in Taiwan lesen muss, sortiert danach, wo sie dir begegnen: in der Praxis, bei der Arbeit, auf der Bank und der Post, zu Hause, in der Schule. Jedes ist als Muster mit erfundenen Angaben gezeichnet, aber die Feldbezeichnungen und Standardformulierungen sind echt – was du hier lernst, steht so auch auf dem echten Formular.</p><p>Unter jedem Feld steht, was es bedeutet und was du damit tun musst; die wichtigste Zeile – die Dosis, der Auszahlungsbetrag, die Zahlungsfrist – ist markiert. Tippe auf ein Wort, um Lesung und Bedeutung zu sehen, oder schalte oben Zhuyin ein, dann steht die Lesung über jedem Zeichen.</p>"
-    medicine_html: "<p>Westliche Medizin, wie man in Taiwan wirklich darüber spricht: Körper und Organe, Krankheiten so, wie der Arzt sie nennt und wie man zu Hause dazu sagt, die Impfungen nach dem Impfplan der taiwanischen CDC und die Schilder, denen du durch ein Krankenhaus folgst – 掛號, 批價, 領藥. Tippe auf eine Beschriftung in den Bildern, um die Lesung zu sehen, und öffne dann den ganzen Wörterbucheintrag.</p><p>Wo ein Fachbegriff ein Alltagswort neben sich hat (闌尾炎 neben 盲腸炎), stehen beide nebeneinander. Begriffe, die sich vom Gebrauch in China unterscheiden, sind markiert, und Lehnwörter aus dem Taiwanischen (Hokkien) tragen ihre Lesung in Tâi-lô. Alles ist mit den Wörterbüchern des Bildungsministeriums und mit Taiwans eigenen Gesundheitsbehörden abgeglichen.</p>"
+    medicine_html: "<p>Westliche Medizin, wie man in Taiwan wirklich darüber spricht: Körper und Organe, Krankheiten so, wie der Arzt sie nennt und wie man zu Hause dazu sagt, die Impfungen nach dem Impfplan der taiwanischen CDC und die Schilder, denen du durch ein Krankenhaus folgst – 掛號, 批價, 領藥. Tippe auf eine Beschriftung in den Bildern, um die Lesung zu sehen, und öffne dann den ganzen Wörterbucheintrag.</p><p>Wo ein Fachbegriff ein Alltagswort neben sich hat (闌尾炎 neben 盲腸炎), stehen beide nebeneinander. Begriffe, die sich vom Gebrauch in China unterscheiden, sind markiert, und Lehnwörter aus dem taiwanischen Hokkien tragen ihre Lesung in Tâi-lô. Alles ist mit den Wörterbüchern des Bildungsministeriums und mit Taiwans eigenen Gesundheitsbehörden abgeglichen.</p>"
     dict_html: "<p>Ein einziges Wörterbuch: Einzelwörter und feste Wendungen sind hier einfach Einträge, ohne Trennung. Die Grenze ist ohnehin willkürlich – 便利商店 und 超商 bedeuten dasselbe, und sie in zwei getrennten Listen zu suchen, ergab keinen Sinn.</p><p>Die Schaltflächen für die <strong>TOCFL-Stufe</strong> grenzen auf ein Prüfungsband ein, die Reihe der TBCL-Stufen auf eine einzelne TBCL-Stufe, und der Fortschrittsfilter zeigt nur neue, begonnene oder bekannte Einträge.</p><p>Innerhalb einer Stufe sind die Einträge nach <strong>Häufigkeit</strong> sortiert – die häufigsten zuerst. Stell die Sortierung um, um rein nach Häufigkeit zu vergleichen. Tippe auf einen Eintrag, um den ganzen Artikel zu öffnen, oder leg ihn mit dem Button <strong>+</strong> direkt in einen Stapel.</p>"
     chengyu_html: "<p>成語 sind viersilbige feste Wendungen, die aus klassischen Texten und Gleichnissen stammen. Was sie wörtlich sagen, ist oft weit von dem entfernt, was sie bedeuten: 雪中送炭 heißt wörtlich „im Schnee Holzkohle bringen“, bedeutet aber „genau dann helfen, wenn Hilfe gebraucht wird“. Deshalb trägt jede Redewendung hier nicht nur eine Übersetzung, sondern auch eine <strong>Färbung</strong> – anerkennend, neutral oder missbilligend. Ob du etwas 十拿九穩 oder 莫名其妙 nennst, macht einen himmelweiten Unterschied.</p><p>Die Liste stammt aus dem Wörterbuch: Manche Redewendungen sind anhand von Wörterbuchangaben markiert, andere wurden von Hand geprüft – diese haben einen Hinweis, wann man sie tatsächlich sagt, und ein echtes Beispiel. Tippe auf eine Redewendung, um den ganzen Eintrag mit Audio, Zerlegung der Zeichen und Beispielsätzen zu öffnen.</p>"
     tbcl_html: "<p>TBCL (臺灣華語文能力基準) ist die Skala, nach der Mandarin in Taiwan tatsächlich unterrichtet wird: sieben Stufen, von eins bis sieben. Sie ist anders aufgebaut als die TOCFL-Prüfung – sie folgt einem Lehrplan, nicht einem Prüfungsformat.</p><p>Innerhalb einer Stufe reichen die Einträge vom häufigsten bis zum seltensten. Der Balken zeigt, wie viel von der Stufe du schon kannst – mitgezählt wird alles, was du irgendwo in der App gelernt hast, nicht nur hier.</p>"
@@ -3970,6 +3968,26 @@ de:
       specimen:
         meaning: Ananas
         caption: Ein Wort. Fünf Dinge, die man sich einzeln merken muss – jedes mit eigenem Wiederholungstermin.
+    start:
+      heading: Wo du anfangen kannst
+      lede: Diese Bereiche kannst du ohne Konto nutzen.
+      course:
+        one: "Mein eigener Kurs: %{count} Lektion von Novice 1 bis A2. Eine durchgehende Geschichte – du bist gerade in Taiwan gelandet – erzählt in Dialogen aus dem echten Leben. Der gesamte TOCFL-Wortschatz und jeder Grammatikpunkt Stufe für Stufe, dazu Schriftzeichen, Notizen zur Kultur und Übungen."
+        other: "Mein eigener Kurs: %{count} Lektionen von Novice 1 bis A2. Eine durchgehende Geschichte – du bist gerade in Taiwan gelandet – erzählt in Dialogen aus dem echten Leben. Der gesamte TOCFL-Wortschatz und jeder Grammatikpunkt Stufe für Stufe, dazu Schriftzeichen, Notizen zur Kultur und Übungen."
+      exams:
+        one: "%{count} offizielle Probeprüfung mit den Originalaufnahmen, einem Timer und einer Punktzahl nach der offiziellen Skala."
+        other: "%{count} offizielle Probeprüfungen mit den Originalaufnahmen, einem Timer und einer Punktzahl nach der offiziellen Skala."
+      graded:
+        one: "%{count} Geschichte, geschrieben für die Wörter, die du schon kennst."
+        other: "%{count} Geschichten, geschrieben für die Wörter, die du schon kennst."
+      grammar:
+        one: "%{count} Thema in einfacher Sprache, nach TOCFL-Stufen geordnet."
+        other: "%{count} Themen in einfacher Sprache, nach TOCFL-Stufen geordnet."
+      hook:
+        question: Die Hauptfigur der Lektionen bist du. Wie heißt du?
+        placeholder: Name (optional)
+        open: Erste Lektion öffnen
+        note: Dein Name bleibt in deinem Browser.
     is:
       heading: Was das hier ist
       items:

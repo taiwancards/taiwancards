@@ -19,7 +19,7 @@ RSpec.describe "Customizable bottom tabs" do
 
   it "picks the default tabs for the study mode" do
     {
-      "tocfl" => [mock_exams_path, grammar_path],
+      "tocfl" => [exams_path, grammar_path],
       "classes" => [desks_path, reader_path],
       "guided" => [course_path, graded_path]
     }.each do |goal, paths|

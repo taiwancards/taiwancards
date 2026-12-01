@@ -9,6 +9,14 @@ RSpec.describe "Handwriting and stroke data" do
     expect(response.body).to(include("data-controller=\"handwriting\""))
   end
 
+  it(
+    "gives the recognizer a message for a drawing too long to match",
+    if: SharedAssets.carried?("json", HandwritingController::DATA)
+  ) do
+    get("/handwriting")
+    expect(response.body).to(include("data-too-long=\"#{CGI.escapeHTML(I18n.t("handwriting.too_long"))}\""))
+  end
+
   describe "stroke data endpoint", if: Huayu::StrokeData.available? do
     it "serves hanzi-writer stroke JSON for a known character" do
       get("/characters/#{CGI.escape("一")}/strokes")
@@ -16,6 +24,15 @@ RSpec.describe "Handwriting and stroke data" do
       data = JSON.parse(response.body)
       expect(data["strokes"]).to(be_an(Array).and(be_present))
       expect(data["medians"]).to(be_an(Array).and(be_present))
+    end
+
+    it "serves the same stroke JSON with and without a version in the address" do
+      get("/characters/#{CGI.escape("一")}/strokes")
+      bare = response.body
+      get("/characters/#{CGI.escape("一")}/strokes", params: {v: Huayu::StrokeData.version})
+
+      expect(response).to(have_http_status(:ok))
+      expect(response.body).to(eq(bare))
     end
 
     it "serves stroke JSON to a reader whose interface writes Han" do

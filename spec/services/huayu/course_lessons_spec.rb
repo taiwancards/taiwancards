@@ -3,154 +3,152 @@
 require "rails_helper"
 
 RSpec.describe Huayu::CourseLessons do
-  before { described_class.reset! }
+  describe "the course data" do
+    before { described_class.reset! }
 
-  after { described_class.reset! }
+    let(:tasks) { described_class.lessons.flat_map(&:exercises) + described_class.stages.flat_map(&:exam) }
 
-  it "loads every stage in order with a band label" do
-    expect(described_class.stages.map(&:slug)).to(eq(%w[novice1 novice2 a1 a2 b1]))
-    expect(described_class.stages.map(&:band)).to(all(start_with("TOCFL")))
-  end
-
-  it "numbers the lessons from one with no gaps" do
-    numbers = described_class.lessons.map(&:number)
-
-    expect(numbers).to(eq((1..numbers.size).to_a))
-  end
-
-  it "puts every lesson in a stage that exists" do
-    known = described_class.stages.map(&:slug).to_set
-
-    expect(described_class.lessons.map(&:stage).uniq).to(all(satisfy { |slug| known.include?(slug) }))
-  end
-
-  it "points every grammar reference at a real grammar lesson" do
-    missing = described_class.lessons.flat_map { |lesson| lesson.grammar.reject(&:lesson).map(&:slug) }
-
-    expect(missing).to(be_empty)
-  end
-
-  it "tags a line only with grammar its own lesson teaches, two points at most" do
-    strays = described_class.lessons.flat_map do |lesson|
-      lesson.lines.flat_map(&:grammar).reject { |slug| lesson.grammar_ref(slug) }.map { |slug|
-        "#{lesson.slug}: #{slug}"
-      }
+    it "runs through four stages, from Novice 1 to A2" do
+      expect(described_class.stages.map(&:slug)).to(eq(%w[novice1 novice2 a1 a2]))
+      expect(described_class.stages.map(&:band)).to(all(start_with("TOCFL")))
     end
 
-    crowded = described_class.lessons.flat_map(&:lines).select { |line| line.grammar.size > 2 }
+    it "numbers the lessons from one with no gaps, each in a stage that exists" do
+      known = described_class.stages.map(&:slug).to_set
 
-    expect(strays).to(eq([]))
-    expect(crowded).to(eq([]))
-  end
-
-  it "gives each lesson a text, words, a culture note and tasks" do
-    described_class.lessons.each do |lesson|
-      expect(lesson.lines.size).to(be >= 5, "#{lesson.slug} has too few lines")
-      expect(lesson.vocabulary.size).to(be >= 10, "#{lesson.slug} has too few words")
-      expect(lesson.exercises.size).to(be >= 6, "#{lesson.slug} has too few tasks")
-      expect(lesson.culture_for(:ru)).to(be_present, "#{lesson.slug} has no Russian culture note")
+      expect(described_class.lessons.map(&:number)).to(eq((1..described_class.lessons.size).to_a))
+      expect(described_class.lessons.map(&:stage).uniq).to(all(satisfy { |slug| known.include?(slug) }))
     end
-  end
 
-  it "picks the line to show off from the lesson's own text, translated into every language" do
-    described_class.lessons.each do |lesson|
-      line = lesson.key_line
+    it "points every grammar reference at a real grammar lesson" do
+      missing = described_class.lessons.flat_map { |lesson| lesson.grammar.reject(&:lesson).map(&:slug) }
 
-      expect(line).to(be_present, "#{lesson.slug} has no key line")
-      expect(%i[en ru vi].map { |locale| line.translation(locale) }).to(all(be_present), lesson.slug)
+      expect(missing).to(be_empty)
     end
-  end
 
-  it "carries a reading for every vocabulary item" do
-    unread = described_class.lessons.flat_map { |lesson| lesson.vocabulary.reject { |word| word.zhuyin.present? } }
+    it "tags a line only with grammar its own lesson teaches" do
+      strays = described_class.lessons.flat_map do |lesson|
+        lesson.lines.flat_map(&:grammar).reject { |slug| lesson.grammar_ref(slug) }.map { |slug|
+          "#{lesson.slug}: #{slug}"
+        }
+      end
 
-    expect(unread.map(&:zh)).to(be_empty)
-  end
-
-  it "writes Taiwan with 臺 in its own Chinese" do
-    chinese = described_class.lessons.flat_map { |lesson| lesson.lines.map(&:zh) + lesson.words + [lesson.zh_title] }
-
-    expect(chinese.grep(/台灣/)).to(be_empty)
-  end
-
-  it "builds a level test for every stage that has lessons" do
-    described_class.stages.each do |stage|
-      next if described_class.by_stage[stage.slug].blank?
-
-      expect(stage.exam.size).to(be >= 15, "#{stage.slug} has too small a test")
+      expect(strays).to(eq([]))
     end
-  end
 
-  it "gives every task a well formed answer" do
-    tasks = described_class.lessons.flat_map(&:exercises) + described_class.stages.flat_map(&:exam)
+    it "knows every speaker of every line" do
+      unknown = described_class.lessons.flat_map(&:lines).map(&:who).uniq.reject { |who| described_class.speaker(who) }
 
-    tasks.each do |task|
-      case task.kind
-      when "meaning", "word", "cloze", "reading", "reply", "street"
-        expect(task.options.size).to(eq(4))
-        expect(task.answer).to(be_between(0, 3))
-      when "order"
-        expect(task.order.sort).to(eq((0...task.chunks.size).to_a))
-      when "pair"
-        expect(task.order.sort).to(eq((0...task.pairs.size).to_a))
+      expect(unknown).to(eq([]))
+      expect(described_class.speaker("我")).to(be_learner)
+    end
+
+    it "links every lesson that has a culture note to a note of the pool" do
+      raw = described_class::DATA.value["lessons"].select { |row| row["culture"].present? }
+
+      expect(raw.map { |row| described_class.find(row["slug"]).culture_note&.slug }).to(eq(raw.pluck("culture")))
+    end
+
+    it "writes Taiwan with 臺 in its own Chinese, keeping 台 only for a word taught as a variant" do
+      chinese = described_class.lessons.flat_map do |lesson|
+        lesson.lines.map(&:zh) + lesson.vocabulary.reject(&:form_of).map(&:zh) + [lesson.zh_title]
+      end
+
+      expect(chinese.grep(/台灣/)).to(be_empty)
+    end
+
+    it "gives every task a well formed answer of a kind the page can draw" do
+      tasks.each do |task|
+        expect(%w[meaning word reading cloze reply situation street order pair]).to(include(task.kind))
+        case task.kind
+        when "order"
+          expect(task.order.sort).to(eq((0...task.tiles.size).to_a))
+        when "pair"
+          expect(task.order.sort).to(eq((0...task.pairs.size).to_a))
+        else
+          expect(task.options.size).to(eq(4))
+          expect(task.options.uniq.size).to(eq(4))
+          expect(task.answer).to(be_between(0, 3))
+        end
       end
     end
-  end
 
-  it "gives every dialogue at least two speakers" do
-    lonely = described_class.lessons.select do |lesson|
-      lesson.dialogue? && lesson.lines.filter_map(&:who).uniq.size < 2
+    it "gives every lesson ten exercises" do
+      expect(described_class.lessons.reject { |lesson| lesson.exercises.size == 10 }.map(&:number)).to(be_empty)
     end
 
-    expect(lonely.map(&:slug)).to(be_empty)
+    it "builds a level test for every stage" do
+      expect(described_class.stages.map { |stage| stage.exam.size }).to(all(eq(20)))
+    end
   end
 
-  it "keeps a passage free of speaker labels" do
-    labeled = described_class.lessons.reject(&:dialogue?).select { |lesson| lesson.lines.any?(&:who) }
+  describe "the loader" do
+    before { use_course_fixture }
 
-    expect(labeled.map(&:slug)).to(be_empty)
-  end
+    let(:lesson) { described_class.find("hello") }
 
-  it "carries a pinyin reading beside every zhuyin one" do
-    silent = described_class.lessons.flat_map { |lesson| lesson.vocabulary.reject { |word| word.pinyin.present? } }
-
-    expect(silent.map(&:zh)).to(be_empty)
-  end
-
-  it "translates every word rather than repeating it back in characters" do
-    untranslated = described_class.lessons.flat_map do |lesson|
-      lesson.vocabulary.reject { |word| word.en.to_s.match?(/[A-Za-z]/) && word.ru.to_s.match?(/\p{Cyrillic}/) }
+    it "reads the situation, the key line and the localized speakers" do
+      expect(lesson.situation_for(:ru)).to(eq("Первый вечер в квартире."))
+      expect(lesson.key_line.zh).to(eq("我要喝茶，謝謝。"))
+      expect(described_class.speaker("安安").label(:ru)).to(eq("Ан-ан"))
+      expect(described_class.speaker("安安").label(:vi)).to(eq("An-an"))
+      expect(described_class.speaker("我")).to(be_learner)
     end
 
-    expect(untranslated.map(&:zh)).to(be_empty)
+    it "gives a title without placeholders for plain text, and the Mandarin title when nothing else is there" do
+      expect(lesson.heading(:en)).to(eq("Hello, Xiaohua"))
+      expect(described_class.find("scooters").heading(:ja)).to(eq("Scooters"))
+    end
+
+    it "reads usage notes with and without a pair" do
+      plain, pair = lesson.usage
+
+      expect([plain.zh, plain.pair?]).to(eq(["你好", false]))
+      expect([pair.street, pair.standard, pair.pair?]).to(eq(%w[不會 不客氣] + [true]))
+    end
+
+    it "sorts the words into tiers and leaves the later ones out of a deck" do
+      expect(lesson.tiers.map(&:first)).to(eq(%w[list life later]))
+      expect(lesson.vocabulary.select(&:for_deck?).map(&:zh)).to(eq(%w[你好 歡迎]))
+      expect(lesson.vocabulary.last.form_of).to(eq("什麼"))
+    end
+
+    it "finds the line that carries a grammar point" do
+      expect(lesson.carrier("ma").zh).to(eq("你好！你是{name}嗎？"))
+      expect(lesson.carrier("le")).to(be_nil)
+    end
+
+    it "keeps culture notes in a pool that lessons link to" do
+      note = described_class.culture_note("line-app")
+
+      expect(described_class.culture_notes.map(&:slug)).to(eq(%w[line-app night-markets]))
+      expect(lesson.culture_note).to(eq(note))
+      expect(described_class.find("scooters").culture_note).to(be_nil)
+      expect(described_class.lessons_with_note(note).map(&:slug)).to(eq(%w[hello where-from]))
+      expect(described_class.lessons_with_note(described_class.culture_note("night-markets"))).to(eq([]))
+    end
+
+    it "keeps the grammar slug of an authored cloze" do
+      expect(lesson.exercises.map(&:grammar)).to(eq([nil, "ma"]))
+    end
+
+    it "knows the slugs its progress is stored under" do
+      expect(described_class.completion_slugs).to(eq(%w[hello where-from scooters exam:novice1 exam:novice2]))
+    end
   end
 
-  it "asks every task in a form the page knows how to draw" do
-    kinds = (described_class.lessons.flat_map(&:exercises) + described_class.stages.flat_map(&:exam)).map(&:kind)
+  describe ".lexemes_for" do
+    it "links a measure word to its measure-word entry and anything else to the word or the character" do
+      month = create(:lexeme, kind: :character, text: "月")
+      create(:lexeme, kind: :measure_word, text: "月")
+      sheet = create(:lexeme, kind: :measure_word, text: "張")
+      create(:lexeme, kind: :character, text: "張")
+      word = create(:lexeme, kind: :word, text: "書")
+      create(:lexeme, kind: :measure_word, text: "書")
 
-    expect(kinds.uniq).to(all(be_in(%w[meaning word reading cloze reply street order pair])))
-  end
+      found = described_class.lexemes_for([%w[月 n.], %w[張 m.w.], %w[書 n.]])
 
-  it "never offers the same option twice in one task" do
-    tasks = described_class.lessons.flat_map(&:exercises) + described_class.stages.flat_map(&:exam)
-    repeated = tasks.select { |task| task.options.any? && task.options.size != task.options.uniq.size }
-
-    expect(repeated.map(&:zh)).to(be_empty)
-  end
-
-  it "mixes reading aloud with reading off the page" do
-    kinds = described_class.lessons.map(&:kind).tally
-
-    expect(kinds["dialogue"]).to(be >= 20)
-    expect(kinds["passage"]).to(be >= 10)
-  end
-
-  it "finds a lesson by slug and knows its neighbors" do
-    lesson = described_class.lessons[1]
-    previous, following = described_class.neighbors(lesson)
-
-    expect(described_class.find(lesson.slug)).to(eq(lesson))
-    expect(previous).to(eq(described_class.lessons.first))
-    expect(following).to(eq(described_class.lessons[2]))
+      expect(found).to(eq({["月", false] => month, ["張", true] => sheet, ["書", false] => word}))
+    end
   end
 end

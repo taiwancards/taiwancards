@@ -219,23 +219,6 @@ RSpec.describe "Onboarding" do
     expect(response.body).to(include(desk_path))
   end
 
-  it "keeps START on the first-steps track until a beginner finishes it" do
-    expect(desk_start_path).to(eq(starter_lesson_path(Huayu::StarterTrack.lessons.first)))
-
-    Huayu::StarterTrack.lessons.each do |lesson|
-      CourseCompletion.record(
-        user: @authenticated_user,
-        slug: "#{Learn::Starter::PREFIX}#{lesson.slug}",
-        score: 1,
-        total: 1
-      )
-    end
-
-    Onboarding::Path::STEPS.each_key { |key| @authenticated_user.mark_path_step!(key) }
-
-    expect(desk_start_path).to(eq(study_path(mode: "today")))
-  end
-
   it "offers a way back to the roadmap from a step page" do
     get(practice_typing_path)
 

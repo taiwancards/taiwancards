@@ -33,14 +33,20 @@ module Huayu
       .freeze
 
     DATA_OPTIONAL = %w[
+      dictionaries/moe_strokes/graphics.txt
       huayu/bigram_frequency.json
       huayu/segmentation_vocab.json
       huayu/song_vocabulary.json
       huayu/cangjie_index.json
       huayu/cangjie_lessons.json
+      huayu/course_cast.json
+      huayu/course_countries.json
+      huayu/course_order_extras.json
+      huayu/course_segmentation.json
       huayu/hanzi_structure.json
       huayu/holidays.json
       huayu/lunar_years.json
+      huayu/name_readings.json
       huayu/phonetics.json
       huayu/solar_terms.json
       huayu/tea_classes.json
@@ -53,7 +59,8 @@ module Huayu
       dictionaries/cangjie5.tsv
       dictionaries/cedict.json
       dictionaries/makemeahanzi/dictionary.txt
-      dictionaries/makemeahanzi/graphics.txt
+      corpora/moe-strokes/xml
+      corpora/moe-strokes/characters.json
       dictionaries/simp_to_trad.txt
     ]
       .freeze

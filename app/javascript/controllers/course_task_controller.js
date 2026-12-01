@@ -1,5 +1,6 @@
 import { Controller } from "@hotwired/stimulus";
 import { revealOptions } from "lib/aloud";
+import { orderSolved, pairsVerdict } from "lib/course_answers";
 
 const RIGHT = ["border-emerald-500", "bg-emerald-500/10"];
 const WRONG = ["border-red-500", "bg-red-500/10"];
@@ -13,10 +14,12 @@ export default class extends Controller {
     "left",
     "right",
     "note",
+    "solution",
   ];
   static values = {
     kind: String,
     answer: Number,
+    chunks: Array,
     rightLabel: String,
     wrongLabel: String,
   };
@@ -26,7 +29,6 @@ export default class extends Controller {
     this.placed = [];
     this.pendingLeft = null;
     this.matched = 0;
-    this.misses = 0;
   }
 
   reveal() {
@@ -43,9 +45,13 @@ export default class extends Controller {
       option.disabled = true;
       if (Number(option.dataset.slot) === this.answerValue) {
         option.classList.add(...RIGHT);
+        this.mark(option, "✓");
       }
     });
-    if (!correct) button.classList.add(...WRONG);
+    if (!correct) {
+      button.classList.add(...WRONG);
+      this.mark(button, "✗");
+    }
     this.settle(correct);
   }
 
@@ -55,12 +61,12 @@ export default class extends Controller {
     if (button.dataset.used === "true") return;
     button.dataset.used = "true";
     button.classList.add("opacity-40");
-    const slot = Number(button.dataset.slot);
-    this.placed.push(slot);
+    const text = button.textContent.trim();
+    this.placed.push(text);
     const token = document.createElement("span");
     token.className = "rounded-md bg-muted px-2 py-1 text-base font-medium";
     token.lang = "zh-TW";
-    token.textContent = button.textContent.trim();
+    token.textContent = text;
     this.trayTarget.appendChild(token);
   }
 
@@ -76,10 +82,11 @@ export default class extends Controller {
 
   check() {
     if (this.settled) return;
-    if (this.placed.length !== this.chunkTargets.length) return;
-    const correct = this.placed.every((slot, index) => slot === index);
+    if (this.placed.length === 0) return;
+    const correct = orderSolved(this.placed, this.chunksValue);
     this.chunkTargets.forEach((button) => (button.disabled = true));
     this.trayTarget.classList.add(...(correct ? RIGHT : WRONG), "border");
+    if (!correct && this.hasSolutionTarget) this.solutionTarget.hidden = false;
     this.settle(correct);
   }
 
@@ -104,14 +111,21 @@ export default class extends Controller {
         element.classList.add(...RIGHT);
       });
       this.matched += 1;
-      if (this.matched === this.leftTargets.length)
-        this.settle(this.misses === 0);
+      const verdict = pairsVerdict(this.matched, this.leftTargets.length);
+      if (verdict !== null) this.settle(verdict);
     } else {
-      this.misses += 1;
       button.classList.add(...WRONG);
       setTimeout(() => button.classList.remove(...WRONG), 600);
     }
     this.pendingLeft = null;
+  }
+
+  mark(button, glyph) {
+    const sign = document.createElement("span");
+    sign.setAttribute("aria-hidden", "true");
+    sign.className = "me-1.5 font-semibold";
+    sign.textContent = glyph;
+    button.prepend(sign);
   }
 
   settle(correct) {
