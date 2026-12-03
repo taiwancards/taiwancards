@@ -960,6 +960,12 @@ id:
       skip: "Lewati"
       sign_in: "Perlu masuk: pelajaran ini menyimpan kata-katamu"
       restore: "Tampilkan lagi"
+    tab:
+      band: "Mulai"
+      title: "Bunyi dan zhuyin"
+      heading: "Langkah pertama"
+      chip: "sebelum Novice 1"
+      lede: "Belum bisa membaca zhuyin? Mulai dari sini: pelajaran singkat tentang bunyi, nada, dan kata-kata pertamamu. Sudah bisa membacanya? Langsung saja ke Novice 1."
   mail_links:
     note: Tautan di email ini membuka TaiwanCards dalam keadaan sudah masuk ke akunmu, jadi sekali klik kamu langsung sampai di halaman yang tepat. Jangan teruskan email ini ke orang lain, ya.
     opening:

@@ -15,8 +15,8 @@ class CourseController < ApplicationController
     @progress = learner_progress
     @completions = completions
     @resume = Huayu::CourseLessons.lessons.find { |lesson| @completions[lesson.slug].nil? } if @progress
-    @stage_tab = @resume&.stage || @stages.first&.slug
     @starter = Learn::Starter.new(current_user)
+    @stage_tab = starter_first? ? "starter" : (@resume&.stage || @stages.first&.slug)
   end
 
   def show
@@ -92,6 +92,8 @@ class CourseController < ApplicationController
 
   def completions = learner_progress&.completions || {}
 
+  def starter_first? = @starter.underway? && Huayu::CourseLessons.lessons.none? { |lesson| @completions[lesson.slug] }
+
   def set_lesson
     @lesson = Huayu::CourseLessons.find(params[:slug])
     raise ActiveRecord::RecordNotFound if @lesson.nil?
@@ -116,7 +118,7 @@ class CourseController < ApplicationController
     return nil unless @lesson == Huayu::CourseLessons.lessons.first && Huayu::StarterTrack.available?
 
     starter = Learn::Starter.new(current_user)
-    return course_path(anchor: @lesson.stage) if starter.guest?
+    return course_path(anchor: "starter") if starter.guest?
 
     starter_lesson_path(starter.next_lesson) if starter.underway?
   end

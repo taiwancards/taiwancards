@@ -1,0 +1,13 @@
+- starter = local_assigns.fetch(:starter)
+
+a.flex.min-h-11.basis-full.flex-row.items-center.gap-x-2.rounded-xl.border-2.border-border.bg-card.px-3.py-2.text-left.transition-colors[
+  class="sm:min-w-20 sm:flex-1 sm:basis-0 sm:flex-col sm:items-stretch sm:justify-start sm:gap-x-0"
+  href="#stage-starter" id="tab-starter" role="tab" aria-controls="stage-starter"
+  data-tabs-target="tab" data-tab-name="starter" data-action="tabs#select keydown->tabs#move" ]
+  span.whitespace-nowrap.text-sm.font-bold = t("starter.tab.band")
+  span.min-w-0.truncate.whitespace-nowrap.text-sm.font-medium class="sm:sr-only lg:not-sr-only lg:mt-0.5" = t("starter.tab.title")
+  span.hidden.whitespace-nowrap.text-2xs.tabular-nums.opacity-75 class="sm:mt-0.5 sm:block" = t("course.stage_lessons", count: starter.total)
+  - unless starter.guest?
+    span.ml-auto.block.h-1.w-16.shrink-0.overflow-hidden.rounded-full.bg-current/15[
+      class="sm:mt-1 sm:ml-0 sm:w-full" title="#{starter.done_count}/#{starter.total}" ]
+      span.block.h-full.rounded-full.bg-current.opacity-70 style="width: #{starter.percent}%"

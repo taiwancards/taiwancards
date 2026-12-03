@@ -37,12 +37,14 @@
       data-tabs-inactive-class="border-border bg-card text-foreground hover:bg-muted"
       data-action="hashchange@window->tabs#follow" ]
       nav.overflow-x-auto aria-label=t("course.title")
-        .flex.gap-1.5 class="sm:gap-2" role="tablist"
+        .flex.flex-wrap.gap-1.5 class="sm:flex-nowrap sm:gap-2" role="tablist"
+          - if Huayu::StarterTrack.available?
+            = render("course/starter_tab", starter: @starter)
           - @stages.each do |stage|
             - lessons = @by_stage[stage.slug].to_a
             - slice = @progress&.slice_for(stage.slug)
-            a.flex.min-h-11.min-w-20.flex-1.basis-0.flex-col.justify-start.rounded-xl.border-2.border-border.bg-card.px-1.5.py-2.text-left.transition-colors[
-              class="sm:px-3"
+            a.flex.min-h-11.min-w-0.flex-1.basis-0.flex-col.justify-start.rounded-xl.border-2.border-border.bg-card.px-1.5.py-2.text-left.transition-colors[
+              class="sm:min-w-20 sm:px-3"
               href="#stage-#{stage.slug}" id="tab-#{stage.slug}" role="tab" aria-controls="stage-#{stage.slug}"
               data-tabs-target="tab" data-tab-name=stage.slug data-action="tabs#select keydown->tabs#move" ]
               span.whitespace-nowrap.text-sm.font-bold.tabular-nums = stage.band.to_s.delete_prefix("TOCFL ")
@@ -52,14 +54,14 @@
                 span.mt-1.block.h-1.w-full.overflow-hidden.rounded-full.bg-current/15 title="#{slice.done}/#{slice.lessons}"
                   span.block.h-full.rounded-full.bg-current.opacity-70 style="width: #{slice.percent}%"
 
-      - @stages.each_with_index do |stage, index|
+      - if Huayu::StarterTrack.available?
+        = render("course/starter_panel", starter: @starter)
+      - @stages.each do |stage|
         - lessons = @by_stage[stage.slug].to_a
         - slice = @progress&.slice_for(stage.slug)
         section.space-y-3[
           id="stage-#{stage.slug}" role="tabpanel" aria-labelledby="tab-#{stage.slug}"
           data-tabs-target="panel" data-tab-name=stage.slug ]
-          - if index.zero? && @starter.shown? && Huayu::StarterTrack.available?
-            = render("starter_lessons/precourse", starter: @starter)
           header.space-y-1
             .flex.flex-wrap.items-baseline.gap-2
               h2.text-lg.font-semibold = stage.title(I18n.locale)

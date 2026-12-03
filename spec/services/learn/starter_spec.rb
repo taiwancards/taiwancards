@@ -29,7 +29,7 @@ RSpec.describe Learn::Starter do
     starter = described_class.new(user)
 
     expect(starter.state).to(eq(:in_progress))
-    expect([starter.done_count, starter.total]).to(eq([1, 3]))
+    expect([starter.done_count, starter.total, starter.percent]).to(eq([1, 3, 33]))
     expect(starter.next_lesson.slug).to(eq("goodbye"))
   end
 

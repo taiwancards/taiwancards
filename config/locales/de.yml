@@ -960,6 +960,12 @@ de:
       skip: "Überspringen"
       sign_in: "Nur mit Anmeldung: Die Lektionen speichern deine Wörter"
       restore: "Wieder anzeigen"
+    tab:
+      band: "Start"
+      title: "Laute und Zhuyin"
+      heading: "Erste Schritte"
+      chip: "vor Novice 1"
+      lede: "Du kannst noch kein Zhuyin lesen? Fang hier an: kurze Lektionen mit den Lauten, den Tönen und deinen ersten Wörtern. Du liest es schon? Dann geh direkt zu Novice 1."
   mail_links:
     note: Die Links in dieser E-Mail öffnen TaiwanCards direkt in deinem Konto, ein Klick bringt dich also gleich auf die richtige Seite. Bitte leite diese E-Mail deshalb nicht weiter.
     opening:

@@ -1013,6 +1013,12 @@ en:
       skip: "Skip"
       sign_in: "Sign in to use these: they save your words"
       restore: "Show again"
+    tab:
+      band: "Start"
+      title: "Sounds and zhuyin"
+      heading: "First steps"
+      chip: "before Novice 1"
+      lede: "Can't read zhuyin yet? Start here: short lessons with the sounds, the tones and your first words. Already read it? Go straight to Novice 1."
   mail_links:
     note: Links in this email open TaiwanCards already signed in to your account, so one click takes you to the right page. Please don't forward this email.
     opening:

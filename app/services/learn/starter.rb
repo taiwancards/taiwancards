@@ -40,11 +40,11 @@ module Learn
 
     def underway? = UNDERWAY.include?(state)
 
-    def shown? = !not_offered?
-
     def total = Huayu::StarterTrack.total
 
     def done_count = completed.size
+
+    def percent = total.zero? ? 0 : ((done_count.to_f / total) * 100).round
 
     def lesson_done?(lesson) = completed.include?(lesson.slug)
 

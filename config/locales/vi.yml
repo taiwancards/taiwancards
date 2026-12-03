@@ -988,6 +988,12 @@ vi:
       skip: "Bỏ qua"
       sign_in: "Cần đăng nhập: các bài này lưu lại từ vựng của bạn"
       restore: "Hiện lại"
+    tab:
+      band: "Nhập môn"
+      title: "Âm và chú âm"
+      heading: "Bước đầu"
+      chip: "trước Novice 1"
+      lede: "Chưa đọc được chú âm? Hãy bắt đầu từ đây: những bài ngắn về các âm, thanh điệu và những từ đầu tiên. Đã đọc được rồi thì vào thẳng Novice 1."
   mail_links:
     note: Các liên kết trong email này mở TaiwanCards với tài khoản của bạn đã đăng nhập sẵn, nên chỉ một cú bấm là tới đúng trang. Vui lòng không chuyển tiếp email này.
     opening:
