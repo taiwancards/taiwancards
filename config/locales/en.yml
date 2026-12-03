@@ -141,9 +141,8 @@ en:
     id: Bahasa Indonesia
     ja: 日本語
   language_step:
-    heading: Choose the language of the app and its lessons
-    edition: "Not a word-for-word translation of another language, but an edition of its own. Taiwanese Mandarin is explained from an English speaker's point of view: sounds, grammar and culture."
-    later: You can change it later in the menu.
+    heading: Choose your language
+    lede: The interface, the dictionaries and every lesson are complete in each of the six.
   app:
     name: TaiwanCards
   languages:
@@ -550,6 +549,63 @@ en:
     study_lesson: Study this lesson
     no_summary: No summary for this lesson.
     play_audio: Play audio
+    lesson_page:
+      deck_prefix: Textbook %{label}
+      deck: Deck of new words
+      deck_hint: Every word from the lesson lists goes into a new personal deck
+      extra: extra
+      tabs:
+        texts: Texts
+        words: Words
+        grammar: Grammar
+        characters: Characters
+        exercises: Exercises
+      objectives: What you will learn
+      notes: Notes
+      culture: Culture
+      list_for_html: For the text “%{title}”
+      list_number: List %{number}
+      names: Names
+      phrases: Phrases
+      in_lesson: "In the lesson:"
+      extra_vocabulary: Extra vocabulary
+      met_in_html: "Met in: %{place}"
+      patterns: Grammar of the lesson
+      sections:
+        function: Meaning
+        structure: Structure
+        negation: Negation
+        question: Questions
+        usage: Usage
+        extra: More
+        life: How people say it in Taiwan
+      by_difficulty: By difficulty
+      by_radical: By radical
+      radical: Radical
+      no_radical: No radical
+      met: "Already met:"
+      lesson_words: "In the lesson:"
+      words: "More words:"
+      lookalikes: "Do not confuse:"
+      strokes: Stroke order and practice
+      no_characters: The words of this lesson bring no new characters.
+      no_exercises: No exercises yet.
+      tasks:
+        cloze: Tap the words below to put them into the gaps
+        order: Build the sentence from the tiles
+        pair: Match the pairs
+        truth: True or false?
+        open: Answer on your own, then compare with the sample
+      bank: Words for the gaps
+      gap: Gap %{number}
+      cloze_retry: "✗ Not all right: the wrong words went back to the list"
+      cloze_late: Done, but not at the first try
+      also_right: "Also right:"
+      verdict_true: "true"
+      verdict_false: "false"
+      hint_words: "Words:"
+      hint_patterns: "Patterns:"
+      show_sample: Show the sample
   course:
     why_grammar: Grammar
     title: Course
@@ -764,6 +820,7 @@ en:
     save: Save
     cancel: Cancel
     edit: Edit
+    delete: Delete
     confirm: Are you sure?
     someone: Someone
   desk:
@@ -1318,6 +1375,7 @@ en:
     empty_text: No known words found in that text.
     created: Deck created.
     updated: Deck updated.
+    updated_fell_back: Deck updated. None of the chosen skills works on characters, so Recognition is on.
     deleted: Deck deleted.
     delete_confirm: Delete this deck? Your progress on the words stays.
     items_count:
@@ -1329,10 +1387,20 @@ en:
     open: Open
     back: "← My decks"
     facets_label: What to drill
-    facets_hint: Pick which exercises this deck includes. Tones and Handwriting add Speak and Write buttons.
+    facets_hint: Recognition and Recall drill the meaning both ways. Tones and Handwriting add Speak and Write buttons.
     facets_create_hint: >-
-      Pick what this deck should drill. You can change it later on the deck page — and if you only want
-      to hear and say these words for now, leave Handwriting off.
+      Recognition and Recall are ticked: the meaning both ways. You can change this later on the deck page,
+      and add the characters of the words there too.
+    scope_label: Cards
+    scopes:
+      cards: Words
+      cards_and_characters: Words and characters
+      characters: Characters only
+    scope_hint: The characters are taken from the deck's words.
+    skills_label: Skills
+    characters_skip_production: A single character has no Recall card, so Recall is skipped.
+    examples_label: Examples
+    examples_toggle: Example sentence on the back
     presets_label: "Quick picks:"
     presets:
       all: Everything
@@ -1465,7 +1533,7 @@ en:
     title: Shared links
     share_deck: Share this deck
     share_group: Share this group
-    created: Link ready. Anyone signed in who opens it can copy it to their own decks.
+    created: "Your link is ready — copy it below. It always opens the current version."
     copied: "Copied. %{count} cards are yours now."
     nothing_copied: Nothing was copied — you already have all of it.
     revoked: Link revoked.
@@ -1482,16 +1550,35 @@ en:
       other: "%{count} cards"
     overlap: "You already have %{percent}%% of it — %{count} of %{total} words."
     fresh: "New to you: %{count}."
-    independent: Your copy is your own. Later edits by the person who shared it never reach you.
+    independent: "You get it as it is right now. Your copy is your own: later changes by the author never reach it."
     expires: "Link works until %{date}."
-    accepted_count:
-      zero: nobody has copied it yet
-      one: copied once
-      other: "copied %{count} times"
+    taken_by:
+      zero: "nobody has taken it yet"
+      one: "taken by %{count} person"
+      other: "taken by %{count} people"
     my_shares: My links
     empty: No live links.
     link_label: Link
     mine: This is your own link.
+    link_copied: "Link copied"
+    live: "Always opens the current version"
+    revoke_confirm: "Revoke this link? It stops working for everyone. Sharing again gives a new link."
+    guest_hint: "Sign in with Google and a copy lands among your decks. No account yet? The same button creates one."
+    sign_in_to_take: "Sign in and take it"
+    sample_more:
+      one: "and %{count} more card"
+      other: "and %{count} more cards"
+    taken_deck: "You took this deck on %{date}."
+    taken_group: "You took this group on %{date}."
+    open_copy: "Open my copy"
+    take_again: "Take it again"
+    dead:
+      removed_deck: "The author deleted this deck"
+      removed_group: "The author deleted this group of decks"
+      removed_hint: "There is nothing left to copy. People who already took a copy keep it."
+      gone: "This link no longer works"
+      gone_hint: "The author withdrew it, or it has expired. Ask for a new one."
+      home: "Go to the home page"
   memories:
     listening: Listening
     recognition: Recognition
@@ -4262,8 +4349,10 @@ en:
       other: "%{count} items are marked as already known."
     keyboard_hint: "Tip: the 1–4 keys work too."
   setup:
-    title: "Still to do:"
-    level: Set your level
+    strip:
+      short: Until you set up your profile, we teach you as a beginner with our method.
+      full: "Until you set up your profile, we teach you as a beginner with our method — even if you're preparing for the TOCFL or learning your own words."
+      link: Set up
   reader:
     panel_empty: Tap any word in the text — its card will appear here.
     title: Reader

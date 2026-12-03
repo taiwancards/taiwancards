@@ -4,6 +4,7 @@
 - clip = listening ? audio_for(lexeme) : nil
 - tone_clip = facet == "tone" ? audio_for(lexeme) : nil
 - autoplay_ms = StudyHelper::AUTOPLAY_MS
+- example = local_assigns.fetch(:examples, true) ? card_example(lexeme) : nil
 .select-none data-controller="swipe-card"
   = form_with url: study_review_path, method: :post, data: { swipe_card_target: "form", turbo_stream: true } do |form|
     = form.hidden_field :lexeme_id, value: lexeme.id
@@ -57,13 +58,13 @@
                   aria-label=t("study.play") ]
                   = icon(:speaker, css: "size-6")
             - elsif facet == "writing"
-              .text-3xl.font-medium = lexeme.meaning
+              = render("study_sessions/meaning", lexeme:)
               - if readings_label.present?
                 .text-xl.text-muted-foreground = readings_label
             - else
-              .text-3xl.font-medium = lexeme.meaning
-              - if facet == "production" && lexeme.word? && (cloze = card_example(lexeme))
-                .text-base.leading-relaxed.text-muted-foreground lang="zh-TW" = cloze_text(cloze, lexeme.text)
+              = render("study_sessions/meaning", lexeme:)
+              - if facet == "production" && example
+                .text-base.leading-relaxed.text-muted-foreground lang="zh-TW" = cloze_text(example, lexeme.text)
 
             .hidden.w-full.space-y-2 data-swipe-card-target="back"
               hr.border-border
@@ -71,13 +72,11 @@
                 .text-5xl.font-semibold lang="zh-TW" = lexeme.text
                 - if readings_label.present?
                   .text-xl.font-medium lang="zh-TW" = readings_label
-                - if lexeme.meaning.present?
-                  .text-lg.text-muted-foreground = lexeme.meaning
+                = render("study_sessions/meaning", lexeme:, lead: StudyHelper::ANSWER_MEANING, rest: StudyHelper::ANSWER_SENSES)
               - elsif front_hanzi
                 - if readings_label.present?
                   .text-2xl.font-medium = readings_label
-                - if lexeme.meaning.present?
-                  .text-lg.text-muted-foreground = lexeme.meaning
+                = render("study_sessions/meaning", lexeme:, lead: StudyHelper::ANSWER_MEANING, rest: StudyHelper::ANSWER_SENSES)
               - else
                 .text-5xl.font-semibold lang="zh-TW" = lexeme.text
                 - if readings_label.present?
@@ -85,7 +84,7 @@
               = render("shared/page_use", lexeme:, css: "justify-center")
               - if lexeme.word? && Locales.kanji_bridge?
                 = render("kanji/word_badge", text: lexeme.text, note: true, css: "justify-center")
-              - if lexeme.word? && (example = card_example(lexeme))
+              - if example
                 = render("study_sessions/example", sentence: example, highlight: lexeme.text)
               - if (audio = audio_for(lexeme))
                 button.mx-auto.inline-flex.items-center.justify-center.rounded-full.p-2.text-muted-foreground[

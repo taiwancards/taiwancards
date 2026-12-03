@@ -24,6 +24,7 @@ class User < ApplicationRecord
   has_many :collections, dependent: :destroy
   has_many :collection_groups, dependent: :delete_all
   has_many :deck_shares, dependent: :delete_all
+  has_many :deck_share_acceptances, dependent: :delete_all
   has_many :newsletter_deliveries, dependent: :delete_all
   has_many :reminder_deliveries, dependent: :delete_all
   has_many :mail_events, dependent: :nullify
@@ -220,7 +221,9 @@ class User < ApplicationRecord
     update_columns(prefs:)
   end
 
-  def language_step? = !goal_chosen? && !language_chosen?
+  def language_step? = !language_chosen? && !start_chosen?
+
+  def setup_pending? = !goal_chosen? || (!start_chosen? && Onboarding::Start::OPTIONAL_FOR.exclude?(goal))
 
   def choose_language!(code)
     self.language_chosen = true

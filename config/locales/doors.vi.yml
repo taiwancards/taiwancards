@@ -75,8 +75,7 @@ vi:
       library: "Truyện đọc theo cấp độ, đọc được ngay"
     setup:
       title: "Thiết lập việc học"
-      optional: "Không bắt buộc"
-      body: "Cho chúng tôi biết mục tiêu và trình độ của bạn, màn hình chính, thứ tự từ mới và các gợi ý sẽ theo đó. Không thiết lập thì mọi thứ vẫn dùng được."
+      body: "Trình độ quyết định bạn bắt đầu từ những từ và bài học nào, để không phải học lại điều đã biết. Mục tiêu — ôn thi TOCFL, học từ vựng của riêng bạn hay theo phương pháp của chúng tôi — quyết định màn hình chính và những gì chúng tôi gợi ý tiếp theo. Khi chưa thiết lập, bạn học như người mới theo phương pháp của chúng tôi."
       start: "Thiết lập"
       roadmap: "Xem nên bắt đầu từ đâu"
       no_goal: "chưa chọn"

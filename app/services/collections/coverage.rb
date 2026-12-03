@@ -17,7 +17,9 @@ module Collections
 
     def call(candidate_ids)
       ids = Array(candidate_ids).uniq
-      return Report.new(total: 0, in_decks: Set.new, studied: Set.new, covered: Set.new) if ids.empty?
+      if ids.empty? || @user.nil?
+        return Report.new(total: ids.size, in_decks: Set.new, studied: Set.new, covered: Set.new)
+      end
 
       in_decks = deck_member_ids(ids)
       studied = studied_ids(ids)

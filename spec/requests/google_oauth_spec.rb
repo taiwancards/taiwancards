@@ -62,7 +62,7 @@ RSpec.describe "Google OAuth", :no_auth do
     expect(response).to(redirect_to(desk_path(locale: "vi")))
   end
 
-  it "holds the welcome letter until the language is settled on the first screen" do
+  it "sends the welcome letter as soon as the language is chosen, in that language, and only once" do
     mock_google(email: "switcher-after@example.com", uid: "guid-later")
 
     post("/auth/google_oauth2?intent=sign_in&locale=en")
@@ -72,11 +72,10 @@ RSpec.describe "Google OAuth", :no_auth do
     expect(ReminderDelivery.where(user:)).to(be_empty)
 
     post("/locale/vi")
-    post("/start", params: {goal: "guided", level: "zero", known: "zero"})
-
     expect(ReminderDelivery.where(user:).pluck(:trigger, :locale)).to(eq([%w[welcome vi]]))
 
-    post("/start", params: {goal: "tocfl", level: "zero", known: "zero"})
+    post("/start", params: {goal: "guided", level: "zero", known: "zero"})
+    post("/locale/ru")
     expect(ReminderDelivery.where(user:).count).to(eq(1))
   end
 

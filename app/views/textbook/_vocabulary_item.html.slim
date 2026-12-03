@@ -1,0 +1,41 @@
+- item = local_assigns.fetch(:item)
+- content = local_assigns.fetch(:content)
+- lexeme = item.lexeme
+- audio = @textbook_lesson.audio_url(item.entry)
+
+li.flex.min-w-0.items-start.gap-3.border-b.border-border.px-3.py-3 class="-mb-px"
+  .min-w-0.flex-1.space-y-1
+    .flex.flex-wrap.items-baseline.gap-x-3.gap-y-1
+      span.text-xl.font-semibold lang="zh-TW"
+        - if item.token
+          = textbook_token(item.token, ruby: false)
+        - else
+          = item.text
+      - if lexeme
+        - if (zhuyin = lexeme.headline_zhuyin).present?
+          span.zhuyin.text-sm.text-brand lang="zh-TW" = zhuyin
+        - if (pinyin = lexeme.reading_set.first&.dig("pinyin")).present?
+          span.pinyin.text-xs.text-muted-foreground = pinyin
+      - unless item.name? || item.phrase?
+        span.rounded.bg-muted.px-1.text-xs.font-medium.text-muted-foreground = item.category
+    p.break-words.text-sm lang="ru" = @textbook_lesson.meaning_for(item.entry, :ru)
+    - if item.note
+      .space-y-1.rounded-lg.px-3.py-2.text-sm class="bg-muted/50"
+        - if item.note.extra?
+          = render("textbook/extra_badge")
+        p.leading-relaxed = textbook_prose(item.note.ru)
+        - if item.note.examples.any?
+          ul.space-y-1
+            - item.note.examples.each do |line|
+              = render("textbook/example", line:, content:)
+    - if item.example
+      .text-sm
+        span.mr-1.text-xs.text-muted-foreground = t("textbook.lesson_page.in_lesson")
+        span.text-base = textbook_tokens(item.example.zh)
+        - if item.example.ru.present?
+          p.text-xs.leading-relaxed.text-muted-foreground = textbook_prose(item.example.ru)
+  - if audio
+    button.inline-flex.size-11.shrink-0.items-center.justify-center.rounded-full.text-muted-foreground[
+      type="button" data-controller="audio" data-audio-url-value=audio
+      data-action="audio#play" class="md:size-8 hover:bg-muted hover:text-foreground" aria-label=t("textbook.play_audio") ]
+      = icon(:speaker, css: "size-4")

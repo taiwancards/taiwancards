@@ -61,13 +61,13 @@ RSpec.describe "Changelog" do
         end
       end
 
-      it "waits while the goal picker is open" do
+      it "waits while the language dialog is open" do
         seen!(nil)
         current_user.update!(prefs: {})
 
         get("/practice")
 
-        expect(response.body).to(include("goal-picker"))
+        expect(response.body).to(include("language-dialog"))
         expect(framed?).to(be(false))
       end
 

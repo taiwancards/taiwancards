@@ -4,40 +4,27 @@ module Decks
   class Sharing
     class << self
       def publish_deck(collection, user:)
-        payload = Snapshot.of_deck(collection)
-        create(user:, kind: :deck, name: collection.name, payload:, decks: 1)
+        publish(collection, user:, kind: :deck)
       end
 
       def publish_group(group, user:)
-        payload = Snapshot.of_group(group)
-        create(user:, kind: :group, name: group.name, payload:, decks: payload["decks"].size)
+        publish(group, user:, kind: :group)
       end
 
       private
 
-      def create(user:, kind:, name:, payload:, decks:)
-        prune(user)
+      def publish(source, user:, kind:)
+        existing = DeckShare.current_for(source)
+        return existing.tap(&:sync_name!) if existing
+
         DeckShare.create!(
-          user:,
-          kind:,
-          name:,
-          payload:,
-          decks_count: decks,
-          cards_count: Snapshot.cards_in(payload)
+          :user => user,
+          :kind => kind,
+          :name => source.name,
+          DeckShare.source_column(source) => source.id
         )
-      end
-
-      def prune(user)
-        live = DeckShare.where(user:).live.count
-        return if live < DeckShare::MAX_ACTIVE_PER_USER
-
-        stale = DeckShare
-          .where(user:)
-          .live
-          .order(:created_at)
-          .limit(live - DeckShare::MAX_ACTIVE_PER_USER + 1)
-          .pluck(:id)
-        DeckShare.where(id: stale).update_all(revoked_at: Time.current)
+      rescue ActiveRecord::RecordNotUnique
+        DeckShare.current_for(source)
       end
     end
   end

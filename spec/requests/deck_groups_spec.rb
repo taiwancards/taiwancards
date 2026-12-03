@@ -54,6 +54,17 @@ RSpec.describe "Deck groups" do
     expect(Collection.find_by(id: kept.id)).to(be_present)
   end
 
+  it "keeps the delete button out of the rename form" do
+    group = CollectionGroup.create!(user: current_user, name: "Reading")
+
+    get("/groups/#{group.id}")
+
+    forms = Nokogiri::HTML5(response.body).css("form[action$='/groups/#{group.id}']")
+    methods = forms.map { |form| form.css("input[name='_method']").map { |input| input["value"] } }
+
+    expect(methods).to(contain_exactly(["patch"], ["delete"]))
+  end
+
   it "refuses to take another person's deck into a group" do
     group = CollectionGroup.create!(user: current_user, name: "Reading")
     stranger = Collection.create!(kind: :manual, name: "Theirs", user: create(:user))

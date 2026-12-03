@@ -19,8 +19,7 @@
       .flex.items-center.justify-center.gap-2.text-xs.font-medium.uppercase.tracking-wide.text-muted-foreground
         = icon(facet_icon(facet), css: "size-4")
         = t("study.ask.writing")
-      - if lexeme.meaning.present?
-        .text-xl.font-semibold = lexeme.meaning
+      = render("study_sessions/meaning", lexeme:, lead: "text-xl font-semibold", rest: StudyHelper::ANSWER_SENSES)
       - if readings_label.present?
         .text-sm.text-muted-foreground = readings_label
 

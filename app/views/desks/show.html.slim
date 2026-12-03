@@ -8,7 +8,7 @@
       span.font-semibold = current_user.goal ? t("goals.options.#{@home.layout}.short") : t("doors.setup.no_goal")
       span.text-primary = t("desk.goal_change")
 
-  - if @entry.offer_setup?
+  - if current_user.setup_pending?
     = render("desks/setup_offer")
 
   = render("desks/layouts/#{@home.layout}", home: @home)

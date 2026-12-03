@@ -108,9 +108,13 @@ class Collection < ApplicationRecord
     MAX_ITEMS if manual? && user_id
   end
 
-  def study_facets
-    Array(settings["facets"]) & LexemeMemory.facets.keys
-  end
+  def desk? = manual? && user_id.present?
+
+  def study_settings = Collections::StudySettings.new(settings)
+
+  def study_facets = study_settings.facets
+
+  def study_units = Collections::StudyUnits.new(self)
 
   def touch_used!
     update_column(:last_used_at, Time.current)

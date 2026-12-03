@@ -75,8 +75,7 @@ id:
       library: "Bacaan bertingkat yang siap dibaca"
     setup:
       title: "Atur belajarmu"
-      optional: "Opsional"
-      body: "Beri tahu tujuan dan levelmu, lalu layar utama, urutan kata baru, dan saran akan menyesuaikan. Tanpa itu pun semuanya tetap jalan."
+      body: "Level menentukan dari kata dan pelajaran mana kamu mulai, jadi kamu tidak perlu mengulang yang sudah kamu kuasai. Tujuan — TOCFL, kata-katamu sendiri, atau metode kami — menentukan layar utama dan saran kami berikutnya. Sampai kamu mengaturnya, kamu belajar sebagai pemula dengan metode kami."
       start: "Atur"
       roadmap: "Lihat mulai dari mana"
       no_goal: "belum dipilih"

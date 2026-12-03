@@ -77,8 +77,7 @@ en:
       library: "Graded texts ready to read"
     setup:
       title: "Set up your study"
-      optional: "Optional"
-      body: "Tell us your goal and level, and the home screen, the order of new words and the suggestions follow them. Everything works without it too."
+      body: "Your level decides which words and lessons you start with, so you don't go over what you already know. Your goal — the TOCFL, your own words or our method — shapes the home screen and what we suggest next. Until then, we teach you as a beginner with our method."
       start: "Set up"
       roadmap: "See where to start"
       no_goal: "not chosen"

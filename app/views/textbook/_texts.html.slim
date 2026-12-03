@@ -1,0 +1,44 @@
+- content = local_assigns.fetch(:content)
+- readings = (sentence_readings(content.text_lines.map(&:zh)) if show_pinyin?)
+
+- if content.objectives.any?
+  section.space-y-2.rounded-xl.border.border-border.bg-card.p-4
+    h3.text-sm.font-semibold.uppercase.tracking-wide.text-muted-foreground = t("textbook.lesson_page.objectives")
+    ul.list-disc.space-y-1.pl-5.text-sm.leading-relaxed
+      - content.objectives.each do |objective|
+        li = textbook_prose(objective)
+
+- content.texts.each do |text|
+  section.space-y-3 id="text-#{text.id}"
+    h3.text-lg.font-semibold lang="ru" = text.title
+    .space-y-5.rounded-2xl.border.border-border.bg-card.p-4 class="sm:p-5"
+      - text.paragraphs.each do |lines|
+        .space-y-3
+          - lines.each do |line|
+            = render("textbook/line", line:, content:, readings:)
+    - if text.notes.any?
+      .space-y-2
+        h4.text-sm.font-semibold.uppercase.tracking-wide.text-muted-foreground = t("textbook.lesson_page.notes")
+        ul.space-y-2
+          - text.notes.each do |note|
+            li.space-y-1.rounded-xl.border.border-border.bg-card.p-3
+              .flex.flex-wrap.items-center.gap-2
+                span.text-lg.font-semibold = textbook_tokens(note.zh)
+                - if note.extra?
+                  = render("textbook/extra_badge")
+              p.text-sm.leading-relaxed = textbook_prose(note.ru)
+
+- if content.culture.any?
+  section.space-y-3
+    h3.text-lg.font-semibold = t("textbook.lesson_page.culture")
+    - content.culture.each do |culture|
+      article.space-y-2.rounded-xl.border.border-border.bg-card.p-4
+        h4.font-semibold lang="ru" = culture.title
+        - culture.paragraphs.each do |paragraph|
+          p.text-sm.leading-relaxed = textbook_prose(paragraph)
+        - if culture.terms.any?
+          ul.flex.flex-wrap.gap-x-4.gap-y-2.pt-1.text-sm
+            - culture.terms.each do |term|
+              li.flex.items-baseline.gap-2
+                span.text-lg = textbook_tokens(term.zh)
+                span.text-muted-foreground lang="ru" = term.ru

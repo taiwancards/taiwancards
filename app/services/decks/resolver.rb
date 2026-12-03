@@ -8,6 +8,10 @@ module Decks
       end
     end
 
+    def initialize(user)
+      @user = user
+    end
+
     def call(entries)
       by_kind = Hash.new { |hash, key| hash[key] = [] }
       Array(entries).each do |entry|
@@ -17,7 +21,11 @@ module Decks
       end
 
       by_kind.each_with_object({}) do |(kind, texts), index|
-        Lexeme.where(kind:, text: texts.uniq).pluck(:text, :id).each { |text, id| index[[kind, text]] = id }
+        Lexeme
+          .visible_to(@user)
+          .where(kind:, text: texts.uniq)
+          .pluck(:text, :id)
+          .each { |text, id| index[[kind, text]] = id }
       end
     end
   end

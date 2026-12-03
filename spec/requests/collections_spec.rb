@@ -113,8 +113,8 @@ RSpec.describe "Desks (collections)" do
     post(desks_path, params: {lexeme_ids: [lexeme.id], name: "Default"})
 
     desk = Collection.find_by(name: "Default")
-    expect(desk.settings["facets"]).to(be_nil)
-    expect(Study::CardSet.new.send(:swipe_facets_for, desk)).to(eq(Study::CardSet::SWIPE_FACETS))
+    expect(desk.settings).to(eq({}))
+    expect(desk.study_settings.effective_facets).to(eq(%w[recognition production]))
   end
 
   it "ignores a facet that is not real" do

@@ -117,6 +117,11 @@ RSpec.describe "Doors for a newcomer", :no_auth do
       expect(user.goal).to(be_nil)
 
       follow_redirect!
+      expect(response.body).to(include("id=\"language-dialog\""))
+      expect(user.reload.door_reached_at).to(be_nil)
+
+      post("/locale/en", headers: {"HTTP_REFERER" => "http://www.example.com#{request.fullpath}"})
+      follow_redirect!
       expect(response).to(redirect_to(search_path(q: "xuexiao")))
       expect(user.reload.door_reached_at).to(be_present)
     end
@@ -153,14 +158,20 @@ RSpec.describe "Doors for a newcomer", :no_auth do
       user = google!(locale: "ru")
 
       expect(response).to(redirect_to("/en/doors/words/continue"))
-      expect(user.prefs).to(include("entry_door" => "words", "goal" => "classes", "language_chosen" => true))
+      expect(user.prefs).to(include("entry_door" => "words", "goal" => "classes"))
+      expect(user.language_chosen?).to(be(false))
 
       follow_redirect!
       follow_redirect! if response.redirect?
+      expect(response.body).to(include("id=\"language-dialog\""))
+      expect(response.body).not_to(include("data-controller=\"door-handover\""))
+
+      post("/locale/ru", headers: {"HTTP_REFERER" => "http://www.example.com#{request.fullpath}"})
+      follow_redirect!
       page = Nokogiri::HTML(response.body)
       expect(page.at("[data-controller='door-handover']")["data-door-handover-fallback-value"]).to(eq("/ru/desks/new"))
       expect(page.at("form[action='/ru/doors/words'] textarea[name='handover[text]']")).to(be_present)
-      expect(response.body).not_to(include("id=\"goal-picker\""))
+      expect(response.body).not_to(include("id=\"language-dialog\""))
     end
 
     it "builds the deck from the pasted words and lands on it" do
@@ -228,7 +239,7 @@ RSpec.describe "Doors for a newcomer", :no_auth do
       expect(response).to(have_http_status(:not_found))
     end
 
-    it "asks the language first when the page did not answer it, then carries on to the hand-over" do
+    it "asks the language first, then carries on to the hand-over" do
       get("/doors/text/continue")
       user = google!(locale: "en", headers: {"Accept-Language" => "vi-VN,vi;q=0.9", "CF-IPCountry" => "VN"})
 
@@ -237,7 +248,7 @@ RSpec.describe "Doors for a newcomer", :no_auth do
 
       follow_redirect!
       follow_redirect! if response.redirect?
-      expect(response.body).to(include("language-step-title"))
+      expect(response.body).to(include("language-dialog-title"))
       expect(response.body).to(include(I18n.t("doors.language_then.text", locale: user.locale)))
 
       post("/locale/vi", headers: {"HTTP_REFERER" => "http://www.example.com#{request.fullpath}"})
@@ -270,6 +281,10 @@ RSpec.describe "Doors for a newcomer", :no_auth do
       user = google!(locale: "en", headers: {"Accept-Language" => "en-GB"})
 
       expect(user.prefs).to(include("entry_door" => "exam", "goal" => "tocfl"))
+      follow_redirect!
+      expect(response.body).to(include("id=\"language-dialog\""))
+
+      post("/locale/en", headers: {"HTTP_REFERER" => "http://www.example.com#{request.fullpath}"})
       follow_redirect!
       expect(response).to(redirect_to(exam_path(paper)))
       follow_redirect!
@@ -309,29 +324,29 @@ RSpec.describe "Doors for a newcomer", :no_auth do
 
       get("/desk")
 
-      expect(response.body).not_to(include("id=\"goal-picker\""))
+      expect(response.body).not_to(include("id=\"language-dialog\"", "id=\"setup-strip\""))
       expect(response.body).to(include("id=\"setup-offer\"", "/en/start", "/en/path"))
-      expect(response.body).not_to(include(I18n.t("setup.title")))
       expect(response.body).to(include(I18n.t("doors.setup.no_goal")))
     end
 
-    it "still puts the start dialog in front of a newcomer who came through no door" do
+    it "gives a newcomer who came through no door the same card, behind the language dialog" do
       get("/login")
       google!
       follow_redirect!
 
-      expect(response.body).to(include("id=\"goal-picker\""))
-      expect(response.body).not_to(include("id=\"setup-offer\""))
+      expect(response.body).to(include("id=\"language-dialog\"", "id=\"setup-offer\""))
+      expect(response.body).not_to(include(I18n.t("onboarding.goal_question")))
     end
 
     it "takes an existing account through a door without touching its settings" do
-      owner = create(:user, google_uid: "door-owner", email: "owner@example.com", prefs: {"goal" => "guided"})
+      settled = {"goal" => "guided", "start_level" => "zero"}
+      owner = create(:user, google_uid: "door-owner", email: "owner@example.com", prefs: settled)
 
       get("/doors/words/continue")
       google!(uid: "door-owner", email: "owner@example.com")
 
       expect(response).to(redirect_to("/en/doors/words/continue"))
-      expect(owner.reload.prefs).to(eq("goal" => "guided"))
+      expect(owner.reload.prefs).to(eq(settled))
       follow_redirect!
       expect(response.body).to(include("data-controller=\"door-handover\""))
     end

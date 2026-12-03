@@ -140,9 +140,8 @@ de:
     id: Bahasa Indonesia
     ja: 日本語
   language_step:
-    heading: Wähle die Sprache für App und Lernmaterial
-    edition: "Keine Übersetzung aus dem Englischen, sondern eine eigene Ausgabe – von Grund auf für Deutschsprachige geschrieben. Taiwanisches Mandarin wird so erklärt, wie man es mit deutschen Ohren hört und mit deutschem Sprachgefühl versteht: Laute, Grammatik, Kultur."
-    later: Du kannst sie später jederzeit im Menü ändern.
+    heading: Wähle deine Sprache
+    lede: Oberfläche, Wörterbücher und alle Lernmaterialien gibt es vollständig in jeder der sechs.
   app:
     name: TaiwanCards
   languages:
@@ -499,6 +498,63 @@ de:
     study_lesson: Diese Lektion lernen
     no_summary: Für diese Lektion gibt es keinen Überblick.
     play_audio: Audio abspielen
+    lesson_page:
+      deck_prefix: Lehrbuch %{label}
+      deck: Kartenstapel aus neuen Wörtern
+      deck_hint: Alle Wörter aus den Listen der Lektion kommen in einen neuen eigenen Kartenstapel
+      extra: Zusatz
+      tabs:
+        texts: Texte
+        words: Wörter
+        grammar: Grammatik
+        characters: Zeichen
+        exercises: Übungen
+      objectives: Das lernst du
+      notes: Anmerkungen
+      culture: Kultur
+      list_for_html: Zum Text „%{title}“
+      list_number: Liste %{number}
+      names: Namen
+      phrases: Wendungen
+      in_lesson: "In der Lektion:"
+      extra_vocabulary: Zusätzlicher Wortschatz
+      met_in_html: "Vorkommen: %{place}"
+      patterns: Grammatik der Lektion
+      sections:
+        function: Bedeutung
+        structure: Struktur
+        negation: Verneinung
+        question: Fragen
+        usage: Gebrauch
+        extra: Mehr dazu
+        life: So sagt man es in Taiwan
+      by_difficulty: Nach Schwierigkeit
+      by_radical: Nach Radikal
+      radical: Radikal
+      no_radical: Ohne Radikal
+      met: "Schon bekannt:"
+      lesson_words: "In der Lektion:"
+      words: "Weitere Wörter:"
+      lookalikes: "Nicht verwechseln:"
+      strokes: Strichfolge und Schreibübung
+      no_characters: Die Wörter dieser Lektion bringen keine neuen Zeichen.
+      no_exercises: Noch keine Übungen.
+      tasks:
+        cloze: Tippe die Wörter unten an, sie rücken in die Lücken
+        order: Bilde den Satz aus den Kärtchen
+        pair: Ordne die Paare zu
+        truth: Richtig oder falsch?
+        open: Antworte selbst und vergleiche dann mit dem Muster
+      bank: Wörter für die Lücken
+      gap: Lücke %{number}
+      cloze_retry: "✗ Nicht alles richtig: Die falschen Wörter sind zurück in der Liste"
+      cloze_late: Geschafft, aber nicht beim ersten Versuch
+      also_right: "Auch richtig:"
+      verdict_true: richtig
+      verdict_false: falsch
+      hint_words: "Wörter:"
+      hint_patterns: "Muster:"
+      show_sample: Muster zeigen
   course:
     why_grammar: Grammatik
     title: Kurs
@@ -711,6 +767,7 @@ de:
     save: Speichern
     cancel: Abbrechen
     edit: Bearbeiten
+    delete: Löschen
     confirm: Bist du sicher?
     someone: Jemand
   desk:
@@ -1259,6 +1316,7 @@ de:
     empty_text: In diesem Text wurden keine Wörter aus unserem Wörterbuch gefunden.
     created: Stapel erstellt.
     updated: Stapel aktualisiert.
+    updated_fell_back: Stapel aktualisiert. Keine der gewählten Fertigkeiten passt zu Schriftzeichen, deshalb ist Erkennen eingeschaltet.
     deleted: Stapel gelöscht.
     delete_confirm: Diesen Stapel löschen? Dein Fortschritt bei den Wörtern bleibt erhalten.
     items_count:
@@ -1270,8 +1328,18 @@ de:
     open: Öffnen
     back: "← Meine Stapel"
     facets_label: Was geübt wird
-    facets_hint: Wähle, welche Übungen dieser Stapel enthält. Töne und Handschrift fügen die Buttons „Sprechen“ und „Schreiben“ hinzu.
-    facets_create_hint: Wähle, was dieser Stapel üben soll. Du kannst das später auf der Seite des Stapels ändern – und wenn du die Wörter vorerst nur hören und sprechen willst, lass Handschrift aus.
+    facets_hint: Erkennen und Abrufen üben die Bedeutung in beide Richtungen. Töne und Handschrift fügen die Buttons „Sprechen“ und „Schreiben“ hinzu.
+    facets_create_hint: Erkennen und Abrufen sind angehakt – die Bedeutung in beide Richtungen. Du kannst das später auf der Seite des Stapels ändern und dort auch die Schriftzeichen der Wörter dazunehmen.
+    scope_label: Karten
+    scopes:
+      cards: Wörter
+      cards_and_characters: Wörter und Schriftzeichen
+      characters: Nur Schriftzeichen
+    scope_hint: Die Schriftzeichen stammen aus den Wörtern des Stapels.
+    skills_label: Fertigkeiten
+    characters_skip_production: Ein einzelnes Schriftzeichen hat keine Abruf-Karte, deshalb fällt Abrufen hier weg.
+    examples_label: Beispiele
+    examples_toggle: Beispielsatz auf der Rückseite
     presets_label: "Schnellauswahl:"
     presets:
       all: Alles
@@ -1400,7 +1468,7 @@ de:
     title: Geteilte Links
     share_deck: Diesen Stapel teilen
     share_group: Diese Gruppe teilen
-    created: Link erstellt. Alle Angemeldeten, die ihn öffnen, können den Inhalt in ihre eigenen Stapel kopieren.
+    created: "Dein Link ist fertig – kopier ihn unten. Er öffnet immer die aktuelle Fassung."
     copied: Kopiert. %{count} Karten gehören jetzt dir.
     nothing_copied: Nichts kopiert – du hast schon alles davon.
     revoked: Link zurückgezogen.
@@ -1417,16 +1485,35 @@ de:
       other: "%{count} Karten"
     overlap: Davon hast du schon %{percent} %% – %{count} von %{total} Wörtern.
     fresh: "Neu für dich: %{count}."
-    independent: Deine Kopie gehört dir. Spätere Änderungen der Person, die geteilt hat, erreichen dich nie.
+    independent: "Du bekommst alles im jetzigen Stand. Die Kopie gehört dir: Spätere Änderungen der Person, die geteilt hat, erreichen sie nie."
     expires: Der Link gilt bis %{date}.
-    accepted_count:
-      zero: noch von niemandem kopiert
-      one: einmal kopiert
-      other: "%{count}-mal kopiert"
+    taken_by:
+      zero: "noch von niemandem übernommen"
+      one: "von %{count} Person übernommen"
+      other: "von %{count} Personen übernommen"
     my_shares: Meine Links
     empty: Keine aktiven Links.
     link_label: Link
     mine: Das ist dein eigener Link.
+    link_copied: "Link kopiert"
+    live: "Öffnet immer die aktuelle Fassung"
+    revoke_confirm: "Link zurückziehen? Er funktioniert dann für niemanden mehr. Wenn du neu teilst, entsteht ein neuer Link."
+    guest_hint: "Melde dich mit Google an, dann landet eine Kopie bei deinen Stapeln. Noch kein Konto? Derselbe Button legt eins an."
+    sign_in_to_take: "Anmelden und übernehmen"
+    sample_more:
+      one: "und %{count} weitere Karte"
+      other: "und %{count} weitere Karten"
+    taken_deck: "Du hast diesen Stapel am %{date} übernommen."
+    taken_group: "Du hast diese Gruppe am %{date} übernommen."
+    open_copy: "Meine Kopie öffnen"
+    take_again: "Noch einmal übernehmen"
+    dead:
+      removed_deck: "Die Person, die geteilt hat, hat diesen Stapel gelöscht"
+      removed_group: "Die Person, die geteilt hat, hat diese Gruppe gelöscht"
+      removed_hint: "Hier gibt es nichts mehr zu kopieren. Wer schon eine Kopie hat, behält sie."
+      gone: "Dieser Link funktioniert nicht mehr"
+      gone_hint: "Er wurde zurückgezogen oder ist abgelaufen. Bitte um einen neuen."
+      home: "Zur Startseite"
   memories:
     listening: Hörverstehen
     recognition: Erkennen
@@ -3919,8 +4006,10 @@ de:
       other: "%{count} Einträge sind als bekannt markiert."
     keyboard_hint: "Tipp: Die Tasten 1–4 funktionieren auch."
   setup:
-    title: "Noch zu erledigen:"
-    level: Stufe festlegen
+    strip:
+      short: Ohne eingerichtetes Profil lernst du als Anfänger nach unserer Methode.
+      full: Solange dein Profil nicht eingerichtet ist, lernst du als Anfänger nach unserer Methode – auch wenn du dich auf den TOCFL vorbereitest oder deine eigenen Wörter lernst.
+      link: Einrichten
   reader:
     panel_empty: Tippe auf ein Wort im Text – hier erscheint dann seine Karte.
     title: Texte lesen

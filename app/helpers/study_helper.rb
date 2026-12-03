@@ -4,6 +4,12 @@ module StudyHelper
   AUTOPLAY_MS = 500
   SPEECH_GOOD_AT = 72
   SPEECH_HARD_AT = 45
+  SPLIT_MEANING_KINDS = %w[word character measure_word collocation].freeze
+  SENSE_SEPARATOR = /;\s*/
+  PROMPT_MEANING = "text-3xl font-medium"
+  PROMPT_SENSES = "text-base text-muted-foreground"
+  ANSWER_MEANING = "text-xl"
+  ANSWER_SENSES = "text-sm text-muted-foreground"
 
   FACET_ICONS = {
     "recognition" => :characters,
@@ -46,7 +52,14 @@ module StudyHelper
     @card_examples ||= {}
     return @card_examples[lexeme.id] if @card_examples.key?(lexeme.id)
 
-    @card_examples[lexeme.id] = SentenceWord.for_word(lexeme).includes(:sentence).first&.sentence
+    @card_examples[lexeme.id] = Study::CardExample.for(lexeme, user: Current.user)
+  end
+
+  def meaning_senses(lexeme)
+    meaning = lexeme.meaning.to_s.strip
+    return [meaning].compact_blank unless SPLIT_MEANING_KINDS.include?(lexeme.kind)
+
+    meaning.split(SENSE_SEPARATOR).map(&:strip).compact_blank
   end
 
   def cloze_text(sentence, word)

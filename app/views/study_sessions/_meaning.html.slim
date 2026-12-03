@@ -1,0 +1,6 @@
+- senses = meaning_senses(lexeme)
+- if senses.any?
+  .space-y-1
+    div class=local_assigns.fetch(:lead, StudyHelper::PROMPT_MEANING) = senses.first
+    - if senses.size > 1
+      div class=local_assigns.fetch(:rest, StudyHelper::PROMPT_SENSES) = senses.drop(1).join("; ")

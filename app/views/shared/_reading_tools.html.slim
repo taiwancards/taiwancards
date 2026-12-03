@@ -2,6 +2,7 @@
 - translated = local_assigns.fetch(:translated, false)
 - saved = local_assigns[:saved]
 - total = local_assigns[:total]
+- focus = local_assigns.fetch(:focus, true)
 
 .flex.flex-wrap.items-center.gap-2
   - if saved
@@ -13,7 +14,8 @@
       type="button" data-action="reading#cycleSize" title=t("reading.size") aria-label=t("reading.size") class="md:min-h-8 hover:bg-muted" ]
       span Aa
       span class="text-[10px]" data-reading-target="sizeLabel" M
-    = render("shared/layer_button", layer: "focus")
+    - if focus
+      = render("shared/layer_button", layer: "focus")
     - if grammar
       = render("shared/layer_button", layer: "grammar")
     - if translated

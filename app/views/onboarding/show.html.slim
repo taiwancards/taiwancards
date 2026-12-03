@@ -2,9 +2,7 @@
 
 .py-6.space-y-6
   header.space-y-2
-    .flex.flex-wrap.items-center.justify-between.gap-3
-      h1.text-2xl.font-bold.tracking-tight = t("onboarding.title")
-      = render "shared/language_choice"
+    h1.text-2xl.font-bold.tracking-tight = t("onboarding.title")
     p.max-w-2xl.text-muted-foreground = t("onboarding.lede")
 
   section.rounded-2xl.border.border-border.bg-card.p-5.space-y-2
@@ -12,4 +10,4 @@
     p.text-sm.leading-relaxed.text-muted-foreground = t("onboarding.limits.body")
     p.text-sm.leading-relaxed = t("onboarding.limits.gap")
 
-  = render "shared/start_form"
+  = render "shared/start_form", back: @back

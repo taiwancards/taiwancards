@@ -2,15 +2,14 @@
 
 class OnboardingController < ApplicationController
   def show
-    render(:language) if current_user.language_step?
+    @back = origin
   end
 
   def create
     start = Onboarding::Start.new(current_user, goal: params[:goal], level: params[:level], known: params[:known])
-    return redirect_to(origin || onboarding_start_path, alert: t("onboarding.pick_one")) unless start.valid?
+    return redirect_to(onboarding_start_path(back: origin), alert: t("onboarding.pick_one")) unless start.valid?
 
     start.call
-    welcome
     redirect_to(after_start_path(start))
   end
 
@@ -33,12 +32,6 @@ class OnboardingController < ApplicationController
 
   private
 
-  def welcome
-    Reminders::Dispatch.welcome(current_user)
-  rescue => e
-    Rails.logger.error("welcome email failed: #{e.class}: #{e.message}")
-  end
-
   def after_start_path(start)
     return origin if origin && !home?(origin)
     return placement_path if start.placement?
@@ -49,11 +42,14 @@ class OnboardingController < ApplicationController
   def origin
     return @origin if defined?(@origin)
 
-    back = referring_path
-    @origin = back && !Locales.strip(back).start_with?(Locales.strip(onboarding_start_path)) ? back : nil
+    @origin = [params[:back], referring_path].find { |path|
+      path.is_a?(String) && own_path?(path) && !start_page?(path)
+    }
   end
 
-  def home?(path) = [root_path, desk_path].map { |home| Locales.strip(home) }.include?(
-    Locales.strip(path.split("?").first)
-  )
+  def start_page?(path) = bare(path) == bare(onboarding_start_path)
+
+  def home?(path) = [root_path, desk_path].map { |home| bare(home) }.include?(bare(path))
+
+  def bare(path) = Locales.strip(path.split("?").first)
 end

@@ -1,7 +1,9 @@
 - sortable = local_assigns.fetch(:sortable, false)
 - group = local_assigns[:group]
+- text_button = "inline-flex min-h-9 items-center rounded-lg border border-border px-3 text-sm font-medium hover:bg-muted"
+- icon_button = "inline-flex size-9 items-center justify-center rounded-lg text-muted-foreground hover:bg-muted hover:text-foreground"
 
-.min-w-0.rounded-xl.border.border-border.bg-card.p-4.space-y-3[
+.flex.min-w-0.flex-col.gap-3.rounded-xl.border.border-border.bg-card.p-4[
   data-sortable-target=(sortable ? "item" : nil)
   data-sortable-id=(sortable ? deck.id : nil) ]
   .flex.min-w-0.items-start.gap-2
@@ -12,9 +14,15 @@
         class="hover:bg-muted md:min-h-8 md:min-w-8" ]
         = icon(:grip, css: "size-4")
     .min-w-0.flex-1
-      = link_to my_desk_path(deck), class: "flex min-h-10 items-center truncate font-semibold hover:underline md:min-h-0" do
-        = deck.name
+      = link_to my_desk_path(deck), title: deck.name, class: "flex min-h-10 min-w-0 items-center font-semibold hover:underline md:min-h-0" do
+        span.truncate = deck.name
       .text-xs.text-muted-foreground = t("desks.items_count", count: deck.items_count)
+    .flex.shrink-0.items-center
+      - if group
+        = button_to group_deck_path(group, deck), method: :delete, class: icon_button, title: t("groups.remove_deck"), "aria-label": t("groups.remove_deck") do
+          = icon(:minus, css: "size-5")
+      = button_to my_desk_path(deck), method: :delete, form: {data: {turbo_confirm: t("desks.delete_confirm")}}, class: icon_button, title: t("common.delete"), "aria-label": t("common.delete") do
+        = icon(:trash, css: "size-5")
 
   - facets = deck.study_facets
   - if facets.any?
@@ -22,10 +30,7 @@
       - facets.each do |facet|
         span.rounded-full.bg-muted.px-2.text-xs.text-muted-foreground class="py-0.5" = t("memories.#{facet}")
 
-  .flex.flex-wrap.items-center.gap-2.pt-1
-    = link_to t("desks.study"), study_path(mode: "desk", collection_id: deck.id), class: "rounded-lg bg-primary px-3 py-1.5 text-sm font-medium text-primary-foreground hover:opacity-90"
-    = link_to t("desks.open"), my_desk_path(deck), class: "rounded-lg border border-border px-3 py-1.5 text-sm font-medium hover:bg-muted"
-    = button_to t("desks.share"), share_desk_path(deck), method: :post, class: "rounded-lg border border-border px-3 py-1.5 text-sm font-medium text-muted-foreground hover:bg-muted"
-    - if group
-      = button_to t("groups.remove_deck"), group_deck_path(group, deck), method: :delete, class: "rounded-lg border border-border px-3 py-1.5 text-sm font-medium text-muted-foreground hover:bg-muted"
-    = button_to t("common.delete"), my_desk_path(deck), method: :delete, form: {data: {turbo_confirm: t("desks.delete_confirm")}}, class: "rounded-lg border border-border px-3 py-1.5 text-sm font-medium text-muted-foreground hover:bg-muted"
+  .mt-auto.flex.flex-wrap.items-center.gap-2.pt-1
+    = link_to t("desks.study"), study_path(mode: "desk", collection_id: deck.id), class: "inline-flex min-h-9 items-center rounded-lg bg-primary px-3 text-sm font-medium text-primary-foreground hover:opacity-90"
+    = link_to t("desks.open"), my_desk_path(deck), class: text_button
+    = render("deck_shares/button", label: "desks.share", path: share_desk_path(deck), css: text_button)

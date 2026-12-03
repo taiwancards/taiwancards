@@ -1,0 +1,46 @@
+- exercise = local_assigns.fetch(:exercise)
+- content = local_assigns.fetch(:content)
+- offsets = exercise.offsets
+- tile_classes = "min-h-11 min-w-11 rounded-lg border border-border px-3 py-1.5 text-base font-medium transition-colors hover:bg-muted md:min-h-0 md:min-w-0"
+
+li.space-y-3.rounded-xl.border.border-border.bg-card.p-4[
+  data-controller="cloze" data-cloze-answers-value=exercise.answers.to_json
+  data-cloze-right-label-value=t("course.right") data-cloze-wrong-label-value=t("textbook.lesson_page.cloze_retry")
+  data-cloze-late-label-value=t("textbook.lesson_page.cloze_late")
+  data-action="cloze:done->course-quiz#record" ]
+  = render("textbook/task_head", exercise:, index: local_assigns.fetch(:index), instruction: local_assigns.fetch(:instruction, true))
+  .space-y-3
+    - exercise.lines.each_with_index do |line, row|
+      .space-y-1
+        p.text-xl.leading-loose lang="zh-TW"
+          - if line.who
+            span.mr-2.text-xs.font-medium.text-muted-foreground lang="ru" = content.role(line.who)
+          - textbook_cloze_line(line.zh, offsets[row]).each do |piece|
+            - case piece.kind
+            - when :token
+              = textbook_token(piece.token)
+            - when :text
+              = piece.text
+            - else
+              - blank = "\u00a0"
+              span.mx-0.5.inline-block.rounded-md.align-baseline data-cloze-target="gap"
+                button.inline-flex.min-h-11.items-center.justify-center.rounded-md.border.border-dashed.bg-muted.px-2.align-baseline.transition-colors[
+                  type="button" data-action="cloze#tap" data-index=piece.gap.index data-blank=blank
+                  aria-label=t("textbook.lesson_page.gap", number: piece.gap.index + 1)
+                  class="min-w-[2.5em] border-muted-foreground/50 md:min-h-9" ]
+                  = blank
+                template
+                  - piece.inside.each do |inner|
+                    - if inner.kind == :token
+                      = textbook_token(inner.token, ruby: false)
+                    - else
+                      = inner.text
+        - if line.ru.present?
+          p.text-sm.leading-relaxed.text-muted-foreground hidden=true data-cloze-target="reveal" = textbook_prose(line.ru)
+  .flex.flex-wrap.gap-2 role="group" aria-label=t("textbook.lesson_page.bank")
+    - exercise.bank.each do |word|
+      button type="button" class=tile_classes lang="zh-TW" data-cloze-target="word" data-action="cloze#pick" = word
+  p.text-sm aria-live="polite" data-cloze-target="feedback"
+  - if exercise.note
+    div hidden=true data-cloze-target="reveal"
+      = render("textbook/note", note: exercise.note)

@@ -1,0 +1,30 @@
+- exercise = local_assigns.fetch(:exercise)
+- content = local_assigns.fetch(:content)
+
+li.space-y-3.rounded-xl.border.border-border.bg-card.p-4
+  = render("textbook/task_head", exercise:, index: local_assigns.fetch(:index), instruction: local_assigns.fetch(:instruction, true))
+  .space-y-1
+    p.text-xl.leading-relaxed = textbook_tokens(exercise.prompt.zh)
+    p.text-sm.leading-relaxed.text-muted-foreground = textbook_prose(exercise.prompt.ru)
+  - if exercise.words.any? || exercise.patterns.any?
+    dl.space-y-1.text-sm
+      - if exercise.words.any?
+        .flex.flex-wrap.items-baseline.gap-x-3.gap-y-1
+          dt.text-xs.text-muted-foreground = t("textbook.lesson_page.hint_words")
+          - exercise.words.each do |word|
+            dd.text-lg = textbook_tokens(word)
+      - if exercise.patterns.any?
+        .flex.flex-wrap.items-baseline.gap-x-3.gap-y-1
+          dt.text-xs.text-muted-foreground = t("textbook.lesson_page.hint_patterns")
+          - exercise.patterns.each do |pattern|
+            dd.text-lg lang="zh-TW" = pattern
+  details
+    summary.inline-flex.min-h-11.cursor-pointer.items-center.rounded-lg.border.border-border.px-3.text-sm.font-medium[
+      class="md:min-h-8 hover:bg-muted" ]
+      = t("textbook.lesson_page.show_sample")
+    .space-y-2.pt-3
+      ul.space-y-2
+        - exercise.sample.each do |line|
+          = render("textbook/example", line:, content:)
+      - if exercise.note
+        = render("textbook/note", note: exercise.note)

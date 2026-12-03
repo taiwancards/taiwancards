@@ -5,40 +5,56 @@ require "rails_helper"
 RSpec.describe Decks::Sharing do
   let(:owner) { create(:user) }
 
-  def deck(name, user: owner) = Collection.create!(kind: :manual, name:, user:)
+  def deck(name) = Collection.create!(kind: :manual, name:, user: owner)
 
-  def publish(name, user: owner, at: Time.current)
-    travel_to(at) { described_class.publish_deck(deck(name, user:), user:) }
+  it "keeps one live link per deck" do
+    source = deck("Harbor")
+
+    first = described_class.publish_deck(source, user: owner)
+    second = described_class.publish_deck(source, user: owner)
+
+    expect(second).to(eq(first))
+    expect(first).to(have_attributes(collection: source, kind: "deck", payload: {}, expires_at: nil))
   end
 
-  before { stub_const("DeckShare::MAX_ACTIVE_PER_USER", 2) }
+  it "keeps one live link per group" do
+    group = CollectionGroup.create!(user: owner, name: "Evening")
 
-  it "revokes the oldest live share once a new one would pass the cap" do
-    oldest = publish("First", at: 3.hours.ago)
-    middle = publish("Second", at: 2.hours.ago)
-
-    newest = publish("Third")
-
-    expect(DeckShare.where(user: owner).live).to(contain_exactly(middle, newest))
-    expect(oldest.reload).to(be_revoked)
+    expect(described_class.publish_group(group, user: owner)).to(eq(described_class.publish_group(group, user: owner)))
   end
 
-  it "leaves another person's shares alone" do
-    stranger = publish("Theirs", user: create(:user), at: 4.hours.ago)
-    publish("First", at: 3.hours.ago)
-    publish("Second", at: 2.hours.ago)
+  it "makes a new link once the last one was revoked" do
+    source = deck("Harbor")
+    old = described_class.publish_deck(source, user: owner)
+    old.revoke!
 
-    publish("Third")
+    fresh = described_class.publish_deck(source, user: owner)
 
-    expect(stranger.reload).to(be_live)
+    expect(fresh).not_to(eq(old))
+    expect(fresh.token).not_to(eq(old.token))
   end
 
-  it "does not count a share already revoked against the cap" do
-    publish("First", at: 3.hours.ago).revoke!
-    kept = publish("Second", at: 2.hours.ago)
+  it "hands back the link another request made a moment earlier" do
+    source = deck("Harbor")
+    winner = DeckShare.create!(user: owner, kind: :deck, name: "Harbor", collection: source)
+    allow(DeckShare).to(receive(:current_for).and_return(nil, winner))
 
-    newest = publish("Third")
+    expect(described_class.publish_deck(source, user: owner)).to(eq(winner))
+  end
 
-    expect(DeckShare.where(user: owner).live).to(contain_exactly(kept, newest))
+  it "refreshes the name the link remembers" do
+    source = deck("Harbor")
+    share = described_class.publish_deck(source, user: owner)
+    source.update!(name: "Harbor Lights")
+
+    described_class.publish_deck(source, user: owner)
+
+    expect(share.reload.name).to(eq("Harbor Lights"))
+  end
+
+  it "has no cap on how many decks one person shares" do
+    links = Array.new(3) { |index| described_class.publish_deck(deck("Deck #{index}"), user: owner) }
+
+    expect(links.map(&:reload).map(&:status)).to(all(eq(:live)))
   end
 end

@@ -1,0 +1,40 @@
+- exercise = local_assigns.fetch(:exercise)
+- content = local_assigns.fetch(:content)
+- tile_classes = "min-h-11 min-w-11 rounded-lg border border-border px-3 py-1.5 hover:bg-muted md:min-h-0 md:min-w-0"
+
+li.space-y-3.rounded-xl.border.border-border.bg-card.p-4[
+  data-controller="course-task" data-course-task-kind-value="order"
+  data-course-task-chunks-value=exercise.tiles.to_json data-course-task-accepts-value=exercise.accept.to_json
+  data-course-task-right-label-value=t("course.right") data-course-task-wrong-label-value=t("course.wrong")
+  data-action="course-task:done->course-quiz#record" ]
+  = render("textbook/task_head", exercise:, index: local_assigns.fetch(:index), instruction: local_assigns.fetch(:instruction, true))
+  - if exercise.prompt
+    p.text-lg.leading-relaxed lang="zh-TW"
+      - if exercise.prompt.who
+        span.mr-2.text-xs.font-medium.text-muted-foreground lang="ru" = content.role(exercise.prompt.who)
+      = textbook_tokens(exercise.prompt.zh)
+  - if exercise.ru.present?
+    p.text-base.leading-relaxed = textbook_prose(exercise.ru)
+  .flex.items-end.gap-1
+    .flex.min-h-11.min-w-0.flex-1.flex-wrap.gap-2.rounded-lg.border.border-dashed.border-border.p-2 data-course-task-target="tray"
+    - if exercise.tail.present?
+      span.text-xl lang="zh-TW" = exercise.tail
+  .flex.flex-wrap.gap-2
+    - exercise.shuffled.each do |tile|
+      button.text-base.font-medium[
+        class=tile_classes type="button" lang="zh-TW" data-course-task-target="chunk" data-action="course-task#place" ]
+        = tile
+  .flex.gap-2
+    button.text-xs class=tile_classes type="button" data-action="course-task#check" = t("course.check")
+    button.text-xs class=tile_classes type="button" data-action="course-task#reset" = t("course.again")
+  p.text-sm aria-live="polite" data-course-task-target="feedback"
+  .space-y-2 hidden=true data-course-task-target="note"
+    - if exercise.prompt&.ru.present?
+      p.text-sm.text-muted-foreground = textbook_prose(exercise.prompt.ru)
+    p.text-xl.leading-relaxed = textbook_tokens(exercise.sentence)
+    - if exercise.accept.any?
+      p.text-sm.text-muted-foreground
+        span.mr-1 = t("textbook.lesson_page.also_right")
+        span lang="zh-TW" = exercise.accept.map { |sentence| "#{sentence}#{exercise.tail}" }.join(" / ")
+    - if exercise.note
+      = render("textbook/note", note: exercise.note)

@@ -1,0 +1,14 @@
+- guessed = guessed_language
+- ordered = [guessed, *(I18n.available_locales.map(&:to_s) - [guessed])]
+
+#language-dialog.fixed.inset-0.flex.items-center.justify-center.p-4[
+  class="z-[60] bg-black/60" role="dialog" aria-modal="true" aria-labelledby="language-dialog-title"
+  aria-describedby="language-dialog-lede" data-controller="modal-lock" ]
+  .w-full.max-w-md.rounded-2xl.bg-background.p-4.shadow-2xl.sm:p-6 lang=guessed
+    h2#language-dialog-title.text-lg.font-bold.leading-snug = t("language_step.heading", locale: guessed)
+    p#language-dialog-lede.mt-1.text-sm.leading-snug.text-muted-foreground = t("language_step.lede", locale: guessed)
+    .mt-4.grid.grid-cols-2.gap-2.sm:grid-cols-3
+      - ordered.each do |code|
+        = button_to locale_path(code, locale: nil), method: :post, form: {class: "contents"}, lang: code,
+          class: "flex min-h-16 cursor-pointer items-center justify-center rounded-xl border-2 px-2 text-center text-lg font-semibold leading-tight transition-colors hover:border-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary #{code == guessed ? "border-primary bg-brand-soft" : "border-border bg-card"}" do
+          = t("locales.#{code}", locale: code)

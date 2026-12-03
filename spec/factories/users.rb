@@ -6,7 +6,7 @@ FactoryBot.define do
     name { "Test User" }
     password { "password12" }
     email_verified_at { Time.current }
-    prefs { {"goal" => "guided"} }
+    prefs { {"goal" => "guided", "language_chosen" => true} }
 
     trait(:undecided) do
       prefs { {"language_chosen" => true} }

@@ -32,15 +32,16 @@
             p.rounded-lg.border.border-dashed.border-border.px-4.py-5.text-center.text-sm.text-muted-foreground
               = t("groups.empty")
           - else
-            .grid.gap-3 class="sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4"
+            .grid.gap-3 class="md:grid-cols-2 xl:grid-cols-3"
               - decks.each do |desk|
                 = render("collections/deck_card", deck: desk)
 
   - if @ungrouped.any?
     section.space-y-3
-      h2.text-sm.font-semibold = @groups.any? ? t("desks.ungrouped") : t("desks.title")
+      - if @groups.any?
+        h2.text-sm.font-semibold = t("desks.ungrouped")
       p.text-xs.text-muted-foreground = t("desks.reorder_hint")
-      .grid.gap-3 class="sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4" data-controller="sortable" data-sortable-url-value=reorder_desks_path
+      .grid.gap-3 class="md:grid-cols-2 xl:grid-cols-3" data-controller="sortable" data-sortable-url-value=reorder_desks_path
         - @ungrouped.each do |desk|
           = render("collections/deck_card", deck: desk, sortable: true)
 

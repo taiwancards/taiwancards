@@ -10,22 +10,27 @@ module Study
     GRAMMAR_SHARE = 0.15
     SENTENCE_SHARE = 0.15
     RECOMMENDED_MODES = %w[daily today].freeze
+    DECK_MODES = %w[desk collection redo cram].freeze
 
     def initialize(user: Current.user, now: Time.current, settings: Study::Preferences.for(user))
       @user = user
       @now = now
       @settings = settings
       @facets = SWIPE_FACETS
+      @derive = true
+      @deck = nil
     end
 
-    attr_reader :facets
+    attr_reader :facets, :deck
 
     def build(mode:, size: nil, collection: nil)
       tokens(select(mode:, size:, collection:))
     end
 
     def select(mode:, size: nil, collection: nil, offset: 0)
-      @facets = swipe_facets_for(collection)
+      @deck = (collection if DECK_MODES.include?(mode) && collection&.desk?)
+      @facets = @deck ? @deck.study_settings.effective_facets : SWIPE_FACETS
+      @derive = @deck.nil?
       @recommended = RECOMMENDED_MODES.include?(mode)
       Study::Upkeep.new(@user, now: @now).refresh if @recommended && @user.is_a?(User)
       ids = case mode
@@ -52,7 +57,7 @@ module Study
     def window_ids(collection, offset = 0)
       return [] unless collection
 
-      ids = collection.ordered_lexeme_ids(limit: SITTING_CAP, offset: offset)
+      ids = collection.study_units.window(offset:, limit: SITTING_CAP)
       activate(ids)
       ids
     end
@@ -71,15 +76,10 @@ module Study
     def desk_ids(collection)
       return [] unless collection
 
-      member_ids = collection.ordered_lexeme_ids.to_set
-      due = due_lexeme_ids.select { |id| member_ids.include?(id) }
-      fresh = collection
-        .collection_items
-        .where
-        .not(lexeme_id: (studied_lexeme_ids + due))
-        .order(:position)
-        .limit(today_quota)
-        .pluck(:lexeme_id)
+      units = collection.study_units.ids
+      members = units.to_set
+      due = due_lexeme_ids.select { |id| members.include?(id) }
+      fresh = (units - studied_lexeme_ids - due).first(today_quota)
       activate(fresh)
       (due + fresh).uniq
     end
@@ -105,22 +105,15 @@ module Study
       (due + fresh).uniq
     end
 
-    def tokens(lexeme_ids, facets: @facets)
-      Ordering.new.call(deal(lexeme_ids, facets)).map(&:token)
+    def tokens(lexeme_ids, facets: @facets, derive: @derive)
+      Ordering.new.call(deal(lexeme_ids, facets, derive:)).map(&:token)
     end
 
-    def deal(lexeme_ids, facets = @facets)
-      Deal.new(user: @user, facets:).call(lexeme_ids)
+    def deal(lexeme_ids, facets = @facets, derive: @derive)
+      Deal.new(user: @user, facets:, derive:).call(lexeme_ids)
     end
 
     private
-
-    def swipe_facets_for(collection)
-      toggled = collection&.study_facets
-      return SWIPE_FACETS if toggled.blank?
-
-      SESSION_FACETS & toggled
-    end
 
     def facet_ints
       @facets.map { |facet| LexemeMemory.facets[facet] }
@@ -168,7 +161,7 @@ module Study
 
     def cram_ids(size, collection)
       size = (size.presence || @settings.session_size).to_i
-      pool = collection ? collection.ordered_lexeme_ids : frequency_pool_ids(size * 4)
+      pool = collection ? collection.study_units.ids : frequency_pool_ids(size * 4)
       fresh = (pool - activated_lexeme_ids).first(size)
       activate(fresh)
       fresh

@@ -28,25 +28,8 @@
                     = persona_slot(token, "zh", ruby: true)
                   - elsif token.kind == :name
                     = course_name(token)
-                  - elsif token.kind == :literal
-                    span style="white-space: pre-wrap" = token.text
                   - else
-                    - known = token.lexeme && known_ids.include?(token.lexeme.id)
-                    - unknown = token.lexeme && !known
-                    - zhuyin = (reader_zhuyin(token.lexeme) if unknown)
-                    span.cursor-pointer.rounded.transition-colors[class="mx-0.5"
-                      class=reader_token_classes(token, known_ids, mark_unread:) class="hover:bg-primary/10"
-                      data-analyzer-target="word" data-token=analyze_token_payload(token).to_json
-                      data-lexeme-id=token.lexeme&.id data-saved=("true" if known)
-                      data-action="click->analyzer#open" ]
-                      - if zhuyin.present?
-                        = zhuyin_ruby(token.text, zhuyin, context: :text)
-                      - elsif unknown && (reading = reader_reading(token.lexeme))
-                        ruby
-                          = token.text
-                          rt.text-xs.font-normal.text-muted-foreground = reading
-                      - else
-                        = token.text
+                    = render("shared/reader_token", token:, known_ids:, mark_unread:)
               - if translation.present?
                 = render("shared/line_translate")
               - if show_pinyin? && (pinyin = persona ? persona_reading(line, :pinyin) : readings&.dig(line)&.pinyin).present?
@@ -60,10 +43,6 @@
                 = render("shared/grammar_chips", lessons: grammar)
       = render("shared/reading_focus_bar")
 
-    aside.hidden.rounded-xl.border.border-border.bg-card.p-4[
-      class="lg:sticky lg:top-40 lg:block" data-analyzer-target="panel" ]
-      p.text-sm.text-muted-foreground data-analyzer-target="panelEmpty" = t("reader.panel_empty")
-      .hidden data-analyzer-target="panelBody"
+    = render("shared/analyzer_panel")
 
-  .fixed.z-50.hidden.w-72.rounded-xl.border.border-border.bg-card.p-3.text-base.shadow-xl[
-    data-analyzer-target="popover" class="max-w-[85vw]" ]
+  = render("shared/analyzer_popover")

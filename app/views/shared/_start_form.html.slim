@@ -5,17 +5,16 @@
 - secondary = "inline-flex min-h-11 cursor-pointer items-center rounded-xl px-3 text-sm font-medium text-muted-foreground hover:text-foreground"
 
 div data-controller="start-form" data-start-form-optional-value=optional.to_json data-start-form-ask-value=ask_level.to_s
-  .flex.min-h-9.items-center.justify-between.gap-3
-    p.text-xs.font-medium.uppercase.tracking-wide.text-brand[
-      data-start-form-target="counter" data-template=t("onboarding.step", step: "%{step}", total: "%{total}")
-      hidden=!ask_level ]
-    - if local_assigns[:language]
-      = render "shared/language_choice"
+  p.text-xs.font-medium.uppercase.tracking-wide.text-brand[
+    data-start-form-target="counter" data-template=t("onboarding.step", step: "%{step}", total: "%{total}")
+    hidden=!ask_level ]
 
   = form_with url: onboarding_start_path, method: :post, class: "mt-2" do
+    - if local_assigns[:back]
+      = hidden_field_tag :back, back, id: nil
     section.space-y-3.sm:space-y-4 data-start-form-target="step" data-step="goal"
       div
-        h2#goal-picker-title.text-lg.font-bold.leading-snug.sm:text-xl = t("onboarding.goal_question")
+        h2.text-lg.font-bold.leading-snug.sm:text-xl = t("onboarding.goal_question")
         p.mt-1.text-sm.text-muted-foreground = t("onboarding.goal_hint")
       .grid.gap-2
         - User::GOALS.each do |goal|

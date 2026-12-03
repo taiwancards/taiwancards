@@ -394,6 +394,7 @@ Rails.application.routes.draw do
       get("", to: "textbook#index", as: :textbook)
       get("phrases", to: "phrase_drills#index", as: :textbook_phrases)
       post(":book/:lesson/known", to: "textbook#mark_known", as: :textbook_lesson_known)
+      post(":book/:lesson/deck", to: "textbook#deck", as: :textbook_lesson_deck)
       get(":book/:lesson", to: "textbook#show", as: :textbook_lesson)
     end
 

@@ -96,4 +96,28 @@ RSpec.describe "Desks" do
     expect(response.body).to(include(I18n.t("desk.guided.beyond_course_title"), "/en/graded"))
     expect(response.body).not_to(include(I18n.t("desk.guided.lesson_open")))
   end
+
+  it "invites everyone whose profile is not set up to finish it, whichever way they came in" do
+    [
+      create(:user, :undecided),
+      create(:user, prefs: {"goal" => "tocfl", "language_chosen" => true}),
+      create(:user, prefs: {"entry_door" => "text", "language_chosen" => true})
+    ].each do |user|
+      sign_in(user)
+      get("/en/desk")
+
+      card = Nokogiri::HTML(response.body).at_css("#setup-offer")
+      expect(card).to(be_present)
+      expect(card.text).to(include(I18n.t("doors.setup.title"), I18n.t("doors.setup.body")))
+      expect(card.css("a").pluck("href")).to(eq(%w[/en/start /en/path]))
+    end
+  end
+
+  it "drops the card once the goal and the starting point are known" do
+    sign_in(create(:user, prefs: {"goal" => "guided", "start_level" => "zero", "language_chosen" => true}))
+
+    get("/en/desk")
+
+    expect(response.body).not_to(include("id=\"setup-offer\""))
+  end
 end

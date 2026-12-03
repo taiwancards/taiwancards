@@ -20,6 +20,7 @@ export default class extends Controller {
     kind: String,
     answer: Number,
     chunks: Array,
+    accepts: Array,
     rightLabel: String,
     wrongLabel: String,
   };
@@ -83,7 +84,11 @@ export default class extends Controller {
   check() {
     if (this.settled) return;
     if (this.placed.length === 0) return;
-    const correct = orderSolved(this.placed, this.chunksValue);
+    const correct = orderSolved(
+      this.placed,
+      this.chunksValue,
+      this.acceptsValue,
+    );
     this.chunkTargets.forEach((button) => (button.disabled = true));
     this.trayTarget.classList.add(...(correct ? RIGHT : WRONG), "border");
     if (!correct && this.hasSolutionTarget) this.solutionTarget.hidden = false;

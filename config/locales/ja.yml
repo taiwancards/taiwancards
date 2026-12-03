@@ -141,9 +141,8 @@ ja:
     id: Bahasa Indonesia
     ja: 日本語
   language_step:
-    heading: アプリとレッスンの言語を選んでください
-    edition: 他の言語版をそのまま訳したものではなく、日本語話者のために作った独自の版です。発音、文法、文化まで、台湾華語を日本語話者の目線で解説します。
-    later: あとでメニューから変更できます。
+    heading: 言語を選んでください
+    lede: 画面表示・辞書・学習教材は、6つの言語すべてで同じようにそろっています。
   app:
     name: TaiwanCards
   languages:
@@ -500,6 +499,63 @@ ja:
     study_lesson: この課を学習
     no_summary: この課のまとめはありません。
     play_audio: 音声を再生
+    lesson_page:
+      deck_prefix: 教科書 %{label}
+      deck: 新出語でデッキを作る
+      deck_hint: この課の単語リストの語をすべて新しい個人デッキに入れます
+      extra: 補足
+      tabs:
+        texts: 本文
+        words: 単語
+        grammar: 文法
+        characters: 漢字
+        exercises: 練習
+      objectives: この課の目標
+      notes: 注釈
+      culture: 文化
+      list_for_html: "「%{title}」の単語"
+      list_number: リスト%{number}
+      names: 固有名詞
+      phrases: フレーズ
+      in_lesson: 本文では：
+      extra_vocabulary: 追加の語彙
+      met_in_html: 出てくる場所：%{place}
+      patterns: この課の文法
+      sections:
+        function: 意味
+        structure: 構造
+        negation: 否定
+        question: 疑問
+        usage: 使い方
+        extra: 補足説明
+        life: 台湾での実際の言い方
+      by_difficulty: 難易度順
+      by_radical: 部首別
+      radical: 部首
+      no_radical: 部首なし
+      met: 既出の字：
+      lesson_words: この課の語：
+      words: ほかの語：
+      lookalikes: 似ている字：
+      strokes: 書き順と書き取り練習
+      no_characters: この課の単語には新しい漢字がありません。
+      no_exercises: 練習問題はまだありません。
+      tasks:
+        cloze: 下の語をタップすると空欄に入ります
+        order: カードを並べて文を作りましょう
+        pair: ペアを結びましょう
+        truth: 正しい？ 正しくない？
+        open: 自分で答えてから、解答例と比べましょう
+      bank: 空欄に入れる語
+      gap: 空欄%{number}
+      cloze_retry: "✗ 全部は正しくありません。間違えた語はリストに戻りました"
+      cloze_late: 完成。ただし一回目では正解できませんでした
+      also_right: これも正解：
+      verdict_true: 正しい
+      verdict_false: 正しくない
+      hint_words: 語：
+      hint_patterns: 文型：
+      show_sample: 解答例を見る
   course:
     why_grammar: 文法
     title: コース
@@ -712,6 +768,7 @@ ja:
     save: 保存
     cancel: キャンセル
     edit: 編集
+    delete: 削除
     confirm: よろしいですか？
     someone: ある人
   desk:
@@ -1260,6 +1317,7 @@ ja:
     empty_text: このテキストには、辞書にある単語が見つかりませんでした。
     created: デッキを作成しました。
     updated: デッキを更新しました。
+    updated_fell_back: デッキを更新しました。選んだ練習はどれも漢字には使えないため、「理解」をオンにしました。
     deleted: デッキを削除しました。
     delete_confirm: このデッキを削除しますか？単語の学習状況は残ります。
     items_count:
@@ -1271,8 +1329,18 @@ ja:
     open: 開く
     back: "← マイデッキ"
     facets_label: 練習する内容
-    facets_hint: このデッキに含める練習を選びます。「声調」と「手書き」を選ぶと、「話す」と「書く」のボタンが加わります。
-    facets_create_hint: このデッキで何を練習するかを選びます。あとでデッキのページから変更できます。今は聞いて言えればいいだけなら、「手書き」はオフのままにしておきましょう。
+    facets_hint: 「理解」と「想起」で意味を両方向から練習します。「声調」と「手書き」を選ぶと、「話す」と「書く」のボタンが加わります。
+    facets_create_hint: 「理解」と「想起」にチェックが入っています。意味を両方向から練習する設定です。あとでデッキのページから変更でき、単語の漢字を加えることもできます。
+    scope_label: カード
+    scopes:
+      cards: 単語
+      cards_and_characters: 単語と漢字
+      characters: 漢字だけ
+    scope_hint: 漢字はデッキの単語から取り出します。
+    skills_label: 練習の種類
+    characters_skip_production: 漢字一字には「想起」のカードがないため、ここでは省きます。
+    examples_label: 例文
+    examples_toggle: カードの裏に例文を表示
     presets_label: よく使う組み合わせ：
     presets:
       all: すべて
@@ -1401,7 +1469,7 @@ ja:
     title: 共有リンク
     share_deck: このデッキを共有
     share_group: このグループを共有
-    created: リンクができました。ログインしている人なら誰でも、開いて自分のデッキにコピーできます。
+    created: "リンクができました。下からコピーしてください。開くといつでも最新の内容が表示されます。"
     copied: コピーしました。%{count}枚のカードが自分のものになりました。
     nothing_copied: コピーするものはありませんでした。すべてすでに持っています。
     revoked: リンクを無効にしました。
@@ -1418,16 +1486,35 @@ ja:
       other: "%{count}枚"
     overlap: すでに%{percent}%%を持っています（%{total}語中%{count}語）。
     fresh: 新しい語：%{count}
-    independent: コピーは自分だけのものです。共有した人があとで編集しても、こちらには反映されません。
+    independent: "今の内容をそのまま受け取れます。コピーは自分だけのもので、共有した人があとで編集しても反映されません。"
     expires: リンクの有効期限：%{date}まで
-    accepted_count:
-      zero: まだ誰もコピーしていません
-      one: 1回コピーされました
-      other: "%{count}回コピーされました"
+    taken_by:
+      zero: "まだ誰も受け取っていません"
+      one: "%{count}人が受け取りました"
+      other: "%{count}人が受け取りました"
     my_shares: 自分のリンク
     empty: 有効なリンクはありません。
     link_label: リンク
     mine: これは自分のリンクです。
+    link_copied: "リンクをコピーしました"
+    live: "いつでも最新の内容が開きます"
+    revoke_confirm: "このリンクを無効にしますか？誰も開けなくなります。もう一度共有すると、新しいリンクになります。"
+    guest_hint: "Googleでログインすると、コピーが自分のデッキに入ります。アカウントがない場合も、同じボタンで作成できます。"
+    sign_in_to_take: "ログインして受け取る"
+    sample_more:
+      one: "ほか%{count}枚"
+      other: "ほか%{count}枚"
+    taken_deck: "%{date}にこのデッキを受け取りました。"
+    taken_group: "%{date}にこのグループを受け取りました。"
+    open_copy: "自分のコピーを開く"
+    take_again: "もう一度受け取る"
+    dead:
+      removed_deck: "共有した人がこのデッキを削除しました"
+      removed_group: "共有した人がこのグループを削除しました"
+      removed_hint: "コピーできるものはもうありません。すでに受け取った人のコピーはそのまま残ります。"
+      gone: "このリンクはもう使えません"
+      gone_hint: "無効にされたか、有効期限が切れています。新しいリンクを送ってもらってください。"
+      home: "トップページへ"
   memories:
     listening: リスニング
     recognition: 理解
@@ -3920,8 +4007,10 @@ ja:
       other: "%{count}件が習得済みになっています。"
     keyboard_hint: ヒント：1〜4のキーでも答えられます。
   setup:
-    title: まだ終わっていない設定：
-    level: レベルを設定
+    strip:
+      short: プロフィールが未設定のあいだは、初心者としてサイトのプランでご案内します。
+      full: プロフィールが未設定のあいだは、TOCFL対策や自分の単語で学ぶ方も、初心者としてサイトのプランでご案内します。
+      link: 設定する
   reader:
     panel_empty: 本文の単語をタップすると、ここにカードが表示されます。
     title: リーダー

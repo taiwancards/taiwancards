@@ -52,6 +52,16 @@ RSpec.describe "The answer rules of the course tasks" do
     expect(evaluate("orderSolved(#{twice.to_json}, #{twice.to_json})")).to(be(true))
   end
 
+  it "takes another sentence the lesson accepts for the same tiles" do
+    accepted = %w[明天他來]
+
+    expect(evaluate("orderSolved(#{%w[明天 他 來].to_json}, #{%w[他 明天 來].to_json}, #{accepted.to_json})"))
+      .to(be(true))
+    expect(evaluate("orderSolved(#{%w[來 他 明天].to_json}, #{%w[他 明天 來].to_json}, #{accepted.to_json})"))
+      .to(be(false))
+    expect(evaluate("orderSolved([], #{%w[他].to_json}, #{[""].to_json})")).to(be(false))
+  end
+
   it "calls a pair task correct once every pair is joined, whatever slips came before, and waits until then" do
     expect(evaluate("[pairsVerdict(3, 4), pairsVerdict(4, 4)]")).to(eq([nil, true]))
   end

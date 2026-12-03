@@ -4,6 +4,7 @@ class SessionsController < ApplicationController
   allow_unauthenticated_access only: %i[new]
 
   def new
+    remember_return_path(params[:return_to].to_s) if params[:return_to].present?
     remember_return_path(referring_path) if session[:return_to].blank? && !flash[:signed_out]
   end
 

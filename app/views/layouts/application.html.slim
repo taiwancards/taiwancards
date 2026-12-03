@@ -24,8 +24,8 @@ html lang=I18n.locale class=html_preference_classes
     - if !turbo_native_app? && !content_for?(:full_bleed)
       = render "shared/header"
       = render "shared/impersonation_banner"
-      - if authenticated?
-        = render "shared/setup_banner"
+      - if setup_strip?
+        = render "shared/setup_strip"
     - if content_for?(:full_bleed)
       .mx-auto.w-full.px-4 class=page_width_class
         = render "shared/flash"
@@ -42,7 +42,7 @@ html lang=I18n.locale class=html_preference_classes
         = render "shared/local_reset"
         - unless impersonating?
           div hidden=true data-controller="time-zone" data-time-zone-current-value=current_user.time_zone data-time-zone-url-value=time_zone_path(locale: nil)
-        - if goal_picker?
-          = render "shared/goal_picker"
+        - if language_dialog?
+          = render "shared/language_dialog"
         - if changelog_announcement?
           = turbo_frame_tag("changelog", src: changelog_news_path(locale: nil), target: "_top")

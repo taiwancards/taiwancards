@@ -1,0 +1,21 @@
+- if share.kind_group? && preview.decks.any?
+  ul.divide-y.divide-border.overflow-hidden.rounded-xl.border.border-border
+    - preview.decks.each do |deck|
+      li.flex.flex-wrap.items-baseline.justify-between.gap-x-3.gap-y-1.px-3.py-2
+        span.min-w-0.break-words.text-sm.font-medium = deck.name
+        span.text-xs.text-muted-foreground
+          = t("shares.cards_count", count: deck.cards)
+          - if deck.covered.positive?
+            = " · #{deck.covered_percent}%"
+
+- if preview.sample.any?
+  section.space-y-2
+    ul.grid.gap-2 class="sm:grid-cols-2"
+      - preview.sample.each do |lexeme|
+        - meaning = shared_meaning(lexeme)
+        li.flex.min-w-0.flex-wrap.items-baseline.gap-x-2.rounded-lg.border.border-border.bg-card.px-3.py-2
+          span.min-w-0.break-words.text-lg.font-semibold lang="zh-TW" = lexeme.text
+          - if meaning
+            span.min-w-0.max-w-full.truncate.text-sm.text-muted-foreground = meaning
+    - if preview.more.positive?
+      p.text-sm.text-muted-foreground = t("shares.sample_more", count: preview.more)

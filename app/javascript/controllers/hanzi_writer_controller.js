@@ -8,9 +8,20 @@ export default class extends Controller {
     char: String,
     url: String,
     size: { type: Number, default: 220 },
+    lazy: { type: Boolean, default: false },
   };
 
   connect() {
+    if (!this.lazyValue) this.create();
+  }
+
+  open() {
+    if (!this.element.open || this.writer) return;
+    this.create();
+    this.animate();
+  }
+
+  create() {
     const side = this.canvasTarget.clientWidth || this.sizeValue;
     this.writer = HanziWriter.create(this.canvasTarget, this.charValue, {
       width: side,
@@ -30,6 +41,7 @@ export default class extends Controller {
 
   disconnect() {
     this.writer?.cancelQuiz();
+    this.writer = null;
     this.canvasTarget.replaceChildren();
   }
 

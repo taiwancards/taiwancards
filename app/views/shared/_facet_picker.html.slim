@@ -4,9 +4,9 @@
     p.mt-1.text-xs.leading-relaxed.text-muted-foreground = t("desks.facets_create_hint")
 
   .flex.flex-wrap.gap-2 data-controller="facet-presets"
-    - Study::CardSet::SESSION_FACETS.each do |facet|
+    - Collections::StudySettings::FACETS.each do |facet|
       label.inline-flex.cursor-pointer.items-center.gap-2.rounded-lg.border.border-border.px-3.py-2.text-sm class="has-[:checked]:border-primary has-[:checked]:bg-primary/10"
-        = check_box_tag "facets[]", facet, Study::CardSet::SWIPE_FACETS.include?(facet), class: "size-4", id: "#{scope}_facet_#{facet}", data: {facet_presets_target: "box", facet: facet}
+        = check_box_tag "facets[]", facet, Collections::StudySettings::DEFAULT_FACETS.include?(facet), class: "size-4", id: "#{scope}_facet_#{facet}", data: {facet_presets_target: "box", facet: facet}
         span = t("memories.#{facet}")
 
     .flex.w-full.flex-wrap.items-center.gap-2.pt-1

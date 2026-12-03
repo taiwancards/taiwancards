@@ -27,6 +27,7 @@ class CollectionGroupsController < ApplicationController
       .where
       .not(id: @group.collection_group_items.select(:collection_id))
       .arranged
+    @share = DeckShare.current_for(@group)
   end
 
   def update

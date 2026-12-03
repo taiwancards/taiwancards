@@ -49,7 +49,13 @@ module Deploy
         name: "textbook",
         task: "textbook:load",
         paths: %w[textbook],
-        code: %w[app/services/textbook/lexeme_importer.rb app/services/textbook/spellings.rb]
+        code: %w[
+          app/services/textbook/lexeme_importer.rb
+          app/services/textbook/spellings.rb
+          app/services/textbook/content_check.rb
+          app/services/textbook/cloze.rb
+          app/services/textbook/exercise.rb
+        ]
       ),
       Step.new(
         name: "textbook_lexemes",

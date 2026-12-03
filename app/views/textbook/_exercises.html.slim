@@ -1,0 +1,6 @@
+- content = local_assigns.fetch(:content)
+
+- if content.workbook.empty?
+  p.text-sm.text-muted-foreground = t("textbook.lesson_page.no_exercises")
+- content.workbook.each do |group|
+  = render("textbook/group", group:, content:)

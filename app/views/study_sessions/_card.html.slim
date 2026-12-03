@@ -10,4 +10,4 @@
 - when :tone_quiz
   = render("study_sessions/tone_quiz_card", lexeme:, facet:, session_id:, options: Huayu::ToneQuiz.new(lexeme).call)
 - else
-  = render("study_sessions/swipe_card", lexeme:, facet:, session_id:)
+  = render("study_sessions/swipe_card", lexeme:, facet:, session_id:, examples: local_assigns.fetch(:examples, true))

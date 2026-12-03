@@ -1,0 +1,7 @@
+#setup-strip.border-b.border-border.bg-brand-soft
+  .mx-auto.flex.w-full.items-center.gap-x-3.px-4.text-xs.leading-snug class="#{page_width_class} md:py-1"
+    p.min-w-0.flex-1.text-foreground
+      span.xl:hidden = t("setup.strip.short")
+      span.hidden.xl:inline = t("setup.strip.full")
+    = link_to t("setup.strip.link"), onboarding_start_path,
+      class: "-mr-2 inline-flex min-h-11 shrink-0 items-center rounded-full px-2 font-semibold text-primary underline underline-offset-2 hover:opacity-80 md:min-h-7"

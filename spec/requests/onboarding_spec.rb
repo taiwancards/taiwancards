@@ -10,7 +10,7 @@ RSpec.describe "Onboarding" do
 
     expect(response).to(have_http_status(:ok))
     expect(response.body).to(include(I18n.t("onboarding.goal_question"), I18n.t("onboarding.level_question.tocfl")))
-    expect(response.body).not_to(include("id=\"goal-picker\""))
+    expect(response.body).not_to(include("id=\"language-dialog\"", "id=\"setup-strip\""))
   end
 
   it "stores both answers and sends a complete beginner home" do
@@ -58,13 +58,18 @@ RSpec.describe "Onboarding" do
     user = sign_in(create(:user, :undecided))
     below = create(:lexeme, kind: :word, text: "學校", data: {"tbcl_grade" => 1, "freq_rank" => 900})
 
-    post("/start", params: {goal: "classes"})
-    expect(user.reload).to(have_attributes(goal: "classes", start_level: nil))
+    post("/start", params: {goal: "classes", level: "unknown"})
+    expect(response).to(redirect_to("/en/desk"))
+    expect(user.reload).to(have_attributes(goal: "classes", start_level: nil, setup_pending?: false))
 
-    user.update!(goal: nil)
+    silent = sign_in(create(:user, :undecided))
+    post("/start", params: {goal: "classes"})
+    expect(silent.reload).to(have_attributes(start_level: nil, setup_pending?: false))
+
+    stated = sign_in(create(:user, :undecided))
     post("/start", params: {goal: "classes", level: "2"})
-    expect(user.reload.level).to(eq("2"))
-    expect(LexemeMemory.owned_by(user).where(lexeme: below)).to(be_empty)
+    expect(stated.reload.level).to(eq("2"))
+    expect(LexemeMemory.owned_by(stated).where(lexeme: below)).to(be_empty)
   end
 
   it "requires a level for the exam and our method" do
@@ -103,16 +108,49 @@ RSpec.describe "Onboarding" do
   end
 
   it "asks only for the mode once the starting point is known" do
-    user = sign_in(create(:user, :undecided, prefs: {"start_level" => "zero"}))
+    user = sign_in(create(:user, :undecided, prefs: {"start_level" => "zero", "language_chosen" => true}))
 
-    get("/dict")
-    expect(response.body).to(include("id=\"goal-picker\""))
+    get("/en/start")
+    expect(response.body).to(include(I18n.t("onboarding.goal_question")))
     expect(response.body).not_to(include(I18n.t("onboarding.level_question.tocfl")))
 
-    post("/start", params: {goal: "classes"}, headers: {"HTTP_REFERER" => "http://www.example.com/en/dict"})
+    post("/start", params: {goal: "classes"})
 
-    expect(response).to(redirect_to("/en/dict"))
-    expect(user.reload.goal).to(eq("classes"))
+    expect(user.reload).to(have_attributes(goal: "classes", start_level: "zero", setup_pending?: false))
+  end
+
+  it "returns to the page the setup was opened from" do
+    sign_in(create(:user, :undecided))
+
+    get("/en/start", headers: {"HTTP_REFERER" => "http://www.example.com/en/grammar?level=2"})
+    back = Nokogiri::HTML(response.body).at_css("form[action='/en/start'] input[name='back']")
+    expect(back["value"]).to(eq("/en/grammar?level=2"))
+
+    post(
+      "/start",
+      params: {goal: "guided", level: "zero", known: "zero", back: back["value"]},
+      headers: {"HTTP_REFERER" => "http://www.example.com/en/start"}
+    )
+
+    expect(response).to(redirect_to("/en/grammar?level=2"))
+  end
+
+  it "keeps the page to return to across a refused answer, and refuses one that is not ours" do
+    sign_in(create(:user, :undecided))
+
+    post("/start", params: {goal: "nonsense", back: "/en/menu"})
+    expect(response).to(redirect_to("/en/start?back=%2Fen%2Fmenu"))
+
+    post("/start", params: {goal: "guided", level: "zero", back: "//evil.example.org/steal"})
+    expect(response).to(redirect_to("/en/desk"))
+  end
+
+  it "opens the setup page without a way back when it was reached directly or from itself" do
+    sign_in(create(:user, :undecided))
+
+    get("/en/start", headers: {"HTTP_REFERER" => "http://www.example.com/ru/start"})
+
+    expect(response.body).not_to(include("name=\"back\""))
   end
 
   it "renders every step of the track the learner is on" do

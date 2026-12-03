@@ -81,15 +81,21 @@ class CollectionsController < ApplicationController
     @page = [params[:page].to_i, 1].max
     @pages = [(@desk.items_count / PER_PAGE.to_f).ceil, 1].max
     @lexemes = page_of_lexemes
-    @facets = @desk.study_facets.presence || Study::CardSet::SWIPE_FACETS
+    @study = @desk.study_settings
+    @derivable = @desk.study_units.derivable?
     @groups = CollectionGroup.owned_by(current_user).ordered.to_a
+    @share = DeckShare.current_for(@desk)
   end
 
   def update
-    facets = Array(params.dig(:collection, :facets)).select { |facet| FACETS.include?(facet) }
+    study = Collections::StudySettings.build(
+      facets: params.dig(:collection, :facets),
+      scope: params.dig(:collection, :scope).presence || @desk.study_settings.scope,
+      examples: params.dig(:collection, :examples)
+    )
     name = params.dig(:collection, :name).to_s.strip
-    @desk.update!(settings: @desk.settings.merge("facets" => facets), name: name.presence || @desk.name)
-    redirect_to(my_desk_path(@desk), notice: t("desks.updated"))
+    @desk.update!(settings: study.merged_into(@desk.settings), name: name.presence || @desk.name)
+    redirect_to(my_desk_path(@desk), notice: t(study.fell_back? ? "desks.updated_fell_back" : "desks.updated"))
   end
 
   def destroy

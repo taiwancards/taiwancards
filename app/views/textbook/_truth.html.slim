@@ -1,0 +1,22 @@
+- exercise = local_assigns.fetch(:exercise)
+- option_classes = "min-h-11 w-full rounded-lg border border-border px-3 py-2 text-left text-sm transition-colors hover:bg-muted md:min-h-0"
+
+li.space-y-3.rounded-xl.border.border-border.bg-card.p-4[
+  data-controller="course-task" data-course-task-kind-value="truth"
+  data-course-task-answer-value=(exercise.answer ? 0 : 1)
+  data-course-task-right-label-value=t("course.right") data-course-task-wrong-label-value=t("course.wrong")
+  data-action="course-task:done->course-quiz#record" ]
+  = render("textbook/task_head", exercise:, index: local_assigns.fetch(:index), instruction: local_assigns.fetch(:instruction, true))
+  p.text-xl.leading-relaxed = textbook_tokens(exercise.zh)
+  .grid.grid-cols-2.gap-2
+    button class=option_classes type="button" data-course-task-target="option" data-slot=0 data-action="course-task#choose"
+      span.mr-1.font-semibold aria-hidden="true" ○
+      = t("textbook.lesson_page.verdict_true")
+    button class=option_classes type="button" data-course-task-target="option" data-slot=1 data-action="course-task#choose"
+      span.mr-1.font-semibold aria-hidden="true" ×
+      = t("textbook.lesson_page.verdict_false")
+  p.text-sm aria-live="polite" data-course-task-target="feedback"
+  .space-y-2 hidden=true data-course-task-target="note"
+    p.text-sm.text-muted-foreground = textbook_prose(exercise.ru)
+    - if exercise.note
+      = render("textbook/note", note: exercise.note)

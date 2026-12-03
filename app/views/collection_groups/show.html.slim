@@ -5,19 +5,20 @@
       h1.truncate.text-2xl.font-bold.tracking-tight = @group.name
       p.text-sm.text-muted-foreground = t("groups.decks_count", count: @group.collections_count)
     .flex.shrink-0.flex-wrap.gap-2
-      = button_to t("shares.share_group"), share_group_path(@group), method: :post, class: "rounded-md border border-border px-3 py-1.5 text-sm hover:bg-muted"
+      = render("deck_shares/button", label: "shares.share_group", path: share_group_path(@group), css: "rounded-md border border-border px-3 py-1.5 text-sm hover:bg-muted", share: @share)
       = link_to t("groups.back"), desks_path, class: "rounded-md border border-border px-3 py-1.5 text-sm hover:bg-muted"
 
-  = form_with url: group_path(@group), method: :patch, scope: :collection_group, class: "flex flex-wrap items-end gap-2" do |form|
-    .min-w-0.flex-1.space-y-1
-      = form.label :name, t("groups.name_label"), class: "block text-xs font-medium text-muted-foreground"
-      = form.text_field :name, value: @group.name, class: "w-full rounded-lg border border-border bg-card px-3 py-2 text-sm"
-    = form.submit t("common.save"), class: "shrink-0 rounded-lg border border-border px-4 py-2 text-sm font-medium hover:bg-muted cursor-pointer"
+  .flex.flex-wrap.items-end.gap-2
+    = form_with url: group_path(@group), method: :patch, scope: :collection_group, class: "flex min-w-0 flex-1 flex-wrap items-end gap-2" do |form|
+      .min-w-0.flex-1.space-y-1
+        = form.label :name, t("groups.name_label"), class: "block text-xs font-medium text-muted-foreground"
+        = form.text_field :name, value: @group.name, class: "w-full rounded-lg border border-border bg-card px-3 py-2 text-sm"
+      = form.submit t("common.save"), class: "shrink-0 rounded-lg border border-border px-4 py-2 text-sm font-medium hover:bg-muted cursor-pointer"
     = button_to t("common.delete"), group_path(@group), method: :delete, form: {data: {turbo_confirm: t("groups.delete_confirm")}}, class: "shrink-0 rounded-lg border border-border px-4 py-2 text-sm font-medium text-muted-foreground hover:bg-muted"
 
   - if @decks.any?
     p.text-xs.text-muted-foreground = t("desks.reorder_hint")
-    .grid.gap-3 class="sm:grid-cols-2 xl:grid-cols-3" data-controller="sortable" data-sortable-url-value=reorder_group_decks_path(@group)
+    .grid.gap-3 class="md:grid-cols-2 xl:grid-cols-3" data-controller="sortable" data-sortable-url-value=reorder_group_decks_path(@group)
       - @decks.each do |deck|
         = render("collections/deck_card", deck: deck, sortable: true, group: @group)
   - else

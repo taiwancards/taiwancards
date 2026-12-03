@@ -1,0 +1,24 @@
+- group = local_assigns.fetch(:group)
+- content = local_assigns.fetch(:content)
+
+section.space-y-3 id="group-#{group.id}" data-controller="course-quiz" data-course-quiz-total-value=group.checked
+  header.flex.flex-wrap.items-start.justify-between.gap-2
+    .min-w-0.space-y-1
+      .flex.flex-wrap.items-center.gap-2
+        h4.font-semibold lang="ru" = group.title
+        - if group.extra?
+          = render("textbook/extra_badge")
+      - if group.source
+        p.text-xs.text-muted-foreground lang="ru" = group.source
+    - if group.checked.positive?
+      span.text-xs.tabular-nums.text-muted-foreground data-course-quiz-target="tally"
+  - if group.intro
+    p.text-sm.leading-relaxed = textbook_prose(group.intro)
+  - if group.passage.any?
+    .space-y-3.rounded-xl.border.border-border.bg-card.p-4
+      - group.passage.each do |line|
+        = render("textbook/line", line:, content:)
+  - explained = Set.new
+  ol.space-y-3
+    - group.exercises.each_with_index do |exercise, index|
+      = render("textbook/#{exercise.kind}", exercise:, index:, content:, instruction: explained.add?(exercise.kind).present?)

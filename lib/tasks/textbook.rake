@@ -32,6 +32,19 @@ namespace(:textbook) do
     dumps = AppData.glob("textbook/lessons/book-*-lesson-*.json").sort
     abort("No dumps found in data/textbook/lessons") if dumps.empty?
 
+    contents = AppData.glob("textbook/content/book-*-lesson-*.json").sort.to_h do |path|
+      content = begin
+        JSON.parse(path.read)
+      rescue JSON::ParserError => error
+        abort("#{path}: not valid JSON (#{error.message})")
+      end
+
+      problems = Textbook::ContentCheck.new(content).call
+      abort(problems.map { |problem| "#{path}: #{problem}" }.join("\n")) if problems.any?
+
+      [path.basename.to_s, content]
+    end
+
     dumps.each do |path|
       data = JSON.parse(path.read)
       record = TextbookLesson.find_or_initialize_by(book: data["book"], lesson: data["lesson"])
@@ -41,11 +54,12 @@ namespace(:textbook) do
         title_ru: data["title_ru"],
         summary_html: data["summary_html_en"],
         summary_html_ru: data["summary_html_ru"],
-        vocabulary: data["vocabulary"]
+        vocabulary: data["vocabulary"],
+        content: contents.fetch(path.basename.to_s, {})
       )
     end
 
-    puts("Loaded #{dumps.size} Textbook lessons from dumps")
+    puts("Loaded #{dumps.size} Textbook lessons from dumps, #{contents.size} with structured content")
   end
 
   desc("Regenerate lesson dumps from the raw captures (keeps existing Russian translations)")

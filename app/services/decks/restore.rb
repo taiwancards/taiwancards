@@ -15,7 +15,7 @@ module Decks
       entries = Array(payload["decks"]).first(Snapshot::MAX_DECKS)
       return EMPTY if entries.empty?
 
-      index = Resolver.new.call(entries)
+      index = Resolver.new(@user).call(entries)
       per_deck = entries.map { |entry| [entry, Resolver.ids_for(entry, index)] }
       excluded = excluded_ids(per_deck.flat_map(&:last).uniq)
       built = per_deck.filter_map { |entry, ids| build(entry, ids - excluded.to_a) }
@@ -42,7 +42,9 @@ module Decks
       deck = Collections::DeskBuilder.new(user: @user).call(
         lexeme_ids: ids,
         name: entry["name"],
-        facets: entry["facets"]
+        facets: entry["facets"],
+        scope: entry["scope"],
+        examples: entry["examples"]
       )
       [deck, deck.items_count]
     end

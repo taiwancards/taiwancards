@@ -3,33 +3,6 @@
 require "rails_helper"
 
 RSpec.describe "Study goals" do
-  it "asks an undecided learner to pick a mode before anything else, on any page" do
-    sign_in(create(:user, :undecided))
-
-    %w[/desk /dict].each do |path|
-      get(path)
-
-      expect(response.body).to(include("id=\"goal-picker\"", "aria-modal=\"true\""))
-      User::GOALS.each { |goal| expect(response.body).to(include("value=\"#{goal}\"")) }
-      expect(response.body).not_to(include("id=\"intro-tour\""))
-    end
-  end
-
-  it "lets a newcomer switch the interface language right inside the picker" do
-    sign_in(create(:user, :undecided))
-
-    get("/en/desk")
-    picker = response.body[/id="goal-picker".*/m]
-
-    expect(picker).to(include("action=\"/locale/ru\"", "Русский"))
-  end
-
-  it "leaves a learner who has chosen alone" do
-    get("/desk")
-
-    expect(response.body).not_to(include("id=\"goal-picker\""))
-  end
-
   it "stores the choice and returns to the page it was made on" do
     user = sign_in(create(:user, :undecided))
 

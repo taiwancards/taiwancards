@@ -68,9 +68,14 @@ export default class extends Controller {
   linked() {
     if (!this.fragmentValue) return null;
     const name = decodeURIComponent(window.location.hash.slice(1));
-    return this.tabTargets.some((tab) => tab.dataset.tabName === name)
-      ? name
-      : null;
+    if (!name) return null;
+    if (this.tabTargets.some((tab) => tab.dataset.tabName === name)) {
+      return name;
+    }
+    const holder = this.panelTargets.find((panel) =>
+      panel.querySelector(`#${CSS.escape(name)}`),
+    );
+    return holder ? holder.dataset.tabName : null;
   }
 
   render() {

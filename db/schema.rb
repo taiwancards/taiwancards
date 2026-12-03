@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_01_140000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_02_150000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension("pg_catalog.plpgsql")
   enable_extension("pg_trgm")
@@ -155,6 +155,31 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_01_140000) do
     t.index(["user_id", "slug"], name: "index_course_completions_on_user_and_slug", unique: true)
   end
 
+  create_table("deck_share_acceptances", force: :cascade) do |t|
+    t.bigint("deck_share_id", null: false)
+    t.bigint("user_id", null: false)
+    t.bigint("collection_id")
+    t.bigint("collection_group_id")
+    t.datetime("created_at", null: false)
+    t.datetime("updated_at", null: false)
+    t.index(
+      ["collection_group_id"],
+      name: "index_deck_share_acceptances_on_collection_group_id",
+      where: "(collection_group_id IS NOT NULL)"
+    )
+    t.index(
+      ["collection_id"],
+      name: "index_deck_share_acceptances_on_collection_id",
+      where: "(collection_id IS NOT NULL)"
+    )
+    t.index(
+      ["deck_share_id", "user_id"],
+      name: "index_deck_share_acceptances_on_deck_share_id_and_user_id",
+      unique: true
+    )
+    t.index(["user_id"], name: "index_deck_share_acceptances_on_user_id")
+  end
+
   create_table("deck_shares", force: :cascade) do |t|
     t.bigint("user_id", null: false)
     t.string("token", null: false)
@@ -168,6 +193,20 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_01_140000) do
     t.datetime("revoked_at")
     t.datetime("created_at", null: false)
     t.datetime("updated_at", null: false)
+    t.bigint("collection_id")
+    t.bigint("collection_group_id")
+    t.index(
+      ["collection_group_id"],
+      name: "index_deck_shares_on_live_collection_group",
+      unique: true,
+      where: "(revoked_at IS NULL)"
+    )
+    t.index(
+      ["collection_id"],
+      name: "index_deck_shares_on_live_collection",
+      unique: true,
+      where: "(revoked_at IS NULL)"
+    )
     t.index(["token"], name: "index_deck_shares_on_token", unique: true)
     t.index(["user_id", "created_at"], name: "index_deck_shares_on_user_id_and_created_at")
   end
@@ -741,6 +780,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_01_140000) do
 
   create_table("textbook_lessons", force: :cascade) do |t|
     t.integer("book", null: false)
+    t.jsonb("content", default: {}, null: false)
     t.datetime("created_at", null: false)
     t.integer("lesson", null: false)
     t.text("summary_html")
@@ -813,6 +853,12 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_01_140000) do
   add_foreign_key("collection_items", "lexemes", on_delete: :cascade)
   add_foreign_key("collections", "users")
   add_foreign_key("course_completions", "users", on_delete: :cascade)
+  add_foreign_key("deck_share_acceptances", "collection_groups", on_delete: :nullify)
+  add_foreign_key("deck_share_acceptances", "collections", on_delete: :nullify)
+  add_foreign_key("deck_share_acceptances", "deck_shares", on_delete: :cascade)
+  add_foreign_key("deck_share_acceptances", "users", on_delete: :cascade)
+  add_foreign_key("deck_shares", "collection_groups", on_delete: :nullify)
+  add_foreign_key("deck_shares", "collections", on_delete: :nullify)
   add_foreign_key("deck_shares", "users", on_delete: :cascade)
   add_foreign_key("graded_completions", "users", on_delete: :cascade)
   add_foreign_key("lexeme_content_sources", "content_sources")

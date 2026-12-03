@@ -32,7 +32,7 @@ RSpec.describe "A study run" do
     get("/study", params: {mode: "collection", collection_id: desk.id})
 
     expect(response).to(have_http_status(:ok))
-    expect(response.body).to(include("360"))
+    expect(response.body).to(include("240"))
   end
 
   it "keeps dealing fresh cards and never repeats one that was passed" do

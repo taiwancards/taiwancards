@@ -140,9 +140,8 @@ id:
     id: Bahasa Indonesia
     ja: 日本語
   language_step:
-    heading: Pilih bahasa aplikasi dan pelajarannya
-    edition: "Bukan terjemahan kata per kata dari bahasa lain, melainkan edisi tersendiri. Bahasa Mandarin Taiwan dijelaskan dari sudut pandang penutur bahasa Indonesia: bunyi, tata bahasa, dan budaya."
-    later: Kamu bisa mengubahnya nanti di menu.
+    heading: Pilih bahasamu
+    lede: Antarmuka, kamus, dan semua materi belajar tersedia lengkap dalam keenam bahasa.
   app:
     name: TaiwanCards
   languages:
@@ -499,6 +498,63 @@ id:
     study_lesson: Pelajari materi ini
     no_summary: Belum ada ringkasan untuk pelajaran ini.
     play_audio: Putar audio
+    lesson_page:
+      deck_prefix: Buku pelajaran %{label}
+      deck: Dek kata baru
+      deck_hint: Semua kata dari daftar pelajaran masuk ke dek pribadi baru
+      extra: tambahan
+      tabs:
+        texts: Teks
+        words: Kosakata
+        grammar: Tata bahasa
+        characters: Hanzi
+        exercises: Latihan
+      objectives: Yang akan kamu pelajari
+      notes: Catatan
+      culture: Budaya
+      list_for_html: Untuk teks “%{title}”
+      list_number: Daftar %{number}
+      names: Nama
+      phrases: Frasa
+      in_lesson: "Dalam pelajaran:"
+      extra_vocabulary: Kosakata tambahan
+      met_in_html: "Muncul di: %{place}"
+      patterns: Tata bahasa pelajaran ini
+      sections:
+        function: Makna
+        structure: Struktur
+        negation: Bentuk negatif
+        question: Kalimat tanya
+        usage: Penggunaan
+        extra: Lebih lanjut
+        life: Cara orang Taiwan mengatakannya
+      by_difficulty: Menurut tingkat kesulitan
+      by_radical: Menurut radikal
+      radical: Radikal
+      no_radical: Tanpa radikal
+      met: "Sudah dikenal:"
+      lesson_words: "Dalam pelajaran:"
+      words: "Kata lain:"
+      lookalikes: "Jangan tertukar dengan:"
+      strokes: Urutan goresan dan latihan menulis
+      no_characters: Kata-kata dalam pelajaran ini tidak membawa hanzi baru.
+      no_exercises: Belum ada latihan.
+      tasks:
+        cloze: Ketuk kata di bawah untuk mengisi bagian yang kosong
+        order: Susun kalimat dari kartu-kartu
+        pair: Pasangkan
+        truth: Benar atau salah?
+        open: Jawab sendiri, lalu bandingkan dengan contoh
+      bank: Kata untuk bagian kosong
+      gap: Bagian kosong %{number}
+      cloze_retry: "✗ Belum semua benar: kata yang salah kembali ke daftar"
+      cloze_late: Selesai, tetapi tidak pada percobaan pertama
+      also_right: "Juga benar:"
+      verdict_true: benar
+      verdict_false: salah
+      hint_words: "Kata:"
+      hint_patterns: "Pola:"
+      show_sample: Tampilkan contoh
   course:
     why_grammar: Tata bahasa
     title: Kursus
@@ -711,6 +767,7 @@ id:
     save: Simpan
     cancel: Batal
     edit: Ubah
+    delete: Hapus
     confirm: Kamu yakin?
     someone: Seseorang
   desk:
@@ -1259,6 +1316,7 @@ id:
     empty_text: Tidak ditemukan kata yang dikenal dalam teks itu.
     created: Dek dibuat.
     updated: Dek diperbarui.
+    updated_fell_back: Dek diperbarui. Tidak ada keterampilan pilihanmu yang cocok untuk hanzi, jadi Mengenali dinyalakan.
     deleted: Dek dihapus.
     delete_confirm: Hapus dek ini? Progresmu pada kata-katanya tetap tersimpan.
     items_count:
@@ -1270,8 +1328,18 @@ id:
     open: Buka
     back: "← Dekku"
     facets_label: Yang dilatih
-    facets_hint: Pilih latihan apa saja yang ada di dek ini. Nada dan Tulisan tangan menambahkan tombol Ucapkan dan Tulis.
-    facets_create_hint: Pilih apa yang dilatih dek ini. Kamu bisa mengubahnya nanti di halaman dek — dan kalau untuk sekarang kamu hanya ingin mendengar dan mengucapkan kata-kata ini, biarkan Tulisan tangan mati.
+    facets_hint: Mengenali dan Mengingat melatih arti dua arah. Nada dan Tulisan tangan menambahkan tombol Ucapkan dan Tulis.
+    facets_create_hint: Mengenali dan Mengingat sudah dicentang — arti dua arah. Kamu bisa mengubahnya nanti di halaman dek, dan di sana juga bisa menambahkan hanzi dari kata-katanya.
+    scope_label: Kartu
+    scopes:
+      cards: Kata
+      cards_and_characters: Kata dan hanzi
+      characters: Hanzi saja
+    scope_hint: Hanzi diambil dari kata-kata di dek.
+    skills_label: Keterampilan
+    characters_skip_production: Hanzi tunggal tidak punya kartu Mengingat, jadi keterampilan ini dilewati.
+    examples_label: Contoh
+    examples_toggle: Contoh kalimat di balik kartu
     presets_label: "Pilihan cepat:"
     presets:
       all: Semuanya
@@ -1400,7 +1468,7 @@ id:
     title: Tautan berbagi
     share_deck: Bagikan dek ini
     share_group: Bagikan grup ini
-    created: Tautan siap. Siapa pun yang sudah masuk dan membukanya bisa menyalinnya ke dek miliknya.
+    created: "Tautan siap — salin di bawah. Tautan ini selalu membuka versi terbaru."
     copied: Tersalin. %{count} kartu sekarang jadi milikmu.
     nothing_copied: Tidak ada yang disalin — kamu sudah punya semuanya.
     revoked: Tautan dicabut.
@@ -1417,16 +1485,35 @@ id:
       other: "%{count} kartu"
     overlap: Kamu sudah punya %{percent}%% di antaranya — %{count} dari %{total} kata.
     fresh: "Baru bagimu: %{count}."
-    independent: Salinanmu sepenuhnya milikmu. Perubahan yang dibuat orang yang membagikannya setelah ini tidak akan sampai kepadamu.
+    independent: "Kamu mendapatkannya persis seperti sekarang. Salinanmu sepenuhnya milikmu: perubahan dari orang yang membagikannya setelah ini tidak akan sampai ke sana."
     expires: Tautan berlaku sampai %{date}.
-    accepted_count:
-      zero: belum ada yang menyalin
-      one: disalin sekali
-      other: disalin %{count} kali
+    taken_by:
+      zero: "belum ada yang mengambil"
+      one: "diambil %{count} orang"
+      other: "diambil %{count} orang"
     my_shares: Tautanku
     empty: Tidak ada tautan aktif.
     link_label: Tautan
     mine: Ini tautanmu sendiri.
+    link_copied: "Tautan disalin"
+    live: "Selalu membuka versi terbaru"
+    revoke_confirm: "Cabut tautan ini? Tautannya tidak akan bisa dibuka siapa pun. Kalau kamu membagikan lagi, tautannya akan baru."
+    guest_hint: "Masuk dengan Google, dan salinannya akan muncul di antara dekmu. Belum punya akun? Tombol yang sama akan membuatkannya."
+    sign_in_to_take: "Masuk dan ambil"
+    sample_more:
+      one: "dan %{count} kartu lagi"
+      other: "dan %{count} kartu lagi"
+    taken_deck: "Kamu mengambil dek ini pada %{date}."
+    taken_group: "Kamu mengambil grup ini pada %{date}."
+    open_copy: "Buka salinanku"
+    take_again: "Ambil lagi"
+    dead:
+      removed_deck: "Pembuatnya sudah menghapus dek ini"
+      removed_group: "Pembuatnya sudah menghapus grup dek ini"
+      removed_hint: "Tidak ada lagi yang bisa disalin. Yang sudah mengambil salinan tetap menyimpannya."
+      gone: "Tautan ini sudah tidak berlaku"
+      gone_hint: "Tautannya sudah dicabut atau kedaluwarsa. Minta tautan yang baru."
+      home: "Ke beranda"
   memories:
     listening: Mendengarkan
     recognition: Mengenali
@@ -3919,8 +4006,10 @@ id:
       other: "%{count} materi sudah ditandai sebagai sudah dikuasai."
     keyboard_hint: "Tips: tombol 1–4 juga bisa dipakai."
   setup:
-    title: "Yang belum selesai:"
-    level: Atur levelmu
+    strip:
+      short: Selama profil belum diatur, kamu belajar sebagai pemula dengan metode kami.
+      full: Selama profil belum diatur, kamu belajar sebagai pemula dengan metode kami, meski kamu sedang bersiap untuk TOCFL atau mempelajari kata-katamu sendiri.
+      link: Atur
   reader:
     panel_empty: Ketuk kata mana pun di teks — kartunya akan muncul di sini.
     title: Pembaca teks

@@ -8,7 +8,7 @@ class LocalesController < ApplicationController
     return redirect_to(back_here(I18n.locale)) unless Locales.known?(code)
 
     cookies.permanent[:locale] = {value: code, same_site: :lax}
-    current_user&.choose_language!(code) if authenticated?
+    choose_language(code) if authenticated?
 
     redirect_to(back_here(code))
   end
@@ -17,5 +17,17 @@ class LocalesController < ApplicationController
 
   def back_here(code)
     Locales.swap(request.referer.presence || root_path(locale: code), code)
+  end
+
+  def choose_language(code)
+    first = !current_user.language_chosen?
+    current_user.choose_language!(code)
+    welcome if first
+  end
+
+  def welcome
+    Reminders::Dispatch.welcome(current_user)
+  rescue => e
+    Rails.logger.error("welcome email failed: #{e.class}: #{e.message}")
   end
 end

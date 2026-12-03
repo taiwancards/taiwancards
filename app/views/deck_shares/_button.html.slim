@@ -1,0 +1,4 @@
+- share = local_assigns[:share]
+= button_to t(label), path, method: :post, class: css, form: {data: {controller: "share-link", action: "share-link#share"}}
+- if share
+  span.self-center.text-xs.text-muted-foreground = t("shares.taken_by", count: share.accepted_count)

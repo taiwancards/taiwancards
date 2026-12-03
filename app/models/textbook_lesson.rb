@@ -38,8 +38,12 @@ class TextbookLesson < ApplicationRecord
   scope :ordered, -> { order(:book, :lesson) }
   scope :for_book, -> (book) { where(book:) }
 
+  LISTED_COLUMNS = %i[id book lesson title_en title_ru title_zh].freeze
+
+  scope :listed, -> { ordered.select(*LISTED_COLUMNS).select("jsonb_array_length(vocabulary) AS words_count") }
+
   def self.books
-    ordered.group_by(&:book)
+    listed.group_by(&:book)
   end
 
   def label

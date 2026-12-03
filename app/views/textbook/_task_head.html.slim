@@ -1,0 +1,7 @@
+- exercise = local_assigns.fetch(:exercise)
+- index = local_assigns.fetch(:index)
+
+p.flex.items-baseline.gap-2.text-xs.text-muted-foreground
+  span.tabular-nums = "#{index + 1}."
+  - if local_assigns.fetch(:instruction)
+    span = t("textbook.lesson_page.tasks.#{exercise.kind}")

@@ -1,0 +1,17 @@
+- line = local_assigns.fetch(:line)
+- content = local_assigns.fetch(:content)
+- readings = local_assigns[:readings]
+
+.reading-line.relative.space-y-1 class=("pr-9" if line.ru.present?)
+  p.reading-text lang="zh-TW"
+    - if line.who
+      span.mr-2.align-middle.text-xs.font-medium.text-muted-foreground lang="ru" = content.role(line.who)
+    = textbook_tokens(line.zh)
+    - if line.extra?
+      span.ml-2.align-middle = render("textbook/extra_badge")
+  - if line.ru.present?
+    = render("shared/line_translate")
+  - if readings && (pinyin = readings[line.zh]&.pinyin).present?
+    .py-line lang="zh-Latn" = pinyin
+  - if line.ru.present?
+    p.layer-translation.text-sm.leading-relaxed.text-muted-foreground lang="ru" = textbook_prose(line.ru)

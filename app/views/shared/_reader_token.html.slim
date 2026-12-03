@@ -1,0 +1,23 @@
+- known_ids = local_assigns.fetch(:known_ids)
+- mark_unread = local_assigns.fetch(:mark_unread, false)
+- compact = local_assigns.fetch(:compact, false)
+- ruby = local_assigns.fetch(:ruby, true) && !compact
+- if token.kind == :literal
+  span style="white-space: pre-wrap" = token.text
+- else
+  - known = token.lexeme && known_ids.include?(token.lexeme.id)
+  - unknown = ruby && token.lexeme && !known
+  - zhuyin = (reader_zhuyin(token.lexeme) if unknown)
+  span.cursor-pointer.rounded.transition-colors[class=("mx-0.5" unless compact)
+    class=reader_token_classes(token, known_ids, mark_unread:) class="hover:bg-primary/10"
+    data-analyzer-target="word" data-token=analyze_token_payload(token).to_json
+    data-lexeme-id=token.lexeme&.id data-saved=("true" if known)
+    data-action="click->analyzer#open" ]
+    - if zhuyin.present?
+      = zhuyin_ruby(token.text, zhuyin, context: :text)
+    - elsif unknown && (reading = reader_reading(token.lexeme))
+      ruby
+        = token.text
+        rt.text-xs.font-normal.text-muted-foreground = reading
+    - else
+      = token.text

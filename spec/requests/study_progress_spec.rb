@@ -8,7 +8,7 @@ RSpec.describe "Moving through a sitting" do
       kind: :manual,
       name: "Loop",
       user: current_user,
-      settings: {"facets" => %w[recognition reading]}
+      settings: {"facets" => %w[recognition reading], "scope" => "cards_and_characters"}
     )
   end
 

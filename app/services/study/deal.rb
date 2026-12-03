@@ -8,9 +8,10 @@ module Study
     FREQ_BUCKET = 500
     NO_FREQ = 200
 
-    def initialize(user: Current.user, facets: CardSet::SWIPE_FACETS)
+    def initialize(user: Current.user, facets: CardSet::SWIPE_FACETS, derive: true)
       @user = user
       @facets = Array(facets) & LexemeMemory.facets.keys
+      @derive = derive
     end
 
     def call(lexeme_ids)
@@ -18,7 +19,7 @@ module Study
       return [] if ids.empty? || @facets.empty?
 
       primary = Lexeme.where(id: ids).to_a
-      derived = components_for(primary, ids)
+      derived = @derive ? components_for(primary, ids) : []
       familiarity = familiarity_for(primary + derived)
 
       cards(primary, familiarity, derived: false) + cards(derived, familiarity, derived: true)

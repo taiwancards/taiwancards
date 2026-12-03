@@ -1,0 +1,8 @@
+header.space-y-2
+  p.text-sm.text-muted-foreground = share_offer(share)
+  h1.break-words.text-2xl.font-bold.tracking-tight = share.title
+  p.text-sm.text-muted-foreground
+    = t("shares.cards_count", count: preview.cards)
+    - if share.kind_group?
+      = " · "
+      = t("groups.decks_count", count: preview.decks.size)

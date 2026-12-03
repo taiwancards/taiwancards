@@ -7,7 +7,7 @@ module Decks
 
     class << self
       def of_deck(collection)
-        {"v" => VERSION, "decks" => [deck_payload(collection)]}
+        {"v" => VERSION, "decks" => payloads([collection])}
       end
 
       def of_group(group)
@@ -15,7 +15,8 @@ module Decks
           .collections
           .order(Arel.sql("collection_group_items.position"))
           .limit(MAX_DECKS)
-        {"v" => VERSION, "group" => group.name, "decks" => decks.map { |deck| deck_payload(deck) }}
+          .to_a
+        {"v" => VERSION, "group" => group.name, "decks" => payloads(decks)}
       end
 
       def cards_in(payload)
@@ -24,18 +25,32 @@ module Decks
 
       private
 
-      def deck_payload(collection)
-        {"name" => collection.name, "facets" => collection.study_facets, "items" => rows(collection)}
+      def payloads(collections)
+        items = rows(collections.map(&:id))
+        collections.map { |collection| deck_payload(collection, items.fetch(collection.id, [])) }
       end
 
-      def rows(collection)
-        collection
-          .collection_items
+      def deck_payload(collection, items)
+        study = collection.study_settings
+        {
+          "name" => collection.name,
+          "facets" => study.facets,
+          "scope" => study.scope,
+          "examples" => study.examples?,
+          "items" => items.first(Collection::MAX_ITEMS)
+        }
+      end
+
+      def rows(collection_ids)
+        return {} if collection_ids.empty?
+
+        CollectionItem
+          .where(collection_id: collection_ids)
           .joins(:lexeme)
-          .order(:position)
-          .limit(Collection::MAX_ITEMS)
-          .pluck("lexemes.kind", "lexemes.text")
-          .map { |kind, text| [kind.to_s, text] }
+          .order(:collection_id, :position)
+          .pluck(:collection_id, "lexemes.kind", "lexemes.text")
+          .group_by(&:first)
+          .transform_values { |list| list.map { |_, kind, text| [kind.to_s, text] } }
       end
     end
   end

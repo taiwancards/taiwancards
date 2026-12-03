@@ -52,6 +52,7 @@ module Deploy
       course_completions
       graded_completions
       deck_shares
+      deck_share_acceptances
     ]
       .freeze
 

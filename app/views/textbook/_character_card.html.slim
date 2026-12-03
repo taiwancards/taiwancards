@@ -1,0 +1,43 @@
+- card = local_assigns.fetch(:card)
+- lexeme = card.lexeme
+
+article.min-w-0.space-y-3.rounded-xl.border.border-border.bg-card.p-4
+  .flex.items-start.gap-3
+    .flex.size-16.shrink-0.items-center.justify-center.rounded-xl.border.border-border.text-4xl lang="zh-TW"
+      = textbook_token(card.token, ruby: false)
+    .min-w-0.flex-1.space-y-1
+      .flex.flex-wrap.items-baseline.gap-x-3.gap-y-1
+        - lexeme.reading_set.each do |reading|
+          span.inline-flex.items-baseline.gap-1
+            - if reading["zhuyin"].present?
+              span.zhuyin.text-base.text-brand lang="zh-TW" = reading["zhuyin"]
+            - if reading["pinyin"].present?
+              span.pinyin.text-xs.text-muted-foreground = reading["pinyin"]
+      - if (meaning = lexeme.meaning).present?
+        p.break-words.text-sm.leading-snug = meaning
+  - [["lesson_words", card.lesson_words], ["words", card.words], ["lookalikes", card.lookalikes]].each do |label, tokens|
+    - next if tokens.empty?
+    .flex.flex-wrap.items-baseline.gap-x-2.gap-y-1
+      span.text-xs.text-muted-foreground = t("textbook.lesson_page.#{label}")
+      - tokens.each do |token|
+        span.text-lg = textbook_token(token, ruby: false)
+  - if card.strokes?
+    details[
+      data-controller="hanzi-writer" data-hanzi-writer-char-value=card.text
+      data-hanzi-writer-url-value=strokes_url_for(card.text) data-hanzi-writer-lazy-value="true"
+      data-action="toggle->hanzi-writer#open" ]
+      summary.inline-flex.min-h-11.cursor-pointer.items-center.rounded-lg.border.border-border.px-3.text-sm.font-medium[
+        class="md:min-h-8 hover:bg-muted" ]
+        = t("textbook.lesson_page.strokes")
+      .flex.flex-wrap.items-center.gap-3.pt-3
+        .flex.size-56.shrink-0.items-center.justify-center.rounded-xl.border.border-dashed.border-border data-hanzi-writer-target="canvas"
+        .min-w-0.space-y-2
+          .flex.flex-wrap.gap-2
+            button.min-h-11.rounded-lg.border.border-border.px-3.text-sm.font-medium[
+              type="button" data-action="hanzi-writer#animate" class="md:min-h-8 hover:bg-muted" ]
+              = t("characters.animate")
+            button.min-h-11.rounded-lg.border.border-border.px-3.text-sm.font-medium.text-emerald-600[
+              type="button" data-action="hanzi-writer#quiz" class="md:min-h-8 hover:bg-emerald-500/10" ]
+              = t("characters.practice")
+          .min-h-8.text-xl.font-semibold.text-emerald-600[
+            data-hanzi-writer-target="status" data-practicing=t("characters.practicing") data-done=t("characters.practice_done") ]

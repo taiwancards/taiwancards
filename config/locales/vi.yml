@@ -140,9 +140,8 @@ vi:
     id: Bahasa Indonesia
     ja: 日本語
   language_step:
-    heading: Chọn ngôn ngữ cho ứng dụng và học liệu
-    edition: "Không phải bản dịch nguyên văn từ tiếng Anh, mà là một ấn bản riêng. Tiếng Quan thoại Đài Loan được giải thích từ góc nhìn của người nói tiếng Việt: phát âm, ngữ pháp và những nét văn hóa."
-    later: Sau này bạn có thể đổi lại trong menu.
+    heading: Chọn ngôn ngữ của bạn
+    lede: Giao diện, từ điển và toàn bộ học liệu đều đầy đủ ở cả sáu ngôn ngữ.
   app:
     name: TaiwanCards
   languages:
@@ -539,6 +538,63 @@ vi:
     study_lesson: Học bài này
     no_summary: Bài này chưa có tóm tắt.
     play_audio: Phát âm thanh
+    lesson_page:
+      deck_prefix: Giáo trình %{label}
+      deck: Bộ thẻ từ mới
+      deck_hint: Mọi từ trong danh sách của bài sẽ vào một bộ thẻ cá nhân mới
+      extra: bổ sung
+      tabs:
+        texts: Bài đọc
+        words: Từ vựng
+        grammar: Ngữ pháp
+        characters: Chữ Hán
+        exercises: Bài tập
+      objectives: Bạn sẽ học được gì
+      notes: Ghi chú
+      culture: Văn hóa
+      list_for_html: Cho bài “%{title}”
+      list_number: Danh sách %{number}
+      names: Tên riêng
+      phrases: Cụm từ
+      in_lesson: "Trong bài:"
+      extra_vocabulary: Từ vựng bổ sung
+      met_in_html: "Gặp ở: %{place}"
+      patterns: Ngữ pháp của bài
+      sections:
+        function: Ý nghĩa
+        structure: Cấu trúc
+        negation: Phủ định
+        question: Câu hỏi
+        usage: Cách dùng
+        extra: Thêm
+        life: Cách nói thực tế ở Đài Loan
+      by_difficulty: Theo độ khó
+      by_radical: Theo bộ thủ
+      radical: Bộ thủ
+      no_radical: Không có bộ thủ
+      met: "Đã gặp:"
+      lesson_words: "Trong bài:"
+      words: "Từ khác:"
+      lookalikes: "Dễ nhầm với:"
+      strokes: Thứ tự nét và tập viết
+      no_characters: Các từ của bài này không có chữ Hán mới.
+      no_exercises: Chưa có bài tập.
+      tasks:
+        cloze: Chạm vào các từ bên dưới để điền vào chỗ trống
+        order: Ghép câu từ các thẻ
+        pair: Nối các cặp
+        truth: Đúng hay sai?
+        open: Tự trả lời, rồi so với câu mẫu
+      bank: Từ để điền
+      gap: Chỗ trống %{number}
+      cloze_retry: "✗ Chưa đúng hết: các từ sai đã trở về danh sách"
+      cloze_late: Xong, nhưng không phải ngay lần đầu
+      also_right: "Cũng đúng:"
+      verdict_true: đúng
+      verdict_false: sai
+      hint_words: "Từ:"
+      hint_patterns: "Cấu trúc:"
+      show_sample: Xem câu mẫu
   course:
     why_grammar: Ngữ pháp
     title: Khóa học
@@ -750,6 +806,7 @@ vi:
     save: Lưu
     cancel: Hủy
     edit: Sửa
+    delete: Xóa
     confirm: Bạn có chắc không?
     someone: Ai đó
   desk:
@@ -1283,6 +1340,7 @@ vi:
     empty_text: Không tìm thấy từ nào có trong từ điển trong văn bản đó.
     created: Đã tạo bộ thẻ.
     updated: Đã cập nhật bộ thẻ.
+    updated_fell_back: Đã cập nhật bộ thẻ. Không kỹ năng nào đã chọn dùng được cho chữ Hán, nên đã bật Nhận diện.
     deleted: Đã xóa bộ thẻ.
     delete_confirm: Xóa bộ thẻ này? Tiến độ của bạn với các từ vẫn được giữ.
     items_count:
@@ -1293,10 +1351,20 @@ vi:
     open: Mở
     back: "← Bộ thẻ của tôi"
     facets_label: Luyện kỹ năng gì
-    facets_hint: Chọn các dạng bài tập trong bộ thẻ này. Thanh điệu và Viết tay sẽ thêm nút Nói và Viết.
+    facets_hint: Nhận diện và Nhớ lại luyện nghĩa theo cả hai chiều. Thanh điệu và Viết tay sẽ thêm nút Nói và Viết.
     facets_create_hint: >-
-      Chọn những gì bộ thẻ này sẽ luyện. Bạn có thể đổi sau trên trang bộ thẻ — và nếu hiện tại bạn chỉ muốn
-      nghe và nói các từ này, hãy tắt Viết tay.
+      Nhận diện và Nhớ lại đã được chọn: luyện nghĩa theo cả hai chiều. Bạn có thể đổi sau trên trang bộ thẻ,
+      và thêm cả chữ Hán của các từ ở đó.
+    scope_label: Thẻ
+    scopes:
+      cards: Từ
+      cards_and_characters: Từ và chữ Hán
+      characters: Chỉ chữ Hán
+    scope_hint: Chữ Hán được lấy từ các từ trong bộ thẻ.
+    skills_label: Kỹ năng
+    characters_skip_production: Một chữ Hán đứng riêng không có thẻ Nhớ lại, nên kỹ năng này được bỏ qua.
+    examples_label: Ví dụ
+    examples_toggle: Câu ví dụ ở mặt sau
     presets_label: "Chọn nhanh:"
     presets:
       all: Tất cả
@@ -1422,7 +1490,7 @@ vi:
     title: Liên kết chia sẻ
     share_deck: Chia sẻ bộ thẻ này
     share_group: Chia sẻ nhóm này
-    created: Liên kết đã sẵn sàng. Bất kỳ ai đã đăng nhập mở liên kết đều có thể sao chép về cho mình.
+    created: "Liên kết đã sẵn sàng — hãy sao chép ở bên dưới. Liên kết luôn mở phiên bản hiện tại."
     copied: "Đã sao chép. %{count} thẻ giờ là của bạn."
     nothing_copied: Không có gì được sao chép — bạn đã có tất cả rồi.
     revoked: Đã thu hồi liên kết.
@@ -1438,15 +1506,33 @@ vi:
       other: "%{count} thẻ"
     overlap: "Bạn đã có %{percent}%% trong đó — %{count}/%{total} từ."
     fresh: "Mới với bạn: %{count}."
-    independent: Bản sao là của riêng bạn. Những chỉnh sửa sau này của người chia sẻ sẽ không ảnh hưởng tới bạn.
+    independent: "Bạn nhận được nội dung đúng như hiện tại. Bản sao là của riêng bạn: những thay đổi sau này của người chia sẻ sẽ không ảnh hưởng tới nó."
     expires: "Liên kết có hiệu lực tới %{date}."
-    accepted_count:
-      zero: chưa ai sao chép
-      other: "đã được sao chép %{count} lần"
+    taken_by:
+      zero: "chưa ai nhận"
+      other: "%{count} người đã nhận"
     my_shares: Liên kết của tôi
     empty: Không có liên kết nào đang hoạt động.
     link_label: Liên kết
     mine: Đây là liên kết của chính bạn.
+    link_copied: "Đã sao chép liên kết"
+    live: "Luôn mở phiên bản hiện tại"
+    revoke_confirm: "Thu hồi liên kết này? Sẽ không ai mở được nữa. Nếu chia sẻ lại, bạn sẽ có liên kết mới."
+    guest_hint: "Đăng nhập bằng Google để thêm một bản sao vào bộ thẻ của bạn. Chưa có tài khoản? Cũng nút đó sẽ tạo tài khoản cho bạn."
+    sign_in_to_take: "Đăng nhập và nhận về"
+    sample_more:
+      other: "và %{count} thẻ nữa"
+    taken_deck: "Bạn đã nhận bộ thẻ này vào ngày %{date}."
+    taken_group: "Bạn đã nhận nhóm này vào ngày %{date}."
+    open_copy: "Mở bản sao của tôi"
+    take_again: "Nhận thêm lần nữa"
+    dead:
+      removed_deck: "Người chia sẻ đã xóa bộ thẻ này"
+      removed_group: "Người chia sẻ đã xóa nhóm bộ thẻ này"
+      removed_hint: "Không còn gì để sao chép. Ai đã nhận bản sao thì vẫn giữ được."
+      gone: "Liên kết này không còn dùng được"
+      gone_hint: "Liên kết đã bị thu hồi hoặc đã hết hạn. Hãy xin một liên kết mới."
+      home: "Về trang chủ"
   memories:
     listening: Nghe
     recognition: Nhận diện
@@ -4124,8 +4210,10 @@ vi:
       other: "%{count} mục đã được đánh dấu là đã biết."
     keyboard_hint: "Mẹo: các phím 1–4 cũng dùng được."
   setup:
-    title: "Còn phải làm:"
-    level: Chọn trình độ của bạn
+    strip:
+      short: Khi chưa thiết lập hồ sơ, bạn học như người mới theo phương pháp của chúng tôi.
+      full: Khi chưa thiết lập hồ sơ, bạn học như người mới theo phương pháp của chúng tôi, kể cả khi bạn đang ôn thi TOCFL hay học từ vựng của riêng mình.
+      link: Thiết lập
   reader:
     panel_empty: Chạm vào bất kỳ từ nào trong văn bản — thẻ của từ sẽ hiện ở đây.
     title: Công cụ đọc

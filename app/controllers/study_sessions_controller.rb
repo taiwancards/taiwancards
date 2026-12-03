@@ -39,6 +39,7 @@ class StudySessionsController < ApplicationController
     @done = @run.done
     @remaining = @run.remaining
     @session_id = @run.session_id
+    @examples = @run.examples?
     @daily = Study::DailyLoad.new(current_user)
     token = @run.head
     return if token.blank?

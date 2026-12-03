@@ -1,0 +1,40 @@
+- characters = @characters
+- cards = characters.cards
+
+- if cards.empty?
+  p.text-sm.text-muted-foreground = t("textbook.lesson_page.no_characters")
+- else
+  .group.space-y-4 data-controller="tabs"
+    .inline-flex.max-w-full.flex-wrap.gap-1.rounded-lg.border.border-border.bg-muted.p-1[
+      role="tablist" aria-label=t("textbook.lesson_page.tabs.characters") hidden=true data-tabs-target="list" ]
+      - %w[difficulty radical].each do |order|
+        button.min-h-11.rounded-md.px-3.text-sm.font-medium.transition-colors[
+          type="button" role="tab" id="characters-tab-#{order}" aria-controls="characters-#{order}"
+          data-tabs-target="tab" data-tab-name=order data-action="tabs#select keydown->tabs#move" class="md:min-h-8" ]
+          = t("textbook.lesson_page.by_#{order}")
+          - if order == "difficulty"
+            span.ml-1.tabular-nums.opacity-70 = cards.size
+    .space-y-3[
+      role="tabpanel" id="characters-difficulty" aria-labelledby="characters-tab-difficulty" tabindex="-1"
+      data-tabs-target="panel" data-tab-name="difficulty" ]
+      .grid.gap-3 class="sm:grid-cols-2"
+        - characters.by_difficulty.each do |card|
+          = render("textbook/character_card", card:)
+    .space-y-5[
+      role="tabpanel" id="characters-radical" aria-labelledby="characters-tab-radical" tabindex="-1"
+      data-tabs-target="panel" data-tab-name="radical" ]
+      - characters.by_radical.each do |family|
+        section.space-y-2
+          .flex.flex-wrap.items-baseline.gap-x-3.gap-y-1
+            h3.font-semibold
+              - if family.radical
+                = t("textbook.lesson_page.radical")
+                span.ml-1.text-xl lang="zh-TW" = family.radical
+              - else
+                = t("textbook.lesson_page.no_radical")
+            - if family.met.any?
+              span.text-xs.text-muted-foreground = t("textbook.lesson_page.met")
+              span.text-lg = textbook_token_list(family.met, ruby: false)
+          .grid.gap-3 class="sm:grid-cols-2"
+            - family.cards.each do |card|
+              = render("textbook/character_card", card:)

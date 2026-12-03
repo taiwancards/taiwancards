@@ -1,6 +1,9 @@
 - content_for(:title, @desk.name)
-- all_facets = CollectionsController::FACETS
 - enabled = @desk.study_facets
+- chosen = @study.chosen_facets
+- character_facets = Collections::StudySettings.applicable_facets(Collections::StudySettings::CHARACTERS_ONLY)
+- chip = "inline-flex cursor-pointer items-center gap-2 rounded-lg border border-border px-3 py-1.5 text-sm has-[:checked]:border-primary has-[:checked]:bg-primary/10 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-primary"
+- characters_only = "group-has-[#desk-scope-characters:checked]/study:pointer-events-none group-has-[#desk-scope-characters:checked]/study:opacity-40"
 
 .py-6.space-y-5
   header.flex.flex-wrap.items-start.justify-between.gap-3
@@ -8,7 +11,7 @@
       h1.truncate.text-2xl.font-bold.tracking-tight = @desk.name
       p.text-sm.text-muted-foreground = t("desks.items_count", count: @desk.items_count)
     .flex.shrink-0.flex-wrap.gap-2
-      = button_to t("desks.share"), share_desk_path(@desk), method: :post, class: "rounded-md border border-border px-3 py-1.5 text-sm hover:bg-muted"
+      = render("deck_shares/button", label: "desks.share", path: share_desk_path(@desk), css: "rounded-md border border-border px-3 py-1.5 text-sm hover:bg-muted", share: @share)
       = link_to t("desks.back"), desks_path, class: "rounded-md border border-border px-3 py-1.5 text-sm hover:bg-muted"
 
   .flex.flex-wrap.gap-2
@@ -20,15 +23,37 @@
     - if enabled.include?("writing")
       = link_to t("nav.writing"), writing_path(collection_id: @desk.id), class: "rounded-lg border border-border px-4 py-2 text-sm font-medium hover:bg-muted"
 
-  section.rounded-xl.border.border-border.p-4.space-y-3
-    p.text-sm.font-medium = t("desks.facets_label")
-    p.text-xs.text-muted-foreground = t("desks.facets_hint")
-    = form_with url: my_desk_path(@desk), method: :patch, class: "space-y-3" do |form|
-      .flex.flex-wrap.gap-2
-        - all_facets.each do |facet|
-          label.inline-flex.cursor-pointer.items-center.gap-2.rounded-lg.border.border-border.px-3.text-sm class="py-1.5 has-[:checked]:border-primary has-[:checked]:bg-primary/10"
-            = check_box_tag "collection[facets][]", facet, enabled.include?(facet), class: "peer sr-only"
-            = t("memories.#{facet}")
+  section.rounded-xl.border.border-border.p-4.space-y-4
+    h2.text-sm.font-medium = t("desks.facets_label")
+    = form_with url: my_desk_path(@desk), method: :patch, class: "group/study space-y-4" do |form|
+      - if @derivable
+        fieldset.space-y-2
+          legend.text-xs.font-medium.uppercase.tracking-wide.text-muted-foreground = t("desks.scope_label")
+          .flex.flex-wrap.gap-2
+            - Collections::StudySettings::SCOPES.each do |scope|
+              label class=chip
+                = radio_button_tag "collection[scope]", scope, @study.scope == scope, id: "desk-scope-#{scope.dasherize}", class: "sr-only"
+                = t("desks.scopes.#{scope}")
+          p.text-xs.text-muted-foreground = t("desks.scope_hint")
+
+      fieldset.space-y-2
+        legend.text-xs.font-medium.uppercase.tracking-wide.text-muted-foreground = t("desks.skills_label")
+        .flex.flex-wrap.gap-2
+          - Collections::StudySettings::FACETS.each do |facet|
+            label class=class_names(chip, characters_only => character_facets.exclude?(facet))
+              = check_box_tag "collection[facets][]", facet, chosen.include?(facet), id: "desk-facet-#{facet}", class: "sr-only"
+              = t("memories.#{facet}")
+        p.text-xs.text-muted-foreground = t("desks.facets_hint")
+        - if @derivable
+          p.hidden.text-xs.text-muted-foreground class="group-has-[#desk-scope-characters:checked]/study:block" = t("desks.characters_skip_production")
+
+      fieldset.space-y-2
+        legend.text-xs.font-medium.uppercase.tracking-wide.text-muted-foreground = t("desks.examples_label")
+        = hidden_field_tag "collection[examples]", "0", id: nil
+        label class=chip
+          = check_box_tag "collection[examples]", "1", @study.examples?, id: "desk-examples", class: "sr-only"
+          = t("desks.examples_toggle")
+
       = form.submit t("common.save"), class: "rounded-lg bg-primary px-3 py-1.5 text-sm font-semibold text-primary-foreground hover:opacity-90 cursor-pointer"
 
   - if @groups.any?

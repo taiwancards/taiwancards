@@ -33,7 +33,7 @@ module ChangelogHelper
   ITEM_LINK = "font-medium text-primary underline underline-offset-2 hover:opacity-80"
 
   def changelog_announcement?
-    authenticated? && !changelog_quiet_here? && !goal_picker? && Changelog.current.announce_to?(current_user)
+    authenticated? && !changelog_quiet_here? && !language_dialog? && Changelog.current.announce_to?(current_user)
   end
 
   def changelog_quiet_here?

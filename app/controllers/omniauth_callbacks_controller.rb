@@ -28,7 +28,7 @@ class OmniauthCallbacksController < ApplicationController
       unless existing
         session[:fresh_account] = true
         door = Onboarding::Entry.door_behind(return_path)
-        Onboarding::Entry.admit(user, door:, language_settled: page_answers_language?)
+        Onboarding::Entry.admit(user, door:)
       end
 
       language = existing ? user.locale : interface_locale
@@ -61,13 +61,6 @@ class OmniauthCallbacksController < ApplicationController
   end
 
   def signing_in? = request.env["omniauth.params"].to_h["intent"] == SIGN_IN
-
-  def page_answers_language?
-    page = request.env["omniauth.params"].to_h["locale"].to_s
-    return false unless Locales.known?(page) && interface_locale == page
-
-    page != Locales::DEFAULT || [cookies[:locale], Locales.from_header(browser_locale)].include?(page)
-  end
 
   def origin_path
     origin = params[:origin].to_s

@@ -77,8 +77,7 @@ de:
       library: "Stufenlektüre, sofort lesbar"
     setup:
       title: "Dein Lernen einrichten"
-      optional: "Optional"
-      body: "Sag uns dein Ziel und deine Stufe, dann richten sich Startseite, Reihenfolge der neuen Wörter und Vorschläge danach. Ohne das funktioniert auch alles."
+      body: "Deine Stufe bestimmt, mit welchen Wörtern und Lektionen du beginnst – was du schon kannst, musst du nicht noch einmal lernen. Dein Ziel – der TOCFL, deine eigenen Wörter oder unsere Methode – prägt die Startseite und das, was wir dir als Nächstes vorschlagen. Bis dahin lernst du als Anfänger nach unserer Methode."
       start: "Einrichten"
       roadmap: "Wo anfangen"
       no_goal: "nicht gewählt"

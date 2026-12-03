@@ -1,0 +1,17 @@
+- removed = @share.status == :removed
+- content_for(:title, @share.title)
+- content_for(:robots, "noindex, nofollow")
+
+.mx-auto.max-w-md.space-y-4.py-10.text-center
+  p.break-words.text-sm.text-muted-foreground = @share.title
+  h1.text-xl.font-bold.tracking-tight
+    - if removed
+      = t(@share.kind_group? ? "shares.dead.removed_group" : "shares.dead.removed_deck")
+    - else
+      = t("shares.dead.gone")
+  p.text-sm.text-muted-foreground = t(removed ? "shares.dead.removed_hint" : "shares.dead.gone_hint")
+  .flex.justify-center
+    - if current_user
+      = link_to t("desks.back"), desks_path, class: "inline-flex min-h-11 items-center rounded-lg border border-border px-4 text-sm font-medium hover:bg-muted"
+    - else
+      = link_to t("shares.dead.home"), root_path, class: "inline-flex min-h-11 items-center rounded-lg border border-border px-4 text-sm font-medium hover:bg-muted"

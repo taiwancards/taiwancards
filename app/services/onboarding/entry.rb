@@ -5,7 +5,7 @@ module Onboarding
     DOORS = %w[exam words text lookup].freeze
     PASTED = %w[words text].freeze
     GOALS = {"exam" => "tocfl", "words" => "classes"}.freeze
-    STEPS = %i[sign_in language door questionnaire home].freeze
+    STEPS = %i[sign_in language door home].freeze
     DOOR_PAGES = {
       "exams#index" => "exam",
       "exams#show" => "exam",
@@ -27,13 +27,12 @@ module Onboarding
 
     def self.goal_for(door) = GOALS[door.to_s]
 
-    def self.admit(user, door:, language_settled:)
+    def self.admit(user, door:)
       door = self.door(door)
       return user if door.nil?
 
       user.entry_door = door
       user.goal = goal_for(door) if goal_for(door)
-      user.language_chosen = true if language_settled
       user.save!
       user
     end
@@ -47,21 +46,10 @@ module Onboarding
 
     def step
       return :sign_in if user.nil?
-      return :language if door && !language_known?
+      return :language if user.language_step?
       return :door if door
-      return :questionnaire unless settled?
 
       :home
     end
-
-    def questionnaire? = step == :questionnaire
-
-    def offer_setup? = user.present? && user.entry_door.present? && !user.start_chosen?
-
-    private
-
-    def language_known? = user.language_chosen? || user.entry_door.nil?
-
-    def settled? = user.goal_chosen? || user.entry_door.present?
   end
 end

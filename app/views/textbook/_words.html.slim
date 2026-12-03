@@ -1,0 +1,42 @@
+- vocabulary = @vocabulary
+- content = local_assigns.fetch(:content)
+
+.flex.flex-wrap.items-center.gap-2
+  = button_to t("textbook.lesson_page.deck"),
+    textbook_lesson_deck_path(@textbook_lesson.book, @textbook_lesson.lesson),
+    method: :post,
+    title: t("textbook.lesson_page.deck_hint"),
+    class: "inline-flex min-h-11 items-center rounded-lg bg-primary px-4 text-sm font-medium text-primary-foreground hover:bg-primary/90 md:min-h-9"
+  = button_to t("textbook.mark_known"),
+    textbook_lesson_known_path(@textbook_lesson.book, @textbook_lesson.lesson),
+    method: :post,
+    data: {turbo_confirm: t("textbook.mark_known_confirm")},
+    title: t("textbook.mark_known_hint"),
+    class: "inline-flex min-h-11 items-center rounded-lg border border-emerald-500 px-4 text-sm font-medium text-emerald-600 hover:bg-emerald-500/10 md:min-h-9"
+
+- vocabulary.lists.each do |list|
+  section.space-y-3
+    h3.text-lg.font-semibold
+      - if list.text
+        = t("textbook.lesson_page.list_for_html", title: tag.span(list.text.title, lang: "ru"))
+      - else
+        = t("textbook.lesson_page.list_number", number: list.number)
+    - [[nil, list.words], ["names", list.names], ["phrases", list.phrases]].each do |label, items|
+      - next if items.empty?
+      .space-y-2
+        - if label
+          h4.text-sm.font-semibold.uppercase.tracking-wide.text-muted-foreground = t("textbook.lesson_page.#{label}")
+        ul.overflow-hidden.rounded-xl.border.border-border.bg-card
+          - items.each do |item|
+            = render("textbook/vocabulary_item", item:, content:)
+
+- if content.extra_vocabulary.any?
+  section.space-y-3
+    h3.text-lg.font-semibold = t("textbook.lesson_page.extra_vocabulary")
+    ul.overflow-hidden.rounded-xl.border.border-border.bg-card
+      - content.extra_vocabulary.each do |word|
+        li.flex.min-w-0.flex-wrap.items-baseline.gap-x-3.gap-y-1.border-b.border-border.px-3.py-2 class="-mb-px"
+          span.text-xl.font-semibold = textbook_tokens(word.zh)
+          span.min-w-0.break-words.text-sm lang="ru" = word.ru
+          - if word.from
+            span.text-xs.text-muted-foreground = t("textbook.lesson_page.met_in_html", place: tag.span(word.from, lang: "ru"))

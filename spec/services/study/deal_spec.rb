@@ -59,6 +59,16 @@ RSpec.describe Study::Deal do
     expect(cards.select(&:derived)).to(be_empty)
   end
 
+  it "adds no characters when told the ids are already a deck's study units" do
+    school = word("學校")
+    compose(school, [character("學"), character("校")])
+
+    cards = described_class.new(user:, facets: %w[recognition reading], derive: false).call([school.id])
+
+    expect(cards.map(&:lexeme_id).uniq).to(eq([school.id]))
+    expect(cards).to(all(have_attributes(derived: false)))
+  end
+
   it "does not duplicate a character that is already a card in its own right" do
     hsueh = character("學")
     school = word("學校")

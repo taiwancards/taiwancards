@@ -25,21 +25,34 @@ RSpec.describe "Coming back to where the sign-in started", :no_auth do
     expect(response).to(redirect_to(practice_path(from: "initials")))
   end
 
-  it "asks a newcomer for the mode on the very page they came for, then keeps them there" do
+  it "asks a newcomer only for the language on the very page they came for, then keeps them there" do
     page = practice_path(from: "initials")
     get(page)
     google!
     follow_redirect!
+    follow_redirect! if response.redirect?
 
-    expect(response.body).to(include("id=\"goal-picker\""))
+    expect(request.path).to(eq("/en/practice"))
+    expect(response.body).to(include("id=\"language-dialog\""))
+    expect(response.body).not_to(include(I18n.t("onboarding.goal_question"), "id=\"setup-strip\""))
 
-    post(
-      onboarding_start_path,
-      params: {goal: "guided", level: "unknown"},
-      headers: {"HTTP_REFERER" => "http://www.example.com#{page}"}
-    )
+    post("/locale/ru", headers: {"HTTP_REFERER" => "http://www.example.com#{request.fullpath}"})
+    expect(response).to(redirect_to("http://www.example.com/ru/practice?from=initials"))
+    follow_redirect!
 
-    expect(response).to(redirect_to("/en#{page}"))
+    expect(response).to(have_http_status(:ok))
+    expect(response.body).not_to(include("id=\"language-dialog\""))
+    expect(response.body).to(include("id=\"setup-strip\""))
+  end
+
+  it "returns a newcomer who signed up from a dictionary page to that page" do
+    get("/login", headers: {"HTTP_REFERER" => "http://www.example.com/en/dict?q=xuexiao"})
+
+    google!
+
+    expect(response).to(redirect_to("/en/dict?q=xuexiao"))
+    follow_redirect!
+    expect(response.body).to(include("id=\"language-dialog\""))
   end
 
   it "brings an existing account back to the page it signed in from" do
@@ -60,14 +73,15 @@ RSpec.describe "Coming back to where the sign-in started", :no_auth do
     expect(response).to(redirect_to(desk_path))
   end
 
-  it "opens the desk for a brand new account, where the start dialog asks for its mode and level" do
+  it "opens the desk for a brand new account with nowhere to go back to, asking only for the language" do
     get("/login")
 
     google!
 
     expect(response).to(redirect_to(desk_path))
     follow_redirect!
-    expect(response.body).to(include("id=\"goal-picker\"", "data-controller=\"modal-lock\""))
+    expect(response.body).to(include("id=\"language-dialog\"", "data-controller=\"modal-lock\""))
+    expect(response.body).not_to(include(I18n.t("onboarding.goal_question")))
   end
 
   it "opens the desk for a returning account with nowhere to go back to" do
@@ -90,6 +104,22 @@ RSpec.describe "Coming back to where the sign-in started", :no_auth do
     get("/login", headers: {"HTTP_REFERER" => "http://www.example.com/login"})
 
     google!
+
+    expect(response).to(redirect_to(desk_path))
+  end
+
+  it "prefers the return address the page named over the referer" do
+    get("/login", params: {return_to: "/en/s/abc"}, headers: {"HTTP_REFERER" => "http://www.example.com/en/dict"})
+
+    google!(existing: true)
+
+    expect(response).to(redirect_to("/en/s/abc"))
+  end
+
+  it "ignores a named return address that leads elsewhere" do
+    get("/login", params: {return_to: "//evil.example.org/steal"})
+
+    google!(existing: true)
 
     expect(response).to(redirect_to(desk_path))
   end
