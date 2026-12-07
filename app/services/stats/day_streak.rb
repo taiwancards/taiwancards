@@ -3,6 +3,9 @@
 module Stats
   class DayStreak
     REST_TIERS = {90 => 4, 30 => 2}.freeze
+    CLEAN_BETWEEN_RESTS = 7
+    REST_WINDOW = 42
+    RESTS_PER_WINDOW = 2
 
     Ahead = Data.define(:days, :rest)
 
@@ -12,10 +15,38 @@ module Stats
       def rest_on?(date) = rests.include?(date)
     end
 
-    Run = Data.define(:since, :last, :studied, :clean, :rests) do
-      def self.start(day) = new(since: day, last: day, studied: 1, clean: 1, rests: [])
+    Run = Data.define(:since, :last, :studied, :clean, :rests, :breaks) do
+      def self.start(day) = new(since: day, last: day, studied: 1, clean: 1, rests: [], breaks: [])
 
       def missed_before(day) = (day - last).to_i - 1
+
+      def gap_start = last + 1
+
+      def recent_breaks = breaks.select { |first| first > gap_start - REST_WINDOW }
+
+      def allowance
+        return 0 if clean < CLEAN_BETWEEN_RESTS || recent_breaks.size >= RESTS_PER_WINDOW
+
+        DayStreak.tier(studied)
+      end
+
+      def ahead
+        if DayStreak.tier(studied).zero?
+          return Ahead.new(days: REST_TIERS.keys.min - studied, rest: REST_TIERS.values.min)
+        end
+
+        if clean < CLEAN_BETWEEN_RESTS
+          return Ahead.new(days: CLEAN_BETWEEN_RESTS - clean, rest: DayStreak.tier(studied))
+        end
+
+        if recent_breaks.size >= RESTS_PER_WINDOW
+          days = (recent_breaks.min + REST_WINDOW - gap_start).to_i
+          return Ahead.new(days:, rest: DayStreak.tier(studied + days))
+        end
+
+        threshold, rest = REST_TIERS.select { |tier, _| tier > studied }.min_by(&:first)
+        threshold && Ahead.new(days: threshold - studied, rest:)
+      end
 
       def extend_to(day)
         missed = missed_before(day)
@@ -23,17 +54,13 @@ module Stats
           last: day,
           studied: studied + 1,
           clean: missed.zero? ? clean + 1 : 1,
-          rests: rests + ((last + 1)...day).to_a
+          rests: rests + (gap_start...day).to_a,
+          breaks: missed.zero? ? breaks : breaks + [gap_start]
         )
       end
     end
 
-    def self.allowance(clean) = REST_TIERS.find { |threshold, _| clean >= threshold }&.last.to_i
-
-    def self.ahead(clean)
-      threshold, rest = REST_TIERS.select { |tier, _| tier > clean }.min_by(&:first)
-      threshold && Ahead.new(days: threshold - clean, rest:)
-    end
+    def self.tier(studied) = REST_TIERS.find { |threshold, _| studied >= threshold }&.last.to_i
 
     def initialize(days, today:)
       @days = days
@@ -53,9 +80,9 @@ module Stats
         longest: longest(runs),
         days: @days.length,
         state:,
-        rests: run.rests + ((run.last + 1)...@today).to_a,
-        allowance: self.class.allowance(run.clean) - missed,
-        ahead: state == :resting ? nil : self.class.ahead(run.clean)
+        rests: run.rests + (run.gap_start...@today).to_a,
+        allowance: run.allowance - missed,
+        ahead: state == :resting ? nil : run.ahead
       )
     end
 
@@ -64,7 +91,7 @@ module Stats
     def walk
       @days.each_with_object([]) do |day, runs|
         run = runs.last
-        if run && run.missed_before(day) <= self.class.allowance(run.clean)
+        if run && run.missed_before(day) <= run.allowance
           runs[-1] = run.extend_to(day)
         else
           runs << Run.start(day)
@@ -78,7 +105,7 @@ module Stats
 
       missed = run.missed_before(@today)
       return :pending if missed.zero?
-      return :resting if missed <= self.class.allowance(run.clean)
+      return :resting if missed <= run.allowance
 
       :none
     end

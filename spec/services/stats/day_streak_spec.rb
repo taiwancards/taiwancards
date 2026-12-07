@@ -35,7 +35,7 @@ RSpec.describe Stats::DayStreak do
           state: :done,
           rests: [Date.new(2026, 11, 14)],
           allowance: 0,
-          ahead: described_class::Ahead.new(days: 28, rest: 2)
+          ahead: described_class::Ahead.new(days: 5, rest: 4)
         )
       )
     end
@@ -60,6 +60,25 @@ RSpec.describe Stats::DayStreak do
           rests: (Date.new(2026, 11, 14)..Date.new(2026, 11, 17)).to_a,
           allowance: 0
         )
+      )
+    end
+
+    it "keeps the streak through a second missed day two weeks later and ends it on the next one" do
+      days = studied +
+        (Date.new(2026, 11, 17)..Date.new(2026, 11, 27)).to_a +
+        (Date.new(2026, 11, 29)..Date.new(2026, 12, 7)).to_a
+
+      expect(streak(days, today: Date.new(2026, 12, 7))).to(
+        have_attributes(
+          current: 113,
+          since: Date.new(2026, 8, 15),
+          rests: [Date.new(2026, 11, 14), Date.new(2026, 11, 28)],
+          allowance: 0,
+          ahead: described_class::Ahead.new(days: 18, rest: 4)
+        )
+      )
+      expect(streak(days + [Date.new(2026, 12, 9)], today: Date.new(2026, 12, 9))).to(
+        have_attributes(current: 1, longest: 113)
       )
     end
 
@@ -110,12 +129,19 @@ RSpec.describe Stats::DayStreak do
     expect(streak(clean + [start + 95], today: start + 95)).to(have_attributes(current: 1, longest: 90))
   end
 
-  it "restarts the count toward 90 after a rest" do
+  it "measures the rest tier by the whole streak, not by the days since the last rest" do
     days = run(start, 60) + run(start + 61, 60)
 
+    expect(streak(days, today: days.last)).to(have_attributes(current: 120, allowance: 4, ahead: nil))
+  end
+
+  it "forgives a second break a week after the first, but no third within six weeks" do
+    days = run(start, 40) + run(start + 41, 7) + run(start + 49, 10)
+
     expect(streak(days, today: days.last)).to(
-      have_attributes(current: 120, allowance: 2, ahead: described_class::Ahead.new(days: 30, rest: 4))
+      have_attributes(current: 57, since: start, rests: [start + 40, start + 48], allowance: 0)
     )
+    expect(streak(days + [start + 60], today: start + 60)).to(have_attributes(current: 1, longest: 57))
   end
 
   it "points a newcomer at the first tier" do
