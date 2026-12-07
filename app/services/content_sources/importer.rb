@@ -4,15 +4,20 @@ module ContentSources
   class Importer
     PATH = AppData.path("content_sources.json")
 
+    def initialize(path: PATH)
+      @path = Pathname(path)
+    end
+
     def call
-      entries.each { |entry| upsert(entry) }
+      listed = entries.map { |entry| upsert(entry).slug }
+      prune(listed)
       ContentSource.count
     end
 
     private
 
     def entries
-      JSON.parse(File.read(PATH))
+      JSON.parse(@path.read)
     end
 
     def upsert(entry)
@@ -22,6 +27,14 @@ module ContentSources
       source.enabled_for_admins = true if source.new_record?
       source.save!
       source
+    end
+
+    def prune(listed)
+      ContentSource.where.not(slug: listed).reject { |source| referenced?(source) }.each(&:destroy!)
+    end
+
+    def referenced?(source)
+      [LexemeContentSource, LexemeSense, SenseExample].any? { |model| model.exists?(content_source_id: source.id) }
     end
   end
 end

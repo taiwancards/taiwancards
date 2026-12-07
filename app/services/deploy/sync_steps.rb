@@ -71,7 +71,7 @@ module Deploy
         name: "content_sources",
         task: "huayu:import_sources",
         paths: %w[content_sources.json],
-        code: %w[app/models/content_source.rb]
+        code: %w[app/models/content_source.rb app/services/content_sources/importer.rb]
       ),
       Step.new(
         name: "taiwan_everyday",
