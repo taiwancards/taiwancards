@@ -23,6 +23,12 @@ RSpec.describe "Study sessions" do
     expect(response.body).to(include("name=\"lexeme_id\""))
   end
 
+  it "leaves the bottom tab bar off the study screen so the answer buttons stay free on a phone" do
+    get("/study", params: {mode: "cram", size: 3})
+
+    expect(Nokogiri::HTML5(response.body).at_css("nav.fixed.bottom-0")).to(be_nil)
+  end
+
   it "grades the shown facet on review and advances the queue" do
     get("/study", params: {mode: "cram", size: 3})
     lexeme_input = response.body[/<input[^>]*name="lexeme_id"[^>]*>/]

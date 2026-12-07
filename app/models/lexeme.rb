@@ -76,6 +76,7 @@ class Lexeme < ApplicationRecord
     }
   )
   scope :unrestricted, -> { where(restricted: false) }
+  scope :taiwan_preferred, -> { where(CHINA_SIDE_SQL) }
 
   def self.page_value_sql(key)
     "(CASE WHEN jsonb_exists(lexemes.data, '#{PAGE_KEY}') THEN lexemes.data -> '#{PAGE_KEY}' ->> '#{key}' " \
@@ -166,6 +167,15 @@ class Lexeme < ApplicationRecord
 
   LEVEL_INDEX_SQL = "lexemes.level_index"
   FREQ_RANK_SQL = "lexemes.freq_rank"
+  CHINA_SIDE_SQL = <<~SQL
+    lexemes.id NOT IN (
+      SELECT china.id FROM lexemes taiwan
+      JOIN lexemes china
+        ON china.text = COALESCE(taiwan.data->'#{PAGE_KEY}'->>'china', taiwan.data->>'china') AND china.id <> taiwan.id
+      WHERE COALESCE(taiwan.data->'#{PAGE_KEY}'->>'china_everyday', taiwan.data->>'china_everyday') = 'false'
+    )
+  SQL
+    .squish
   MOE_INDEX_SQL = "lexemes.moe_index"
 
   CURRICULUM_ORDER = %i[level_index freq_rank moe_index text].freeze

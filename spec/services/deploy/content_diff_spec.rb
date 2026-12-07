@@ -141,7 +141,7 @@ RSpec.describe Deploy::ContentDiff do
       diff.verify!(table)
     end
 
-    expect(target.exec("SELECT data::text FROM #{probe}").getvalue(0, 0)).to(eq('{"mix": [0.0400, 0.1610]}'))
+    expect(target.exec("SELECT data::text FROM #{probe}").getvalue(0, 0)).to(eq("{\"mix\": [0.0400, 0.1610]}"))
   end
 
   it "treats a null and an empty string as different values" do

@@ -587,13 +587,14 @@ module Study
 
     def plan_scoped_fresh_ids(plan, count, except)
       scope_ids = Study::PlanCalculator.new(plan).scope_lexeme_ids
-      next_level_first(unmet.where(id: scope_ids).where.not(id: except))
+      next_level_first(unmet.taiwan_preferred.where(id: scope_ids).where.not(id: except))
         .curriculum_order
         .limit(count)
         .pluck(:id)
     end
 
     def frequency_pool_ids(limit, base = Lexeme.all)
+      base = base.taiwan_preferred
       scope = base.where(kind: %i[character word])
       ceiling = level_ceiling
       scope = scope.up_to_level(ceiling) if ceiling

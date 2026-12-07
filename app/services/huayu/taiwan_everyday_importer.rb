@@ -108,6 +108,7 @@ module Huayu
         "register" => entry["register"],
         "domain" => entry["domain"].presence || "life",
         "china" => entry["china"].presence,
+        "china_everyday" => entry["china_everyday"],
         "tag" => entry["tag"].presence,
         "placements" => placements(entry),
         "lines" => entry["lines"].presence,
