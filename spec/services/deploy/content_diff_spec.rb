@@ -132,6 +132,18 @@ RSpec.describe Deploy::ContentDiff do
     expect(target.exec("SELECT updated_at FROM #{probe} WHERE id = 2").getvalue(0, 0)).to(eq("2026-09-08 10:00:00"))
   end
 
+  it "carries a number whose written form differs even when Postgres calls the two values equal" do
+    seed(source, [[1, 10, 100, 1, nil, "{\"mix\": [0.0400, 0.1610]}", "{}", nil]])
+    seed(target, [[1, 10, 100, 1, nil, "{\"mix\": [0.04, 0.161]}", "{}", nil]])
+
+    target.transaction do
+      expect(diff.apply(diff.plan(table))).to(eq(inserted: 0, updated: 1, deleted: 0))
+      diff.verify!(table)
+    end
+
+    expect(target.exec("SELECT data::text FROM #{probe}").getvalue(0, 0)).to(eq('{"mix": [0.0400, 0.1610]}'))
+  end
+
   it "treats a null and an empty string as different values" do
     seed(source, [[1, 10, 100, 1, nil, "{}", "{}", ""]])
     seed(target, [[1, 10, 100, 1, nil, "{}", "{}", nil]])

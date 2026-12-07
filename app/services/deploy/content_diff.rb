@@ -203,7 +203,7 @@ module Deploy
       assignments = (columns(table) - table.key).map { |name| "#{name} = p.#{name}" }.join(", ")
       return 0 if assignments.empty?
 
-      changed = "ROW(#{qualified(compared(table), "t")}) IS DISTINCT FROM ROW(#{qualified(compared(table), "p")})"
+      changed = "#{row_digest(table, "t")} IS DISTINCT FROM #{row_digest(table, "p")}"
       sql = "UPDATE #{table.name} t SET #{assignments} FROM content_patch p WHERE #{join(table, "t", "p")} AND #{changed}"
 
       begin
@@ -313,7 +313,10 @@ module Deploy
       connection.exec_params("SELECT pg_get_serial_sequence($1, 'id')", [table.name]).getvalue(0, 0)
     end
 
-    def row_digest(table) = "md5(jsonb_build_array(#{list(compared(table))})::text)"
+    def row_digest(table, prefix = nil)
+      names = prefix ? qualified(compared(table), prefix) : list(compared(table))
+      "md5(jsonb_build_array(#{names})::text)"
+    end
 
     def join(table, left, right) = table.key.map { |name| "#{left}.#{name} = #{right}.#{name}" }.join(" AND ")
 
