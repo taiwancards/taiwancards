@@ -8,9 +8,17 @@ RSpec.describe Huayu::CourseLessons do
 
     let(:tasks) { described_class.lessons.flat_map(&:exercises) + described_class.stages.flat_map(&:exam) }
 
-    it "runs through four stages, from Novice 1 to A2" do
-      expect(described_class.stages.map(&:slug)).to(eq(%w[novice1 novice2 a1 a2]))
+    it "runs through five stages, from Novice 1 to B1" do
+      expect(described_class.stages.map(&:slug)).to(eq(%w[novice1 novice2 a1 a2 b1]))
       expect(described_class.stages.map(&:band)).to(all(start_with("TOCFL")))
+    end
+
+    it "gives every stage a grammar level, a placement grade and a TOCFL word list" do
+      slugs = described_class.stages.map(&:slug)
+
+      expect(slugs.map { |slug| Huayu::GrammarLessons.level_for(slug) }).to(eq((1..slugs.size).to_a))
+      expect(Placement::ItemBank::STAGES).to(eq(slugs.to_h { |slug| [slug, Huayu::GrammarLessons.level_for(slug)] }))
+      expect(Huayu::CourseProgress::BANDS.keys).to(eq(slugs))
     end
 
     it "numbers the lessons from one with no gaps, each in a stage that exists" do
@@ -26,9 +34,13 @@ RSpec.describe Huayu::CourseLessons do
       expect(missing).to(be_empty)
     end
 
+    it "passes the check of every block, task target, link and recycled word" do
+      expect(Huayu::CourseCheck.new.call).to(eq([]))
+    end
+
     it "tags a line only with grammar its own lesson teaches" do
       strays = described_class.lessons.flat_map do |lesson|
-        lesson.lines.flat_map(&:grammar).reject { |slug| lesson.grammar_ref(slug) }.map { |slug|
+        lesson.parts.flat_map(&:grammar).reject { |slug| lesson.grammar_ref(slug) }.map { |slug|
           "#{lesson.slug}: #{slug}"
         }
       end
@@ -51,7 +63,7 @@ RSpec.describe Huayu::CourseLessons do
 
     it "writes Taiwan with 臺 in its own Chinese, keeping 台 only for a word taught as a variant" do
       chinese = described_class.lessons.flat_map do |lesson|
-        lesson.lines.map(&:zh) + lesson.vocabulary.reject(&:form_of).map(&:zh) + [lesson.zh_title]
+        lesson.texts + lesson.vocabulary.reject(&:form_of).map(&:zh) + [lesson.zh_title]
       end
 
       expect(chinese.grep(/台灣/)).to(be_empty)
@@ -134,6 +146,186 @@ RSpec.describe Huayu::CourseLessons do
 
     it "knows the slugs its progress is stored under" do
       expect(described_class.completion_slugs).to(eq(%w[hello where-from scooters exam:novice1 exam:novice2]))
+    end
+  end
+
+  describe "a lesson of blocks" do
+    before { use_course_fixture(CourseFixture::BLOCK_DATA) }
+
+    let(:lesson) { described_class.find("notice-board") }
+
+    it "reads every block with its kind, register and Mandarin parts" do
+      expect(lesson.blocks.map { |block| [block.kind, block.register] }).to(
+        eq(
+          [
+            %w[dialogue spoken],
+            %w[notice official],
+            %w[sign written],
+            %w[message spoken],
+            %w[form official],
+            %w[announcement official],
+            %w[text written],
+            %w[form official]
+          ]
+        )
+      )
+      expect(lesson.blocks[1].detail("heading")).to(eq("公告"))
+      expect(lesson.blocks[1].caption("about", :ru)).to(eq("Висит у лифта."))
+      expect(lesson.blocks[1].glosses.map { |gloss| [gloss.zh, gloss.translated(:en)] }).to(eq([%w[住戶 residents]]))
+      expect(lesson.blocks[4].parts_of("row").map { |row| row.detail("ticked") }).to(eq([%w[小], 2, false]))
+      expect(lesson).not_to(be_dialogue)
+    end
+
+    it "keeps the spoken lines apart from every part, and lists every text once" do
+      expect(lesson.lines.map(&:zh)).to(
+        eq(
+          %w[
+            你看樓下的公告了嗎？
+            看了，星期六停水。
+            我今天晚上不回家吃飯。
+            好，我也不回去。
+          ]
+        )
+      )
+      expect(lesson.parts.size).to(be > lesson.lines.size)
+      expect(lesson.texts).to(include("停水通知", "桌號", "5", "■內用　□外帶", "統一發票", "{name}"))
+      expect(lesson.texts).to(eq(lesson.texts.uniq))
+    end
+
+    it "finds the key line, a task's target and the lines before it through one address" do
+      cloze, reply = lesson.exercises
+
+      expect(lesson.key_line.zh).to(eq("看了，星期六停水。"))
+      expect(lesson.target_of(cloze)).to(eq(Huayu::CourseBlocks::Target.new(block: 1, line: 1, lesson: "notice-board")))
+      expect(lesson.part_at(lesson.target_of(cloze)).zh).to(eq("本週六上午九點到下午三點停水。"))
+      expect(lesson.target_of(reply)).to(eq(Huayu::CourseBlocks::Target.new(block: 3, line: 0, lesson: "notice-board")))
+      expect(lesson.context(lesson.target_of(reply), 3).map(&:zh)).to(eq(["我今天晚上不回家吃飯。"]))
+    end
+
+    it "finds the target of an exercise built before targets were stored" do
+      cloze = lesson.exercises.first.with(target: nil)
+
+      expect(lesson.target_of(cloze)).to(eq(Huayu::CourseBlocks::Target.new(block: 1, line: 1, lesson: "notice-board")))
+    end
+
+    it "reads the links and counts a linked culture note as a note of the lesson" do
+      expect(lesson.links.map { |link| [link.type, link.ref] }).to(include(%w[everyday food/麵食], ["metro", nil]))
+      expect(lesson.recycle).to(eq(%w[我]))
+      expect(described_class.lessons_with_note(described_class.culture_note("line-app")).map(&:slug)).to(
+        eq(%w[hello where-from notice-board])
+      )
+    end
+
+    it "gaps a line where the gap stands, in its text or in its value" do
+      field = lesson.blocks[4].parts_of("field").last
+
+      expect(field.gapped("內用").value).to(eq("■＿＿　□外帶"))
+      expect(field.gapped("用餐").zh).to(eq("＿＿方式"))
+      expect(field.gapped("沒有")).to(eq(field))
+    end
+  end
+
+  describe "the check of the course data" do
+    def problems(lesson) = Huayu::CourseCheck.new(CourseFixture::DATA.merge("lessons" => [lesson])).call
+
+    let(:lesson) { CourseFixture::BLOCK_LESSON.deep_dup.merge("recycle" => []) }
+
+    it "finds nothing wrong in a lesson that uses every block kind" do
+      expect(problems(lesson)).to(eq([]))
+    end
+
+    it "asks for six translations of every Mandarin part, caption and gloss" do
+      lesson["text"]["blocks"][1]["items"][0].delete("ja")
+      lesson["text"]["blocks"][2]["place"].delete("de")
+      lesson["text"]["blocks"][1]["glosses"][0].delete("vi")
+
+      expect(problems(lesson)).to(
+        eq(
+          [
+            "notice-board: block 1 line 1: no ja",
+            "notice-board: block 1 gloss 0: no vi",
+            "notice-board: block 2 place: no de"
+          ]
+        )
+      )
+    end
+
+    it "checks the kind, the choices and the required lines of a block" do
+      blocks = lesson["text"]["blocks"]
+      blocks[2]["style"] = "neon"
+      blocks[5]["source"] = "radio"
+      blocks[6]["paragraphs"] = []
+      blocks[4]["rows"][0]["ticked"] = %w[中]
+      blocks << {"kind" => "poster"} << {"kind" => "form", "ref" => "garbage"}
+
+      expect(problems(lesson)).to(
+        eq(
+          [
+            "notice-board: block 2 style: \"neon\" is not one of door, board, truck, station, chart",
+            "notice-board: block 4 line 3: ticks [\"中\"], not one of its options",
+            "notice-board: block 5 source: \"radio\" is not one of news, phone_alert, weather, public_address, invigilator",
+            "notice-board: block 6: no paragraphs",
+            "notice-board: block 8: unknown kind \"poster\"",
+            "notice-board: block 9: \"garbage\" is no form of /notices",
+            "notice-board: block 9: a form needs fields or rows"
+          ]
+        )
+      )
+    end
+
+    it "checks that every task points at a line that holds it" do
+      lesson["tasks"] = [
+        {"kind" => "cloze", "line" => 0, "gap" => "你"},
+        {"kind" => "cloze", "block" => 2, "line" => 0, "gap" => "停水"},
+        {"kind" => "cloze", "block" => 1, "line" => 7, "gap" => "停水"},
+        {"kind" => "reply", "block" => 1, "line" => 1},
+        {"kind" => "reply", "block" => 3, "line" => 1}
+      ]
+      lesson["say"] = {"block" => 7, "line" => 99}
+
+      expect(problems(lesson)).to(
+        eq(
+          [
+            "notice-board: say points at nothing",
+            "notice-board: cloze {\"line\":0}: names no block in a lesson of 8",
+            "notice-board: cloze {\"block\":2,\"line\":0}: \"停水\" is not in it",
+            "notice-board: cloze {\"block\":1,\"line\":7}: points at nothing",
+            "notice-board: reply {\"block\":1,\"line\":1}: no spoken answer follows it",
+            "notice-board: reply {\"block\":3,\"line\":1}: no spoken answer follows it"
+          ]
+        )
+      )
+    end
+
+    it "checks every link against the sections it points into, and every recycled word" do
+      lesson["links"] = [
+        {"type" => "culture", "ref" => "no-such-note"},
+        {"type" => "everyday", "ref" => "food/上網"},
+        {"type" => "everyday", "ref" => "life/上網"},
+        {"type" => "everyday", "ref" => "drinks"},
+        {"type" => "phrases", "ref" => "opera"},
+        {"type" => "notices", "ref" => "shops"},
+        {"type" => "notices", "ref" => "drink_sticker"},
+        {"type" => "metro", "ref" => "red"},
+        {"type" => "tv"}
+      ]
+      lesson["recycle"] = %w[停水 火車]
+
+      expect(problems(lesson)).to(
+        eq(
+          [
+            "notice-board: link culture:no-such-note: not found",
+            "notice-board: link everyday:food/上網: not found",
+            "notice-board: link phrases:opera: not found",
+            "notice-board: link notices:drink_sticker: not found",
+            "notice-board: link metro:red: takes no ref",
+            "notice-board: link tv:: unknown type",
+            "notice-board: recycle 停水: not in an earlier lesson",
+            "notice-board: recycle 火車: not in this lesson",
+            "notice-board: recycle 火車: not in an earlier lesson"
+          ]
+        )
+      )
     end
   end
 

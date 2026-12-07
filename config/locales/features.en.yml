@@ -1,0 +1,128 @@
+en:
+  features:
+    trust:
+      heading: "Why you can trust it"
+      items:
+        sources:
+          title: "Official sources"
+          body: "The dictionaries and the way characters are written follow data from Taiwan's Ministry of Education. Words and grammar follow its TOCFL and TBCL lists. Not some stranger's anonymous deck."
+        real:
+          title: "Real voices, real texts"
+          body: "Words are read by the voices of the Ministry of Education's official dictionary. No recording, no audio button. Examples are selected from official datasets and large corpora of everyday Taiwanese speech and writing. No generated content, no AI slop, no random AI translations."
+        measured:
+          title: "Measured, not guessed"
+          body: "Levels, difficulty and the order you learn words in all come from a Taiwanese corpus we built and measured ourselves: frequency, dispersion, collocation strength, register."
+        written:
+          title: "Written for native English speakers"
+          body: "Phonetics, grammar and everything else are explained through the lens of English. So if English is your native language, go ahead: set the interface to English and enjoy everything the site has to offer."
+        open:
+          title: "Open source and open data"
+          body: "The app's code is open and covered by tests. Also published, as separate libraries and datasets: taiwan-strokes for stroke order, twsyllables for the syllables of Taiwanese Mandarin, twngrams for frequencies from a Taiwanese corpus, twfilter for picking out Taiwanese texts, dsprb and dtwrb for analyzing and comparing sound. They're yours to use."
+    sections:
+      learn:
+        name: "Learning words"
+        lede: "So words stay in your head, not on a list. Each one is tracked on its own until you recognize it on the page, catch it by ear and use it when you speak."
+        items:
+          session:
+            term: "The “Learn” session"
+            body: "One button. The app decides what to review and what to add. Every side of every word keeps its own interval, so you never drill what you already remember."
+          sides:
+            term: "Six sides of a word"
+            body: "Recognize it, read it, hear it, recall it, hit the tone, write it. Know a word by sight but miss it by ear? Then your ear is what gets trained."
+          deck:
+            term: "A deck from anything"
+            body: "An article, a chat, song lyrics, a photo of a menu or a textbook page, a list from Pleco, Anki or Quizlet. A minute later, the words you don't know are in your deck."
+      course:
+        name: "Course and reading"
+        lede: "So the language you learn comes from life, not from a textbook. Every word in a lesson opens its own dictionary entry, and every rule its own grammar topic."
+        items:
+          course:
+            term: "An original course"
+            body:
+              one: "%{number} lesson from zero to B1. One story, none of the usual textbook stiffness: you land in Taipei and start living there. You order a 大冰美, pick up a package at 萊爾富, rent an apartment, see a doctor. Things everyone who lives here runs into. Not just dialogues, either: notices, forms, app screens."
+              other: "%{number} lessons from zero to B1. One story, none of the usual textbook stiffness: you land in Taipei and start living there. You order a 大冰美, pick up a package at 萊爾富, rent an apartment, see a doctor. Things everyone who lives here runs into. Not just dialogues, either: notices, forms, app screens."
+          grammar:
+            term: "Grammar"
+            body:
+              one: "%{number} topic with examples, including the things everyone says and textbooks skip. Go from a lesson to its topic, and from the topic to practice."
+              other: "%{number} topics with examples, including the things everyone says and textbooks skip. Go from a lesson to its topic, and from the topic to practice."
+          graded:
+            term: "Graded reading"
+            body:
+              one: "%{number} practice text, written within the vocabulary of its level."
+              other: "%{number} practice texts, each written within the vocabulary of its level."
+      dictionary:
+        name: "A dictionary where everything is linked"
+        lede: "So you see the whole picture behind a word: what it's made of, how it sounds, where it shows up and what goes with it."
+        items:
+          words:
+            term: "Words and characters"
+            body: "For a word: meanings, examples from real texts, register and usage labels, synonyms and antonyms, measure word, level, a native-speaker recording. For a character: etymology, components, radical and stroke order."
+          particles:
+            term: "Particles"
+            body:
+              one: "%{number} particle from everyday speech, like 啦, 喔, 耶 and 齁, sorted by nuance, with an example for each. Textbooks leave them out, but you can't follow real speech without them."
+              other: "%{number} particles from everyday speech, like 啦, 喔, 耶 and 齁, sorted by nuance, with an example for each. Textbooks leave them out, but you can't follow real speech without them."
+          links:
+            term: "Links"
+            body: "A word leads to its characters and to real sentences. A sentence leads back to its words and its grammar. Wherever you are, one tap adds the word to your deck."
+      sound:
+        name: "Sound"
+        lede: "So people understand you the first time, and you hear the differences that usually go unexplained."
+        items:
+          pronunciation:
+            term: "Pronunciation check"
+            body: "Say a word or a phrase. Our own system takes more than 30 acoustic measurements from every syllable. Fifteen of them are for the tone alone: where it starts, where it turns, how it ends. The rest cover aspiration, the spectrum of hissing sounds like s, sh and x, the vowel's formants, the nasal ending of the syllable, and duration. All of it is compared with studio voices from Taiwan, so instead of a bare “right” or “wrong” you see exactly what slipped: the consonant, the vowel or the tone. It's tuned to Taiwanese Mandarin, not to Putonghua."
+          tones:
+            term: "Zhuyin and tones"
+            body: "Zhuyin comes first here: it's the basis of reading and typing in Taiwan. Theory, listening drills, a syllable chart with recordings."
+          dictation:
+            term: "Dictation and numbers"
+            body: "Prices, phone numbers and dates at real-life speed."
+      writing:
+        name: "Writing and typing"
+        lede: "So you write and type the way people in Taiwan do: by hand, in zhuyin and in Cangjie."
+        items:
+          strokes:
+            term: "Handwriting to Taiwan's current standard"
+            body:
+              one: "Stroke order follows the latest edition from Taiwan's Ministry of Education to the letter, for %{number} character. As far as we know, you won't find it in this form anywhere else. We published it as an open library, taiwan-strokes."
+              other: "Stroke order follows the latest edition from Taiwan's Ministry of Education to the letter, for %{number} characters. As far as we know, you won't find it in this form anywhere else. We published it as an open library, taiwan-strokes."
+          cangjie:
+            term: "Cangjie and zhuyin typing"
+            body:
+              one: "Cangjie is a rare but useful input method. Here it comes with a %{number}-lesson textbook and a trainer. There's also a separate trainer for typing zhuyin on the Taiwanese keyboard layout."
+              other: "Cangjie is a rare but useful input method. Here it comes with a %{number}-lesson textbook and a trainer. There's also a separate trainer for typing zhuyin on the Taiwanese keyboard layout."
+      exam:
+        name: "TOCFL exam"
+        lede: "So exam day holds no surprises: same format, same audio, same scoring."
+        items:
+          papers:
+            term: "Real exam papers"
+            body:
+              one: "%{number} paper with the original audio, a timer and the official passing scores, just like on exam day."
+              other: "%{number} papers with the original audio, a timer and the official passing scores, just like on exam day."
+          plan:
+            term: "A plan for your exam date, plus the lists"
+            body: "Pick your level and your exam date, and you get a daily target and see how ready you are for each level. The TOCFL and TBCL lists show your progress level by level."
+      life:
+        name: "Life in Taiwan"
+        lede: "So from day one you understand what people say to you at the store, at the bank and at the doctor's."
+        items:
+          everyday:
+            term: "Everyday words and a phrasebook"
+            body: "What the exam skips but you'll need right away: 載具, 加購, 內用."
+          notices:
+            term: "Notices"
+            body: "Real ones, from your building's lobby, the store and the metro. Each one explained."
+          city:
+            term: "Medicine, metro, calendar, culture"
+            body: "How to book a doctor's appointment, what the station announcements say, what gets celebrated and when, how things are done here. Written by someone who deals with all of it every day."
+    why:
+      heading: "Why does all this exist?"
+      story: "When I moved to Taiwan, I wished a site like this existed, with all these materials: one where the Mandarin is Taiwanese through and through and everything about Taiwan is in one place."
+      gift: "Everything here comes from the heart and from a love for Taiwan. I made it on my own initiative, as an unpaid personal project. And I simply gave it away: there are no in-app purchases, and there never will be. I believed, and still believe, that education should be good and free for everyone."
+      always: "Always."
+      ask: "In return, I ask for one thing:"
+      price: "Study hard (the site will help you), and love and respect Taiwan: its peoples, languages, culture, traditions and history."
+      enough: "That's enough for me :)"

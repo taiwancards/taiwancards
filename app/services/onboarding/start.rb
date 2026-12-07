@@ -42,7 +42,6 @@ module Onboarding
       if stated_grade?
         @user.start_level = @level.to_i >= SEASONED_FROM ? "experienced" : "characters"
         @user.level = @level
-        @user.write_prefs("path_steps" => @user.path_steps_done | %w[placement])
       elsif @level == UNKNOWN
         @user.start_level = "characters" unless OPTIONAL_FOR.include?(@goal)
       else

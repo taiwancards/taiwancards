@@ -26,6 +26,23 @@ RSpec.describe ContentSource do
     lexeme
   end
 
+  it "can be removed while nothing comes from it, and not once something does" do
+    expect(source.destroy).to(be_truthy)
+
+    kept = described_class.create!(
+      slug: "kept_src",
+      license_commercial: true,
+      name: "Kept",
+      attribution: "Kept source."
+    )
+    lexeme = Lexeme.new(kind: :sentence, text: "今天天氣很好。")
+    lexeme.lexeme_content_sources.build(content_source: kept)
+    lexeme.save!
+
+    expect(kept.destroy).to(be(false))
+    expect(described_class.exists?(kept.id)).to(be(true))
+  end
+
   def word!(text)
     Lexeme.create!(kind: :word, text:)
   end

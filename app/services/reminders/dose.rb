@@ -37,7 +37,7 @@ module Reminders
         .where(user: @user, reviewed_at: habit_window)
         .group(:reviewed_on)
         .distinct
-        .count(:lexeme_id)
+        .count(:lexeme_memory_id)
         .values
     end
   end

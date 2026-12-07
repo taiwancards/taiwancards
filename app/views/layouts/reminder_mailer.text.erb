@@ -1,5 +1,5 @@
 <%= yield %>
-<%= t("#{@key}.button", **@vars) %>: <%= @click_url %>
+<%= @button %>: <%= @click_url %>
 
 <%= t("#{@key}.why", default: t("reminders.mail.why")) %>
 <%= t("mail_links.note") %>

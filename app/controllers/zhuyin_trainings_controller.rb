@@ -32,7 +32,6 @@ class ZhuyinTrainingsController < ApplicationController
     current_user&.update_zhuyin_mastery!(trainer.mastery)
     current_user&.record_practice_run!(:zhuyin_trainer)
     current_user&.record_practice_run!(:drill)
-    current_user&.mark_path_step!("zhuyin") if trainer.complete?
 
     render(json: trainer.progress)
   end

@@ -18,9 +18,14 @@
     = link_to t("study.continue", count: Study::CardSet::SITTING_CAP),
       study_path(mode: @mode, collection_id: @run.collection_id, offset: @run.next_offset),
       class: "inline-flex rounded-xl bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground hover:opacity-90"
-  - elsif @daily&.reached?
-    = link_to t("study.continue_anyway"), study_path(mode: @mode),
-      class: "inline-flex rounded-xl border border-border px-4 py-2 text-sm font-medium hover:bg-muted"
+  - elsif @run&.next_sitting? || @daily&.reached?
+    .flex.flex-wrap.items-center.justify-center.gap-2
+      - if @run&.next_sitting?
+        = link_to t("study.next_sitting"), study_path(mode: @mode, collection_id: @run.deck_id),
+          class: "inline-flex rounded-xl bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground hover:opacity-90"
+      - if @daily&.reached?
+        = link_to t("study.continue_anyway"), study_path(mode: @mode, collection_id: @run&.deck_id, beyond_limit: 1),
+          class: "inline-flex rounded-xl border border-border px-4 py-2 text-sm font-medium hover:bg-muted"
 
   - if current_user && (step = Learn::NextStep.new(current_user).call)
     .rounded-2xl.border.border-border.bg-card.p-4.space-y-2

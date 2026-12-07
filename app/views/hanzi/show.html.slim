@@ -2,7 +2,8 @@
 - s = Huayu::HanziStructure
 
 .py-6.space-y-10
-  div
+  .space-y-6
+    = render("shared/section_tabs")
     = render("shared/page_help", key: "hanzi", title: t("hanzi.title"))
 
   - if !s.any?

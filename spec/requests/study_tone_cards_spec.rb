@@ -61,6 +61,48 @@ RSpec.describe "Tone cards" do
     expect(response.body).to(include("data-card-speech-label-queued-value", "data-card-speech-label-busy-value"))
   end
 
+  it "keeps the tone quiz ready behind the speaking check and lets the person switch to it" do
+    LexemeMemory.create!(lexeme: word, user: current_user, facet: :tone, activated_at: Time.current, reps: 1)
+
+    study
+
+    fallback = response.body[%r{<template data-card-speech-target="fallback">.*?</template>}m]
+    expect(fallback).to(include("card-tone-quiz", "data-direction=\"up\""))
+    expect(response.body).to(include("card-speech#pickTone", I18n.t("study.speech.fallback")))
+    expect(response.body).to(include("data-card-speech-label-retry-value"))
+  end
+
+  it "writes nothing into the schedule for a missed spoken attempt" do
+    memory = LexemeMemory.create!(
+      lexeme: word,
+      user: current_user,
+      facet: :tone,
+      activated_at: 2.days.ago,
+      state: :review,
+      reps: 1,
+      stability: 4.0,
+      difficulty: 5.0,
+      last_reviewed_at: 2.days.ago,
+      due_at: 1.hour.ago
+    )
+    missed = {"syllables" => [{"level" => "red", "overall" => 20, "tone" => 2}], "overall" => 20}
+    allow_any_instance_of(Pronunciation::AcousticBackend).to(receive(:grade).and_return(missed))
+    allow_any_instance_of(Pronunciation::SkillRecorder).to(receive(:call))
+    study
+    before = memory.reload.attributes
+
+    2.times do
+      post(
+        pronunciation_grade_path,
+        params: {lexeme_id: word.id, text: "學校", expected: "[]", tonal: "true", schedule: "false"}
+      )
+    end
+
+    expect(response).to(have_http_status(:ok))
+    expect(LexemeReview.where(lexeme: word)).to(be_empty)
+    expect(memory.reload.attributes).to(eq(before))
+  end
+
   it "starts the recorder on its own after the configured delay" do
     LexemeMemory.create!(lexeme: word, user: current_user, facet: :tone, activated_at: Time.current, reps: 1)
 

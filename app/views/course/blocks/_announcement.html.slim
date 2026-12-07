@@ -1,0 +1,12 @@
+- block = local_assigns.fetch(:block)
+- ctx = local_assigns.fetch(:ctx)
+- source = block.detail("source")
+
+section.course-announce class=("course-announce-#{source}" if source) aria-label=(t("course.sources.#{source}") if source)
+  - if source
+    header.course-announce-head
+      = icon(:speaker, css: "size-4 shrink-0")
+      span = t("course.sources.#{source}")
+  .course-announce-body
+    - block.parts.each do |part|
+      = render("course/part", part:, ctx:)

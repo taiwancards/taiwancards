@@ -6,15 +6,13 @@ module Learn
       def initialize(kind:, subject: nil) = super
     end
 
-    PHONETIC_STEPS = %w[zhuyin bridge drill typing].freeze
-
     def initialize(user, now: Time.current)
       @user = user
       @now = now
     end
 
     def call
-      case user.goal
+      case Learn::Home.new(user).layout
       when "classes"
         classes_step
       when "tocfl"
@@ -29,8 +27,7 @@ module Learn
     attr_reader :user
 
     def guided_step
-      phonetic = pending_phonetic_step
-      return Step.new(kind: phonetic) if phonetic
+      return Step.new(kind: "starter", subject: starter.next_lesson.slug) if starter.underway?
       return Step.new(kind: "review") if due?
 
       lesson = next_lesson
@@ -59,33 +56,26 @@ module Learn
 
     def starter = @starter ||= Learn::Starter.new(user)
 
-    def pending_phonetic_step
-      return nil if user.level_grade.positive? || starter.done?
-
-      step = Onboarding::Path.new(user).steps.find { |item|
-        PHONETIC_STEPS.include?(item[:key]) && item[:state] != :done
-      }
-      step && step[:key]
-    end
-
     def due?
       return @due if defined?(@due)
 
       @due = Study::TodayDesk.new(user, now: @now).summary[:due].positive?
     end
 
-    def quota_reached? = Study::DailyLoad.new(user, now: @now).reached?
+    def quota_reached? = Study::DailyLoad.new(user, now: @now).remaining.zero?
 
     def next_lesson
       return nil if Huayu::CourseLessons.beyond?(user.level_grade)
 
-      done = course_completions.pluck(:slug).to_set
-      Huayu::CourseLessons.lessons.find { |lesson| done.exclude?(lesson.slug) }
+      Huayu::CourseProgress.new(user).resume&.lesson
     end
 
-    def lesson_done_today? = course_completions.where(completed_at: @now.beginning_of_day..).exists?
-
-    def course_completions = CourseCompletion.owned_by(user).of_course
+    def lesson_done_today? = CourseCompletion
+      .owned_by(user)
+      .of_course
+      .finished
+      .where(completed_at: @now.beginning_of_day..)
+      .exists?
 
     def fresh_in_decks?
       studied = LexemeMemory.active.owned_by(user).where.not(state: :unseen).select(:lexeme_id)

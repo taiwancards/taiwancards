@@ -1,5 +1,7 @@
 - locale = I18n.locale
 - content_for(:title, @lesson.heading(locale))
+- tabs = course_tab_titles(@lesson, characters: @characters.any?)
+- primary = "inline-flex min-h-11 items-center rounded-xl bg-primary px-5 text-sm font-semibold text-primary-foreground hover:opacity-90"
 = render("course/progress_bar", slice: @slice)
 
 .py-6.space-y-6 data=persona_attributes
@@ -15,81 +17,52 @@
     .flex.flex-wrap.items-center.gap-2.text-xs.text-muted-foreground
       span.tabular-nums = course_lesson_number(@lesson)
       span.rounded-full.border.border-border.px-2.py-0.5 = Huayu::CourseLessons.stage(@lesson.stage)&.band
-      - if @completion
-        span.text-emerald-600 = "✓ #{@completion.score}/#{@completion.total}"
+      span.text-emerald-600 hidden=@completion.nil? data-course-lesson-score=""
+        = ("✓ #{@completion.score}/#{@completion.total}" if @completion)
     - if (title = @lesson.title_for(locale)).present?
       h1.break-words.text-2xl.font-bold.tracking-tight = persona_text(title, @lesson.title_in(locale))
       p.break-words.text-lg.font-semibold lang="zh-TW" = @lesson.zh_title
     - else
       h1.break-words.text-2xl.font-bold.tracking-tight lang="zh-TW" = @lesson.zh_title
-    - if (situation = @lesson.situation_for(locale)).present?
-      p.text-base.leading-relaxed = persona_text(situation, @lesson.situation_in(locale))
-    - if (line = @lesson.key_line)
-      .space-y-1.rounded-xl.border.border-border.bg-card.px-4.py-3
-        p.text-xs.font-medium.uppercase.tracking-wide.text-muted-foreground = t("course.you_will_say")
-        p.break-words.text-xl.font-semibold lang="zh-TW" = persona_text(line.zh, Huayu::CoursePersona::MANDARIN)
-        = persona_reading_lines(line.zh)
-        - if (translation = line.translation(locale)).present?
-          p.text-sm.leading-relaxed.text-muted-foreground = persona_text(translation, line.translated_in(locale))
 
-  section.space-y-3
-    .flex.flex-wrap.items-center.justify-between.gap-x-3.gap-y-1
-      h2.text-sm.font-semibold.uppercase.tracking-wide.text-muted-foreground
-        = @lesson.dialogue? ? t("course.dialogue") : t("course.passage")
-      button.inline-flex.min-h-11.items-center.text-xs.font-medium.text-primary.underline-offset-2[
-        type="button" hidden=true data-persona-target="opener" data-action="persona#edit" class="hover:underline md:min-h-0" ]
-        = t("course.persona.open")
-    - newcomers = course_newcomers(@lesson, @labels)
-    = render("shared/annotated_text", lines: course_lines(@lesson, @tokens, @labels), known_ids: @known_ids, persona: true, lead: (render("course/cast", members: newcomers) if newcomers.any?))
-    dialog.w-full.max-w-lg.rounded-2xl.border.border-border.bg-card.p-4.text-foreground.shadow-xl[
-      class="backdrop:bg-black/40 sm:p-5" aria-label=t("course.persona.heading")
-      data-persona-target="panel" data-action="close->persona#cancel" ]
-      h2.mb-3.text-base.font-semibold = t("course.persona.heading")
-      = render("course/persona_form")
+  .group.space-y-4[
+    data-controller="tabs course-lesson course-quiz" data-tabs-fragment-value="true"
+    data-course-quiz-total-value=@lesson.task_count
+    data-lesson-store=("course-lesson:#{@lesson.slug}" unless @completion) data-lesson-answers=(@answers.to_json if @answers.present?)
+    data-lesson-tab=@place_tab
+    data-course-lesson-place-url-value=(course_lesson_place_path(@lesson) if authenticated? && @completion.nil?)
+    data-course-lesson-label-value="#{course_lesson_number(@lesson)} · #{@lesson.heading(locale)}"
+    data-course-lesson-done-text-value=t("course.lesson_done", score: "%{score}", total: "%{total}")
+    data-action="tabs:change->course-lesson#moved course-quiz:tally->course-lesson#tally" ]
+    = render("shared/lesson_tabs", label: @lesson.heading(locale), tabs:)
 
-  - if @lesson.usage.any?
-    = render("course/usage", notes: @lesson.usage)
-
-  - if @lesson.vocabulary.any?
-    section.space-y-3
-      .flex.flex-wrap.items-center.justify-between.gap-3
-        h2.text-sm.font-semibold.uppercase.tracking-wide.text-muted-foreground = t("course.vocabulary")
-        - if authenticated?
-          = button_to t("course.make_deck"), course_lesson_deck_path(@lesson), class: "rounded-lg border border-border px-3 py-1.5 text-xs font-medium hover:bg-muted"
-      = render("course/vocabulary", tiers: @lesson.tiers, entries: @entries)
-
-  - if @characters.any?
-    = render("course/characters", entries: @characters)
-
-  - if @grammar.any?
-    section.space-y-3
-      h2.text-sm.font-semibold.uppercase.tracking-wide.text-muted-foreground = t("course.grammar")
-      ul.space-y-2
-        - @grammar.each do |lesson, carrier|
-          li.min-w-0.rounded-xl.border.border-border.bg-card.px-4.py-3
-            = link_to grammar_lesson_path(lesson.slug), class: "flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 hover:underline" do
-              span.min-w-0.break-words.font-semibold = lesson.title(locale)
-              span.max-w-full.break-all.rounded-lg.bg-muted.px-2.py-0.5.text-xs.font-medium lang="zh-TW" = lesson.formula_for(locale)
-            - if carrier
-              .mt-2.space-y-0.5.border-l-2.border-border.pl-3
-                p.break-words.text-base lang="zh-TW" = persona_text(carrier.zh, Huayu::CoursePersona::MANDARIN)
-                - if (translation = carrier.translation(locale)).present?
-                  p.text-sm.leading-relaxed.text-muted-foreground = persona_text(translation, carrier.translated_in(locale))
-
-  - if (note = @lesson.culture_note)&.present_in?(locale)
-    section.space-y-3
-      h2.text-sm.font-semibold.uppercase.tracking-wide.text-muted-foreground = t("course.culture")
-      .rounded-xl.border.border-border.bg-card.px-4.py-3
-        h3.font-semibold = note.title(locale)
-        p.mt-1.text-sm.leading-relaxed = note.body(locale)
-
-  - if @lesson.exercises.any?
-    = render("course/exercises", exercises: @lesson.exercises, url: (course_lesson_done_path(@lesson) if authenticated?), course_guest: !authenticated?, explainer: @explainer)
-
-  nav.flex.justify-between.gap-3.text-sm
-    - if @previous
-      = link_to "← #{@previous.heading(locale)}", course_lesson_path(@previous), class: "min-w-0 break-words text-muted-foreground hover:text-foreground"
-    - else
-      span
-    - if @next
-      = link_to "#{@next.heading(locale)} →", course_lesson_path(@next), class: "min-w-0 break-words text-right text-muted-foreground hover:text-foreground"
+    - tabs.each_with_index do |(tab, title), at|
+      section.min-w-0.space-y-6[
+        role="tabpanel" id="lesson-#{tab}" aria-labelledby="lesson-tab-#{tab}" tabindex="-1"
+        data-tabs-target="panel" data-tab-name=tab ]
+        - unless tab == "exercises"
+          h2.text-lg.font-semibold class="group-data-[tabs-ready]:hidden" = title
+        - case tab
+        - when "text"
+          = render("course/tab_text", previous: @previous)
+        - when "words"
+          .space-y-4
+            - if authenticated?
+              - saved, total = reading_word_counts(course_rows(@lesson, @tokens, @labels), @known_ids)
+              .flex.flex-wrap.items-center.justify-between.gap-3
+                p.text-sm.tabular-nums.text-muted-foreground = t("reading.my_words_html", saved:, total:)
+                = button_to t("course.make_deck"), course_lesson_deck_path(@lesson), class: "rounded-lg border border-border px-3 py-1.5 text-xs font-medium hover:bg-muted"
+            = render("course/vocabulary", tiers: @lesson.tiers, entries: @entries)
+        - when "grammar"
+          .space-y-3
+            - @lesson.taught_grammar.each_with_index do |ref, index|
+              = render("course/grammar_point", ref:, index:, carrier: @lesson.carrier(ref.slug))
+        - when "characters"
+          = render("course/characters", entries: @characters)
+        - when "exercises"
+          = render("course/tab_exercises", title:, primary:)
+        - if (following = tabs[at + 1])
+          .hidden.justify-end class="group-data-[tabs-ready]:flex"
+            button[
+              type="button" class=primary data-tab-name=following.first data-action="tabs#jump" ]
+              = t("course.next_tab", tab: following.last)

@@ -3,7 +3,6 @@
 module Learn
   class Starter
     PREFIX = "starter:"
-    TRACK_STEPS = %w[zhuyin_theory zhuyin drill].freeze
     READS_ZHUYIN = %w[zhuyin].freeze
     STATES = %i[guest not_offered offered in_progress done skipped].freeze
     UNDERWAY = %i[offered in_progress].freeze
@@ -78,7 +77,6 @@ module Learn
           total: words.size
         )
         forget
-        finish_track if done?
       end
 
       lexemes
@@ -105,6 +103,7 @@ module Learn
       else
         CourseCompletion
           .owned_by(user)
+          .finished
           .where(slug: self.class.completion_slugs)
           .pluck(:slug)
           .to_set { |slug| slug.delete_prefix(PREFIX) }
@@ -130,10 +129,6 @@ module Learn
 
         processor.call(memory, rating: results[lexeme.id] ? "good" : "again")
       end
-    end
-
-    def finish_track
-      user.update!(prefs: user.prefs.merge("path_steps" => user.path_steps_done | TRACK_STEPS))
     end
   end
 end

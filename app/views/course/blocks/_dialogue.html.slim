@@ -1,0 +1,8 @@
+- block = local_assigns.fetch(:block)
+- ctx = local_assigns.fetch(:ctx)
+
+.course-dialogue.rounded-2xl.border.border-border.bg-card.p-4 class="sm:p-5"
+  .space-y-3 class=text_flow_class
+    - block.parts.each do |part|
+      - next if part.zh.blank?
+      = render("course/part", part:, ctx:)

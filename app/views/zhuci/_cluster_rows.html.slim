@@ -1,0 +1,25 @@
+- everyday, speech = guide.clusters.partition { |row| !row.speech }
+- [[everyday, "more_pairs", "more_pairs_hint"], [speech, "speech_making", "speech_making_hint"]].each do |rows, heading, hint|
+  - next if rows.empty?
+  .space-y-2.pt-2
+    h3.text-sm.font-semibold = t("zhuci.#{heading}")
+    p.text-xs.leading-relaxed.text-muted-foreground = t("zhuci.#{hint}")
+    ul.grid.gap-2 class="lg:grid-cols-2"
+      - rows.each do |row|
+        li.rounded-xl.border.border-border.bg-card.px-3.py-2
+          .flex.flex-wrap.items-baseline.gap-x-3.gap-y-1
+            span.text-xl.font-semibold lang="zh-TW" = row.text
+            - if guide.known?(row.entry)
+              - title = row.sense && guide.sense_title(row.entry, row.sense)
+              = link_to zhuci_entry_path(row.entry, anchor: (row.sense if title)), class: "inline-flex min-h-11 items-center text-xs text-muted-foreground hover:text-foreground md:min-h-6" do
+                span →
+                span.ml-1 lang="zh-TW" = row.entry
+                - if title
+                  span.ml-1 = "· #{title}"
+          p.text-sm.leading-relaxed = row.gloss
+          - if row.sentence
+            = link_to sentence_path(row.sentence.public_id), class: "-mx-2 mt-1 flex min-h-11 flex-wrap items-baseline gap-x-2 rounded-lg px-2 py-1.5 hover:bg-muted md:min-h-8" do
+              span.text-sm lang="zh-TW" = row.sentence.text
+              - meaning = row.sentence.meaning
+              - if meaning.present?
+                span.text-xs.text-muted-foreground = meaning

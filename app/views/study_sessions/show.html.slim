@@ -12,6 +12,20 @@
           class: class_names("inline-flex min-h-11 items-center rounded-full px-3 font-medium md:min-h-8",
             @mode == mode ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:bg-muted")
 
+  - if @level_notice
+    - link = "font-medium text-primary underline underline-offset-2"
+    - placement = link_to(t("study.level_up.placement"), placement_path, class: link)
+    p.mx-auto.max-w-md.rounded-2xl.border.border-border.bg-card.px-4.py-3.text-sm role="status"
+      - if @level_notice == :raised
+        = t("study.level_up.body_html",
+          level: level_label(current_user.level),
+          profile: link_to(t("study.level_up.profile"), profile_path(anchor: "level"), class: link),
+          placement:)
+      - else
+        = t("study.skip_hint.body_html",
+          skip: link_to(t("study.skip_hint.skip"), desk_path(anchor: "precourse"), class: link),
+          placement:)
+
   #study-progress
     = render "progress", done: @done, total: @total, remaining: @remaining
 

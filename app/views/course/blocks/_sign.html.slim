@@ -1,0 +1,10 @@
+- block = local_assigns.fetch(:block)
+- ctx = local_assigns.fetch(:ctx)
+- place = block.caption("place", I18n.locale)
+
+figure.course-sign class="course-sign-#{block.style || "door"}"
+  .course-sign-face
+    - block.parts.each do |part|
+      = render("course/part", part:, ctx:)
+  - if place.present?
+    figcaption.mt-1.text-xs.text-muted-foreground = place

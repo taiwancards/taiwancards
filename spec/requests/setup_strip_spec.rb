@@ -14,7 +14,7 @@ RSpec.describe "The setup strip" do
   it "tells an unconfigured account it is led as a beginner, on every ordinary page, with one link to the setup" do
     user = create(:user, :undecided)
 
-    %w[/en/dict /en/menu /en/path].each do |path|
+    %w[/en/dict /en/menu /en/course].each do |path|
       visit(path, user)
 
       expect(strip).to(be_present, path)

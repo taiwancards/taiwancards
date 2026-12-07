@@ -1,5 +1,7 @@
 - content_for(:title) { t("tones.title") }
 .py-6.space-y-8
+  = render("shared/section_tabs")
+
   div
     h1.text-2xl.font-bold.tracking-tight = t("tones.title")
     p.mt-1.max-w-3xl.text-sm.text-muted-foreground = t("tones.lede")

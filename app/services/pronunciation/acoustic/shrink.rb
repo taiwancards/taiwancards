@@ -70,7 +70,7 @@ module Pronunciation
       end
 
       def between(medians, noise)
-        spread = DTW::Statistics.median_absolute_deviation(medians) ** 2
+        spread = DTW::Statistics.robust_sigma(medians) ** 2
         [spread - (noise.sum / noise.length), MIN_TAU_SHARE * spread].max
       end
 

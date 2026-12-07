@@ -4,7 +4,7 @@ class Setting < ApplicationRecord
   DEFAULTS = {
     "desired_retention" => 0.9,
     "daily_new_limit" => 10,
-    "session_size" => 12,
+    "session_size" => 40,
     "learn_ahead_minutes" => 20,
     "pron_auto_delay_ms" => 1000,
     "pron_auto_silence_ms" => 900,

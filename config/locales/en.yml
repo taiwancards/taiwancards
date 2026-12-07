@@ -4,117 +4,148 @@ en:
     play: Play
     source_whole: MOE — whole-word recording
   privacy_google:
-    heading: Signing in with Google, and your data
-    body: Signing in with Google is how an account is created; there is no separate registration and no password.
-    signin: When you sign in with Google, TaiwanCards receives your email address and the name on your profile. These are used to create your account and attach your learning progress to it.
-    drive: If you separately press 'Back up to Google Drive', the app creates a single file on your Drive holding a backup of your learning progress, and can read and overwrite only that file.
-    limits: "Access is limited to the drive.file scope: the app can only reach files it created itself. TaiwanCards cannot see or open any other file on your Drive. No backup is made automatically — only when you press the button."
-    privacy: Privacy policy
-    terms: Terms of service
-    policy_before: Our use of information received from Google APIs follows the
-    policy_name: Google API Services User Data Policy
-    policy_after: and its Limited Use requirements. Google account data is never used for advertising, never sold, and never shared beyond what is described here.
+    heading: "Signing in with Google, and your data"
+    body: "An account is created by signing in with Google. The app never asks you for a password."
+    signin: "When you sign in with Google, TaiwanCards receives your email address, your name and your Google account ID, together with a short-lived access token that is stored encrypted. They are used only to create your account and to sign you in."
+    drive: "If you separately press 'Back up to Google Drive', Google asks for your permission again. The app then keeps an encrypted token that lets it save a new backup file of your learning progress to your Drive each time you press the button, and read those files when you restore from them."
+    limits: "Access is limited to the drive.file scope: the app can reach only files it created itself and cannot see anything else on your Drive. No backup is made automatically. The tokens are deleted together with your account, and you can withdraw the app's access at any time on the permissions page of your Google account."
+    privacy: "Privacy policy"
+    terms: "Terms of service"
+    policy_name: "Google API Services User Data Policy"
+    policy_html: "TaiwanCards' use of information received from Google APIs will adhere to the %{policy}, including the Limited Use requirements. Google account data is never used for advertising, never sold, and never shared beyond what is described here."
   privacy:
-    title: Privacy Policy
-    effective: "Effective date: 2026-11-24"
-    purpose:
-      heading: What this app does
-      body: TaiwanCards is a free, ad-free web app for learning Taiwanese Mandarin. It provides flashcards with spaced repetition, dictionary lookups, pronunciation practice and vocabulary lists. It is run by one independent developer, not by a company.
+    title: "Privacy Policy"
+    effective: "Effective date: 2026-12-08"
+    who:
+      heading: "Who is responsible"
+      body: "TaiwanCards is a free study aid for Taiwanese Mandarin. It is run by one person, not a company: Den Patin 丁丹旭, Taipei, Taiwan. The address for questions and requests is under Contact at the end of this page."
     stored:
-      heading: What we store
+      heading: "What is stored, and why"
       items:
-        - Your email address, display name and interface language.
-        - "No password: the account is created through Google, and the app never asks you for one."
-        - "Your study data: decks, cards, review history, progress and practice settings."
-        - Pronunciation attempts and the measurements derived from them.
-        - Server logs of requests, kept for reliability and abuse prevention.
-        - "Aggregate page-view counts per day: the page, the referring site, the device type, the country and the interface language. They are counted by the app itself, without a cookie, without an IP address and without any link to an account."
+        - "Account. Your email address, your name and your Google account ID, received from Google when you sign in; your interface language and settings; your time zone, sent by your browser; the country your connection comes from, as our network provider reports it. This is what an account consists of."
+        - "Study. Your decks and the texts you paste in; every review with its date and timing; the days you studied; your answers and results in the course, the graded texts, the exam papers and the level test; your study plan. This is what schedules your reviews and shows your progress."
+        - "Voice. When you use the pronunciation check, your recording is sent to our own server, measured there and discarded. What stays is the scores and a voice profile, that is your pitch range and vowel measurements, so that later attempts are judged against your own voice. The app measures them itself: no outside speech service is involved. They are used only to score pronunciation, never to identify you. On the few test accounts that the author sets up to check the scoring, recordings are kept for the author to listen to; they are removed when the progress is reset or the account is deleted."
+        - "Activity. Which pages a signed-in account opened, kept for 30 days; and, for as long as the account exists, the date of your last visit, the number of visits and the page you signed up from. This shows the author which parts of the app are used."
+        - "Server logs. Our hosting and network providers log every request with its IP address and the address requested, search words included, for reliability and against abuse."
+        - "Visit counts. Daily totals by page, referring site, device type, country, interface language and whether the visitor was signed in. The app counts them itself, without a cookie and without an IP address, and they are not linked to an account."
+        - "Without an account. A level test you take as a guest is kept for one day. Everything else a guest does stays in the browser."
     never:
-      heading: What we do not do
+      heading: "What we do not do"
       items:
-        - We do not sell or rent personal data.
-        - We do not show advertising and we do not run advertising trackers.
-        - We do not use third-party analytics.
-        - We do not profile you for anything other than showing you your own progress.
+        - "We do not sell or rent personal data, and we do not pass it to anyone for advertising."
+        - "We show no advertising and run no advertising trackers and no third-party analytics."
+        - "No decision about you is made automatically, apart from scheduling your reviews and your reminders."
     cookies:
-      heading: Cookies
-      body: "Two cookies are used, both strictly necessary: a signed session cookie that keeps you signed in, and a cookie remembering your interface language. There are no advertising or tracking cookies."
+      heading: "Cookies and browser storage"
+      items:
+        - "Cookies, all set by the app itself and all needed for it to work: one keeps you signed in (user_id) and one tells our network provider not to show a signed-in person a stored guest page (edge_pass), both for one year from your last visit or until you sign out; a session cookie lasts until you close the browser; three remember your interface language and display choices for one year (locale, readings, dict_detail)."
+        - "Browser storage: a guest's course answers and exam results, the name you give in the course, the audio speed and similar settings, and pages saved for offline use stay on your device. Exam results waiting there are saved to your account when you sign in."
+        - "There are no advertising or tracking cookies. Cloudflare may add a short-lived security cookie of its own, such as __cf_bm, to tell people from bots."
     emails:
-      heading: Email
+      heading: "Email"
       items:
-        - A short note about what is new in the app is sent to your account's email address, once or twice a month at most. There is no advertising and nothing from third parties.
-        - "Reminders about due cards: at most one a day, only when cards are waiting, at the hour you usually study. They are on by default and can be turned off with one click or in your profile, separately from the newsletter."
-        - Every email has a one-click unsubscribe link, and you can also turn the emails off in your profile. Unsubscribing changes nothing else about your account.
-        - "We record when each email was sent to you, when you first followed one of its links back into the app and how many times you did, and when you unsubscribed. If an email cannot be delivered, the mail server's error message is kept. Opens are not tracked: emails contain no tracking pixels, and their images are attached to the email itself."
-        - Emails are handed to Resend, an email delivery service, which receives your address and the message only in order to deliver it.
+        - "Service letters: one welcome letter after you sign up, and reminders to study, at most one a day, at the hour you chose or the hour you usually study. They are on by default and can be turned off in your profile."
+        - "Newsletter: an occasional note about what is new in the app. Some issues go only to people at a certain level or with a certain goal. It is on by default, and you can turn it off in your profile at any time. There is no advertising and nothing from third parties."
+        - "The unsubscribe link in any letter stops all our letters at once. Unsubscribing changes nothing else about your account."
+        - "A link in a letter that opens the app signs you in on that device: once, and within 30 days. Do not forward such letters."
+        - "We record when each letter was sent to you, when you first followed one of its links and how many times you did, and when you unsubscribed. If a letter cannot be delivered, the mail server's error message is kept. Opens are not tracked: the letters contain no tracking pixels."
     donation:
-      heading: Donation button
-      body: The "Support the site" page carries a plain link to Buy Me a Coffee, an outside service. Nothing is loaded from them until you follow the link, no account data is sent, and donating is never required.
+      heading: "Donation button"
+      body: 'The "Support the site" page carries a plain link to Buy Me a Coffee, an outside service. Nothing is loaded from them until you follow the link, no account data is sent, and donating is never required.'
     where:
-      heading: Where data is held
-      body: The application and its database run on Render in Singapore. Traffic passes through Cloudflare, audio files are served from Cloudflare R2, and newsletters are sent through Resend, a US company, from its servers in Japan. These providers process data only in order to host the service and deliver its mail. If you use the Google Drive backup, that copy sits in your own Google account.
+      heading: "Who receives data, and where"
+      items:
+        - "Render (United States): runs the application and its database from its Singapore region; under its terms, data may also be handled in the United States."
+        - "Cloudflare (United States): carries all traffic to the site through its worldwide network and serves the audio, fonts and offline packs."
+        - "Google (United States): sign-in, and the Drive backup if you turn it on."
+        - "Resend (United States): delivers our letters; it receives your address and the letter and keeps them for 30 days."
+        - "Anthropic (United States): reads the text in the photos you scan. It deletes them within 30 days, unless its systems flag a breach of its usage rules, and does not train its models on them."
+        - "LRCLIB: when you search for song lyrics, the search words go to this lyrics database, without any account data."
+        - "Render, Cloudflare, Resend and Anthropic work on our instructions, only for the purposes named here, under data processing terms that include the standard contractual clauses of the European Union. Your data is therefore processed in Singapore and the United States and may pass through other countries on the way. The author works from Taiwan."
+        - "The author can see account data while maintaining the service: your address, your activity, your study history and the texts read from your scans. Nobody else has access."
     retention:
-      heading: Retention and deletion
-      body: "Your data is kept while your account exists. You can delete the account and everything in it yourself at any time under Profile → Backups → Delete account, or write to the address below and it will be deleted for you; server logs age out on their own. When an account is deleted, the record of its emails described above stays for statistics but loses everything that leads back to you: the address and the link to the account are removed, an undelivered email keeps only the type of error without the mail server's message, and a reminder schedule keeps its days and hour but not the time zone. What is left is the date, which email it was and how many cards it offered, what happened to it (sent, not delivered, link followed, unsubscribed and the like) and which page a followed link opened. Deleting your account here does not touch a backup file you created on your own Google Drive — that file is yours to delete."
+      heading: "How long it is kept"
+      items:
+        - "Account and study data: until you delete the account."
+        - "Page-by-page activity: 30 days. A guest's level test: one day. The network fingerprint of a scan: about 24 hours. Counters that limit request rates by IP address: up to 14 days."
+        - "The record of letters: kept without a time limit, for statistics. When an account is deleted, the record loses the address, the link to the account, the mail server's message and the time zone."
+        - "Server logs at our host: up to 30 days. Database backups: up to 7 days, so deleted data can remain in a backup for that long."
+        - "A backup file on your own Google Drive is yours to delete."
     choices:
-      heading: Your choices
+      heading: "Your rights and how to use them"
       items:
-        - Read the dictionary, the grammar, the reference sections and everything about Taiwan without an account at all.
-        - Revoke the app's Google access at any time from your Google account permissions page.
-        - Ask for a copy of your data, a correction, or full deletion.
+        - "Use it without an account: the dictionary, the grammar, the reference sections, the course, the graded reading, the exam papers and the level test are open. Giving us your data is your choice, but without an account your progress cannot be saved."
+        - "Get a copy: Profile → Backups gives you a file with your profile, settings, voice profile, study history, decks, texts and plans. Scan texts, course and exam answers, the activity record and the record of letters are not in that file: ask for them by email."
+        - "Correct: your name and settings in the profile, anything else on request."
+        - "Delete: Profile → Backups → Delete account removes the account and everything in it at once. Or write to us and it will be done for you."
+        - "Stop the letters: in your profile or by the unsubscribe link."
+        - "Anything else, such as asking what we hold, objecting to a use or having it restricted: write to the address below. We answer within 10 working days."
+    security:
+      heading: "Security"
+      body: "Connections to the site are encrypted, Google tokens are stored encrypted, and only the author has access to the servers. If your data is ever exposed, we will tell you by email without delay."
     children:
-      heading: Children
-      body: The app is not directed at children under 13, and accounts are not knowingly created for them.
+      heading: "Children"
+      body: "TaiwanCards is not directed at children under 13, and accounts are not knowingly created for them. If you are under 18, use it with the permission of a parent or guardian. A parent or guardian can write to us to see or delete a child's data."
+    regional:
+      heading: "Notes for particular regions"
+      items:
+        - "European Union, EEA and United Kingdom. Legal bases under Article 6 GDPR: providing the service you asked for, which covers the account, study data, the voice check, photo scans and service letters (6(1)(b)); your consent for the Google Drive backup (6(1)(a)), which you can withdraw at any time; our legitimate interest in a service that works, stays safe and improves, which covers logs, the activity record, visit counts, the record of letters, the dictionary work on scan texts and the newsletter about the service (6(1)(f))."
+        - "You have the right to object at any time to processing that rests on legitimate interest: write to the address below."
+        - "Transfers outside Europe go to the providers named above, in Singapore and the United States, under the standard contractual clauses of the European Union, with the United Kingdom addendum, in their data processing terms. Neither Singapore nor Taiwan has an adequacy decision. You can ask us for a copy of the clauses."
+        - "Complaints. You can write to us first; we confirm a complaint within 30 days. You may also complain at any time to the data protection authority of your country: in the United Kingdom, the Information Commissioner's Office."
+        - "California. We do not sell or share personal information. No other party collects information about your activity across sites through TaiwanCards. The site does not respond to Do Not Track signals, because it does not track."
+        - "Australia and New Zealand. The name and address of the person who holds your data are under Contact. You can see and correct your data as described above. You may complain to the Office of the Australian Information Commissioner or to the Privacy Commissioner of New Zealand."
+        - "South Korea. The person in charge of personal information is the operator named above. The providers listed above process data abroad on our behalf, in Singapore and the United States, because the service cannot run without them; if you do not want that, you can use the open parts of the site without an account, or delete your account. A deleted account is erased from the database at once and from backups within 7 days."
     changes:
-      heading: Changes
-      body: If this policy changes, the effective date above changes with it.
+      heading: "Changes"
+      body: "If this policy changes, the effective date above changes with it. A change that matters is announced in the app or by email before it takes effect."
     contact:
-      heading: Contact
-      body: "Questions, data requests and deletion requests:"
+      heading: "Contact"
+      body: "Questions, requests about your data and deletion requests:"
     related:
-      heading: Related links
+      heading: "Related links"
   terms:
-    title: Terms of Service
-    effective: "Effective date: 2025-03-01"
+    title: "Terms of Service"
+    effective: "Effective date: 2026-12-08"
     service:
-      heading: The service
-      body: TaiwanCards is a web application for learning Taiwanese Mandarin, run by one independent developer. It is free to use, carries no advertising, and is offered as-is. Features may change or be removed.
+      heading: "The service"
+      body: "TaiwanCards is a study aid for Taiwanese Mandarin, run by one person: Den Patin 丁丹旭, Taipei, Taiwan. It is free, carries no advertising and sells nothing. Most of it works without an account. It is a study aid, not an authority on the language: the data may contain errors, features may change as the app develops, and uninterrupted operation is not promised."
     account:
-      heading: Your account
+      heading: "Your account"
       items:
-        - Give accurate account details and keep your credentials to yourself.
-        - One person per account. You are responsible for what happens under yours.
-        - You can delete your account at any time by asking at the address below.
+        - "An account is created by signing in with Google. One person per account."
+        - "A link in one of our letters can sign you in, so do not forward such letters, and do not let anyone else use your account."
+        - "You must be at least 13 years old. If you are under 18, you need the permission of a parent or guardian."
+        - "You can delete your account at any time: Profile → Backups → Delete account."
     use:
-      heading: Acceptable use
+      heading: "Acceptable use"
       items:
-        - Do not attempt to reach data, systems or other people's accounts you have no right to.
-        - Do not scrape the site in bulk, or place automated load on it beyond ordinary study.
-        - Do not upload unlawful or malicious content.
-        - Respect the licenses of the dictionaries, corpora and fonts listed on the licenses page.
+        - "Do not attempt to reach data, systems or other people's accounts you have no right to."
+        - "Do not scrape the site in bulk, or place automated load on it beyond ordinary study."
+        - "Do not upload unlawful or malicious content, or documents with other people's personal data."
     yours:
-      heading: What you make
-      body: Decks, notes and progress you create stay yours. You grant only the permission needed to store and display them back to you. You can export your progress at any time, including to your own Google Drive.
+      heading: "What you make"
+      body: "Decks, texts and progress you create stay yours. You allow us to store and process them in order to run the service for you. Three things go further. A deck you share by link can be seen by anyone who has the link. The text read from a photo you scan is also used by the author to find words the dictionary lacks. And the photo itself is read by an outside provider, as the privacy policy describes. Upload only what you have the right to use. To report a shared deck that breaks the law or these terms, write to the address below."
     ours:
-      heading: What we use
-      body: The application code and original text belong to their author. Dictionaries, corpora, audio and fonts come from third parties and are used under their own licenses, each named on the licenses page. Nothing in these terms grants you rights to that third-party material beyond those licenses.
-    availability:
-      heading: Availability
-      body: The service is provided on an "as is" and "as available" basis, without any warranty of uninterrupted operation, and without a guarantee that the linguistic data is free of error. It is a study aid, not an authority on the language.
+      heading: "What we use"
+      body: "The application's code is open under the Apache 2.0 license. Dictionaries, corpora, audio and fonts come from third parties and are used under their own licenses, each named on the licenses page. Song lyrics found through the lyrics search belong to their authors."
     suspension:
-      heading: Suspension
-      body: Accounts that break these terms, or that put the service at risk, may be suspended or removed.
+      heading: "Suspension"
+      body: "An account that breaks these terms or puts the service at risk may be suspended or removed. Where possible, you will be told why."
     liability:
-      heading: Liability
-      body: To the maximum extent permitted by law, the developer is not liable for indirect, incidental or consequential damages arising from use of the service.
+      heading: "Liability"
+      body: "The service is free and comes without warranty. To the extent the law allows, the author is not liable for indirect or consequential loss arising from its use. Nothing in these terms limits liability for intent or gross negligence, or for death or personal injury caused by negligence, or takes away a right that the consumer law of your country gives you and that cannot be waived."
+    law:
+      heading: "Governing law"
+      body: "These terms are governed by the law of Taiwan (Republic of China). Disputes may be brought before the court in Taiwan at the place where the author lives. If you are a consumer, you may also bring them wherever the law of your country allows."
     changes:
-      heading: Changes
-      body: These terms may be updated. The effective date above changes when they do, and continued use after that date means you accept the revised terms.
+      heading: "Changes"
+      body: "These terms may be updated. A change that matters is announced in the app or by email at least 30 days before it applies. If you do not agree with it, you can delete your account."
     contact:
-      heading: Contact
+      heading: "Contact"
       body: "Questions about these terms:"
     related:
-      heading: Related links
+      heading: "Related links"
   glossary_labels:
     fsrs: FSRS-6
     tocfl: TOCFL
@@ -130,7 +161,7 @@ en:
     tbcl: "The Taiwan Benchmarks for the Chinese Language: Taiwan's national seven-level standard for teaching Mandarin as a second language."
     zhuyin: Taiwan's phonetic alphabet, ㄅㄆㄇㄈ. Children learn it instead of pinyin, and it is how people type.
     pinyin: Writing Mandarin syllables in Latin letters. Primary in China, a secondary aid in Taiwan.
-    putonghua: The standard variety of Mandarin in China.
+    putonghua: The standard of Mandarin adopted in the People's Republic of China.
     hokkien: Taiwanese Hokkien, a Southern Min language spoken by a large share of Taiwan's population. It is a separate language, not a dialect of Mandarin.
     hanzi: The full character forms kept in Taiwan, Hong Kong and Macau, as opposed to the simplified set used in China.
   locales:
@@ -308,7 +339,6 @@ en:
       desk: "Today"
       desks: "Decks"
       course: "Course"
-      path: "Start"
       reader: "Read"
       graded: "Graded"
       placement: "Test"
@@ -326,6 +356,7 @@ en:
       liangci: "量詞"
       tbcl: "TBCL"
       tocfl: "TOCFL"
+      tocfl-exam: "About TOCFL"
       practice-zhuyin: "Phonetics"
       syllables: "Syllables"
       tones: "Tones"
@@ -361,6 +392,14 @@ en:
     dictation: Dictation
     group_taiwan: Taiwan
     group_sounds: Sounds
+    group_characters: Writing
+    group_tocfl: TOCFL
+    section_tab:
+      theory: Theory
+      by_ear: By ear
+      practice: Practice
+      lessons: Lessons
+      trainer: Trainer
     progress: Progress
     settings: Settings
     language: Language
@@ -368,10 +407,6 @@ en:
       The language of the interface and of everything in it. It switches more than buttons and menus: word
       meanings, notes, grammar explanations and breakdowns are all written in every language and move with
       it.
-    hanzi_font_toggle: Character face
-    hanzi_font_hint: >-
-      Character face. On: kaishu, the calligraphic face that shows strokes the way a hand writes them. Off:
-      a plain sans. On by default.
     readings_toggle: Zhuyin and pinyin
     audio_rate_toggle: Audio speed
     audio_rate_hint: >-
@@ -384,8 +419,8 @@ en:
       synonyms and antonyms, stroke practice, a handful of sentences. Starts at 簡 until you are past TOCFL
       Novice, then at 詳; after that it stays wherever you put it.
     script_setup_hint: >-
-      How the language is shown: face, pinyin, audio speed, China's word, how much a dictionary page shows — and the
-      language you read the site in.
+      How the language is shown: zhuyin and pinyin, how much a dictionary page shows — and the language you read
+      the site in.
     readings_hint: >-
       Readings above the characters, in three steps: zhuyin alone, zhuyin with pinyin, and nothing at all.
       Pinyin never comes without zhuyin — Taiwan reads by zhuyin. Zhuyin alone by default, and whatever you
@@ -403,7 +438,6 @@ en:
     placement: Level test
     numbers: Numbers
     triage: Quick sweep
-    roadmap: Where to start
     plan: Exam plan
     hanzi: How a character is built
     characters: Characters
@@ -436,28 +470,17 @@ en:
     group_learn: My study
     group_learn_guest: Course and tests
     group_dictionary: Dictionary
-    group_practice: Practice
     group_basics: Basics
     pinyin: Pinyin
-    phonetics: Zhuyin and pinyin
     syllables: Syllable chart
     tones: Tones
     zhuyin_trainer: Zhuyin by ear
     zhuyin: Zhuyin (bopomofo)
     tones_sounds: Tones & sounds
     practice_progress: My progress in sounds
-    group_language: About the language
     group_settings: Settings
-    group_lede:
-      learn: Your daily queue, your decks, the reader, the placement test and the exam plan.
-      dictionary: Characters, words, corpus sentences, idioms, measure words and the level lists.
-      language: Zhuyin and its sounds, tones, how characters are built, numbers, grammar, Taiwan readings.
-      practice: Sound and tone drills, pronunciation, handwriting, typing, Cangjie and mock exams.
-      taiwan: Everyday vocabulary, the phrases people say, the Taipei metro and the calendar.
-      settings: Your profile, statistics, display preferences and the help pages.
     item_lede:
-      course: 'One story from "hello" to A2: dialogues, how people really say it, words, grammar, exercises.'
-      path: "Your roadmap: what to work through in order, and which step you are on."
+      course: 'One story from "hello" to B1: dialogues, how people really say it, words, grammar, exercises.'
       desk: "The day's screen — how much is due, how much is new, and one button to the right place."
       desks: "Your own decks from a text, a file, a song or a lesson, with groups and share links."
       reader: "Paste any text and it is split into words, with zhuyin over what you do not know."
@@ -477,6 +500,7 @@ en:
       liangci: "Measure words: what they go with, live examples, and a game to make them stick."
       tbcl: "TBCL word lists across seven bands, with your progress highlighted."
       tocfl: "TOCFL word lists by level, with your progress highlighted."
+      tocfl-exam: "How the TOCFL runs on test day, how it is scored, and what each level opens up."
       practice-zhuyin: "What a syllable is made of — initials, finals, tones, and the usual confusions."
       syllables: "The full Mandarin syllable chart: which combinations actually exist."
       tones: "Four tones and the neutral one, what Taiwan does differently, and the sandhi rules."
@@ -607,9 +631,33 @@ en:
       hint_patterns: "Patterns:"
       show_sample: Show the sample
   course:
+    continue: Continue
+    tasks_left:
+      one: "1 task left"
+      other: "%{count} tasks left"
+    next_tab: "Next: %{tab} →"
+    lesson_done: "Lesson done · %{score} of %{total}"
+    mistakes: "Once more: your mistakes"
+    next_lesson: Next lesson
+    next_open: Open the lesson
+    previously: In the previous lesson
+    grammar_in_lesson: In this lesson
+    grammar_full: "Full grammar lesson →"
+    drills: Practice
+    checks:
+      title: True or false?
+      "true": "True"
+      "false": "False"
+    retelling:
+      title: Retell the lesson
+      hint: Tap a gap, then a word from the list.
+      bank: Words for the gaps
+      gap: "Gap %{number}"
+      retry: "✗ Not all right: the wrong words went back to the list"
+      late: Done, but not at the first try
     why_grammar: Grammar
     title: Course
-    lede: "A lesson-by-lesson story of your first months in Taiwan, from the first hello to TOCFL A2. Every lesson has a dialogue from everyday life, a note on how people really say it, the words and grammar behind it, and drills that grade themselves."
+    lede: "A lesson-by-lesson story of your first three years in Taiwan, from the first hello to TOCFL B1. Every lesson has a dialogue from everyday life, a note on how people really say it, the words and grammar behind it, and drills that grade themselves."
     empty: The course has not been loaded yet.
     resume: Continue where you left off
     lesson_number: "Lesson %{number}"
@@ -617,7 +665,7 @@ en:
     dialogue: Dialogue
     passage: Text
     vocabulary: Words
-    characters: New characters
+    characters: Characters
     characters_hint: First met in this lesson, and how each one is put together.
     in_word_html: "in %{word}"
     sound_family: "Same sound part:"
@@ -629,6 +677,7 @@ en:
     deck_prefix: "Course %{number}"
     save_progress: Save progress
     save_hint: The score is stored once you have worked through the tasks.
+    lesson_save_hint: The lesson counts by itself once every task is answered.
     you_will_say: After this lesson you can say
     sign_in: Sign in
     sign_in_hint_html: "%{link} to keep your score and turn the words of the lesson into cards."
@@ -666,6 +715,17 @@ en:
     exam_tasks: Test
     exam_disclaimer: "This is a check on the course material, not a TOCFL paper. To practice in the real exam format, sit an official paper in"
     exam_disclaimer_link: "the TOCFL exam hall"
+    more: "More about this"
+    glosses: "Words to know"
+    ticked: "ticked"
+    blocks:
+      message: "Messages"
+    sources:
+      news: "News"
+      phone_alert: "Phone alert"
+      weather: "Weather report"
+      public_address: "Announcement"
+      invigilator: "In the exam room"
     registers:
       spoken: spoken only
       written: written only
@@ -706,6 +766,8 @@ en:
       fallback:
         name: "Xiaohua"
     tiers:
+      list_hint: "Words of the official TOCFL list for this level."
+      life_hint: "Not on the list, but needed for life in Taiwan."
       list: "Words of the level"
       life: "For life in Taiwan"
       later: "For later"
@@ -713,7 +775,7 @@ en:
 
   exams:
     title: "TOCFL exam hall"
-    lede: "The official TOCFL mock papers, complete and unchanged: the same questions, recordings, time limits and score tables the TOCFL committee publishes. Practice at your own pace, or sit a paper in exam mode. Everything runs on your device and is marked against the official key. In Taiwan the test is now also given in a computer-adaptive form, which picks fewer questions to match your answers and does not let you go back."
+    lede: "The official TOCFL mock papers in full: the same questions, the original recordings, the same time limits and score tables the TOCFL committee publishes. Practice at your own pace, or sit a paper in exam mode. Everything runs on your device and is marked against the official key. In Taiwan the test is now also given in a computer-adaptive form, which picks fewer questions to match your answers and does not let you go back."
     credit: "The papers are official TOCFL mock tests © 國家華語測驗推動工作委員會 (Steering Committee for the Test of Proficiency – Huayu), offered here free for study."
     empty: "No paper is ready yet. They are being prepared one by one."
     band: "Band %{band}"
@@ -824,18 +886,11 @@ en:
     confirm: Are you sure?
     someone: Someone
   desk:
-    next_step:
-      zhuyin: "Right now: get the hang of the zhuyin sounds"
-      drill: "Right now: practice recognizing the sounds"
-      typing: "Right now: typing in zhuyin"
-      study: "Right now: today's cards"
+    start_hint: "Right now: today's cards"
     on_desk: On deck
     due: Due
     unseen: New
     start: Learn
-    start_count:
-      one: Learn (1 card)
-      other: Learn (%{count} cards)
     road:
       to_next:
         one: 1 word to finish %{level}
@@ -853,8 +908,8 @@ en:
         one: "%{count} day to the exam"
         other: "%{count} days to the exam"
       quota:
-        one: "New material: %{count} card a day"
-        other: "New material: %{count} cards a day"
+        one: "New material: up to %{count} word a day"
+        other: "New material: up to %{count} words a day"
       no_plan_title: No exam date yet
       no_plan_body: Name the level and the date, and we'll work out how much new material a day gets you there in time.
       set_plan: Set level and date
@@ -893,8 +948,6 @@ en:
       add_photo: Photo of a page
       add_triage: Mark what I already know
     guided:
-      path_label: "Your path · %{done} of %{total} done"
-      path_all: The whole path
       lesson_label: "Course · %{stage}"
       lesson_title: "Lesson %{number}. %{title}"
       stage_progress: "This stage: %{done} of %{total} lessons"
@@ -910,7 +963,7 @@ en:
       level_title: Your level
       graded: Graded reading
       beyond_course_title: "Past the course level"
-      beyond_course_body: "The course runs to A2 and your level is higher, so the day starts with graded reading and cards. The lessons stay open if you want the dialogues and the notes on how people really talk."
+      beyond_course_body: "The course runs to B1 and your level is higher, so the day starts with graded reading and cards. The lessons stay open if you want the dialogues and the notes on how people really talk."
   discovery:
     title: Also for you
     kinds:
@@ -931,15 +984,9 @@ en:
       title: Say a few words aloud
       body: A minute at the microphone shows how your tones land.
   next_step:
-    zhuyin:
-      title: Learn the zhuyin sounds
-      body: Start with the sounds; everything after them goes faster.
-    drill:
-      title: Train zhuyin by ear
-      body: Lock in the symbols by ear while they are fresh.
-    typing:
-      title: Type in zhuyin
-      body: Typing in zhuyin turns the symbols into muscle memory.
+    starter:
+      title: "First steps: sounds and zhuyin"
+      body: "Short lessons on the sounds and zhuyin; the words from them become your first cards."
     review:
       title: Review due cards
       body: You are about to forget these cards; a few minutes now saves relearning later.
@@ -1056,6 +1103,12 @@ en:
       zone: "In your time zone: %{zone}."
       no_days: No day is selected, so there will be no reminders.
     mail:
+      lesson:
+        lead:
+          one: "You stopped at lesson %{number} “%{title}” — 1 task left"
+          other: "You stopped at lesson %{number} “%{title}” — %{count} tasks left"
+        lead_bare: "You stopped at lesson %{number} “%{title}”"
+        button: Continue the lesson
       why: You're getting this because reminders are on in your TaiwanCards profile. You can choose your own days and time, and we'll write only then.
       "off": Unsubscribe from all emails
       schedule: Choose days and time
@@ -1501,7 +1554,8 @@ en:
     updated: Settings saved.
     desired_retention: Desired retention
     desired_retention_hint: Probability of recall FSRS aims for at review time. Higher = more frequent reviews. Default 0.9.
-    daily_new_limit: New cards per day
+    daily_new_limit: New words per day
+    daily_new_limit_hint: "The most words, characters or grammar points you meet for the first time in a day — a ceiling, not a target. Each one later opens more cards of its own, such as reading and listening. 0 means nothing new."
     session_size: Cards per sitting
     session_size_hint: How many cards one sitting serves. Once you finish them the session says so and lets you keep going.
     learn_ahead_minutes: Learn-ahead window (minutes)
@@ -1712,10 +1766,10 @@ en:
     collocates: Frequent neighbors
   zhuci:
     title: Mood particles 語氣詞
-    all: All
     back: Mood particles
     not_found: We have no article on this particle.
-    order_hint: "%{count} particles, most common first. The count is how often each one closes a clause in our Taiwanese corpora."
+    order_hint: "%{count} particles in four groups — the core, Taiwan's everyday particles, tails and set phrases, and pairs — followed by the spellings you will meet in chat."
+    groups: Groups
     corpus_count: "%{count} in the corpora"
     from_grammar: The mood it carries
     as_particle: As a mood particle
@@ -1724,15 +1778,37 @@ en:
     as_grammar: Grammar point
     variants: Other spellings
     examples: In real sentences
-    also_title: Where the rest lives
-    also_grammar_html: 嗎, 了 and 的 also close sentences, but they are grammar rather than mood — a question marker, a change of state, a focus frame. They have their own lessons in the grammar section.
-    also_elsewhere: 唄 and 嘞 are real particles, but of Beijing and Cantonese speech. You will read them in subtitles and hear them from speakers from China; hardly anyone in Taiwan says them, so they have no cards here. 咯 is the particle Taiwan writes 囉, which has its own card, and 咩 does turn up in casual Taiwanese speech (真的咩？), though far less often than the particles on this page.
+    uses: "Uses"
+    uses_count:
+      one: "%{count} use"
+      other: "%{count} uses"
+    pointer: Grammar, not mood
+    in_chat: in chat
+    more_pairs: More pairs
+    more_pairs_hint: "Each part keeps its own meaning, so these need no card of their own: the link leads to the use they belong to."
+    speech_making: Pairs for speeches and debates
+    speech_making_hint: Heard when someone explains or argues a point — in debates, meetings and family arguments. Rare in everyday writing; recognise them, but don't model your speech on them.
+    chat_columns:
+      particle: Particle
+      zhuyin: Zhuyin letter
+      characters: Borrowed character
+      latin: Latin
+    write_yes: Fine to write
+    write_no: Read it, don't write it
+    behave_title: How particles combine and behave
+    sections:
+      stacking: How particles stack
+      lengthening: "The drawn-out particle: ～ and …"
+      doubling: Doubling
+      sentence_initial: At the start of a sentence
+      question_tags: Question tags
+      not_particles: Not particles, but they end sentences
     families:
-      core: Everyday core
-      mood: Mood and warmth
-      taiwan: Taiwanese
-      limiting: '"That''s all"'
+      core: Core particles
+      taiwan: Taiwan's everyday
+      tails: Tails and set phrases
       cluster: Clusters
+      chat: Chat spellings
   liangci:
     title: Measure words 量詞
     subtitle: Taiwanese Mandarin classifiers — what each one counts, which nouns it goes with, and how it looks in real sentences.
@@ -1798,7 +1874,6 @@ en:
     export_full: Download all my data
     mobile_tabs: Bottom bar on your phone
     google_backup_hint: Connect your Google account to sign in with one tap. Drive backup is a separate step you can take later on the backup tab.
-    font_recommendation: "Character face and pinyin now live in the top bar: the 臺 button switches between the kaishu brush face and a plain sans one, and the ㄅa button shows or hides pinyin. Both are remembered in this browser. Kaishu is the default and worth keeping — it shows a character the way it is written by hand, which is what Taiwan teaches in school."
     security: Access
     save_failed: Not saved
     saved: Saved
@@ -1859,6 +1934,7 @@ en:
     email_locked: Email can't be changed.
     continue_google: Continue with Google
     google_only_note: Your account is created on first sign-in. There is no separate signup and no password.
+    terms_note_html: By signing in you accept the %{terms}. The %{privacy} explains what is stored and why.
     google: Google account
     link_google: Connect Google
     google_connected: Connected as %{email}.
@@ -2202,7 +2278,7 @@ en:
       reference: Beijing
       aria: "%{tone}: pitch contour"
       taipei_note: "How the tones sound in Taiwan — this is the one to learn."
-      reference_note: The norm in China, for comparison. The figures are the conventional prescriptive notation.
+      reference_note: The Putonghua norm, for comparison. The figures are the conventional prescriptive notation.
       beijing: Beijing
       beijing_note: "The Beijing standard, for comparison only."
       scale: "Five pitch steps, from low to high. Read each line left to right: where the voice starts and where it goes. Real speech moves a little around these lines."
@@ -2363,7 +2439,6 @@ en:
     output_placeholder: Type Cangjie codes here…
     code: Code
     hint: Type letters to build a code, then Space (or a number) to pick a character. Backspace edits the code, Esc clears it.
-    open_lessons: The Cangjie textbook, key by key
   cangjie_lessons:
     title: Cangjie
     map: The layout
@@ -2371,7 +2446,6 @@ en:
       Twenty-four letters in four families: nature, strokes, the body, shapes. Press a key to open
       its lesson.
     empty: The Cangjie textbook isn't built yet.
-    open_trainer: Open the keyboard trainer
     trainer_cta: Practice on the Cangjie keyboard
     bank: Characters in this lesson
     index_title: Every character on this key
@@ -2494,6 +2568,7 @@ en:
     record: Record
     alpha: "Alpha: pronunciation grading is under active development — scores can be odd at times."
     record_hint: You start the recording; it stops on its own.
+    keeping: "This is a test account: your recordings are kept so the author can listen to them and check the scoring. They are removed when you reset your progress or delete the account."
     listening: Listening…
     stop: Stop
     recording: Recording — speak. It stops on its own.
@@ -2947,7 +3022,7 @@ en:
     create: Set a plan
     edit: Change plan
     by_date: by %{date}
-    per_day_html: About <strong>%{count} new items a day</strong> — roughly <strong>%{minutes} min/day</strong> including reviews.
+    per_day_html: Up to <strong>%{count} new items a day</strong>.
     today_title: Today's deck
     today_counts: "%{due} due for review · %{fresh} new"
     today_button: Study today's deck
@@ -3044,9 +3119,20 @@ en:
       attempts: "attempts: %{count}"
       mic_denied: No microphone access. Allow it in the browser to take this check.
       offline: Pronunciation scoring is unavailable right now — keep going.
+      retry: Not quite. Try again.
+      fallback: Pick the tone instead
       hint: >-
-        Try as many times as you like; the average counts. The score is a rough guide, not a verdict — the
-        acoustic model is deliberately forgiving. Move on when you are satisfied.
+        A miss does not count against you. After two misses you pick the tone instead. The score is a rough
+        guide, not a verdict.
+    level_up:
+      body_html: >-
+        These words are easy for you — moving you up to %{level}. Your next new words will come from this
+        level. You can change it in %{profile}. To mark the words you already know, %{placement}.
+      profile: your profile
+      placement: take the placement test
+    skip_hint:
+      body_html: These words seem easy for you. You can %{skip} or %{placement}.
+      skip: skip the first steps
     writing:
       hint: Show me
       skip: Skip
@@ -3057,10 +3143,11 @@ en:
         Showing the outline counts as a shaky recall; skipping counts as a miss and the card returns later in
         this sitting. Draw it right and it counts as known.
     quota_title: "Today's set is done — %{multiple}x over"
-    quota_body: "%{count} new cards today against a target of %{quota}."
+    quota_body: "%{count} new words today against a target of %{quota}."
     quota_warning: Spacing works better in short daily sittings than in one long run. Keep going if you want to — nothing stops you.
     continue: "Continue with the next %{count}"
     continue_anyway: Continue anyway
+    next_sitting: Next sitting
     next_heading: What comes next
     play: Play
     grade_help:
@@ -3275,6 +3362,25 @@ en:
       sources_lede: The page a new account was on when it pressed Sign in, and how many of those ever reviewed a card.
       source: Page
       direct: Direct to sign-in
+      activation:
+        title: Activation by signup week
+        lede: "Accounts by the week they signed up (Taipei time), last %{weeks} weeks, admins excluded. Days are the learner's own days. Another day: reviewed cards on at least two different days. After a week: reviewed a card %{days} or more days after signing up. A dash means the cohort is too young to tell; the total counts only the cohorts old enough for that column."
+        week: Signup week
+        total: Total
+        columns:
+          signups: Signed up
+          rated: Reviewed a card
+          ten: "%{reviews}+ reviews"
+          second_day: Another day
+          week_later: "After %{days} days"
+        reminders: "Reminders: sent, clicked, studied"
+        reminders_lede: "Letters sent in the last %{days} days and the %{days} days before, admins excluded. Clicked: any link in the letter. Studied: reviewed a card after the letter on the same day, in the learner's time zone."
+        recent: "Last %{days} days"
+        previous: "%{days} days before"
+        outcomes:
+          sent: Sent
+          clicked: Clicked
+          studied: Studied
     activity: Activity
     activity_intro: "%{count} events over the last %{days} days. The log keeps %{retention} days."
     activity_empty: Nothing recorded yet.
@@ -3307,7 +3413,6 @@ en:
     level: Level
     start_level: Started as
     display: Ruby and direction
-    path_steps: Roadmap steps done
     practice_runs: Practice runs
     plan: Plan
     placement: Placement test
@@ -3375,6 +3480,7 @@ en:
     licenses: Licenses & credits
     privacy: Privacy
     terms: Terms
+    imprint: Legal notice
     support: Support the site
   support:
     title: Support the site
@@ -3478,55 +3584,75 @@ en:
   licenses:
     moe_notice: 使用說明 — the official usage notice, retained in full as the license requires
     title: Licenses & credits
-    intro: TaiwanCards is built with gratitude on freely licensed open resources and official Taiwan language data. Each is linked to its source and license.
-    projects_title: Our own open work
-    projects_note: "TaiwanCards rests on a body of open linguistic research into Taiwanese Mandarin: the corpus pipeline that builds the data, the provenance analysis that keeps it Taiwanese, the signal-processing libraries behind pronunciation scoring, and the published datasets. Every part of it, including this application, is open."
+    intro: "Everything TaiwanCards is built on is listed here, with names, links and licenses. Nothing was taken from “somewhere on the internet”: every dictionary, corpus, font and recording has a source you can open and check, and the license or terms under which we use it are named."
+    projects_title: Our open code and data
+    projects_lead: "The code of TaiwanCards is fully open: the whole application is on GitHub. Everything that is useful beyond this app has been split out into separate libraries and datasets."
+    projects_note: "TaiwanCards itself runs on them: dsprb and dtwrb listen to your pronunciation and compare it against the same references that are published in twsyllables, twfilter selects the Taiwanese texts, and the stroke order is the same as in taiwan-strokes. Linguists, researchers and developers are welcome to take them as they are: code, tables and measurements, each with its license and documentation."
     groups:
-      app: The application and its data preparation
-      pipeline: Corpus construction and provenance analysis
-      gems: Signal processing libraries
-      datasets: Published datasets
+      app: The application
+      taiwan: Libraries for Taiwanese Mandarin
+      signal: Speech signal processing
+      datasets: Datasets
     works:
-      taiwancards: The study application in full — Rails, importers, spaced repetition, pronunciation scoring, mock exams. Nothing is held back.
-      corpora: Download, processing, polishing, calibration, cleaning and analysis of every source the dictionary is built from.
-      twpipeline: Corpus construction for Taiwanese Mandarin — nine JSONL stages from a raw crawl to a segmented, frequency-annotated corpus.
-      twfilter: "Provenance analysis: script inventory, orthography, lexical and grammatical markers that separate Taiwanese Mandarin from China, Hong Kong and Southeast Asian usage."
-      dsprb: Speech signal processing in pure Ruby — WAV decoding, FFT power spectra, MFCC, YIN pitch tracking. It scores your pronunciation.
-      dtwrb: Dynamic time warping with a Sakoe-Chiba band and DBA barycenter averaging. It compares your recording against the reference contour.
-      twngrams: Word and character n-gram frequencies from the Taiwanese Mandarin corpus, released into the public domain.
-      twsyllables: Syllable inventory with zhuyin, pinyin and tone distribution across the corpus.
-      twfilter_tables: "The reference tables twfilter uses to judge provenance — orthographic pairs, lexical markers, script inventories."
-    open_source_title: Open source
+      taiwancards: "The whole application: dictionary, spaced repetition, textbook, pronunciation scoring, TOCFL mock exams."
+      corpora: "The offline pipeline behind the application: collecting sources, extracting sentences, word segmentation, frequencies, and statistical checks of all of it."
+      taiwan_strokes: "Stroke order for 6,063 characters: data from Taiwan's Ministry of Education, unchanged, in Hanzi Writer format. The rights to the data stay with the Ministry: non-commercial use only, no derivatives."
+      taiwan_phonetics: "Zhuyin, Hanyu Pinyin, Tongyong Pinyin, Wade–Giles and MPS II: conversion in both directions, syllable validation and Taiwan's tone-change rules. For Ruby and JavaScript, with no dependencies."
+      twfilter: "Checks that a text really is Taiwanese: character inventory, orthography, vocabulary. It filters out texts from China, Hong Kong and Singapore and written Cantonese, and explains every rejection."
+      twpipeline: "Builds a Taiwanese Mandarin corpus from a web crawl: selecting Taiwanese sites, cleaning, provenance checks, word segmentation, all the way to n-gram tables."
+      dsprb: "Acoustic speech analysis in pure Ruby: spectra, MFCC, YIN pitch tracking, formants. It is what listens to your pronunciation."
+      dtwrb: "Dynamic time warping (DTW) and averaging of references (DBA). It compares your recording against the reference contour."
+      twsyllables: "Acoustic reference data for Taiwanese Mandarin syllables: measurements and templates for 1,388 syllable-and-tone keys, aspiration norms and calibration for pronunciation scoring. Everything is computed from studio recordings; the recordings themselves are not in the dataset."
+      twngrams: "Words and sequences of up to four words from the Taiwanese web: for each one, the number of websites it occurs on. Counts only, no text. Released into the public domain."
+      twfilter_tables: "The tables twfilter works from: character inventories, orthographic pairs, lexical markers. Each file has its own license; all of them allow commercial use."
+    open_source_title: Third-party open source we use
     fonts_title: Fonts
-    fonts_note: All three are self-hosted. Two of them we ship modified, and that is stated below.
+    fonts_note: All three are served from our own server. We ship the kaishu face modified, as stated below.
     corpora_title: Corpora and dictionaries
     corpora_note: Every text corpus in the database, with the license it arrives under. Only sources whose license permits both free and commercial use are published here; the rest are used for statistics alone and no sentence from them is stored.
     data_title: Reference data
-    data_note: "Bodies whose published reference material the app builds on: level lists, stroke inventories, character standards, calendar tables and classification scales. These are factual lists rather than creative works, and are credited here rather than licensed. Where a body released its material under a named license, that license is stated."
-    outro: All Mandarin content is in Taiwan's traditional characters, cross-checked against the Ministry of Education dictionaries. Names, brands and lesson texts remain the property of their respective owners.
+    data_note: "Institutions and projects whose reference material the app builds on: level lists, stroke inventories, character standards, calendar tables and classification scales. Level lists, calendars and scales are facts, not creative works, so they are credited as a source rather than as licensed material. Where the material was released under a named license, that license is stated."
+    statistics_title: Statistics only
+    statistics_note: "Sources we took only numbers from: frequencies, the word segmentation model, calibration of pronunciation scoring. Not a single sentence or recording from them is in the app."
+    outro: "All Mandarin content is in Taiwan's traditional characters, cross-checked against the Ministry of Education dictionaries. No source is here by default: where the license did not allow us to store the text itself, we took only statistics from it, and no sentence from it remains in the database. Names, brands and lesson texts remain the property of their respective owners."
     items:
       moe_audio: Audio for characters and words. Recordings by Taiwan's Ministry of Education, data version 20260626. Files are served unmodified; the app only limits playback to the headword.
-      cc_cedict: Community Chinese–English dictionary — readings, meanings and traditional/simplified pairs.
-      makemeahanzi: Radical decomposition and character etymology.
+      cc_cedict: "Community Chinese–English dictionary. It fills in a reading or an English meaning where the Ministry of Education dictionaries have none, and it is one of the sources for which measure word goes with which noun."
+      makemeahanzi: "Character decomposition and etymology, plus fallback English definitions and pinyin where no other source has them. Only the dictionary.txt file is used."
       hanzi_writer: The stroke-by-stroke writing and animation engine used in writing practice.
-      hanzilookup: Handwriting recognition that turns your drawn strokes into a character, fully offline. The engine is MIT-licensed; its recognition data is built from the Ministry of Education's standard stroke order, the one taught in Taiwan.
-      unihan: The Unicode Han database — canonical readings and character properties, plus the Japanese readings, new-form variants and Jōyō and Jinmeiyō kanji lists the Japanese edition is built on. © 1991–2026 Unicode, Inc., under the Unicode License V3.
+      hanzilookup: "Handwriting recognition that turns your drawn strokes into a character, fully offline. The engine is a port of Jordan Kiang's HanziLookup and is distributed under the GNU GPL. We built the recognition data ourselves from the Ministry of Education's standard stroke order, the one taught in Taiwan."
+      unihan: "The Unicode Han database: stroke counts, plus the Japanese readings, new character forms and the jōyō and jinmeiyō lists the Japanese edition is built on. © 1991–2026 Unicode, Inc., under the Unicode License V3."
       opencc: The STCharacters table, used to convert simplified characters into traditional ones when you paste in text. Every substitution it makes is listed back to you. Its Japanese variant tables (JPVariants, JPShinjitaiCharacters) pair Taiwan's characters with their Japanese forms for the Japanese edition.
+      cangjie_table: "The fifth-generation Cangjie code table, 單字碼表《五倉世紀》 from chinesecj.com. We take the Big5 characters from it; ambiguous codes were worked through and refined by us."
+      fsrs: "The FSRS spaced repetition algorithm. Our scheduler is a Ruby port of py-fsrs with its default parameters."
+      g2pw: "A model for reading characters that have more than one pronunciation. It ran offline on our side: it suggested readings for terms the Ministry of Education dictionaries have no entry for, and the order of readings in dictionary entries. It is not part of the app."
+      ckip: "Named-entity recognition from Academia Sinica. It ran offline on our side: we used it to build the list of names that helps split text into words. It is not part of the app."
+      interface: "The interface runs on these: navigation without page reloads, tooltips and styling."
       roboto: The interface face, used for Latin text and for pinyin. Self-hosted rather than loaded from Google, so no request leaves for a third party when you open a page.
-      noto_sans_tc: The default face for traditional characters. Also self-hosted.
-      tw_kai: "Taiwan's own kaishu brush face from the CNS11643 全字庫, published by 數位發展部. This is the face behind the handwriting option, and its 臺 outline is what the site logo is drawn from. We ship a subset of it: the file is reduced to the characters this app actually uses, and the logo embeds outlines taken from it, so the copy here is modified rather than original."
-      moe: Ministry of Education standard character forms, the 4808 common-character set and character frequency.
+      noto_sans_tc: The fallback face for traditional characters the kaishu face does not cover. Also self-hosted.
+      tw_kai: "Taiwan's own kaishu brush face from the CNS11643 全字庫, published by 數位發展部. The site sets its characters in this face, and its 臺 outline is what the site logo is drawn from. We ship a subset of it: the file is reduced to the characters this app actually uses, and the logo embeds outlines taken from it, so the copy here is modified rather than original."
+      moe: Ministry of Education standard character forms and the set of 4,808 common characters.
       bopomofo_audio: Zhuyin symbol recordings from the MOE 國語注音符號手冊 open-components bundle, released separately under CC BY 4.0. 2017 © 教育部,國語注音符號手冊-開放部件.
       tocfl: The official TOCFL graded vocabulary lists, level by level.
-      naer: National Academy for Educational Research — the TBCL benchmark, COCT corpus and general word-frequency table.
+      naer: "National Academy for Educational Research: the TBCL standard with its character and word frequency tables and grammar points, the COCT corpus, and the bilingual terms of 樂詞網."
       moe_strokes: The normative list of stroke names behind the basic and compound stroke inventory.
-      moe_stroke_order: "Stroke order and stroke shapes for the animations, the writing trainer and the stroke counts: the standard taught in Taiwan."
+      moe_stroke_order: "Stroke order and stroke shapes for the animations, the writing trainer and the stroke counts: the standard taught in Taiwan. The data belongs to the Ministry; we change only the file format, and the order and shape of the strokes stay as in the source."
       cns11643: "Taiwan's official character tables: stroke counts and stroke types, the syllable recordings, and the readings of rare characters the Ministry dictionaries do not include."
-      moe_idioms: "The official dictionary of 成語: definition, classical source, origin story and examples for every idiom. The original text is shown verbatim — the license forbids adaptation; the English and Russian glosses and notes are written by us."
+      moe_idioms: "The official dictionary of 成語: definition, classical source, origin story and examples for every idiom. The dictionary's own texts are shown verbatim, since the license forbids adaptation; the translations and notes are written by us."
       cwa: Rainfall scales, typhoon categories and the UV index bands.
       tbrs: Tea classification, processing stages and oxidation levels for Taiwanese cultivars.
       hko: The lunar calendar and solar term tables the festival dates are computed from.
-      xiaoxuetang: Traced ancient character forms — oracle bone, bronze and seal script. Released into the public domain.
+      xiaoxuetang: "The 廣韻 rhyme tables the phonetic series of characters are built from. Public domain."
+      ancient_scripts: "Traced ancient character forms: oracle bone, bronze, seal and clerical script. Public domain."
+      dgpa: "The calendar of government offices: days off, public holidays and working Saturdays."
+      tourism: "The list of Taiwan's holidays and festivals."
+      g0v: "A mirror of the Ministry of Education dictionary that we download it from. The dictionary's content belongs to the Ministry."
+      moe_taigi: "The spelling and romanization of Taiwanese Hokkien words were checked against this Ministry of Education dictionary."
+      metro_map: "Station coordinates for the metro line map."
+      lrclib: "Song lyrics lookup when you build a deck from a song. The lyrics belong to their authors."
+      moj_law: "The texts of Taiwan's laws. We computed word frequencies and the word segmentation model from them."
+      hplt: "An open web crawl. From its Taiwanese part we computed which words occur next to each other, for word segmentation, and built the twngrams dataset."
+      contrast_voices: "Recordings of speakers from China, from Wikimedia Commons. They are used only to calibrate pronunciation scoring, as comparison material. No templates are built from them, and they are never played in the app."
   help:
     title: Help
     intro: >-
@@ -3879,7 +4005,7 @@ en:
     attribution: Map drawn from open station coordinates — OpenStreetMap contributors, and station data published by Taipei Rapid Transit Corporation under Taiwan's Open Government Data License. Positions are real; hollow circles are transfer stations. Branch lines are drawn as separate segments, so a gap in a color is a branch, not missing track.
   culture:
     title: Taiwan culture notes
-    lede: "Short notes about how everyday life in Taiwan actually works. Most of them come with a lesson of the course, from first words to A2."
+    lede: "Short notes about how everyday life in Taiwan actually works. Most of them come with a lesson of the course, from first words to B1."
     stages: Course stages
     empty: No notes yet.
     from_lesson: "Lesson %{number}"
@@ -4016,13 +4142,14 @@ en:
       left unmarked.</p>
     desk_html: >-
       <p>The home screen follows the mode you picked. <strong>TOCFL</strong> shows the countdown to the exam,
-      readiness by level, the official TOCFL papers and the level's grammar. <strong>Your words</strong> shows reviews of your
-      own decks and a quick way to add words from class. <strong>Our method</strong> shows the next step in phonetics
-      or the course, plus the day's cards. Switch modes in your profile or with the “change” link next to the
-      heading.</p><p>Counters: <strong>due</strong> is how many cards came up today on the FSRS schedule,
-      <strong>new</strong> is how much unseen material the app is willing to add on top (the quota comes from
-      your plan, or from settings without one), and <strong>on deck</strong> is how many cards are in play at
-      all. The big button always leads to wherever it makes sense to continue.</p>
+      readiness by level, the official TOCFL papers and the level's grammar. <strong>Your words</strong> shows
+      reviews of your own decks and a quick way to add words from class. <strong>Our method</strong> shows your next
+      lesson (the first steps with sounds and zhuyin, then the course), plus the day's cards. Switch modes in your
+      profile or with the “change” link next to the heading.</p><p>Counters: <strong>due</strong> is how many cards
+      came up today on the FSRS schedule, <strong>new</strong> is how many new words you can still take on today
+      (the daily amount comes from your plan, or from settings without one), and <strong>on deck</strong> is how
+      many words are in play at all. The big button always starts a session with your cards: due reviews first, then
+      new words.</p>
     progress_html: >-
       <p><strong>Streak</strong> is how many days in a row had reviews. A day runs from midnight to midnight
       in the time zone of your device; when you travel, the days already counted stay as they were.
@@ -4107,12 +4234,6 @@ en:
       below the <strong>anchor</strong> comes first: one line telling you what to say right now. Then comes
       the articulation — how the speech organs move. At the end of each row, in orange, is the mistake to
       avoid.</p>
-    roadmap_html: >-
-      <p>The best order for working through the app if you are starting from scratch. Nothing here is required
-      — all of it is reachable from the menu anyway.</p><p>Steps backed by a drill check themselves off:
-      after one run of the sound drill, after ten words typed correctly, after twenty reviews. Mark the
-      rest by hand once you feel ready to move on.</p><p>Optional steps can be skipped with no consequences
-      — the path counts as complete without them.</p>
     label: How this page works
     typing_html: >-
       <p>The keyboard shown here is the Taiwan bopomofo layout — the one printed on keyboards sold in Taiwan
@@ -4127,9 +4248,10 @@ en:
       anything yourself, or import song lyrics. Simplified characters are always converted to traditional ones
       first.</p>
     placement_html: >-
-      <p>An adaptive test that finds your level in about five minutes, then offers to mark everything at
-      or below it as already known.</p><p>Questions get harder while you answer correctly and easier when
-      you miss. The estimate is deliberately rough — you can adjust it on the result screen before applying.</p><p>Marking
+      <p>An adaptive test that finds your level, shows how your listening, vocabulary, characters and
+      grammar compare, then offers to mark everything at or below it as already known.</p><p>Questions get
+      harder while you answer correctly and easier when you miss. Eight quick questions give a first estimate;
+      a longer round of about ten minutes makes it precise. You can adjust the result before applying it.</p><p>Marking
       is safe: anything you are already studying keeps its progress, and the seeded items are spread over
       the coming weeks so you never get a wall of reviews.</p>
     phrases_html: >-
@@ -4214,8 +4336,8 @@ en:
     zhuci_html: >-
       <p>The particles Taiwanese Mandarin hangs on the end of a sentence: 啦, 喔, 耶, 嘛, 齁 and the rest.
       They add no dictionary meaning at all and everything about tone of voice — warmth, impatience,
-      a friendly warning, mock outrage. Cards are ordered by how often each particle actually closes a
-      clause in our Taiwanese corpora; open one for the full range of feeling it carries, with examples
+      a friendly warning, mock outrage. Cards are grouped — the core, Taiwan's everyday particles, tails
+      and set phrases, pairs — and end with the spellings you will meet in chat; open one for the full range of feeling it carries, with examples
       translated so the mood survives the crossing.</p>
     liangci_html: >-
       <p>Taiwanese Mandarin classifiers (量詞) are the little words between a number and a noun: 一<b>本</b>書,
@@ -4263,29 +4385,75 @@ en:
       cards.</p>
   placement:
     china:
-      title: "You learned the variety spoken in China"
+      title: "You learned Putonghua"
       body: "To be straight with you: there are no simplified characters here at all, and no vocabulary from China. Nothing in this app will walk you from 簡體 to 正體 — it only ever shows you the Taiwan side."
       traditional: "You read %{percent}%% of the traditional forms we showed you."
       offer: "The good news is that almost everything transfers. Spoken Mandarin is the same language; what changes is the script and a few hundred words. Start with those two and the rest of your vocabulary comes with you."
       variants: "See what differs"
       phrases: "Hear how Taiwan says it"
-    start_short: "Quick version, %{count} questions"
     play: "Play"
-    skip: "Skip this one"
     by_axis: "What each part came out at"
-    result_split: "Two different levels"
-    split_hint: "Your ear is well ahead of your reading, so a single number would be misleading. Pick whichever you want the app tuned to."
     axes:
-      listening: "Listening"
+      listening: "Listening: words"
+      listening_sentences: "Listening: sentences"
       tones: "Tones"
+      syllables: "Syllables"
+      script: "Zhuyin"
       characters: "Characters"
       lexis: "Vocabulary"
-      sentences: "Sentences"
+      sentences: "Reading sentences"
+      grammar: "Grammar"
+      replies: "Replies"
+      taiwan: "Taiwan usage"
       traditional: "Traditional forms"
-      writing: "Writing"
-    sides:
-      listening: "By ear"
-      reading: "By reading"
+    ask:
+      listening: "Listen, then pick what the word means."
+      listening_sentences: "Listen, then pick what the sentence means."
+      tones: "Listen, then pick the tone you hear."
+      syllables: "Listen, then pick the syllable you hear."
+      script: "Which character is read like this?"
+      characters: "What does this character mean?"
+      lexis: "What does this word mean?"
+      sentences: "What does this sentence mean?"
+      grammar: "Which word fills the gap?"
+      replies: "What would you answer here?"
+      taiwan: "Which word do people in Taiwan use for this?"
+      traditional: "Which is the traditional form of this character?"
+    skills:
+      listening: "Listening"
+      reading: "Vocabulary and reading"
+      characters: "Characters"
+      grammar: "Grammar and replies"
+    band_zero: "Just starting"
+    unknown: "I don't know"
+    unknown_hint: "Not sure? Say so. A guess only makes the result less accurate."
+    estimate:
+      title: "First estimate"
+      level: "Around TOCFL %{band}"
+      body: "It rests on just a few answers, so it can be a level off either way. A few more minutes make it sharper and show how your listening, reading, characters and grammar compare."
+      refine: "Refine it — about 8 more minutes"
+      keep: "Use this for now"
+      keep_hint: "With only this estimate we set your level but do not mark any words as known."
+    next_title: "What to do next"
+    next:
+      starter:
+        text: "Start from the very first sounds and words: the First steps lessons take you through them one at a time."
+        link: "Open First steps"
+      ear:
+        text: "Your ear is behind your reading: listen while you study, and write down what you hear."
+        link: "Practice dictation"
+      characters:
+        text: "You understand more than you can read: start from the characters."
+        link: "Go to the characters"
+      zhuyin:
+        text: "Zhuyin is still shaky, and you have it switched on above the characters. A short trainer fixes that quickly."
+        link: "Train zhuyin"
+      grammar:
+        text: "Your grammar is behind your vocabulary: go through the grammar points for your level."
+        link: "Grammar for your level"
+      traditional:
+        text: "Traditional characters still trip you up: see how they differ from the simplified ones you know."
+        link: "Compare the character forms"
     intake:
       experience:
         question: "Have you studied Mandarin before?"
@@ -4312,27 +4480,24 @@ en:
         question: "Which variety did you learn?"
         options:
           taiwan: "Taiwanese Mandarin"
-          china: "Mandarin from China"
+          china: "Putonghua (the PRC standard)"
           unsure: "Not sure"
           none: "Neither, I am starting now"
+      incomplete: "Please answer all four questions first."
     what_to_expect: What to expect
-    expect_length: "Up to %{max} questions — each axis stops as soon as it is clear"
-    expect_time: About five minutes, four answers to choose from each time
+    expect_length: "%{first} quick questions first, then up to %{more} more if you want a sharper result"
+    expect_time: About two minutes for the quick part, around ten for the whole test
+    expect_unknown: "If you do not know an answer, press “I don't know”: guessing only blurs the result"
     expect_skip: You can retake it or adjust the result afterward
     later: Skip for now
     title: Placement test
-    intro: A short adaptive test — a few words and characters at a time, getting harder while you keep up and easier when you slip. Takes about five minutes. At the end everything at or below your level can be marked as already known, so you are not taught the basics from scratch.
+    intro: An adaptive test that gets harder while you keep up and easier when you slip. A quick round of eight questions gives a first estimate; a longer round then shows how your listening, vocabulary, characters and grammar compare. At the end, words at or below your level can be marked as already known, so you are not taught the basics from scratch.
     start: Start the test
     retake: Take it again
-    progress: Question %{n}
+    progress: Question %{n} of about %{total}
     answered:
       one: 1 question answered
       other: "%{count} questions answered"
-    kinds:
-      word: What does this word mean?
-      character: What does this character mean?
-      reading: How is this character read?
-      measure: Which measure word fits?
     result_title: Your estimated level
     result_level: TBCL %{grade} · TOCFL %{band}
     result_zero: Complete beginner
@@ -4340,6 +4505,9 @@ en:
     apply: Mark everything below as known
     apply_hint: Words and characters at or below this level get a light memory — they come back occasionally instead of being taught as new. Anything you are already studying is left untouched.
     applying: Marking…
+    apply_partial: "This is the quick estimate, so applying it sets your level but marks no words as known. Take the longer round to have known words marked too."
+    apply_suggested: "We suggest starting one step below the estimate to be safe; pick another level if you prefer."
+    applied_level: "Level set. No words were marked as known."
     guest:
       title: Sign in to put this level to work
       body: "With an account, the words and characters below this level are marked as known, new cards start at the next level, and the hardest of the known ones come back now and then for a check. These answers move to the account with you."
@@ -4421,123 +4589,59 @@ en:
     hero:
       eyebrow: 臺灣華語 · 正體字 · 注音 · 成語 · 華語文能力測驗
       heading:
-        - Your all-in-one hub
-        - for Taiwanese Mandarin
+        - Everything for Taiwanese Mandarin
+        - and life in Taiwan
       lede:
         variety:
-          - Not Mandarin from China, converted into traditional characters.
-          - No vocabulary from China, Hong Kong, Singapore, or Malaysia.
-          - Zhuyin (ㄅㄆㄇㄈ) throughout — Taiwan's own phonetic script.
-          - Only Taiwan readings, Taiwan usage, Taiwan norms.
-          - Everything here is pure Taiwan.
-        life:
-          - "Every word, sentence, and situation comes from real life in Taiwan:"
-          - convenience store, tea shop, noodle shop, MRT, clinic, typhoon day off.
+          - Not Putonghua rewritten in traditional characters.
+          - No vocabulary from China, Hong Kong, Singapore or Malaysia.
+          - Taiwanese readings, usage and standards. Zhuyin (bopomofo) everywhere.
+          - Taiwan, and only Taiwan.
         audience:
-          - For people starting from zero, already studying,
-          - about to move to Taiwan, or already living here.
+          - For anyone starting from zero or already learning Taiwanese Mandarin,
+          - planning a move to Taiwan or already living here.
         behind:
-          - "Behind it: quantitative linguistics, verified sources,"
-          - my own teaching method, a great deal of work by hand,
-          - and a boundless love for Taiwan 🇹🇼
+          - "Behind it all: more than 15 years in tech and linguistics,"
+          - real research, verified authoritative sources,
+          - published open-source libraries and datasets, a lot of work done by hand,
+          - and a love for Taiwan that has lasted more than half a lifetime 🇹🇼
       cta: Start learning
       secondary: See what's inside
-      note: Free to use. No ads. Not now, not ever.
+      note: Free. No ads. No fine print.
+      signup: >-
+        Signing up is optional. An account is only there to save your progress, and almost everything
+        else is open without one.
       specimen:
         meaning: pineapple
-        caption: One word. Five separate things to remember, each with its own review date.
+        caption: One word. Six separate skills, each with its own review date.
     start:
-      heading: Where to start
-      lede: These sections are open without an account.
-      course:
-        one: "My own course: %{count} lesson from Novice 1 to A2. One story — you've just landed in Taiwan — told in real-life dialogues. Every TOCFL word and grammar point level by level, characters, culture notes and exercises."
-        other: "My own course: %{count} lessons from Novice 1 to A2. One story — you've just landed in Taiwan — told in real-life dialogues. Every TOCFL word and grammar point level by level, characters, culture notes and exercises."
-      exams:
-        one: "%{count} official practice test with the original recordings, a timer and a score on the official scale."
-        other: "%{count} official practice tests with the original recordings, a timer and a score on the official scale."
-      graded:
-        one: "%{count} story written for the words you know."
-        other: "%{count} stories written for the words you know."
-      grammar:
-        one: "%{count} topic in plain language, by TOCFL level."
-        other: "%{count} topics in plain language, by TOCFL level."
       hook:
-        question: You are the main character. What's your name?
+        question: You're the main character. What's your name?
         placeholder: Name (optional)
         open: Open the first lesson
         note: Your name stays in your browser.
-    is:
-      heading: What this is
-      items:
-        taiwan: >-
-          Taiwan's Mandarin and nothing else — traditional characters, zhuyin, TOCFL bands and Taiwan's own TBCL levels
-        decks: >-
-          Like Anki, only without decks by strangers or evenings lost to typing your own — and a word here
-          is five separate memories, not one know / don't-know swipe
-        dictionary: >-
-          Like Pleco, only it is not just a reference — the same entry feeds the drills and a schedule
-          that decides what you see next, with Taiwan first rather than as a footnote
-        writing: >-
-          Like Skritter, only writing is not a separate app with a separate list — you draw the characters
-          you are already learning this week, and it counts toward the same progress
-        reading: >-
-          Like Du Chinese, only nobody picks the text for you: a song you love, a news piece, a class
-          handout or a message — paste it and get it back split into words, ready to become a deck
-        photo: >-
-          Photograph a menu on the wall or a sign on the street, and the characters you could not read come
-          back split into words, ready to become a deck
-        speaking: >-
-          Not a recognizer answering yes or no — every syllable you say is scored for quality on nineteen
-          acoustic properties, against the way Taiwan says it rather than the way China does
-        everyday: >-
-          The Taiwan no course teaches: ordering at a drink shop, the invoice lottery, renting an apartment, the
-          clinic, typhoon days
-        corpus: >-
-          Every example sentence is one somebody in Taiwan actually wrote, kept together with its source and
-          its license
-        measured: >-
-          Nothing here is guessed: how common a word is, how hard it is and which level it belongs to all
-          come from counting a real Taiwanese corpus
-        memory: >-
-          One progress record behind every screen: learn a word in the reader and it counts in the
-          dictionary, the drills and writing practice
     isnt:
-      heading: What this is not
+      heading: What TaiwanCards is not
       items:
         game: >-
           Not a game — no XP, no badges, no leaderboards and no cartoon animal guilt-tripping
-          you into coming back tomorrow
-        machine: >-
-          No unchecked AI content. Every meaning, example and label has passed through
-          a person, and every phrase traces back to a verifiable source. Most apps show you whatever a
-          model generated; this one does not
-        decks: >-
-          Not a pile of shared decks where nobody can tell you who made them, from which textbook, or
-          whether the readings are even right for Taiwan
+          you for skipping a day
         china: >-
           Not a course from China with traditional characters swapped in — the vocabulary, the readings and
-          half of everyday life differs as well
+          half of everyday life are different too
         words: >-
-          A course from China is unlikely to spend much time on 自由, 民主 or 人權. Here there is no shortage
-          of words like that, and no list they are missing from
+          In a course from China, you're unlikely to run into 自由 (freedom), 民主 (democracy) or 人權 (human rights). Here there are plenty of
+          words like these, and no list they've been dropped from
         course: >-
-          Not a syllabus to sit through from the first lesson to the last — you start where you already are,
-          take what you need and skip what you do not
+          Not a syllabus you have to sit through from the first lesson to the last — start where you are,
+          take what you need now, skip the rest and come back for it later
         teacher: >-
-          Not a replacement for a teacher — this is the half you do between classes, the half nobody watches
-          you do, and the half that decides whether you get anywhere
-        hsk: >-
-          Not HSK preparation — different vocabulary, different readings and a different world behind the
-          words, even if you take the exam in traditional characters
-        simplified: >-
-          No simplified characters anywhere and no switch to turn them on — there is only ever the Taiwan
-          side, in the dictionary, the examples and the drills alike
-        ads: >-
-          Not funded by advertising and never will be — nothing flashes, nothing interrupts, nothing pulls
-          you away from studying or from simply looking a word up
+          Not a replacement for a human teacher — pronunciation is best built with one. Here you get tone and
+          pronunciation checks, listening practice and the official TOCFL mock tests with their audio,
+          but no conversation practice and no conversation partner. The app doesn't try to be one
         tracking: >-
-          Not watching you — no third-party analytics, no trackers of any kind, and all your progress
-          exports to a file you keep whenever you ask for it
+          Not watching you — no third-party analytics, no trackers of any kind. You can export all your
+          progress to a file at any time, and the file is yours to keep
     counts:
       heading: Already in place
       radicals: Kangxi radicals
@@ -4545,199 +4649,93 @@ en:
       words: Dictionary entries
       collocations: Idioms and collocations
       sentences: Sentences and examples
-    science:
-      heading: Quantitative linguistics under the hood
-      body: >-
-        Everything rests on measurement: corpus frequencies and dispersion, collocation strength,
-        calibrated difficulty scales, acoustic references for every syllable. What you see is the tip
-        of an iceberg — beneath it are years of collecting, measuring and verifying data, with our own
-        libraries and datasets released for the research community. All of it is open — knowledge
-        belongs to everyone.
-      points:
-        corpus:
-          title: Measured, not guessed
-          body: >-
-            Levels, difficulty and word order come out of a Taiwanese corpus we built and measured
-            ourselves — frequency, dispersion, collocation strength, register.
-        open:
-          title: Open to inspection
-          body: >-
-            The corpus tables, the syllable inventory and the libraries behind them are published as
-            datasets, and this application is open source. Every source and license is on the credits page.
-        linked:
-          title: One place, wired together
-          body: >-
-            A character leads to its words, a word to real sentences, a sentence back to its grammar
-            point — and anything you meet can go straight into a deck.
-    quality:
-      heading: Where the quality comes from
-      items:
-        audio:
-          title: Official recordings
-          body: >-
-            Characters and words as recorded for Taiwan's Ministry of Education state dictionary — not synthesized,
-            not crowdsourced.
-        sources:
-          title: Taiwanese sources
-          body: The state dictionary, the official level lists and frequency tables, statutes, city news.
-        human:
-          title: A person behind every entry
-          body: >-
-            Meanings, examples and links are read through by hand. Translations are prepared with machine
-            help and are still being reviewed.
-        written:
-          title: Written for an English speaker
-          body:
-            Explanations start from what English has put in your ear and the traps its spelling sets
-            in pinyin.
     tools:
-      heading: Everything you would otherwise install five apps for
-      lede: Open it and it is all already there — nothing to set up, nothing to hunt for.
-      items:
-        study:
-          title: Flashcards
-          body: Everything due today, plus a measured helping of new
-        speaking:
-          title: Pronunciation
-          body: Say it out loud and see which syllable slipped, and how far
-        writing:
-          title: Handwriting
-          body: Recall the character, then draw it stroke by stroke, in order
-        zhuyin:
-          title: Zhuyin
-          body: By ear and by hand, until the alphabet stops getting in the way
-        tones:
-          title: Tones
-          body: Heard, drawn and spoken, one syllable at a time
-        typing:
-          title: Typing
-          body: Zhuyin and Cangjie, the way people type in Taiwan
-        reader:
-          title: Reader
-          body: Paste an article and read it with the dictionary already open
-        everyday:
-          title: Daily life in Taiwan
-          body: Ordering food, renting an apartment, the bank, the paperwork — what classes skip
-        placement:
-          title: Placement test
-          body: Five minutes to find where to pick up from
-        plan:
-          title: Exam plan
-          body: Name the TOCFL band and the date; the daily quota works itself out
-    core:
-      heading: Look one word up, and see the whole picture
+      heading: What's inside, and how it all connects
       lede: >-
-        Radicals build characters, characters build words, words build sentences. Every page shows the rest
-        of the web: what a word is made of, where it turns up, and how firmly you know each piece.
-      layers:
-        radicals: Radicals
-        characters: Characters
-        words: Words
-      facets_note: >-
-        Knowing a word is not one thing. You can read it on the page and still freeze when you have to say
-        it. So every word carries five separate memories, and only the one that has slipped comes back.
-      facets:
-        recognition: you see it and know it
-        production: you go from meaning to word
-        reading: you read it aloud correctly
-        tone: the contour holds, checked by voice
-        writing: from memory, stroke by stroke
-    progress:
-      heading: You always know where you stand
-      lede: The same knowledge measured three ways. Take whichever one means something to you.
-      items:
-        tocfl:
-          title: By TOCFL band
-          body: how close the next exam actually is
-        school:
-          title: By TBCL level
-          body: what Taiwan's national standard expects of a learner at that stage
-        frequency:
-          title: By frequency
-          body: how much of an ordinary page you can already read
-    bring:
-      heading: Anything that catches your eye becomes a deck
+        It's not a bunch of separate sections. It's one system. A word from a lesson, an exam or your own
+        text goes into your deck. The same dictionary entry leads to its characters, real sentences and
+        grammar. Review, writing, dictation and the pronunciation check all count toward the same progress.
+        Nothing to assemble, nothing to set up. Open it and start learning.
+    versus:
+      heading: What this does better than the apps you already use
       lede: >-
-        Paste in a text and it is split into words, looked up, and turned into a deck that joins the same
-        progress as everything else.
-      soon: soon
+        Each of these apps is good at what it does. But none of them teaches Taiwanese Mandarin as a whole,
+        and they don't talk to each other.
       items:
-        menu:
-          title: A cafe menu or a street sign
-          body: Photograph it, and the characters you could not read come back split into words
-        textbook:
-          title: New words from a textbook or a class
-          body: Paste the list whole; no typing translations out by hand
-        song:
-          title: A song you love
-          body: Lyrics laid out word by word, with readings, tones and meanings
-        feed:
-          title: A news piece, a chapter, a comment on Threads
-          body: Read it with the dictionary at hand and send what is new straight to a deck
-    instead:
-      heading: Next to what you may already be using
-      lede: >-
-        Each of those apps does its own job well. The trouble is keeping five of them open with nothing
-        connecting them.
-      closing: >-
-        Look something up, check it, send it to a deck, watch your level rise and prepare for TOCFL — in
-        one place rather than five tabs.
-      note: >-
-        It will not prepare you for HSK: the vocabulary and the world behind it are different, even
-        if you take the exam in traditional characters.
+        duolingo:
+          theirs: >-
+            Teaches Putonghua: simplified characters, no zhuyin, levels that don't follow TOCFL. The
+            sentences are made up for the exercise and have nothing to do with real life, the audio is
+            synthesized, nobody explains the grammar along the way, and your tones aren't graded.
+          ours: >-
+            Here everything is Taiwanese from the very first word: real sentences, real voices, grammar and
+            its nuances explained right in the lesson, and tones graded from your own voice.
+        anki:
+          theirs: >-
+            An empty shell: you hunt for a deck made by strangers or build one yourself, and nobody tells you
+            whether its Taiwanese readings are right. What to learn next is up to you.
+          ours: >-
+            Here it's already collected and checked: authoritative translations, the nuances of every word
+            spelled out. Nothing to fill in yourself, nobody else's work to proofread, and the order you learn
+            words in comes from level and frequency.
+        pleco:
+          theirs: >-
+            A dictionary of Mandarin in general, centered on Putonghua, with Taiwanese usage in the notes. It
+            won't tell you what to learn next or grade your tones from your voice, and add-ons start at $29.99.
+          ours: >-
+            Here Taiwan comes first: real Taiwanese sentences, words, pronunciation, texts and writing. And the
+            same dictionary entry feeds the drills and your review schedule.
+        skritter:
+          theirs: >-
+            Writing only: a separate app with its own word list. Tones are drawn, not spoken. From $99.99 a
+            year.
+          ours: >-
+            Here the stroke order is truly Taiwanese: it follows the latest edition from Taiwan's Ministry of
+            Education. And a character never stands alone. It comes with its etymology, components and words.
+            You write what you're already learning this week, and it all counts toward the same progress.
     compare:
-      heading: Next to what you may already be using
-      summary: >-
-        Apps that teach Mandarin nearly always teach China's variety, and the strong general-purpose tools
-        leave the hard choices to you: which deck, which word next, how often. TaiwanCards is narrower on
-        purpose, and makes those choices itself.
       honest: >-
-        None of that makes the others bad software, and most of them are not trying to teach Taiwanese Mandarin
-        at all. Anki's ecosystem is unmatched. Pleco's dictionaries are far deeper than anything here. Skritter's
-        stroke-level handwriting grading is the best in the category. And Duolingo is better than anyone at
-        getting you back tomorrow. Zhong Chinese, newly out of Taipei, is the one other place here teaching the
-        Mandarin of Taiwan rather than China's, and it is a pleasure to look at — its material follows
-        a single textbook and its dictionary is small, but what is in it is the real thing. 嗨嗨 👋🏻
-      toggle: Show the full comparison table
+        None of this makes the others bad. Anki's ecosystem is unmatched, Pleco's dictionaries go deeper
+        than the one here, Skritter is the best at grading handwriting stroke by stroke, and Duolingo is the
+        best at getting you back tomorrow. But none of them covers Taiwanese Mandarin end to end.
+      toggle: Side-by-side comparison with other apps
       checked: >-
-        Checked in August 2026 against official documentation and store listings. Features and prices change
-        — verify anything that matters to you.
+        Checked in August 2026 against official documentation and app store listings. Features and prices
+        change, so double-check anything that matters to you.
       rows:
-        target: Taiwanese Mandarin as the target
+        target: Focused on Taiwanese Mandarin
         traditional: Traditional characters
         zhuyin: Zhuyin
         tocfl: TOCFL and TBCL levels
         order: Decides what you learn next
-        facets: Skills tracked per entry
+        facets: Skills tracked per word
         tone: Tone feedback from your voice
         handwriting: Handwriting checked stroke by stroke
         placement: Placement test
-        scheduler: Scheduling
+        scheduler: Review scheduling
         price: Price
       notes:
-        all_of_it: all of it
-        simplified: Simplified
-        generic: generic engine
-        deck: deck-dependent
-        chinese_wide: Chinese-wide
+        all_of_it: entirely
+        simplified: simplified
+        deck: depends on the deck
+        chinese_wide: Mandarin in general
         only: only
-        unclear: undocumented
-        with_pinyin: with pinyin
+        with_pinyin: alongside pinyin
         instead_of_pinyin: instead of pinyin
-        seven_bands: seven bands
+        seven_bands: seven levels
         cefr: CEFR
         community_decks: community decks
         some_decks: some decks
         community_imports: community imports
-        level_freq: level then frequency
+        level_freq: level, then frequency
         fixed_path: fixed path
-        five: five
+        six: six
         four: four
         one: one
         if_configured: if you configure it
         configurable: configurable
-        companion_service: companion service
-        speech_no_tone: speech, no tone score
+        built_in: built in
+        speech_no_tone: speaking, no tone score
         addon_no_tone: add-ons, no tones
         drawn_not_spoken: drawn, not spoken
         addons: add-ons
@@ -4746,61 +4744,22 @@ en:
         fsrs6: FSRS-6
         fsrs_builtin: FSRS built in
         proprietary: proprietary
-        leitner: Leitner ladder
         not_published: not published
         no_charge: no charge
         freemium: freemium
-        free_tier: 20-card tier
-        free_paid_ios: no charge, iOS paid
+        free_paid_ios: no charge, paid on iOS
         per_year: from $99.99/yr
-        one_time: from $29.99 once
-    wider:
-      heading: The wider field
-      lede: >-
-        The same questions asked of the popular Mandarin apps on Android and iOS. A question mark means the
-        product does not document the feature either way — absence of evidence, not evidence of absence.
-      checked: >-
-        Compiled in August 2026 from each product's own store listing or official site. Claims that appear
-        only in marketing copy are marked as claimed.
-      product: App
-      type: Type
-      types:
-        course: course
-        reader: reader
-        dictionary: dictionary
-        trainer: drills
-        audio: audio course
-      notes:
-        hsk: HSK instead
-        cefr: CEFR instead
-        no_exam: none claimed
-        ios_only: iOS listing only
-        tw_textbooks: and TW textbooks
-        tagging: vocabulary tagging
-        claimed: claimed
-        simplified_implied: Simplified implied
-        no_srs: no scheduling
-        training_only: drills, not scored
-    complement:
-      heading: Your teacher's right hand
-      limits: "Pronunciation is best built with a live teacher, and this does not replace real classes. What you get is tone and pronunciation checking, listening practice and the official TOCFL mock papers with their audio — but there is no conversation partner here, and the app does not set out to provide one."
-    honest:
-      heading: Why this exists
-      body: >-
-        I am a linguist, I live in Taiwan, and this is the app I kept wishing for while learning the language
-        here. It grew out of a master's thesis in computational linguistics and a lot of ordinary daily
-        practice — signs, menus, asking again when I miss it. There is no advertising and there never will
-        be, and that is half the reason it exists.
+        one_time: from $29.99, one-time
     final:
       heading: Start with one question
       body: >-
-        New to Mandarin? It starts from the sounds. Studied some already? Five minutes and it knows where
-        to pick you up.
+        New to Mandarin? You start with the sounds. Studied some already? Five minutes, and it knows where
+        you should pick up.
       cta: Create an account
     gold_card: Taiwan Gold Card
     disclaimer_html: >-
-      TaiwanCards is built and maintained by one person — a linguist whose life has been tied to Taiwan
-      for half of it, down to the %{gold_card} in his wallet. Ministries, examinations and publications
+      TaiwanCards is built and maintained by one person — a linguist whose ties to Taiwan go back half
+      his life, down to the %{gold_card} in his wallet. Ministries, examinations and publications
       are named only to credit the source of the data — the project is not affiliated with or endorsed
       by any of them. Mistakes are possible: no guarantees of accuracy, availability or fitness for any
       purpose. Use it as a study aid, and keep your own export of your progress.
@@ -4862,81 +4821,6 @@ en:
       heading: What to expect, and what not to
       body: The app will explain how to read and how to write, show you zhuyin and pinyin, and decide what you study next. You can load any words and any texts into it, drill them, watch your progress, and sharpen your pronunciation, tones and vocabulary.
       gap: "But pronunciation is best built with a native teacher, and none of this replaces real classes. What you get here is tone and pronunciation checking, listening practice and the official TOCFL mock papers with their audio — but no live conversation and no speaking with another person: the app does not set out to do those. Treat it as a teacher's right hand rather than a substitute for one."
-    path:
-      done_cta: To the home screen and your cards →
-      back: "← Back to the step list"
-      title: Your path
-      lede: The order we recommend. Steps check themselves off as you use the app, but you can also mark them by hand.
-      counter: "%{done} of %{total} done"
-      optional: optional
-      now: now
-      open: Open
-      mark_done: Mark as done
-      undo: Unmark
-      progress: "%{done} of %{target} reviews"
-      kinds:
-        theory: theory
-        practice: practice
-      done_heading: Path complete
-      done_body: The groundwork is in place. Your first cards are waiting — the app decides what to show and in what order from here.
-      after_heading: What comes next
-      after_body: "Once the groundwork is there, the app decides what to show you: level first, frequency within the level. Take the rest as you need it — the reader, pronunciation, handwriting, and your own decks built from any text."
-      change: Change your starting level
-      steps:
-        hanzi:
-          title: "How a character is built"
-          body: >-
-            Before learning characters by the handful it pays to see what they are made of: the radical
-            carries the meaning, the phonetic carries the sound, and the stroke order is the same for all
-            of them. After this page characters stop being pictures and become a system.
-        course:
-          title: "The course, first lessons"
-          body: >-
-            From here it is easier to follow lessons than random words. Each one is a dialogue from life in
-            Taipei, with its vocabulary and grammar underneath and exercises that check you; one button
-            turns the lesson into a deck. The step counts once you finish your first lesson.
-        zhuyin_theory:
-          title: How the sounds work
-          body: >-
-            Start by seeing what a syllable is made of: what it can begin with, what it can end with and
-            what the tone does. The symbols come in groups, and each group has its own button that drills
-            exactly that group and nothing else.
-        tones_theory:
-          title: How the tones work
-          body: >-
-            Four tones plus the neutral one — and the Taiwanese details that China's textbooks leave out:
-            the third tone usually stays low instead of dipping back up, and 一 and 不 shift tone depending on what
-            follows. Read it, then go straight to the drill from that same page.
-        tones:
-          title: "Hear the four tones"
-          body: "Taiwanese tones are not the textbook ones from China: the third usually stays low and does not rise. Train on studio recordings of every syllable, alternating a male and a female voice."
-        phrases:
-          title: "Learn what people actually say"
-          body: "Patterns that carry a day in Taiwan, including the half you only have to understand: what the cashier asks you."
-        bridge:
-          title: "Move from pinyin to zhuyin"
-          body: "You already know the sounds. This maps them onto the symbols Taiwan writes them with, and flags the traps: the empty rime, y and w, the contracted finals iu, ui and un."
-        readings:
-          title: "Relearn the Taiwan readings"
-          body: "Words Taiwan reads differently from China, and the full tones it keeps where a textbook gives you a neutral one."
-        placement:
-          title: "Find your level"
-          body: "A short adaptive test across listening, tones, characters, vocabulary and sentences. It sets your starting level and marks what you already know."
-        zhuyin:
-          title: Zhuyin (ㄅㄆㄇㄈ)
-          body: "Taiwan's phonetic script: 37 symbols and four tone marks. Next to pinyin it looks like extra work at first — but it is what annotates readings in Taiwanese dictionaries and textbooks, and it is how text gets typed here. Learn it once and everything afterward is easier."
-        drill:
-          title: Recognizing the sounds
-          body: A drill over initials, finals and tones until you recognize them without stopping to think. One run is enough to check the step off, but it is worth coming back to.
-        typing:
-          title: Typing in zhuyin
-          body: The very layout printed on keyboards in Taiwan. Without it you cannot write a message or a search query. The step counts once you have typed ten words correctly.
-        first_cards:
-          title: Your first characters and words
-          body: "Characters start right away rather than being put off: you begin with the most frequent ones. Twenty reviews and the step is done."
-        plan:
-          title: A plan for your exam
-          body: If you need TOCFL, name the level and the date and the app works out a daily quota. If you do not, skip it.
   notices:
     title: Taiwan on paper
     subject: "Subject:"

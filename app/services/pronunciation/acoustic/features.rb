@@ -86,7 +86,8 @@ module Pronunciation
           samples: samples,
           f3_est: f3_est,
           warp: warp,
-          max_formant: max_formant
+          max_formant: max_formant,
+          f0_floor: f0_floor
         }
       end
 
@@ -103,16 +104,33 @@ module Pronunciation
         (f0_low * FLOOR_SHARE).clamp(PITCH_FLOOR.min, PITCH_FLOOR.max)
       end
 
-      def pitch_track(samples, sr, energy, hop, f0_floor = nil)
+      def pitch_track(samples, sr, energy, hop, f0_floor = nil, voiced_threshold: DSP::Yin::DEFAULT_VOICED_THRESHOLD)
         yin = DSP::Yin.new(
           hop_seconds: HOP_MS / 1000.0,
-          minimum_frequency: f0_floor || DSP::Yin::DEFAULT_MINIMUM_HZ
+          minimum_frequency: f0_floor || DSP::Yin::DEFAULT_MINIMUM_HZ,
+          voiced_threshold: voiced_threshold
         )
         span = audible_span(energy, hop, samples.length)
         return [yin.call(waveform_of(samples, sr)), 0.0] if span.nil?
 
         from, to = span
         [yin.call(waveform_of(samples[from...to], sr)), from / sr.to_f]
+      end
+
+      SECOND_PASS_VOICED_THRESHOLD = 0.5
+
+      def second_f0(an)
+        an[:second_f0] ||= begin
+          pitch, offset = pitch_track(
+            an[:samples],
+            an[:sr],
+            an[:energy],
+            an[:hop],
+            an[:f0_floor],
+            voiced_threshold: SECOND_PASS_VOICED_THRESHOLD
+          )
+          align(pitch.f0, pitch.times.map { |t| t + offset }, an[:centers])
+        end
       end
 
       def audible_span(energy, hop, length)
@@ -582,16 +600,17 @@ module Pronunciation
         ve = parts[:voice_end]
         sr = an[:sr]
 
-        raw = octave_aligned(((vs..ve).map { |i| an[:f0][i] }), f0_reference)
-        cleaned = clean_f0_track(raw)
-        filled = fill_gaps(cleaned, 6)
-        voiced_seq = filled.select { |v| v > 0.0 }
+        voiced_seq = voiced_track((vs..ve).map { |i| an[:f0][i] }, f0_reference)
         ref = voiced_seq.empty? ? 0.0 : DTW::Statistics.median(voiced_seq)
+        f0_curve = semitone_curve(voiced_seq, ref)
 
-        f0_curve = if ref > 0 && voiced_seq.length >= 4
-          DSP::Curve.resample(voiced_seq.map { |f| DSP::Scales.hz_to_semitones(f, reference: ref) }, TONE_POINTS)
-        else
-          Array.new(TONE_POINTS, 0.0)
+        if f0_curve.all?(&:zero?)
+          track = second_f0(an)
+          second = voiced_track((lo..hi).map { |i| track[i] }, f0_reference)
+          if second.length >= MIN_CONTOUR_FRAMES
+            ref = DTW::Statistics.median(second)
+            f0_curve = semitone_curve(second, ref)
+          end
         end
 
         voiced_frames = voiced_seq.length
@@ -723,6 +742,18 @@ module Pronunciation
       end
 
       def nucleus_span(nasal_coda) = nasal_coda ? NASAL_VOWEL_SPAN : VOWEL_SPAN
+
+      MIN_CONTOUR_FRAMES = 4
+
+      def voiced_track(track, f0_reference)
+        fill_gaps(clean_f0_track(octave_aligned(track, f0_reference)), 6).select { |v| v > 0.0 }
+      end
+
+      def semitone_curve(voiced, ref)
+        return Array.new(TONE_POINTS, 0.0) unless ref > 0 && voiced.length >= MIN_CONTOUR_FRAMES
+
+        DSP::Curve.resample(voiced.map { |f| DSP::Scales.hz_to_semitones(f, reference: ref) }, TONE_POINTS)
+      end
 
       def span_median(track, span)
         return nil if track.nil? || track.empty?

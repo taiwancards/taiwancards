@@ -18,18 +18,25 @@ RSpec.describe "Pre-course on the home screen" do
 
   %w[guided tocfl classes].each do |goal|
     context("for the goal #{goal}") do
-      it "keeps the course lesson as the primary block and puts the pre-course in a quiet row under it" do
+      it "shows the pre-course instead of the course lesson while it is underway" do
         learner(goal)
 
         get("/desk")
 
-        body = response.body
-        expect(body.index("/en/course/hello")).to(be < body.index("id=\"precourse\""))
-        expect(row["class"]).to(include("border-dashed"))
-        expect(row["class"]).not_to(include("bg-brand-soft"))
         expect(row.text).to(include("First steps: sounds and zhuyin", "Lesson 1 · Hello", "Skip"))
-        expect(page.css("section.bg-brand-soft a[href^='/en/starter/']")).to(be_empty)
+        expect(row.at_css("a[href='/en/starter/hello']")).to(be_present)
+        expect(page.css("a[href^='/en/course/']")).to(be_empty)
+        expect(response.body).not_to(include(I18n.t("desk.guided.lesson_label", stage: "First weeks")))
         expect(page.at_css("#desk-start")["href"]).not_to(start_with("/en/starter/"))
+      end
+
+      it "brings the course lesson back once the pre-course is done" do
+        finish_starter(learner(goal))
+
+        get("/desk")
+
+        expect(row).to(be_nil)
+        expect(page.css("a[href='/en/course/hello']")).to(be_present)
       end
 
       it "shows how far the learner is" do
@@ -56,6 +63,27 @@ RSpec.describe "Pre-course on the home screen" do
         get("/desk")
         expect(row).to(be_nil)
       end
+    end
+  end
+
+  it "makes the pre-course the guided hero, the only block that says what comes next" do
+    learner("guided")
+
+    get("/desk")
+
+    hero = page.at_css("section.bg-brand-soft")
+    expect(hero.at_css("#precourse")).to(be_present)
+    expect(hero.css("a").pluck("href")).to(eq(%w[/en/starter/hello]))
+    expect(page.css("section.bg-brand-soft").size).to(eq(1))
+  end
+
+  it "keeps the pre-course a quiet row in the exam and class layouts" do
+    %w[tocfl classes].each do |goal|
+      learner(goal)
+
+      get("/desk")
+
+      expect(row["class"]).to(include("border-dashed"))
     end
   end
 

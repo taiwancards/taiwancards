@@ -18,7 +18,7 @@ RSpec.describe Study::CardSet do
       end
     end
 
-    it "draws new cards from the plan's TOCFL scope at the plan's daily quota" do
+    it "draws new cards from the plan's TOCFL scope" do
       novice = Array.new(3) { |i| word("初#{i}", 100 + i) }
       band_a = Array.new(2) { |i| word("甲#{i}", 200 + i) }
       beyond = word("乙", 300)
@@ -27,8 +27,10 @@ RSpec.describe Study::CardSet do
       tocfl("TOCFL Band A · A1", "A1", 2, band_a)
       tocfl("TOCFL Band B · B1", "B1", 4, [beyond])
       StudyPlan.create!(user:, target_level: "A1", target_date: 2.days.from_now.to_date)
+      user.write_prefs("study" => {"daily_new_limit" => 1})
+      user.save!
 
-      picked = ids_of(described_class.new(user:).build(mode: "today"))
+      picked = ids_of(described_class.new(user:).sitting(mode: "today"))
 
       expect(picked.size).to(eq(3))
       expect(picked).to(all(be_in((novice + band_a).map(&:id))))
@@ -36,12 +38,14 @@ RSpec.describe Study::CardSet do
       expect(LexemeMemory.active.owned_by(user).distinct.pluck(:lexeme_id)).to(match_array(picked))
     end
 
-    it "falls back to the session size and the frequency pool without a plan" do
+    it "falls back to the frequency pool without a plan, as many words as the daily setting allows" do
+      user.write_prefs("study" => {"daily_new_limit" => 2})
+      user.save!
       words = Array.new(4) { |i| word("詞#{i}", i + 1) }
 
-      picked = ids_of(described_class.new(user:).build(mode: "today"))
+      tokens = described_class.new(user:).sitting(mode: "today")
 
-      expect(picked).to(match_array(words.map(&:id)))
+      expect(tokens).to(eq(words.first(2).map { |lexeme| "#{lexeme.id}:recognition" }))
     end
   end
 

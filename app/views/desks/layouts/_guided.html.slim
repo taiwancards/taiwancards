@@ -6,16 +6,10 @@
   .min-w-0.space-y-4.lg:col-span-2
     = render("desks/guided_hero", home:)
 
-    - if home.path_step
-      = render("desks/course_card", home:)
-
-    - if home.starter.underway?
-      = render("starter_lessons/precourse", starter: home.starter)
-
     = render("desks/action",
       href: @start_path,
-      label: (today[:total].positive? ? t("desk.start_count", count: today[:total]) : t("desk.start")),
-      hint: desk_start_hint(@next_step),
+      label: t("desk.start"),
+      hint: t("desk.start_hint"),
       stats: [[today[:due], t("desk.due"), "text-amber-500"], [today[:new], t("desk.unseen"), "text-emerald-500"], [home.on_desk, t("desk.on_desk"), nil]])
 
     section.rounded-2xl.border.border-border.bg-card.p-4.space-y-1

@@ -61,13 +61,19 @@ RSpec.describe "Reading display" do
     expect(response.body).not_to(include("data-controller=\"audio-rate\""))
   end
 
-  it "uses the kai face by default and drops it when the cookie says sans" do
+  it "sets every character in the kai face, with no switch and no cookie that undoes it" do
+    stylesheet = Rails.root.join("app/assets/tailwind/application.css").read
+    expect(stylesheet).to(match(/--font-hanzi:\s*"TW Kai"/))
+
     get(character_path(text: "和"))
-    expect(response.body).to(match(/<html[^>]*class="[^"]*font-kai/))
+    plain = Nokogiri::HTML5(response.body).at_css("html")["class"]
 
     cookies[:hanzi_font] = "sans"
     get(character_path(text: "和"))
-    expect(response.body).not_to(match(/<html[^>]*class="[^"]*font-kai/))
+
+    expect(Nokogiri::HTML5(response.body).at_css("html")["class"]).to(eq(plain))
+    expect(response.body).not_to(include("hanzi_font"))
+    expect(response.body).not_to(include("display-pref"))
   end
 
   it "annotates a word whose syllables are separated by a full-width space" do

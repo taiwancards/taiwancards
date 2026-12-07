@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require "json"
+require "digest"
 
 module Pronunciation
   module Corpus
@@ -13,18 +14,22 @@ module Pronunciation
       end
 
       def write!
-        chosen = call
+        donors, held = call
         path = File.join(@store.root, FILE)
         payload = File.exist?(path) ? JSON.parse(File.read(path)) : {}
-        payload[Tokens::HELD_OUT] = chosen
+        payload[Tokens::HELD_OUT] = held
         payload["held_out_note"] = "voices no template is built from, so the report can measure a stranger"
+        payload[Tokens::DONORS] = donors
+        payload["donor_note"] = "voices that only fill context cells the studio voices cannot, never scored"
         File.write(path, JSON.pretty_generate(payload))
         Tokens.reset!
-        @io&.puts("  held out #{chosen.length} Common Voice speakers")
+        @io&.puts("  held out #{held.length} Common Voice speakers, #{donors.length} lend tokens")
         path
       end
 
-      def call = voices
+      def call = voices.partition { |speaker| self.class.donor?(speaker) }
+
+      def self.donor?(speaker) = Digest::SHA256.hexdigest(speaker.to_s)[0, 8].to_i(16).even?
 
       private
 

@@ -1,0 +1,22 @@
+- line, tokens, translation, speaker, grammar, speaker_pinyin = row
+- persona = local_assigns.fetch(:persona, false)
+- pinyin = local_assigns.key?(:pinyin) ? local_assigns[:pinyin] : (persona ? persona_reading(line, :pinyin) : local_assigns[:readings]&.dig(line)&.pinyin) if show_pinyin?
+.reading-line.relative.space-y-1 class=("pr-9" if translation.present?) class=local_assigns[:css] data-reading-target="line" data-action="click->reading#pick"
+  p.reading-text lang="zh-TW"
+    - if speaker.present?
+      span.reading-speaker.mr-2.align-middle.text-xs.font-medium.text-muted-foreground = speaker
+    - if local_assigns.key?(:content)
+      = local_assigns[:content]
+    - else
+      = render("shared/annotated_tokens", tokens:, known_ids:, mark_unread: local_assigns.fetch(:mark_unread, false))
+  - if translation.present?
+    = render("shared/line_translate")
+  - if pinyin.present?
+    .py-line lang="zh-Latn"
+      - if speaker_pinyin.present?
+        span.mr-2.text-xs.font-medium.text-muted-foreground = speaker_pinyin
+      = pinyin
+  - if translation.present?
+    p.layer-translation.text-sm.leading-relaxed.text-muted-foreground lang=I18n.locale = translation
+  - if grammar.present?
+    = render("shared/grammar_chips", lessons: grammar)

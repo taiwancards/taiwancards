@@ -9,22 +9,7 @@ class DesksController < ApplicationController
 
     @home = Learn::Home.new(current_user)
     @next_step = Learn::NextStep.new(current_user).call
-    @start_path = recommended_path
+    @start_path = study_path(mode: @home.layout == "classes" ? "decks" : "today")
     @discovery = Learn::Discovery.new(current_user).call(except: @next_step.kind)
-  end
-
-  private
-
-  def recommended_path
-    return own_decks_path if @home.layout == "classes"
-    return helpers.next_step_path(@next_step) if guiding_step?
-
-    study_path(mode: "today")
-  end
-
-  def guiding_step? = Learn::NextStep::PHONETIC_STEPS.include?(@next_step.kind)
-
-  def own_decks_path
-    @home.decks_count.zero? ? new_desk_path : study_path(mode: "decks")
   end
 end

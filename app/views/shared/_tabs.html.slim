@@ -1,6 +1,6 @@
 - tabs = local_assigns.fetch(:tabs)
 
-nav.-mx-4.flex.gap-1.overflow-x-auto.px-4 class="pb-0.5"
+nav.-mx-4.flex.gap-1.px-4 class=class_names("pb-0.5", local_assigns[:wrap] ? "flex-wrap" : "overflow-x-auto") aria-label=local_assigns[:label]
   - tabs.each do |label, path, selected|
     - active = selected.nil? ? current_page?(path) : selected
     = link_to label, path, aria: {current: (active ? "page" : nil)},

@@ -63,11 +63,21 @@ RSpec.describe Huayu::CourseExplainer do
       title: {},
       situation: {},
       say: nil,
-      kind: "dialogue",
-      lines:,
+      blocks: [
+        Huayu::CourseLessons::Block.new(
+          kind: "dialogue",
+          register: "spoken",
+          style: nil,
+          details: {},
+          parts: lines,
+          glosses: []
+        )
+      ],
       vocabulary: words,
       grammar: [Huayu::CourseLessons::GrammarRef.new(slug: "ma")],
       culture_note: nil,
+      links: [],
+      recycle: [],
       usage:,
       exercises: []
     )

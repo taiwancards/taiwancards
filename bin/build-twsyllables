@@ -56,13 +56,6 @@ SYLLABLE_FIELDS = [
 ]
 
 
-def jsonl(path, rows):
-    with path.open("w", encoding="utf-8") as out:
-        for row in rows:
-            out.write(json.dumps(row, ensure_ascii=False, separators=(",", ":")) + "\n")
-    return len(rows)
-
-
 KEY = re.compile(r"\A([a-zü]+)([1-5])\Z")
 
 
@@ -122,15 +115,10 @@ def over(value, base):
     return value / base
 
 
-def held_out(source):
-    path = source / "test_split.json"
-    if not path.exists():
-        return set()
-    return set(json.loads(path.read_text()).get("held_out_speakers", []))
+AGGREGATED_ONLY = {"common_voice"}
 
 
 def tokens(source):
-    strangers = held_out(source)
     pitch = json.loads((source / "speaker_pitch.json").read_text())
     rows = []
     for path in sorted((source / "tokens").glob("*.jsonl")):
@@ -138,7 +126,7 @@ def tokens(source):
             if not line.strip():
                 continue
             row = json.loads(line)
-            if row.get("_speaker") in strangers:
+            if row.get("_source") in AGGREGATED_ONLY:
                 continue
             out = {TOKEN_RENAMES.get(name, name): value for name, value in row.items()}
             hz = pitch.get(out["speaker"]) or out.get("f0_ref_hz")
@@ -210,6 +198,15 @@ def subfields(kind):
     return {field.name for field in kind} if pa.types.is_struct(kind) else set()
 
 
+def paths(kind, prefix=""):
+    if not pa.types.is_struct(kind):
+        return set()
+    found = set()
+    for field in kind:
+        found |= {prefix + field.name} | paths(field.type, f"{prefix}{field.name}.")
+    return found
+
+
 def write_parquet(rows, path, schema_from, allow_new=False, dropped=()):
     table = pa.Table.from_pylist(rows)
     if schema_from and schema_from.exists():
@@ -225,7 +222,9 @@ def write_parquet(rows, path, schema_from, allow_new=False, dropped=()):
             now = subfields(table.schema.field(field.name).type)
             if was - now - gone:
                 missing |= {f"{field.name}.{name}" for name in sorted(was - now - gone)}
-            if now - was:
+            if now - was or paths(field.type) != paths(
+                table.schema.field(field.name).type
+            ):
                 grown.append(field.name)
         if missing or ((extra or grown) and not allow_new):
             raise SystemExit(
@@ -258,8 +257,8 @@ def digest(path):
     return sha.hexdigest()
 
 
-def manifest(out, counts, version, previous, source):
-    payload = json.loads((previous / "MANIFEST.json").read_text()) if previous else {}
+def manifest(out, counts, version, source):
+    payload = {}
     model = json.loads((source / "variability.json").read_text())
     payload["version"] = version
     payload["generated"] = datetime.now(UTC).date().isoformat()
@@ -304,27 +303,23 @@ def main():
         if row["style"] == "citation"
     }
 
+    tables = {
+        "syllables": syllables(args.source, spelling, apical),
+        "templates": rows,
+        "tokens": rows_of_tokens,
+        "variability": variability(args.source),
+        "vot_norms": vot_norms(args.source),
+        "quality": quality(args.source),
+    }
     counts = {
-        "syllables.jsonl": jsonl(
-            out / "syllables.jsonl", syllables(args.source, spelling, apical)
-        ),
-        "templates.parquet": write_parquet(
-            rows,
-            out / "templates.parquet",
-            args.previous and args.previous / "templates.parquet",
+        f"{name}.parquet": write_parquet(
+            table,
+            out / f"{name}.parquet",
+            args.previous and args.previous / f"{name}.parquet",
             args.allow_new_columns,
             args.dropped,
-        ),
-        "tokens.parquet": write_parquet(
-            rows_of_tokens,
-            out / "tokens.parquet",
-            args.previous and args.previous / "tokens.parquet",
-            args.allow_new_columns,
-            args.dropped,
-        ),
-        "variability.jsonl": jsonl(out / "variability.jsonl", variability(args.source)),
-        "vot_norms.jsonl": jsonl(out / "vot_norms.jsonl", vot_norms(args.source)),
-        "quality.jsonl": jsonl(out / "quality.jsonl", quality(args.source)),
+        )
+        for name, table in tables.items()
     }
 
     voices = {row["speaker"] for row in rows_of_tokens}
@@ -339,7 +334,7 @@ def main():
             continue
         (out / "calibration" / name).write_text(source.read_text().rstrip("\n") + "\n")
 
-    manifest(out, counts, args.version, args.previous, args.source)
+    manifest(out, counts, args.version, args.source)
     for name, rows in counts.items():
         print(f"  {name:24s} {rows:>7d} rows")
 

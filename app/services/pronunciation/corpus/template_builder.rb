@@ -114,11 +114,9 @@ module Pronunciation
       end
 
       def core(rows)
-        picked = rows.select { |r| source_family(r) == CORE_SOURCE }
+        picked = rows.select { |r| r["_source"].to_s.start_with?(CORE_SOURCE) }
         picked.length >= MIN_CORE ? picked : rows
       end
-
-      def source_family(row) = row["_source"].to_s.start_with?("moe") ? "moe" : "textbook"
 
       def choose(rows)
         citation = rows.select { |r| r["_n_syllables"].to_i == 1 }

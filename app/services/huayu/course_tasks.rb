@@ -43,6 +43,7 @@ module Huayu
     SAME_WORD = -> (a, b) { a["zh"] == b["zh"] }
     SAME_GLOSS = -> (a, b) { a["zh"] == b["zh"] || a["en"] == b["en"] }
     SAME_STREET = -> (a, b) { a["street"] == b["street"] }
+    GLOSS_BREAK = /[,;，；、]/
 
     attr_reader :problems, :unknown_kinds, :missing_extras, :unplaced_orders
 
@@ -105,15 +106,15 @@ module Huayu
     end
 
     def authored(lesson, task, rng)
-      lines = Array(lesson.dig("text", "lines"))
+      blocks = CourseBlocks.blocks(lesson["text"])
+      target = CourseBlocks.target(task, lesson: lesson["slug"])
+      line = CourseBlocks.part(blocks, target)
       wrong = Array(task["wrong"])
       case task["kind"]
       when "cloze"
-        line = lines[task["line"].to_i]
         gap = task["gap"].to_s
-        unless line && gap.present? && line["zh"].include?(gap)
-          return problem(lesson, "cloze: #{gap} is not in line #{task["line"]}")
-        end
+        text = CourseBlocks.texts(line.to_h).find { |candidate| gap.present? && candidate.include?(gap) }
+        return problem(lesson, "cloze: #{gap} is not in #{address(task)}") unless text
 
         authored_choice(
           lesson,
@@ -121,17 +122,27 @@ module Huayu
           "cloze",
           gap,
           wrong,
-          "zh" => line["zh"].sub(gap, BLANK),
+          "zh" => CourseBlocks.gapped(text, gap),
           "gloss" => gloss(line),
-          "grammar" => task["grammar"].presence
+          "grammar" => task["grammar"].presence,
+          "target" => target.address
         )
       when "reply"
-        index = task["line"].to_i
-        line = lines[index]
-        answer = lines[index + 1]
-        return problem(lesson, "reply: line #{index} has no answer after it") unless line && answer
+        answer = target && CourseBlocks.part(blocks, target.with(line: target.line + 1))
+        unless line && answer && CourseBlocks.speech?(blocks[target.block])
+          return problem(lesson, "reply: #{address(task)} has no spoken answer after it")
+        end
 
-        authored_choice(lesson, rng, "reply", answer["zh"], wrong, "zh" => line["zh"], "gloss" => gloss(line))
+        authored_choice(
+          lesson,
+          rng,
+          "reply",
+          answer["zh"],
+          wrong,
+          "zh" => line["zh"],
+          "gloss" => gloss(line),
+          "target" => target.address
+        )
       when "situation"
         prompt = task["gloss"].to_h.slice(*LANGS).compact_blank
         return problem(lesson, "situation: no prompt") if prompt.empty? || task["right"].blank?
@@ -151,6 +162,8 @@ module Huayu
 
       choice(rng, kind, right, wrong, extra)
     end
+
+    def address(task) = task.slice("block", "line").map { |key, value| "#{key} #{value.inspect}" }.join(", ")
 
     def problem(lesson, text)
       @problems << "#{lesson["slug"]}: #{text}"
@@ -203,7 +216,7 @@ module Huayu
     def build_word_task(kind, word, lesson, rng)
       return nil if kind == "reading" && word["zhuyin"].blank?
 
-      pool = pool_for(lesson)
+      pool = pool_for(lesson).reject { |other| confusable?(kind, other, word) }
       case kind
       when "meaning"
         others = pick(rng, pool, word, SAME_GLOSS)
@@ -216,6 +229,17 @@ module Huayu
         others.size == WRONG ? choice(rng, kind, word["zh"], others.pluck("zh"), "zh" => word["zhuyin"]) : nil
       end
     end
+
+    def confusable?(kind, other, word)
+      mine = word["zh"].to_s
+      theirs = other["zh"].to_s
+      return true if theirs.include?(mine) || mine.include?(theirs)
+      return true if LANGS.any? { |lang| senses(other[lang]).intersect?(senses(word[lang])) }
+
+      kind == "reading" && other["zhuyin"].present? && other["zhuyin"].split == word["zhuyin"].to_s.split
+    end
+
+    def senses(text) = text.to_s.split(GLOSS_BREAK).map { |part| part.strip.downcase }.reject(&:empty?)
 
     def review_tasks(lesson, rng, room, tasks)
       return [] unless room.positive?
@@ -485,10 +509,11 @@ module Huayu
 
     def pool_for(lesson) = @words.select { |word| word["lesson"] <= lesson["number"] }
 
-    def plain_lines(lesson) = Array(lesson.dig("text", "lines")).reject { |line| personal?(line) }
+    def plain_lines(lesson) = CourseBlocks.lines(lesson["text"]).reject { |line| personal?(line) }
 
     def turns_of(lesson)
-      Array(lesson.dig("text", "lines")).each_cons(2).select do |ask, answer|
+      speech = CourseBlocks.blocks(lesson["text"]).select { |block| CourseBlocks.speech?(block) }
+      speech.flat_map { |block| CourseBlocks.parts(block).each_cons(2).to_a }.select do |ask, answer|
         ask["who"].present? &&
           answer["who"].present? &&
           ask["who"] != answer["who"] &&

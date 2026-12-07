@@ -1,10 +1,9 @@
 - content_for(:title, t("cangjie_lessons.title"))
 .py-6.space-y-8.pinyin-locked.zhuyin-locked data-controller="cangjie-progress"
-  header.space-y-3
+  = render("shared/section_tabs")
+
+  header
     = render("shared/page_help", key: "cangjie_lessons", title: t("cangjie_lessons.title"))
-    = link_to cangjie_path, class: "inline-flex items-center gap-2 rounded-lg border border-border bg-card px-3 py-2 text-sm font-medium transition-colors hover:bg-muted" do
-      = icon(:keyboard, css: "size-4")
-      = t("cangjie_lessons.open_trainer")
 
   - if !Huayu::CangjieLessons.available?
     p.rounded-xl.border.border-dashed.border-border.px-4.py-10.text-center.text-sm.text-muted-foreground

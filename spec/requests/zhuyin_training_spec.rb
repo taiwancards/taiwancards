@@ -38,24 +38,6 @@ RSpec.describe "Zhuyin trainer" do
     expect(@authenticated_user.reload.zhuyin_mastery).to(be_empty)
   end
 
-  it "ticks the roadmap step once every symbol is mastered" do
-    mastery = Huayu::ZhuyinTrainer::ALL.index_with { {"streak" => 3} }
-    @authenticated_user.update_zhuyin_mastery!(mastery)
-
-    post(
-      "/practice/zhuyin-trainer",
-      params: {results: [{symbol: "ㄅ", correct: true, elapsed_ms: 700}]},
-      as: :json
-    )
-
-    expect(@authenticated_user.reload.path_steps_done).to(include("zhuyin"))
-  end
-
-  it "is reachable from the roadmap" do
-    get(roadmap_path)
-    expect(response.body).to(include(zhuyin_training_path))
-  end
-
   it "labels every option button with the direction its arrow key must hit" do
     get("/practice/zhuyin-trainer")
 

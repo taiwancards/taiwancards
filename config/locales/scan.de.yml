@@ -84,21 +84,12 @@ de:
         Es geht bald weiter. Bis dahin füge den Text ein, oder zeichne ein Zeichen, das du nicht lesen kannst, ins
         Suchfeld.
     privacy:
-      heading: Fotos, die du scannst
+      heading: "Fotos, die du scannst"
       items:
-        - >-
-          Wenn du ein Foto oder einen Screenshot scannst, verkleinert dein Gerät es zuerst, und die App schickt es an
-          Anthropic, dessen Modell den chinesischen Text darin liest. Anthropic verarbeitet es nach seinen kommerziellen
-          Bedingungen als Dienstleister dieser App.
-        - Das Bild selbst speichert die App nie. Nichts anderes aus deinem Konto wird mitgeschickt.
-        - >-
-          Der aus dem Bild gelesene Text wird in deinem Konto gespeichert und an niemanden weitergegeben. Der Autor der
-          App nutzt ihn nur für sprachliche Analysen, um Wörter und Wendungen zu finden, die noch nicht im Wörterbuch
-          stehen. Er wird zusammen mit deinem Konto gelöscht. Ein Stapel oder Lesetext, den du daraus erstellst, bleibt
-          wie jeder andere in deinem Konto.
-        - >-
-          Für das Tageslimit speichert die App Datum, Ergebnis und Größe jedes Scans und 24 Stunden lang einen nicht
-          umkehrbaren Fingerabdruck der Netzwerkadresse, von der er kam – nie die Adresse selbst.
+        - "Wenn du ein Foto oder einen Screenshot scannst, verkleinert dein Gerät es zuerst, und die App schickt es an Anthropic, dessen Modell den Text darin liest. Anthropic verarbeitet es als Auftragsverarbeiter dieser App nach seinen Geschäftsbedingungen für Unternehmenskunden. Sonst wird nichts aus deinem Konto mitgeschickt."
+        - "Das Bild selbst speichert die App nie."
+        - "Der aus dem Bild gelesene Text und deine Korrekturen daran werden in deinem Konto gespeichert. Der Betreiber nutzt diese Texte außerdem, um Wörter und Wendungen zu finden, die das Wörterbuch noch nicht hat. Sie werden an niemanden weitergegeben und zusammen mit deinem Konto gelöscht."
+        - "Für das Tageslimit speichert die App Datum, Ergebnis und Größe jedes Scans und etwa 24 Stunden lang einen nicht umkehrbaren Fingerabdruck der Netzwerkadresse, von der er kam – nie die Adresse selbst."
     admin:
       title: Scans
       lede: >-

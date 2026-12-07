@@ -1,0 +1,22 @@
+- block = local_assigns.fetch(:block)
+- ctx = local_assigns.fetch(:ctx)
+- group = block.detail("chat") == "group"
+
+section.course-chat aria-label=(block.detail("app") || t("course.blocks.message"))
+  - if block.detail("app") || block.detail("title")
+    header.course-chat-head
+      - if block.detail("app")
+        span.course-chat-app = block.detail("app")
+      - if block.detail("title")
+        span.min-w-0.truncate.font-medium lang="zh-TW" = persona_text(block.detail("title"), Huayu::CoursePersona::MANDARIN, interactive: false)
+  ol.course-chat-items
+    - block.parts.each do |part|
+      - side = course_side(part)
+      li.course-chat-item class="course-chat-#{side}"
+        - if side == "other" && part.who.present? && (group || block.detail("title").blank?)
+          .course-chat-who = course_speaker(part.who, ctx[:labels]&.dig(part.who))
+        .course-chat-row
+          .course-chat-bubble
+            = render("course/part", part:, ctx:, speaker: false)
+          - if (time = part.detail("time"))
+            span.course-chat-time = time

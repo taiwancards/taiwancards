@@ -68,9 +68,8 @@ RSpec.describe "Profile panels" do
     expect(@authenticated_user.reload.email).to(eq(original))
   end
 
-  it "explains the font recommendation and the Google backup in both locales" do
+  it "explains the Google backup in both locales" do
     %i[en ru].each do |locale|
-      expect(I18n.t("auth.font_recommendation", locale:)).to(be_present)
       expect(I18n.t("auth.google_backup_hint", locale:)).to(be_present)
     end
   end
@@ -99,7 +98,6 @@ RSpec.describe "Profile panels" do
       prefs: {
         "start_level" => "zero",
         "level" => "4",
-        "path_steps" => ["zhuyin"],
         "zhuyin_mastery" => {"ㄅ" => {"streak" => 3}},
         "practice_runs" => {"drill" => 2}
       }
@@ -111,7 +109,6 @@ RSpec.describe "Profile panels" do
     expect(user.lexeme_memories.count).to(eq(0))
     expect(user.start_level).to(be_nil)
     expect(user.level).to(eq("zero"))
-    expect(user.path_steps_done).to(be_empty)
     expect(user.zhuyin_mastery).to(be_empty)
     expect(user.practice_runs).to(be_empty)
   end

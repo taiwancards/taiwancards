@@ -1,22 +1,31 @@
-- step = home.path_step
-- lesson = home.resume_lesson
+- starter = home.starter
+- resume = home.resume
+- lesson = resume&.lesson
 - primary = "inline-flex min-h-11 items-center rounded-xl bg-primary px-5 text-sm font-semibold text-primary-foreground hover:opacity-90"
 - link = "inline-flex min-h-11 items-center text-sm font-medium text-primary underline-offset-2 hover:underline md:min-h-8"
 
 section.rounded-2xl.border.border-brand.p-4.sm:p-5.space-y-3 class="bg-brand-soft"
-  - if step
-    div
-      p.text-xs.font-medium.uppercase.tracking-wide.text-brand
-        = t("desk.guided.path_label", done: home.path.done_count, total: home.path.total_count)
-      p.mt-1.text-lg.font-bold.leading-snug = t("onboarding.path.steps.#{step[:key]}.title")
-      p.mt-1.text-sm.leading-relaxed.text-muted-foreground = t("onboarding.path.steps.#{step[:key]}.body")
-    .flex.flex-wrap.items-center.gap-x-4.gap-y-2
-      = link_to t("onboarding.path.open"), roadmap_link_for(step), class: primary
-      = link_to t("desk.guided.path_all"), roadmap_path, class: link
+  - if starter.underway? && !resume&.current?
+    - first = starter.next_lesson
+    #precourse.space-y-3 data-precourse=starter.state
+      div
+        p.text-xs.font-medium.uppercase.tracking-wide.text-brand = t("starter.precourse.title")
+        p.mt-1.text-lg.font-bold.leading-snug = t("starter.title", number: first.number, title: first.title_for(I18n.locale))
+        p.mt-1.text-sm.leading-relaxed.text-muted-foreground = t("next_step.starter.body")
+        p.mt-1.text-xs.tabular-nums.text-muted-foreground
+          = t("starter.precourse.size", count: starter.total)
+          - if starter.in_progress?
+            = " · #{t("course.bar_lessons")} #{starter.done_count}/#{starter.total}"
+      .flex.flex-wrap.items-center.gap-x-4.gap-y-2
+        = link_to t("desk.guided.lesson_open"), starter_lesson_path(first), class: primary
+        = button_to t("starter.precourse.skip"), starter_skip_path, form_class: "contents",
+          class: "inline-flex min-h-11 cursor-pointer items-center text-sm text-muted-foreground underline underline-offset-2 hover:text-foreground md:min-h-8"
   - elsif lesson
     = render("desks/course_lesson", lesson:, slice: home.resume_slice)
     .flex.flex-wrap.items-center.gap-x-4.gap-y-2
-      = link_to t("desk.guided.lesson_open"), course_lesson_path(lesson), class: primary
+      = link_to course_resume_label(resume, t("desk.guided.lesson_open")), course_resume_path(resume), class: primary
+      - if (left = course_resume_left(resume))
+        span.text-sm.tabular-nums.text-muted-foreground = left
       = link_to t("desk.guided.course_all"), course_path, class: link
   - elsif home.beyond_course?
     div

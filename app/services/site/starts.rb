@@ -2,7 +2,7 @@
 
 module Site
   class Starts
-    SECTIONS = %i[course exams graded grammar].freeze
+    SECTIONS = %i[course exams graded grammar particles characters cangjie].freeze
 
     def count(section)
       case section
@@ -14,6 +14,12 @@ module Site
         Graded::Library.all.size
       when :grammar
         Huayu::GrammarLessons.taught.size
+      when :particles
+        Lexeme.where(kind: :particle).count
+      when :characters
+        Huayu::StrokeData.size
+      when :cangjie
+        Huayu::CangjieLessons.all.size
       else
         raise ArgumentError, "unknown section #{section}"
       end

@@ -7,11 +7,13 @@ class StudySessionsController < ApplicationController
 
   def show
     @mode = params[:mode].presence_in(MODES) || "daily"
+    @level_notice = Study::LevelClimb.new(current_user).call if Study::CardSet::RECOMMENDED_MODES.include?(@mode)
     @run = Study::Run.start(
       mode: @mode,
       size: params[:size],
       collection: find_collection,
-      offset: params[:offset].to_i
+      offset: params[:offset].to_i,
+      beyond_limit: params[:beyond_limit] == "1"
     )
     drop_legacy_queues
     session[:study] = @run.state

@@ -46,4 +46,20 @@ RSpec.describe Pronunciation::Corpus::Tokens do
     described_class.reset!
     expect(described_class.each("ma1").count).to(eq(2))
   end
+
+  it "keeps the lent voices out of everything fitted and out of the report" do
+    File.write(
+      File.join(root, "test_split.json"),
+      JSON.generate({"held_out_speakers" => %w[stranger], "donor_speakers" => %w[lender]})
+    )
+    File.write(
+      File.join(root, "tokens", "ma1.jsonl"),
+      [token("moe_tw"), token("stranger"), token("lender")].map { |row| JSON.generate(row) }.join("\n")
+    )
+    described_class.reset!
+
+    expect(described_class.each("ma1").map { |row| row["_speaker"] }).to(eq(%w[moe_tw]))
+    expect(described_class.each("ma1", speakers: :held_out).map { |row| row["_speaker"] }).to(eq(%w[stranger]))
+    expect(described_class.each("ma1", speakers: :donor).map { |row| row["_speaker"] }).to(eq(%w[lender]))
+  end
 end

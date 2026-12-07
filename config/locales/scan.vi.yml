@@ -77,21 +77,12 @@ vi:
       paused: >-
         Tính năng sẽ sớm trở lại. Trong lúc chờ, hãy dán văn bản vào, hoặc vẽ chữ bạn không đọc được trong ô tìm kiếm.
     privacy:
-      heading: Ảnh bạn quét
+      heading: "Ảnh bạn quét"
       items:
-        - >-
-          Khi bạn quét ảnh chụp hoặc ảnh chụp màn hình, thiết bị của bạn thu nhỏ ảnh trước, rồi ứng dụng gửi ảnh tới
-          Anthropic để mô hình của họ đọc chữ Hán trong đó. Anthropic xử lý ảnh theo điều khoản thương mại của mình, với
-          vai trò nhà cung cấp dịch vụ cho ứng dụng này.
-        - Ứng dụng không bao giờ lưu bản thân hình ảnh. Không có dữ liệu nào khác từ tài khoản của bạn được gửi kèm.
-        - >-
-          Văn bản đọc được từ ảnh được lưu cùng tài khoản của bạn và không được chuyển cho bất kỳ ai. Tác giả ứng dụng
-          chỉ dùng văn bản này để phân tích ngôn ngữ, nhằm tìm các từ và cụm từ mà từ điển chưa có. Văn bản bị xóa cùng
-          với tài khoản của bạn. Bộ thẻ hay bài đọc bạn tạo từ đó vẫn nằm trong tài khoản của bạn như mọi bộ thẻ, bài
-          đọc khác.
-        - >-
-          Để tính giới hạn hằng ngày, ứng dụng lưu ngày, kết quả và kích thước của mỗi lượt quét, và trong 24 giờ lưu
-          một mã băm một chiều của địa chỉ mạng gửi lượt quét đó, không bao giờ lưu chính địa chỉ ấy.
+        - "Khi bạn quét ảnh chụp hoặc ảnh chụp màn hình, thiết bị của bạn thu nhỏ ảnh trước, rồi ứng dụng gửi ảnh tới Anthropic để mô hình của họ đọc chữ trong đó. Anthropic xử lý ảnh với vai trò nhà cung cấp dịch vụ cho ứng dụng này, theo điều khoản thương mại của mình. Không có dữ liệu nào khác từ tài khoản của bạn được gửi kèm."
+        - "Bản thân ứng dụng không bao giờ lưu hình ảnh."
+        - "Văn bản đọc được từ ảnh và những chỗ bạn sửa trong đó được lưu cùng tài khoản của bạn. Tác giả cũng dùng các văn bản này để tìm những từ và cách diễn đạt mà từ điển chưa có. Chúng không được chuyển cho bất kỳ ai và bị xóa cùng tài khoản của bạn."
+        - "Để tính giới hạn hằng ngày, ứng dụng giữ ngày của mỗi lượt quét, kết quả và kích thước của nó, và trong khoảng 24 giờ, một mã băm một chiều của địa chỉ mạng mà lượt quét được gửi từ đó, không bao giờ giữ chính địa chỉ đó."
     admin:
       title: Lượt quét
       lede: >-

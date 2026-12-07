@@ -3,117 +3,146 @@ id:
     play: Putar
     source_whole: MOE — rekaman satu kata utuh
   privacy_google:
-    heading: Masuk dengan Google dan datamu
-    body: Akun dibuat dengan masuk lewat Google; tidak ada pendaftaran terpisah dan tidak ada kata sandi.
-    signin: Saat kamu masuk dengan Google, TaiwanCards menerima alamat email dan nama di profilmu. Data ini dipakai untuk membuat akunmu dan menautkan progres belajarmu ke akun itu.
-    drive: Jika kamu secara terpisah menekan “Cadangkan ke Google Drive”, aplikasi membuat satu file di Drive-mu berisi cadangan progres belajarmu, dan hanya bisa membaca serta menimpa file itu saja.
-    limits: "Akses dibatasi pada cakupan drive.file: aplikasi hanya bisa menjangkau file yang dibuatnya sendiri. TaiwanCards tidak bisa melihat atau membuka file lain apa pun di Drive-mu. Cadangan tidak pernah dibuat otomatis — hanya saat kamu menekan tombolnya."
-    privacy: Kebijakan privasi
-    terms: Ketentuan penggunaan
-    policy_before: Penggunaan informasi yang kami terima dari Google API mengikuti
-    policy_name: Google API Services User Data Policy
-    policy_after: beserta persyaratan Limited Use (penggunaan terbatas) di dalamnya. Data akun Google tidak pernah dipakai untuk iklan, tidak pernah dijual, dan tidak pernah dibagikan di luar yang dijelaskan di sini.
+    heading: "Masuk dengan Google dan datamu"
+    body: "Akun dibuat dengan masuk lewat Google. Aplikasi tidak pernah meminta kata sandi darimu."
+    signin: "Saat kamu masuk dengan Google, TaiwanCards menerima alamat email, nama, dan ID akun Google-mu, beserta token akses berumur pendek yang disimpan dalam bentuk terenkripsi. Semua itu hanya dipakai untuk membuat akunmu dan agar kamu bisa masuk."
+    drive: "Jika kamu secara terpisah menekan “Cadangkan ke Google Drive”, Google meminta izinmu sekali lagi. Setelah itu aplikasi menyimpan token terenkripsi yang memungkinkannya menyimpan file cadangan baru berisi progres belajarmu ke Drive-mu setiap kali kamu menekan tombol itu, dan membaca file-file tersebut saat kamu memulihkan progres darinya."
+    limits: "Akses dibatasi pada cakupan drive.file: aplikasi hanya bisa menjangkau file yang dibuatnya sendiri dan tidak bisa melihat apa pun selain itu di Drive-mu. Cadangan tidak pernah dibuat otomatis. Token-token itu dihapus bersama akunmu, dan kamu bisa mencabut akses aplikasi kapan saja di halaman izin akun Google-mu."
+    privacy: "Kebijakan privasi"
+    terms: "Syarat dan ketentuan"
+    policy_name: "Google API Services User Data Policy"
+    policy_html: "Penggunaan informasi yang diterima TaiwanCards dari Google API akan mematuhi %{policy}, termasuk persyaratan Limited Use (penggunaan terbatas). Data akun Google tidak pernah dipakai untuk iklan, tidak pernah dijual, dan tidak pernah dibagikan di luar yang dijelaskan di sini."
   privacy:
-    title: Kebijakan privasi
-    effective: "Berlaku sejak: 24 November 2026"
-    purpose:
-      heading: Apa yang dilakukan aplikasi ini
-      body: TaiwanCards adalah aplikasi web gratis tanpa iklan untuk belajar bahasa Mandarin Taiwan. Isinya kartu hafalan dengan pengulangan berjarak, kamus, latihan pelafalan, dan daftar kosakata. Aplikasi ini dikelola oleh satu pengembang independen, bukan oleh perusahaan.
+    title: "Kebijakan Privasi"
+    effective: "Berlaku sejak: 8 Desember 2026"
+    who:
+      heading: "Siapa yang bertanggung jawab"
+      body: "TaiwanCards adalah alat bantu belajar bahasa Mandarin Taiwan yang gratis. Layanan ini dijalankan oleh satu orang, bukan oleh perusahaan: Den Patin 丁丹旭, Taipei, Taiwan. Alamat untuk pertanyaan dan permintaan ada di bagian “Kontak” di akhir halaman ini."
     stored:
-      heading: Data yang kami simpan
+      heading: "Apa yang disimpan, dan untuk apa"
       items:
-        - Alamat email, nama tampilan, dan bahasa antarmukamu.
-        - "Tanpa kata sandi: akun dibuat lewat Google, dan aplikasi tidak pernah memintanya darimu."
-        - "Data belajarmu: dek, kartu, riwayat pengulangan, progres, dan pengaturan latihan."
-        - Rekaman latihan pelafalan dan hasil pengukurannya.
-        - Log permintaan di server, disimpan demi keandalan dan untuk mencegah penyalahgunaan.
-        - "Jumlah kunjungan halaman per hari secara agregat: halamannya, situs asal, jenis perangkat, negara, dan bahasa antarmuka. Semuanya dihitung oleh aplikasi sendiri, tanpa cookie, tanpa alamat IP, dan tanpa kaitan apa pun dengan akun."
+        - "Akun. Alamat email, nama, dan ID akun Google-mu, yang kami terima dari Google saat kamu masuk; bahasa antarmuka dan pengaturanmu; zona waktumu, yang dikirim oleh browsermu; negara asal koneksimu, sebagaimana dilaporkan oleh penyedia jaringan kami. Itulah isi sebuah akun."
+        - "Belajar. Dek dan teks yang kamu tempelkan; setiap pengulangan beserta tanggal dan durasinya; hari-hari kamu belajar; jawaban dan hasilmu di kursus, bacaan bertingkat, soal ujian, dan tes penempatan; rencana ujianmu. Data ini dipakai untuk menjadwalkan pengulanganmu dan menunjukkan progresmu."
+        - "Suara. Saat kamu memakai cek pelafalan, rekamanmu dikirim ke server kami sendiri, diukur di sana, lalu dibuang. Yang disimpan hanyalah skor dan profil suara, yaitu rentang tinggi suaramu dan hasil pengukuran vokalmu, supaya percobaan berikutnya dinilai berdasarkan suaramu sendiri. Aplikasi mengukurnya sendiri: tidak ada layanan pengolahan suara dari luar yang terlibat. Data ini hanya dipakai untuk menilai pelafalan, tidak pernah untuk mengidentifikasi dirimu. Pada beberapa akun uji yang disiapkan pembuat aplikasi untuk memeriksa penilaian, rekaman disimpan agar bisa didengarkan oleh pembuat aplikasi; rekaman itu dihapus saat progres diatur ulang atau akun dihapus."
+        - "Aktivitas. Halaman mana saja yang dibuka oleh akun yang sedang masuk, disimpan selama 30 hari; serta, selama akun masih ada, tanggal kunjungan terakhirmu, jumlah kunjunganmu, dan halaman tempat kamu mendaftar. Dari sini pembuat aplikasi tahu bagian aplikasi mana yang dipakai."
+        - "Log server. Penyedia hosting dan jaringan kami mencatat setiap permintaan beserta alamat IP dan alamat yang diminta, termasuk kata pencarian, demi keandalan dan untuk mencegah penyalahgunaan."
+        - "Hitungan kunjungan. Jumlah harian per halaman, situs perujuk, jenis perangkat, negara, bahasa antarmuka, dan apakah pengunjung sedang masuk. Aplikasi menghitungnya sendiri, tanpa cookie dan tanpa alamat IP, dan hitungan ini tidak dikaitkan dengan akun."
+        - "Tanpa akun. Tes penempatan yang kamu ikuti sebagai tamu disimpan selama satu hari. Semua hal lain yang dilakukan tamu tetap berada di browser."
     never:
-      heading: Yang tidak kami lakukan
+      heading: "Yang tidak kami lakukan"
       items:
-        - Kami tidak menjual atau menyewakan data pribadi.
-        - Kami tidak menampilkan iklan dan tidak memasang pelacak iklan.
-        - Kami tidak memakai layanan analitik pihak ketiga.
-        - Kami tidak membuat profil tentang dirimu untuk keperluan apa pun selain menunjukkan progresmu sendiri.
+        - "Kami tidak menjual atau menyewakan Data Pribadi, dan tidak memberikannya kepada siapa pun untuk keperluan iklan."
+        - "Kami tidak menampilkan iklan dan tidak memakai pelacak iklan maupun analitik pihak ketiga."
+        - "Tidak ada keputusan tentang dirimu yang diambil secara otomatis, kecuali penjadwalan pengulangan dan pengingatmu."
     cookies:
-      heading: Cookie
-      body: "Hanya dua cookie yang dipakai, dan keduanya benar-benar diperlukan: cookie sesi bertanda tangan yang membuatmu tetap masuk, dan cookie yang mengingat bahasa antarmukamu. Tidak ada cookie iklan atau pelacak."
+      heading: "Cookie dan penyimpanan browser"
+      items:
+        - "Cookie, semuanya dipasang oleh aplikasi sendiri dan semuanya diperlukan agar aplikasi berjalan: satu membuatmu tetap masuk (user_id) dan satu memberi tahu penyedia jaringan kami agar tidak menampilkan halaman tamu yang tersimpan kepada orang yang sedang masuk (edge_pass), keduanya berlaku satu tahun sejak kunjungan terakhirmu atau sampai kamu keluar; cookie sesi berlaku sampai kamu menutup browser; tiga mengingat bahasa antarmuka dan pilihan tampilanmu selama satu tahun (locale, readings, dict_detail)."
+        - "Penyimpanan browser: jawaban kursus dan hasil ujian milik tamu, nama yang kamu berikan di kursus, kecepatan audio dan pengaturan serupa, serta halaman yang disimpan untuk dipakai offline tetap berada di perangkatmu. Hasil ujian yang masih menunggu di sana disimpan ke akunmu saat kamu masuk."
+        - "Tidak ada cookie iklan atau pelacak. Cloudflare bisa menambahkan cookie keamanannya sendiri yang berumur pendek, misalnya __cf_bm, untuk membedakan manusia dari bot."
     emails:
-      heading: Email
+      heading: "Email"
       items:
-        - Catatan singkat tentang hal baru di aplikasi dikirim ke alamat email akunmu, paling banyak sekali atau dua kali sebulan. Tanpa iklan dan tanpa apa pun dari pihak ketiga.
-        - "Pengingat kartu yang perlu diulang: paling banyak sekali sehari, hanya kalau ada kartu yang menunggu, pada jam kamu biasa belajar. Pengingat ini aktif secara bawaan dan bisa dimatikan dengan satu klik atau di profilmu, terpisah dari buletin."
-        - Setiap email punya tautan berhenti berlangganan sekali klik, dan kamu juga bisa mematikan email di profilmu. Berhenti berlangganan tidak mengubah apa pun lainnya di akunmu.
-        - "Kami mencatat kapan setiap email dikirim kepadamu, kapan kamu pertama kali membuka salah satu tautannya untuk kembali ke aplikasi dan berapa kali, serta kapan kamu berhenti berlangganan. Jika email tidak bisa terkirim, pesan galat dari server email disimpan. Pembukaan email tidak dilacak: email tidak berisi piksel pelacak, dan gambarnya dilampirkan langsung di email."
-        - Email diserahkan kepada Resend, layanan pengiriman email, yang menerima alamatmu dan isi pesan hanya untuk mengirimkannya.
+        - "Email layanan: satu email sambutan setelah kamu mendaftar, dan pengingat belajar, paling banyak sekali sehari, pada jam yang kamu pilih atau jam kamu biasa belajar. Email ini aktif secara bawaan dan bisa dimatikan di profilmu."
+        - "Buletin: sesekali, kabar tentang hal baru di aplikasi. Sebagian edisi hanya dikirim kepada orang di level tertentu atau dengan tujuan tertentu. Buletin aktif secara bawaan, dan kamu bisa mematikannya di profilmu kapan saja. Isinya tanpa iklan dan tanpa apa pun dari pihak ketiga."
+        - "Tautan berhenti berlangganan di email mana pun langsung menghentikan semua email dari kami. Berhenti berlangganan tidak mengubah apa pun lainnya di akunmu."
+        - "Tautan di email yang membuka aplikasi akan memasukkanmu ke akun di perangkat itu: hanya sekali, dan dalam 30 hari. Jangan teruskan email seperti itu kepada orang lain."
+        - "Kami mencatat kapan setiap email dikirim kepadamu, kapan kamu pertama kali membuka salah satu tautannya dan berapa kali kamu membukanya, serta kapan kamu berhenti berlangganan. Jika email tidak bisa terkirim, pesan galat dari server email disimpan. Pembukaan email tidak dilacak: email tidak berisi piksel pelacak."
     donation:
-      heading: Tombol donasi
-      body: Halaman “Dukung situs ini” memuat tautan biasa ke Buy Me a Coffee, layanan dari pihak luar. Tidak ada apa pun yang dimuat dari mereka sampai kamu membuka tautannya, tidak ada data akun yang dikirim, dan donasi tidak pernah diwajibkan.
+      heading: "Tombol donasi"
+      body: "Halaman “Dukung situs ini” memuat tautan biasa ke Buy Me a Coffee, layanan dari pihak luar. Tidak ada apa pun yang dimuat dari mereka sampai kamu membuka tautannya, tidak ada data akun yang dikirim, dan donasi tidak pernah diwajibkan."
     where:
-      heading: Tempat data disimpan
-      body: Aplikasi dan basis datanya berjalan di Render di Singapura. Lalu lintas melewati Cloudflare, file audio disajikan dari Cloudflare R2, dan buletin dikirim lewat Resend, perusahaan Amerika Serikat, dari servernya di Jepang. Penyedia ini memproses data hanya untuk menjalankan layanan dan mengirimkan emailnya. Jika kamu memakai cadangan Google Drive, salinan itu tersimpan di akun Google-mu sendiri.
+      heading: "Siapa yang menerima data, dan di mana"
+      items:
+        - "Render (Amerika Serikat): menjalankan aplikasi dan basis datanya dari region Singapura; menurut ketentuannya, data juga bisa ditangani di Amerika Serikat."
+        - "Cloudflare (Amerika Serikat): menyalurkan semua lalu lintas ke situs ini melalui jaringannya di seluruh dunia, serta menyajikan audio, fon, dan paket offline."
+        - "Google (Amerika Serikat): proses masuk, dan cadangan Drive jika kamu mengaktifkannya."
+        - "Resend (Amerika Serikat): mengirimkan email kami; Resend menerima alamatmu dan isi email, lalu menyimpannya selama 30 hari."
+        - "Anthropic (Amerika Serikat): membaca teks di foto yang kamu pindai. Anthropic menghapus foto itu dalam 30 hari, kecuali sistemnya menandai adanya pelanggaran aturan penggunaannya, dan tidak melatih modelnya dengan foto tersebut."
+        - "LRCLIB: saat kamu mencari lirik lagu, kata pencariannya dikirim ke basis data lirik ini, tanpa data akun apa pun."
+        - "Render, Cloudflare, Resend, dan Anthropic bertindak sebagai Prosesor Data Pribadi: mereka bekerja atas instruksi kami, hanya untuk tujuan yang disebutkan di sini, berdasarkan ketentuan pemrosesan data yang memuat klausul kontrak standar Uni Eropa. Karena itu datamu diproses di Singapura dan Amerika Serikat, dan dalam perjalanannya bisa melewati negara lain. Pembuat aplikasi bekerja dari Taiwan."
+        - "Pembuat aplikasi dapat melihat data akun saat memelihara layanan: alamat emailmu, aktivitasmu, riwayat belajarmu, dan teks yang terbaca dari pindaianmu. Tidak ada orang lain yang punya akses."
     retention:
-      heading: Penyimpanan dan penghapusan
-      body: "Datamu disimpan selama akunmu ada. Kamu bisa menghapus akun beserta seluruh isinya sendiri kapan saja lewat Profil → Cadangan → Hapus akun, atau kirim email ke alamat di bawah agar dihapuskan untukmu; log server terhapus sendiri seiring waktu. Jika akun dihapus, catatan email yang dijelaskan di atas tetap disimpan untuk statistik, tetapi kehilangan semua hal yang mengarah kembali kepadamu: alamat email dan kaitannya dengan akun dihapus, email yang gagal terkirim hanya menyimpan jenis galatnya tanpa pesan dari server email, dan jadwal pengingat hanya menyimpan hari dan jamnya tanpa zona waktu. Yang tersisa adalah tanggal, email yang mana dan berapa kartu yang ditawarkannya, apa yang terjadi padanya (terkirim, gagal terkirim, tautan dibuka, berhenti berlangganan, dan sebagainya), serta halaman mana yang dibuka oleh tautan. Menghapus akun di sini tidak menyentuh file cadangan yang kamu buat di Google Drive-mu sendiri — file itu milikmu dan kamu sendiri yang menghapusnya."
+      heading: "Berapa lama data disimpan"
+      items:
+        - "Data akun dan data belajar: sampai kamu menghapus akun."
+        - "Aktivitas per halaman: 30 hari. Tes penempatan tamu: satu hari. Sidik jari jaringan dari pindaian: sekitar 24 jam. Penghitung yang membatasi laju permintaan per alamat IP: paling lama 14 hari."
+        - "Catatan email: disimpan tanpa batas waktu, untuk statistik. Saat akun dihapus, catatan itu kehilangan alamat email, kaitannya dengan akun, pesan dari server email, dan zona waktu."
+        - "Log server di penyedia hosting kami: paling lama 30 hari. Cadangan basis data: paling lama 7 hari, jadi data yang sudah dihapus bisa tetap ada di cadangan selama itu."
+        - "File cadangan di Google Drive-mu sendiri adalah milikmu, dan kamu sendiri yang menghapusnya."
     choices:
-      heading: Pilihanmu
+      heading: "Hakmu dan cara memakainya"
       items:
-        - Baca kamus, tata bahasa, bagian referensi, dan semua tentang Taiwan tanpa akun sama sekali.
-        - Cabut akses Google aplikasi ini kapan saja dari halaman izin akun Google-mu.
-        - Minta salinan datamu, perbaikan data, atau penghapusan total.
+        - "Pakai tanpa akun: kamus, tata bahasa, bagian referensi, kursus, bacaan bertingkat, soal ujian, dan tes penempatan terbuka untuk siapa saja. Memberikan datamu kepada kami adalah pilihanmu, tetapi tanpa akun progresmu tidak bisa disimpan."
+        - "Dapatkan salinan: Profil → Cadangan memberimu file berisi profil, pengaturan, profil suara, riwayat belajar, dek, teks, dan rencanamu. Teks pindaian, jawaban kursus dan ujian, catatan aktivitas, dan catatan email tidak termasuk dalam file itu: mintalah lewat email."
+        - "Perbaiki: nama dan pengaturanmu di profil, data lain atas permintaan."
+        - "Hapus: Profil → Cadangan → Hapus akun langsung menghapus akun beserta seluruh isinya. Atau kirim email kepada kami, dan kami yang akan menghapusnya untukmu."
+        - "Hentikan email: di profilmu atau lewat tautan berhenti berlangganan."
+        - "Hal lain, misalnya menanyakan data apa yang kami simpan, mengajukan keberatan atas suatu pemakaian, atau meminta pembatasannya: kirim email ke alamat di bawah. Kami menjawab dalam 10 hari kerja."
+    security:
+      heading: "Keamanan"
+      body: "Koneksi ke situs ini dienkripsi, token Google disimpan dalam bentuk terenkripsi, dan hanya pembuat aplikasi yang punya akses ke server. Jika datamu suatu saat terungkap, kami akan memberitahumu lewat email tanpa penundaan."
     children:
-      heading: Anak-anak
-      body: Aplikasi ini tidak ditujukan untuk anak di bawah 13 tahun, dan kami tidak dengan sengaja membuatkan akun untuk mereka.
+      heading: "Anak-anak"
+      body: "TaiwanCards tidak ditujukan untuk anak di bawah 13 tahun, dan kami tidak dengan sengaja membuatkan akun untuk mereka. Jika usiamu di bawah 18 tahun, gunakan layanan ini dengan persetujuan orang tua atau wali. Orang tua atau wali bisa menulis kepada kami untuk melihat atau menghapus data anaknya."
+    regional:
+      heading: "Untuk pengguna di Indonesia"
+      items:
+        - "Pengendali Data Pribadi adalah Den Patin 丁丹旭, perseorangan di Taipei, Taiwan; nama dan alamatnya tercantum di bagian “Kontak” di akhir halaman ini. Datamu diproses atas dasar pelaksanaan layanan yang kamu minta (akun, data belajar, cek pelafalan, pindaian foto, dan email layanan); persetujuanmu untuk cadangan Google Drive, yang bisa kamu tarik kembali kapan saja; serta kepentingan yang sah dari Pengendali Data Pribadi (log, catatan aktivitas, hitungan kunjungan, catatan email, pemakaian teks pindaian untuk melengkapi kamus, dan buletin tentang layanan)."
+        - "Data Pribadimu ditransfer ke luar wilayah Indonesia: data itu disimpan dan diproses di Singapura dan Amerika Serikat oleh penyedia yang disebutkan di atas, berdasarkan ketentuan pelindungan data dalam kontrak dengan mereka."
+        - "Undang-Undang Pelindungan Data Pribadi memberimu hak untuk mendapatkan informasi, mengakses dan memperbaiki Data Pribadimu, mengakhiri pemrosesan dan menghapusnya, menarik kembali persetujuan, mengajukan keberatan atas keputusan yang diambil hanya secara otomatis, serta memperoleh salinannya. Kamu bisa memakai hak ini seperti dijelaskan di bagian “Hakmu dan cara memakainya”; kami menjawab dalam 10 hari kerja."
+        - "Jika Data Pribadimu terungkap (kegagalan Pelindungan Data Pribadi), kami memberitahumu secara tertulis paling lambat 3 × 24 jam sejak hal itu diketahui."
+        - "Anak, yaitu siapa pun yang berusia di bawah 18 tahun, memakai layanan ini dengan persetujuan orang tua atau wali (lihat bagian “Anak-anak”)."
     changes:
-      heading: Perubahan
-      body: Jika kebijakan ini berubah, tanggal berlaku di atas ikut berubah.
+      heading: "Perubahan"
+      body: "Jika kebijakan ini berubah, tanggal berlaku di atas ikut berubah. Perubahan yang penting diumumkan di aplikasi atau lewat email sebelum mulai berlaku."
     contact:
-      heading: Kontak
-      body: "Pertanyaan, permintaan data, dan permintaan penghapusan:"
+      heading: "Kontak"
+      body: "Pertanyaan, permintaan terkait datamu, dan permintaan penghapusan:"
     related:
-      heading: Tautan terkait
+      heading: "Tautan terkait"
   terms:
-    title: Ketentuan penggunaan
-    effective: "Berlaku sejak: 1 Maret 2025"
+    title: "Syarat dan Ketentuan"
+    effective: "Berlaku sejak: 8 Desember 2026"
     service:
-      heading: Layanan
-      body: TaiwanCards adalah aplikasi web untuk belajar bahasa Mandarin Taiwan yang dikelola oleh satu pengembang independen. Aplikasi ini gratis, tanpa iklan, dan disediakan apa adanya. Fitur bisa berubah atau dihapus.
+      heading: "Layanan"
+      body: "TaiwanCards adalah alat bantu belajar bahasa Mandarin Taiwan yang dijalankan oleh satu orang: Den Patin 丁丹旭, Taipei, Taiwan. Layanan ini gratis, tanpa iklan, dan tidak menjual apa pun. Sebagian besar fiturnya bisa dipakai tanpa akun. Ini alat bantu belajar, bukan otoritas tentang bahasa: datanya bisa mengandung kesalahan, fitur bisa berubah seiring perkembangan aplikasi, dan layanan tidak dijanjikan selalu berjalan tanpa gangguan."
     account:
-      heading: Akunmu
+      heading: "Akunmu"
       items:
-        - Berikan data akun yang benar dan jangan bagikan data masukmu kepada orang lain.
-        - Satu akun untuk satu orang. Kamu bertanggung jawab atas semua yang terjadi di akunmu.
-        - Kamu bisa menghapus akunmu kapan saja dengan mengirim permintaan ke alamat di bawah.
+        - "Akun dibuat dengan masuk lewat Google. Satu akun untuk satu orang."
+        - "Tautan di email dari kami bisa memasukkanmu ke akun, jadi jangan teruskan email seperti itu, dan jangan biarkan orang lain memakai akunmu."
+        - "Usiamu harus minimal 13 tahun. Jika usiamu di bawah 18 tahun, kamu memerlukan persetujuan orang tua atau wali."
+        - "Kamu bisa menghapus akunmu kapan saja: Profil → Cadangan → Hapus akun."
     use:
-      heading: Penggunaan yang wajar
+      heading: "Penggunaan yang wajar"
       items:
-        - Jangan mencoba mengakses data, sistem, atau akun orang lain yang bukan hakmu.
-        - Jangan mengambil isi situs secara massal, dan jangan membebaninya secara otomatis melebihi pemakaian belajar biasa.
-        - Jangan mengunggah konten yang melanggar hukum atau berbahaya.
-        - Hormati lisensi kamus, korpus, dan fon yang tercantum di halaman lisensi.
+        - "Jangan mencoba mengakses data, sistem, atau akun orang lain yang bukan hakmu."
+        - "Jangan mengambil isi situs secara massal, dan jangan membebaninya secara otomatis melebihi pemakaian belajar biasa."
+        - "Jangan mengunggah konten yang melanggar hukum atau berbahaya, atau dokumen yang memuat Data Pribadi orang lain."
     yours:
-      heading: Yang kamu buat
-      body: Dek, catatan, dan progres yang kamu buat tetap milikmu. Kamu hanya memberi izin yang diperlukan untuk menyimpannya dan menampilkannya kembali kepadamu. Kamu bisa mengekspor progresmu kapan saja, termasuk ke Google Drive-mu sendiri.
+      heading: "Yang kamu buat"
+      body: "Dek, teks, dan progres yang kamu buat tetap milikmu. Kamu mengizinkan kami menyimpan dan memprosesnya untuk menjalankan layanan bagimu. Ada tiga hal yang lebih jauh dari itu. Dek yang kamu bagikan lewat tautan bisa dilihat oleh siapa pun yang memegang tautannya. Teks yang terbaca dari foto yang kamu pindai juga dipakai oleh pembuat aplikasi untuk menemukan kata yang belum ada di kamus. Dan fotonya sendiri dibaca oleh penyedia dari luar, seperti dijelaskan dalam Kebijakan Privasi. Unggah hanya materi yang berhak kamu pakai. Untuk melaporkan dek yang dibagikan dan melanggar hukum atau ketentuan ini, kirim email ke alamat di bawah."
     ours:
-      heading: Yang kami pakai
-      body: Kode aplikasi dan teks aslinya milik penulisnya. Kamus, korpus, audio, dan fon berasal dari pihak ketiga dan dipakai berdasarkan lisensinya masing-masing, yang semuanya disebutkan di halaman lisensi. Tidak ada bagian dari ketentuan ini yang memberimu hak atas materi pihak ketiga itu di luar lisensi tersebut.
-    availability:
-      heading: Ketersediaan
-      body: Layanan ini disediakan “apa adanya” dan “sebagaimana tersedia”, tanpa jaminan akan berjalan tanpa gangguan, dan tanpa jaminan bahwa data kebahasaannya bebas dari kesalahan. Ini alat bantu belajar, bukan otoritas tentang bahasa.
+      heading: "Yang kami pakai"
+      body: "Kode aplikasi ini terbuka di bawah lisensi Apache 2.0. Kamus, korpus, audio, dan fon berasal dari pihak ketiga dan dipakai berdasarkan lisensinya masing-masing, yang semuanya disebutkan di halaman lisensi. Lirik lagu yang ditemukan lewat pencarian lirik adalah milik para penciptanya."
     suspension:
-      heading: Penangguhan
-      body: Akun yang melanggar ketentuan ini, atau yang membahayakan layanan, bisa ditangguhkan atau dihapus.
+      heading: "Penangguhan"
+      body: "Akun yang melanggar ketentuan ini atau membahayakan layanan bisa ditangguhkan atau dihapus. Jika memungkinkan, kamu akan diberi tahu alasannya."
     liability:
-      heading: Tanggung jawab
-      body: Sejauh diizinkan oleh hukum, pengembang tidak bertanggung jawab atas kerugian tidak langsung, insidental, atau lanjutan yang timbul dari penggunaan layanan ini.
+      heading: "Tanggung jawab"
+      body: "Layanan ini gratis dan diberikan tanpa jaminan. Sejauh diizinkan oleh hukum, pembuat aplikasi tidak bertanggung jawab atas kerugian tidak langsung atau kerugian lanjutan yang timbul dari penggunaannya. Tidak ada bagian dari ketentuan ini yang membatasi tanggung jawab atas kesengajaan, kelalaian berat, atau kematian maupun cedera badan akibat kelalaian, dan tidak ada yang menghilangkan hak yang diberikan hukum perlindungan konsumen negaramu yang tidak dapat dikesampingkan."
+    law:
+      heading: "Hukum yang berlaku"
+      body: "Hukum yang dipilih untuk ketentuan ini adalah hukum Taiwan (Republik Tiongkok). Sengketa dapat diajukan ke pengadilan di Taiwan, di tempat tinggal pembuat aplikasi. Jika kamu konsumen, pilihan hukum ini tidak menghilangkan perlindungan dari hukum Indonesia yang wajib berlaku bagimu, dan kamu juga dapat mengajukan sengketa di Indonesia sejauh hukum Indonesia mengizinkannya."
     changes:
-      heading: Perubahan
-      body: Ketentuan ini bisa diperbarui. Tanggal berlaku di atas akan berubah saat itu terjadi, dan jika kamu tetap memakai layanan setelah tanggal tersebut, berarti kamu menerima ketentuan yang baru.
+      heading: "Perubahan"
+      body: "Ketentuan ini bisa diperbarui. Perubahan yang penting diumumkan di aplikasi atau lewat email setidaknya 30 hari sebelum mulai berlaku. Jika kamu tidak setuju dengan perubahan itu, kamu bisa menghapus akunmu."
     contact:
-      heading: Kontak
+      heading: "Kontak"
       body: "Pertanyaan tentang ketentuan ini:"
     related:
-      heading: Tautan terkait
+      heading: "Tautan terkait"
   glossary_labels:
     fsrs: FSRS-6
     tocfl: TOCFL
@@ -129,7 +158,7 @@ id:
     tbcl: "Taiwan Benchmarks for the Chinese Language: standar nasional Taiwan dengan tujuh level untuk pengajaran bahasa Mandarin sebagai bahasa kedua."
     zhuyin: Alfabet fonetik Taiwan, ㄅㄆㄇㄈ. Anak-anak di Taiwan mempelajarinya sebagai ganti pinyin, dan orang mengetik dengannya.
     pinyin: Penulisan suku kata Mandarin dengan huruf Latin. Utama di Tiongkok, hanya alat bantu tambahan di Taiwan.
-    putonghua: Ragam baku bahasa Mandarin di Tiongkok.
+    putonghua: Norma bahasa Mandarin yang berlaku di Republik Rakyat Tiongkok (RRT).
     hokkien: Bahasa Hokkien Taiwan (Taigi), bahasa Min Selatan yang dituturkan sebagian besar penduduk Taiwan. Ini bahasa tersendiri, bukan dialek bahasa Mandarin — dan dari Hokkien-lah datang kata Indonesia seperti teh, mi, dan tahu.
     hanzi: Bentuk hanzi lengkap yang dipertahankan di Taiwan, Hong Kong, dan Makau, berbeda dari hanzi sederhana yang dipakai di Tiongkok.
   locales:
@@ -273,7 +302,6 @@ id:
       desk: Hari ini
       desks: Dek
       course: Kursus
-      path: Mulai
       reader: Baca
       graded: Bertingkat
       placement: Tes
@@ -291,6 +319,7 @@ id:
       liangci: 量詞
       tbcl: TBCL
       tocfl: TOCFL
+      tocfl-exam: Tentang TOCFL
       practice-zhuyin: Fonetik
       syllables: Suku kata
       tones: Nada
@@ -326,18 +355,24 @@ id:
     dictation: Dikte
     group_taiwan: Taiwan
     group_sounds: Bunyi
+    group_characters: Aksara
+    group_tocfl: TOCFL
+    section_tab:
+      theory: Teori
+      by_ear: Latihan dengar
+      practice: Latihan
+      lessons: Pelajaran
+      trainer: Latihan ketik
     progress: Progres
     settings: Pengaturan
     language: Bahasa
     interface_language: "Bahasa antarmuka dan seluruh isinya. Yang berganti bukan hanya tombol dan menu: arti kata, catatan, penjelasan tata bahasa, dan uraian ditulis dalam setiap bahasa dan ikut berganti."
-    hanzi_font_toggle: Gaya huruf hanzi
-    hanzi_font_hint: "Gaya huruf hanzi. Aktif: kaishu, gaya kaligrafi yang memperlihatkan goresan seperti ditulis tangan. Nonaktif: huruf sans polos. Aktif secara bawaan."
     readings_toggle: Zhuyin dan pinyin
     audio_rate_toggle: Kecepatan audio
     audio_rate_hint: "Kecepatan putar dalam tiga tingkat: normal, ¾, dan ½. Saat diperlambat, bunyi direntangkan tanpa mengubah tinggi nada, jadi nadanya tetap utuh. Berlaku untuk semua tombol dengar sampai kamu mengubahnya."
     detail_toggle: Kelengkapan halaman kamus
     detail_hint: "Seberapa banyak yang ditampilkan halaman kamus. 詳 — semua yang kami punya: skor kelangkaan, sebaran ragam bahasa, kartu pengingat, tesaurus, kisah asal-usul. 簡 — yang dipakai sehari-hari: bacaan, arti, kelas kata, kata penggolong, sinonim dan antonim, latihan goresan, beberapa kalimat. Awalnya 簡 sampai kamu melewati TOCFL Novice, lalu 詳; setelah itu tetap seperti yang kamu pilih."
-    script_setup_hint: "Cara bahasa ditampilkan: gaya huruf, pinyin, kecepatan audio, kata versi Tiongkok, kelengkapan halaman kamus — dan bahasa yang kamu pakai untuk membaca situs ini."
+    script_setup_hint: "Cara bahasa ditampilkan: zhuyin dan pinyin, kelengkapan halaman kamus — dan bahasa yang kamu pakai untuk membaca situs ini."
     readings_hint: "Bacaan di atas hanzi, dalam tiga pilihan: zhuyin saja, zhuyin dengan pinyin, atau tidak ada sama sekali. Pinyin tidak pernah tampil tanpa zhuyin — Taiwan membaca dengan zhuyin. Bawaannya zhuyin saja, dan pilihanmu berlaku di semua halaman sampai kamu mengubahnya."
     locale_switch: ID
     textbook: Pelajaran buku
@@ -352,7 +387,6 @@ id:
     placement: Tes penempatan
     numbers: Angka
     triage: Sortir cepat
-    roadmap: Mulai dari mana
     plan: Rencana ujian
     hanzi: Struktur hanzi
     characters: Hanzi
@@ -385,28 +419,17 @@ id:
     group_learn: Belajarku
     group_learn_guest: Kursus dan tes
     group_dictionary: Kamus
-    group_practice: Latihan
     group_basics: Dasar
     pinyin: Pinyin
-    phonetics: Zhuyin dan pinyin
     syllables: Tabel suku kata
     tones: Nada
     zhuyin_trainer: Zhuyin lewat pendengaran
     zhuyin: Zhuyin (bopomofo)
     tones_sounds: Nada dan bunyi
     practice_progress: Progres bunyiku
-    group_language: Tentang bahasa
     group_settings: Pengaturan
-    group_lede:
-      learn: Antrean harianmu, dekmu, pembaca teks, tes penempatan, dan rencana ujian.
-      dictionary: Hanzi, kata, kalimat korpus, idiom, kata penggolong, dan daftar per level.
-      language: Zhuyin dan bunyinya, nada, struktur hanzi, angka, tata bahasa, bacaan khas Taiwan.
-      practice: Latihan bunyi dan nada, pelafalan, menulis tangan, mengetik, Cangjie, dan simulasi ujian.
-      taiwan: Kosakata sehari-hari, frasa yang benar-benar diucapkan orang, MRT Taipei, dan kalender.
-      settings: Profilmu, statistik, preferensi tampilan, dan halaman bantuan.
     item_lede:
-      course: "Satu cerita dari “halo” sampai A2 — dialog, cara orang benar-benar bicara, kata, tata bahasa, latihan."
-      path: "Peta jalanmu: apa yang dikerjakan secara berurutan, dan kamu sedang di langkah mana."
+      course: "Satu cerita dari “halo” sampai B1 — dialog, cara orang benar-benar bicara, kata, tata bahasa, latihan."
       desk: Layar harian — berapa yang perlu diulang, berapa yang baru, dan satu tombol ke tempat yang tepat.
       desks: Dekmu sendiri dari teks, file, lagu, atau pelajaran, dengan grup dan tautan berbagi.
       reader: Tempel teks apa saja, dan teks itu dipecah menjadi kata, dengan zhuyin di atas kata yang belum kamu kenal.
@@ -426,6 +449,7 @@ id:
       liangci: "Kata penggolong: berpasangan dengan apa, contoh nyata, dan permainan agar cepat melekat."
       tbcl: Daftar kata TBCL dalam tujuh tingkat, dengan progresmu ditandai.
       tocfl: Daftar kata TOCFL per level, dengan progresmu ditandai.
+      tocfl-exam: Jalannya TOCFL pada hari ujian, cara penilaiannya, dan apa yang dibuka tiap level.
       practice-zhuyin: Dari apa suku kata tersusun — konsonan awal, bagian akhir, nada, dan bunyi yang sering tertukar.
       syllables: "Tabel lengkap suku kata Mandarin: kombinasi mana yang benar-benar ada."
       tones: Empat nada dan nada netral, apa yang berbeda di Taiwan, dan aturan perubahan nada.
@@ -556,9 +580,32 @@ id:
       hint_patterns: "Pola:"
       show_sample: Tampilkan contoh
   course:
+    continue: Lanjutkan
+    tasks_left:
+      other: "tinggal %{count} tugas"
+    next_tab: "Berikutnya: %{tab} →"
+    lesson_done: "Pelajaran selesai · %{score} dari %{total}"
+    mistakes: "Sekali lagi: kesalahanmu"
+    next_lesson: Pelajaran berikutnya
+    next_open: Buka pelajaran
+    previously: Di pelajaran sebelumnya
+    grammar_in_lesson: Di pelajaran ini
+    grammar_full: "Pelajaran tata bahasa lengkap →"
+    drills: Latihan
+    checks:
+      title: Benar atau salah?
+      "true": Benar
+      "false": Salah
+    retelling:
+      title: Ceritakan ulang pelajarannya
+      hint: Ketuk bagian kosong, lalu pilih kata dari daftar.
+      bank: Kata untuk bagian kosong
+      gap: "Bagian kosong %{number}"
+      retry: "✗ Belum semua benar: kata yang salah kembali ke daftar"
+      late: Selesai, tapi bukan pada percobaan pertama
     why_grammar: Tata bahasa
     title: Kursus
-    lede: "Kisah bulan-bulan pertamamu di Taiwan, pelajaran demi pelajaran, dari “halo” pertama sampai TOCFL A2. Setiap pelajaran berisi dialog dari kehidupan sehari-hari, catatan tentang cara orang benar-benar mengatakannya, kata dan tata bahasa di dalamnya, serta latihan yang langsung dinilai otomatis."
+    lede: "Kisah tiga tahun pertamamu di Taiwan, pelajaran demi pelajaran, dari “halo” pertama sampai TOCFL B1. Setiap pelajaran berisi dialog dari kehidupan sehari-hari, catatan tentang cara orang benar-benar mengatakannya, kata dan tata bahasa di dalamnya, serta latihan yang langsung dinilai otomatis."
     empty: Kursus belum dimuat.
     resume: Lanjutkan dari terakhir kali
     lesson_number: Pelajaran %{number}
@@ -566,7 +613,7 @@ id:
     dialogue: Dialog
     passage: Teks
     vocabulary: Kata
-    characters: Hanzi baru
+    characters: Hanzi
     characters_hint: Pertama kali muncul di pelajaran ini, dan cara setiap hanzi disusun.
     in_word_html: dalam %{word}
     sound_family: "Komponen bunyi yang sama:"
@@ -578,6 +625,7 @@ id:
     deck_prefix: Kursus %{number}
     save_progress: Simpan progres
     save_hint: Skor tersimpan setelah kamu menyelesaikan semua tugas.
+    lesson_save_hint: Pelajaran akan terhitung sendiri begitu semua tugas sudah kamu jawab.
     you_will_say: Setelah pelajaran ini kamu bisa mengatakan
     sign_in: Masuk
     sign_in_hint_html: "%{link} untuk menyimpan skormu dan menjadikan kata-kata pelajaran ini kartu."
@@ -615,6 +663,17 @@ id:
     exam_tasks: Tes
     exam_disclaimer: "Ini pengecekan materi kursus, bukan soal TOCFL. Untuk berlatih dengan format ujian yang sebenarnya, kerjakan soal resmi di"
     exam_disclaimer_link: "Ruang ujian TOCFL"
+    more: "Selengkapnya"
+    glosses: "Kata dalam teks"
+    ticked: "dicentang"
+    blocks:
+      message: "Pesan"
+    sources:
+      news: "Berita"
+      phone_alert: "Peringatan di ponsel"
+      weather: "Prakiraan cuaca"
+      public_address: "Pengumuman"
+      invigilator: "Di ruang ujian"
     registers:
       spoken: hanya lisan
       written: hanya tulisan
@@ -655,13 +714,15 @@ id:
       fallback:
         name: "Xiaohua"
     tiers:
+      list_hint: "Kata dari daftar resmi TOCFL untuk level ini."
+      life_hint: "Tidak ada di daftar, tetapi perlu untuk hidup di Taiwan."
       list: "Kata di level ini"
       life: "Untuk hidup di Taiwan"
       later: "Untuk nanti"
       later_hint: "Belum perlu dipelajari sekarang: kata-kata ini muncul lagi di level yang lebih tinggi."
   exams:
     title: "Ruang ujian TOCFL"
-    lede: "Soal latihan resmi TOCFL, lengkap dan tanpa diubah: soal, rekaman, batas waktu, dan tabel skor yang sama dengan yang diterbitkan panitia TOCFL. Berlatihlah sesuai kecepatanmu, atau kerjakan satu set dalam mode ujian. Semuanya berjalan di perangkatmu dan dinilai dengan kunci jawaban resmi. Di Taiwan, tes ini sekarang juga diselenggarakan dalam bentuk adaptif berbasis komputer, yang memilih lebih sedikit soal sesuai jawabanmu dan tidak membolehkan kembali ke soal sebelumnya."
+    lede: "Soal latihan resmi TOCFL secara lengkap: soal yang sama, rekaman aslinya, serta batas waktu dan tabel skor yang sama dengan yang diterbitkan panitia TOCFL. Berlatihlah sesuai kecepatanmu, atau kerjakan satu set dalam mode ujian. Semuanya berjalan di perangkatmu dan dinilai dengan kunci jawaban resmi. Di Taiwan, tes ini sekarang juga diselenggarakan dalam bentuk adaptif berbasis komputer, yang memilih lebih sedikit soal sesuai jawabanmu dan tidak membolehkan kembali ke soal sebelumnya."
     credit: "Soal-soal ini adalah soal latihan resmi TOCFL © 國家華語測驗推動工作委員會 (Steering Committee for the Test of Proficiency – Huayu), disediakan gratis di sini untuk belajar."
     empty: "Belum ada soal yang siap. Soal sedang disiapkan satu per satu."
     band: "Band %{band}"
@@ -771,18 +832,11 @@ id:
     confirm: Kamu yakin?
     someone: Seseorang
   desk:
-    next_step:
-      zhuyin: "Sekarang: kenali bunyi-bunyi zhuyin"
-      drill: "Sekarang: latih pengenalan bunyi"
-      typing: "Sekarang: mengetik dengan zhuyin"
-      study: "Sekarang: kartu hari ini"
+    start_hint: "Sekarang: kartu hari ini"
     on_desk: Antrean
     due: Perlu diulang
     unseen: Baru
     start: Belajar
-    start_count:
-      one: Belajar (1 kartu)
-      other: Belajar (%{count} kartu)
     road:
       to_next:
         one: 1 kata lagi untuk menuntaskan %{level}
@@ -800,8 +854,8 @@ id:
         one: "%{count} hari lagi menuju ujian"
         other: "%{count} hari lagi menuju ujian"
       quota:
-        one: "Materi baru: %{count} kartu per hari"
-        other: "Materi baru: %{count} kartu per hari"
+        one: "Materi baru: hingga %{count} kata per hari"
+        other: "Materi baru: hingga %{count} kata per hari"
       no_plan_title: Belum ada tanggal ujian
       no_plan_body: Sebutkan level dan tanggalnya, dan kami hitung berapa banyak materi baru per hari agar kamu siap tepat waktu.
       set_plan: Atur level dan tanggal
@@ -840,8 +894,6 @@ id:
       add_photo: Foto halaman
       add_triage: Tandai yang sudah kukenal
     guided:
-      path_label: Jalurmu · %{done} dari %{total} selesai
-      path_all: Seluruh jalur
       lesson_label: Kursus · %{stage}
       lesson_title: Pelajaran %{number}. %{title}
       stage_progress: "Tahap ini: %{done} dari %{total} pelajaran"
@@ -857,7 +909,7 @@ id:
       level_title: Levelmu
       graded: Bacaan bertingkat
       beyond_course_title: "Levelmu sudah di atas kursus"
-      beyond_course_body: "Kursus ini sampai A2, sedangkan levelmu lebih tinggi, jadi harimu dimulai dengan bacaan bertingkat dan kartu. Pelajarannya tetap terbuka kalau kamu ingin dialog dan catatan tentang cara orang benar-benar bicara."
+      beyond_course_body: "Kursus ini sampai B1, sedangkan levelmu lebih tinggi, jadi harimu dimulai dengan bacaan bertingkat dan kartu. Pelajarannya tetap terbuka kalau kamu ingin dialog dan catatan tentang cara orang benar-benar bicara."
   discovery:
     title: Juga untukmu
     kinds:
@@ -878,15 +930,9 @@ id:
       title: Ucapkan beberapa kata
       body: Semenit di depan mikrofon memperlihatkan seberapa tepat nadamu.
   next_step:
-    zhuyin:
-      title: Pelajari bunyi zhuyin
-      body: Mulailah dari bunyi; semua yang sesudahnya jadi lebih cepat.
-    drill:
-      title: Latih zhuyin lewat pendengaran
-      body: Hafalkan simbol-simbolnya lewat pendengaran selagi masih segar.
-    typing:
-      title: Mengetik dengan zhuyin
-      body: Mengetik dengan zhuyin membuat jarimu hafal simbol-simbolnya.
+    starter:
+      title: "Langkah pertama: bunyi dan zhuyin"
+      body: "Pelajaran singkat tentang bunyi dan zhuyin; kata-katanya menjadi kartu pertamamu."
     review:
       title: Kartu yang perlu diulang
       body: Kartu-kartu ini hampir terlupa; beberapa menit sekarang menghemat waktu belajar ulang nanti.
@@ -1003,6 +1049,11 @@ id:
       zone: "Menurut zona waktumu: %{zone}."
       no_days: Belum ada hari yang dipilih, jadi tidak akan ada pengingat.
     mail:
+      lesson:
+        lead:
+          other: "Kamu berhenti di pelajaran %{number} “%{title}” — tinggal %{count} tugas"
+        lead_bare: "Kamu berhenti di pelajaran %{number} “%{title}”"
+        button: Lanjutkan pelajaran
       why: Kamu menerima email ini karena pengingat aktif di profil TaiwanCards-mu. Kamu bisa memilih sendiri hari dan jamnya, dan kami hanya akan menulis pada waktu itu.
       "off": Berhenti dari semua email
       schedule: Pilih hari dan jam
@@ -1436,7 +1487,8 @@ id:
     updated: Pengaturan disimpan.
     desired_retention: Retensi yang diinginkan
     desired_retention_hint: Peluang mengingat yang dituju FSRS saat pengulangan. Makin tinggi = makin sering mengulang. Bawaan 0,9.
-    daily_new_limit: Kartu baru per hari
+    daily_new_limit: Kata baru per hari
+    daily_new_limit_hint: "Batas atas kata, hanzi, atau poin tata bahasa yang kamu temui pertama kali setiap hari — bukan target. Masing-masing nanti membuka kartu lain dengan sendirinya, misalnya membaca dan mendengarkan. 0 berarti tidak ada yang baru."
     session_size: Kartu per sesi
     session_size_hint: Berapa kartu yang disajikan dalam satu sesi. Setelah semuanya selesai, sesi memberi tahu dan kamu boleh lanjut.
     learn_ahead_minutes: Jendela belajar lebih awal (menit)
@@ -1647,10 +1699,10 @@ id:
     collocates: Sering muncul bersama
   zhuci:
     title: Partikel nuansa 語氣詞
-    all: Semua
     back: Partikel nuansa
     not_found: Kami belum punya artikel tentang partikel ini.
-    order_hint: "%{count} partikel, yang paling umum lebih dulu. Angkanya menunjukkan seberapa sering partikel itu menutup klausa dalam korpus Taiwan kami."
+    order_hint: "%{count} partikel dalam empat kelompok — inti, sehari-hari di Taiwan, ekor kalimat dan ungkapan tetap, pasangan — lalu ejaan yang akan kamu temui di obrolan."
+    groups: Kelompok
     corpus_count: "%{count} dalam korpus"
     from_grammar: Nuansa yang dibawanya
     as_particle: Sebagai partikel nuansa
@@ -1659,15 +1711,37 @@ id:
     as_grammar: Pokok tata bahasa
     variants: Ejaan lain
     examples: Dalam kalimat nyata
-    also_title: Di mana yang lainnya
-    also_grammar_html: 嗎, 了, dan 的 juga menutup kalimat, tetapi ketiganya urusan tata bahasa, bukan nuansa — penanda tanya, perubahan keadaan, bingkai penegas. Masing-masing punya pelajaran sendiri di bagian tata bahasa.
-    also_elsewhere: 唄 dan 嘞 memang partikel sungguhan, tetapi milik logat Beijing dan bahasa Kanton. Kamu akan membacanya di subtitle dan mendengarnya dari penutur asal Tiongkok; di Taiwan hampir tidak ada yang memakainya, jadi di sini tidak ada kartunya. 咯 adalah partikel yang di Taiwan ditulis 囉 (punya kartu sendiri), sedangkan 咩 tetap terdengar dalam percakapan santai di Taiwan (真的咩？), meski jauh lebih jarang daripada partikel di halaman ini.
+    uses: "Penggunaan"
+    uses_count:
+      one: "%{count} penggunaan"
+      other: "%{count} penggunaan"
+    pointer: Tata bahasa, bukan nuansa
+    in_chat: di obrolan
+    more_pairs: Pasangan lainnya
+    more_pairs_hint: "Setiap bagian tetap membawa maknanya sendiri, jadi pasangan ini tidak perlu kartu sendiri: tautannya membawa ke penggunaan tempat mereka berada."
+    speech_making: Pasangan untuk pidato dan debat
+    speech_making_hint: Terdengar ketika seseorang menjelaskan atau mempertahankan pendapat — dalam debat, rapat, dan pertengkaran keluarga. Jarang dalam tulisan sehari-hari; cukup kenali, jangan dijadikan contoh.
+    chat_columns:
+      particle: Partikel
+      zhuyin: Huruf zhuyin
+      characters: Aksara pinjaman
+      latin: Latin
+    write_yes: Boleh ditulis
+    write_no: Kenali, jangan ditulis
+    behave_title: Cara partikel bergabung dan berperilaku
+    sections:
+      stacking: Cara partikel bertumpuk
+      lengthening: "Partikel yang dipanjangkan: ～ dan …"
+      doubling: Pengulangan
+      sentence_initial: Di awal kalimat
+      question_tags: Ekor pertanyaan
+      not_particles: Bukan partikel, tetapi menutup kalimat
     families:
-      core: Inti sehari-hari
-      mood: Nuansa dan kehangatan
-      taiwan: Khas Taiwan
-      limiting: "“Cuma itu”"
+      core: Partikel inti
+      taiwan: Sehari-hari di Taiwan
+      tails: Ekor kalimat dan ungkapan tetap
       cluster: Gabungan
+      chat: Ejaan di obrolan
   liangci:
     title: Kata penggolong 量詞
     subtitle: Kata penggolong dalam bahasa Mandarin Taiwan — apa yang dihitung masing-masing, dengan kata benda apa dipakai, dan bagaimana tampilnya dalam kalimat nyata.
@@ -1733,7 +1807,6 @@ id:
     export_full: Unduh semua dataku
     mobile_tabs: Bilah bawah di ponselmu
     google_backup_hint: Hubungkan akun Google-mu untuk masuk dengan sekali ketuk. Cadangan ke Drive adalah langkah terpisah yang bisa kamu lakukan nanti di tab cadangan.
-    font_recommendation: "Bentuk huruf hanzi dan pinyin sekarang ada di bilah atas: tombol 臺 beralih antara huruf kuas kaishu dan huruf sans polos, dan tombol ㄅa menampilkan atau menyembunyikan pinyin. Keduanya diingat di browser ini. Kaishu adalah bawaan dan sebaiknya dipertahankan — huruf ini menampilkan hanzi seperti ditulis tangan, dan begitulah yang diajarkan di sekolah-sekolah Taiwan."
     security: Akses
     save_failed: Belum tersimpan
     saved: Tersimpan
@@ -1791,6 +1864,7 @@ id:
     email_locked: Email tidak bisa diubah.
     continue_google: Lanjut dengan Google
     google_only_note: Akunmu dibuat saat pertama kali masuk. Tidak ada pendaftaran terpisah dan tidak ada kata sandi.
+    terms_note_html: Dengan masuk, kamu menyetujui %{terms}. %{privacy} menjelaskan apa yang disimpan dan alasannya.
     google: Akun Google
     link_google: Hubungkan Google
     google_connected: Terhubung sebagai %{email}.
@@ -2130,7 +2204,7 @@ id:
       reference: Beijing
       aria: "%{tone}: kontur nada"
       taipei_note: "Beginilah bunyi nada di Taiwan — inilah yang perlu kamu pelajari."
-      reference_note: Norma di Tiongkok, sebagai pembanding. Angkanya adalah notasi preskriptif yang lazim.
+      reference_note: Norma Putonghua, sebagai pembanding. Angkanya adalah notasi preskriptif yang lazim.
       beijing: Beijing
       beijing_note: "Standar Beijing, hanya sebagai pembanding."
       scale: "Lima tingkat tinggi nada, dari rendah ke tinggi. Baca setiap garis dari kiri ke kanan: suara mulai dari mana dan bergerak ke mana. Dalam ucapan sungguhan, suara sedikit bergeser di sekitar garis ini."
@@ -2283,13 +2357,11 @@ id:
     output_placeholder: Ketik kode Cangjie di sini…
     code: Kode
     hint: Ketik huruf untuk menyusun kode, lalu Spasi (atau angka) untuk memilih hanzi. Backspace untuk mengedit kode, Esc untuk mengosongkannya.
-    open_lessons: Buku pelajaran Cangjie, tombol demi tombol
   cangjie_lessons:
     title: Cangjie
     map: Tata letak
     map_lede: "Dua puluh empat huruf dalam empat keluarga: alam, goresan, tubuh, bentuk. Tekan satu tombol untuk membuka pelajarannya."
     empty: Buku pelajaran Cangjie belum dibangun.
-    open_trainer: Buka latihan papan ketik
     trainer_cta: Berlatih di papan ketik Cangjie
     bank: Hanzi dalam pelajaran ini
     index_title: Semua hanzi di tombol ini
@@ -2406,6 +2478,7 @@ id:
     record: Rekam
     alpha: "Alfa: penilaian pelafalan masih aktif dikembangkan — skornya kadang bisa aneh."
     record_hint: Kamu yang memulai rekaman; rekaman berhenti sendiri.
+    keeping: "Ini akun uji: rekamanmu disimpan agar pembuat aplikasi bisa mendengarkannya dan memeriksa penilaian. Rekaman itu dihapus saat kamu mengatur ulang progres atau menghapus akun."
     listening: Mendengarkan…
     stop: Berhenti
     recording: Merekam — silakan bicara. Rekaman berhenti sendiri.
@@ -2856,7 +2929,7 @@ id:
     create: Buat rencana
     edit: Ubah rencana
     by_date: sebelum %{date}
-    per_day_html: Sekitar <strong>%{count} item baru per hari</strong> — kira-kira <strong>%{minutes} menit/hari</strong> termasuk pengulangan.
+    per_day_html: Hingga <strong>%{count} item baru per hari</strong>.
     today_title: Dek hari ini
     today_counts: "%{due} perlu diulang · %{fresh} baru"
     today_button: Pelajari dek hari ini
@@ -2953,7 +3026,16 @@ id:
       attempts: "percobaan: %{count}"
       mic_denied: Tidak ada akses mikrofon. Izinkan di browser untuk mengikuti cek ini.
       offline: Penilaian pelafalan sedang tidak tersedia — lanjutkan saja.
-      hint: Coba sebanyak yang kamu mau; yang dihitung rata-ratanya. Skor ini hanya patokan kasar, bukan vonis — model akustiknya sengaja dibuat longgar. Lanjutkan kalau kamu sudah puas.
+      retry: Belum pas. Coba lagi.
+      fallback: Pilih nadanya saja
+      hint: Percobaan yang meleset tidak dihitung. Setelah dua kali meleset, kamu cukup memilih nadanya. Skor ini hanya patokan kasar, bukan vonis.
+    level_up:
+      body_html: Kata-kata ini mudah bagimu — kamu kami naikkan ke %{level}. Kata baru berikutnya akan diambil dari level ini. Kamu bisa mengubahnya di %{profile}. Untuk menandai kata yang sudah kamu kuasai, %{placement}.
+      profile: profilmu
+      placement: ikut tes penempatan
+    skip_hint:
+      body_html: Kata-kata ini tampaknya mudah bagimu. Kamu bisa %{skip} atau %{placement}.
+      skip: melewati langkah-langkah awal
     writing:
       hint: Tunjukkan
       skip: Lewati
@@ -2962,10 +3044,11 @@ id:
       skipped: Dilewati — nanti muncul lagi
       hint_help: Membuka kerangka dihitung sebagai ingatan yang goyah; melewati dihitung sebagai salah, dan kartunya kembali lagi di sesi ini. Tulis dengan benar, maka kartunya dihitung sudah dikuasai.
     quota_title: Target hari ini terlampaui — %{multiple}x lipat
-    quota_body: "%{count} kartu baru hari ini, padahal targetnya %{quota}."
+    quota_body: "%{count} kata baru hari ini, padahal targetnya %{quota}."
     quota_warning: Pengulangan berjarak lebih efektif dalam sesi singkat setiap hari daripada satu sesi panjang. Kalau mau lanjut, silakan — tidak ada yang melarang.
     continue: Lanjut dengan %{count} berikutnya
     continue_anyway: Tetap lanjut
+    next_sitting: Sesi berikutnya
     next_heading: Selanjutnya
     play: Putar
     grade_help:
@@ -3180,6 +3263,25 @@ id:
       sources_lede: Halaman tempat akun baru menekan Masuk, dan berapa banyak dari mereka yang pernah mengulang kartu.
       source: Halaman
       direct: Langsung ke halaman masuk
+      activation:
+        title: Aktivasi menurut minggu pendaftaran
+        lede: "Akun menurut minggu pendaftaran (waktu Taipei), %{weeks} minggu terakhir, tanpa admin. Hari dihitung menurut zona waktu pelajar. Hari lain: mengulang kartu pada setidaknya dua hari berbeda. Setelah seminggu: mengulang kartu %{days} hari atau lebih setelah mendaftar. Tanda pisah berarti kohort masih terlalu baru untuk dinilai; total tiap kolom hanya menghitung kohort yang sudah cukup lama."
+        week: Minggu daftar
+        total: Total
+        columns:
+          signups: Mendaftar
+          rated: Mengulang kartu
+          ten: "%{reviews}+ pengulangan"
+          second_day: Hari lain
+          week_later: "Setelah %{days} hari"
+        reminders: "Pengingat: terkirim, diklik, belajar"
+        reminders_lede: "Email yang terkirim dalam %{days} hari terakhir dan %{days} hari sebelumnya, tanpa admin. Diklik: tautan apa pun di email. Belajar: mengulang kartu setelah email pada hari yang sama menurut zona waktu pelajar."
+        recent: "%{days} hari terakhir"
+        previous: "%{days} hari sebelumnya"
+        outcomes:
+          sent: Terkirim
+          clicked: Diklik
+          studied: Belajar
     activity: Aktivitas
     activity_intro: "%{count} peristiwa dalam %{days} hari terakhir. Log menyimpan %{retention} hari."
     activity_empty: Belum ada yang tercatat.
@@ -3212,7 +3314,6 @@ id:
     level: Level
     start_level: Mulai sebagai
     display: Ruby dan arah teks
-    path_steps: Langkah peta belajar yang selesai
     practice_runs: Putaran latihan
     plan: Rencana
     placement: Tes penempatan
@@ -3280,6 +3381,7 @@ id:
     licenses: Lisensi dan kredit
     privacy: Privasi
     terms: Ketentuan
+    imprint: Informasi hukum
     support: Dukung situs ini
   support:
     title: Dukung situs ini
@@ -3370,55 +3472,75 @@ id:
   licenses:
     moe_notice: 使用說明 — pemberitahuan penggunaan resmi, dimuat utuh sesuai syarat lisensinya
     title: Lisensi dan kredit
-    intro: TaiwanCards dibangun, dengan rasa terima kasih, di atas sumber terbuka berlisensi bebas dan data bahasa resmi Taiwan. Setiap sumber ditautkan ke asal dan lisensinya.
-    projects_title: Karya terbuka kami sendiri
-    projects_note: "TaiwanCards bertumpu pada serangkaian riset linguistik terbuka tentang bahasa Mandarin Taiwan: pipeline korpus yang membangun datanya, analisis asal-usul yang menjaga data tetap khas Taiwan, pustaka pengolahan sinyal di balik penilaian pelafalan, dan dataset yang sudah diterbitkan. Semuanya terbuka, termasuk aplikasi ini."
+    intro: "Di sini tercantum semua yang menjadi pijakan TaiwanCards — lengkap dengan nama, tautan, dan lisensinya. Tidak ada yang diambil “dari mana saja di internet”: setiap kamus, korpus, fon, dan rekaman punya sumber yang bisa kamu buka dan periksa, dan lisensi atau syarat yang kami ikuti saat memakainya disebutkan."
+    projects_title: Kode dan data terbuka kami
+    projects_lead: "Kode TaiwanCards terbuka sepenuhnya: seluruh aplikasinya ada di GitHub. Semua yang berguna bukan hanya bagi kami dipisahkan menjadi pustaka dan dataset tersendiri."
+    projects_note: "TaiwanCards sendiri berdiri di atasnya: dsprb dan dtwrb mendengarkan pelafalan dan mencocokkannya dengan rujukan yang sama dengan yang diterbitkan di twsyllables, twfilter memilih teks yang benar-benar Taiwan, dan urutan goresannya sama dengan yang ada di taiwan-strokes. Bagi linguis, peneliti, dan pengembang: silakan pakai yang sudah jadi — kode, tabel, dan hasil pengukuran, masing-masing lengkap dengan lisensi dan dokumentasinya."
     groups:
-      app: Aplikasi dan persiapan datanya
-      pipeline: Pembangunan korpus dan analisis asal-usul
-      gems: Pustaka pengolahan sinyal
-      datasets: Dataset yang diterbitkan
+      app: Aplikasi
+      taiwan: Pustaka untuk bahasa Mandarin Taiwan
+      signal: Pengolahan sinyal suara
+      datasets: Dataset
     works:
-      taiwancards: Aplikasi belajar secara utuh — Rails, importer, pengulangan berjarak, penilaian pelafalan, simulasi ujian. Tidak ada yang disembunyikan.
-      corpora: Pengunduhan, pengolahan, perapian, kalibrasi, pembersihan, dan analisis setiap sumber yang menjadi bahan kamus.
-      twpipeline: Pembangunan korpus bahasa Mandarin Taiwan — sembilan tahap JSONL, dari hasil crawl mentah sampai korpus yang sudah disegmentasi dan diberi anotasi frekuensi.
-      twfilter: "Analisis asal-usul: inventaris aksara, ortografi, serta penanda leksikal dan gramatikal yang membedakan bahasa Mandarin Taiwan dari pemakaian di Tiongkok, Hong Kong, dan Asia Tenggara."
-      dsprb: Pengolahan sinyal suara dalam Ruby murni — dekode WAV, spektrum daya FFT, MFCC, pelacakan tinggi nada YIN. Pustaka inilah yang menilai pelafalanmu.
-      dtwrb: Dynamic time warping dengan pita Sakoe-Chiba dan perataan barycenter DBA. Pustaka ini membandingkan rekamanmu dengan kontur rujukan.
-      twngrams: Frekuensi n-gram kata dan hanzi dari korpus bahasa Mandarin Taiwan, dilepas ke domain publik.
-      twsyllables: Inventaris suku kata beserta zhuyin, pinyin, dan sebaran nada di seluruh korpus.
-      twfilter_tables: Tabel rujukan yang dipakai twfilter untuk menilai asal-usul — pasangan ortografi, penanda leksikal, inventaris aksara.
-    open_source_title: Sumber terbuka
+      taiwancards: "Seluruh aplikasinya: kamus, pengulangan berjarak, kursus, penilaian pelafalan, simulasi ujian TOCFL."
+      corpora: "Alur pengolahan data offline di balik aplikasi: pengumpulan sumber, ekstraksi kalimat, segmentasi, frekuensi — dan pengujian statistik atas semua itu."
+      taiwan_strokes: "Urutan goresan untuk 6.063 hanzi: data Kementerian Pendidikan Taiwan tanpa perubahan, dalam format Hanzi Writer. Hak atas datanya tetap milik Kementerian: hanya untuk pemakaian nonkomersial, tanpa karya turunan."
+      taiwan_phonetics: "Zhuyin, Hanyu Pinyin, Tongyong Pinyin, Wade–Giles, dan MPS II: konversi dua arah, validasi suku kata, dan aturan perubahan nada yang berlaku di Taiwan. Untuk Ruby dan JavaScript, tanpa dependensi."
+      twfilter: "Memeriksa apakah sebuah teks benar-benar dari Taiwan: inventaris hanzi, ortografi, kosakata. Menyaring teks dari Tiongkok, Hong Kong, dan Singapura serta bahasa Kanton tulis — dan menjelaskan setiap penolakan."
+      twpipeline: "Membangun korpus bahasa Mandarin Taiwan dari hasil penjelajahan web: memilih situs Taiwan, membersihkan, memeriksa asal-usul, memisahkan teks menjadi kata — sampai ke tabel n-gram."
+      dsprb: "Analisis akustik ucapan dalam Ruby murni: spektrum, MFCC, frekuensi dasar (pitch) dengan YIN, forman. Pustaka inilah yang mendengarkan pelafalanmu."
+      dtwrb: "Penyelarasan deret waktu (DTW) dan perataan rujukan (DBA). Pustaka ini membandingkan rekamanmu dengan kontur rujukan."
+      twsyllables: "Data akustik rujukan untuk suku kata bahasa Mandarin Taiwan: pengukuran dan templat untuk 1.388 kombinasi suku kata dan nada, norma aspirasi, serta kalibrasi untuk penilaian pelafalan. Semuanya dihitung dari rekaman studio; rekamannya sendiri tidak ada di dataset."
+      twngrams: "Kata dan rangkaian hingga empat kata dari web Taiwan: untuk masing-masing, di berapa banyak situs ia muncul. Hanya hitungan, tanpa teks. Dilepas ke domain publik."
+      twfilter_tables: "Tabel yang menjadi dasar kerja twfilter: inventaris hanzi, pasangan ortografi, penanda leksikal. Setiap berkas punya lisensinya sendiri; semuanya mengizinkan pemakaian komersial."
+    open_source_title: Kode terbuka pihak lain yang kami pakai
     fonts_title: Fon
-    fonts_note: Ketiganya kami hosting sendiri. Dua di antaranya kami sertakan dalam bentuk yang sudah diubah, dan hal itu dinyatakan di bawah.
+    fonts_note: "Ketiganya ada di server kami sendiri. Fon kaishu kami sajikan dalam bentuk yang sudah diubah, seperti dijelaskan di bawah."
     corpora_title: Korpus dan kamus
     corpora_note: Setiap korpus teks di database, beserta lisensi yang menyertainya. Hanya sumber yang lisensinya mengizinkan pemakaian bebas sekaligus komersial yang ditampilkan di sini; sisanya hanya dipakai untuk statistik dan tidak ada satu kalimat pun darinya yang disimpan.
     data_title: Data rujukan
-    data_note: "Lembaga yang materi rujukannya menjadi dasar aplikasi ini: daftar level, inventaris goresan, standar hanzi, tabel kalender, dan skala klasifikasi. Ini daftar fakta, bukan karya kreatif, jadi kami mencantumkannya sebagai kredit, bukan sebagai lisensi. Kalau sebuah lembaga merilis materinya dengan lisensi tertentu, lisensi itu disebutkan."
-    outro: Semua konten Mandarin memakai hanzi tradisional Taiwan dan dicek silang dengan kamus Kementerian Pendidikan Taiwan. Nama, merek, dan teks pelajaran tetap menjadi milik pemiliknya masing-masing.
+    data_note: "Lembaga dan proyek yang materi rujukannya menjadi dasar aplikasi ini: daftar level, inventaris goresan, standar bentuk hanzi, tabel kalender, dan skala klasifikasi. Daftar level, kalender, dan skala adalah fakta, bukan karya kreatif, jadi semuanya dicantumkan sebagai sumber, bukan sebagai materi berlisensi. Kalau suatu materi dirilis dengan lisensi tertentu, lisensi itu disebutkan."
+    statistics_title: "Hanya statistik"
+    statistics_note: "Sumber yang hanya kami ambil angkanya: frekuensi, model pemisahan teks menjadi kata, dan kalibrasi penilaian pelafalan. Tidak ada satu kalimat atau rekaman pun dari sumber-sumber ini di dalam aplikasi."
+    outro: "Semua konten Mandarin memakai hanzi tradisional Taiwan dan dicek silang dengan kamus Kementerian Pendidikan Taiwan. Tidak ada sumber yang masuk ke sini begitu saja: kalau lisensinya tidak mengizinkan teksnya disimpan, yang kami ambil hanya statistiknya, dan tidak ada satu kalimat pun darinya yang tersisa di database. Nama, merek, dan teks pelajaran tetap menjadi milik pemiliknya masing-masing."
     items:
       moe_audio: Audio untuk hanzi dan kata. Rekaman Kementerian Pendidikan Taiwan, versi data 20260626. Berkas disajikan tanpa diubah; aplikasi hanya membatasi pemutaran pada kata entri.
-      cc_cedict: Kamus komunitas Mandarin–Inggris — bacaan, arti, dan pasangan hanzi tradisional/sederhana.
-      makemeahanzi: Penguraian radikal dan etimologi hanzi.
+      cc_cedict: "Kamus komunitas Mandarin–Inggris. Kamus ini melengkapi bacaan atau arti bahasa Inggris jika kamus Kementerian Pendidikan tidak memuatnya, dan menjadi salah satu sumber untuk menentukan kata penggolong yang dipakai bersama suatu kata benda."
+      makemeahanzi: "Penguraian hanzi menjadi komponen beserta etimologinya, ditambah arti bahasa Inggris dan pinyin cadangan bila tidak ada sumber lain. Kami hanya memakai berkas dictionary.txt."
       hanzi_writer: Mesin penulisan dan animasi goresan demi goresan yang dipakai dalam latihan menulis.
-      hanzilookup: Pengenalan tulisan tangan yang mengubah goresanmu menjadi hanzi, sepenuhnya offline. Mesinnya berlisensi MIT; data pengenalnya dibangun dari urutan goresan standar Kementerian Pendidikan, urutan yang diajarkan di Taiwan.
-      unihan: Database Han dari Unicode — bacaan kanonis dan properti hanzi, serta bacaan Jepang, bentuk baru, dan daftar kanji Jōyō dan Jinmeiyō yang menjadi dasar edisi bahasa Jepang. © 1991–2026 Unicode, Inc., dengan lisensi Unicode License V3.
-      opencc: Tabel STCharacters, dipakai untuk mengubah hanzi sederhana menjadi hanzi tradisional saat kamu menempelkan teks. Setiap penggantian yang dilakukannya ditampilkan kembali kepadamu. Tabel varian Jepangnya (JPVariants, JPShinjitaiCharacters) memasangkan hanzi Taiwan dengan bentuk Jepangnya untuk edisi bahasa Jepang.
-      roboto: Fon antarmuka, dipakai untuk huruf Latin dan pinyin. Kami hosting sendiri, tidak dimuat dari Google, jadi tidak ada permintaan yang terkirim ke pihak ketiga saat kamu membuka halaman.
-      noto_sans_tc: Fon bawaan untuk hanzi tradisional. Juga kami hosting sendiri.
-      tw_kai: "Fon kuas kaishu milik Taiwan dari CNS11643 全字庫, diterbitkan oleh 數位發展部. Fon inilah yang dipakai untuk opsi tulisan tangan, dan garis 臺 darinya menjadi dasar logo situs. Kami hanya menyertakan sebagiannya: berkasnya dikurangi menjadi hanzi yang benar-benar dipakai aplikasi ini, dan logonya memuat garis yang diambil dari fon itu, jadi salinan di sini sudah diubah, bukan asli."
-      moe: Bentuk hanzi standar Kementerian Pendidikan, himpunan 4808 hanzi umum, dan frekuensi hanzi.
+      hanzilookup: "Pengenalan tulisan tangan: mengubah goresan yang kamu gambar menjadi hanzi, sepenuhnya offline. Mesinnya adalah porting HanziLookup karya Jordan Kiang dan didistribusikan dengan lisensi GNU GPL. Data pengenalnya kami bangun sendiri dari urutan goresan standar Kementerian Pendidikan, urutan yang diajarkan di Taiwan."
+      unihan: "Database Han dari Unicode: jumlah goresan, bacaan Jepang, bentuk baru hanzi (shinjitai), serta daftar kanji Jōyō dan Jinmeiyō yang menjadi dasar edisi bahasa Jepang. © 1991–2026 Unicode, Inc., dengan lisensi Unicode License V3."
+      opencc: Tabel STCharacters, dipakai untuk mengubah hanzi sederhana menjadi hanzi tradisional saat kamu menempelkan teks. Semua penggantian yang dilakukan ditampilkan dalam daftar. Tabel varian Jepangnya (JPVariants, JPShinjitaiCharacters) memasangkan hanzi Taiwan dengan bentuk Jepangnya untuk edisi bahasa Jepang.
+      cangjie_table: "Tabel kode Cangjie generasi kelima, 單字碼表《五倉世紀》 dari chinesecj.com. Kami mengambil hanzi Big5 darinya; kode yang ambigu kami telaah dan sempurnakan sendiri."
+      fsrs: "Algoritme pengulangan berjarak FSRS. Penjadwal kami adalah porting py-fsrs ke Ruby dengan parameter bawaannya."
+      g2pw: "Model bacaan untuk hanzi yang punya lebih dari satu bacaan. Kami jalankan secara offline: model ini mengusulkan bacaan istilah yang tidak tercatat di kamus Kementerian Pendidikan, serta urutan bacaan dalam entri kamus. Tidak termasuk dalam aplikasi."
+      ckip: "Pengenalan nama diri dari Academia Sinica. Kami jalankan secara offline: dari situ disusun daftar nama yang membantu memisahkan teks menjadi kata. Tidak termasuk dalam aplikasi."
+      interface: "Pustaka-pustaka inilah penopang antarmuka: navigasi tanpa memuat ulang halaman, tooltip, dan gaya tampilan."
+      roboto: Fon utama antarmuka, dipakai untuk huruf Latin dan pinyin. Ada di server kami sendiri, tidak dimuat dari Google, jadi tidak ada permintaan yang terkirim keluar saat kamu membuka halaman.
+      noto_sans_tc: Fon cadangan untuk hanzi tradisional yang tidak ada di fon kaishu. Juga kami hosting sendiri.
+      tw_kai: "Fon kuas kaishu milik Taiwan dari CNS11643 全字庫, diterbitkan oleh 數位發展部. Fon inilah yang dipakai untuk hanzi di seluruh situs, dan garis 臺 darinya menjadi dasar logo situs. Kami hanya menyertakan sebagiannya: berkasnya dikurangi menjadi hanzi yang benar-benar dipakai aplikasi ini, dan logonya memuat garis yang diambil dari fon itu, jadi salinan di sini sudah diubah, bukan asli."
+      moe: Bentuk hanzi standar Kementerian Pendidikan dan himpunan 4808 hanzi umum.
       bopomofo_audio: Rekaman simbol zhuyin dari paket komponen terbuka MOE 國語注音符號手冊, dirilis terpisah dengan lisensi CC BY 4.0. 2017 © 教育部,國語注音符號手冊-開放部件.
       tocfl: Daftar kosakata bertingkat resmi TOCFL, level demi level.
-      naer: National Academy for Educational Research — tolok ukur TBCL, korpus COCT, dan tabel frekuensi kata umum.
+      naer: "National Academy for Educational Research: standar TBCL beserta tabel frekuensi hanzi dan kata serta butir tata bahasanya, korpus COCT, dan istilah dwibahasa 樂詞網."
       moe_strokes: Daftar baku nama goresan yang menjadi dasar inventaris goresan dasar dan goresan gabungan.
-      moe_stroke_order: "Urutan dan bentuk goresan untuk animasi, latihan menulis, dan jumlah goresan: standar yang diajarkan di Taiwan."
+      moe_stroke_order: "Urutan dan bentuk goresan untuk animasi, latihan menulis, dan jumlah goresan: standar yang diajarkan di Taiwan. Datanya milik Kementerian; kami hanya mengubah format berkasnya — urutan dan bentuk goresan tetap seperti di sumbernya."
       cns11643: "Tabel aksara resmi Taiwan: jumlah dan jenis goresan, rekaman suku kata, serta bacaan aksara langka yang tidak ada di kamus Kementerian Pendidikan."
-      moe_idioms: "Kamus resmi 成語: definisi, sumber klasik, kisah asal-usul, dan contoh untuk setiap idiom. Teks aslinya ditampilkan apa adanya — lisensinya melarang adaptasi; arti dan catatan dalam bahasa lain kami tulis sendiri."
+      moe_idioms: "Kamus resmi 成語: definisi, sumber klasik, kisah asal-usul, dan contoh untuk setiap idiom. Teks kamusnya ditampilkan apa adanya — lisensinya melarang adaptasi; terjemahan dan penjelasannya kami tulis sendiri."
       cwa: Skala curah hujan, kategori topan, dan rentang indeks UV.
       tbrs: Klasifikasi teh, tahap pengolahan, dan tingkat oksidasi kultivar Taiwan.
       hko: Tabel kalender lunar dan musim matahari (jieqi) yang menjadi dasar perhitungan tanggal hari raya.
-      xiaoxuetang: Bentuk hanzi kuno hasil jiplakan — aksara tulang ramalan, aksara perunggu, dan aksara segel. Dilepas ke domain publik.
+      xiaoxuetang: "Tabel rima 廣韻 yang menjadi dasar deret fonetis hanzi. Domain publik."
+      ancient_scripts: "Gambar bentuk kuno hanzi: aksara tulang ramalan, aksara perunggu, aksara segel, dan aksara lishu. Domain publik."
+      dgpa: "Kalender instansi pemerintah: hari libur, hari raya, dan hari Sabtu yang menjadi hari kerja."
+      tourism: "Daftar hari raya dan festival Taiwan."
+      g0v: "Salinan cermin (mirror) kamus Kementerian Pendidikan, tempat kami mengunduh kamus itu. Isi kamusnya milik Kementerian."
+      moe_taigi: "Ejaan dan romanisasi kata-kata bahasa Hokkien Taiwan dicek dengan kamus Kementerian Pendidikan ini."
+      metro_map: "Koordinat stasiun untuk peta jalur MRT."
+      lrclib: "Pencarian lirik lagu saat kamu menyusun dek dari sebuah lagu. Lirik lagu milik penciptanya."
+      moj_law: "Teks undang-undang Taiwan. Dari teks ini dihitung frekuensi kata dan model pemisahan teks menjadi kata."
+      hplt: "Hasil penjelajahan web terbuka. Dari bagian Taiwannya kami menghitung kata-kata mana yang muncul berdampingan — untuk memisahkan teks menjadi kata — dan menyusun dataset twngrams."
+      contrast_voices: "Rekaman penutur dari Tiongkok, diambil dari Wikimedia Commons. Hanya dipakai untuk kalibrasi penilaian pelafalan, sebagai bahan pembanding. Tidak ada templat rujukan yang dibuat darinya, dan rekaman ini tidak pernah diputar di aplikasi."
   help:
     title: Bantuan
     intro: Tur singkat tentang apa saja yang bisa kamu lakukan di sini. Semuanya dipakai bersama — kamus, pelajaran, daftar — tetapi progresmu hanya milikmu.
@@ -3752,7 +3874,7 @@ id:
     attribution: Peta digambar dari koordinat stasiun yang terbuka — kontributor OpenStreetMap, serta data stasiun yang diterbitkan Taipei Rapid Transit Corporation di bawah Open Government Data License Taiwan. Posisinya nyata; lingkaran kosong adalah stasiun transit. Jalur cabang digambar sebagai segmen terpisah, jadi celah pada satu warna berarti cabang, bukan rel yang hilang.
   culture:
     title: Catatan budaya Taiwan
-    lede: "Catatan singkat tentang bagaimana kehidupan sehari-hari di Taiwan sebenarnya berjalan. Sebagian besar terkait dengan satu pelajaran kursus, dari kata-kata pertama sampai A2."
+    lede: "Catatan singkat tentang bagaimana kehidupan sehari-hari di Taiwan sebenarnya berjalan. Sebagian besar terkait dengan satu pelajaran kursus, dari kata-kata pertama sampai B1."
     stages: Tahap kursus
     empty: Belum ada catatan.
     from_lesson: Pelajaran %{number}
@@ -3876,7 +3998,7 @@ id:
   page_help:
     word_pairs_html: "<p>Pasangan dan trio kata yang mudah tertukar karena bahasa Indonesia memakai satu kata untuk semuanya: “bisa” untuk 會, 能 dan sering juga 可以, “tidak” untuk 不 dan 沒, “lagi” untuk 再 dan 又. Pertama aturannya, lalu contoh untuk tiap kata, lalu kesalahan yang paling sering dibuat orang.</p><p>Latihan di bagian bawah tidak menyimpan apa pun: jawab, dan kamu langsung melihat kenapa kata itulah yang benar. Halaman kamus untuk kata-kata ini menautkan ke set masing-masing.</p>"
     dictation_html: "<p>Dengarkan rekaman asli dan tulis apa yang kamu dengar. Suaranya dari penutur asli Taiwan, dan kalimatnya diurutkan menurut level kata: 1 yang paling mudah.</p><p>Dengarkan sesering yang kamu perlukan. Kalau terlalu cepat, perlambat dengan tombol di sebelahnya. Terjemahan membuka artinya kalau kamu benar-benar tidak bisa menangkapnya.</p><p>Kamu bisa mengetik zhuyin langsung di sini: nyalakan ㄅㄆㄇ lalu tekan tombol tata letak Taiwan atau tombol di layar. Nada ditulis dengan 6, 3, 4, dan 7; nada 1 tidak diberi tanda.</p>"
-    desk_html: "<p>Layar beranda mengikuti mode yang kamu pilih. <strong>TOCFL</strong> menampilkan hitung mundur ke ujian, kesiapan per level, soal TOCFL resmi, dan tata bahasa level itu. <strong>Kata-katamu</strong> menampilkan pengulangan dek milikmu sendiri dan cara cepat menambahkan kata dari kelas. <strong>Metode kami</strong> menampilkan langkah berikutnya di fonetik atau kursus, ditambah kartu hari ini. Ganti mode di profilmu atau lewat tautan “ubah” di sebelah judul.</p><p>Penghitung: <strong>perlu diulang</strong> adalah jumlah kartu yang jatuh tempo hari ini menurut jadwal FSRS, <strong>baru</strong> adalah berapa banyak materi yang belum pernah dilihat yang siap ditambahkan aplikasi (kuotanya dari rencanamu, atau dari pengaturan kalau tidak punya rencana), dan <strong>aktif</strong> adalah jumlah semua kartu yang sedang berjalan. Tombol besar selalu membawamu ke tempat yang paling masuk akal untuk melanjutkan.</p>"
+    desk_html: "<p>Layar beranda mengikuti mode yang kamu pilih. <strong>TOCFL</strong> menampilkan hitung mundur ke ujian, kesiapan per level, soal TOCFL resmi, dan tata bahasa level itu. <strong>Kata-katamu</strong> menampilkan pengulangan dek milikmu sendiri dan cara cepat menambahkan kata dari kelas. <strong>Metode kami</strong> menampilkan pelajaranmu berikutnya (mula-mula langkah pertama tentang bunyi dan zhuyin, lalu kursus), ditambah kartu hari ini. Ganti mode di profilmu atau lewat tautan “ubah” di sebelah judul.</p><p>Penghitung: <strong>perlu diulang</strong> adalah jumlah kartu yang jatuh tempo hari ini menurut jadwal FSRS, <strong>baru</strong> adalah berapa kata baru yang masih bisa kamu ambil hari ini (jatah hariannya dari rencanamu, atau dari pengaturan kalau tidak punya rencana), dan <strong>antrean</strong> adalah jumlah semua kata yang sedang berjalan. Tombol besar selalu membuka sesi kartumu: pengulangan dulu, lalu kata baru.</p>"
     progress_html: "<p><strong>Runtunan</strong> adalah jumlah hari berturut-turut yang ada pengulangannya. Satu hari dihitung dari tengah malam ke tengah malam menurut zona waktu perangkatmu; kalau kamu bepergian, hari yang sudah terhitung tidak berubah. Setelah 30 hari berturut-turut, jeda sampai 2 hari tidak lagi memutus runtunan, dan setelah 90 hari berturut-turut tanpa istirahat, jeda sampai 4 hari. Hari istirahat tidak ditambahkan ke hitungan, dan setelah istirahat, hitungan menuju hari istirahat berikutnya mulai dari awal. <strong>Retensi</strong> adalah persentase jawaban “Tahu” atau lebih di antara kartu yang menurut FSRS sudah waktunya: kalau angkanya jauh di bawah target di pengaturan, intervalnya terlalu panjang.</p><p>Status: <strong>belum dilihat</strong> berarti belum pernah muncul, <strong>sedang dipelajari</strong> masih dalam langkah belajar, <strong>muda</strong> punya interval di bawah tiga minggu, <strong>matang</strong> di atasnya. <strong>Kartu bandel</strong> adalah kartu yang kamu lupakan berulang kali; mempelajarinya ulang secara manual lebih hemat daripada terus memutarnya lewat jadwal.</p>"
     plan_html: "<p>Tentukan target level TOCFL dan tanggalnya, lalu aplikasi menghitung berapa banyak materi baru per hari yang dibutuhkan untuk menuntaskan level itu tepat waktu. Kuotanya dihitung ulang setiap hari dari apa yang sudah dipelajari, jadi satu hari terlewat tidak merusak rencana — kuotanya hanya naik sedikit.</p><p>Kalau kuotanya terlalu berat, angkanya ditandai kuning: level itu tidak akan tuntas sebelum tanggal tersebut, jadi mundurkan tanggalnya atau turunkan targetnya satu level.</p>"
     cangjie_lessons_html: "<p>Cangjie adalah cara orang Taiwan mengetik hanzi tradisional berdasarkan bentuk, bukan bunyi: satu hanzi dipotong menjadi bagian-bagian yang terlihat, dan tiap bagian adalah satu tombol huruf Latin. Buku pelajaran ini hanya membahas generasi kelima metode ini (倉頡五代) — bukan Cangjie 3, dan bukan Cangjie versi sederhana.</p><p>Urutannya begini: empat pelajaran tentang cara kode disusun, lalu satu pelajaran per tombol untuk kedua puluh enam tombol, lalu aturan pemotongan dan daftar tertutup pengecualiannya. Bukunya ditutup dengan hanzi khas Taiwan dan seluruh Novice 1–2.</p><p>Setiap pelajaran punya latihannya sendiri: sebutkan tombol dari suatu bentuk, sebutkan tombol pertama sebuah hanzi, pilih potongan yang benar, dan ketik kode lengkapnya. Mengetik bebas ada di tempat terpisah, di <strong>Latihan Cangjie</strong> pada menu Latihan.</p>"
@@ -3887,11 +4009,10 @@ id:
     zhuyin_trainer_html: "<p>Di sini zhuyin dipelajari sebagai aksara tersendiri, tanpa tongkat huruf Latin. Kamu mendengar bunyi lalu memilih simbolnya — sengaja tidak ada pinyin di layar, karena kalau ada, yang tertanam di kepala adalah “ㄅ sama dengan huruf b”, bukan “ㄅ adalah bunyi ini”.</p><p>Simbol muncul dalam blok menurut tempat pengucapannya, bukan berurutan dari atas ke bawah tabel. Blok baru terbuka setelah blok sebelumnya selesai. Pilihan jawabannya sengaja dibuat mirip: bentuk yang serupa dan bunyi dari tempat pengucapan yang sama — pilihan acak hanya akan memberi ilusi kemajuan.</p><p>Satu simbol dianggap dikuasai setelah tiga jawaban benar berturut-turut, dan harus cepat: menjawab benar tetapi lambat berarti kamu masih memikirkannya, belum mengenalinya, dan penghitungnya tidak bergerak. Kamu bisa berhenti kapan saja.</p>"
     numbers_html: "<p>Angka hanya butuh segelintir hanzi, dan kamu memang perlu semuanya — tetapi kesulitan sebenarnya bukan hanzinya, melainkan satuan besarnya.</p><p>Bahasa Mandarin mengelompokkan angka per empat digit: 萬 adalah 10.000 (persis “ceban” dalam bahasa pasar, yang berasal dari bahasa Hokkien), dan semua yang lebih besar dibangun di atasnya. Itulah sebabnya satu juta adalah 一百萬 dan satu miliar adalah 十億. Lima bagian di bawah bergerak dari hanzi sampai jebakannya; bagian terakhir membahas tahun 民國, yang muncul di setiap formulir Taiwan.</p>"
     practice_phonetics_html: "<p><strong>Zhuyin</strong> (ㄅㄆㄇㄈ, disebut juga bopomofo) adalah alfabet fonetik: 37 simbol, masing-masing terikat pada satu bunyi bahasa Mandarin, ditambah tanda nada. Simbol-simbol ini tidak punya arti lain, jadi tidak mungkin dibaca karena kebiasaan. Zhuyin dipakai untuk menuliskan cara baca di kamus dan buku pelajaran sekolah di Taiwan, dan dengan zhuyin pula orang di sini mengetik.</p><p><strong>Pinyin</strong> adalah ejaan — cara menulis bunyi yang sama dengan huruf Latin, dengan aturannya sendiri. Aturan itu dibuat supaya ringkas, bukan supaya akurat: satu huruf bisa mewakili beberapa bunyi, dan sebagian vokal hilang dari ejaannya. Pinyin berguna sebagai pegangan, tetapi langsung menyesatkan begitu kamu membacanya seperti ejaan bahasa Indonesia: b, d, g di pinyin adalah p, t, k kita, c bukan c, j bukan j.</p><p>Di tabel di bawah, <strong>patokan</strong> ada di depan: satu baris yang memberi tahu apa yang harus diucapkan sekarang juga. Lalu artikulasinya — bagaimana alat ucap bergerak. Di ujung setiap baris, dalam warna oranye, ada kesalahan yang perlu dihindari.</p>"
-    roadmap_html: "<p>Urutan terbaik untuk menjelajahi aplikasi ini kalau kamu mulai dari nol. Tidak ada yang wajib — semuanya juga bisa dibuka dari menu.</p><p>Langkah yang punya latihan akan tercentang sendiri: setelah satu putaran latihan bunyi, setelah sepuluh kata diketik dengan benar, setelah dua puluh pengulangan. Tandai sisanya sendiri kalau kamu merasa siap lanjut.</p><p>Langkah opsional boleh dilewati tanpa akibat apa pun — jalurnya tetap dihitung selesai tanpa langkah itu.</p>"
     label: Cara kerja halaman ini
     typing_html: "<p>Keyboard yang ditampilkan di sini adalah tata letak bopomofo Taiwan — yang tercetak di keyboard yang dijual di Taiwan dan dipakai kebanyakan orang di sini. Tidak ada yang perlu dipasang: tekan tombol yang sama, dan zhuyin-nya muncul.</p><p>Ketik cara baca kata yang ditampilkan, lalu tekan spasi atau Enter untuk memeriksanya. Tombol nada adalah 6 (ˊ), 3 (ˇ), 4 (ˋ), dan 7 (˙); suku kata nada 1 tidak perlu tombol nada.</p><p>Kata-katanya diambil dari kamusmu sesuai urutan belajar, jadi kamu sekaligus melatih cara baca dan mengetik.</p>"
     reader_html: "<p>Baca bahasa Mandarin asli dengan kamus yang sudah terpasang. Kata yang sudah kamu kenal tampil redup; semua kata baru diwarnai menurut level dan digarisbawahi, dengan cara bacanya tercetak di atas.</p><p>Ketuk kata mana pun untuk melihat entri lengkap, audio, dan tombol untuk mulai mempelajarinya. Seluruh teks bisa dijadikan dek dengan satu klik.</p><p>Tempel teks apa pun sendiri, atau impor lirik lagu. Hanzi sederhana selalu diubah dulu menjadi hanzi tradisional.</p>"
-    placement_html: "<p>Tes adaptif yang menemukan levelmu dalam sekitar lima menit, lalu menawarkan untuk menandai semua materi di level itu dan di bawahnya sebagai sudah dikuasai.</p><p>Soal makin sulit selama jawabanmu benar dan makin mudah kalau kamu salah. Perkiraannya sengaja kasar — kamu bisa menyesuaikannya di layar hasil sebelum menerapkannya.</p><p>Penandaan ini aman: apa pun yang sedang kamu pelajari tetap menyimpan progresnya, dan materi yang ditandai disebar ke beberapa minggu ke depan supaya pengulangan tidak menumpuk sekaligus.</p>"
+    placement_html: "<p>Tes adaptif yang menemukan levelmu, menunjukkan perbandingan kemampuan mendengarkan, kosakata, hanzi, dan tata bahasamu, lalu menawarkan untuk menandai semua materi di level itu dan di bawahnya sebagai sudah dikuasai.</p><p>Soal makin sulit selama jawabanmu benar dan makin mudah kalau kamu salah. Delapan soal cepat memberi perkiraan pertama; putaran yang lebih panjang, sekitar sepuluh menit, membuatnya tepat. Kamu bisa menyesuaikan hasilnya sebelum menerapkannya.</p><p>Penandaan ini aman: apa pun yang sedang kamu pelajari tetap menyimpan progresnya, dan materi yang ditandai disebar ke beberapa minggu ke depan supaya pengulangan tidak menumpuk sekaligus.</p>"
     phrases_html: "<p>Ujaran utuh, bukan kosakata. Tiap kartu adalah pola dengan slot yang kamu isi dari kamus, jadi satu baris bisa dipakai untuk seratus pesanan di kedai teh.</p><p>Kartu bertanda <strong>Kata mereka</strong> adalah separuh yang selalu dilewatkan buku percakapan: pertanyaan yang dilontarkan pegawai kepadamu di kasir. Memahami pertanyaan itu lebih penting daripada menyusun kalimat yang sempurna.</p><p>Kalau bentuk dari Tiongkok tetap dimengerti tetapi terdengar seperti bawaan dari luar, bentuk Taiwan yang ditampilkan dan bentuk lainnya dicoret.</p>"
     everyday_html: "<p>Kosakata yang benar-benar khas Taiwan dan tidak ada di daftar ujian mana pun — singkatan untuk memesan minuman, slang dari bahasa Hokkien Taiwan, kata yang dipakai Taiwan ketika Tiongkok memakai kata lain.</p><p>Saring menurut bidang kehidupan atau asal katanya. Kata yang ditandai sebagai kasar memang kasar. Kalau Tiongkok punya padanannya, padanan itu ditampilkan, jadi kamu bisa melihat perbedaannya, bukan sekadar menghafal satu bentuk.</p>"
     variants_html: "<p>Tempat Taiwan berbeda dari Tiongkok, Hong Kong, dan Singapura — dalam cara membaca kata, hanzi yang ditulis, atau pilihan katanya sama sekali.</p><p>Inilah perbedaan yang menandakan bahwa kamu belajar bahasa Mandarin di tempat lain. Apa pun yang masih diperdebatkan atau baru berubah ditandai di teksnya, tidak disajikan sebagai hal yang sudah pasti.</p>"
@@ -3907,7 +4028,7 @@ id:
     sentences_html: "<p>Contoh kalimat lengkap yang diambil dari pelajaran. Setiap kata dalam kalimat menautkan ke entri kamusnya, jadi kamu bisa mengetuk apa pun yang belum dikenal. Pakai filter sumber untuk fokus pada satu buku atau satu pelajaran.</p>"
     search_html: "<p>Tiga kolom yang bisa dipakai bersamaan. <strong>Tulisan atau arti</strong> menerima hanzi atau kata dalam salah satu bahasa situs ini: Indonesia, Inggris, Rusia, Vietnam, Jerman, atau Jepang. <strong>Pinyin</strong> dan <strong>zhuyin</strong> menerima cara baca; nada boleh ditulis dengan tanda, dengan angka setelah tiap suku kata, atau tidak ditulis sama sekali — <code>nǐhǎo</code>, <code>ni3hao3</code>, dan <code>ni hao</code> semuanya menemukan kata yang sama. Kalau kamu menulis nadanya, entri dengan nada yang persis sama muncul lebih dulu, baru kemudian sisanya.</p><p>Centang <strong>cari di bank kalimat</strong>, maka pembagian jenis entri disingkirkan: setiap hasil berupa kalimat dengan katamu ditandai di dalamnya, sepuluh per halaman, disaring menurut level dan gaya. Kalau ada dua kata di kueri, halaman ini juga memberi tahu apakah keduanya biasa dipakai bersama.</p>"
     radicals_html: "<p>214 radikal Kangxi — bahan dasar yang menjadi tempat setiap hanzi dikelompokkan. Ketuk sebuah radikal untuk melihat hanzi yang memuatnya.</p>"
-    zhuci_html: "<p>Partikel yang digantungkan bahasa Mandarin Taiwan di akhir kalimat: 啦, 喔, 耶, 嘛, 齁, dan lainnya. Partikel ini sama sekali tidak menambah arti kamus, tetapi menentukan seluruh nada bicara — kehangatan, ketidaksabaran, peringatan yang ramah, pura-pura kesal. Penutur bahasa Indonesia sebenarnya sudah punya nalurinya, berkat kan, dong, sih, deh, dan lho — meski tidak ada yang sama persis. Kartu diurutkan menurut seberapa sering tiap partikel benar-benar menutup klausa dalam korpus Taiwan kami; buka salah satunya untuk melihat seluruh rentang rasa yang dibawanya, dengan contoh yang diterjemahkan supaya suasananya tetap terasa.</p>"
+    zhuci_html: "<p>Partikel yang digantungkan bahasa Mandarin Taiwan di akhir kalimat: 啦, 喔, 耶, 嘛, 齁, dan lainnya. Partikel ini sama sekali tidak menambah arti kamus, tetapi menentukan seluruh nuansa bicara — kehangatan, ketidaksabaran, peringatan yang ramah, pura-pura kesal. Penutur bahasa Indonesia sebenarnya sudah punya nalurinya, berkat kan, dong, sih, deh, dan lho — meski tidak ada yang sama persis. Kartu dikelompokkan — partikel inti, sehari-hari di Taiwan, ekor kalimat dan ungkapan tetap, pasangan — dan diakhiri dengan ejaan yang akan kamu temui di obrolan; buka salah satunya untuk melihat seluruh rentang rasa yang dibawanya, dengan contoh yang diterjemahkan supaya suasananya tetap terasa.</p>"
     liangci_html: "<p>Kata penggolong (量詞, disebut juga kata satuan) dalam bahasa Mandarin Taiwan adalah kata kecil di antara angka dan kata benda, seperti “sebuah” dan “seekor” dalam bahasa Indonesia: 一<b>本</b>書, 三<b>隻</b>貓. Tiap entri menunjukkan apa yang dihitungnya, kata benda mana yang benar-benar memakainya, dan bagaimana tampilannya dalam kalimat nyata. Daftarnya berasal dari 教育部國語辭典簡編本, CC-CEDICT, dan korpus Taiwan kami. Ada juga permainan untuk mencocokkan kata penggolong yang tepat.</p>"
     tocfl_html: "<p>Progresmu menuju setiap level resmi TOCFL. Hitungannya mencakup setiap hanzi dan kata yang sudah kamu pelajari di bagian mana pun di aplikasi, bukan hanya di sini. Buka sebuah level untuk langsung mempelajarinya atau melihat persis apa yang tersisa.</p>"
     study_html: "<p>Geser seluruh tumpukan sekali — kartu yang salah akan kembali, yang sudah kamu tahu akan pergi. <strong>Geser ke kanan</strong> = aku tahu, <strong>ke kiri</strong> = aku tidak tahu, <strong>ke atas</strong> = terlalu mudah, <strong>ke bawah</strong> = sulit. Tombol panah juga bisa dipakai, dan mengetuk kartu akan membaliknya.</p><p>Materi baru diperkenalkan per tumpukan, dicampur dengan semua kartu yang perlu diulang. Penjadwalannya memakai FSRS, jadi kartu kembali tepat saat kamu hampir lupa.</p>"
@@ -3920,29 +4041,75 @@ id:
     practice_progress_html: "<p>Dua hal berbeda di satu tempat, dan keduanya berasal dari latihan yang berbeda.</p><p><strong>Latihan bunyi</strong> menghitung putaranmu di kartu pengenalan dan latihan mengetik zhuyin, serta menunjukkan simbol yang paling sering salah. Bagian ini muncul begitu kamu menyelesaikan putaran pertama.</p><p><strong>Pelafalan lisan</strong> disusun dari percobaan lewat mikrofon: nada dan konsonan awal mana yang sudah keluar dengan mantap dan mana yang belum. Sebelum kamu berbicara ke mikrofon, bagian ini kosong — itu wajar: bagian ini tidak terhubung dengan kartu.</p>"
   placement:
     china:
-      title: Kamu belajar bahasa Mandarin ragam Tiongkok
+      title: Kamu belajar Putonghua
       body: "Terus terang saja: di sini tidak ada hanzi sederhana sama sekali, dan tidak ada kosakata dari Tiongkok. Tidak ada bagian aplikasi ini yang menuntunmu dari 簡體 ke 正體 — yang ditampilkan selalu sisi Taiwan."
       traditional: Kamu bisa membaca %{percent}%% bentuk tradisional yang kami tunjukkan.
       offer: Kabar baiknya, hampir semuanya bisa kamu bawa. Bahasa Mandarin lisannya sama; yang berubah adalah aksaranya dan beberapa ratus kata. Mulailah dari dua hal itu, dan sisa kosakatamu ikut terbawa.
       variants: Lihat bedanya
       phrases: Dengar cara Taiwan mengatakannya
-    start_short: Versi cepat, %{count} soal
     play: Putar
-    skip: Lewati soal ini
     by_axis: Hasil tiap bagian
-    result_split: Dua level yang berbeda
-    split_hint: Pendengaranmu jauh lebih maju daripada kemampuan membacamu, jadi satu angka saja akan menyesatkan. Pilih mana yang ingin kamu jadikan acuan aplikasi.
     axes:
-      listening: Mendengarkan
+      listening: "Mendengarkan: kata"
+      listening_sentences: "Mendengarkan: kalimat"
       tones: Nada
+      syllables: Suku kata
+      script: Zhuyin
       characters: Hanzi
       lexis: Kosakata
-      sentences: Kalimat
+      sentences: Membaca kalimat
+      grammar: Tata bahasa
+      replies: Menanggapi
+      taiwan: Kata yang dipakai di Taiwan
       traditional: Bentuk tradisional
-      writing: Menulis
-    sides:
-      listening: Lewat pendengaran
-      reading: Lewat bacaan
+    ask:
+      listening: Dengarkan, lalu pilih arti katanya.
+      listening_sentences: Dengarkan, lalu pilih arti kalimatnya.
+      tones: Dengarkan, lalu pilih nada yang kamu dengar.
+      syllables: Dengarkan, lalu pilih suku kata yang kamu dengar.
+      script: Hanzi mana yang dibaca seperti ini?
+      characters: Apa arti hanzi ini?
+      lexis: Apa arti kata ini?
+      sentences: Apa arti kalimat ini?
+      grammar: Kata mana yang mengisi bagian kosong?
+      replies: Apa jawabanmu di sini?
+      taiwan: Kata mana yang dipakai orang di Taiwan untuk ini?
+      traditional: Mana bentuk tradisional hanzi ini?
+    skills:
+      listening: Mendengarkan
+      reading: Kosakata dan membaca
+      characters: Hanzi
+      grammar: Tata bahasa dan tanggapan
+    band_zero: Baru mulai
+    unknown: Aku tidak tahu
+    unknown_hint: Tidak yakin? Bilang saja. Menebak hanya membuat hasilnya kurang akurat.
+    estimate:
+      title: Perkiraan pertama
+      level: Sekitar TOCFL %{band}
+      body: Perkiraan ini baru berdasar beberapa jawaban, jadi bisa meleset satu level ke atas atau ke bawah. Beberapa menit lagi membuatnya lebih tepat dan menunjukkan perbandingan kemampuan mendengarkan, membaca, hanzi, dan tata bahasamu.
+      refine: Perjelas — sekitar 8 menit lagi
+      keep: Pakai ini dulu
+      keep_hint: Dengan perkiraan ini saja, kami mengatur levelmu tetapi tidak menandai kata apa pun sebagai sudah dikuasai.
+    next_title: Langkah berikutnya
+    next:
+      starter:
+        text: "Mulai dari bunyi dan kata yang paling awal: pelajaran Langkah pertama membimbingmu satu per satu."
+        link: Buka Langkah pertama
+      ear:
+        text: "Pendengaranmu tertinggal dari kemampuan membacamu: dengarkan audionya selagi belajar, dan tulis apa yang kamu dengar."
+        link: Latihan dikte
+      characters:
+        text: "Kamu memahami lebih banyak daripada yang bisa kamu baca: mulailah dari hanzi."
+        link: Ke halaman hanzi
+      zhuyin:
+        text: Zhuyin-mu belum mantap, padahal kamu menampilkannya di atas hanzi. Latihan singkat bisa cepat memperbaikinya.
+        link: Latih zhuyin
+      grammar:
+        text: "Tata bahasamu tertinggal dari kosakatamu: pelajari poin tata bahasa untuk levelmu."
+        link: Tata bahasa untuk levelmu
+      traditional:
+        text: "Hanzi tradisional masih membuatmu tersandung: lihat bedanya dengan hanzi sederhana yang kamu kenal."
+        link: Bandingkan bentuk hanzi
     intake:
       experience:
         question: Pernah belajar bahasa Mandarin sebelumnya?
@@ -3969,27 +4136,24 @@ id:
         question: Ragam mana yang kamu pelajari?
         options:
           taiwan: Mandarin Taiwan
-          china: Mandarin Tiongkok
+          china: Putonghua (norma RRT)
           unsure: Tidak yakin
           none: Belum ada, aku baru mulai
+      incomplete: Jawab keempat pertanyaan dulu, ya.
     what_to_expect: Gambaran tes
-    expect_length: Paling banyak %{max} soal — tiap bagian berhenti begitu hasilnya jelas
-    expect_time: Sekitar lima menit, tiap kali ada empat pilihan jawaban
+    expect_length: "%{first} soal cepat dulu, lalu paling banyak %{more} soal lagi kalau kamu ingin hasil yang lebih tepat"
+    expect_time: Sekitar dua menit untuk bagian cepat, kira-kira sepuluh menit untuk seluruh tes
+    expect_unknown: "Kalau tidak tahu jawabannya, tekan “Aku tidak tahu”: menebak hanya mengaburkan hasilnya"
     expect_skip: Kamu bisa mengulang tes atau menyesuaikan hasilnya nanti
     later: Lewati dulu
     title: Tes penempatan
-    intro: Tes adaptif singkat — beberapa kata dan hanzi sekaligus, makin sulit selama kamu bisa mengikuti dan makin mudah kalau kamu tergelincir. Hanya sekitar lima menit. Di akhir tes, semua materi di levelmu dan di bawahnya bisa ditandai sebagai sudah dikuasai, jadi kamu tidak perlu diajari dasar-dasarnya dari nol.
+    intro: Tes adaptif yang makin sulit selama kamu bisa mengikuti dan makin mudah kalau kamu tergelincir. Putaran cepat delapan soal memberi perkiraan pertama; putaran yang lebih panjang lalu menunjukkan perbandingan kemampuan mendengarkan, kosakata, hanzi, dan tata bahasamu. Di akhir tes, kata di levelmu dan di bawahnya bisa ditandai sebagai sudah dikuasai, jadi kamu tidak perlu diajari dasar-dasarnya dari nol.
     start: Mulai tes
     retake: Ulangi tes
-    progress: Soal %{n}
+    progress: Soal %{n} dari sekitar %{total}
     answered:
       one: 1 soal terjawab
       other: "%{count} soal terjawab"
-    kinds:
-      word: Apa arti kata ini?
-      character: Apa arti hanzi ini?
-      reading: Bagaimana hanzi ini dibaca?
-      measure: Kata penggolong mana yang cocok?
     result_title: Perkiraan levelmu
     result_level: TBCL %{grade} · TOCFL %{band}
     result_zero: Pemula total
@@ -3997,6 +4161,9 @@ id:
     apply: Tandai semua di bawahnya sebagai sudah dikuasai
     apply_hint: Kata dan hanzi di level ini dan di bawahnya diberi ingatan ringan — sesekali muncul lagi, bukan diajarkan sebagai materi baru. Apa pun yang sedang kamu pelajari tidak diubah.
     applying: Menandai…
+    apply_partial: Ini perkiraan cepat, jadi menerapkannya hanya mengatur levelmu tanpa menandai kata apa pun sebagai sudah dikuasai. Ikuti putaran yang lebih panjang supaya kata yang sudah kamu kuasai juga ditandai.
+    apply_suggested: Agar aman, kami sarankan mulai satu tingkat di bawah perkiraan; pilih level lain kalau kamu mau.
+    applied_level: Level sudah diatur. Tidak ada kata yang ditandai sebagai sudah dikuasai.
     guest:
       title: Masuk untuk memanfaatkan level ini
       body: Dengan akun, kata dan hanzi di bawah level ini ditandai sebagai sudah dikuasai, kartu baru dimulai dari level berikutnya, dan yang tersulit di antara yang sudah dikuasai sesekali muncul lagi untuk dicek. Jawaban-jawaban ini ikut pindah ke akunmu.
@@ -4076,75 +4243,44 @@ id:
     hero:
       eyebrow: 臺灣華語 · 正體字 · 注音 · 成語 · 華語文能力測驗
       heading:
-        - Satu tempat untuk semua urusan
-        - bahasa Mandarin Taiwan
+        - Semua untuk bahasa Mandarin Taiwan
+        - dan hidup di Taiwan
       lede:
         variety:
-          - Bukan bahasa Mandarin Tiongkok yang sekadar diubah ke hanzi tradisional.
+          - Bukan Putonghua yang ditulis ulang dengan hanzi tradisional.
           - Tanpa kosakata Tiongkok, Hong Kong, Singapura, atau Malaysia.
-          - Zhuyin (ㄅㄆㄇㄈ) di semua tempat — aksara fonetik milik Taiwan sendiri.
-          - Hanya bacaan, pemakaian, dan norma Taiwan.
-          - Semua di sini murni Taiwan.
-        life:
-          - "Setiap kata, kalimat, dan situasi diambil dari kehidupan nyata di Taiwan:"
-          - minimarket, kedai teh, warung mi, MRT, klinik, libur topan.
+          - Cara baca, pemakaian, dan norma Taiwan. Zhuyin (bopomofo) di mana-mana.
+          - Di sini hanya Taiwan.
         audience:
-          - Untuk kamu yang mulai dari nol, sedang belajar,
-          - akan pindah ke Taiwan, atau sudah tinggal di sini.
+          - Untuk kamu yang baru mulai atau sudah belajar bahasa Mandarin Taiwan,
+          - sedang bersiap berangkat ke Taiwan, atau sudah tinggal di sini.
         behind:
-          - "Di baliknya: linguistik kuantitatif, sumber yang terverifikasi,"
-          - metode mengajar saya sendiri, banyak sekali kerja tangan,
-          - "dan cinta tanpa batas untuk Taiwan \U0001F1F9\U0001F1FC"
+          - "Di balik semua ini: lebih dari 15 tahun di dunia IT dan linguistik,"
+          - riset sungguhan, sumber tepercaya yang sudah diperiksa,
+          - pustaka dan dataset yang dirilis sebagai open source, banyak kerja manual,
+          - "dan cinta pada Taiwan selama lebih dari separuh hidup \U0001F1F9\U0001F1FC"
       cta: Mulai belajar
       secondary: Lihat isinya
-      note: Gratis. Tanpa iklan. Tidak sekarang, tidak juga nanti.
+      note: Gratis. Tanpa iklan. Tanpa syarat tersembunyi.
+      signup: "Tidak wajib daftar: akun cuma dipakai untuk menyimpan progresmu. Hampir semua yang lain bisa dibuka tanpa akun."
       specimen:
         meaning: nanas
-        caption: Satu kata. Lima hal terpisah untuk diingat, masing-masing dengan jadwal pengulangannya sendiri.
+        caption: Satu kata, enam keterampilan berbeda. Masing-masing punya jadwal pengulangannya sendiri.
     start:
-      heading: Mulai dari mana
-      lede: Bagian-bagian ini bisa kamu buka tanpa akun.
-      course:
-        other: "Kursus yang saya susun sendiri: %{count} pelajaran dari Novice 1 sampai A2. Satu cerita utuh — kamu baru saja mendarat di Taiwan — lewat dialog dari kehidupan sehari-hari. Semua kosakata dan tata bahasa TOCFL per level, hanzi, catatan budaya, dan latihan."
-      exams:
-        other: "%{count} set soal latihan resmi dengan rekaman aslinya, pengatur waktu, dan skor menurut skala resmi."
-      graded:
-        other: "%{count} cerita yang ditulis sesuai kosakata yang sudah kamu kenal."
-      grammar:
-        other: "%{count} topik dengan bahasa yang mudah dipahami, per level TOCFL."
       hook:
-        question: Tokoh utama pelajarannya adalah kamu. Siapa namamu?
+        question: Tokoh utama pelajarannya kamu sendiri. Siapa namamu?
         placeholder: Nama (opsional)
         open: Buka pelajaran pertama
         note: Namamu hanya tersimpan di browsermu.
-    is:
-      heading: Apa itu TaiwanCards
-      items:
-        taiwan: Bahasa Mandarin Taiwan dan hanya itu — hanzi tradisional, zhuyin, band TOCFL, dan level TBCL milik Taiwan sendiri
-        decks: Seperti Anki, tapi tanpa dek buatan orang tak dikenal atau malam-malam yang habis untuk mengetik dek sendiri — dan satu kata di sini berarti lima ingatan terpisah, bukan sekali geser tahu / tidak tahu
-        dictionary: Seperti Pleco, tapi bukan sekadar rujukan — entri yang sama menjadi bahan latihan dan jadwal yang menentukan apa yang kamu lihat berikutnya, dengan Taiwan di depan, bukan sebagai catatan kaki
-        writing: Seperti Skritter, tapi menulis bukan aplikasi terpisah dengan daftar terpisah — kamu menggambar hanzi yang memang sedang kamu pelajari minggu ini, dan hasilnya masuk ke progres yang sama
-        reading: "Seperti Du Chinese, tapi tidak ada yang memilihkan teks untukmu: lagu kesukaanmu, berita, materi kelas, atau pesan — tempel saja, dan teks itu kembali sudah dipecah menjadi kata, siap dijadikan dek"
-        photo: Foto menu di dinding atau papan nama di jalan, dan hanzi yang tidak bisa kamu baca kembali sudah dipecah menjadi kata, siap dijadikan dek
-        speaking: Bukan pengenal suara yang hanya menjawab ya atau tidak — setiap suku kata yang kamu ucapkan dinilai mutunya dari sembilan belas sifat akustik, dibandingkan dengan cara orang Taiwan mengucapkannya, bukan cara orang Tiongkok
-        everyday: "Taiwan yang tidak diajarkan kursus mana pun: memesan di kedai minuman, undian struk belanja, menyewa apartemen, klinik, hari libur topan"
-        corpus: Setiap contoh kalimat benar-benar ditulis oleh seseorang di Taiwan, disimpan bersama sumber dan lisensinya
-        measured: "Tidak ada yang ditebak di sini: seberapa umum sebuah kata, seberapa sulit, dan masuk level mana — semuanya dihitung dari korpus Taiwan yang nyata"
-        memory: "Satu catatan progres di balik setiap layar: pelajari kata di pembaca teks, dan kata itu terhitung di kamus, latihan, dan latihan menulis"
     isnt:
       heading: Apa yang bukan TaiwanCards
       items:
-        game: Bukan game — tanpa XP, lencana, papan peringkat, dan tanpa binatang kartun yang membuatmu merasa bersalah supaya kembali besok
-        machine: Tanpa konten bahasa Mandarin buatan AI yang belum diperiksa. Setiap arti, contoh, dan label sudah melewati tangan manusia, dan setiap frasa bisa dilacak ke sumber yang dapat diverifikasi. Edisi bahasa Indonesia untuk antarmuka dan penjelasannya disusun dengan bantuan mesin dan masih terus ditinjau
-        decks: Bukan tumpukan dek bersama yang tidak jelas siapa pembuatnya, dari buku pelajaran mana, atau apakah bacaannya benar untuk Taiwan
-        china: Bukan kursus dari Tiongkok yang hanzinya ditukar menjadi tradisional — kosakata, bacaan, dan separuh kehidupan sehari-harinya pun berbeda
-        words: Kursus dari Tiongkok kecil kemungkinan akan lama membahas 自由, 民主, atau 人權. Di sini kata seperti itu berlimpah, dan tidak ada satu daftar pun yang melewatkannya
-        course: Bukan silabus yang harus diikuti dari pelajaran pertama sampai terakhir — kamu mulai dari posisimu sekarang, ambil yang kamu perlukan, dan lewati yang tidak
-        teacher: Bukan pengganti guru — ini separuh yang kamu kerjakan di antara kelas, separuh yang tidak dilihat siapa pun, dan separuh yang menentukan apakah kamu maju atau tidak
-        hsk: Bukan persiapan HSK — kosakatanya berbeda, bacaannya berbeda, dan dunia di balik kata-katanya juga berbeda, meskipun kamu ikut ujiannya dalam hanzi tradisional
-        simplified: Tidak ada hanzi sederhana di mana pun dan tidak ada tombol untuk menyalakannya — yang ada hanya versi Taiwan, di kamus, contoh kalimat, maupun latihan
-        ads: Tidak dibiayai iklan dan tidak akan pernah — tidak ada yang berkedip, tidak ada yang menyela, tidak ada yang menarikmu dari belajar atau sekadar mencari arti kata
-        tracking: Tidak memata-matai kamu — tanpa analitik pihak ketiga, tanpa pelacak apa pun, dan seluruh progresmu bisa diekspor ke file yang kamu simpan sendiri, kapan saja kamu mau
+        game: "Bukan game: tanpa XP, lencana, papan peringkat, dan tanpa maskot binatang yang membuatmu merasa bersalah kalau besok tidak kembali"
+        china: "Bukan kursus dari Tiongkok yang hanzinya tinggal ditukar ke tradisional: kosakata, cara baca, dan separuh kehidupan sehari-harinya juga berbeda"
+        words: Kursus dari Tiongkok kemungkinan besar tidak akan berlama-lama membahas 自由 (kebebasan), 民主 (demokrasi), atau 人權 (hak asasi manusia). Di sini kata seperti itu banyak, dan tidak ada satu daftar pun yang melewatkannya
+        course: "Bukan silabus yang harus diikuti dari pelajaran pertama sampai terakhir: kamu mulai dari posisimu sekarang, ambil yang kamu perlukan, dan lewati yang tidak"
+        teacher: "Bukan pengganti guru sungguhan: pelafalan paling baik dilatih bersama guru. Di sini ada cek nada dan pelafalan, latihan mendengar, dan soal latihan resmi TOCFL lengkap dengan audionya, tapi tidak ada latihan percakapan dan tidak ada lawan bicara. Aplikasi ini memang tidak dibuat untuk itu"
+        tracking: "Tidak memata-mataimu: tanpa analitik pihak ketiga, tanpa pelacak apa pun, dan seluruh progresmu bisa kamu ekspor kapan saja ke file yang kamu simpan sendiri"
     counts:
       heading: Yang sudah tersedia
       radicals: Radikal Kangxi
@@ -4152,159 +4288,63 @@ id:
       words: Entri kamus
       collocations: Idiom dan kolokasi
       sentences: Kalimat dan contoh
-    science:
-      heading: Linguistik kuantitatif di balik layar
-      body: "Semuanya bertumpu pada pengukuran: frekuensi dan sebaran di korpus, kekuatan kolokasi, skala kesulitan yang dikalibrasi, rujukan akustik untuk setiap suku kata. Yang kamu lihat hanya puncak gunung es — di bawahnya ada bertahun-tahun mengumpulkan, mengukur, dan memverifikasi data, dengan pustaka dan dataset kami sendiri yang dirilis untuk komunitas peneliti. Semuanya terbuka — ilmu milik semua orang."
-      points:
-        corpus:
-          title: Diukur, bukan ditebak
-          body: Level, tingkat kesulitan, dan urutan kata berasal dari korpus Taiwan yang kami bangun dan ukur sendiri — frekuensi, sebaran, kekuatan kolokasi, ragam bahasa.
-        open:
-          title: Terbuka untuk diperiksa
-          body: Tabel korpus, inventaris suku kata, dan pustaka di baliknya dirilis sebagai dataset, dan aplikasi ini open source. Setiap sumber dan lisensi tercantum di halaman kredit.
-        linked:
-          title: Satu tempat, saling terhubung
-          body: Hanzi mengarah ke kata-katanya, kata ke kalimat nyata, kalimat kembali ke poin tata bahasanya — dan apa pun yang kamu temui bisa langsung masuk ke dek.
-    quality:
-      heading: Dari mana kualitasnya berasal
-      items:
-        audio:
-          title: Rekaman resmi
-          body: Hanzi dan kata seperti yang direkam untuk kamus resmi Kementerian Pendidikan Taiwan — bukan suara sintetis, bukan rekaman sukarelawan.
-        sources:
-          title: Sumber dari Taiwan
-          body: Kamus negara, daftar level dan tabel frekuensi resmi, peraturan perundang-undangan, berita kota.
-        human:
-          title: Ada manusia di balik setiap entri
-          body: Arti, contoh, dan tautan dibaca satu per satu oleh manusia. Bagian bahasa Mandarinnya diverifikasi manusia. Edisi bahasa Indonesia masih terus ditinjau.
-        written:
-          title: Edisi untuk penutur bahasa Indonesia
-          body: "Bukan terjemahan dari bahasa Inggris, melainkan edisi tersendiri yang ditulis khusus untuk penutur bahasa Indonesia: bunyi, tata bahasa, dan budaya dijelaskan lewat bahasa dan keseharian kita — dari jebakan ejaan pinyin bagi lidah Indonesia sampai kata serapan Hokkien yang kita pakai setiap hari."
     tools:
-      heading: Semua yang biasanya butuh lima aplikasi
-      lede: Buka saja, semuanya sudah tersedia — tidak perlu diatur, tidak perlu dicari.
+      heading: Apa saja isinya, dan bagaimana semuanya terhubung
+      lede: "Ini bukan sekadar kumpulan fitur, tapi satu sistem. Kata dari pelajaran, soal ujian, atau teksmu sendiri masuk ke dek. Entri kamus yang sama membawamu ke hanzi, kalimat nyata, dan tata bahasa. Pengulangan, menulis, dikte, dan cek suara dihitung dalam satu progres yang sama. Tidak ada yang perlu dirakit atau diatur: buka, lalu langsung belajar."
+    versus:
+      heading: Apa kelebihannya dibanding aplikasi yang sudah kamu pakai
+      lede: Masing-masing aplikasi ini bagus di bidangnya. Tapi tidak ada satu pun yang mengajarkan bahasa Mandarin Taiwan secara utuh, dan satu sama lain tidak terhubung.
       items:
-        study:
-          title: Kartu hafalan
-          body: Semua yang perlu diulang hari ini, plus porsi kata baru yang terukur
-        speaking:
-          title: Pelafalan
-          body: Ucapkan dengan suara keras dan lihat suku kata mana yang meleset, dan seberapa jauh
-        writing:
-          title: Tulisan tangan
-          body: Ingat hanzinya, lalu gambar goresan demi goresan, sesuai urutan
-        zhuyin:
-          title: Zhuyin
-          body: Lewat telinga dan tangan, sampai simbol-simbolnya tidak lagi menghalangi
-        tones:
-          title: Nada
-          body: Didengar, digambar, dan diucapkan, satu suku kata demi satu suku kata
-        typing:
-          title: Mengetik
-          body: Zhuyin dan Cangjie, cara orang Taiwan mengetik
-        reader:
-          title: Pembaca teks
-          body: Tempel artikel dan baca dengan kamus yang sudah terbuka
-        everyday:
-          title: Hidup sehari-hari di Taiwan
-          body: Memesan makanan, menyewa apartemen, bank, urusan dokumen — yang dilewatkan di kelas
-        placement:
-          title: Tes penempatan
-          body: Lima menit untuk tahu dari mana kamu melanjutkan
-        plan:
-          title: Rencana ujian
-          body: Sebutkan band TOCFL dan tanggalnya; target harian dihitung otomatis
-    core:
-      heading: Cari satu kata, lihat gambaran utuhnya
-      lede: "Radikal membentuk hanzi, hanzi membentuk kata, kata membentuk kalimat. Setiap halaman menunjukkan sisa jaringannya: dari apa sebuah kata tersusun, di mana kata itu muncul, dan seberapa kuat kamu menguasai tiap bagiannya."
-      layers:
-        radicals: Radikal
-        characters: Hanzi
-        words: Kata
-      facets_note: Tahu sebuah kata bukan cuma satu hal. Kamu bisa membacanya di halaman, tetapi tetap terdiam saat harus mengucapkannya. Karena itu setiap kata membawa lima ingatan terpisah, dan hanya yang mulai lupa yang muncul kembali.
-      facets:
-        recognition: melihat dan langsung tahu
-        production: dari makna ke kata
-        reading: membacanya keras-keras dengan benar
-        tone: konturnya tepat, dicek lewat suara
-        writing: dari ingatan, goresan demi goresan
-    progress:
-      heading: Kamu selalu tahu posisimu
-      lede: Pengetahuan yang sama, diukur dengan tiga cara. Pakai yang paling berarti buatmu.
-      items:
-        tocfl:
-          title: Menurut band TOCFL
-          body: seberapa dekat ujian berikutnya sebenarnya
-        school:
-          title: Menurut level TBCL
-          body: apa yang diharapkan standar nasional Taiwan dari pelajar di tahap itu
-        frequency:
-          title: Menurut frekuensi
-          body: berapa banyak isi halaman biasa yang sudah bisa kamu baca
-    bring:
-      heading: Apa pun yang menarik perhatianmu bisa jadi dek
-      lede: Tempel teks, lalu teks itu dipecah menjadi kata, dicarikan artinya, dan dijadikan dek yang masuk ke progres yang sama dengan semua yang lain.
-      soon: segera
-      items:
-        menu:
-          title: Menu kafe atau papan nama di jalan
-          body: Foto saja, dan hanzi yang tidak bisa kamu baca kembali sudah dipecah menjadi kata
-        textbook:
-          title: Kosakata baru dari buku pelajaran atau kelas
-          body: Tempel daftarnya utuh; tidak perlu mengetik terjemahan satu per satu
-        song:
-          title: Lagu favoritmu
-          body: Lirik diurai kata demi kata, lengkap dengan bacaan, nada, dan artinya
-        feed:
-          title: Berita, satu bab buku, komentar di Threads
-          body: Baca dengan kamus di dekatmu dan kirim kata baru langsung ke dek
-    instead:
-      heading: Dibanding aplikasi yang mungkin sudah kamu pakai
-      lede: Masing-masing aplikasi itu bagus di bidangnya. Masalahnya, kamu harus membuka lima aplikasi sekaligus tanpa ada yang menghubungkannya.
-      closing: Cari kata, periksa, kirim ke dek, lihat levelmu naik, dan bersiap untuk TOCFL — di satu tempat, bukan di lima tab.
-      note: "Aplikasi ini tidak menyiapkanmu untuk HSK: kosakata dan dunia di baliknya berbeda, meskipun kamu ikut ujiannya dalam hanzi tradisional."
+        duolingo:
+          theirs: "Mengajarkan Putonghua: hanzi sederhana, tanpa zhuyin, level tidak mengikuti TOCFL. Kalimatnya dikarang demi latihan dan jauh dari kehidupan nyata, suaranya sintetis, tata bahasa tidak dijelaskan sambil jalan, dan nada tidak dinilai."
+          ours: "Di sini semuanya Taiwan sejak kata pertama: kalimat nyata, suara asli, tata bahasa lengkap dengan nuansanya langsung di dalam pelajaran, dan nadamu dicek dari suaramu sendiri."
+        anki:
+          theirs: "Wadah kosong: dek harus kamu cari dari orang yang tidak kamu kenal atau kamu susun sendiri, dan tidak ada yang memastikan cara baca Taiwan di dalamnya benar. Mau belajar apa berikutnya, kamu sendiri yang menentukan."
+          ours: "Di sini semuanya sudah tersusun dan diperiksa: terjemahan dari sumber tepercaya, nuansa setiap kata dijabarkan. Kamu tidak perlu mengisi sendiri atau mengoreksi buatan orang lain, dan urutan katanya ditentukan oleh level dan frekuensi."
+        pleco:
+          theirs: "Kamus bahasa Mandarin secara umum: pusatnya Putonghua, versi Taiwan cuma muncul di catatan. Tidak memberi tahu apa yang sebaiknya dipelajari berikutnya, tidak menilai nada dari suaramu, dan add-on-nya mulai $29,99."
+          ours: "Di sini versi Taiwan selalu tampil lebih dulu: kalimat, kata, pelafalan, teks, dan penulisan yang benar-benar Taiwan. Entri kamus yang sama juga langsung masuk ke latihan dan jadwal pengulangan."
+        skritter:
+          theirs: "Hanya menulis: aplikasi terpisah dengan daftar katanya sendiri. Nada digambar, bukan diucapkan. Mulai $99,99 per tahun."
+          ours: "Di sini urutan goresannya benar-benar Taiwan, mengikuti edisi terbaru standar Kementerian Pendidikan Taiwan. Hanzi juga tidak berdiri sendiri: latihan menulis selalu disertai etimologi, komponen, dan kata-kata yang memakainya. Yang kamu tulis adalah yang memang sedang kamu pelajari minggu ini, dan semuanya masuk ke progres yang sama."
     compare:
-      heading: Dibanding aplikasi yang mungkin sudah kamu pakai
-      summary: "Aplikasi belajar bahasa Mandarin hampir selalu mengajarkan varian Tiongkok, sedangkan alat serbaguna yang kuat menyerahkan pilihan sulit kepadamu: dek yang mana, kata apa berikutnya, seberapa sering. TaiwanCards sengaja lebih sempit, dan mengambil keputusan itu sendiri."
-      honest: "Semua itu tidak membuat aplikasi lain jadi buruk, dan kebanyakan memang tidak berusaha mengajarkan bahasa Mandarin Taiwan. Ekosistem Anki tidak ada tandingannya. Kamus Pleco jauh lebih dalam daripada apa pun di sini. Penilaian tulisan tangan per goresan di Skritter adalah yang terbaik di kategorinya. Dan Duolingo paling jago membuatmu kembali lagi besok. Zhong Chinese, yang baru lahir di Taipei, adalah satu-satunya tempat lain di sini yang mengajarkan bahasa Mandarin Taiwan, bukan Mandarin Tiongkok, dan tampilannya enak dilihat — materinya mengikuti satu buku pelajaran dan kamusnya kecil, tetapi isinya asli. 嗨嗨 \U0001F44B\U0001F3FB"
-      toggle: Tampilkan tabel perbandingan lengkap
-      checked: Dicek pada Agustus 2026 berdasarkan dokumentasi resmi dan halaman toko aplikasi. Fitur dan harga bisa berubah — periksa lagi hal yang penting buatmu.
+      honest: Bukan berarti aplikasi lain jelek. Ekosistem Anki tidak ada tandingannya, kamus Pleco lebih mendalam daripada kamus di sini, Skritter paling jago menilai tulisan tangan goresan demi goresan, dan Duolingo paling pintar membuatmu kembali lagi besok. Hanya saja, tidak ada satu pun yang mengajarkan bahasa Mandarin Taiwan secara utuh.
+      toggle: Tabel perbandingan dengan aplikasi lain
+      checked: Dicek pada Agustus 2026 berdasarkan dokumentasi resmi dan halaman toko aplikasi. Fitur dan harga bisa berubah, jadi cek lagi hal yang penting buatmu.
       rows:
-        target: Bahasa Mandarin Taiwan sebagai sasaran
+        target: Fokus pada bahasa Mandarin Taiwan
         traditional: Hanzi tradisional
         zhuyin: Zhuyin
         tocfl: Level TOCFL dan TBCL
         order: Menentukan apa yang kamu pelajari berikutnya
-        facets: Keterampilan yang dilacak per entri
-        tone: Umpan balik nada dari suaramu
+        facets: Keterampilan yang dipantau per entri
+        tone: Penilaian nada dari suaramu
         handwriting: Tulisan tangan dicek per goresan
         placement: Tes penempatan
-        scheduler: Penjadwalan
+        scheduler: Penjadwalan pengulangan
         price: Harga
       notes:
-        all_of_it: semuanya
-        simplified: Sederhana
-        generic: mesin umum
+        all_of_it: sepenuhnya
+        simplified: hanzi sederhana
         deck: tergantung dek
-        chinese_wide: semua varian Mandarin
-        only: hanya itu
-        unclear: tidak didokumentasikan
+        chinese_wide: bahasa Mandarin secara umum
+        only: hanya tradisional
         with_pinyin: bersama pinyin
-        instead_of_pinyin: sebagai ganti pinyin
-        seven_bands: tujuh tingkat
+        instead_of_pinyin: pengganti pinyin
+        seven_bands: tujuh level
         cefr: CEFR
         community_decks: dek komunitas
         some_decks: sebagian dek
-        community_imports: impor komunitas
+        community_imports: impor dari komunitas
         level_freq: level, lalu frekuensi
         fixed_path: jalur tetap
-        five: lima
+        six: enam
         four: empat
         one: satu
-        if_configured: kalau kamu atur
+        if_configured: kalau kamu atur sendiri
         configurable: bisa diatur
-        companion_service: layanan pendamping
-        speech_no_tone: ucapan, tanpa skor nada
+        built_in: bawaan
+        speech_no_tone: ada ucapan, tanpa penilaian nada
         addon_no_tone: add-on, tanpa nada
         drawn_not_spoken: digambar, bukan diucapkan
         addons: add-on
@@ -4313,49 +4353,18 @@ id:
         fsrs6: FSRS-6
         fsrs_builtin: FSRS bawaan
         proprietary: algoritma tertutup
-        leitner: tangga Leitner
         not_published: tidak dipublikasikan
         no_charge: gratis
         freemium: freemium
-        free_tier: gratis hingga 20 kartu
         free_paid_ios: gratis, iOS berbayar
         per_year: mulai $99,99/tahun
         one_time: mulai $29,99 sekali bayar
-    wider:
-      heading: Gambaran yang lebih luas
-      lede: Pertanyaan yang sama untuk aplikasi Mandarin populer di Android dan iOS. Tanda tanya berarti produk itu sama sekali tidak menyebut fitur itu dalam dokumentasinya — tidak ada bukti, bukan bukti bahwa fiturnya tidak ada.
-      checked: Disusun pada Agustus 2026 dari halaman toko aplikasi atau situs resmi tiap produk. Klaim yang hanya muncul di materi pemasaran ditandai “diklaim”.
-      product: Aplikasi
-      type: Jenis
-      types:
-        course: kursus
-        reader: pembaca teks
-        dictionary: kamus
-        trainer: latihan
-        audio: kursus audio
-      notes:
-        hsk: HSK sebagai gantinya
-        cefr: CEFR sebagai gantinya
-        no_exam: tidak diklaim
-        ios_only: hanya di halaman iOS
-        tw_textbooks: dan buku pelajaran Taiwan
-        tagging: penandaan kosakata
-        claimed: diklaim
-        simplified_implied: tersirat hanzi sederhana
-        no_srs: tanpa penjadwalan
-        training_only: latihan, tanpa skor
-    complement:
-      heading: Tangan kanan gurumu
-      limits: "Pelafalan paling baik dibangun bersama guru secara langsung, dan aplikasi ini tidak menggantikan kelas sungguhan. Yang kamu dapat adalah pemeriksaan nada dan pelafalan, latihan mendengarkan, serta soal latihan resmi TOCFL lengkap dengan audionya — tetapi di sini tidak ada teman bercakap, dan aplikasi ini memang tidak bermaksud menyediakannya."
-    honest:
-      heading: Kenapa aplikasi ini ada
-      body: Saya ahli bahasa, saya tinggal di Taiwan, dan inilah aplikasi yang terus saya dambakan selama belajar bahasa ini di sini. Aplikasi ini lahir dari tesis magister di bidang linguistik komputasional dan banyak latihan sehari-hari yang biasa saja — papan nama, menu, bertanya lagi kalau saya tidak menangkapnya. Tidak ada iklan dan tidak akan pernah ada, dan itu separuh alasan aplikasi ini ada.
     final:
-      heading: Mulai dengan satu pertanyaan
-      body: Baru mulai belajar bahasa Mandarin? Kita mulai dari bunyi. Sudah pernah belajar? Lima menit saja, dan aplikasi tahu dari mana kamu perlu melanjutkan.
+      heading: Mulai dari satu pertanyaan
+      body: Belum pernah belajar bahasa Mandarin? Kita mulai dari bunyi. Sudah pernah belajar? Lima menit saja, dan aplikasi tahu dari mana kamu sebaiknya melanjutkan.
       cta: Buat akun
     gold_card: Taiwan Gold Card
-    disclaimer_html: "TaiwanCards dibuat dan dikelola oleh satu orang — seorang ahli bahasa yang separuh hidupnya terikat dengan Taiwan, sampai ke %{gold_card} di dompetnya. Kementerian, ujian, dan publikasi disebut hanya untuk mencantumkan sumber data — proyek ini tidak berafiliasi dengan dan tidak didukung oleh pihak mana pun dari mereka. Kesalahan bisa saja terjadi: tidak ada jaminan atas ketepatan, ketersediaan, atau kesesuaian untuk tujuan apa pun. Pakailah sebagai alat bantu belajar, dan simpan sendiri hasil ekspor progresmu."
+    disclaimer_html: "TaiwanCards dibuat dan dikelola oleh satu orang — seorang ahli bahasa yang separuh hidupnya terikat dengan Taiwan, sampai ke %{gold_card} di dompetnya. Kementerian, ujian, dan publikasi disebut hanya untuk mencantumkan sumber data — proyek ini tidak berafiliasi dengan satu pun dari mereka dan tidak didukung oleh mereka. Kesalahan bisa saja terjadi: tidak ada jaminan atas ketepatan, ketersediaan, atau kesesuaian untuk tujuan apa pun. Pakailah sebagai alat bantu belajar, dan simpan sendiri hasil ekspor progresmu."
   onboarding:
     goal_question: Bagaimana kamu ingin belajar?
     goal_hint: Pilihan ini menentukan beranda dan menumu. Kamu bisa menggantinya kapan saja.
@@ -4414,69 +4423,6 @@ id:
       heading: Apa yang bisa diharapkan, dan apa yang tidak
       body: Aplikasi ini menjelaskan cara membaca dan menulis, menampilkan zhuyin dan pinyin, dan memutuskan apa yang kamu pelajari berikutnya. Kamu bisa memasukkan kata dan teks apa pun, melatihnya, memantau progresmu, serta mengasah pelafalan, nada, dan kosakatamu.
       gap: "Namun, pelafalan paling baik dibangun bersama guru penutur asli, dan semua ini tidak menggantikan kelas sungguhan. Yang kamu dapat di sini adalah pemeriksaan nada dan pelafalan, latihan mendengarkan, serta soal latihan resmi TOCFL lengkap dengan audionya — tanpa percakapan langsung dan tanpa berbicara dengan orang lain: aplikasi ini memang tidak bermaksud menyediakannya. Anggap saja aplikasi ini tangan kanan guru, bukan penggantinya."
-    path:
-      done_cta: Ke beranda dan kartumu →
-      back: "← Kembali ke daftar langkah"
-      title: Jalurmu
-      lede: Urutan yang kami sarankan. Langkah tercentang sendiri saat kamu memakai aplikasi, tetapi kamu juga bisa menandainya secara manual.
-      counter: "%{done} dari %{total} selesai"
-      optional: opsional
-      now: sekarang
-      open: Buka
-      mark_done: Tandai selesai
-      undo: Batalkan tanda
-      progress: "%{done} dari %{target} pengulangan"
-      kinds:
-        theory: teori
-        practice: praktik
-      done_heading: Jalur selesai
-      done_body: Dasarnya sudah siap. Kartu pertamamu sudah menunggu — mulai sekarang aplikasi yang memutuskan apa yang ditampilkan dan dalam urutan apa.
-      after_heading: Apa selanjutnya
-      after_body: "Setelah dasarnya ada, aplikasi yang memutuskan apa yang ditampilkan untukmu: level dulu, lalu frekuensi di dalam level itu. Sisanya ambil sesuai kebutuhan — pembaca teks, pelafalan, tulisan tangan, dan dek buatanmu sendiri dari teks apa pun."
-      change: Ubah level awalmu
-      steps:
-        hanzi:
-          title: Bagaimana hanzi tersusun
-          body: "Sebelum belajar hanzi dalam jumlah banyak, ada gunanya melihat dari apa hanzi dibuat: radikal membawa makna, komponen bunyi membawa bunyi, dan aturan urutan goresannya sama untuk semua hanzi. Setelah halaman ini, hanzi bukan lagi sekadar gambar, melainkan sebuah sistem."
-        course:
-          title: Kursus, pelajaran pertama
-          body: Mulai dari sini, lebih mudah mengikuti pelajaran daripada kata acak. Setiap pelajaran berupa dialog dari kehidupan di Taipei, dengan kosakata dan tata bahasanya di bawah serta latihan untuk mengujimu; satu tombol mengubah pelajaran menjadi dek. Langkah ini terhitung setelah kamu menyelesaikan pelajaran pertamamu.
-        zhuyin_theory:
-          title: Cara kerja bunyi
-          body: "Mulailah dengan melihat isi sebuah suku kata: bisa diawali apa, bisa diakhiri apa, dan apa fungsi nadanya. Simbolnya dikelompokkan, dan tiap kelompok punya tombol sendiri untuk melatih kelompok itu saja, tidak lebih."
-        tones_theory:
-          title: Cara kerja nada
-          body: "Empat nada plus nada netral — dan detail khas Taiwan yang dilewatkan buku pelajaran Tiongkok: nada 3 biasanya tetap rendah dan tidak naik kembali, sedangkan 一 dan 不 berubah nada tergantung suku kata sesudahnya. Baca dulu, lalu langsung berlatih dari halaman yang sama."
-        tones:
-          title: Dengarkan empat nada
-          body: "Nada di Taiwan berbeda dari nada buku pelajaran Tiongkok: nada 3 biasanya tetap rendah dan tidak naik. Berlatihlah dengan rekaman studio setiap suku kata, bergantian suara pria dan wanita."
-        phrases:
-          title: Pelajari yang benar-benar diucapkan orang
-          body: "Pola kalimat yang menemanimu seharian di Taiwan, termasuk separuh yang cukup kamu pahami saja: apa yang ditanyakan kasir kepadamu."
-        bridge:
-          title: Pindah dari pinyin ke zhuyin
-          body: "Bunyinya sudah kamu kenal. Langkah ini memetakannya ke simbol yang dipakai Taiwan untuk menuliskannya, dan menunjukkan jebakannya: rima kosong, y dan w, serta bagian akhir yang disingkat iu, ui, dan un."
-        readings:
-          title: Pelajari ulang bacaan Taiwan
-          body: Kata yang dibaca berbeda di Taiwan dan di Tiongkok, serta nada penuh yang dipertahankan Taiwan di tempat buku pelajaran memberimu nada netral.
-        placement:
-          title: Cari tahu levelmu
-          body: Tes adaptif singkat yang mencakup mendengarkan, nada, hanzi, kosakata, dan kalimat. Tes ini menentukan level awalmu dan menandai apa yang sudah kamu ketahui.
-        zhuyin:
-          title: Zhuyin (ㄅㄆㄇㄈ)
-          body: "Aksara fonetik Taiwan: 37 simbol dan empat tanda nada. Dibanding pinyin, awalnya tampak seperti kerja tambahan — tetapi zhuyin-lah yang menandai bacaan di kamus dan buku pelajaran Taiwan, dan dengan zhuyin pula orang di sini mengetik. Pelajari sekali, dan semua sesudahnya jadi lebih mudah."
-        drill:
-          title: Mengenali bunyi
-          body: Latihan konsonan awal, bagian akhir, dan nada sampai kamu mengenalinya tanpa perlu berpikir dulu. Sekali latihan sudah cukup untuk mencentang langkah ini, tetapi latihan ini layak diulang.
-        typing:
-          title: Mengetik dengan zhuyin
-          body: Tata letak yang tercetak di papan ketik di Taiwan. Tanpanya kamu tidak bisa menulis pesan atau kata kunci pencarian. Langkah ini terhitung setelah kamu mengetik sepuluh kata dengan benar.
-        first_cards:
-          title: Hanzi dan kata pertamamu
-          body: "Hanzi dimulai sejak awal, tidak ditunda: kamu mulai dari yang paling sering muncul. Dua puluh pengulangan, dan langkah ini selesai."
-        plan:
-          title: Rencana ujianmu
-          body: Kalau kamu butuh TOCFL, sebutkan level dan tanggalnya, lalu aplikasi menghitung target harianmu. Kalau tidak, lewati saja.
   notices:
     title: Dokumen sehari-hari di Taiwan
     subject: "Perihal:"

@@ -1,0 +1,7 @@
+- blocks = local_assigns.fetch(:blocks)
+- ctx = local_assigns.fetch(:ctx)
+- persona_readings(blocks.flat_map(&:parts).flat_map(&:texts)) if show_pinyin? && !ctx[:plain]
+- blocks.each do |block|
+  = render("course/blocks/#{block.kind}", block:, ctx:)
+  - if block.glosses.any? && !ctx[:plain]
+    = render("course/glosses", glosses: block.glosses)

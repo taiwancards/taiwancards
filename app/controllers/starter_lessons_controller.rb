@@ -47,10 +47,7 @@ class StarterLessonsController < ApplicationController
 
   def starter = @starter ||= Learn::Starter.new(current_user)
 
-  def course_lesson
-    done = Huayu::CourseProgress.new(current_user).completions
-    Huayu::CourseLessons.lessons.find { |lesson| done[lesson.slug].nil? }
-  end
+  def course_lesson = Huayu::CourseProgress.new(current_user).resume&.lesson
 
   def weakest_symbols
     mastery = current_user.zhuyin_mastery.to_h

@@ -2,88 +2,85 @@
 
 module Site
   module OpenWork
-    Entry = Data.define(:key, :name, :url, :license, :mirror, :mirror_label) do
-      def initialize(key:, name:, url:, license: nil, mirror: nil, mirror_label: nil)
-        super
-      end
-    end
-
+    Home = Data.define(:label, :url)
+    Entry = Data.define(:key, :name, :license, :homes)
     Group = Data.define(:key, :entries)
 
-    GITHUB = "https://github.com"
-    RUBYGEMS = "https://rubygems.org/gems"
-    HUGGINGFACE = "https://huggingface.co/datasets"
+    HOSTS = {
+      github: ["GitHub", "https://github.com"],
+      rubygems: ["RubyGems", "https://rubygems.org/gems"],
+      npm: ["npm", "https://www.npmjs.com/package"],
+      hugging_face: ["Hugging Face", "https://huggingface.co/datasets"]
+    }.freeze
+
+    class << self
+      def entry(key, name, license = nil, **homes)
+        Entry.new(key:, name:, license:, homes: homes.map { |host, path| home(host, path) })
+      end
+
+      def entries = GROUPS.flat_map(&:entries)
+
+      private
+
+      def home(host, path)
+        label, base = HOSTS.fetch(host)
+        Home.new(label:, url: "#{base}/#{path}")
+      end
+    end
 
     GROUPS = [
       Group.new(
         key: :app,
         entries: [
-          Entry.new(
-            key: :taiwancards,
-            name: "taiwancards/taiwancards",
-            url: "#{GITHUB}/taiwancards/taiwancards",
-            license: "Apache-2.0"
-          ),
-          Entry.new(key: :corpora, name: "taiwancards/corpora", url: "#{GITHUB}/taiwancards/corpora")
+          entry(:taiwancards, "taiwancards", "Apache-2.0", github: "taiwancards/taiwancards"),
+          entry(:corpora, "corpora", "Apache-2.0", github: "taiwancards/corpora")
         ]
       ),
       Group.new(
-        key: :pipeline,
+        key: :taiwan,
         entries: [
-          Entry.new(
-            key: :twpipeline,
-            name: "taiwan-corpora/twpipeline",
-            url: "#{GITHUB}/taiwan-corpora/twpipeline",
-            license: "MIT"
+          entry(
+            :taiwan_strokes,
+            "taiwan-strokes",
+            "CC BY-NC-ND 3.0 TW",
+            github: "taiwancards/taiwan-strokes",
+            npm: "taiwan-strokes"
           ),
-          Entry.new(
-            key: :twfilter,
-            name: "taiwan-corpora/twfilter",
-            url: "#{GITHUB}/taiwan-corpora/twfilter",
-            license: "MIT"
-          )
+          entry(
+            :taiwan_phonetics,
+            "taiwan-phonetics",
+            "MIT",
+            github: "taiwancards/taiwan-phonetics",
+            rubygems: "taiwan-phonetics",
+            npm: "taiwan-phonetics"
+          ),
+          entry(
+            :twfilter,
+            "twfilter",
+            "MIT · Apache-2.0 · OGDL-Taiwan-1.0",
+            github: "taiwan-corpora/twfilter",
+            rubygems: "twfilter"
+          ),
+          entry(:twpipeline, "twpipeline", "MIT", github: "taiwan-corpora/twpipeline", rubygems: "twpipeline")
         ]
       ),
       Group.new(
-        key: :gems,
+        key: :signal,
         entries: [
-          Entry.new(
-            key: :dsprb,
-            name: "dsprb",
-            url: "#{GITHUB}/taiwancards/dsprb",
-            license: "WTFPL",
-            mirror: "#{RUBYGEMS}/dsprb",
-            mirror_label: "RubyGems"
-          ),
-          Entry.new(
-            key: :dtwrb,
-            name: "dtwrb",
-            url: "#{GITHUB}/taiwancards/dtwrb",
-            license: "WTFPL",
-            mirror: "#{RUBYGEMS}/dtwrb",
-            mirror_label: "RubyGems"
-          )
+          entry(:dsprb, "dsprb", "MIT", github: "taiwancards/dsprb", rubygems: "dsprb"),
+          entry(:dtwrb, "dtwrb", "MIT", github: "taiwancards/dtwrb", rubygems: "dtwrb")
         ]
       ),
       Group.new(
         key: :datasets,
         entries: [
-          Entry.new(
-            key: :twngrams,
-            name: "taiwan-corpora/twngrams",
-            url: "#{HUGGINGFACE}/taiwan-corpora/twngrams",
-            license: "CC0 1.0"
-          ),
-          Entry.new(
-            key: :twsyllables,
-            name: "taiwan-corpora/twsyllables",
-            url: "#{HUGGINGFACE}/taiwan-corpora/twsyllables",
-            license: "CC BY 4.0"
-          ),
-          Entry.new(
-            key: :twfilter_tables,
-            name: "taiwan-corpora/twfilter-tables",
-            url: "#{HUGGINGFACE}/taiwan-corpora/twfilter-tables"
+          entry(:twsyllables, "twsyllables", "CC BY 4.0", hugging_face: "taiwan-corpora/twsyllables"),
+          entry(:twngrams, "twngrams", "CC0 1.0", hugging_face: "taiwan-corpora/twngrams"),
+          entry(
+            :twfilter_tables,
+            "twfilter-tables",
+            "OGDL-Taiwan-1.0 · Apache-2.0 · MIT",
+            hugging_face: "taiwan-corpora/twfilter-tables"
           )
         ]
       )

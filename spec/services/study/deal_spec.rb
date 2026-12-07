@@ -79,6 +79,17 @@ RSpec.describe Study::Deal do
     expect(cards.count { |card| card.lexeme_id == hsueh.id }).to(eq(1))
   end
 
+  it "does not bring a one-character word's own character as a second card" do
+    ni = character("你")
+    hao = character("好")
+    you = compose(word("你"), [ni])
+    hello = compose(word("你好"), [ni, hao])
+
+    cards = described_class.new(user:, facets: %w[recognition reading]).call([you.id, hello.id])
+
+    expect(cards.select(&:derived).map(&:lexeme_id).uniq).to(eq([hao.id]))
+  end
+
   it "ranks by level first, then by kind, so a character comes before the word it builds" do
     easy = character("人")
     hard = word("學校", "tocfl_level" => "B2")

@@ -1,6 +1,8 @@
 - content_for(:title) { t("syllables.title") }
 - content_for(:meta_description) { t("syllables.meta_description", clips: @clips) }
 .py-6.space-y-6.pinyin-locked.zhuyin-locked data-controller="syllable-chart" data-syllable-chart-templates-value=@templates.to_json data-syllable-chart-voice-value=@voices.first
+  = render("shared/section_tabs")
+
   header.space-y-2
     h1.text-2xl.font-bold.tracking-tight = t("syllables.title")
     p.text-sm.text-muted-foreground = t("syllables.lede", clips: @clips, bases: @bases)

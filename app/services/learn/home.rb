@@ -19,6 +19,8 @@ module Learn
 
     def today = @today ||= Study::TodayDesk.new(user).summary
 
+    def daily_load = @daily_load ||= Study::DailyLoad.new(user)
+
     def road = @road ||= Learn::Road.new(user)
 
     def plan = road.plan
@@ -41,25 +43,13 @@ module Learn
 
     def beyond_course? = Huayu::CourseLessons.beyond?(user.level_grade)
 
-    def resume_lesson
-      return @resume_lesson if defined?(@resume_lesson)
+    def resume = beyond_course? ? nil : course.resume
 
-      @resume_lesson = beyond_course? ? nil : Huayu::CourseLessons.lessons.find { |lesson|
-        course.completions[lesson.slug].nil?
-      }
-    end
+    def resume_lesson = resume&.lesson
 
     def resume_slice = resume_lesson && course.slice_for(resume_lesson.stage)
 
-    def path = @path ||= Onboarding::Path.new(user)
-
     def starter = @starter ||= Learn::Starter.new(user)
-
-    def path_step
-      return nil if path.complete?
-
-      path.steps.find { |step| step[:state] == :current }
-    end
 
     def report = @report ||= StatsReport.new(user:)
 

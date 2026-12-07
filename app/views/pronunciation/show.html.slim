@@ -169,6 +169,8 @@
             span aria-hidden="true" →
         .flex.items-center.justify-center.gap-1.5.text-2xs.text-muted-foreground data-pronunciation-target="cue"
         p.text-center.text-2xs.text-muted-foreground data-pronunciation-target="hint" = t("pronunciation.record_hint")
+        - if @keeping
+          p#keeping-recordings.max-w-sm.text-center.text-2xs.leading-snug.text-muted-foreground = t("pronunciation.keeping")
         .min-h-5.text-center.text-xs.text-muted-foreground data-pronunciation-target="status"
         .flex.flex-wrap.items-center.justify-center.gap-2
           button.inline-flex.min-h-11.items-center.gap-1.5.rounded-full.bg-foreground.px-4.text-sm.font-medium.text-background.transition-opacity[

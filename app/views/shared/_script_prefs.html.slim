@@ -6,8 +6,6 @@
 - wide_classes = compact ? button_classes.sub("inline-flex", "hidden md:inline-flex") : button_classes
 
 .flex.items-center.rounded-lg.border.border-border title=t("nav.script_setup_hint")
-  = render "shared/prefs/font", class: button_classes
-
   - if readings
     = render "shared/prefs/readings", class: button_classes
 

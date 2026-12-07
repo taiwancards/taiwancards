@@ -1,0 +1,8 @@
+- glosses = local_assigns.fetch(:glosses)
+
+details.course-glosses
+  summary.inline-flex.min-h-11.cursor-pointer.items-center.text-xs.font-medium.text-muted-foreground class="hover:text-foreground md:min-h-0" = t("course.glosses")
+  dl.mt-1.grid.gap-x-3.gap-y-1.text-sm class="grid-cols-[auto_minmax(0,1fr)]"
+    - glosses.each do |gloss|
+      dt.font-medium lang="zh-TW" = gloss.zh
+      dd.text-muted-foreground lang=I18n.locale = gloss.translated(I18n.locale)

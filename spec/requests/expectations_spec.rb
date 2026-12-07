@@ -15,7 +15,7 @@ RSpec.describe "Stated limits" do
   it "names what the app does not do, in both locales", :aggregate_failures do
     %i[en ru].each do |locale|
       gap = I18n.t("onboarding.limits.gap", locale:)
-      landing = I18n.t("landing.complement.limits", locale:)
+      landing = I18n.t("landing.isnt.items.teacher", locale:)
 
       expect(gap).to(be_present)
       expect(landing).to(be_present)
@@ -25,6 +25,6 @@ RSpec.describe "Stated limits" do
   it "states the same limits on the landing page", :no_auth do
     get(root_path)
 
-    expect(response.body).to(include(CGI.escapeHTML(I18n.t("landing.complement.limits"))))
+    expect(response.body).to(include(CGI.escapeHTML(I18n.t("landing.isnt.items.teacher"))))
   end
 end

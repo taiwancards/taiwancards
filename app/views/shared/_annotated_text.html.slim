@@ -2,46 +2,32 @@
 - annotated = lines.any? { |_line, _tokens, _translation, _speaker, grammar| grammar.present? }
 - persona = local_assigns.fetch(:persona, false)
 - mark_unread = local_assigns.fetch(:mark_unread, false)
+- course = local_assigns.fetch(:course, false)
 - if show_pinyin?
   - readings = persona ? persona_readings(lines.map(&:first)) : sentence_readings(lines.map(&:first).compact_blank)
-- counts = reading_word_counts(lines, known_ids) if authenticated?
+- counts = reading_word_counts(lines, known_ids) if authenticated? && !course
 
 .space-y-3[
+  class=("course-text" if course)
   data-controller="analyzer layers reading" data-action="analyzer:saved->reading#countSaved" *analyzer_attributes ]
 
-  = render("shared/reading_tools", grammar: annotated, translated: translated, saved: counts&.first, total: counts&.last)
+  - unless course
+    = render("shared/reading_tools", grammar: annotated, translated: translated, saved: counts&.first, total: counts&.last)
 
   .grid.items-start.gap-4 class="lg:grid-cols-[minmax(0,1fr)_17rem]"
     .min-w-0.space-y-3
       - if (lead = local_assigns[:lead]).present?
         = lead
-      .rounded-2xl.border.border-border.bg-card.p-4 class="sm:p-5"
-        .space-y-3 class=text_flow_class
-          - lines.each do |line, tokens, translation, speaker, grammar, speaker_pinyin|
-            - next if line.blank?
-            .reading-line.relative.space-y-1 class=("pr-9" if translation.present?) data-reading-target="line" data-action="click->reading#pick"
-              p.reading-text lang="zh-TW"
-                - if speaker.present?
-                  span.mr-2.align-middle.text-xs.font-medium.text-muted-foreground = speaker
-                - tokens.each do |token|
-                  - if token.kind == :slot
-                    = persona_slot(token, "zh", ruby: true)
-                  - elsif token.kind == :name
-                    = course_name(token)
-                  - else
-                    = render("shared/reader_token", token:, known_ids:, mark_unread:)
-              - if translation.present?
-                = render("shared/line_translate")
-              - if show_pinyin? && (pinyin = persona ? persona_reading(line, :pinyin) : readings&.dig(line)&.pinyin).present?
-                .py-line lang="zh-Latn"
-                  - if speaker_pinyin.present?
-                    span.mr-2.text-xs.font-medium.text-muted-foreground = speaker_pinyin
-                  = pinyin
-              - if translation.present?
-                p.layer-translation.text-sm.leading-relaxed.text-muted-foreground lang=I18n.locale = translation
-              - if grammar.present?
-                = render("shared/grammar_chips", lessons: grammar)
-      = render("shared/reading_focus_bar")
+      - if course
+        = render("course/text_switches", grammar: annotated, translated:)
+      - if (body = local_assigns[:body]).present?
+        = body
+      - else
+        .rounded-2xl.border.border-border.bg-card.p-4 class="sm:p-5"
+          .space-y-3 class=text_flow_class
+            = render(partial: "shared/annotated_line", collection: lines.reject { |row| row.first.blank? }, as: :row, locals: {known_ids:, mark_unread:, persona:, readings:})
+      - unless course
+        = render("shared/reading_focus_bar")
 
     = render("shared/analyzer_panel")
 

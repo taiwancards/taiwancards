@@ -27,6 +27,8 @@ module Huayu
         index.key?(char)
       end
 
+      def size = index.size
+
       def version
         @version ||= PATH.exist? ? Digest::SHA256.file(PATH).hexdigest.first(8) : "0"
       end

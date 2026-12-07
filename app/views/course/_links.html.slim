@@ -1,0 +1,13 @@
+- links = local_assigns.fetch(:links)
+
+nav aria-label=t("course.more")
+  h3.text-xs.font-medium.text-muted-foreground = t("course.more")
+  ul.mt-1.divide-y.divide-border.rounded-xl.border.border-border.bg-card
+    - links.each do |section, label, path|
+      li
+        = link_to path, class: "flex min-h-11 flex-wrap items-baseline gap-x-2 px-4 py-2 text-sm hover:bg-muted md:min-h-0" do
+          - if label.present?
+            span.text-xs.text-muted-foreground = section
+            span.min-w-0.break-words.font-medium = label
+          - else
+            span.font-medium = section

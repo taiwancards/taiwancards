@@ -10,23 +10,31 @@ module Study
     WHOLE_COLLECTION = %w[collection redo].freeze
 
     class << self
-      def start(mode:, size: nil, collection: nil, offset: 0, now: Time.current)
+      def start(
+        mode:,
+        size: nil,
+        collection: nil,
+        offset: 0,
+        now: Time.current,
+        random: Random.new,
+        beyond_limit: false
+      )
         picker = CardSet.new(now:)
-        offset = offset.to_i.clamp(0, Collection::MAX_ITEMS)
-        lexeme_ids = picker.select(mode:, size:, collection:, offset:).first(CardSet::SITTING_CAP)
-        whole = WHOLE_COLLECTION.include?(mode) && collection.present?
+        state = if CardSet::SITTING_MODES.include?(mode)
+          sitting_state(picker.sitting(mode:, size:, collection:, random:, beyond_limit:))
+        else
+          window_state(picker, mode:, size:, collection:, offset: offset.to_i.clamp(0, Collection::MAX_ITEMS))
+        end
+
         deck = picker.deck
 
         new(
-          "sid" => SecureRandom.uuid,
-          "mode" => mode,
-          "col" => whole ? collection.id : nil,
-          "off" => whole && offset.positive? ? offset : nil,
-          "ids" => whole ? nil : pack(lexeme_ids),
-          "deck" => deck ? 1 : nil,
-          "ex" => deck && !deck.study_settings.examples? ? 0 : nil,
-          "facets" => picker.facets.join(","),
-          "total" => picker.tokens(lexeme_ids).size
+          {
+            "sid" => SecureRandom.uuid,
+            "mode" => mode,
+            "deck" => deck&.id,
+            "ex" => deck && !deck.study_settings.examples? ? 0 : nil
+          }.merge(state)
         )
           .compacted
       end
@@ -36,6 +44,36 @@ module Study
       def pack(lexeme_ids) = lexeme_ids.map { |id| id.to_i.to_s(RADIX) }.join(",")
 
       def unpack(packed) = packed.to_s.split(",").map { |chunk| chunk.to_i(RADIX) }
+
+      def pack_cards(tokens)
+        tokens
+          .map do |token|
+            lexeme_id, facet = token.split(":")
+            "#{lexeme_id.to_i.to_s(RADIX)}#{LexemeMemory.facets.fetch(facet)}"
+          end
+          .join(",")
+      end
+
+      def unpack_cards(packed)
+        packed.to_s.split(",").map { |chunk| "#{chunk[0..-2].to_i(RADIX)}:#{LexemeMemory.facets.key(chunk[-1].to_i)}" }
+      end
+
+      private
+
+      def sitting_state(tokens) = {"cards" => pack_cards(tokens), "total" => tokens.size}
+
+      def window_state(picker, mode:, size:, collection:, offset:)
+        lexeme_ids = picker.select(mode:, size:, collection:, offset:).first(CardSet::SITTING_CAP)
+        whole = WHOLE_COLLECTION.include?(mode) && collection.present?
+
+        {
+          "col" => whole ? collection.id : nil,
+          "off" => whole && offset.positive? ? offset : nil,
+          "ids" => whole ? nil : pack(lexeme_ids),
+          "facets" => picker.facets.join(","),
+          "total" => picker.tokens(lexeme_ids).size
+        }
+      end
     end
 
     def initialize(state)
@@ -60,6 +98,10 @@ module Study
     def total = @state["total"].to_i
 
     def deck? = @state["deck"].present?
+
+    def deck_id = @state["deck"]
+
+    def next_sitting? = @state.key?("cards") && total.positive?
 
     def examples? = @state["ex"].nil?
 
@@ -112,7 +154,13 @@ module Study
     def repeated = latest_ratings.select { |_token, rating| REPEATED.include?(rating) }.keys
 
     def all_tokens
-      @all_tokens ||= lexeme_ids.empty? ? [] : CardSet.new.tokens(lexeme_ids, facets:, derive: !deck?)
+      @all_tokens ||= if @state.key?("cards")
+        self.class.unpack_cards(@state["cards"])
+      elsif lexeme_ids.empty?
+        []
+      else
+        CardSet.new.tokens(lexeme_ids, facets:, derive: !deck?)
+      end
     end
 
     def sitting_lexeme_ids

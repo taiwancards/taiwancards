@@ -53,4 +53,19 @@ RSpec.describe Huayu::SentenceReadings do
     expect(readings.call(["氣候溫和"])["氣候溫和"].pinyin).to(eq("qìhòuwēnhé"))
     expect(readings.call(["和局"])["和局"].pinyin).to(eq("héjú"))
   end
+
+  it "reads a pinned span its own way, cutting a word only where the word reads it differently" do
+    create(:lexeme, kind: :character, text: "暖", readings: {"zhuyin" => "ㄋㄨㄢˇ", "pinyin" => "nuǎn"})
+    Huayu::TextAnalyzer.reset_vocabulary!
+    pin = -> (zhuyin, pinyin) {
+      [described_class::Pin.new(range: 1...2, readings: {"zhuyin" => zhuyin, "pinyin" => pinyin})]
+    }
+
+    same = described_class.new.call(["暖和"], pins: {"暖和" => pin.call("˙ㄏㄨㄛ", "huo")})["暖和"]
+    other = described_class.new.call(["暖和"], pins: {"暖和" => pin.call("ㄏㄢˋ", "hàn")})["暖和"]
+
+    expect(same.pinyin).to(eq("nuǎnhuo"))
+    expect(other.zhuyin).to(eq("ㄋㄨㄢˇ ㄏㄢˋ"))
+    expect(other.pinyin).to(eq("nuǎn hàn"))
+  end
 end

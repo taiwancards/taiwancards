@@ -23,8 +23,15 @@ RSpec.describe "Pronunciation scheduling" do
     )
   end
 
-  it "writes one review per attempt for the standalone trainer" do
+  it "writes a review for a clean attempt in the standalone trainer" do
+    result.replace({"syllables" => [{"level" => "green", "overall" => 90, "tone" => 2}], "overall" => 90})
+
     expect { grade }.to(change(LexemeReview, :count).by(1))
+    expect(LexemeReview.last.rating).to(eq(Fsrs::Scheduler::RATINGS[:good]))
+  end
+
+  it "writes nothing for a missed attempt in the standalone trainer" do
+    expect { grade }.not_to(change(LexemeReview, :count))
   end
 
   it "writes no review when the caller schedules the card itself" do

@@ -79,7 +79,7 @@ RSpec.describe "The tiles of the course's word order tasks" do
   end
 
   it "takes four to eight tiles, three only in the first five lessons, nine only where no line is shorter" do
-    long = [131]
+    long = [131, 180, 217]
     off = orders.filter_map do |lesson, task|
       range = if lesson.number <= Huayu::CourseTasks::SHORT_ORDER_LESSONS
         Huayu::CourseTasks::SHORT_ORDER_TILES

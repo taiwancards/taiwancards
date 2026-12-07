@@ -76,6 +76,97 @@ RSpec.describe "A study run" do
     expect(card[:session_id]).not_to(eq(following[:session_id]))
   end
 
+  it "offers the next sitting of the same desk once a sitting is through, and nothing when the desk is" do
+    desk = big_desk(1)
+    get("/study", params: {mode: "desk", collection_id: desk.id})
+
+    Study::Run.resume(session[:study]).total.times { answer("easy") }
+
+    expect(response.body).to(include(I18n.t("study.next_sitting")))
+    expect(response.body).to(include("collection_id=#{desk.id}"))
+
+    get("/study", params: {mode: "desk", collection_id: desk.id})
+
+    expect(response.body).to(include(I18n.t("study.done_title")))
+    expect(response.body).not_to(include(I18n.t("study.next_sitting")))
+  end
+
+  it "caps a daily sitting at the cards-per-sitting setting" do
+    big_desk(Study::Preferences.for(@authenticated_user).session_size + 5).lexemes.each do |lexeme|
+      LexemeMemory.create!(
+        lexeme:,
+        user: @authenticated_user,
+        facet: :recognition,
+        state: :review,
+        stability: 3,
+        due_at: 1.day.ago,
+        last_reviewed_at: 4.days.ago,
+        activated_at: 5.days.ago
+      )
+    end
+
+    get("/study", params: {mode: "daily"})
+
+    expect(Study::Run.resume(session[:study]).total).to(eq(Study::Preferences.for(@authenticated_user).session_size))
+  end
+
+  context("with a daily allowance of new words") do
+    def allow_new(count)
+      @authenticated_user.write_prefs("study" => {"daily_new_limit" => count, "learn_ahead_minutes" => 0})
+      @authenticated_user.save!
+    end
+
+    def finish_sitting
+      Study::Run.resume(session[:study]).total.times { answer("good") }
+    end
+
+    def continue_anyway_href
+      response.body[/<a[^>]*href="([^"]*)"[^>]*>#{I18n.t("study.continue_anyway")}</, 1]&.gsub("&amp;", "&")
+    end
+
+    def quota_title = ERB::Util.html_escape(I18n.t("study.quota_title", multiple: 1))
+
+    before { Array.new(3) { |n| create(:lexeme, kind: :word, text: "新詞#{n}", meanings: {"en" => "x"}) } }
+
+    it "offers the next sitting and nothing more while the allowance lasts" do
+      allow_new(10)
+      get("/study", params: {mode: "daily"})
+      finish_sitting
+
+      expect(response.body).to(include(I18n.t("study.done_title"), I18n.t("study.next_sitting")))
+      expect(continue_anyway_href).to(be_nil)
+    end
+
+    it "shows the plain finished screen to a learner who takes nothing new" do
+      allow_new(0)
+      get("/study", params: {mode: "daily"})
+
+      expect(response.body).to(include(I18n.t("study.done_title")))
+      expect(response.body).not_to(include(quota_title))
+      expect(continue_anyway_href).to(be_nil)
+    end
+
+    it "says the allowance is reached and lets the learner continue anyway when nothing else is left" do
+      allow_new(1)
+      get("/study", params: {mode: "daily"})
+      finish_sitting
+
+      expect(response.body).to(include(I18n.t("study.next_sitting"), quota_title))
+      expect(continue_anyway_href).to(include("beyond_limit=1"))
+
+      get("/study", params: {mode: "daily"})
+
+      expect(Study::Run.resume(session[:study]).total).to(eq(0))
+      expect(response.body).to(include(quota_title))
+      expect(response.body).not_to(include(I18n.t("study.next_sitting")))
+
+      get(continue_anyway_href)
+
+      expect(Study::Run.resume(session[:study]).total).to(eq(2))
+      expect(card[:facet]).to(eq("recognition"))
+    end
+  end
+
   it "shows the finished screen instead of failing when the session is gone" do
     post("/study/review", params: {lexeme_id: "1", facet: "recognition", rating: "good"})
 

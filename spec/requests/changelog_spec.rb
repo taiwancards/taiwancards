@@ -285,9 +285,9 @@ RSpec.describe "Changelog" do
       end
 
       it "lists the history in the sitemap" do
-        get("/sitemaps/pages.xml")
+        get("/sitemaps/pages.xml.gz")
 
-        expect(response.body).to(include("/en/changelog"))
+        expect(ActiveSupport::Gzip.decompress(response.body)).to(include("/en/changelog"))
       end
 
       it "stamps a new account with the latest release so a newcomer is not greeted with old news" do
@@ -329,9 +329,9 @@ RSpec.describe "Changelog" do
     end
 
     it "keeps the history out of the sitemap", :no_auth do
-      get("/sitemaps/pages.xml")
+      get("/sitemaps/pages.xml.gz")
 
-      expect(response.body).not_to(include("/changelog"))
+      expect(ActiveSupport::Gzip.decompress(response.body)).not_to(include("/changelog"))
     end
   end
 end

@@ -42,6 +42,20 @@ RSpec.describe Huayu::SentenceImporter do
       expect(stats["corpus_new"]).to(eq(1))
     end
 
+    it "stores compatibility ideographs as the unified characters the gate judged" do
+      source(slug: "corpus", register: :colloquial)
+      write(
+        "corpus",
+        ["他氣得暴跳如雷，大家都看\u{2F99F}他。", "我們一起\u{FA08}動，今天天氣很好。"]
+      )
+
+      run
+
+      expect(Lexeme.where(kind: :sentence).pluck(:text)).to(
+        contain_exactly("他氣得暴跳如雷，大家都看著他。", "我們一起行動，今天天氣很好。")
+      )
+    end
+
     it "never inserts a sentence with too little character variety" do
       source(slug: "corpus", register: :colloquial)
       write("corpus", ["哈哈哈哈哈哈哈哈"])

@@ -4,6 +4,7 @@ import { postGrade } from "lib/grade_request";
 import { csrfToken } from "lib/csrf";
 
 const QUIET_MS = 5000;
+const MISSES_BEFORE_QUIZ = 2;
 
 const LEVEL_CLASS = {
   green: "border-emerald-500 text-emerald-600",
@@ -24,6 +25,7 @@ export default class extends Controller {
     "rating",
     "elapsed",
     "take",
+    "fallback",
   ];
   static values = {
     gradeUrl: String,
@@ -43,12 +45,15 @@ export default class extends Controller {
     labelOffline: String,
     labelSilence: String,
     labelAttempts: String,
+    labelRetry: String,
   };
 
   connect() {
     this.startedAt = performance.now();
     this.recorder = new SpeechRecorder();
-    this.scores = [];
+    this.passes = [];
+    this.tries = 0;
+    this.misses = 0;
     this.busy = false;
     if (this.autoMsValue > 0)
       this.autoTimer = setTimeout(() => this.toggle(), this.autoMsValue);
@@ -88,7 +93,7 @@ export default class extends Controller {
     this.busy = true;
     const started = await this.recorder.start();
     this.busy = false;
-    if (!started) return this.setStatus(this.labelMicDeniedValue);
+    if (!started) return this.toQuiz(this.labelMicDeniedValue);
 
     this.recordTarget.textContent = this.labelListeningValue;
     this.recordTarget.classList.add("bg-red-500", "text-white");
@@ -111,8 +116,8 @@ export default class extends Controller {
     this.recordTarget.classList.remove("bg-red-500", "text-white");
 
     const wav = await this.recorder.stop();
-    if (!spoke) return this.setStatus(this.labelSilenceValue);
-    if (!wav) return this.setStatus("");
+    if (!spoke) return this.miss(this.labelSilenceValue);
+    if (!wav) return this.miss(this.labelRetryValue);
 
     this.keepTake(wav);
     this.setStatus(this.labelScoringValue);
@@ -136,13 +141,13 @@ export default class extends Controller {
       const response = await postGrade(this.gradeUrlValue, form, headers, () =>
         this.setStatus(this.labelQueuedValue),
       );
-      if (response.status === 503) return this.offline();
-      if (response.status === 429) return this.setStatus(this.labelBusyValue);
-      if (!response.ok) return this.setStatus("");
+      if (response.status === 503) return this.toQuiz(this.labelOfflineValue);
+      if (response.status === 429) return this.miss(this.labelBusyValue);
+      if (!response.ok) return this.miss(this.labelRetryValue);
 
       this.render(await response.json());
     } catch {
-      this.setStatus("");
+      this.miss(this.labelRetryValue);
     }
   }
 
@@ -166,9 +171,29 @@ export default class extends Controller {
     const overall = Math.round(
       Number(result.overall ?? this.average(syllables)) || 0,
     );
-    this.scores.push(overall);
-    this.paintScore();
+    this.tries += 1;
+    this.paintScore(overall);
+    if (overall < this.hardAtValue) return this.miss(this.labelRetryValue);
+
+    this.passes.push(overall);
     if (this.hasNextTarget) this.nextTarget.hidden = false;
+  }
+
+  miss(text) {
+    this.misses += 1;
+    this.setStatus(text);
+    if (this.misses >= MISSES_BEFORE_QUIZ && this.passes.length === 0)
+      this.toQuiz(text);
+  }
+
+  pickTone() {
+    this.toQuiz("");
+  }
+
+  toQuiz(text) {
+    if (!this.hasFallbackTarget) return this.setStatus(text);
+
+    this.element.replaceWith(this.fallbackTarget.content.cloneNode(true));
   }
 
   average(syllables) {
@@ -180,35 +205,25 @@ export default class extends Controller {
       : 0;
   }
 
-  paintScore() {
-    const mean = Math.round(
-      this.scores.reduce((a, b) => a + b, 0) / this.scores.length,
-    );
-    if (this.hasScoreTarget) this.scoreTarget.textContent = mean;
+  paintScore(score) {
+    if (this.hasScoreTarget) this.scoreTarget.textContent = score;
     if (this.hasAttemptsTarget) {
       this.attemptsTarget.textContent = this.labelAttemptsValue.replace(
         "%{count}",
-        this.scores.length,
+        this.tries,
       );
     }
   }
 
-  offline() {
-    this.setStatus(this.labelOfflineValue);
-    if (this.hasNextTarget) this.nextTarget.hidden = false;
-  }
-
   advance() {
+    if (this.passes.length === 0) return;
+
     this.submit(this.verdict());
   }
 
   verdict() {
-    if (this.scores.length === 0) return "hard";
-
-    const mean = this.scores.reduce((a, b) => a + b, 0) / this.scores.length;
-    if (mean >= this.goodAtValue) return "good";
-    if (mean >= this.hardAtValue) return "hard";
-    return "again";
+    const mean = this.passes.reduce((a, b) => a + b, 0) / this.passes.length;
+    return mean >= this.goodAtValue ? "good" : "hard";
   }
 
   submit(rating) {

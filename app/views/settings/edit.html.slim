@@ -12,6 +12,7 @@
     div class="space-y-1.5"
       = form.label :daily_new_limit, t("settings.daily_new_limit"), class: "text-sm font-medium"
       = form.number_field :daily_new_limit, value: @preferences.daily_new_limit, min: 0, max: 500, class: input_classes
+      p.text-xs.text-muted-foreground = t("settings.daily_new_limit_hint")
     div class="space-y-1.5"
       = form.label :session_size, t("settings.session_size"), class: "text-sm font-medium"
       = form.number_field :session_size, value: @preferences.session_size, min: 1, max: 200, class: input_classes

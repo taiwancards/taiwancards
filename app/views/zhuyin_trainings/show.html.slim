@@ -5,6 +5,8 @@
   data-zhuyin-trainer-items-value=@items.to_json
   data-zhuyin-trainer-url-value=zhuyin_training_path ]
 
+  = render("shared/section_tabs")
+
   div
     = render("shared/page_help", key: "zhuyin_trainer", title: t("zhuyin_trainer.title"))
     p.mt-1.max-w-2xl.text-sm.text-muted-foreground = t("zhuyin_trainer.lede")
@@ -96,5 +98,3 @@
     p.text-xs.text-muted-foreground = t("zhuyin_trainer.exit_hint")
     = link_to (back ? back[:label] : t("zhuyin_trainer.leave")), (back ? back[:path] : study_path(mode: "today")),
       class: "mt-1 inline-block text-sm font-medium text-primary hover:underline"
-
-  = render("shared/roadmap_return")

@@ -1,30 +1,35 @@
 - test = local_assigns.fetch(:test)
+- steps = placement_next_steps(test)
+- link_classes = "inline-flex min-h-11 items-center rounded-lg border border-border px-4 text-sm font-medium hover:bg-muted"
 
 section.space-y-4
   .rounded-xl.border.border-border.bg-card.p-5.space-y-2
     p.text-sm.text-muted-foreground = t("placement.result_title")
-    - if test.split.present?
-      p.text-xl.font-bold = t("placement.result_split")
-      ul.space-y-1.text-sm
-        - test.split.each do |side, grade|
-          li
-            span.text-muted-foreground = t("placement.sides.#{side}")
-            span.ml-2.font-medium = t("placement.result_level", grade:, band: placement_band(grade))
-      p.text-sm.text-muted-foreground = t("placement.split_hint")
-    - elsif test.result_grade.to_i.zero?
-      p.text-xl.font-bold = t("placement.result_zero")
-    - else
-      p.text-xl.font-bold = placement_result_label(test)
+    p.text-xl.font-bold = test.result_grade.to_i.zero? ? t("placement.result_zero") : placement_result_label(test)
     p.text-sm.text-muted-foreground = t("placement.answered", count: test.answered_count)
 
-  - if test.axis_grades.any?
-    .rounded-xl.border.border-border.p-4.space-y-2
+  - if test.skills.any?
+    .rounded-xl.border.border-border.p-4.space-y-3
       p.text-sm.font-medium = t("placement.by_axis")
-      .grid.gap-2 class="sm:grid-cols-2"
-        - test.axis_grades.each do |axis, grade|
-          .flex.items-baseline.justify-between.gap-3.text-sm
-            span.text-muted-foreground = t("placement.axes.#{axis}")
-            span.font-medium = t("placement.result_level", grade:, band: placement_band(grade))
+      ul.grid.gap-3 class="sm:grid-cols-2"
+        - test.skills.each do |name, row|
+          - grade = row["grade"].to_i
+          li.space-y-1.5
+            .flex.items-baseline.justify-between.gap-3.text-sm
+              span.text-muted-foreground = t("placement.skills.#{name}")
+              span.font-medium = placement_band_label(grade)
+            .flex.gap-1 aria-hidden="true"
+              - Placement::Ability::MAX_GRADE.times do |index|
+                span.h-1.5.flex-1.rounded-full class=(index < grade ? "bg-primary" : "bg-muted")
+
+  - if steps.any?
+    .rounded-xl.border.border-border.p-4.space-y-3
+      p.text-sm.font-medium = t("placement.next_title")
+      ul.space-y-3
+        - steps.each do |key, path|
+          li.space-y-1
+            p.text-sm.leading-relaxed = t("placement.next.#{key}.text")
+            = link_to t("placement.next.#{key}.link"), path, class: "inline-flex min-h-11 items-center text-sm font-medium text-primary underline underline-offset-2"
 
   - if test.intake_result.simplified? && Locales.compares_china?
     .rounded-xl.border.p-4.space-y-2 class="border-amber-500/40 bg-amber-500/5"
@@ -34,23 +39,25 @@ section.space-y-4
         p.text-sm = t("placement.china.traditional", percent: (score * 100).round)
       p.text-sm.text-muted-foreground = t("placement.china.offer")
       .flex.flex-wrap.gap-2
-        = link_to t("placement.china.variants"), variants_path, class: "rounded-lg border border-border px-3 py-1.5 text-sm font-medium hover:bg-muted"
-        = link_to t("placement.china.phrases"), phrases_path, class: "rounded-lg border border-border px-3 py-1.5 text-sm font-medium hover:bg-muted"
+        = link_to t("placement.china.variants"), variants_path, class: link_classes
+        = link_to t("placement.china.phrases"), phrases_path, class: link_classes
 
   - if authenticated?
     = form_with url: placement_apply_path, method: :post, id: "placement-apply", class: "space-y-3" do |form|
       label.block.space-y-1
         span.text-sm.font-medium = t("placement.adjust_label")
-        = form.select :grade, placement_grade_options, {selected: test.result_grade.to_i}, class: "w-full rounded-lg border border-border bg-card px-3 py-2 text-sm"
-      p.text-xs.text-muted-foreground = t("placement.apply_hint")
+        = form.select :grade, placement_grade_options, {selected: test.suggested_grade}, class: "min-h-11 w-full rounded-lg border border-border bg-card px-3 text-sm"
+      - if test.suggested_grade < test.result_grade.to_i
+        p.text-xs.text-muted-foreground = t("placement.apply_suggested")
+      p.text-xs.leading-relaxed.text-muted-foreground = test.refined? ? t("placement.apply_hint") : t("placement.apply_partial")
     .flex.flex-wrap.gap-2
       = button_tag t("placement.apply"), type: "submit", form: "placement-apply", data: {turbo_submits_with: t("placement.applying")}, class: "min-h-11 cursor-pointer rounded-lg bg-primary px-4 text-sm font-semibold text-primary-foreground hover:opacity-90"
-      = button_to t("placement.retake"), placement_path, class: "min-h-11 rounded-lg border border-border px-4 text-sm font-medium hover:bg-muted"
+      = link_to t("placement.retake"), placement_path(retake: 1), class: link_classes
   - else
     .space-y-3.rounded-xl.border.border-primary.bg-card.p-4
       p.font-semibold = t("placement.guest.title")
       p.text-sm.leading-relaxed.text-muted-foreground = t("placement.guest.body")
       .flex.flex-wrap.gap-2
         = link_to t("placement.guest.sign_in"), login_path, class: "inline-flex min-h-11 items-center rounded-lg bg-primary px-4 text-sm font-semibold text-primary-foreground hover:opacity-90"
-        = link_to t("placement.guest.course"), course_path, class: "inline-flex min-h-11 items-center rounded-lg border border-border px-4 text-sm font-medium hover:bg-muted"
-    = button_to t("placement.retake"), placement_path, class: "min-h-11 rounded-lg border border-border px-4 text-sm font-medium hover:bg-muted"
+        = link_to t("placement.guest.course"), course_path, class: link_classes
+    = link_to t("placement.retake"), placement_path(retake: 1), class: link_classes

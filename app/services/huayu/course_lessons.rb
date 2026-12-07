@@ -14,6 +14,10 @@ module Huayu
     WORD_PREFERENCE = %w[word collocation phrase character measure_word].freeze
     OWN_PAGES = %w[character measure_word].freeze
     HAN = /\p{Han}/
+    TABS = %w[text words grammar characters exercises].freeze
+    DRILL_KINDS = %w[cloze order].freeze
+
+    def self.task_key(prefix, *parts) = "#{prefix}#{Zlib.crc32(parts.to_json).to_s(36)}"
 
     Localized = LessonData::Localized
 
@@ -25,12 +29,60 @@ module Huayu
       def translated_in(locale) = Locales.picked(translations, locale)
     end
 
-    Line = Data.define(:who, :zh, :en, :ru, :vi, :de, :ind, :ja, :grammar) do
+    Line = Data.define(:role, :who, :zh, :value, :en, :ru, :vi, :de, :ind, :ja, :grammar, :details) do
       include Localized
       include Translated
 
+      def initialize(zh:, role: "line", who: nil, value: nil, grammar: [], details: {}, **translations)
+        super(
+          role:,
+          who:,
+          zh:,
+          value:,
+          grammar:,
+          details:,
+          **Locales::STORED.to_h { |key| [key.to_sym, nil] },
+          **translations
+        )
+      end
+
       def translation(locale) = translated(locale)
+
+      def texts = [zh, value].compact_blank
+
+      def holds?(gap) = gap.present? && texts.any? { |text| text.include?(gap) }
+
+      def gapped(gap)
+        return self unless holds?(gap)
+
+        zh.to_s.include?(gap) ? with(zh: CourseBlocks.gapped(zh, gap)) : with(value: CourseBlocks.gapped(value, gap))
+      end
+
+      def detail(key) = details[key]
     end
+
+    Gloss = Data.define(:zh, :en, :ru, :vi, :de, :ind, :ja) do
+      include Localized
+      include Translated
+    end
+
+    Block = Data.define(:kind, :register, :style, :details, :parts, :glosses) do
+      include Localized
+
+      def speech? = CourseBlocks::SPEECH.include?(kind)
+
+      def dialogue? = kind == "dialogue"
+
+      def detail(key) = details[key]
+
+      def caption(key, locale) = pick(details[key], locale)
+
+      def part(role) = parts.find { |part| part.role == role }
+
+      def parts_of(role) = parts.select { |part| part.role == role }
+    end
+
+    Link = Data.define(:type, :ref)
 
     Word = Data.define(:zh, :zhuyin, :pinyin, :pos, :en, :ru, :vi, :de, :ind, :ja, :register, :tier, :form_of) do
       include Localized
@@ -45,8 +97,23 @@ module Huayu
       def lexeme_key = [zh, CourseLessons.measure?(pos)]
     end
 
-    GrammarRef = Data.define(:slug) do
+    GrammarRef = Data.define(:slug, :drills) do
+      def initialize(slug:, drills: []) = super
+
       def lesson = GrammarLessons.find(slug)
+    end
+
+    Check = Data.define(:zh, :answer, :en, :ru, :vi, :de, :ind, :ja) do
+      include Localized
+      include Translated
+
+      def key = CourseLessons.task_key("c", zh, answer)
+    end
+
+    Retelling = Data.define(:lines, :bank) do
+      def answers = lines.flat_map { |line| Textbook::Cloze.answers(line.zh) }
+
+      def key = CourseLessons.task_key("r", lines.map(&:zh))
     end
 
     Usage = Data.define(:zh, :street, :standard, :en, :ru, :vi, :de, :ind, :ja) do
@@ -80,12 +147,42 @@ module Huayu
       def text(locale) = pick(texts, locale) || {}
     end
 
-    Exercise = Data.define(:kind, :zh, :gloss, :options, :answer, :chunks, :order, :pairs, :grammar, :extras) do
+    Exercise = Data.define(
+      :kind,
+      :zh,
+      :gloss,
+      :options,
+      :answer,
+      :chunks,
+      :order,
+      :pairs,
+      :grammar,
+      :extras,
+      :target,
+      :accept,
+      :tail
+    ) do
       include Localized
 
-      def initialize(kind:, zh:, gloss:, options:, answer:, chunks:, order:, pairs:, grammar: nil, extras: []) = super
+      def initialize(
+        kind:,
+        zh:,
+        gloss:,
+        options:,
+        answer:,
+        chunks:,
+        order:,
+        pairs:,
+        grammar: nil,
+        extras: [],
+        target: nil,
+        accept: [],
+        tail: nil
+      ) = super
 
       def tiles = chunks + extras
+
+      def key = CourseLessons.task_key("t", kind, zh, options, chunks, pairs)
 
       def prompt(locale) = pick(gloss, locale)
 
@@ -106,17 +203,52 @@ module Huayu
       :title,
       :situation,
       :say,
-      :kind,
-      :lines,
+      :blocks,
       :vocabulary,
       :grammar,
       :culture_note,
+      :links,
+      :recycle,
       :usage,
-      :exercises
+      :exercises,
+      :checks,
+      :retelling
     ) do
       include Localized
 
+      def initialize(checks: [], retelling: nil, **fields) = super
+
       def to_param = slug
+
+      def taught_grammar = grammar.select(&:lesson)
+
+      def drills = taught_grammar.flat_map(&:drills)
+
+      def tasks = [*checks, *drills, *retelling, *exercises]
+
+      def task_count = tasks.size
+
+      def task_keys = tasks.map(&:key)
+
+      def answered(answers)
+        keys = task_keys.to_set
+        Hash(answers).count { |key, _| keys.include?(key) }
+      end
+
+      def tabs(characters: true)
+        TABS.select do |tab|
+          case tab
+          when "words"
+            vocabulary.any?
+          when "grammar"
+            taught_grammar.any?
+          when "characters"
+            characters
+          else
+            true
+          end
+        end
+      end
 
       def title_for(locale) = pick(title, locale)
 
@@ -131,9 +263,28 @@ module Huayu
 
       def situation_in(locale) = Locales.picked(situation, locale)
 
-      def key_line = say && lines[say]
+      def key_line = part_at(say)
 
-      def dialogue? = kind == "dialogue"
+      def dialogue? = blocks.all?(&:dialogue?)
+
+      def lines = blocks.select(&:speech?).flat_map(&:parts)
+
+      def parts = blocks.flat_map(&:parts)
+
+      def texts = parts.flat_map(&:texts).uniq
+
+      def part_at(target) = target && blocks[target.block]&.parts&.[](target.line)
+
+      def target_of(exercise) = exercise.target || located(exercise)
+
+      def context(target, size)
+        part = part_at(target)
+        return [] if part.nil?
+
+        blocks[target.block].parts[[target.line - size + 1, 0].max..target.line]
+      end
+
+      def culture_slugs = [culture_note&.slug, *links.select { |link| link.type == "culture" }.map(&:ref)].compact.uniq
 
       def words = vocabulary.map(&:zh)
 
@@ -141,7 +292,25 @@ module Huayu
 
       def grammar_ref(slug) = grammar.find { |ref| ref.slug == slug }
 
-      def carrier(slug) = lines.find { |line| line.grammar.include?(slug) }
+      def carrier(slug) = parts.find { |line| line.grammar.include?(slug) }
+
+      private
+
+      def located(exercise)
+        blocks.each_with_index do |block, at|
+          line = block.parts.index { |part| matches?(part, exercise) }
+          return CourseBlocks::Target.new(block: at, line:, lesson: slug) if line
+        end
+
+        nil
+      end
+
+      def matches?(part, exercise)
+        return part.zh == exercise.zh unless exercise.kind == "cloze"
+
+        gap = exercise.right_option.to_s
+        part.holds?(gap) && part.texts.any? { |text| CourseBlocks.gapped(text, gap) == exercise.zh }
+      end
     end
 
     Stage = Data.define(:slug, :band, :order, :zh, :en, :ru, :vi, :de, :ind, :ja, :exam) do
@@ -229,9 +398,17 @@ module Huayu
           lessons: lessons,
           by_slug: slug_index(lessons).freeze,
           by_stage: lessons.group_by(&:stage).freeze,
-          by_note: lessons.select(&:culture_note).group_by { |lesson| lesson.culture_note.slug }.freeze,
+          by_note: by_note(lessons),
           taught: build_taught(lessons)
         }.freeze
+      end
+
+      def by_note(lessons)
+        lessons
+          .flat_map { |lesson| lesson.culture_slugs.map { |slug| [slug, lesson] } }
+          .group_by(&:first)
+          .transform_values { |pairs| pairs.map(&:last) }
+          .freeze
       end
 
       def build_taught(lessons)
@@ -298,26 +475,125 @@ module Huayu
           zh_title: row["zh_title"],
           title: row["title"] || {},
           situation: row["situation"] || {},
-          say: row["say"]&.to_i,
-          kind: row.dig("text", "kind") || "dialogue",
-          lines: build_lines(row),
+          say: CourseBlocks.target(row["say"]),
+          blocks: build_blocks(row),
           vocabulary: build_vocabulary(row),
-          grammar: Array(row["grammar"]).map { |ref| GrammarRef.new(slug: ref["slug"]) },
+          grammar: build_grammar(row),
           culture_note: row["culture"].is_a?(String) ? notes[row["culture"]] : nil,
+          links: Array(row["links"]).map { |link| Link.new(type: link["type"].to_s, ref: link["ref"].presence) }.freeze,
+          recycle: Array(row["recycle"]).freeze,
           usage: build_usage(row),
-          exercises: build_exercises(row)
+          exercises: build_exercises(row),
+          checks: build_checks(row),
+          retelling: build_retelling(row)
         )
       end
 
-      def build_lines(row)
-        Array(row.dig("text", "lines")).map do |line|
-          Line.new(
-            **translations(line),
-            who: line["who"],
-            zh: line["zh"],
-            grammar: Array(line["grammar"]).freeze
+      def build_grammar(row)
+        Array(row["grammar"]).map do |ref|
+          drills = Array(ref["drills"]).each_with_index.filter_map do |drill, at|
+            build_drill(drill, ref["slug"], "#{row["slug"]} #{ref["slug"]} #{at}")
+          end
+
+          GrammarRef.new(slug: ref["slug"], drills: drills.freeze)
+        end
+      end
+
+      def build_drill(drill, slug, seed)
+        gloss = drill.slice(*Locales::STORED).freeze
+        case drill["kind"]
+        when "cloze"
+          answers = Textbook::Cloze.answers(drill["zh"])
+          return nil unless answers.size == 1
+
+          options = Textbook::Exercise.shuffle([answers.first, *Array(drill["wrong"])], seed) { false }
+          Exercise.new(
+            kind: "cloze",
+            zh: drill["zh"].sub(/\[[^\[\]]*\]/, CourseTasks::BLANK),
+            gloss:,
+            options:,
+            answer: options.index(answers.first),
+            chunks: [],
+            order: [],
+            pairs: [],
+            grammar: slug
+          )
+        when "order"
+          chunks = Array(drill["chunks"])
+          return nil if chunks.empty?
+
+          extras = Array(drill["extras"])
+          solved = (0...chunks.size).to_a
+          Exercise.new(
+            kind: "order",
+            zh: nil,
+            gloss:,
+            options: [],
+            answer: nil,
+            chunks:,
+            order: Textbook::Exercise.shuffle((0...(chunks.size + extras.size)).to_a, seed) { |order|
+              order.first(chunks.size) == solved
+            },
+            pairs: [],
+            grammar: slug,
+            extras:,
+            accept: Array(drill["accept"]).map { |chunked| Array(chunked).join },
+            tail: drill["tail"].presence
           )
         end
+      end
+
+      def build_checks(row)
+        Array(row["checks"]).map do |check|
+          Check.new(**translations(check), zh: check["zh"].to_s, answer: check["answer"] == true)
+        end
+      end
+
+      def build_retelling(row)
+        source = row["retelling"]
+        return nil unless source.is_a?(Hash)
+
+        lines = Array(source["lines"]).map { |line| Gloss.new(**translations(line), zh: line["zh"].to_s) }
+        answers = lines.flat_map { |line| Textbook::Cloze.answers(line.zh) }
+        return nil if answers.empty?
+
+        bank = Array(source["bank"])
+        Retelling.new(
+          lines: lines.freeze,
+          bank: Textbook::Exercise.shuffle(bank, "#{row["slug"]} retelling") { |order|
+            order.first(answers.size) == answers
+          }
+        )
+      end
+
+      def build_blocks(row)
+        CourseBlocks
+          .blocks(row["text"])
+          .map do |block|
+            Block.new(
+              kind: block["kind"].to_s,
+              register: CourseBlocks.register(block),
+              style: block["style"].presence,
+              details: block
+                .except(*CourseBlocks::PARTS.fetch(block["kind"].to_s, {}).keys, "kind", "register", "style", "glosses")
+                .freeze,
+              parts: CourseBlocks.parts(block).map { |part| build_line(part) }.freeze,
+              glosses: Array(block["glosses"]).map { |gloss| Gloss.new(**translations(gloss), zh: gloss["zh"]) }.freeze
+            )
+          end
+          .freeze
+      end
+
+      def build_line(part)
+        Line.new(
+          **translations(part),
+          role: part["role"],
+          who: part["who"],
+          zh: part["zh"],
+          value: part["value"].presence,
+          grammar: Array(part["grammar"]).freeze,
+          details: part.except("role", "who", "zh", "value", "grammar", *Locales::STORED).freeze
+        )
       end
 
       def build_vocabulary(row)
@@ -360,7 +636,8 @@ module Huayu
             order: exercise["order"] || [],
             pairs: exercise["pairs"] || [],
             grammar: exercise["grammar"].presence,
-            extras: exercise["extras"] || []
+            extras: exercise["extras"] || [],
+            target: CourseBlocks.target(exercise["target"])
           )
         end
       end

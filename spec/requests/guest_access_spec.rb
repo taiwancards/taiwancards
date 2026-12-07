@@ -127,7 +127,9 @@ RSpec.describe "Guest access", :no_auth do
     expect(response.body).not_to(include(I18n.t("nav.group_learn")))
     expect(response.body).to(include(I18n.t("nav.group_learn_guest")))
     expect(response.body).not_to(include(I18n.t("nav.group_settings")))
-    expect(response.body).to(include(I18n.t("nav.group_practice")))
+    expect(response.body).to(
+      include(I18n.t("nav.group_sounds"), I18n.t("nav.group_characters"), I18n.t("nav.group_tocfl"))
+    )
   end
 
   it "asks crawlers not to index a single example sentence" do

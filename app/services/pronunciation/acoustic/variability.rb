@@ -64,12 +64,12 @@ module Pronunciation
 
               medians << DTW::Statistics.median(vals)
               counts << vals.length
-              within << DTW::Statistics.median_absolute_deviation(vals) if vals.length >= 3
+              within << DTW::Statistics.robust_sigma(vals) if vals.length >= 3
             end
 
             next if medians.length < min_speakers
 
-            observed = DTW::Statistics.median_absolute_deviation(medians)
+            observed = DTW::Statistics.robust_sigma(medians)
             n_mean = counts.sum.to_f / counts.length
             noise = within.empty? ? 0.0 : (DTW::Statistics.median(within) / Math.sqrt(n_mean))
             corrected = Math.sqrt([(observed ** 2) - (noise ** 2), 0.0].max)
@@ -95,7 +95,7 @@ module Pronunciation
           next if per_spk.length < min_speakers
 
           n = per_spk[0].length
-          curves << Array.new(n) { |i| DTW::Statistics.median_absolute_deviation(per_spk.map { |c| c[i] }) }
+          curves << Array.new(n) { |i| DTW::Statistics.robust_sigma(per_spk.map { |c| c[i] }) }
         end
 
         unless curves.empty?

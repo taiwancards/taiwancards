@@ -1,0 +1,7 @@
+- tokens.each do |token|
+  - if token.kind == :slot
+    = persona_slot(token, "zh", ruby: true)
+  - elsif token.kind == :name
+    = course_name(token)
+  - else
+    = render("shared/reader_token", token:, known_ids:, mark_unread:)

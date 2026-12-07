@@ -5,6 +5,7 @@ class StudyPlansController < ApplicationController
     @plan = StudyPlan.find_by(user: current_user)
     @calculator = @plan && Study::PlanCalculator.new(@plan)
     @today = Study::TodayDesk.new(current_user).summary
+    @quota = Study::DailyLoad.new(current_user).quota
   end
 
   def new

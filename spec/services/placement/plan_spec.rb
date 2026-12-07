@@ -3,95 +3,198 @@
 require "rails_helper"
 
 RSpec.describe Placement::Plan do
-  def intake(answers, short: false) = Placement::Intake.call(answers, short:)
+  def intake(answers) = Placement::Intake.call(answers)
 
-  def rows(axis, grade, correct, count)
-    Array.new(count) do
-      {"axis" => axis, "grade" => grade, "difficulty" => Placement::Ability.difficulty_of(grade), "correct" => correct}
+  def rows(axis, grade, correct, count, stage: 2)
+    Array.new(count) { {"axis" => axis, "grade" => grade, "guess" => 0.25, "correct" => correct, "stage" => stage} }
+  end
+
+  def opening(*answers)
+    answers.each_with_index.map do |(axis, grade, correct), _index|
+      {"axis" => axis, "grade" => grade, "guess" => 0.25, "correct" => correct, "stage" => 1}
     end
   end
 
-  let(:beginner) { {"experience" => "some", "script" => "pinyin", "characters" => "none", "variety" => "unsure"} }
+  let(:listener) { {"experience" => "some", "script" => "pinyin", "characters" => "none", "variety" => "unsure"} }
   let(:reader) { {"experience" => "year", "script" => "zhuyin", "characters" => "read", "variety" => "taiwan"} }
 
-  it "asks only about sound when the learner reads no characters" do
-    step = described_class.new(intake(beginner), []).next_step
+  describe "the quick first stage" do
+    it "starts the staircase at the grade the learner gave and alternates word and recording" do
+      first = described_class.new(intake(reader), []).next_step
+      second = described_class.new(intake(reader), opening(["lexis", 3, true])).next_step
 
-    expect(step.finished).to(be(false))
-    expect(%w[listening tones]).to(include(step.axis))
+      expect([first.axis, first.grade]).to(eq(["lexis", 3]))
+      expect(second.axis).to(eq("listening"))
+    end
+
+    it "climbs two grades after a right answer and falls two after a wrong one until the first turn" do
+      up = described_class.new(intake(reader), opening(["lexis", 3, true])).next_step
+      down = described_class.new(intake(reader), opening(["lexis", 3, false])).next_step
+
+      expect(up.grade).to(eq(5))
+      expect(down.grade).to(eq(1))
+    end
+
+    it "moves by one grade once the answers have turned" do
+      asked = opening(["lexis", 3, true], ["listening", 5, false])
+
+      expect(described_class.new(intake(reader), asked).next_step.grade).to(eq(4))
+    end
+
+    it "climbs over the whole range whatever the learner said" do
+      asked = opening(["lexis", 1, true], ["listening", 3, true], ["lexis", 5, true])
+      step = described_class.new(intake(reader.merge("experience" => "none")), asked).next_step
+
+      expect(step.grade).to(eq(7))
+    end
+
+    it "plays only recordings to a learner who reads no characters" do
+      first = described_class.new(intake(listener), []).next_step
+      second = described_class.new(intake(listener), opening(["listening", 1, true])).next_step
+
+      expect([first.axis, second.axis]).to(eq(%w[listening listening_sentences]))
+    end
+
+    it "hands over to the provisional result after eight questions" do
+      asked = opening(*Array.new(described_class::STAGE_ONE) { ["lexis", 3, true] })
+
+      expect(described_class.new(intake(reader), asked).next_step.action).to(eq(:estimate))
+    end
+
+    it "falls back to the other kind when one cannot be built" do
+      step = described_class.new(intake(reader), []).next_step(skip: ["lexis"])
+
+      expect(step.axis).to(eq("listening"))
+    end
+
+    it "calls a learner at chance on the easiest items a complete beginner" do
+      asked = opening(*Array.new(8) { |index| ["listening", 1, index.zero?] })
+
+      expect(described_class.new(intake(reader), asked)).to(be_beginner)
+    end
+
+    it "does not call someone who knows the easiest items a beginner" do
+      asked = opening(*Array.new(8) { |index| ["listening", 1, index < 6] })
+
+      expect(described_class.new(intake(reader), asked)).not_to(be_beginner)
+    end
   end
 
-  it "opens every axis for a reader" do
-    plan = described_class.new(intake(reader), [])
+  describe "the refining stage" do
+    def refine(answers, asked, **) = described_class.new(intake(answers), asked, stage: 2, **)
 
-    expect(plan.next_step.finished).to(be(false))
-    expect(intake(reader).axes).to(include("characters", "lexis", "sentences"))
+    it "starts every axis from the quick estimate rather than from the self-report" do
+      asked = opening(*Array.new(8) { |index| [index.even? ? "lexis" : "listening", 6, true] })
+
+      step = refine(reader.merge("experience" => "some"), asked).next_step
+
+      expect(step.axis).to(eq("listening_sentences"))
+      expect(step.grade).to(be >= 6)
+    end
+
+    it "gives every open axis its minimum before stopping" do
+      asked = rows("listening", 3, true, 4) + rows("listening_sentences", 3, true, 3)
+      newcomer = listener.merge("experience" => "none", "script" => "none")
+
+      expect(refine(newcomer, asked).next_step.axis).to(eq("listening_sentences"))
+    end
+
+    it "stops early once every axis has its minimum and the estimate is steady" do
+      asked = rows("listening", 3, true, 8) +
+        rows("listening", 4, false, 8) +
+        rows("listening_sentences", 3, true, 8) +
+        rows("listening_sentences", 4, false, 8) +
+        rows("tones", 3, true, 2) +
+        rows("syllables", 3, true, 2)
+
+      expect(refine(listener, asked).next_step.action).to(eq(:finish))
+    end
+
+    it "keeps asking while the estimate is still loose" do
+      asked = rows("listening", 3, true, 2) +
+        rows("listening", 5, false, 2) +
+        rows("listening_sentences", 4, true, 2) +
+        rows("listening_sentences", 4, false, 2) +
+        rows("tones", 3, true, 2) +
+        rows("syllables", 3, true, 2)
+
+      expect(refine(listener, asked).next_step.action).to(eq(:ask))
+    end
+
+    it "never goes beyond the total question limit" do
+      asked = rows("lexis", 3, true, described_class::MAX_TOTAL)
+
+      expect(refine(reader, asked).next_step.action).to(eq(:finish))
+    end
+
+    it "serves near the estimate and probes one grade above on alternate items" do
+      asked = rows("grammar", 4, true, 2) + rows("grammar", 5, false, 2)
+      theta = Placement::Ability
+        .call(asked, center: Placement::Ability.call([]).theta, sigma: described_class::AXIS_SIGMA)
+        .theta
+      others = intake(reader).axes - ["grammar"]
+
+      even = refine(reader, asked).next_step(skip: others)
+      odd = refine(reader, asked + rows("grammar", 4, true, 1)).next_step(skip: others)
+
+      expect(even.grade).to(eq(theta.round))
+      expect(odd.grade).to(be > even.grade - 1)
+    end
+
+    it "keeps replies within the five course stages and closes them at the ceiling" do
+      others = intake(reader).axes - ["replies"]
+      climbing = refine(reader, rows("replies", 5, true, 1)).next_step(skip: others)
+      topped = refine(reader, rows("replies", 5, true, 2)).next_step(skip: others)
+
+      expect(climbing.grade).to(eq(5))
+      expect(topped.action).to(eq(:finish))
+    end
+
+    it "closes an axis missed twice at its easiest grade" do
+      others = intake(reader).axes - ["characters"]
+
+      expect(refine(reader, rows("characters", 1, false, 2)).next_step(skip: others).action).to(eq(:finish))
+    end
+
+    it "leaves out an axis the item bank ran out of" do
+      expect(refine(listener, [], closed: ["listening"]).next_step.axis).not_to(eq("listening"))
+    end
   end
 
-  it "adds a traditional-recognition axis for a China-variant background" do
-    answers = reader.merge("variety" => "china")
+  describe "the outcome" do
+    it "reports each measured skill and hides one with fewer than three answers" do
+      asked = rows("listening", 6, true, 4) + rows("characters", 1, false, 4) + rows("grammar", 3, true, 2)
 
-    expect(intake(answers).axes).to(include("traditional"))
-  end
+      skills = described_class.new(intake(reader), asked, stage: 2).outcome["skills"]
 
-  it "stops an axis that fails three times in a row" do
-    asked = rows("listening", 1, false, 3)
-    plan = described_class.new(intake(beginner), asked)
+      expect(skills.keys).to(contain_exactly("listening", "characters"))
+      expect(skills["listening"]["grade"]).to(be > skills["characters"]["grade"])
+    end
 
-    expect(plan.next_step.axis).not_to(eq("listening"))
-  end
+    it "keeps a cautious reading side and listening side for seeding" do
+      asked = rows("listening", 6, true, 4) +
+        rows("listening", 7, false, 2) +
+        rows("lexis", 2, true, 4) +
+        rows("lexis", 3, false, 2)
 
-  it "moves off an axis once it has had its share of the budget" do
-    asked = rows("lexis", 3, true, described_class::CAP.fetch("lexis"))
-    plan = described_class.new(intake(reader), asked)
+      sides = described_class.new(intake(reader), asked, stage: 2).outcome["sides"]
 
-    expect(plan.next_step.axis).not_to(eq("lexis"))
-  end
+      expect(sides["listening"]).to(be > sides["reading"])
+    end
 
-  it "prefers an untouched heavy axis over an untouched light one" do
-    step = described_class.new(intake(reader), []).next_step
+    it "scores the diagnostics as a share of right answers" do
+      asked = rows("script", 2, true, 1) + rows("script", 2, false, 2)
 
-    expect(described_class::WEIGHTS.fetch(step.axis)).to(eq(described_class::WEIGHTS.values.max))
-  end
+      expect(described_class.new(intake(reader), asked, stage: 2).outcome["diagnostics"]["script"]).to(
+        be_within(0.01).of(1 / 3.0)
+      )
+    end
 
-  it "sends an absolute beginner through a three-item sanity check" do
-    result = intake({"experience" => "none", "script" => "none", "characters" => "none", "variety" => "none"})
+    it "counts the questions still owed for the progress line" do
+      position, total = described_class.new(intake(listener), rows("listening", 3, true, 8), stage: 2).progress
 
-    expect(result).to(be_sanity)
-    expect(result.budget).to(eq(Placement::Intake::SANITY_BUDGET))
-  end
-
-  it "finishes once the budget is spent" do
-    asked = rows("listening", 3, true, Placement::Intake::FULL_BUDGET)
-    step = described_class.new(intake(reader), asked).next_step
-
-    expect(step.finished).to(be(true))
-    expect(step.outcome.grade).to(be_between(Placement::Ability::MIN_GRADE, Placement::Ability::MAX_GRADE))
-  end
-
-  it "climbs when answers are right and falls when they are wrong" do
-    high = described_class.new(intake(reader), rows("lexis", 5, true, 4)).outcome
-    low = described_class.new(intake(reader), rows("lexis", 5, false, 4)).outcome
-
-    expect(high.grade).to(be > low.grade)
-  end
-
-  it "reports two grades when listening and reading diverge" do
-    asked = rows("listening", 6, true, 4) + rows("characters", 1, false, 4)
-    outcome = described_class.new(intake(reader), asked).outcome
-
-    expect(outcome).to(be_split)
-    expect(outcome.split["listening"]).to(be > outcome.split["reading"])
-  end
-
-  it "keeps the short test to six items" do
-    expect(intake(reader, short: true).budget).to(eq(Placement::Intake::SHORT_BUDGET))
-  end
-
-  it "grows more certain the more answers it has seen" do
-    vague = described_class.new(intake(reader), rows("lexis", 4, true, 1)).outcome
-    sure = described_class.new(intake(reader), rows("lexis", 4, true, 8)).outcome
-
-    expect(sure.error).to(be < vague.error)
+      expect(position).to(eq(9))
+      expect(total).to(be > position)
+    end
   end
 end

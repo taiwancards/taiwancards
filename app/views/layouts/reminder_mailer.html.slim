@@ -27,7 +27,7 @@ html lang=I18n.locale
                   tr
                     td style="border-radius:10px;background:#111111;"
                       a href=@click_url style="display:inline-block;padding:13px 22px;font-family:#{font};font-size:15px;font-weight:600;color:#ffffff;text-decoration:none;border-radius:10px;"
-                        = t("#{@key}.button", **@vars)
+                        = @button
             tr
               td style="padding:18px 8px 0;font-family:#{font};font-size:12px;line-height:1.6;color:#{muted};"
                 p style="margin:0 0 8px;" = t("#{@key}.why", default: t("reminders.mail.why"))

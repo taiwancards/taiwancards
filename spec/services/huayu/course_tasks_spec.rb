@@ -149,6 +149,67 @@ RSpec.describe Huayu::CourseTasks do
     expect(order["order"].sort).to(eq((0...(order["chunks"].size + 2)).to_a))
   end
 
+  describe "a lesson of several blocks" do
+    let(:lesson) { CourseFixture::BLOCK_LESSON.merge("number" => 3).except("exercises") }
+    let(:blocks) { described_class.new([lesson], segment: -> (text) { text.chars }, extras: {}) }
+    let(:tasks) { blocks.exercises(lesson, Random.new(5)) }
+
+    def with_tasks(*authored) = lesson.merge("tasks" => authored)
+
+    it "gaps a line of a notice and records where in the lesson it stands" do
+      cloze = tasks.find { |task| task["kind"] == "cloze" }
+
+      expect(cloze["zh"]).to(eq("本週六上午九點到下午三點＿＿。"))
+      expect(right(cloze)).to(eq("停水"))
+      expect(cloze["gloss"]["en"]).to(eq("No water this Saturday from 9 a.m. to 3 p.m."))
+      expect(cloze["target"]).to(eq({"lesson" => "notice-board", "block" => 1, "line" => 1}))
+    end
+
+    it "answers a chat message with the next message of the same chat" do
+      reply = tasks.find { |task| task["kind"] == "reply" }
+
+      expect([reply["zh"], right(reply)]).to(eq(%w[我今天晚上不回家吃飯。 好，我也不回去。]))
+      expect(reply["target"]).to(eq({"lesson" => "notice-board", "block" => 3, "line" => 0}))
+    end
+
+    it "reports a gap that is not in the line it names, and a reply to a written line" do
+      wrong = %w[甲 乙 丙]
+      broken = with_tasks(
+        {"kind" => "cloze", "block" => 2, "line" => 0, "gap" => "停水", "wrong" => wrong},
+        {"kind" => "reply", "block" => 1, "line" => 1, "wrong" => wrong}
+      )
+      blocks.exercises(broken, Random.new(5))
+
+      expect(blocks.problems).to(
+        eq(
+          [
+            "notice-board: cloze: 停水 is not in block 2, line 0",
+            "notice-board: reply: block 1, line 1 has no spoken answer after it"
+          ]
+        )
+      )
+    end
+
+    it "gaps the value of a form field when the gap is in the value" do
+      form = with_tasks(
+        {"kind" => "cloze", "block" => 4, "line" => 2, "gap" => "內用", "wrong" => %w[外帶 桌號 小碗]}
+      )
+      cloze = blocks.exercises(form, Random.new(5)).find { |task| task["kind"] == "cloze" }
+
+      expect(cloze["zh"]).to(eq("■＿＿　□外帶"))
+    end
+
+    it "draws the generated drills from what is said, not from what is written" do
+      said = Huayu::CourseBlocks.lines(lesson["text"]).map { |row| described_class.plain(row["zh"]) }
+      order = tasks.find { |task| task["kind"] == "order" }
+
+      expect(said).to(include(order["chunks"].join)) if order
+      tasks.select { |task| task["kind"] == "pair" }.each do |pair|
+        expect(said).to(include(*pair["pairs"].map { |row| described_class.plain(row["zh"]) }))
+      end
+    end
+  end
+
   describe "the extra tiles of a word order task" do
     def order_of(tasks) = tasks.find { |task| task["kind"] == "order" }
 

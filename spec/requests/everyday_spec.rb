@@ -169,14 +169,14 @@ RSpec.describe "Taiwan everyday vocabulary" do
   it "mixes the top tier into the everyday study flow" do
     path.write((entries.first(2).map { |e| e.merge("tier" => 1) }).to_json)
     import
-    user = sign_in(create(:user))
+    user = sign_in(create(:user, prefs: {"level" => "1"}))
     Current.user = user
     create(:lexeme, kind: :word, text: "普通", data: {"freq_rank" => 1})
 
-    fresh = Study::CardSet.new.send(:fresh_lexeme_ids, 4)
+    served = Study::CardSet.new.sitting(mode: "daily").map { |token| token.split(":").first.to_i }
 
     everyday_ids = Lexeme.where(text: %w[珍奶 三小]).ids
-    expect(fresh & everyday_ids).to(be_present)
+    expect(served & everyday_ids).to(be_present)
   end
 
   it "builds a deck from exactly what the filter is showing, with chosen facets" do

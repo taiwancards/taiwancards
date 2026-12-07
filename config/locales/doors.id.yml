@@ -77,7 +77,6 @@ id:
       title: "Atur belajarmu"
       body: "Level menentukan dari kata dan pelajaran mana kamu mulai, jadi kamu tidak perlu mengulang yang sudah kamu kuasai. Tujuan — TOCFL, kata-katamu sendiri, atau metode kami — menentukan layar utama dan saran kami berikutnya. Sampai kamu mengaturnya, kamu belajar sebagai pemula dengan metode kami."
       start: "Atur"
-      roadmap: "Lihat mulai dari mana"
       no_goal: "belum dipilih"
     admin:
       title: "Pintu masuk"

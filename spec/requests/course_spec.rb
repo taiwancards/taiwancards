@@ -178,21 +178,31 @@ RSpec.describe "Course" do
     expect(headings.index(I18n.t("course.usage"))).to(be < headings.index(I18n.t("course.vocabulary")))
   end
 
-  it "groups the words by tier in real tabs that all show without JavaScript" do
+  it "lists the words tier under tier, each with its name, count and what it is, with no tabs inside" do
     get("/course/hello")
 
-    expect(page.css("[role='tab']").map { |tab| tab["aria-controls"] }).to(eq(%w[words-list words-life words-later]))
-    expect(page.at_css("[role='tablist']").key?("hidden")).to(be(true))
-    expect(page.css("[role='tabpanel']").map { |panel| panel["class"].to_s.include?("hidden") }).to(
-      eq([false, false, false])
+    words = page.at_css("#lesson-words")
+    expect(words.css("[role='tab'], [role='tablist'], [data-controller~='tabs']")).to(be_empty)
+    expect(words.css("section[id^='words-']").map { |tier| tier["id"] }).to(eq(%w[words-list words-life words-later]))
+    expect(
+      words.css("section[id^='words-'] h3").map { |heading|
+        [heading.children.first.text.strip, heading.at_css("span").text]
+      }
     )
+      .to(
+        eq(
+          [[I18n.t("course.tiers.list"), "1"], [I18n.t("course.tiers.life"), "1"], [I18n.t("course.tiers.later"), "1"]]
+        )
+      )
+    expect(words.text).to(include(I18n.t("course.tiers.list_hint"), I18n.t("course.tiers.life_hint")))
+    expect(words.text).to(include(I18n.t("reading.my_words_html", saved: 0, total: 0).split(":").first))
     expect(page.at_css("#words-later").text).to(include(I18n.t("course.tiers.later_hint"), "= 什麼"))
   end
 
   it "shows under each grammar point the line of the lesson that carries it" do
     get("/course/hello")
 
-    point = page.css("li").find { |item| item.at_css("a[href$='/grammar/ma']") && item.at_css(".border-l-2") }
+    point = page.at_css("#lesson-grammar details#grammar-ma")
     expect(point.at_css(".border-l-2").text).to(include("你好！你是", "Hi! Are you"))
     expect(point.css("[data-persona-slot='name']")).not_to(be_empty)
   end
@@ -230,12 +240,13 @@ RSpec.describe "Course" do
     expect(Collection.last.name).to(include("Hello, Xiaohua"))
   end
 
-  it "records a finished lesson and caps the score at the number of tasks" do
-    post("/course/hello/done", params: {score: 9_999})
+  it "completes a lesson on the server once every task is answered" do
+    post("/course/hello/place", params: {tab: "exercises", answers: lesson.task_keys.index_with(true)}, as: :json)
 
     completion = CourseCompletion.find_by(user: current_user, slug: "hello")
     expect([completion.score, completion.total]).to(eq([2, 2]))
     expect(completion.completed_at).to(be_present)
+    expect(response.parsed_body).to(eq("score" => 2, "total" => 2, "completed" => true))
   end
 
   it "shows the progress page with the level breakdown" do
@@ -289,7 +300,7 @@ RSpec.describe "Course" do
       get("/course/hello")
 
       expect(page.css("[data-controller='course-task']")).not_to(be_empty)
-      expect(page.css("form[action$='/done'], form[action$='/deck']")).to(be_empty)
+      expect(page.css("form[action$='/deck']")).to(be_empty)
       expect(page.css("a[href$='/login']").map(&:text)).to(include(I18n.t("course.sign_in")))
     end
 
@@ -297,7 +308,7 @@ RSpec.describe "Course" do
       get("/course/progress")
       expect(response).to(redirect_to(login_path))
 
-      post("/course/hello/done", params: {score: 3})
+      post("/course/hello/place", params: {tab: "text"})
       expect(response).to(redirect_to(login_path))
       expect(CourseCompletion.count).to(eq(0))
     end

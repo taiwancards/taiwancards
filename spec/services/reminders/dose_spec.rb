@@ -8,15 +8,19 @@ RSpec.describe Reminders::Dose do
   let(:word) { create(:lexeme, kind: :word, text: "詞") }
 
   def study!(days:, cards:)
-    memory = LexemeMemory.create!(user:, lexeme: word, facet: :recognition, state: :review, due_at: now)
-    lexemes = [word] + create_list(:lexeme, cards - 1)
+    facets = %i[recognition listening]
+    memories = ([word] + create_list(:lexeme, (cards / facets.size.to_f).ceil - 1))
+      .flat_map { |lexeme|
+        facets.map { |facet| LexemeMemory.create!(user:, lexeme:, facet:, state: :review, due_at: now) }
+      }
+      .first(cards)
     rows = days.times.flat_map { |day|
-      lexemes.map { |lexeme|
+      memories.map { |memory|
         {
           user_id: user.id,
-          lexeme_id: lexeme.id,
+          lexeme_id: memory.lexeme_id,
           lexeme_memory_id: memory.id,
-          facet: LexemeMemory.facets[:recognition],
+          facet: LexemeMemory.facets[memory.facet],
           rating: 3,
           reviewed_at: now - (day + 1).days,
           reviewed_on: (now - (day + 1).days).to_date

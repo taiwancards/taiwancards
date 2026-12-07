@@ -35,6 +35,10 @@ module Reminders
     private
 
     def target(plan)
+      if plan.trigger != Schedule::WELCOME && (resume = Letter.current_lesson(plan.user))
+        return course_lesson_path(resume.lesson, anchor: resume.tab, locale: plan.user.locale)
+      end
+
       if Schedule.card_triggers.include?(plan.trigger)
         return study_path(mode: "daily", size: plan.count, locale: plan.user.locale)
       end

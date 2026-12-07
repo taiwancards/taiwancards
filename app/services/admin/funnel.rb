@@ -19,7 +19,7 @@ module Admin
     SAVED = <<~SQL
       EXISTS (SELECT 1 FROM collections c JOIN collection_items i ON i.collection_id = c.id WHERE c.user_id = users.id)
       OR EXISTS (SELECT 1 FROM reading_texts t WHERE t.user_id = users.id)
-      OR EXISTS (SELECT 1 FROM course_completions cc WHERE cc.user_id = users.id)
+      OR EXISTS (SELECT 1 FROM course_completions cc WHERE cc.user_id = users.id AND cc.completed_at IS NOT NULL)
       OR EXISTS (SELECT 1 FROM lexeme_memories m WHERE m.user_id = users.id)
     SQL
       .squish

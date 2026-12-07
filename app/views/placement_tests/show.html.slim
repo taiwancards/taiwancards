@@ -4,19 +4,22 @@
   header.space-y-1
     = render("shared/page_help", key: "placement", title: t("placement.title"))
 
-  - if @test.nil? || @test.status_applied?
+  - if @fresh
     section.space-y-4
       - if @test&.status_applied?
         .rounded-xl.border.border-border.bg-card.p-4.space-y-1
-          p.font-semibold = t("placement.result_level", grade: @test.result_grade, band: placement_band(@test.result_grade))
+          p.font-semibold = placement_level_text(@test.result_grade)
           p.text-sm.text-muted-foreground = t("placement.already_applied", count: @test.seeded_count)
       p.text-muted-foreground = t("placement.intro")
       = render("placement_tests/intake", questions: @questions)
       p
-        = link_to t("placement.later"), (authenticated? ? desk_path : course_path), class: "text-sm text-muted-foreground underline underline-offset-2 hover:text-foreground"
+        = link_to t("placement.later"), (authenticated? ? desk_path : course_path), class: "inline-flex min-h-11 items-center text-sm text-muted-foreground underline underline-offset-2 hover:text-foreground"
 
   - elsif @test.status_finished?
     = render("placement_tests/result", test: @test)
 
-  - elsif @item.present?
+  - elsif @test.status_estimated?
+    = render("placement_tests/estimate", test: @test)
+
+  - else
     = render("placement_tests/question", test: @test, item: @item)

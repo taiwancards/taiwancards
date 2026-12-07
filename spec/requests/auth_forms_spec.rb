@@ -33,6 +33,31 @@ RSpec.describe "Auth forms", :no_auth do
     expect(nested_forms?(response.body)).to(be(false))
   end
 
+  it "says next to the Google button that the terms apply, with links to both documents" do
+    get("/en/login")
+
+    page = Nokogiri::HTML5(response.body)
+    form = page.at_css("form[action^='/auth/google_oauth2']")
+    note = form.next_element
+
+    expect(note["id"]).to(eq("sign-in-terms"))
+    expect(note.text.squish).to(
+      eq("By signing in you accept the Terms of Service. The Privacy Policy explains what is stored and why.")
+    )
+    expect(note.css("a").map { it["href"] }).to(eq(["/en/terms", "/en/privacy"]))
+  end
+
+  it "says it in the interface language" do
+    get("/ja/login")
+
+    note = Nokogiri::HTML5(response.body).at_css("#sign-in-terms")
+
+    expect(note.css("a").map { it.text }).to(
+      eq([I18n.t("terms.title", locale: :ja), I18n.t("privacy.title", locale: :ja)])
+    )
+    expect(note.css("a").map { it["href"] }).to(eq(["/ja/terms", "/ja/privacy"]))
+  end
+
   def text_of(html)
     html.gsub(/<[^>]+>/, "").gsub(/\s+/, " ")
   end

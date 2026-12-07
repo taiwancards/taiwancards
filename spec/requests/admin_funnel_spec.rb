@@ -66,6 +66,40 @@ RSpec.describe "Admin funnel" do
     expect(response.body).to(include("Funnel", "Signup source"))
   end
 
+  it "shows activation by signup week and reminder outcomes to an admin, and refuses everybody else" do
+    keen = create(:user, created_at: 20.days.ago)
+    review!(keen, on: 20.days.ago.to_date, count: 10)
+    review!(keen, on: Date.current)
+    create(:user, created_at: 20.days.ago)
+    ReminderDelivery.create!(
+      user: keen,
+      trigger: "due_cards",
+      path: "/desk",
+      locale: "en",
+      sent_at: 2.days.ago,
+      clicked_at: 2.days.ago
+    )
+
+    sign_in(create(:user))
+    get("/admin/funnel")
+    expect(response).not_to(have_http_status(:ok))
+    expect(response.body).not_to(include("activation"))
+
+    sign_in(create(:user, :admin))
+    get("/admin/funnel")
+
+    expect(response).to(have_http_status(:ok))
+    page = Nokogiri::HTML(response.body)
+    week = page.at("#activation tr[data-week='#{20.days.ago.to_date.beginning_of_week.iso8601}']")
+    expect(week.css("td").map { |cell| cell.text.strip }.drop(1)).to(
+      eq(["2", "1 · 50%", "1 · 50%", "1 · 50%", "1 · 50%"])
+    )
+    expect(page.at("#activation tr[data-week='#{Date.current.beginning_of_week.iso8601}']").text).to(include("—"))
+    expect(page.at("#activation tr[data-week='total']").text).to(include(I18n.t("admin.funnel.activation.total")))
+    outcomes = page.at("#reminder-outcomes tr[data-trigger='due_cards']").css("td").map { |cell| cell.text.strip }
+    expect(outcomes).to(eq(["due_cards", "1", "1 · 100%", "0 · 0%", "0", "—", "—"]))
+  end
+
   it "tells the doors apart: who came through which, reached its result, saved anything, studied" do
     reader = create(:user, prefs: {"entry_door" => "text", "door_reached_at" => Time.current.iso8601})
     ReadingText.pasted!(user: reader, body: "你好", changed: [], title: "Note")

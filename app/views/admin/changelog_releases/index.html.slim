@@ -4,7 +4,7 @@
   header.space-y-2
     h1.text-2xl.font-bold.tracking-tight = t("changelog.admin.title")
     = render "admin/nav"
-    p.max-w-prose.text-sm.text-muted-foreground = t("changelog.admin.lede")
+    p.text-sm.text-muted-foreground = t("changelog.admin.lede")
 
   = link_to t("changelog.admin.new"), new_admin_changelog_release_path, class: "inline-flex min-h-11 items-center rounded-lg bg-primary px-4 text-sm font-semibold text-primary-foreground hover:opacity-90 md:min-h-9"
 

@@ -37,7 +37,7 @@ module Study
             lexeme_id: lexeme.id,
             facet:,
             difficulty:,
-            familiarity: familiarity[[lexeme.id, facet]].to_f,
+            familiarity: familiarity[[lexeme.id, facet]],
             derived:
           )
         end
@@ -55,6 +55,8 @@ module Study
         .where(lexeme_links: {parent_id: parents}, kind: :character)
         .where
         .not(id: ids)
+        .where
+        .not(text: primary.map(&:text))
         .distinct
         .limit(COMPONENT_CAP)
         .to_a
@@ -67,14 +69,12 @@ module Study
       LexemeMemory
         .owned_by(@user)
         .where(lexeme_id: ids)
-        .pluck(:lexeme_id, :facet, :stability, :state)
-        .to_h { |lexeme_id, facet, stability, state| [[lexeme_id, facet], strength(stability, state)] }
-    end
+        .pluck(:lexeme_id, :facet, :stability, :state, :activated_at)
+        .each_with_object({}) do |(lexeme_id, facet, stability, state, activated_at), acc|
+          next if activated_at && state == "unseen"
 
-    def strength(stability, state)
-      return 0.0 if state == LexemeMemory.states[:unseen]
-
-      stability.to_f.clamp(0.0, 365.0)
+          acc[[lexeme_id, facet]] = stability.to_f.clamp(0.0, 365.0)
+        end
     end
 
     def difficulty_of(lexeme)

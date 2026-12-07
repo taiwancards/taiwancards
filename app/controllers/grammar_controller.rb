@@ -20,7 +20,7 @@ class GrammarController < ApplicationController
     raise ActiveRecord::RecordNotFound if @lesson.nil?
 
     @entries = helpers.grammar_entries_for([@lesson])
-    @particles = @lesson.heads.filter_map { |head| Zhuci::Finder.call(head) }.uniq
+    @particles = (Zhuci::Finder.for_heads(@lesson.heads) + Zhuci::Finder.for_lesson(@lesson.slug)).uniq
     @previous, @next = Huayu::GrammarLessons.neighbors(@lesson)
     @taught_in = Huayu::CourseLessons.taught_grammar(@lesson.slug)
   end

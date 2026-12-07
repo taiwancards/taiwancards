@@ -1,0 +1,19 @@
+- section = guide.section(key)
+- if section&.rows&.any?
+  section.scroll-mt-20.space-y-2 id=key
+    h2.text-sm.font-semibold = t("zhuci.sections.#{key}")
+    ul.divide-y.divide-border.rounded-xl.border.border-border.text-sm
+      - section.rows.each do |row|
+        li.flex.flex-wrap.items-baseline.gap-x-3.gap-y-1.px-3.py-2
+          span.font-semibold lang="zh-TW" = row.forms
+          span.text-muted-foreground = row.text
+          - if row.entry && guide.known?(row.entry)
+            - title = row.sense && guide.sense_title(row.entry, row.sense)
+            = link_to zhuci_entry_path(row.entry, anchor: (row.sense if title)), class: "inline-flex min-h-11 items-center rounded-full border border-border px-3 text-xs text-muted-foreground hover:bg-muted md:min-h-7" do
+              span lang="zh-TW" = row.entry
+              - if title
+                span.ml-1 = "· #{title}"
+          - elsif row.lesson
+            = link_to "#{t("zhuci.as_grammar")}: #{row.lesson.title(I18n.locale)}", grammar_lesson_path(row.lesson.slug), class: "inline-flex min-h-11 items-center rounded-full border border-border px-3 text-xs text-muted-foreground hover:bg-muted md:min-h-7"
+          - elsif row.anchor
+            = link_to t("zhuci.sections.#{row.anchor}"), "##{row.anchor}", class: "inline-flex min-h-11 items-center rounded-full border border-border px-3 text-xs text-muted-foreground hover:bg-muted md:min-h-7"

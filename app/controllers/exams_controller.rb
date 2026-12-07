@@ -15,7 +15,7 @@ class ExamsController < ApplicationController
 
   def show
     @bundle = Huayu::TocflBundles.find(@paper.slug)
-    @best = current_user && CourseCompletion.owned_by(current_user).find_by(slug: completion_slug)
+    @best = current_user && CourseCompletion.owned_by(current_user).finished.find_by(slug: completion_slug)
   end
 
   def record
@@ -37,7 +37,7 @@ class ExamsController < ApplicationController
   def recorded_scores
     return {} if current_user.nil?
 
-    CourseCompletion.owned_by(current_user).where("slug LIKE ?", "#{SLUG_PREFIX}%").index_by(&:slug)
+    CourseCompletion.owned_by(current_user).finished.where("slug LIKE ?", "#{SLUG_PREFIX}%").index_by(&:slug)
   end
 
   def submitted_answers

@@ -19,4 +19,14 @@ RSpec.describe Huayu::RadicalImporter do
     expect(Lexeme.find_by(text: "海").data["radical_number"]).to(eq(85))
     expect(Lexeme.find_by(text: "打").data["radical_canonical"]).to(eq("手"))
   end
+
+  it "removes a radical the list no longer names" do
+    create(:lexeme, kind: :radical, text: "犭", data: {"number" => 94})
+
+    result = described_class.new.call
+
+    expect(result[:pruned]).to(eq(1))
+    expect(Lexeme.where(kind: :radical).count).to(eq(214))
+    expect(Lexeme.where(kind: :radical, text: "犬")).to(exist)
+  end
 end

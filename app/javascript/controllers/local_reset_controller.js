@@ -9,20 +9,28 @@ const KEYS = [
   "audio.rate",
   "reading.size",
   "course-persona",
+  "course-lesson-return",
   "exams.history",
   "exams.outbox",
 ];
 
-const PREFIXES = ["layers.", "exams.attempt."];
+const PREFIXES = ["layers.", "exams.attempt.", "course-lesson:"];
+
+const STORES = ["localStorage", "sessionStorage"];
 
 export default class extends Controller {
   connect() {
-    try {
-      KEYS.forEach((key) => localStorage.removeItem(key));
-      Object.keys(localStorage)
-        .filter((key) => PREFIXES.some((prefix) => key.startsWith(prefix)))
-        .forEach((key) => localStorage.removeItem(key));
-    } catch {}
+    STORES.forEach((name) => this.clear(name));
     this.element.remove();
+  }
+
+  clear(name) {
+    try {
+      const store = window[name];
+      KEYS.forEach((key) => store.removeItem(key));
+      Object.keys(store)
+        .filter((key) => PREFIXES.some((prefix) => key.startsWith(prefix)))
+        .forEach((key) => store.removeItem(key));
+    } catch {}
   }
 }

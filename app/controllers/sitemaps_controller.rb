@@ -4,6 +4,8 @@ class SitemapsController < ApplicationController
   allow_unauthenticated_access
   skip_before_action :redirect_to_localized_url, raise: false
 
+  GZIP = "application/gzip"
+
   def index
     render_xml(sitemap.index_xml)
   end
@@ -15,7 +17,8 @@ class SitemapsController < ApplicationController
     xml = sitemap.urlset_xml(name)
     return head(:not_found) if xml.blank?
 
-    render_xml(xml)
+    cache_at_the_edge
+    send_data(ActiveSupport::Gzip.compress(xml, Zlib::BEST_COMPRESSION), type: GZIP, disposition: :inline)
   end
 
   private

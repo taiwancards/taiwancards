@@ -3,6 +3,7 @@
 module Site
   class Sitemap
     CHUNK = 5_000
+    SECTION_SUFFIX = ".xml.gz"
 
     SECTIONS = %w[pages characters dict grammar lists].freeze
 
@@ -50,7 +51,7 @@ module Site
     end
 
     def index
-      names.map { |name| {loc: "#{@origin}/sitemaps/#{name}.xml"} }
+      names.map { |name| {loc: "#{@origin}/sitemaps/#{name}#{SECTION_SUFFIX}"} }
     end
 
     def names

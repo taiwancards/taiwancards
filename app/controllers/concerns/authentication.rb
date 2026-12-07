@@ -5,10 +5,13 @@ module Authentication
 
   DEV_GUEST = :dev_guest
   EDGE_PASS = :edge_pass
+  SIGN_IN = :user_id
+  COOKIE_LIFETIME = 1.year
+  RENEWAL_GAP = 1.day
 
   included do
     before_action :require_authentication
-    after_action :renew_edge_pass
+    after_action :renew_sign_in
     helper_method :authenticated?, :current_user, :true_user, :impersonating?
   end
 
@@ -27,7 +30,7 @@ module Authentication
   def true_user
     return @true_user if defined?(@true_user)
 
-    id = cookies.signed[:user_id]
+    id = signed_in_id
     @true_user = id.present? ? User.find_by(id: id) : nil
     forget_deleted_account if id.present? && @true_user.nil?
     @true_user ||= User.default_owner if request.local? && cookies[DEV_GUEST].blank?
@@ -69,28 +72,53 @@ module Authentication
   def start_new_session_for(user)
     Current.user = user
     cookies.delete(DEV_GUEST)
-    cookies.signed.permanent[:user_id] = {value: user.id, httponly: true, same_site: :lax}
+    remember_sign_in(user)
     grant_edge_pass
+  end
+
+  def remember_sign_in(user)
+    cookies.signed[SIGN_IN] = {
+      value: [user.id, Time.current.to_i],
+      expires: COOKIE_LIFETIME,
+      httponly: true,
+      same_site: :lax
+    }
+  end
+
+  def sign_in_cookie = Array(cookies.signed[SIGN_IN])
+
+  def signed_in_id = sign_in_cookie.first
+
+  def sign_in_due?
+    id, stamp = sign_in_cookie
+    id.present? && (!stamp.is_a?(Integer) || Time.current.to_i - stamp >= RENEWAL_GAP.to_i)
   end
 
   def edge_pass = ENV["EDGE_PASS"].presence
 
+  def edge_pass_stale? = edge_pass.present? && cookies[EDGE_PASS] != edge_pass
+
   def grant_edge_pass
     return if edge_pass.nil?
 
-    cookies.permanent[EDGE_PASS] = {value: edge_pass, httponly: true, same_site: :lax}
+    cookies[EDGE_PASS] = {value: edge_pass, expires: COOKIE_LIFETIME, httponly: true, same_site: :lax}
   end
 
-  def renew_edge_pass
-    return if edge_pass.nil? || cookies[EDGE_PASS] == edge_pass
+  def renew_sign_in
+    return if publicly_cacheable?
 
-    grant_edge_pass if authenticated?
+    if sign_in_due? && true_user&.id == signed_in_id
+      remember_sign_in(true_user)
+      grant_edge_pass
+    elsif edge_pass_stale? && authenticated?
+      grant_edge_pass
+    end
   end
 
   def terminate_session
     Current.user = nil
     reset_session
-    cookies.delete(:user_id)
+    cookies.delete(SIGN_IN)
     cookies.delete(EDGE_PASS)
     cookies[DEV_GUEST] = "1" if User.signed_in_by_default?
   end

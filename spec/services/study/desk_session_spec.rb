@@ -22,7 +22,7 @@ RSpec.describe Study::CardSet do
   it "still serves deck items that were activated but never actually studied" do
     collection.lexemes.each { |lexeme| Lexemes::Activator.new.call(lexeme) }
 
-    tokens = described_class.new.build(mode: "desk", collection:)
+    tokens = described_class.new.sitting(mode: "desk", collection:)
 
     expect(tokens).not_to(be_empty)
   end
@@ -31,7 +31,7 @@ RSpec.describe Study::CardSet do
     lexeme = collection.lexemes.first
     Lexemes::Activator.new.call(lexeme)
 
-    tokens = described_class.new.build(mode: "desk", collection:)
+    tokens = described_class.new.sitting(mode: "desk", collection:)
     ids = tokens.map { |token| token.split(":").first.to_i }
 
     expect(ids).to(include(lexeme.id))
@@ -42,7 +42,7 @@ RSpec.describe Study::CardSet do
     Lexemes::Activator.new.call(lexeme)
     LexemeMemory.owned_by(user).where(lexeme:).update_all(state: LexemeMemory.states[:review], due_at: 5.days.from_now)
 
-    tokens = described_class.new.build(mode: "desk", collection:)
+    tokens = described_class.new.sitting(mode: "desk", collection:)
     ids = tokens.map { |token| token.split(":").first.to_i }.uniq
 
     expect(ids).not_to(include(lexeme.id))
@@ -57,7 +57,8 @@ RSpec.describe Study::CardSet do
         .update_all(state: LexemeMemory.states[:review], due_at: 30.days.from_now)
     end
 
-    tokens = described_class.new.build(mode: "redo", collection:)
+    picker = described_class.new
+    tokens = picker.tokens(picker.select(mode: "redo", collection:))
     ids = tokens.map { |token| token.split(":").first.to_i }.uniq
 
     expect(ids).to(match_array(collection.lexemes.pluck(:id)))
@@ -86,7 +87,7 @@ RSpec.describe Study::CardSet do
       weather = word("天氣", [sky, air])
       deck.add_lexemes([weather.id])
 
-      cards = parse(picker.build(mode: "desk", collection: deck))
+      cards = parse(picker.sitting(mode: "desk", collection: deck))
 
       expect(cards.map(&:first).uniq).to(eq([weather.id]))
       expect(cards.map(&:last)).to(contain_exactly("recognition", "production"))
@@ -97,7 +98,7 @@ RSpec.describe Study::CardSet do
       deck.update!(settings: {"scope" => "cards_and_characters"})
       deck.add_lexemes([weather.id])
 
-      cards = parse(picker.build(mode: "desk", collection: deck))
+      cards = parse(picker.sitting(mode: "desk", collection: deck))
 
       expect(cards.map(&:first).uniq).to(contain_exactly(weather.id, sky.id, air.id))
       expect(cards.select { |id, _| id == sky.id }.map(&:last)).to(eq(%w[recognition]))
@@ -108,7 +109,8 @@ RSpec.describe Study::CardSet do
       list = Collection.create!(kind: :tocfl, name: "Ready-made")
       list.add_lexemes([weather.id])
 
-      cards = parse(picker.build(mode: "collection", collection: list))
+      ready = picker
+      cards = parse(ready.tokens(ready.select(mode: "collection", collection: list)))
 
       expect(cards.map(&:first).uniq).to(contain_exactly(weather.id, sky.id, air.id))
       expect(cards.select { |id, _| id == weather.id }.map(&:last)).to(include("recognition", "production", "reading"))
@@ -126,12 +128,12 @@ RSpec.describe Study::CardSet do
       deck.update!(settings: {"scope" => "characters"})
       deck.add_lexemes([word("天氣", [sky, air]).id, word("雨雪", [rain, snow]).id])
 
-      first = parse(picker(size: 2).build(mode: "desk", collection: deck)).map(&:first).uniq
+      first = parse(picker(size: 2).sitting(mode: "desk", collection: deck)).map(&:first).uniq
       LexemeMemory
         .owned_by(user)
         .where(lexeme_id: first)
         .update_all(state: LexemeMemory.states[:review], due_at: 5.days.from_now)
-      second = parse(picker(size: 2).build(mode: "desk", collection: deck)).map(&:first).uniq
+      second = parse(picker(size: 2).sitting(mode: "desk", collection: deck)).map(&:first).uniq
 
       expect(first).to(contain_exactly(sky.id, air.id))
       expect(second).to(contain_exactly(rain.id, snow.id))
@@ -140,7 +142,7 @@ RSpec.describe Study::CardSet do
     it "brings back a character that falls due in the characters scope" do
       deck.update!(settings: {"scope" => "characters"})
       deck.add_lexemes([word("天氣", [sky, air]).id])
-      picker.build(mode: "desk", collection: deck)
+      picker.sitting(mode: "desk", collection: deck)
       LexemeMemory
         .owned_by(user)
         .where(lexeme: sky)
@@ -150,7 +152,7 @@ RSpec.describe Study::CardSet do
         .where(lexeme: air)
         .update_all(state: LexemeMemory.states[:review], due_at: 5.days.from_now)
 
-      ids = parse(picker.build(mode: "desk", collection: deck)).map(&:first).uniq
+      ids = parse(picker.sitting(mode: "desk", collection: deck)).map(&:first).uniq
 
       expect(ids).to(eq([sky.id]))
     end

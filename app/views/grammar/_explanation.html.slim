@@ -1,0 +1,11 @@
+- lesson = local_assigns.fetch(:lesson)
+- entries = local_assigns.fetch(:entries)
+- seen = local_assigns.fetch(:seen)
+
+section.grammar-prose.space-y-3
+  = grammar_prose(lesson.body(I18n.locale), lesson, seen:, entries:)
+  - if lesson.tip(I18n.locale).present?
+    .rounded-xl.border.border-amber-400.px-4.py-3.text-sm class="bg-amber-500/10"
+      strong.mr-1 = t("grammar.tip")
+      = grammar_prose(lesson.tip(I18n.locale), lesson, seen:, entries:)
+  = regional_note("grammar", lesson.slug, css: nil)

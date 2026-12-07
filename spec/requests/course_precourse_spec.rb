@@ -87,7 +87,7 @@ RSpec.describe "Course index: stage tabs and the pre-course" do
       expect(page.css("a[href='/en/course#novice2']")).not_to(be_empty)
     end
 
-    it "counts the lessons of the real course from its data, four stages in order" do
+    it "counts the lessons of the real course from its data, five stages in order" do
       Huayu::CourseLessons.reset!
       allow(Huayu::CourseLessons::DATA).to(receive(:value).and_call_original)
 
@@ -96,7 +96,7 @@ RSpec.describe "Course index: stage tabs and the pre-course" do
       counts = Huayu::CourseLessons.stages.to_h { |stage|
         [stage.slug, Huayu::CourseLessons.by_stage[stage.slug].size]
       }
-      expect(tabs.map { |tab| tab["data-tab-name"] }).to(eq(%w[starter novice1 novice2 a1 a2]))
+      expect(tabs.map { |tab| tab["data-tab-name"] }).to(eq(%w[starter novice1 novice2 a1 a2 b1]))
       stage_tabs.each do |tab|
         expect(tab.text).to(include(I18n.t("course.stage_lessons", count: counts.fetch(tab["data-tab-name"]))))
       end

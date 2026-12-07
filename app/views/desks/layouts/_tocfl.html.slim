@@ -12,7 +12,7 @@
           div
             p.text-xs.font-medium.uppercase.tracking-wide.text-brand = t("desk.exam.goal", level: level_name, date: l(plan.target_date, format: :long))
             p.mt-1.text-3xl.font-bold.tabular-nums = t("desk.exam.days_left", count: home.road.days_left)
-          p.text-sm.text-muted-foreground = t("desk.exam.quota", count: today[:new])
+          p.text-sm.text-muted-foreground = t("desk.exam.quota", count: home.daily_load.quota)
       - else
         div
           p.text-xs.font-medium.uppercase.tracking-wide.text-brand = t("desk.exam.no_plan_title")
@@ -33,14 +33,14 @@
 
     = render("desks/action",
       href: @start_path,
-      label: (today[:total].positive? ? t("desk.start_count", count: today[:total]) : t("desk.start")),
-      hint: desk_start_hint(@next_step),
+      label: t("desk.start"),
+      hint: t("desk.start_hint"),
       stats: [[today[:due], t("desk.due"), "text-amber-500"], [today[:new], t("desk.unseen"), "text-emerald-500"], [home.on_desk, t("desk.on_desk"), nil]])
-
-    = render("desks/course_card", home:)
 
     - if home.starter.underway?
       = render("starter_lessons/precourse", starter: home.starter)
+    - else
+      = render("desks/course_card", home:)
 
     = render("desks/levels", home:)
 

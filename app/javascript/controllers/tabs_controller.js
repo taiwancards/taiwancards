@@ -28,6 +28,16 @@ export default class extends Controller {
     this.show(event.currentTarget.dataset.tabName);
   }
 
+  jump(event) {
+    event.preventDefault();
+    const name = event.currentTarget.dataset.tabName;
+    this.show(name);
+    this.listTargets[0]?.scrollIntoView({ block: "start" });
+    this.tabTargets
+      .find((tab) => tab.dataset.tabName === name)
+      ?.focus({ preventScroll: true });
+  }
+
   follow() {
     const linked = this.linked();
     if (!linked || linked === this.activeValue) return;
@@ -56,6 +66,7 @@ export default class extends Controller {
     this.activeValue = name;
     this.render();
     this.remember();
+    this.dispatch("change", { detail: { name } });
   }
 
   remember() {

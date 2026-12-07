@@ -7,7 +7,7 @@
     h1.text-2xl.font-bold.tracking-tight = t("privacy.title")
     p.text-muted-foreground = t("privacy.effective")
 
-  - %w[purpose stored never cookies emails].each do |key|
+  - %w[who stored never cookies emails].each do |key|
     = legal_section("privacy.#{key}")
 
   = legal_section("scan.privacy")
@@ -23,20 +23,22 @@
         li.flex.items-start.gap-2.text-sm.leading-6
           span.mt-2.size-1 class="shrink-0 rounded-full bg-foreground"
           span = t("privacy_google.#{key}")
-    p.text-sm.leading-6.text-muted-foreground
-      = t("privacy_google.policy_before")
-      =< link_to t("privacy_google.policy_name"), "https://developers.google.com/terms/api-services-user-data-policy", link_opts
-      = t("privacy_google.policy_after")
+    p.text-sm.leading-6.text-muted-foreground = t("privacy_google.policy_html", policy: link_to(t("privacy_google.policy_name"), "https://developers.google.com/terms/api-services-user-data-policy", link_opts))
 
-  - %w[where retention choices children changes].each do |key|
+  - %w[where retention choices security children regional changes].each do |key|
     = legal_section("privacy.#{key}")
 
-  section.space-y-2
+  section#contact.space-y-2 class="scroll-mt-16"
     h2.text-lg.font-semibold = t("privacy.contact.heading")
     p.text-sm.leading-6.text-muted-foreground
       = t("privacy.contact.body")
       - if Site.support_email
-        =< mail_to Site.support_email, Site.support_email, class: link_class
+        =< veiled_mail(Site.support_email, class: link_class)
+    - if Site.postal_address
+      p.text-sm.leading-6.text-muted-foreground
+        = Site::OPERATOR
+        br
+        = veiled(Site.postal_address)
 
   section.space-y-2
     h2.text-lg.font-semibold = t("privacy.related.heading")

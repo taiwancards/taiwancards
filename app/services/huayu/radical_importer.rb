@@ -65,8 +65,9 @@ module Huayu
       radicals = JSON.parse(@path.read)
       index = upsert_radicals(radicals)
       verify_variant_targets!(index)
+      pruned = prune(index.keys)
       linked, unmatched = link_characters(index)
-      {radicals: index.size, linked:, unmatched:}
+      {radicals: index.size, pruned:, linked:, unmatched:}
     end
 
     private
@@ -81,6 +82,14 @@ module Huayu
         lexeme.save! if lexeme.changed?
         index[entry["radical"]] = lexeme
       end
+    end
+
+    def prune(texts)
+      stale = Lexeme.where(kind: :radical).where.not(text: texts)
+      return 0 if stale.empty?
+
+      LexemeMemory.where(lexeme_id: stale.select(:id)).delete_all
+      stale.destroy_all.size
     end
 
     def verify_variant_targets!(index)

@@ -2,6 +2,11 @@
 
 module Reminders
   class Letter
+    def self.current_lesson(user)
+      resume = Huayu::CourseProgress.new(user).resume
+      resume if resume&.current?
+    end
+
     def initialize(delivery)
       @delivery = delivery
     end
@@ -12,7 +17,24 @@ module Reminders
 
     def welcome? = @delivery.trigger == Schedule::WELCOME
 
-    def subject = I18n.t("#{key}.subject", **vars)
+    def subject = lead || I18n.t("#{key}.subject", **vars)
+
+    def button = lesson ? I18n.t("reminders.mail.lesson.button") : I18n.t("#{key}.button", **vars)
+
+    def lesson
+      return @lesson if defined?(@lesson)
+
+      @lesson = welcome? ? nil : self.class.current_lesson(@delivery.user)
+    end
+
+    def lead
+      return nil if lesson.nil?
+
+      named = {number: lesson.lesson.number, title: lesson.lesson.heading(I18n.locale)}
+      return I18n.t("reminders.mail.lesson.lead_bare", **named) unless lesson.left.positive?
+
+      I18n.t("reminders.mail.lesson.lead", count: lesson.left, **named)
+    end
 
     def summary
       I18n.with_locale(@delivery.locale) do

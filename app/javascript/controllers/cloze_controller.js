@@ -1,5 +1,6 @@
 import { Controller } from "@hotwired/stimulus";
 import { clozeVerdict, gapFor } from "lib/cloze_answers";
+import { keepPristine, storedVerdict } from "lib/lesson_store";
 
 const RIGHT = ["bg-emerald-500/10", "text-emerald-700"];
 const WRONG = ["border-red-500", "bg-red-500/10"];
@@ -30,6 +31,15 @@ export default class extends Controller {
     this.chosen = null;
     this.firstVerdict = null;
     this.pending = 0;
+    const stored = storedVerdict(this.element);
+    if (stored !== undefined) this.restore(stored);
+  }
+
+  restore(correct) {
+    keepPristine(this.element);
+    this.firstVerdict = correct;
+    this.answersValue.forEach((_, index) => this.lock(index));
+    this.finish();
   }
 
   pick(event) {

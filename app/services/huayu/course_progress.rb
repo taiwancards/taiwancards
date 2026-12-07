@@ -6,10 +6,15 @@ module Huayu
       "novice1" => "TOCFL Novice 1",
       "novice2" => "TOCFL Novice 2",
       "a1" => "TOCFL Band A · A1",
-      "a2" => "TOCFL Band A · A2"
+      "a2" => "TOCFL Band A · A2",
+      "b1" => "TOCFL Band B · B1"
     }.freeze
 
     WORDS = ProcessCache.new(ttl: 600, limit: BANDS.size)
+
+    Resume = Data.define(:lesson, :current, :tab, :left) do
+      def current? = current
+    end
 
     Slice = Data.define(
       :stage,
@@ -74,8 +79,18 @@ module Huayu
       lessons.zero? ? 0 : ((done.to_f / lessons) * 100).round
     end
 
+    def resume
+      return @resume if defined?(@resume)
+
+      @resume = current_resume || first_open
+    end
+
     def completions
-      @completions ||= CourseCompletion.owned_by(@user).of_course.index_by(&:slug)
+      @completions ||= rows.select(&:finished?).index_by(&:slug)
+    end
+
+    def started
+      @started ||= rows.reject(&:finished?).index_by(&:slug)
     end
 
     def pace
@@ -101,6 +116,29 @@ module Huayu
     end
 
     private
+
+    def rows = @rows ||= CourseCompletion.owned_by(@user).of_course.to_a
+
+    def current_resume
+      started.values.sort_by(&:updated_at).reverse_each do |row|
+        lesson = CourseLessons.find(row.slug)
+        next if lesson.nil?
+
+        return Resume.new(
+          lesson:,
+          current: true,
+          tab: row.tab.presence_in(CourseLessons::TABS),
+          left: lesson.task_count - row.lesson_answers(lesson).size
+        )
+      end
+
+      nil
+    end
+
+    def first_open
+      lesson = CourseLessons.lessons.find { |entry| !completions.key?(entry.slug) }
+      lesson && Resume.new(lesson:, current: false, tab: nil, left: lesson.task_count)
+    end
 
     def slice(stage)
       lessons = CourseLessons.by_stage[stage.slug].to_a

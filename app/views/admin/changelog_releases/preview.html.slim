@@ -8,7 +8,7 @@
       h1.text-2xl.font-bold.tracking-tight = title
       = render "admin/changelog_releases/status", release: @release
     = render "admin/nav"
-    p.max-w-prose.text-sm.text-muted-foreground = t("changelog.admin.preview_hint")
+    p.text-sm.text-muted-foreground = t("changelog.admin.preview_hint")
 
   nav.flex.flex-wrap.gap-1 aria-label=t("changelog.admin.languages")
     - ChangelogRelease::LANGUAGES.each do |code|

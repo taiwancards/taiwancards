@@ -65,7 +65,7 @@ namespace(:pronunciation) do
     end
   end
 
-  desc("Mark every Common Voice speaker as unheard, so VOICES=held_out reports on a stranger")
+  desc("Split the Common Voice speakers: half are never heard, so VOICES=held_out reports on a stranger; half lend context cells")
   task(speaker_split: :environment) do
     Pronunciation::Corpus::SpeakerSplit.new(io: $stdout).write!
   end

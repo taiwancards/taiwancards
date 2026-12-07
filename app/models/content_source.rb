@@ -1,7 +1,8 @@
 # frozen_string_literal: true
 
 class ContentSource < ApplicationRecord
-  has_many :lexemes, dependent: :nullify
+  has_many :lexeme_content_sources, dependent: :restrict_with_error
+  has_many :lexemes, through: :lexeme_content_sources
   has_many :reading_texts, dependent: :nullify
 
   enum(

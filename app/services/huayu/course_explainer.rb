@@ -121,7 +121,7 @@ module Huayu
 
     def lines
       @lines ||= @lessons
-        .flat_map { |lesson| lesson.lines.map { |line| [normalize(line.zh), [lesson, line]] } }
+        .flat_map { |lesson| lesson.parts.map { |line| [normalize(line.zh), [lesson, line]] } }
         .reverse
         .to_h
     end

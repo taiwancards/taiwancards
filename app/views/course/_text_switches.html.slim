@@ -1,0 +1,10 @@
+- switches = {translation: [:translate, local_assigns[:translated]], grammar: [:sentences, local_assigns[:grammar]]}.select { |_layer, (_glyph, shown)| shown }
+
+- if switches.any?
+  .flex.flex-wrap.items-center.gap-2
+    - switches.each do |layer, (glyph, _shown)|
+      button.inline-flex.min-h-11.items-center.rounded-full.border.border-border.px-3.text-xs.font-medium.text-muted-foreground.transition-colors[
+        type="button" aria-pressed="false" data-layers-target="button" data-layer=layer data-action="layers#toggle"
+        class="gap-1.5 md:min-h-8 hover:bg-muted aria-pressed:border-primary aria-pressed:bg-primary aria-pressed:text-primary-foreground aria-pressed:hover:bg-primary/90" ]
+        = icon(glyph, css: "size-4")
+        = t("layers.#{layer}")

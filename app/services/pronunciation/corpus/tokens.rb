@@ -27,9 +27,16 @@ module Pronunciation
         @held_out_speakers ||= Array(split[HELD_OUT]).to_set
       end
 
+      DONORS = "donor_speakers"
+
+      def donor_speakers
+        @donor_speakers ||= Array(split[DONORS]).to_set
+      end
+
       def reset!
         @split = nil
         @held_out_speakers = nil
+        @donor_speakers = nil
         @available = nil
         @neighbors = nil
       end
@@ -37,9 +44,11 @@ module Pronunciation
       def wanted?(row, speakers)
         return true if speakers == :all
         return speakers.include?(row["_speaker"]) if speakers.is_a?(Enumerable)
+        return donor_speakers.include?(row["_speaker"]) if speakers == :donor
         return true if held_out_speakers.empty?
+        return held_out_speakers.include?(row["_speaker"]) if speakers == :held_out
 
-        (speakers == :held_out) == held_out_speakers.include?(row["_speaker"])
+        !held_out_speakers.include?(row["_speaker"]) && !donor_speakers.include?(row["_speaker"])
       end
 
       def keys(part, source = TAIWAN)

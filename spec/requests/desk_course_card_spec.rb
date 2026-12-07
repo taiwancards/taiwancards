@@ -20,7 +20,7 @@ RSpec.describe "Course on the home screen" do
   %w[tocfl classes].each do |goal|
     context("for the goal #{goal}") do
       it "offers lesson 1 to a learner who has not started, without a progress bar" do
-        sign_in(create(:user, prefs: {"goal" => goal}))
+        sign_in(create(:user, prefs: {"goal" => goal, "start_level" => "zhuyin"}))
         @expected_slug = "hello"
 
         get("/desk")
@@ -34,7 +34,7 @@ RSpec.describe "Course on the home screen" do
       end
 
       it "continues with the next lesson and shows the stage progress" do
-        user = sign_in(create(:user, prefs: {"goal" => goal}))
+        user = sign_in(create(:user, prefs: {"goal" => goal, "start_level" => "zhuyin"}))
         finish(user, "hello")
         @expected_slug = "where-from"
 
@@ -46,7 +46,7 @@ RSpec.describe "Course on the home screen" do
       end
 
       it "leaves the card out once the course is behind the learner" do
-        user = sign_in(create(:user, prefs: {"goal" => goal}))
+        user = sign_in(create(:user, prefs: {"goal" => goal, "start_level" => "zhuyin"}))
         finish(user, "hello", "where-from", "scooters")
         @expected_slug = "hello"
 
@@ -59,7 +59,7 @@ RSpec.describe "Course on the home screen" do
   end
 
   it "puts the card below the layout's own main block" do
-    sign_in(create(:user, prefs: {"goal" => "tocfl"}))
+    sign_in(create(:user, prefs: {"goal" => "tocfl", "start_level" => "zhuyin"}))
 
     get("/desk")
 
@@ -69,9 +69,7 @@ RSpec.describe "Course on the home screen" do
   end
 
   it "keeps the guided hero as it was and adds no second card" do
-    learner = create(:user, prefs: {"goal" => "guided", "start_level" => "experienced", "level" => "1"})
-    Onboarding::Path.new(learner).steps.each { |step| learner.mark_path_step!(step[:key]) }
-    sign_in(learner)
+    learner = sign_in(create(:user, prefs: {"goal" => "guided", "start_level" => "experienced", "level" => "1"}))
     finish(learner, "hello")
 
     get("/desk")

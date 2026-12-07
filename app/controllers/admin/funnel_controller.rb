@@ -9,6 +9,9 @@ module Admin
       @cohorts = funnel.cohorts
       @sources = funnel.sources
       @doors = funnel.doors
+      activation = Admin::Activation.new
+      @activation_cohorts = activation.cohorts
+      @reminder_outcomes = activation.reminders
     end
   end
 end

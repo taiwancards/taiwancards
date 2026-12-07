@@ -2,10 +2,19 @@
 
 module Placement
   class ItemBank
-    POOL_SIZE = 60
     CHOICES = 4
-    SENTENCE_POOL = 24
-    FOIL_ODDS = 0.4
+    SAMPLE = 24
+    SENTENCE_SAMPLE = 40
+    MIN_SENTENCES = 8
+    HAN = /\p{Han}/
+    BLANK = Huayu::CourseTasks::BLANK
+    CHINESE = "zh-TW"
+    STAGES = {"novice1" => 1, "novice2" => 2, "a1" => 3, "a2" => 4, "b1" => 5}.freeze
+    SENTENCE_LENGTH = {"sentences" => 5..30, "listening_sentences" => 5..16}.freeze
+    CONTENT_POS = %w[N V Vi Vs Vst Vp Vpt V-sep Vp-sep Vs-sep Vs-attr Vs-pred Id].freeze
+    FUNCTION_POS_MOE = %w[代 助 介 連].freeze
+    CONTEXT_LINES = 3
+    ASIDE = /\s*[(（][^)）]*[)）]/
 
     TRADITIONAL_PAIRS = {
       "學" => "学",
@@ -21,14 +30,6 @@ module Placement
     }.freeze
 
     GRAMMAR = [
-      {grade: 1, prompt: "我{}學生", answer: "是", choices: %w[是 有 在 很]},
-      {grade: 1, prompt: "他{}台北", answer: "在", choices: %w[在 是 到 從]},
-      {grade: 2, prompt: "我吃{}飯了", answer: "過", choices: %w[過 著 的 得]},
-      {grade: 2, prompt: "這杯咖啡{}好喝", answer: "很", choices: %w[很 太 更 最]},
-      {grade: 3, prompt: "他跑{}很快", answer: "得", choices: %w[得 的 地 了]},
-      {grade: 3, prompt: "我{}書放在桌上", answer: "把", choices: %w[把 被 讓 給]},
-      {grade: 4, prompt: "錢{}他拿走了", answer: "被", choices: %w[被 把 對 跟]},
-      {grade: 4, prompt: "他一到{}打電話給我", answer: "就", choices: %w[就 才 也 還]},
       {
         grade: 5,
         prompt: "{}天氣不好，我們還是去了",
@@ -40,227 +41,316 @@ module Placement
       {grade: 6, prompt: "這件事{}我來說並不難", answer: "對", choices: %w[對 跟 給 從]}
     ].freeze
 
-    TAIWAN_USAGE = [
-      {grade: 2, prompt: "謝謝", answer: "不會", choices: %w[不會 不客氣 沒事兒 別客氣]},
-      {grade: 2, prompt: "地下鐵路系統", answer: "捷運", choices: %w[捷運 地鐵 輕軌 電車]},
-      {grade: 3, prompt: "計費的載客汽車", answer: "計程車", choices: %w[計程車 出租車 的士 打車]},
-      {
-        grade: 3,
-        prompt: "馬鈴薯做成的零食",
-        answer: "洋芋片",
-        choices: %w[洋芋片 薯片 土豆片 薯條]
-      },
-      {grade: 4, prompt: "在店裡結束購買", answer: "結帳", choices: %w[結帳 買單 付錢 收錢]},
-      {grade: 4, prompt: "電子發票的儲存工具", answer: "載具", choices: %w[載具 發票夾 收據 條碼]}
-    ].freeze
+    def self.rejected
+      stamp = Huayu::SentenceRejectStore.path.then { |path| path.exist? ? path.mtime : nil }
+      return @rejected if @rejected && @rejected_stamp == stamp
 
-    def initialize(rng: Random.new)
-      @rng = rng
+      @rejected_stamp = stamp
+      @rejected = Huayu::SentenceRejectStore.texts
     end
 
-    def item_for(axis:, grade:, exclude_ids: [])
-      case axis
-      when "listening"
-        listening_item(grade, exclude_ids)
-      when "tones"
-        tone_item(grade, exclude_ids)
-      when "syllables"
-        syllable_item(grade, exclude_ids)
-      when "script"
-        script_item(grade, exclude_ids)
-      when "characters"
-        character_item(grade, exclude_ids)
-      when "vocab_size"
-        vocab_size_item(grade, exclude_ids)
-      when "grammar"
-        fixed_item("grammar", GRAMMAR, grade)
-      when "taiwan"
-        fixed_item("taiwan", TAIWAN_USAGE, grade)
-      when "sentences"
-        sentence_item(grade)
-      when "traditional"
-        traditional_item(grade)
-      else
-        lexis_item(grade, exclude_ids)
+    def initialize(rng: Random.new, script: "zhuyin", locale: I18n.locale)
+      @rng = rng
+      @script = script == "pinyin" ? "pinyin" : "zhuyin"
+      @locale = locale
+    end
+
+    def item_for(axis:, grade:, exclude_ids: [], exclude_keys: [])
+      @exclude_ids = exclude_ids.to_set
+      @exclude_keys = exclude_keys.to_set
+      nearby(axis, grade.to_i).each do |level|
+        item = build(axis, level)
+        return item if item
       end
+
+      nil
     end
 
     private
 
-    def build(axis, grade, prompt, choices, answer, lexeme_id: nil, hint: nil, audio: nil, format: "choice")
-      {
-        "id" => "#{axis}-#{lexeme_id || SecureRandom.hex(4)}",
-        "axis" => axis,
-        "format" => format,
-        "grade" => grade,
-        "difficulty" => Ability.difficulty_of(grade),
-        "prompt" => prompt,
-        "hint" => hint,
-        "audio" => audio,
-        "choices" => choices,
-        "answer" => answer,
-        "lexeme_id" => lexeme_id
-      }
+    def nearby(axis, grade)
+      range = Plan.grades_for(axis)
+      [grade, grade - 1, grade + 1].map { |level| level.clamp(range) }.uniq
     end
 
-    def pool(grade, kinds: %i[character word])
+    def build(axis, grade)
+      case axis
+      when "lexis"
+        lexis_item(grade)
+      when "characters"
+        character_item(grade)
+      when "listening"
+        listening_item(grade)
+      when "listening_sentences", "sentences"
+        sentence_item(axis, grade)
+      when "grammar"
+        grammar_item(grade)
+      when "replies"
+        reply_item(grade)
+      when "tones"
+        tone_item(grade)
+      when "syllables"
+        syllable_item(grade)
+      when "script"
+        script_item(grade)
+      when "taiwan"
+        taiwan_item
+      when "traditional"
+        traditional_item
+      end
+    end
+
+    def item(axis, grade, choices, answer, key:, lexeme_id: nil, **rest)
+      id = "#{axis}-#{key}"
+      return nil if @exclude_keys.include?(id)
+
+      order = (0...choices.length).to_a.shuffle(random: @rng)
+      {
+        "id" => id,
+        "axis" => axis,
+        "grade" => grade,
+        "guess" => 1.0 / choices.length,
+        "choices" => order.map { |index| choices[index] },
+        "answer" => order.index(answer),
+        "lexeme_id" => lexeme_id,
+        "choice_lang" => CHINESE,
+        "prompt_lang" => CHINESE
+      }.merge(rest.transform_keys(&:to_s)).compact
+    end
+
+    def sample(scope, count)
+      ids = scope.where.not(id: @exclude_ids.to_a).pluck(:id).sort.sample(count, random: @rng)
+      scope.where(id: ids).to_a.sort_by { |lexeme| ids.index(lexeme.id) }
+    end
+
+    def lexemes(grade, kinds = %i[character word])
       Lexeme
         .unrestricted
         .where(kind: kinds)
         .at_level(grade)
-        .where("lexemes.meanings ->> ? IS NOT NULL OR lexemes.meanings ->> 'en' IS NOT NULL", Locales.key)
-        .curriculum_order
-        .limit(POOL_SIZE)
-        .to_a
+        .where("lexemes.data ? 'tocfl_level'")
+        .where("lexemes.meanings ? :key OR lexemes.meanings ? 'en'", key: Locales.key(@locale))
     end
 
-    def choose(candidates, exclude_ids)
-      candidates.reject { |lexeme| exclude_ids.include?(lexeme.id) }.presence&.sample(random: @rng)
+    def lexis_item(grade)
+      pool = sample(lexemes(grade), SAMPLE)
+      target = pool.first || return
+      meaning_item("lexis", grade, target, pool, prompt: target.text, hint: target.reading("zhuyin"))
     end
 
-    def meaning_choices(candidates, target)
-      answer = target.meaning(I18n.locale)
-      return nil if answer.blank?
+    def character_item(grade)
+      pool = sample(lexemes(grade, %i[character]), SAMPLE)
+      target = pool.first || return
+      meaning_item("characters", grade, target, pool, prompt: target.text)
+    end
 
-      distractors = candidates
-        .reject { |other| other.id == target.id || other.meaning(I18n.locale).blank? }
-        .map { |other| other.meaning(I18n.locale) }
-        .uniq
-        .reject { |text| text == answer }
-        .sample(CHOICES - 1, random: @rng)
+    def listening_item(grade)
+      pool = sample(lexemes(grade, %i[word]), SAMPLE * 2)
+      target = pool.find { |lexeme| listenable?(lexeme) && clip_for(lexeme) } || return
+      clip = clip_for(target)
+      audio = {"url" => Huayu::MoeAudio.clip_url(clip.scope, clip.id), "stop_ms" => clip.head_ms.to_i}
+
+      meaning_item("listening", grade, target, pool, audio:)
+    end
+
+    def listenable?(lexeme)
+      return false if lexeme.text.scan(HAN).length < 2
+
+      tags = lexeme.data["pos"].to_s.split("/")
+      return false if tags.any? && !tags.all? { |tag| CONTENT_POS.include?(tag) }
+
+      !Array(lexeme.data["pos_moe"]).intersect?(FUNCTION_POS_MOE)
+    end
+
+    def clip_for(lexeme) = Huayu::MoeAudio.for(lexeme.text, zhuyin: lexeme.reading("zhuyin"))
+
+    def meaning_item(axis, grade, target, pool, **extra)
+      _target, language, answer = gloss_of(target) || return
+      others = pool.reject { |lexeme| lexeme.id == target.id }.filter_map { |lexeme| gloss_of(lexeme) }
+      distractors = distinct_texts(answer, others.select { |_lexeme, lang, _text| lang == language }.map(&:last))
       return nil if distractors.length < CHOICES - 1
 
-      choices = ([answer] + distractors).shuffle(random: @rng)
-      [choices, choices.index(answer)]
+      item(axis, grade, [answer, *distractors], 0, key: target.id, lexeme_id: target.id, choice_lang: language, **extra)
     end
 
-    def lexis_item(grade, exclude_ids)
-      candidates = pool(grade)
-      target = choose(candidates, exclude_ids) || return
-      choices, answer = meaning_choices(candidates, target) || return
-
-      build("lexis", grade, target.text, choices, answer, lexeme_id: target.id, hint: target.reading("zhuyin"))
+    def gloss_of(lexeme)
+      language = Locales.picked(lexeme.meanings, @locale)
+      text = Locales.pick(lexeme.meanings, @locale)
+      text = text.join("; ") if text.is_a?(Array)
+      [lexeme, language == "ind" ? "id" : language, text.to_s] if text.present?
     end
 
-    def character_item(grade, exclude_ids)
-      candidates = pool(grade, kinds: %i[character])
-      target = choose(candidates, exclude_ids) || return
-      choices, answer = meaning_choices(candidates, target) || return
+    def distinct_texts(answer, candidates)
+      taken = [glosses(answer)]
+      candidates.each_with_object([]) do |text, chosen|
+        break chosen if chosen.length == CHOICES - 1
 
-      build("characters", grade, target.text, choices, answer, lexeme_id: target.id)
+        parts = glosses(text)
+        next if taken.any? { |other| other.intersect?(parts) }
+
+        taken << parts
+        chosen << text
+      end
     end
 
-    def script_item(grade, exclude_ids)
-      candidates = pool(grade, kinds: %i[character])
-      target = choose(candidates, exclude_ids) || return
-      reading = target.reading("zhuyin").presence || return
+    def glosses(text) = text.to_s.downcase.split(/[;,；，、]/).map(&:strip).compact_blank.to_set
 
-      distractors = candidates
-        .reject { |other| other.id == target.id }
-        .map(&:text)
-        .uniq
-        .sample(CHOICES - 1, random: @rng)
-      return if distractors.length < CHOICES - 1
+    def sentence_item(axis, grade)
+      rows, language = sentence_pool(axis, grade) || return
+      lexeme_id, text, meaning = rows.first
+      distractors = distinct_texts(meaning, rows.drop(1).map(&:last))
+      return nil if distractors.length < CHOICES - 1
 
-      choices = ([target.text] + distractors).shuffle(random: @rng)
-      build("script", grade, reading, choices, choices.index(target.text), lexeme_id: target.id)
+      extra = if axis == "listening_sentences"
+        {audio: {"url" => Huayu::ListeningClips.clip_url(Huayu::ListeningClips.for_text(text).clip)}}
+      else
+        {prompt: text}
+      end
+
+      item(axis, grade, [meaning, *distractors], 0, key: lexeme_id, lexeme_id:, choice_lang: language, **extra)
     end
 
-    def vocab_size_item(grade, exclude_ids)
-      foil = @rng.rand < FOIL_ODDS
-      candidates = pool(grade)
-      target = choose(candidates, exclude_ids) || return
-      choices = %w[yes no]
+    def sentence_pool(axis, grade)
+      scope = sentence_scope(axis, grade)
+      own = Locales.key(@locale)
+      rows = sentence_rows(scope, own, axis)
+      return [rows, @locale.to_s] if rows.length >= MIN_SENTENCES
+      return nil if Locales::OWN_SENTENCES_ONLY.include?(@locale.to_s)
 
-      return build("vocab_size", grade, invent(candidates, target), choices, 1, format: "yesno") if foil
-
-      build("vocab_size", grade, target.text, choices, 0, lexeme_id: target.id, format: "yesno")
+      rows = sentence_rows(scope, Locales::DEFAULT, axis)
+      [rows, Locales::DEFAULT] if rows.length >= CHOICES
     end
 
-    def invent(candidates, target)
-      donors = candidates.reject { |other| other.id == target.id }.map(&:text).select { |text| text.length > 1 }
-      donor = donors.sample(random: @rng)
-      return "#{target.text[0]}#{donor[-1]}" if donor && target.text.length > 1
-
-      target.text.chars.rotate.join
+    def sentence_scope(axis, grade)
+      scope = Lexeme
+        .where(kind: :sentence)
+        .unrestricted
+        .visible_to(nil)
+        .joins(:sentence_profile)
+        .where(sentence_profiles: {tocfl_index: grade})
+        .where
+        .not(id: @exclude_ids.to_a)
+      axis == "listening_sentences" ? scope.voiced_sentences : scope.where(sentence_profiles: {tocfl_exact: true})
     end
 
-    def listening_item(grade, exclude_ids)
-      candidates = pool(grade)
-      target = candidates
-        .reject { |lexeme| exclude_ids.include?(lexeme.id) }
-        .find { |lexeme| Huayu::MoeAudio.for(lexeme.text, zhuyin: lexeme.reading("zhuyin")) }
-      return if target.nil?
+    def sentence_rows(scope, key, axis)
+      length = SENTENCE_LENGTH.fetch(axis)
+      rejected = self.class.rejected
+      ids = scope.where("lexemes.meanings ? :key", key:).pluck(:id).sort.sample(SENTENCE_SAMPLE, random: @rng)
+      Lexeme
+        .where(id: ids)
+        .pluck(:id, :text, Arel.sql("lexemes.meanings ->> #{Lexeme.connection.quote(key)}"))
+        .sort_by { |id, _text, _meaning| ids.index(id) }
+        .select { |_id, text, meaning|
+          meaning.present? && length.cover?(text.scan(HAN).length) && !rejected.include?(text)
+        }
+        .select { |_id, text, _meaning| axis != "listening_sentences" || Huayu::ListeningClips.for_text(text) }
+    end
 
-      clip = Huayu::MoeAudio.for(target.text, zhuyin: target.reading("zhuyin"))
-      choices, answer = meaning_choices(candidates, target) || return
+    def grammar_item(grade)
+      return fixed_grammar_item(grade) if grade > STAGES.values.max
 
-      build(
-        "listening",
-        grade,
-        nil,
-        choices,
-        answer,
-        lexeme_id: target.id,
-        audio: {"url" => Huayu::MoeAudio.clip_url(clip.scope, clip.id), "stop_ms" => clip.head_ms}
+      course_item("grammar", "cloze", grade) do |lesson, exercise|
+        {prompt: exercise.zh, hint: exercise.prompt(@locale)}
+      end
+    end
+
+    def reply_item(grade)
+      course_item("replies", "reply", grade) do |lesson, exercise|
+        lines = lesson.context(lesson.target_of(exercise), CONTEXT_LINES).presence || next
+        {
+          context: lines.map { |line|
+            {"who" => Huayu::CourseLessons.speaker(line.who)&.label(@locale) || line.who, "zh" => line.zh}
+          }
+        }
+      end
+    end
+
+    def course_item(axis, kind, grade)
+      tasks = Huayu::CourseLessons
+        .lessons
+        .select { |lesson| STAGES[lesson.stage] == grade }
+        .flat_map { |lesson|
+          lesson.exercises.each_with_index.filter_map { |exercise, index|
+            [lesson, exercise, index] if exercise.kind == kind
+          }
+        }
+        .reject { |lesson, _exercise, index| @exclude_keys.include?("#{axis}-#{lesson.slug}-#{index}") }
+        .reject { |_lesson, exercise, _index|
+          ([exercise.zh] + exercise.options).any? { |text| Huayu::CoursePersona.slots?(text) }
+        }
+      lesson, exercise, index = tasks.sample(random: @rng) || return
+      extra = yield(lesson, exercise) || return
+
+      item(axis, grade, exercise.options, exercise.answer.to_i, key: "#{lesson.slug}-#{index}", **extra)
+    end
+
+    def fixed_grammar_item(grade)
+      rows = GRAMMAR.each_with_index.select { |row, index|
+        row[:grade] == grade && !@exclude_keys.include?("grammar-fixed-#{index}")
+      }
+      row, index = rows.sample(random: @rng) || return
+
+      item(
+        "grammar",
+        row[:grade],
+        row[:choices],
+        row[:choices].index(row[:answer]),
+        key: "fixed-#{index}",
+        prompt: row[:prompt].sub("{}", BLANK)
       )
     end
 
-    def voiced(grade, exclude_ids)
-      pool(grade, kinds: %i[character])
-        .reject { |lexeme| exclude_ids.include?(lexeme.id) }
-        .find { |lexeme| Huayu::CnsVoice.covers?(lexeme.reading("zhuyin")) }
+    def voiced_characters(grade)
+      sample(lexemes(grade, %i[character]), SAMPLE).select { |lexeme|
+        Huayu::CnsVoice.covers?(lexeme.reading("zhuyin"))
+      }
     end
 
-    def tone_item(grade, exclude_ids)
-      target = voiced(grade, exclude_ids) || return
-      tone = Huayu::ToneDrill.tone_of(target.reading("zhuyin")) || return
+    def tone_item(grade)
+      target = voiced_characters(grade).find { |lexeme| Huayu::ToneDrill.tone_of(lexeme.reading("zhuyin")) } || return
+      tone = Huayu::ToneDrill.tone_of(target.reading("zhuyin"))
       clip = Huayu::CnsVoice.alternating(target.reading("zhuyin"), @rng.rand(2))
       choices = Huayu::ToneDrill::TONES.map(&:to_s)
 
-      build(
+      item(
         "tones",
         grade,
-        nil,
         choices,
         choices.index(tone.to_s),
+        key: target.id,
         lexeme_id: target.id,
+        choice_lang: nil,
         audio: {"url" => Huayu::CnsVoice.clip_url(clip.voice, clip.key)}
       )
     end
 
-    def syllable_item(grade, exclude_ids)
-      target = voiced(grade, exclude_ids) || return
-      answer = target.reading("zhuyin")
-      rivals = Huayu::Zhuyin
-        .segment(Huayu::ReadingForms.plain_pinyin(target.reading("pinyin").to_s))
-        .presence
-      return if rivals.nil?
-
-      neighbors = neighboring_readings(grade, answer)
-      return if neighbors.length < CHOICES - 1
-
-      choices = ([answer] + neighbors.sample(CHOICES - 1, random: @rng)).shuffle(random: @rng)
-      clip = Huayu::CnsVoice.alternating(answer, @rng.rand(2))
-
-      build(
-        "syllables",
-        grade,
-        nil,
-        choices,
-        choices.index(answer),
-        lexeme_id: target.id,
-        audio: {"url" => Huayu::CnsVoice.clip_url(clip.voice, clip.key)}
-      )
-    end
-
-    def neighboring_readings(grade, answer)
-      pool(grade, kinds: %i[character])
-        .filter_map { |lexeme| lexeme.reading("zhuyin").presence }
+    def syllable_item(grade)
+      voiced = voiced_characters(grade)
+      target = voiced.first || return
+      answer = target.reading(@script).presence || return
+      neighbors = lexemes(grade, %i[character])
+        .where
+        .not(id: target.id)
+        .limit(SAMPLE * 4)
+        .filter_map { |lexeme| lexeme.reading(@script).presence }
         .uniq
         .reject { |reading| reading == answer }
-        .sort_by { |reading| -common_prefix(reading, answer) }
+        .sort_by { |reading| [-common_prefix(reading, answer), reading] }
         .first(CHOICES * 2)
+      return nil if neighbors.length < CHOICES - 1
+
+      clip = Huayu::CnsVoice.alternating(target.reading("zhuyin"), @rng.rand(2))
+      item(
+        "syllables",
+        grade,
+        [answer, *neighbors.sample(CHOICES - 1, random: @rng)],
+        0,
+        key: target.id,
+        lexeme_id: target.id,
+        choice_lang: nil,
+        audio: {"url" => Huayu::CnsVoice.clip_url(clip.voice, clip.key)}
+      )
     end
 
     def common_prefix(left, right)
@@ -268,40 +358,62 @@ module Placement
       (0...length).find { |index| left[index] != right[index] } || length
     end
 
-    def fixed_item(axis, bank, grade)
-      row = bank.select { |entry| entry[:grade] == grade }.sample(random: @rng) ||
-        bank.min_by { |entry| (entry[:grade] - grade).abs }
-      return if row.nil?
+    def script_item(grade)
+      pool = sample(lexemes(grade, %i[character]), SAMPLE)
+      target = pool.find { |lexeme| lexeme.reading("zhuyin").present? } || return
+      reading = target.reading("zhuyin")
+      distractors = pool
+        .reject { |other| other.id == target.id || other.reading("zhuyin") == reading }
+        .map(&:text)
+        .uniq
+        .first(CHOICES - 1)
+      return nil if distractors.length < CHOICES - 1
 
-      choices = row[:choices].shuffle(random: @rng)
-      build(axis, row[:grade], row[:prompt], choices, choices.index(row[:answer]))
+      item(
+        "script",
+        grade,
+        [target.text, *distractors],
+        0,
+        key: target.id,
+        lexeme_id: target.id,
+        prompt: reading,
+        prompt_lang: nil
+      )
     end
 
-    def sentence_item(grade)
-      scheme = SentenceProfile::SCHEMES.fetch("tocfl")
-      rows = SentenceProfile
-        .where(scheme[:index] => ..grade)
-        .where(scheme[:exact] => true)
-        .order(:difficulty)
-        .limit(SENTENCE_POOL)
-        .includes(:lexeme)
-        .filter_map(&:lexeme)
-        .select { |lexeme| lexeme.meaning(I18n.locale).present? }
-      return if rows.length < CHOICES
+    def taiwan_item
+      return nil unless Locales.compares_china?(@locale)
 
-      target = rows.sample(random: @rng)
-      distractors = rows.reject { |other| other.id == target.id }.sample(CHOICES - 1, random: @rng)
-      choices = ([target] + distractors).map { |lexeme| lexeme.meaning(I18n.locale) }.shuffle(random: @rng)
+      markers = ChinaMarker.where(active: true).band_hard.where.not(taiwan_form: [nil, ""]).to_a.shuffle(random: @rng)
+      words = Lexeme
+        .unrestricted
+        .where(kind: %i[word character], text: markers.map(&:taiwan_form))
+        .index_by(&:text)
+      markers.each do |marker|
+        meaning = words[marker.taiwan_form]&.then { |lexeme| gloss_of(lexeme)&.last }.to_s.gsub(ASIDE, "").strip
+        next if meaning.blank? || marker.word == marker.taiwan_form
 
-      build("sentences", grade, target.text, choices, choices.index(target.meaning(I18n.locale)), lexeme_id: target.id)
+        found = item(
+          "taiwan",
+          1,
+          [marker.taiwan_form, marker.word],
+          0,
+          key: marker.id,
+          prompt: meaning,
+          prompt_lang: nil
+        )
+        return found if found
+      end
+
+      nil
     end
 
-    def traditional_item(grade)
-      traditional, simplified = TRADITIONAL_PAIRS.to_a.sample(random: @rng)
+    def traditional_item
+      unused = TRADITIONAL_PAIRS.keys.reject { |glyph| @exclude_keys.include?("traditional-#{glyph}") }
+      traditional = unused.sample(random: @rng) || return
       others = (TRADITIONAL_PAIRS.keys - [traditional]).sample(CHOICES - 1, random: @rng)
-      choices = ([traditional] + others).shuffle(random: @rng)
 
-      build("traditional", grade, simplified, choices, choices.index(traditional))
+      item("traditional", 1, [traditional, *others], 0, key: traditional, prompt: TRADITIONAL_PAIRS.fetch(traditional))
     end
   end
 end

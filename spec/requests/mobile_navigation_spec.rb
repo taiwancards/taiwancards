@@ -25,5 +25,10 @@ RSpec.describe "Mobile navigation" do
     expect(response).to(have_http_status(:ok))
     expect(response.body).to(include(dict_path, characters_path, reader_path, placement_path))
     expect(response.body).to(include(profile_path, progress_path))
+    links = Nokogiri::HTML(response.body).css("main a").pluck("href")
+    expect(links).to(
+      include(zhuyin_training_path, practice_drill_path, syllables_path, tones_drill_path, hanzi_path, cangjie_path)
+    )
+    expect(links).to(include(tocfl_exam_path, tocfl_levels_path, tbcl_levels_path, exams_path))
   end
 end

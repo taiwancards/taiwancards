@@ -101,13 +101,24 @@ RSpec.describe "Starter lessons" do
     expect(response.body).to(include("Lesson 3 of 3", "Lesson 1. Hello"))
     expect(page.at_css("#starter-handover")["href"]).to(eq("/en/course/hello"))
     expect(Learn::Starter.new(user.reload)).to(be_done)
-    expect(user.path_steps_done).to(include(*Learn::Starter::TRACK_STEPS))
+  end
+
+  it "points a beginner at the next pre-course lesson when a sitting runs out" do
+    user.update!(prefs: user.prefs.merge("study" => {"daily_new_limit" => 0}))
+    finish_starter(user, "hello")
+
+    get("/study?mode=today")
+
+    card = page.css("div.bg-card").find { |node| node.text.include?(I18n.t("study.next_heading")) }
+    expect(card.text).to(include(I18n.t("next_step.starter.body")))
+    expect(card.at_css("a")["href"]).to(eq("/en/starter/goodbye"))
+    expect(card.at_css("a").text).to(eq(I18n.t("next_step.starter.title")))
   end
 
   it "offers course lesson 1 as the next step once the track is done" do
     use_course_fixture
     finish_starter(user)
-    allow_any_instance_of(Study::DailyLoad).to(receive(:reached?).and_return(true))
+    allow_any_instance_of(Study::DailyLoad).to(receive(:remaining).and_return(0))
 
     expect(Learn::NextStep.new(user).call).to(have_attributes(kind: "lesson", subject: "hello"))
   end

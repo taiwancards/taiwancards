@@ -16,7 +16,6 @@ RSpec.describe "Coming back after the account was deleted" do
 
   it "drops the cookies of the account that is gone before anything else happens", :no_auth do
     victim = sign_in(create(:user, google_uid: "returner", google_email: "returner@example.com"))
-    cookies[ZhuyinHelper::HANZI_FONT_COOKIE] = "kai"
     cookies[ZhuyinHelper::READINGS_COOKIE] = "off"
     cookies[:locale] = "ru"
     victim.destroy!
@@ -24,7 +23,6 @@ RSpec.describe "Coming back after the account was deleted" do
     get("/en/desk")
 
     expect(cookies[:user_id]).to(be_blank)
-    expect(cookies[ZhuyinHelper::HANZI_FONT_COOKIE]).to(be_blank)
     expect(cookies[ZhuyinHelper::READINGS_COOKIE]).to(be_blank)
     expect(cookies[:locale]).to(be_blank)
   end
@@ -48,7 +46,7 @@ RSpec.describe "Coming back after the account was deleted" do
     google_as("returner@example.com", "returner")
     fresh = User.find_by(google_uid: "returner")
 
-    expect(fresh.prefs.keys.grep(/path_steps|practice_runs|goal/)).to(be_empty)
+    expect(fresh.prefs.keys.grep(/practice_runs|goal/)).to(be_empty)
     expect(fresh.lexeme_memories).to(be_empty)
   end
 
@@ -174,6 +172,17 @@ RSpec.describe "Coming back after the account was deleted" do
       kept = written.reject { |kind, key| kind == :unknown || handovers.include?(key) || cleared?(kind, key) }
 
       expect(kept).to(be_empty, "#{kept.map(&:last).join(", ")} survive a fresh registration")
+    end
+
+    it "clears the answers each course lesson keeps under its own key" do
+      lesson_key = Rails.root.join("app/views/course/show.html.slim").read[/data-lesson-store=\("([^#"]+)#\{/, 1]
+
+      expect(lesson_key).to(be_present)
+      expect(cleared?(:prefix, lesson_key)).to(be(true))
+    end
+
+    it "clears the keys of the tab as well as those of the browser" do
+      expect(reset).to(include("localStorage", "sessionStorage"))
     end
 
     it "leaves a guest's unsent work for the account that signs up to collect" do

@@ -3,7 +3,7 @@
 require "rails_helper"
 
 RSpec.describe MandarinMarkup do
-  def page(body, lang: "ja") = "<!DOCTYPE html><html lang=\"#{lang}\" class=\"font-kai\"><head><title>骨</title></head><body>#{body}</body></html>"
+  def page(body, lang: "ja") = "<!DOCTYPE html><html lang=\"#{lang}\" class=\"no-pinyin\"><head><title>骨</title></head><body>#{body}</body></html>"
 
   it "marks the Mandarin the translator marked, leaves Japanese words Japanese and keeps the page attributes" do
     html = described_class.call(
@@ -12,7 +12,7 @@ RSpec.describe MandarinMarkup do
     )
     paragraph = Nokogiri::HTML5(html).at_css("p")
 
-    expect(html).to(include("<html lang=\"ja\" class=\"font-kai\">"))
+    expect(html).to(include("<html lang=\"ja\" class=\"no-pinyin\">"))
     expect(paragraph.css("[lang='zh-TW']").map(&:text)).to(eq(%w[骨]))
     expect(paragraph.text).to(eq("骨は日本語の骨と形が違います。例文、字形、案外。"))
   end

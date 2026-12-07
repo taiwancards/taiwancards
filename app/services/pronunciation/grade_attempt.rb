@@ -30,11 +30,10 @@ module Pronunciation
       syllables = Array(result["syllables"])
       SkillRecorder.new(@user, lexeme).call(syllables, flow: result["flow"])
       return if lexeme.sentence?
-      return unless schedule
+      return unless schedule && syllables.any? && syllables.all? { |syllable| syllable["level"] == "green" }
 
-      ok = syllables.any? && syllables.all? { |syllable| syllable["level"] == "green" }
       memory = Lexemes::Activator.new(user: @user).activate(lexeme, :tone)
-      Lexemes::ReviewProcessor.new.call(memory, rating: ok ? "good" : "again")
+      Lexemes::ReviewProcessor.new.call(memory, rating: "good")
     end
 
     def keep_recording(audio, text, expected, lexeme, result, content_type)

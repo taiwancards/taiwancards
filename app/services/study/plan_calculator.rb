@@ -2,7 +2,6 @@
 
 module Study
   class PlanCalculator
-    MINUTES_PER_NEW_ITEM = 1.5
     KINDS = %w[character word phrase].freeze
 
     def initialize(plan, now: Date.current)
@@ -38,10 +37,6 @@ module Study
       return 0 if remaining.zero?
 
       (remaining / days_left.to_f).ceil
-    end
-
-    def est_minutes_per_day
-      (daily_new_quota * MINUTES_PER_NEW_ITEM).ceil
     end
 
     def remaining_by_kind

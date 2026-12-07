@@ -1,6 +1,7 @@
 import { Controller } from "@hotwired/stimulus";
 import { revealOptions } from "lib/aloud";
 import { orderSolved, pairsVerdict } from "lib/course_answers";
+import { keepPristine, storedVerdict } from "lib/lesson_store";
 
 const RIGHT = ["border-emerald-500", "bg-emerald-500/10"];
 const WRONG = ["border-red-500", "bg-red-500/10"];
@@ -30,6 +31,35 @@ export default class extends Controller {
     this.placed = [];
     this.pendingLeft = null;
     this.matched = 0;
+    const stored = storedVerdict(this.element);
+    if (stored !== undefined) this.restore(stored);
+  }
+
+  restore(correct) {
+    keepPristine(this.element);
+    revealOptions(this.element);
+    this.optionTargets.forEach((option) => {
+      option.disabled = true;
+      if (Number(option.dataset.slot) === this.answerValue) {
+        option.classList.add(...RIGHT);
+        this.mark(option, "✓");
+      }
+    });
+    if (this.hasTrayTarget) {
+      this.chunksValue.forEach((text) =>
+        this.trayTarget.appendChild(this.token(text)),
+      );
+      if (correct) this.trayTarget.classList.add(...RIGHT, "border");
+      this.chunkTargets.forEach((button) => {
+        button.disabled = true;
+        button.classList.add("opacity-40");
+      });
+    }
+    [...this.leftTargets, ...this.rightTargets].forEach((button) => {
+      button.disabled = true;
+      button.classList.add(...RIGHT);
+    });
+    this.conclude(correct);
   }
 
   reveal() {
@@ -64,11 +94,15 @@ export default class extends Controller {
     button.classList.add("opacity-40");
     const text = button.textContent.trim();
     this.placed.push(text);
+    this.trayTarget.appendChild(this.token(text));
+  }
+
+  token(text) {
     const token = document.createElement("span");
     token.className = "rounded-md bg-muted px-2 py-1 text-base font-medium";
     token.lang = "zh-TW";
     token.textContent = text;
-    this.trayTarget.appendChild(token);
+    return token;
   }
 
   reset() {
@@ -134,6 +168,11 @@ export default class extends Controller {
   }
 
   settle(correct) {
+    this.conclude(correct);
+    this.dispatch("done", { detail: { correct } });
+  }
+
+  conclude(correct) {
     this.settled = true;
     if (this.hasFeedbackTarget) {
       this.feedbackTarget.textContent = correct
@@ -144,6 +183,5 @@ export default class extends Controller {
       );
     }
     if (this.hasNoteTarget) this.noteTarget.hidden = false;
-    this.dispatch("done", { detail: { correct } });
   }
 }

@@ -60,7 +60,7 @@ RSpec.describe "Phrases" do
     expect(response.body).to(include(Huayu::TaiwanPhrases.counts["store"].to_s))
   end
 
-  it "records the run so the roadmap step completes" do
+  it "records the run" do
     expect { get(phrases_path) }
       .to(change { @authenticated_user.reload.practice_runs["phrases"].to_i }.from(0).to(1))
   end

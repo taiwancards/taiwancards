@@ -52,17 +52,8 @@ RSpec.describe "Theory to practice and back" do
     get(tones_drill_path(from: "tones"))
 
     expect(response).to(have_http_status(:ok))
-    expect(response.body).to(include(CGI.escapeHTML(I18n.t("tones.drill.back"))))
-  end
-
-  it "hides the roadmap steps while the reader is inside a theory detour" do
-    @authenticated_user.update!(prefs: @authenticated_user.prefs.merge("intro_stage" => "done"))
-
-    get(zhuyin_training_path)
-    expect(response.body).to(include(I18n.t("onboarding.path.back")))
-
-    get(zhuyin_training_path(group: "initials", from: "initials"))
-    expect(response.body).not_to(include(I18n.t("onboarding.path.back")))
+    theory = Nokogiri::HTML(response.body).at_css("nav[aria-label='#{I18n.t("nav.tones")}'] a[href='#{tones_path}']")
+    expect(theory&.text).to(eq(I18n.t("nav.section_tab.theory")))
   end
 
   it "ignores a made-up origin" do

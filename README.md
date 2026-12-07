@@ -41,11 +41,11 @@ Cache.
 - Syntagmatic collocates gated by Dunning's log-likelihood (G², p < 0.001) and ranked by logDice (Rychlý 2008)
 - Word sketches: collocates grouped by grammatical relation — modifier, complement, resultative, aspect, disposal 把, passive 被, classifier, paired construction
 
-**Human-written glosses, no machine translation.**
+**No machine translation, no vibe coding, no unverified content.**
 
-- Per-sense, numbered in source-dictionary order, hand-checked
+- Glosses are prepared in advance, per sense, numbered in source-dictionary order; nothing is translated at request time
 - Stored keyed by text, so they survive a full content rebuild
-- No generated content anywhere: not in the material, not in the translations
+- Content is reviewed before it ships; the code is open and covered by tests
 
 **A pronunciation scorer written from scratch.**
 
@@ -159,7 +159,7 @@ fails if the committed output has drifted.
 | `app/services/huayu/`                              | zhuyin, tone sandhi, segmentation, level projection, importers |
 | `app/services/pronunciation/`                      | acoustic analysis, templates, thresholds, drills               |
 | `app/services/lexemes/`, `study/`                  | facets, activation, reviews, search, session building          |
-| `app/services/learn/`, `onboarding/`, `placement/` | next step, first-steps track, roadmap, placement test          |
+| `app/services/learn/`, `onboarding/`, `placement/` | next step, first-steps track, placement test                   |
 | `app/services/phrases/`                            | phrasebook resolution against the dictionary                   |
 | `app/services/reminders/`                          | trigger-based reminder email, `config/reminders.yml`           |
 | `app/services/deploy/`, `install/`                 | content transfer and local rebuild                             |

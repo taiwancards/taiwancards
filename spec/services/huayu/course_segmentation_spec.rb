@@ -21,7 +21,7 @@ RSpec.describe Huayu::CourseSegmentation do
         include(
           "新聞說明天不用上班" => %w[新聞 說 明天 不用 上班],
           "你是哪國人" => %w[你 是 哪 國 人],
-          "課程已於上月通過" => %w[課程 已 於 上月 通過]
+          "已於上月通過" => %w[已 於 上月 通過]
         )
       )
     end
@@ -41,12 +41,12 @@ RSpec.describe Huayu::CourseSegmentation do
 
   describe "the lesson text" do
     let(:cuts) { {"新聞說明天不用上班" => %w[新聞 說 明天 不用 上班]} }
-    let(:line) { Struct.new(:zh).new("{name}，新聞說明天不用上班！") }
+    let(:line) { "{name}，新聞說明天不用上班！" }
 
     before { allow(described_class).to(receive(:cuts).and_return(cuts)) }
 
     it "uses the authored cut for a corrected clause and keeps the persona slot and the punctuation as they were" do
-      tokens = Huayu::CourseText.new(analyzer: Huayu::TextAnalyzer.new(locale: :en)).tokens([line]).first
+      tokens = Huayu::CourseText.new(analyzer: Huayu::TextAnalyzer.new(locale: :en)).token_map([line]).fetch(line)
 
       expect(tokens.first).to(be_a(Huayu::CoursePersona::Slot))
       expect(tokens.drop(1).map(&:text)).to(eq(%w[， 新聞 說 明天 不用 上班 ！]))

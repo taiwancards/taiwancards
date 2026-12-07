@@ -1,3 +1,8 @@
-= button_to "/auth/google_oauth2?#{{intent: OmniauthCallbacksController::SIGN_IN, locale: I18n.locale}.to_query}", data: {turbo: false},
-  class: "flex w-full items-center justify-center gap-2 rounded-lg bg-primary px-4 py-3 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90" do
-  span = t("auth.continue_google")
+- terms_link = "underline underline-offset-2 hover:text-foreground"
+
+.space-y-2
+  = button_to "/auth/google_oauth2?#{{intent: OmniauthCallbacksController::SIGN_IN, locale: I18n.locale}.to_query}", data: {turbo: false},
+    class: "flex w-full items-center justify-center gap-2 rounded-lg bg-primary px-4 py-3 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90" do
+    span = t("auth.continue_google")
+  p#sign-in-terms.text-center.text-xs.leading-relaxed.text-muted-foreground
+    = t("auth.terms_note_html", terms: link_to(t("terms.title"), terms_path, class: terms_link), privacy: link_to(t("privacy.title"), privacy_path, class: terms_link))

@@ -36,8 +36,7 @@ module ZhuyinHelper
     @sentence_readings
   end
 
-  def reading_lines(sentence)
-    line = sentence_readings([sentence])[sentence]
+  def reading_lines(sentence, line: sentence_readings([sentence])[sentence])
     return if line.nil?
 
     safe_join(
@@ -82,24 +81,12 @@ module ZhuyinHelper
     }
   end
 
-  HANZI_FONTS = %w[kai sans].freeze
-  HANZI_FONT_COOKIE = "hanzi_font"
   READINGS_COOKIE = "readings"
   READINGS = %w[off zhuyin pinyin].freeze
   DEFAULT_READINGS = "zhuyin"
 
-  def hanzi_font
-    value = cookies[HANZI_FONT_COOKIE].to_s
-    HANZI_FONTS.include?(value) ? value : HANZI_FONTS.first
-  end
-
-  def kai_font?
-    hanzi_font == "kai"
-  end
-
   def html_preference_classes
     class_names(
-      "font-kai" => kai_font?,
       "no-zhuyin" => !show_zhuyin?,
       "no-pinyin" => !show_pinyin?
     )

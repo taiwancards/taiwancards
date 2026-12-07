@@ -73,7 +73,17 @@ RSpec.describe "Progress export and restore", :aggregate_failures do
 
     ReadingText.create!(user:, title: "Заметка", body: "我今天去學校。", kind: :article)
     StudyPlan.create!(user:, target_level: "B1", target_date: Date.current + 90)
-    PlacementTest.create!(user:, status: "finished", result_grade: 4, asked: [1, 2], pending: [])
+    PlacementTest.create!(
+      user:,
+      status: "finished",
+      result_grade: 4,
+      asked: [1, 2],
+      pending: {},
+      intake: {
+        "answers" => {"experience" => "year", "script" => "zhuyin", "characters" => "read", "variety" => "taiwan"}
+      },
+      profile: {"stage" => 2, "grade" => 4, "sides" => {"reading" => 3, "listening" => 4}}
+    )
   end
 
   def export_then_wipe
@@ -95,7 +105,13 @@ RSpec.describe "Progress export and restore", :aggregate_failures do
     expect(Collection.where(user: fresh).first.collection_items.count).to(eq(2))
     expect(ReadingText.where(user: fresh).first.body).to(eq("我今天去學校。"))
     expect(StudyPlan.where(user: fresh).first.target_level).to(eq("B1"))
-    expect(PlacementTest.where(user: fresh).first.result_grade).to(eq(4))
+    expect(PlacementTest.where(user: fresh).first).to(
+      have_attributes(
+        result_grade: 4,
+        intake: include("answers" => include("characters" => "read")),
+        profile: include("stage" => 2, "sides" => {"reading" => 3, "listening" => 4})
+      )
+    )
   end
 
   it "restores the scheduling state exactly, not just the fact of a card" do

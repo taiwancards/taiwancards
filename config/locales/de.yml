@@ -3,117 +3,147 @@ de:
     play: Abspielen
     source_whole: MOE – Aufnahme des ganzen Wortes
   privacy_google:
-    heading: Anmeldung mit Google und deine Daten
-    body: Dein Konto entsteht, wenn du dich mit Google anmeldest – eine eigene Registrierung und ein Passwort gibt es nicht.
-    signin: Wenn du dich mit Google anmeldest, erhält TaiwanCards deine E-Mail-Adresse und den Namen aus deinem Profil. Damit wird dein Konto angelegt und dein Lernfortschritt mit ihm verknüpft.
-    drive: Nur wenn du eigens „In Google Drive sichern“ wählst, legt die App in deinem Drive eine einzige Datei mit einer Sicherung deines Lernfortschritts an. Lesen und überschreiben kann sie ausschließlich diese Datei.
-    limits: "Der Zugriff ist auf die Berechtigung drive.file beschränkt: Die App erreicht nur Dateien, die sie selbst angelegt hat. Alle anderen Dateien in deinem Drive kann TaiwanCards weder sehen noch öffnen. Eine Sicherung entsteht nie automatisch, sondern nur, wenn du den Button drückst."
-    privacy: Datenschutzerklärung
-    terms: Nutzungsbedingungen
-    policy_before: Unser Umgang mit Daten, die wir über Google-APIs erhalten, folgt der
-    policy_name: Google API Services User Data Policy
-    policy_after: einschließlich ihrer Anforderungen zur eingeschränkten Nutzung (Limited Use). Daten aus deinem Google-Konto werden nie für Werbung verwendet, nie verkauft und nie über das hier Beschriebene hinaus weitergegeben.
+    heading: "Anmeldung mit Google und deine Daten"
+    body: "Ein Konto entsteht, wenn du dich mit Google anmeldest. Die App fragt dich nie nach einem Passwort."
+    signin: "Wenn du dich mit Google anmeldest, erhält TaiwanCards deine E-Mail-Adresse, deinen Namen und deine Google-Konto-ID, dazu ein kurzlebiges Zugriffstoken, das verschlüsselt gespeichert wird. Sie dienen nur dazu, dein Konto anzulegen und dich anzumelden."
+    drive: "Wenn du eigens auf „In Google Drive sichern“ drückst, bittet Google dich noch einmal um deine Einwilligung. Die App bewahrt dann ein verschlüsseltes Token auf. Damit legt sie bei jedem Druck auf den Button eine neue Sicherungsdatei deines Lernfortschritts in deinem Drive an und liest diese Dateien, wenn du aus ihnen wiederherstellst."
+    limits: "Der Zugriff ist auf die Berechtigung drive.file beschränkt: Die App erreicht nur Dateien, die sie selbst angelegt hat, und sieht sonst nichts in deinem Drive. Eine Sicherung entsteht nie automatisch. Die Tokens werden zusammen mit deinem Konto gelöscht, und du kannst der App den Zugriff jederzeit auf der Berechtigungsseite deines Google-Kontos entziehen."
+    privacy: "Datenschutzerklärung"
+    terms: "Nutzungsbedingungen"
+    policy_name: "Google API Services User Data Policy"
+    policy_html: "Der Umgang von TaiwanCards mit Informationen, die über Google-APIs empfangen werden, folgt der %{policy}, einschließlich ihrer Anforderungen zur eingeschränkten Nutzung (Limited Use). Daten aus Google-Konten werden nie für Werbung verwendet, nie verkauft und nie über das hier Beschriebene hinaus weitergegeben."
   privacy:
-    title: Datenschutzerklärung
-    effective: "Gültig ab: 24. November 2026"
-    purpose:
-      heading: Wozu diese App dient
-      body: TaiwanCards ist eine kostenlose, werbefreie Web-App zum Lernen von taiwanischem Mandarin. Sie bietet Karteikarten mit verteilter Wiederholung, ein Wörterbuch, Ausspracheübungen und Wortlisten. Betrieben wird sie von einem unabhängigen Entwickler, nicht von einem Unternehmen.
+    title: "Datenschutzerklärung"
+    effective: "Gültig ab: 8. Dezember 2026"
+    who:
+      heading: "Verantwortlicher"
+      body: "TaiwanCards ist eine kostenlose Lernhilfe für taiwanisches Mandarin. Sie wird von einer einzelnen Person betrieben, nicht von einem Unternehmen: Den Patin 丁丹旭, Taipeh, Taiwan. Als Betreiber ist er für die Verarbeitung deiner personenbezogenen Daten verantwortlich. Die Adresse für Fragen und Anfragen sowie die Postanschrift stehen unter „Kontakt“ am Ende dieser Seite."
     stored:
-      heading: Was wir speichern
+      heading: "Was gespeichert wird und wozu"
       items:
-        - Deine E-Mail-Adresse, deinen Anzeigenamen und deine Oberflächensprache.
-        - "Kein Passwort: Das Konto wird über Google angelegt, die App fragt dich nie nach einem Passwort."
-        - "Deine Lerndaten: Stapel, Karten, Wiederholungsverlauf, Fortschritt und Übungseinstellungen."
-        - Deine Ausspracheversuche und die daraus abgeleiteten Messwerte.
-        - Server-Protokolle der Anfragen – für einen stabilen Betrieb und zur Abwehr von Missbrauch.
-        - "Zusammengefasste Seitenaufrufe pro Tag: die Seite, die verweisende Website, der Gerätetyp, das Land und die Oberflächensprache. Die App zählt sie selbst – ohne Cookie, ohne IP-Adresse und ohne jede Verbindung zu einem Konto."
+        - "Konto. Deine E-Mail-Adresse, dein Name und deine Google-Konto-ID, die wir bei der Anmeldung von Google erhalten; deine Oberflächensprache und deine Einstellungen; deine Zeitzone, die dein Browser übermittelt; das Land, aus dem deine Verbindung kommt, wie es unser Netzwerkanbieter meldet. Daraus besteht ein Konto."
+        - "Lernen. Deine Stapel und die Texte, die du einfügst; jede Wiederholung mit Datum und Dauer; die Tage, an denen du gelernt hast; deine Antworten und Ergebnisse im Kurs, in der Stufenlektüre, in den TOCFL-Prüfungen und im Einstufungstest; dein Prüfungsplan. Damit werden deine Wiederholungen geplant und dein Fortschritt angezeigt."
+        - "Stimme. Wenn du deine Aussprache prüfen lässt, geht deine Aufnahme an unseren eigenen Server, wird dort vermessen und danach verworfen. Gespeichert bleiben die Ergebnisse und ein Stimmprofil, also dein Tonhöhenumfang und Messwerte deiner Vokale, damit spätere Versuche an deiner eigenen Stimme gemessen werden. Die App misst selbst, ein externer Sprachdienst ist nicht beteiligt. Ergebnisse und Stimmprofil dienen nur der Bewertung deiner Aussprache, nie dazu, dich zu identifizieren. Bei den wenigen Testkonten, die der Betreiber anlegt, um die Bewertung zu überprüfen, werden Aufnahmen aufbewahrt, damit er sie anhören kann; sie werden entfernt, wenn der Fortschritt zurückgesetzt oder das Konto gelöscht wird."
+        - "Aktivität. Welche Seiten ein angemeldetes Konto geöffnet hat, 30 Tage lang; außerdem, solange das Konto besteht, das Datum deines letzten Besuchs, die Zahl deiner Besuche und die Seite, von der aus du dein Konto angelegt hast. Daran sieht der Betreiber, welche Teile der App genutzt werden."
+        - "Server-Protokolle. Unsere Hosting- und Netzwerkanbieter protokollieren jede Anfrage mit der IP-Adresse und der aufgerufenen Adresse, Suchbegriffe eingeschlossen – für einen zuverlässigen Betrieb und zur Abwehr von Missbrauch."
+        - "Besuchszählung. Tagessummen nach Seite, verweisender Website, Gerätetyp, Land, Oberflächensprache und danach, ob der Besucher angemeldet war. Die App zählt sie selbst, ohne Cookie und ohne IP-Adresse, und sie sind mit keinem Konto verknüpft."
+        - "Ohne Konto. Ein Einstufungstest, den du als Gast machst, wird einen Tag lang aufbewahrt. Alles andere, was ein Gast tut, bleibt im Browser."
     never:
-      heading: Was wir nicht tun
+      heading: "Was wir nicht tun"
       items:
-        - Wir verkaufen und vermieten keine personenbezogenen Daten.
-        - Wir zeigen keine Werbung und setzen keine Werbe-Tracker ein.
-        - Wir nutzen keine Analysedienste von Dritten.
-        - Wir erstellen kein Profil von dir – außer um dir deinen eigenen Fortschritt zu zeigen.
+        - "Wir verkaufen und vermieten keine personenbezogenen Daten und geben sie an niemanden für Werbung weiter."
+        - "Wir zeigen keine Werbung und setzen weder Werbe-Tracker noch Analysedienste von Dritten ein."
+        - "Über dich wird nichts automatisch entschieden – abgesehen von der Planung deiner Wiederholungen und deiner Erinnerungen."
     cookies:
-      heading: Cookies
-      body: "Wir verwenden zwei Cookies, beide technisch notwendig: ein signiertes Sitzungs-Cookie, das dich angemeldet hält, und ein Cookie, das sich deine Oberflächensprache merkt. Werbe- oder Tracking-Cookies gibt es nicht."
+      heading: "Cookies und Speicher im Browser"
+      items:
+        - "Cookies, alle von der App selbst gesetzt und alle für ihre Funktion nötig: eines hält dich angemeldet (user_id), und eines sagt unserem Netzwerkanbieter, dass er einer angemeldeten Person keine gespeicherte Gastseite zeigen soll (edge_pass) – beide gelten ein Jahr ab deinem letzten Besuch oder bis du dich abmeldest; ein Sitzungs-Cookie gilt, bis du den Browser schließt; drei merken sich ein Jahr lang deine Oberflächensprache und deine Anzeigeeinstellungen (locale, readings, dict_detail)."
+        - "Speicher im Browser: die Kursantworten und Prüfungsergebnisse eines Gastes, der Name, den du im Kurs angibst, das Wiedergabetempo und ähnliche Einstellungen sowie Seiten, die du für die Offline-Nutzung speicherst, bleiben auf deinem Gerät. Prüfungsergebnisse, die dort noch warten, werden in deinem Konto gespeichert, sobald du dich anmeldest."
+        - "Werbe- oder Tracking-Cookies gibt es nicht. Cloudflare kann ein eigenes, kurzlebiges Sicherheits-Cookie wie __cf_bm setzen, um Menschen von Bots zu unterscheiden."
     emails:
-      heading: E-Mails
+      heading: "E-Mails"
       items:
-        - An die E-Mail-Adresse deines Kontos schicken wir höchstens ein- bis zweimal im Monat eine kurze Nachricht über Neues in der App. Sie enthält keine Werbung und nichts von Dritten.
-        - "Erinnerungen an fällige Karten: höchstens eine pro Tag, nur wenn Karten auf dich warten, und zu der Uhrzeit, zu der du meistens lernst. Sie sind standardmäßig eingeschaltet und lassen sich mit einem Klick oder in deinem Profil ausschalten – unabhängig vom Newsletter."
-        - Jede E-Mail enthält einen Link, mit dem du dich mit einem Klick abmeldest; ausschalten kannst du die E-Mails auch in deinem Profil. Die Abmeldung ändert sonst nichts an deinem Konto.
-        - "Wir speichern, wann dir eine E-Mail geschickt wurde, wann du zum ersten Mal einem ihrer Links zurück in die App gefolgt bist und wie oft, und wann du dich abgemeldet hast. Lässt sich eine E-Mail nicht zustellen, bewahren wir die Fehlermeldung des Mailservers auf. Ob du eine E-Mail öffnest, erfassen wir nicht: Unsere E-Mails enthalten keine Zählpixel, ihre Bilder sind direkt angehängt."
-        - Die E-Mails übergeben wir an Resend, einen Versanddienst. Resend erhält deine Adresse und die Nachricht ausschließlich, um sie zuzustellen.
+        - "Service-E-Mails: eine Willkommens-E-Mail, nachdem du dein Konto angelegt hast, und Lernerinnerungen, höchstens eine pro Tag, zu der Uhrzeit, die du gewählt hast, oder zu der, zu der du meistens lernst. Sie sind standardmäßig eingeschaltet und lassen sich in deinem Profil ausschalten."
+        - "Newsletter: hin und wieder eine kurze Nachricht über Neues in der App. Manche Ausgaben gehen nur an Personen auf einer bestimmten Stufe oder mit einem bestimmten Ziel. Er ist standardmäßig eingeschaltet, und du kannst ihn jederzeit in deinem Profil ausschalten. Er enthält keine Werbung und nichts von Dritten."
+        - "Der Link zum Abbestellen in jeder E-Mail bestellt alle unsere E-Mails auf einmal ab. Sonst ändert das Abbestellen nichts an deinem Konto."
+        - "Ein Link in einer E-Mail, der die App öffnet, meldet dich auf diesem Gerät an: einmal und innerhalb von 30 Tagen. Leite solche E-Mails nicht weiter."
+        - "Wir halten fest, wann dir jede E-Mail geschickt wurde, wann du zum ersten Mal einem ihrer Links gefolgt bist und wie oft, und wann du abbestellt hast. Lässt sich eine E-Mail nicht zustellen, wird die Fehlermeldung des Mailservers aufbewahrt. Ob du eine E-Mail öffnest, wird nicht erfasst: Die E-Mails enthalten keine Zählpixel."
     donation:
-      heading: Spendenbutton
-      body: Die Seite „Unterstützen“ enthält einen einfachen Link zu Buy Me a Coffee, einem externen Dienst. Von dort wird nichts geladen, solange du dem Link nicht folgst, es werden keine Kontodaten übermittelt, und eine Spende ist nie Voraussetzung für irgendetwas.
+      heading: "Spendenbutton"
+      body: "Unter „Seite unterstützen“ findest du einen einfachen Link zu Buy Me a Coffee, einem externen Dienst. Von dort wird nichts geladen, solange du dem Link nicht folgst, es werden keine Kontodaten übermittelt, und eine Spende ist nie Voraussetzung für irgendetwas."
     where:
-      heading: Wo die Daten liegen
-      body: Die Anwendung und ihre Datenbank laufen bei Render in Singapur. Der Datenverkehr läuft über Cloudflare, Audiodateien werden aus Cloudflare R2 ausgeliefert, und Newsletter verschickt Resend, ein US-Unternehmen, von seinen Servern in Japan aus. Diese Anbieter verarbeiten Daten nur, um den Dienst zu hosten und seine E-Mails zuzustellen. Nutzt du die Sicherung in Google Drive, liegt diese Kopie in deinem eigenen Google-Konto.
+      heading: "Empfänger und Ort der Verarbeitung"
+      items:
+        - "Render (USA): betreibt die Anwendung und ihre Datenbank in seiner Region Singapur; nach seinen Bedingungen können Daten auch in den USA verarbeitet werden."
+        - "Cloudflare (USA): leitet den gesamten Datenverkehr zur Website über sein weltweites Netz und liefert Audiodateien, Schriften und Offline-Pakete aus."
+        - "Google (USA): die Anmeldung und, wenn du sie einschaltest, die Sicherung in Google Drive."
+        - "Resend (USA): stellt unsere E-Mails zu; erhält dafür deine Adresse und die E-Mail und bewahrt beides 30 Tage lang auf."
+        - "Anthropic (USA): liest den Text in den Fotos, die du scannst. Anthropic löscht sie innerhalb von 30 Tagen, sofern seine Systeme keinen Verstoß gegen seine Nutzungsrichtlinien erkennen, und trainiert seine Modelle nicht damit."
+        - "LRCLIB: Wenn du nach Liedtexten suchst, gehen die Suchbegriffe an diese Liedtext-Datenbank, ohne Kontodaten."
+        - "Render, Cloudflare, Resend und Anthropic sind Auftragsverarbeiter: Sie handeln nach unseren Weisungen, nur für die hier genannten Zwecke und auf Grundlage von Auftragsverarbeitungsbedingungen, die die Standardvertragsklauseln der Europäischen Union enthalten. Deine Daten werden daher in Singapur und in den USA verarbeitet und können auf dem Weg dorthin weitere Länder durchlaufen. Der Betreiber arbeitet von Taiwan aus."
+        - "Der Betreiber kann bei der Wartung des Dienstes Kontodaten einsehen: deine Adresse, deine Aktivität, deinen Lernverlauf und die aus deinen Scans gelesenen Texte. Sonst hat niemand Zugriff."
     retention:
-      heading: Speicherdauer und Löschung
-      body: "Deine Daten bleiben gespeichert, solange dein Konto besteht. Du kannst dein Konto mit allen Inhalten jederzeit selbst löschen, unter Profil → Sicherungen → Konto löschen, oder an die unten genannte Adresse schreiben, dann wird es für dich gelöscht; Server-Protokolle werden nach einiger Zeit von selbst gelöscht. Wird ein Konto gelöscht, bleibt das oben beschriebene Protokoll seiner E-Mails für die Statistik erhalten, verliert aber alles, was zu dir zurückführt: Die Adresse und die Verbindung zum Konto werden entfernt, bei einer nicht zugestellten E-Mail bleibt nur die Art des Fehlers ohne die Meldung des Mailservers, und bei einem Erinnerungsplan bleiben Wochentage und Uhrzeit, aber nicht die Zeitzone. Übrig bleiben das Datum, um welche E-Mail es ging und wie viele Karten sie vorschlug, was mit ihr geschah (gesendet, nicht zugestellt, Link geöffnet, abgemeldet und Ähnliches) und welche Seite ein geöffneter Link aufrief. Die Löschung deines Kontos hier betrifft keine Sicherungsdatei, die du in deinem eigenen Google Drive angelegt hast – diese Datei löschst du selbst."
+      heading: "Speicherdauer"
+      items:
+        - "Konto- und Lerndaten: bis du das Konto löschst."
+        - "Aktivität Seite für Seite: 30 Tage. Einstufungstest eines Gastes: ein Tag. Netzwerk-Fingerabdruck eines Scans: etwa 24 Stunden. Zähler, die Anfragen pro IP-Adresse begrenzen: bis zu 14 Tage."
+        - "Das Protokoll der E-Mails: ohne zeitliche Begrenzung, für die Statistik. Wird ein Konto gelöscht, verliert das Protokoll die Adresse, die Verbindung zum Konto, die Meldung des Mailservers und die Zeitzone."
+        - "Server-Protokolle bei unserem Hoster: bis zu 30 Tage. Datenbank-Sicherungen: bis zu 7 Tage; so lange können gelöschte Daten noch in einer Sicherung stehen."
+        - "Eine Sicherungsdatei in deinem eigenen Google Drive löschst du selbst."
     choices:
-      heading: Deine Möglichkeiten
+      heading: "Deine Rechte und wie du sie nutzt"
       items:
-        - Das Wörterbuch, die Grammatik, die Nachschlageteile und alles über Taiwan kannst du ganz ohne Konto lesen.
-        - Den Zugriff der App auf dein Google-Konto kannst du jederzeit auf der Seite mit den Berechtigungen deines Google-Kontos widerrufen.
-        - Du kannst eine Kopie deiner Daten, ihre Berichtigung oder ihre vollständige Löschung verlangen.
+        - "Ohne Konto nutzen: Das Wörterbuch, die Grammatik, die Nachschlageteile, der Kurs, die Stufenlektüre, die TOCFL-Prüfungen und der Einstufungstest sind frei zugänglich. Ob du uns Daten gibst, entscheidest du; ohne Konto kann dein Fortschritt aber nicht gespeichert werden."
+        - "Kopie erhalten: Unter Profil → Sicherungen bekommst du eine Datei mit deinem Profil, deinen Einstellungen, deinem Stimmprofil, deinem Lernverlauf, deinen Stapeln, Texten und Plänen. Scan-Texte, Antworten aus Kurs und Prüfungen, das Aktivitätsprotokoll und das Protokoll der E-Mails sind nicht darin: Frag per E-Mail danach."
+        - "Berichtigen: deinen Namen und deine Einstellungen im Profil, alles andere auf Anfrage."
+        - "Löschen: Profil → Sicherungen → Konto löschen entfernt das Konto mit allem, was darin ist, sofort. Du kannst uns auch schreiben, dann wird es für dich erledigt."
+        - "E-Mails abbestellen: im Profil oder über den Link zum Abbestellen."
+        - "Alles andere, etwa die Auskunft, welche Daten wir über dich haben, einen Widerspruch gegen eine Verarbeitung oder ihre Einschränkung: Schreib an die unten genannte Adresse. Wir antworten innerhalb von 10 Arbeitstagen."
+    security:
+      heading: "Sicherheit"
+      body: "Verbindungen zur Website sind verschlüsselt, Google-Tokens werden verschlüsselt gespeichert, und nur der Betreiber hat Zugang zu den Servern. Sollten deine Daten jemals in falsche Hände geraten, informieren wir dich unverzüglich per E-Mail."
     children:
-      heading: Kinder
-      body: Die App richtet sich nicht an Kinder unter 13 Jahren; wissentlich werden für sie keine Konten angelegt.
+      heading: "Kinder"
+      body: "TaiwanCards richtet sich nicht an Kinder unter 13 Jahren, und für sie werden wissentlich keine Konten angelegt. Wenn du unter 18 bist, nutze die App mit Einwilligung deiner Eltern oder einer anderen erziehungsberechtigten Person. Eltern und andere Erziehungsberechtigte können uns schreiben, um die Daten eines Kindes einzusehen oder löschen zu lassen."
+    regional:
+      heading: "Hinweise nach der DSGVO"
+      items:
+        - "Rechtsgrundlagen (Art. 6 Abs. 1 DSGVO): Konto, Lerndaten, Aussprachprüfung, Foto-Scan und Service-E-Mails sind für den Dienst erforderlich, den du angefordert hast (lit. b). Die Sicherung in Google Drive beruht auf deiner Einwilligung (lit. a), die du jederzeit widerrufen kannst, etwa auf der Berechtigungsseite deines Google-Kontos. Server-Protokolle, Aktivitätsprotokoll, Besuchszählung, das Protokoll der E-Mails, die Wörterbucharbeit mit Scan-Texten und der Newsletter über den Dienst beruhen auf unserem berechtigten Interesse an einem Dienst, der funktioniert, sicher bleibt und besser wird (lit. f)."
+        - "Widerspruchsrecht (Art. 21 DSGVO): Du kannst Verarbeitungen, die auf unserem berechtigten Interesse beruhen, jederzeit widersprechen. Schreib dazu an die unten genannte Adresse; dem Newsletter widersprichst du einfach über den Link zum Abbestellen oder in deinem Profil."
+        - "Deine weiteren Rechte (Art. 15–20 DSGVO): Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung und Datenübertragbarkeit; wie du sie ausübst, steht unter „Deine Rechte und wie du sie nutzt“. Außerdem kannst du dich bei einer Datenschutz-Aufsichtsbehörde beschweren, insbesondere in dem EU-Staat, in dem du lebst."
+        - "Übermittlung in Drittländer: Deine Daten werden in Singapur und in den USA verarbeitet, der Betreiber arbeitet von Taiwan aus (siehe „Empfänger und Ort der Verarbeitung“). Für Singapur und Taiwan gibt es keinen Angemessenheitsbeschluss der Europäischen Kommission; die Übermittlungen an unsere Auftragsverarbeiter stützen sich auf die EU-Standardvertragsklauseln in deren Auftragsverarbeitungsbedingungen. Eine Kopie der Klauseln kannst du bei uns anfordern."
+        - "Cookies und lokale Speicherung: Was unter „Cookies und Speicher im Browser“ aufgeführt ist, ist technisch notwendig, um den Dienst bereitzustellen, den du angefordert hast (§ 25 Abs. 2 Nr. 2 TDDDG). Deshalb zeigen wir kein Einwilligungsbanner."
+        - "Du bist weder gesetzlich noch vertraglich verpflichtet, uns Daten zu geben; ohne Konto kann lediglich dein Fortschritt nicht gespeichert werden. Automatisierte Entscheidungen im Sinne von Art. 22 DSGVO gibt es nicht."
     changes:
-      heading: Änderungen
-      body: Ändert sich diese Datenschutzerklärung, ändert sich auch das oben genannte Datum.
+      heading: "Änderungen"
+      body: "Ändert sich diese Datenschutzerklärung, ändert sich auch das oben genannte Datum. Eine wesentliche Änderung kündigen wir vor ihrem Inkrafttreten in der App oder per E-Mail an."
     contact:
-      heading: Kontakt
-      body: "Fragen, Auskunftsanfragen und Löschanträge:"
+      heading: "Kontakt"
+      body: "Fragen, Anfragen zu deinen Daten und Löschanträge:"
     related:
-      heading: Weitere Dokumente
+      heading: "Weitere Dokumente"
   terms:
-    title: Nutzungsbedingungen
-    effective: "Gültig ab: 1. März 2025"
+    title: "Nutzungsbedingungen"
+    effective: "Gültig ab: 8. Dezember 2026"
     service:
-      heading: Der Dienst
-      body: TaiwanCards ist eine Webanwendung zum Lernen von taiwanischem Mandarin, betrieben von einem unabhängigen Entwickler. Die Nutzung ist kostenlos und werbefrei, der Dienst wird so angeboten, wie er ist. Funktionen können sich ändern oder wegfallen.
+      heading: "Der Dienst"
+      body: "TaiwanCards ist eine Lernhilfe für taiwanisches Mandarin, betrieben von einer einzelnen Person: Den Patin 丁丹旭, Taipeh, Taiwan (im Folgenden „der Betreiber“). Der Dienst ist kostenlos, zeigt keine Werbung und verkauft nichts. Das meiste funktioniert ohne Konto. Er ist eine Lernhilfe, keine maßgebliche Instanz für die Sprache: Die Daten können Fehler enthalten, Funktionen können sich mit der Weiterentwicklung der App ändern, und ein unterbrechungsfreier Betrieb wird nicht zugesagt."
     account:
-      heading: Dein Konto
+      heading: "Dein Konto"
       items:
-        - Mach korrekte Angaben zu deinem Konto und gib deine Zugangsdaten nicht weiter.
-        - Ein Konto pro Person. Für alles, was unter deinem Konto geschieht, bist du verantwortlich.
-        - Du kannst dein Konto jederzeit löschen lassen – schreib dazu an die unten genannte Adresse.
+        - "Ein Konto entsteht, wenn du dich mit Google anmeldest. Ein Konto pro Person."
+        - "Ein Link in einer unserer E-Mails kann dich anmelden; leite solche E-Mails deshalb nicht weiter, und lass niemand anderen dein Konto nutzen."
+        - "Du musst mindestens 13 Jahre alt sein. Wenn du unter 18 bist, brauchst du die Einwilligung deiner Eltern oder einer anderen erziehungsberechtigten Person."
+        - "Du kannst dein Konto jederzeit löschen: Profil → Sicherungen → Konto löschen."
     use:
-      heading: Zulässige Nutzung
+      heading: "Zulässige Nutzung"
       items:
-        - Versuche nicht, auf Daten, Systeme oder fremde Konten zuzugreifen, auf die du kein Recht hast.
-        - Lies die Website nicht massenhaft automatisiert aus und erzeuge keine automatisierte Last, die über gewöhnliches Lernen hinausgeht.
-        - Lade keine rechtswidrigen oder schädlichen Inhalte hoch.
-        - Beachte die Lizenzen der Wörterbücher, Korpora und Schriftarten, die auf der Seite „Lizenzen“ aufgeführt sind.
+        - "Versuche nicht, auf Daten, Systeme oder fremde Konten zuzugreifen, auf die du kein Recht hast."
+        - "Lies die Website nicht massenhaft automatisiert aus und erzeuge keine automatisierte Last, die über gewöhnliches Lernen hinausgeht."
+        - "Lade keine rechtswidrigen oder schädlichen Inhalte hoch und keine Dokumente mit personenbezogenen Daten anderer Menschen."
     yours:
-      heading: Was du erstellst
-      body: Stapel, Notizen und Fortschritt, die du anlegst, gehören weiterhin dir. Du räumst nur die Rechte ein, die nötig sind, um sie zu speichern und dir wieder anzuzeigen. Deinen Fortschritt kannst du jederzeit exportieren, auch in dein eigenes Google Drive.
+      heading: "Was du erstellst"
+      body: "Stapel, Texte und Fortschritt, die du anlegst, gehören weiterhin dir. Du erlaubst uns, sie zu speichern und zu verarbeiten, um den Dienst für dich zu betreiben. Drei Dinge gehen darüber hinaus. Einen Stapel, den du per Link teilst, kann jeder sehen, der den Link hat. Den Text, der aus einem gescannten Foto gelesen wird, nutzt der Betreiber außerdem, um Wörter zu finden, die dem Wörterbuch fehlen. Und das Foto selbst liest ein externer Anbieter, wie es die Datenschutzerklärung beschreibt. Lade nur hoch, was du verwenden darfst. Willst du einen geteilten Stapel melden, der gegen das Gesetz oder gegen diese Bedingungen verstößt, schreib an die unten genannte Adresse."
     ours:
-      heading: Was wir verwenden
-      body: Der Code der Anwendung und die eigenen Texte gehören ihrem Autor. Wörterbücher, Korpora, Audioaufnahmen und Schriftarten stammen von Dritten und werden nach deren eigenen Lizenzen verwendet, die jeweils auf der Seite „Lizenzen“ genannt sind. Diese Bedingungen räumen dir an solchem Material Dritter keine Rechte ein, die über diese Lizenzen hinausgehen.
-    availability:
-      heading: Verfügbarkeit
-      body: Der Dienst wird so bereitgestellt, wie er ist und soweit er verfügbar ist – ohne Gewähr für einen unterbrechungsfreien Betrieb und ohne Gewähr dafür, dass die sprachlichen Daten fehlerfrei sind. Er ist eine Lernhilfe, keine maßgebliche Instanz für die Sprache.
+      heading: "Was wir verwenden"
+      body: "Der Code der Anwendung ist unter der Lizenz Apache 2.0 offen. Wörterbücher, Korpora, Audioaufnahmen und Schriftarten stammen von Dritten und werden nach deren eigenen Lizenzen verwendet, die jeweils auf der Seite „Lizenzen und Danksagungen“ genannt sind. Liedtexte, die du über die Liedtextsuche findest, gehören ihren Urhebern."
     suspension:
-      heading: Sperrung
-      body: Konten, die gegen diese Bedingungen verstoßen oder den Dienst gefährden, können gesperrt oder gelöscht werden.
+      heading: "Sperrung"
+      body: "Ein Konto, das gegen diese Bedingungen verstößt oder den Dienst gefährdet, kann gesperrt oder entfernt werden. Wenn möglich, erfährst du den Grund."
     liability:
-      heading: Haftung
-      body: Soweit gesetzlich zulässig, haftet der Entwickler nicht für mittelbare Schäden, Neben- oder Folgeschäden, die aus der Nutzung des Dienstes entstehen.
+      heading: "Haftung"
+      body: "Der Dienst ist kostenlos; eine Garantie für ihn übernimmt der Betreiber nicht. Für Vorsatz und grobe Fahrlässigkeit sowie für Schäden aus der Verletzung des Lebens, des Körpers oder der Gesundheit haftet der Betreiber unbeschränkt. Bei einfacher Fahrlässigkeit haftet er nur, wenn er eine wesentliche Pflicht verletzt, also eine Pflicht, deren Erfüllung die Nutzung des Dienstes überhaupt erst ermöglicht und auf deren Einhaltung du regelmäßig vertrauen darfst; die Haftung ist dann auf den vorhersehbaren, typischerweise eintretenden Schaden begrenzt. Zwingende Rechte, die dir das Verbraucherrecht deines Landes gibt, bleiben unberührt."
+    law:
+      heading: "Anwendbares Recht und Gerichtsstand"
+      body: "Für diese Bedingungen gilt das Recht von Taiwan (Republik China). Nutzt du den Dienst als Verbraucher, behältst du trotzdem den Schutz der zwingenden Vorschriften des Landes, in dem du deinen gewöhnlichen Aufenthalt hast. Streitigkeiten können vor das Gericht in Taiwan gebracht werden, das für den Wohnort des Betreibers zuständig ist; als Verbraucher kannst du auch in dem Land klagen, in dem du lebst. Einen ausschließlichen Gerichtsstand gibt es nicht."
     changes:
-      heading: Änderungen
-      body: Diese Bedingungen können aktualisiert werden. Dann ändert sich auch das oben genannte Datum; wenn du den Dienst nach diesem Datum weiter nutzt, akzeptierst du die geänderten Bedingungen.
+      heading: "Änderungen"
+      body: "Diese Bedingungen können aktualisiert werden. Eine wesentliche Änderung kündigen wir mindestens 30 Tage vor ihrem Inkrafttreten in der App oder per E-Mail an. Dein Schweigen gilt nicht als Zustimmung. Bist du mit einer Änderung nicht einverstanden, kannst du dein Konto löschen."
     contact:
-      heading: Kontakt
-      body: "Fragen zu diesen Bedingungen:"
+      heading: "Impressum und Kontakt"
+      body: "Angaben gemäß § 5 DDG und § 18 Abs. 1 MStV. Anbieter dieses Dienstes ist die unten genannte Privatperson. E-Mail, auch für Fragen zu diesen Bedingungen:"
     related:
-      heading: Weitere Dokumente
+      heading: "Weitere Dokumente"
   glossary_labels:
     fsrs: FSRS-6
     tocfl: TOCFL
@@ -129,7 +159,7 @@ de:
     tbcl: "Die Taiwan Benchmarks for the Chinese Language: Taiwans staatlicher Standard mit sieben Stufen für den Unterricht von Mandarin als Fremdsprache."
     zhuyin: Taiwans Lautschrift, ㄅㄆㄇㄈ. Kinder lernen sie statt Pinyin, und mit ihr wird getippt.
     pinyin: Mandarin-Silben in lateinischen Buchstaben. In China die maßgebliche Umschrift, in Taiwan nur ein zusätzliches Hilfsmittel.
-    putonghua: Die Standardform des Mandarin in China.
+    putonghua: Die Norm des Mandarin, die in der Volksrepublik China gilt.
     hokkien: Taiwanisches Hokkien (Taigi) ist eine südliche Min-Sprache, die ein großer Teil der Bevölkerung Taiwans spricht. Es ist eine eigene Sprache, kein Dialekt des Mandarin.
     hanzi: Die vollständigen Zeichenformen, die in Taiwan, Hongkong und Macau weiter verwendet werden – im Unterschied zu den Kurzzeichen in China.
   locales:
@@ -273,7 +303,6 @@ de:
       desk: Heute
       desks: Stapel
       course: Kurs
-      path: Start
       reader: Lesen
       graded: Stufenlektüre
       placement: Einstufung
@@ -291,6 +320,7 @@ de:
       liangci: 量詞
       tbcl: TBCL
       tocfl: TOCFL
+      tocfl-exam: Über TOCFL
       practice-zhuyin: Phonetik
       syllables: Silben
       tones: Töne
@@ -326,18 +356,24 @@ de:
     dictation: Diktat
     group_taiwan: Taiwan
     group_sounds: Laute
+    group_characters: Schrift
+    group_tocfl: TOCFL
+    section_tab:
+      theory: Theorie
+      by_ear: Nach Gehör
+      practice: Üben
+      lessons: Lektionen
+      trainer: Trainer
     progress: Fortschritt
     settings: Einstellungen
     language: Sprache
     interface_language: "Die Sprache der Oberfläche und aller Inhalte darin. Umgestellt werden nicht nur Buttons und Menüs: Wortbedeutungen, Anmerkungen, Grammatikerklärungen und Analysen sind in jeder Sprache eigens geschrieben und wechseln mit."
-    hanzi_font_toggle: Schrift der Zeichen
-    hanzi_font_hint: "Schrift der Zeichen. An: Kaishu, die kalligrafische Regelschrift, die die Striche so zeigt, wie eine Hand sie schreibt. Aus: eine schlichte serifenlose Schrift. Standardmäßig an."
     readings_toggle: Zhuyin und Pinyin
     audio_rate_toggle: Wiedergabetempo
     audio_rate_hint: "Wiedergabetempo in drei Stufen: normal, ¾ und ½. Beim Verlangsamen wird der Klang gedehnt, ohne dass sich die Tonhöhe ändert – die Töne bleiben also, wo sie sind. Das Tempo gilt für jeden Abspielbutton, bis du es änderst."
     detail_toggle: Wie viel eine Wörterbuchseite zeigt
     detail_hint: "Wie viel eine Wörterbuchseite zeigt. 詳 – alles, was wir haben: Seltenheitsgrad, Verteilung der Stilebenen, Merkhilfen, Thesaurus, Herkunftsgeschichten. 簡 – das Wichtigste zum Arbeiten: Lesungen, Bedeutungen, Wortart, Zählwort, Synonyme und Antonyme, Schreibübung, eine Handvoll Sätze. Bis du TOCFL Novice hinter dir hast, steht es auf 簡, danach auf 詳; ab dann bleibt es, wo du es einstellst."
-    script_setup_hint: "Wie die Sprache angezeigt wird: Schrift, Pinyin, Wiedergabetempo, das Wort aus China, wie viel eine Wörterbuchseite zeigt – und die Sprache, in der du die Website liest."
+    script_setup_hint: "Wie die Sprache angezeigt wird: Zhuyin und Pinyin, wie viel eine Wörterbuchseite zeigt – und die Sprache, in der du die Website liest."
     readings_hint: "Lesungen über den Zeichen, in drei Stufen: nur Zhuyin, Zhuyin mit Pinyin und gar nichts. Pinyin gibt es nie ohne Zhuyin – in Taiwan liest man mit Zhuyin. Standardmäßig nur Zhuyin; was du wählst, gilt auf jeder Seite, bis du es änderst."
     locale_switch: DE
     textbook: Lehrbuchlektionen
@@ -352,7 +388,6 @@ de:
     placement: Einstufungstest
     numbers: Zahlen
     triage: Schnell sichten
-    roadmap: Wo anfangen
     plan: Prüfungsplan
     hanzi: Wie ein Zeichen aufgebaut ist
     characters: Zeichen
@@ -385,28 +420,17 @@ de:
     group_learn: Mein Lernen
     group_learn_guest: Kurs und Tests
     group_dictionary: Wörterbuch
-    group_practice: Üben
     group_basics: Grundlagen
     pinyin: Pinyin
-    phonetics: Zhuyin und Pinyin
     syllables: Silbentabelle
     tones: Töne
     zhuyin_trainer: Zhuyin nach Gehör
     zhuyin: Zhuyin (Bopomofo)
     tones_sounds: Töne und Laute
     practice_progress: Mein Fortschritt bei den Lauten
-    group_language: Über die Sprache
     group_settings: Einstellungen
-    group_lede:
-      learn: Deine tägliche Lernliste, deine Stapel, „Texte lesen“, der Einstufungstest und der Prüfungsplan.
-      dictionary: Zeichen, Wörter, Korpussätze, Redewendungen, Zählwörter und die Stufenlisten.
-      language: Zhuyin und seine Laute, Töne, der Aufbau der Zeichen, Zahlen, Grammatik, taiwanische Lesungen.
-      practice: Laut- und Tonübungen, Aussprache, Handschrift, Tippen, Cangjie und Probeprüfungen.
-      taiwan: Wortschatz für den Alltag, was die Leute wirklich sagen, die MRT in Taipeh und der Kalender.
-      settings: Dein Profil, Statistiken, Anzeigeoptionen und die Hilfeseiten.
     item_lede:
-      course: "Eine Geschichte von „Hallo“ bis A2 – Dialoge, echte Umgangssprache, Wörter, Grammatik, Übungen."
-      path: "Dein Fahrplan: was du der Reihe nach durcharbeitest und bei welchem Schritt du gerade bist."
+      course: "Eine Geschichte von „Hallo“ bis B1 – Dialoge, echte Umgangssprache, Wörter, Grammatik, Übungen."
       desk: Die Tagesübersicht – wie viel fällig ist, wie viel neu ist, und ein Button, der dich an die richtige Stelle bringt.
       desks: Eigene Stapel aus einem Text, einer Datei, einem Lied oder einer Lektion – mit Gruppen und Links zum Teilen.
       reader: "Füge einen beliebigen Text ein: Er wird in Wörter zerlegt, und über allem, was du noch nicht kennst, steht Zhuyin."
@@ -426,6 +450,7 @@ de:
       liangci: "Zählwörter: zu welchen Wörtern sie passen, Beispiele aus dem echten Leben und ein Spiel, damit sie sitzen."
       tbcl: TBCL-Wortlisten in sieben Stufen – dein Fortschritt ist hervorgehoben.
       tocfl: TOCFL-Wortlisten nach Stufe – dein Fortschritt ist hervorgehoben.
+      tocfl-exam: Wie der TOCFL am Prüfungstag abläuft, wie er bewertet wird und was dir jede Stufe öffnet.
       practice-zhuyin: Woraus eine Silbe besteht – Anlaute, Auslaute, Töne und die typischen Verwechslungen.
       syllables: "Die vollständige Silbentabelle des Mandarin: welche Kombinationen es wirklich gibt."
       tones: Die vier Töne und der neutrale Ton, was Taiwan anders macht, die Regeln des Tonsandhi.
@@ -556,9 +581,33 @@ de:
       hint_patterns: "Muster:"
       show_sample: Muster zeigen
   course:
+    continue: Weiter
+    tasks_left:
+      one: "noch 1 Aufgabe"
+      other: "noch %{count} Aufgaben"
+    next_tab: "Weiter: %{tab} →"
+    lesson_done: "Lektion geschafft · %{score} von %{total}"
+    mistakes: "Noch einmal: deine Fehler"
+    next_lesson: Nächste Lektion
+    next_open: Lektion öffnen
+    previously: In der letzten Lektion
+    grammar_in_lesson: In dieser Lektion
+    grammar_full: "Ganze Grammatiklektion →"
+    drills: Übungen
+    checks:
+      title: Richtig oder falsch?
+      "true": Richtig
+      "false": Falsch
+    retelling:
+      title: Erzähl die Lektion nach
+      hint: Tippe auf eine Lücke, dann auf ein Wort aus der Liste.
+      bank: Wörter für die Lücken
+      gap: "Lücke %{number}"
+      retry: "✗ Nicht alles richtig: Die falschen Wörter sind zurück in der Liste"
+      late: Geschafft, aber nicht beim ersten Versuch
     why_grammar: Grammatik
     title: Kurs
-    lede: "Lektion für Lektion die Geschichte deiner ersten Monate in Taiwan, vom ersten Hallo bis TOCFL A2. Jede Lektion hat einen Dialog aus dem Alltag, eine Notiz dazu, wie man es wirklich sagt, die Wörter und die Grammatik dazu und Übungen, die sich selbst auswerten."
+    lede: "Lektion für Lektion die Geschichte deiner ersten drei Jahre in Taiwan, vom ersten Hallo bis TOCFL B1. Jede Lektion hat einen Dialog aus dem Alltag, eine Notiz dazu, wie man es wirklich sagt, die Wörter und die Grammatik dazu und Übungen, die sich selbst auswerten."
     empty: Der Kurs ist noch nicht geladen.
     resume: Weitermachen, wo du aufgehört hast
     lesson_number: Lektion %{number}
@@ -566,7 +615,7 @@ de:
     dialogue: Dialog
     passage: Text
     vocabulary: Wörter
-    characters: Neue Zeichen
+    characters: Schriftzeichen
     characters_hint: In dieser Lektion zum ersten Mal dabei – und wie jedes aufgebaut ist.
     in_word_html: in %{word}
     sound_family: "Gleicher Lautträger:"
@@ -578,6 +627,7 @@ de:
     deck_prefix: Kurs %{number}
     save_progress: Fortschritt speichern
     save_hint: Das Ergebnis wird gespeichert, sobald du die Aufgaben durchgearbeitet hast.
+    lesson_save_hint: Die Lektion zählt von selbst, sobald du alle Aufgaben beantwortet hast.
     you_will_say: Nach dieser Lektion kannst du sagen
     sign_in: Anmelden
     sign_in_hint_html: "%{link}, um dein Ergebnis zu speichern und aus den Wörtern der Lektion Karten zu machen."
@@ -615,6 +665,17 @@ de:
     exam_tasks: Test
     exam_disclaimer: "Das ist eine Kontrolle des Kursstoffs, keine TOCFL-Prüfung. Das echte Prüfungsformat übst du mit einer offiziellen Prüfung im"
     exam_disclaimer_link: "TOCFL-Prüfungssaal"
+    more: "Mehr dazu"
+    glosses: "Wörter im Text"
+    ticked: "angekreuzt"
+    blocks:
+      message: "Nachrichten"
+    sources:
+      news: "Nachrichten"
+      phone_alert: "Warnung aufs Handy"
+      weather: "Wetterbericht"
+      public_address: "Durchsage"
+      invigilator: "Im Prüfungsraum"
     registers:
       spoken: nur gesprochen
       written: nur geschrieben
@@ -655,13 +716,15 @@ de:
       fallback:
         name: "Xiaohua"
     tiers:
+      list_hint: "Wörter der offiziellen TOCFL-Liste dieser Stufe."
+      life_hint: "Nicht auf der Liste, aber nötig für das Leben in Taiwan."
       list: "Wörter der Stufe"
       life: "Für den Alltag in Taiwan"
       later: "Für später"
       later_hint: "Die musst du jetzt nicht lernen – sie kommen auf einer höheren Stufe wieder."
   exams:
     title: "TOCFL-Prüfungssaal"
-    lede: "Die offiziellen TOCFL-Probeprüfungen, vollständig und unverändert: dieselben Fragen, Aufnahmen, Bearbeitungszeiten und Punktetabellen, die das TOCFL-Komitee veröffentlicht. Übe in deinem Tempo oder leg eine Prüfung im Prüfungsmodus ab. Alles läuft auf deinem Gerät und wird mit dem offiziellen Lösungsschlüssel bewertet. In Taiwan wird der Test inzwischen auch computeradaptiv angeboten: Er wählt weniger Fragen passend zu deinen Antworten aus und lässt dich nicht zurückgehen."
+    lede: "Die offiziellen TOCFL-Probeprüfungen in voller Länge: dieselben Fragen, die Originalaufnahmen, dieselben Bearbeitungszeiten und Punktetabellen, die das TOCFL-Komitee veröffentlicht. Übe in deinem Tempo oder leg eine Prüfung im Prüfungsmodus ab. Alles läuft auf deinem Gerät und wird mit dem offiziellen Lösungsschlüssel bewertet. In Taiwan wird der Test inzwischen auch computeradaptiv angeboten: Er wählt weniger Fragen passend zu deinen Antworten aus und lässt dich nicht zurückgehen."
     credit: "Die Prüfungen sind offizielle TOCFL-Probeprüfungen © 國家華語測驗推動工作委員會 (Steering Committee for the Test of Proficiency – Huayu) und stehen hier kostenlos zum Lernen bereit."
     empty: "Noch ist keine Prüfung fertig. Sie werden nach und nach vorbereitet."
     band: "Band %{band}"
@@ -771,18 +834,11 @@ de:
     confirm: Bist du sicher?
     someone: Jemand
   desk:
-    next_step:
-      zhuyin: "Jetzt dran: die Zhuyin-Laute kennenlernen"
-      drill: "Jetzt dran: Laute erkennen üben"
-      typing: "Jetzt dran: auf Zhuyin tippen"
-      study: "Jetzt dran: die Karten von heute"
+    start_hint: "Jetzt dran: die Karten von heute"
     on_desk: Im Stapel
     due: Fällig
     unseen: Neu
     start: Lernen
-    start_count:
-      one: Lernen (1 Karte)
-      other: Lernen (%{count} Karten)
     road:
       to_next:
         one: Noch 1 Wort, dann ist %{level} geschafft
@@ -800,8 +856,8 @@ de:
         one: Noch %{count} Tag bis zur Prüfung
         other: Noch %{count} Tage bis zur Prüfung
       quota:
-        one: "Neuer Stoff: %{count} Karte pro Tag"
-        other: "Neuer Stoff: %{count} Karten pro Tag"
+        one: "Neuer Stoff: bis zu %{count} Wort pro Tag"
+        other: "Neuer Stoff: bis zu %{count} Wörter pro Tag"
       no_plan_title: Noch kein Prüfungstermin
       no_plan_body: Nenn uns Stufe und Termin, dann rechnen wir aus, wie viel Neues du pro Tag lernen musst, um rechtzeitig fertig zu sein.
       set_plan: Stufe und Termin festlegen
@@ -840,8 +896,6 @@ de:
       add_photo: Foto einer Seite
       add_triage: Markieren, was ich schon kann
     guided:
-      path_label: Dein Weg · %{done} von %{total} geschafft
-      path_all: Der ganze Weg
       lesson_label: Kurs · %{stage}
       lesson_title: Lektion %{number}. %{title}
       stage_progress: "Dieser Abschnitt: %{done} von %{total} Lektionen"
@@ -857,7 +911,7 @@ de:
       level_title: Deine Stufe
       graded: Stufenlektüre
       beyond_course_title: "Über dem Niveau des Kurses"
-      beyond_course_body: "Der Kurs reicht bis A2, dein Niveau liegt darüber. Darum beginnt dein Tag mit Stufenlektüre und Karten. Die Lektionen bleiben offen, wenn du die Dialoge und die Notizen zur echten Umgangssprache willst."
+      beyond_course_body: "Der Kurs reicht bis B1, dein Niveau liegt darüber. Darum beginnt dein Tag mit Stufenlektüre und Karten. Die Lektionen bleiben offen, wenn du die Dialoge und die Notizen zur echten Umgangssprache willst."
   discovery:
     title: Auch für dich
     kinds:
@@ -878,15 +932,9 @@ de:
       title: Sprich ein paar Wörter laut aus
       body: Eine Minute am Mikrofon zeigt dir, wie deine Töne ankommen.
   next_step:
-    zhuyin:
-      title: Die Zhuyin-Laute lernen
-      body: Fang mit den Lauten an, danach geht alles schneller.
-    drill:
-      title: Zhuyin nach Gehör üben
-      body: Festige die Zeichen nach Gehör, solange sie frisch sind.
-    typing:
-      title: Auf Zhuyin tippen
-      body: Beim Tippen auf Zhuyin gehen dir die Zeichen in Fleisch und Blut über.
+    starter:
+      title: "Erste Schritte: Laute und Zhuyin"
+      body: "Kurze Lektionen zu den Lauten und zu Zhuyin; die Wörter daraus werden deine ersten Karten."
     review:
       title: Fällige Karten wiederholen
       body: Diese Karten vergisst du sonst bald. Ein paar Minuten jetzt ersparen dir später das Neulernen.
@@ -1003,6 +1051,12 @@ de:
       zone: "In deiner Zeitzone: %{zone}."
       no_days: Kein Tag ausgewählt, also gibt es keine Erinnerungen.
     mail:
+      lesson:
+        lead:
+          one: "Du hast bei Lektion %{number} „%{title}“ aufgehört – noch 1 Aufgabe"
+          other: "Du hast bei Lektion %{number} „%{title}“ aufgehört – noch %{count} Aufgaben"
+        lead_bare: "Du hast bei Lektion %{number} „%{title}“ aufgehört"
+        button: Lektion fortsetzen
       why: Du bekommst diese E-Mail, weil in deinem TaiwanCards-Profil Erinnerungen eingeschaltet sind. Du kannst auch eigene Tage und eine Uhrzeit wählen – dann schreiben wir nur zu diesen Zeiten.
       "off": Alle E-Mails abbestellen
       schedule: Tage und Uhrzeit wählen
@@ -1436,7 +1490,8 @@ de:
     updated: Einstellungen gespeichert.
     desired_retention: Gewünschte Behaltensrate
     desired_retention_hint: "Erinnerungswahrscheinlichkeit, die FSRS zum Zeitpunkt der Wiederholung anstrebt. Höher = häufigere Wiederholungen. Standard: 0,9."
-    daily_new_limit: Neue Karten pro Tag
+    daily_new_limit: Neue Wörter pro Tag
+    daily_new_limit_hint: "Wie viele Wörter, Schriftzeichen oder Grammatikpunkte du pro Tag höchstens zum ersten Mal siehst – eine Obergrenze, kein Soll. Zu jedem kommen später von selbst weitere Karten dazu, etwa zur Lesung und zum Hören. 0 heißt: nichts Neues."
     session_size: Karten pro Runde
     session_size_hint: Wie viele Karten eine Runde umfasst. Wenn du sie geschafft hast, sagt dir die App Bescheid, und du kannst weitermachen.
     learn_ahead_minutes: Vorlernfenster (Minuten)
@@ -1647,10 +1702,10 @@ de:
     collocates: Häufige Nachbarn
   zhuci:
     title: Modalpartikeln 語氣詞
-    all: Alle
     back: Modalpartikeln
     not_found: Zu dieser Partikel haben wir keinen Artikel.
-    order_hint: "%{count} Partikeln, die häufigsten zuerst. Die Zahl gibt an, wie oft die Partikel in unseren taiwanischen Korpora am Ende eines Satzes steht."
+    order_hint: "%{count} Partikeln in vier Gruppen – Grundpartikeln, taiwanischer Alltag, Satzenden und feste Wendungen, Kombinationen –, danach die Schreibungen, die dir im Chat begegnen."
+    groups: Gruppen
     corpus_count: "%{count}-mal in den Korpora"
     from_grammar: Welche Stimmung sie trägt
     as_particle: Als Modalpartikel
@@ -1659,15 +1714,37 @@ de:
     as_grammar: Grammatik
     variants: Andere Schreibungen
     examples: In echten Sätzen
-    also_title: Was du anderswo findest
-    also_grammar_html: "Auch 嗎, 了 und 的 stehen am Satzende, sie sind aber Grammatik und keine Stimmung: 嗎 macht eine Frage, 了 zeigt eine Veränderung an, 的 bildet den Rahmen einer Hervorhebung. Sie haben eigene Lektionen im Grammatikbereich."
-    also_elsewhere: 唄 und 嘞 sind echte Partikeln, aber aus dem Pekinger Dialekt und dem Kantonesischen. Du liest sie in Untertiteln und hörst sie von Leuten aus China; in Taiwan sagt sie kaum jemand, deshalb gibt es hier keine Karten dafür. 咯 ist die Partikel, die man in Taiwan 囉 schreibt (sie hat eine eigene Karte), und 咩 kommt in lockerer taiwanischer Umgangssprache durchaus vor (真的咩？), wenn auch viel seltener als die Partikeln auf dieser Seite.
+    uses: "Verwendungen"
+    uses_count:
+      one: "%{count} Verwendung"
+      other: "%{count} Verwendungen"
+    pointer: Grammatik, keine Stimmung
+    in_chat: im Chat
+    more_pairs: Weitere Kombinationen
+    more_pairs_hint: "Jeder Teil behält seine eigene Bedeutung, deshalb brauchen sie keine eigene Karte: Der Link führt zu dem Gebrauch, zu dem sie gehören."
+    speech_making: Kombinationen für Reden und Debatten
+    speech_making_hint: Man hört sie, wenn jemand etwas erklärt oder durchsetzen will – in Debatten, Sitzungen und beim Familienstreit. Im alltäglichen Schreiben sind sie selten; erkenne sie, aber nimm sie dir nicht zum Vorbild.
+    chat_columns:
+      particle: Partikel
+      zhuyin: Zhuyin-Buchstabe
+      characters: Entlehntes Zeichen
+      latin: Lateinisch
+    write_yes: Darfst du schreiben
+    write_no: Erkennen, nicht schreiben
+    behave_title: Wie Partikeln sich verbinden und verhalten
+    sections:
+      stacking: Wie Partikeln sich stapeln
+      lengthening: "Gedehnte Partikeln: ～ und …"
+      doubling: Verdopplung
+      sentence_initial: Am Satzanfang
+      question_tags: Frageanhängsel
+      not_particles: Keine Partikeln, aber am Satzende
     families:
-      core: Alltagsgrundstock
-      mood: Stimmung und Wärme
-      taiwan: Typisch Taiwan
-      limiting: "„Das war’s“"
+      core: Grundpartikeln
+      taiwan: Taiwanischer Alltag
+      tails: Satzenden und feste Wendungen
       cluster: Kombinationen
+      chat: Chat-Schreibungen
   liangci:
     title: Zählwörter 量詞
     subtitle: "Die Zählwörter des taiwanischen Mandarin: was jedes zählt, zu welchen Nomen es passt und wie es in echten Sätzen aussieht."
@@ -1733,7 +1810,6 @@ de:
     export_full: Alle meine Daten herunterladen
     mobile_tabs: Untere Leiste auf dem Handy
     google_backup_hint: Verbinde dein Google-Konto, dann meldest du dich mit einem Tippen an. Die Sicherung in Google Drive ist ein eigener Schritt, den du später im Tab „Sicherungen“ machen kannst.
-    font_recommendation: "Schriftart und Pinyin stellst du jetzt in der oberen Leiste ein: Der Button 臺 wechselt zwischen der Pinselschrift Kaishu und einer schlichten serifenlosen Schrift, der Button ㄅa blendet das Pinyin ein oder aus. Beides merkt sich dieser Browser. Voreingestellt ist Kaishu, und dabei solltest du bleiben: Diese Schrift zeigt ein Zeichen so, wie man es von Hand schreibt – und genau so lernt man es in Taiwan in der Schule."
     security: Zugang
     save_failed: Nicht gespeichert
     saved: Gespeichert
@@ -1791,6 +1867,7 @@ de:
     email_locked: Die E-Mail-Adresse lässt sich nicht ändern.
     continue_google: Mit Google anmelden
     google_only_note: Dein Konto entsteht bei der ersten Anmeldung. Es gibt keine eigene Registrierung und kein Passwort.
+    terms_note_html: Mit der Anmeldung akzeptierst du die %{terms}. Was gespeichert wird und warum, erklärt die %{privacy}.
     google: Google-Konto
     link_google: Google verbinden
     google_connected: Verbunden als %{email}.
@@ -2130,7 +2207,7 @@ de:
       reference: Peking
       aria: "%{tone}: Tonverlauf"
       taipei_note: "So klingen die Töne in Taiwan – diese Aussprache lernst du."
-      reference_note: Die Norm in China, zum Vergleich. Die Ziffern sind die übliche Lehrbuchnotation.
+      reference_note: Die Putonghua-Norm, zum Vergleich. Die Ziffern sind die übliche Lehrbuchnotation.
       beijing: Peking
       beijing_note: "Der Pekinger Standard, nur zum Vergleich."
       scale: "Fünf Tonhöhenstufen, von tief nach hoch. Lies jede Linie von links nach rechts: wo die Stimme beginnt und wohin sie läuft. Beim echten Sprechen weicht sie ein wenig davon ab."
@@ -2283,13 +2360,11 @@ de:
     output_placeholder: Cangjie-Codes hier tippen …
     code: Code
     hint: Tipp Buchstaben, um einen Code zu bilden, dann die Leertaste (oder eine Zahl), um ein Zeichen zu wählen. Die Rücktaste ändert den Code, Esc löscht ihn.
-    open_lessons: Das Cangjie-Lehrbuch, Taste für Taste
   cangjie_lessons:
     title: Cangjie
     map: Die Belegung
     map_lede: "Vierundzwanzig Buchstaben in vier Familien: Natur, Striche, Körper, Formen. Drück eine Taste, um ihre Lektion zu öffnen."
     empty: Das Cangjie-Lehrbuch ist noch nicht erzeugt.
-    open_trainer: Tastaturtrainer öffnen
     trainer_cta: Auf der Cangjie-Tastatur üben
     bank: Zeichen dieser Lektion
     index_title: Alle Zeichen auf dieser Taste
@@ -2406,6 +2481,7 @@ de:
     record: Aufnehmen
     alpha: "Alpha: Die Aussprachebewertung wird gerade aktiv entwickelt – die Punkte können manchmal seltsam ausfallen."
     record_hint: Die Aufnahme startest du, sie stoppt von selbst.
+    keeping: "Das ist ein Testkonto: Deine Aufnahmen werden aufbewahrt, damit der Betreiber sie anhören und die Bewertung überprüfen kann. Sie werden entfernt, wenn du deinen Fortschritt zurücksetzt oder das Konto löschst."
     listening: Ich höre zu …
     stop: Stopp
     recording: Aufnahme läuft – sprich. Sie stoppt von selbst.
@@ -2856,7 +2932,7 @@ de:
     create: Plan erstellen
     edit: Plan ändern
     by_date: bis %{date}
-    per_day_html: Etwa <strong>%{count} neue Einträge pro Tag</strong> – rund <strong>%{minutes} Min. am Tag</strong> einschließlich Wiederholungen.
+    per_day_html: Bis zu <strong>%{count} neue Einträge pro Tag</strong>.
     today_title: Stapel für heute
     today_counts: "%{due} zur Wiederholung fällig · %{fresh} neu"
     today_button: Heutigen Stapel lernen
@@ -2953,7 +3029,16 @@ de:
       attempts: "Versuche: %{count}"
       mic_denied: Kein Zugriff aufs Mikrofon. Erlaube ihn im Browser, um diese Übung zu machen.
       offline: Die Aussprachebewertung ist gerade nicht verfügbar – mach einfach weiter.
-      hint: Versuch es so oft, wie du willst; es zählt der Durchschnitt. Die Bewertung ist eine grobe Orientierung, kein Urteil – das akustische Modell ist bewusst nachsichtig. Mach weiter, wenn du zufrieden bist.
+      retry: Noch nicht ganz. Versuch es noch einmal.
+      fallback: Lieber den Ton auswählen
+      hint: Ein Fehlversuch zählt nicht gegen dich. Nach zwei Fehlversuchen wählst du den Ton stattdessen aus. Die Bewertung ist eine grobe Orientierung, kein Urteil.
+    level_up:
+      body_html: "Diese Wörter fallen dir leicht – wir stufen dich auf %{level} hoch: Deine nächsten neuen Wörter kommen aus dieser Stufe. Ändern kannst du das in %{profile}. Um die Wörter zu markieren, die du schon kennst, kannst du %{placement}."
+      profile: deinem Profil
+      placement: den Einstufungstest machen
+    skip_hint:
+      body_html: Diese Wörter fallen dir leicht. Du kannst %{skip} oder %{placement}.
+      skip: die ersten Schritte überspringen
     writing:
       hint: Zeigen
       skip: Überspringen
@@ -2962,10 +3047,11 @@ de:
       skipped: Übersprungen – es kommt später wieder
       hint_help: Lässt du dir die Vorlage zeigen, zählt das als „Mit Fehler“; Überspringen zählt als „Nicht gewusst“, und die Karte kommt in dieser Runde später wieder. Schreibst du es richtig, zählt es als „Gewusst“.
     quota_title: Tagespensum %{multiple}-fach erfüllt
-    quota_body: Heute %{count} neue Karten – dein Ziel waren %{quota}.
+    quota_body: Heute %{count} neue Wörter – dein Ziel waren %{quota}.
     quota_warning: Verteiltes Lernen wirkt besser in kurzen täglichen Einheiten als in einem langen Durchgang. Mach ruhig weiter, wenn du willst – nichts hält dich auf.
     continue: Mit den nächsten %{count} weitermachen
     continue_anyway: Trotzdem weitermachen
+    next_sitting: Nächste Runde
     next_heading: Wie es weitergeht
     play: Abspielen
     grade_help:
@@ -3180,6 +3266,25 @@ de:
       sources_lede: Die Seite, auf der ein neues Konto auf „Anmelden“ geklickt hat, und wie viele davon jemals eine Karte wiederholt haben.
       source: Seite
       direct: Direkt zur Anmeldung
+      activation:
+        title: Aktivierung nach Registrierungswoche
+        lede: "Konten nach der Woche ihrer Registrierung (Zeit in Taipeh), letzte %{weeks} Wochen, ohne Admins. Tage zählen in der Zeitzone der Lernenden. Anderer Tag: Karten an mindestens zwei verschiedenen Tagen wiederholt. Nach einer Woche: eine Karte %{days} oder mehr Tage nach der Registrierung wiederholt. Ein Strich heißt, die Kohorte ist noch zu jung; die Summe zählt je Spalte nur Kohorten, die alt genug sind."
+        week: Registrierungswoche
+        total: Summe
+        columns:
+          signups: Registriert
+          rated: Karte wiederholt
+          ten: "%{reviews}+ Wiederholungen"
+          second_day: Anderer Tag
+          week_later: "Nach %{days} Tagen"
+        reminders: "Erinnerungen: gesendet, geklickt, gelernt"
+        reminders_lede: "E-Mails der letzten %{days} Tage und der %{days} Tage davor, ohne Admins. Geklickt: irgendein Link in der E-Mail. Gelernt: nach der E-Mail am selben Tag eine Karte wiederholt, in der Zeitzone der Lernenden."
+        recent: "Letzte %{days} Tage"
+        previous: "%{days} Tage davor"
+        outcomes:
+          sent: Gesendet
+          clicked: Geklickt
+          studied: Gelernt
     activity: Aktivität
     activity_intro: "%{count} Ereignisse in den letzten %{days} Tagen. Das Protokoll wird %{retention} Tage aufbewahrt."
     activity_empty: Noch nichts aufgezeichnet.
@@ -3212,7 +3317,6 @@ de:
     level: Stufe
     start_level: Einstieg als
     display: Lesehilfe und Schreibrichtung
-    path_steps: Erledigte Schritte im Lernpfad
     practice_runs: Übungsdurchgänge
     plan: Plan
     placement: Einstufungstest
@@ -3280,6 +3384,7 @@ de:
     licenses: Lizenzen und Danksagungen
     privacy: Datenschutz
     terms: Nutzungsbedingungen
+    imprint: Impressum
     support: Projekt unterstützen
   support:
     title: Seite unterstützen
@@ -3370,55 +3475,75 @@ de:
   licenses:
     moe_notice: 使用說明 – die offiziellen Nutzungshinweise, vollständig wiedergegeben, wie es die Lizenz verlangt
     title: Lizenzen und Danksagungen
-    intro: TaiwanCards baut dankbar auf frei lizenzierten offenen Ressourcen und amtlichen Sprachdaten aus Taiwan auf. Bei jeder sind Quelle und Lizenz verlinkt.
-    projects_title: Unsere eigenen offenen Projekte
-    projects_note: "TaiwanCards beruht auf eigener, offener Forschung zum taiwanischen Mandarin: der Korpus-Pipeline, die die Daten erzeugt, der Herkunftsanalyse, die sie taiwanisch hält, den Bibliotheken zur Signalverarbeitung hinter der Aussprachebewertung und den veröffentlichten Datensätzen. All das ist offen, auch diese Anwendung selbst."
+    intro: "Hier steht alles, worauf TaiwanCards aufbaut – mit Namen, Links und Lizenzen. Nichts stammt „irgendwo aus dem Internet“: Jedes Wörterbuch, jedes Korpus, jede Schrift und jede Aufnahme hat eine Quelle, die du öffnen und prüfen kannst, und überall ist genannt, unter welcher Lizenz oder zu welchen Bedingungen wir es nutzen."
+    projects_title: Unser offener Code und unsere Daten
+    projects_lead: "Der Code von TaiwanCards ist vollständig offen: Die ganze App liegt auf GitHub. Und alles, was nicht nur uns nützt, haben wir in eigene Bibliotheken und Datensätze ausgelagert."
+    projects_note: "Auf ihnen baut TaiwanCards selbst auf: dsprb und dtwrb werten deine Aussprache aus und vergleichen sie mit denselben Referenzen, die in twsyllables veröffentlicht sind; twfilter wählt die taiwanischen Texte aus; die Strichfolge ist dieselbe wie in taiwan-strokes. Wer in Linguistik, Forschung oder Entwicklung arbeitet, kann alles direkt übernehmen: Code, Tabellen und Messwerte, jeweils mit Lizenz und Dokumentation."
     groups:
-      app: Die Anwendung und die Aufbereitung ihrer Daten
-      pipeline: Korpusaufbau und Herkunftsanalyse
-      gems: Bibliotheken zur Signalverarbeitung
-      datasets: Veröffentlichte Datensätze
+      app: Die App
+      taiwan: Bibliotheken für taiwanisches Mandarin
+      signal: Sprachsignalverarbeitung
+      datasets: Datensätze
     works:
-      taiwancards: Die komplette Lern-App – Rails, Importer, verteilte Wiederholung, Aussprachebewertung, Probeprüfungen. Nichts wird zurückgehalten.
-      corpora: Download, Verarbeitung, Feinschliff, Kalibrierung, Bereinigung und Analyse aller Quellen, aus denen das Wörterbuch entsteht.
-      twpipeline: Korpusaufbau für taiwanisches Mandarin – neun JSONL-Stufen vom rohen Crawl bis zum segmentierten Korpus mit Häufigkeitsangaben.
-      twfilter: "Herkunftsanalyse: Schriftinventar, Orthografie sowie lexikalische und grammatische Merkmale, die taiwanisches Mandarin vom Sprachgebrauch in China, Hongkong und Südostasien unterscheiden."
-      dsprb: Sprachsignalverarbeitung in reinem Ruby – WAV-Dekodierung, FFT-Leistungsspektren, MFCC, Tonhöhenerkennung mit YIN. Damit wird deine Aussprache bewertet.
-      dtwrb: Dynamic Time Warping mit Sakoe-Chiba-Band und DBA-Mittelung (Baryzentrum). Damit wird deine Aufnahme mit der Referenzkontur verglichen.
-      twngrams: Häufigkeiten von Wort- und Zeichen-N-Grammen aus dem Korpus des taiwanischen Mandarin, gemeinfrei veröffentlicht.
-      twsyllables: Silbeninventar mit Zhuyin, Pinyin und der Verteilung der Töne im Korpus.
-      twfilter_tables: Die Referenztabellen, mit denen twfilter die Herkunft beurteilt – orthografische Paare, lexikalische Marker, Schriftinventare.
-    open_source_title: Open Source
+      taiwancards: "Die ganze App: Wörterbuch, verteilte Wiederholung, Kurs, Aussprachebewertung, TOCFL-Probeprüfungen."
+      corpora: "Die Offline-Pipeline hinter der App: Quellen sammeln, Sätze extrahieren, Texte in Wörter zerlegen, Häufigkeiten zählen – und all das statistisch überprüfen."
+      taiwan_strokes: "Die Strichfolge für 6063 Zeichen: Daten des taiwanischen Bildungsministeriums, unverändert, im Format von Hanzi Writer. Die Rechte an den Daten bleiben beim Ministerium: nur nichtkommerzielle Nutzung, keine Bearbeitungen."
+      taiwan_phonetics: "Zhuyin, Hanyu Pinyin, Tongyong Pinyin, Wade-Giles und MPS II: Umwandlung in beide Richtungen, Prüfung von Silben und die taiwanischen Regeln des Tonsandhi. Für Ruby und JavaScript, ohne Abhängigkeiten."
+      twfilter: "Prüft, ob ein Text wirklich taiwanisch ist: Zeicheninventar, Orthografie, Wortschatz. Sortiert Texte aus China, Hongkong und Singapur sowie geschriebenes Kantonesisch aus – und begründet jede Ablehnung."
+      twpipeline: "Baut aus einem Web-Crawl ein Korpus des taiwanischen Mandarin: Auswahl taiwanischer Websites, Bereinigung, Herkunftsprüfung, Zerlegung in Wörter – bis hin zu den N-Gramm-Tabellen."
+      dsprb: "Akustische Sprachanalyse in reinem Ruby: Spektren, MFCC, Tonhöhe mit YIN, Formanten. Genau damit wird deine Aussprache ausgewertet."
+      dtwrb: Abgleich von Zeitreihen (DTW) und Mittelung von Referenzen (DBA). Damit wird deine Aufnahme mit der Referenzkontur verglichen.
+      twsyllables: "Akustische Referenzdaten für die Silben des taiwanischen Mandarin: Messwerte und Vorlagen für 1388 Kombinationen aus Silbe und Ton, Normwerte der Behauchung, Kalibrierung für die Aussprachebewertung. Alles aus Studioaufnahmen berechnet; die Aufnahmen selbst sind nicht im Datensatz."
+      twngrams: "Wörter und Folgen von bis zu vier Wörtern aus dem taiwanischen Web: zu jedem die Zahl der Websites, auf denen es vorkommt. Nur Zählwerte, keine Texte. Gemeinfrei veröffentlicht."
+      twfilter_tables: "Die Tabellen, mit denen twfilter arbeitet: Zeicheninventare, orthografische Paare, lexikalische Marker. Jede Datei hat ihre eigene Lizenz; alle erlauben die kommerzielle Nutzung."
+    open_source_title: Offener Code anderer Projekte, den wir nutzen
     fonts_title: Schriften
-    fonts_note: Alle drei liegen auf unserem eigenen Server. Zwei davon liefern wir verändert aus; das ist unten vermerkt.
+    fonts_note: Alle drei liegen auf unserem eigenen Server. Nur die Kaishu-Schrift liefern wir verändert aus; das ist unten vermerkt.
     corpora_title: Korpora und Wörterbücher
     corpora_note: Jedes Textkorpus in der Datenbank mit der Lizenz, unter der es zu uns kommt. Veröffentlicht werden nur Quellen, deren Lizenz sowohl freie als auch kommerzielle Nutzung erlaubt; die übrigen fließen nur in Statistiken ein, und kein einziger Satz daraus wird gespeichert.
     data_title: Referenzdaten
-    data_note: "Institutionen, auf deren veröffentlichtem Referenzmaterial die App aufbaut: Stufenlisten, Strichinventare, Zeichenstandards, Kalendertabellen und Klassifikationsskalen. Das sind Faktenlisten, keine schöpferischen Werke; deshalb werden sie hier als Quelle genannt und nicht lizenziert. Wo eine Institution ihr Material unter einer bestimmten Lizenz veröffentlicht hat, ist diese angegeben."
-    outro: Alle Mandarin-Inhalte stehen in Taiwans Langzeichen und sind mit den Wörterbüchern des Bildungsministeriums abgeglichen. Namen, Marken und Lektionstexte bleiben Eigentum ihrer jeweiligen Inhaber.
+    data_note: "Institutionen und Projekte, auf deren Referenzmaterial die App aufbaut: Stufenlisten, Strichinventare, Zeichenstandards, Kalendertabellen und Klassifikationsskalen. Stufenlisten, Kalender und Skalen sind Tatsachenangaben, keine schöpferischen Werke; deshalb werden sie hier als Quelle genannt und nicht als lizenziertes Material. Wo ein Material unter einer benannten Lizenz veröffentlicht ist, steht sie dabei."
+    statistics_title: Nur Statistik
+    statistics_note: "Quellen, aus denen wir nur Zahlen übernommen haben: Häufigkeiten, das Modell zum Zerlegen von Texten in Wörter, die Kalibrierung der Aussprachebewertung. Kein einziger Satz und keine einzige Aufnahme daraus ist in der App."
+    outro: "Alle Mandarin-Inhalte stehen in Taiwans Langzeichen und sind mit den Wörterbüchern des Bildungsministeriums abgeglichen. Keine Quelle ist ungeprüft hier gelandet: Wo die Lizenz nicht erlaubte, den Text selbst zu speichern, haben wir nur Statistik daraus gewonnen, und kein einziger Satz davon ist in der Datenbank geblieben. Namen, Marken und Lektionstexte bleiben Eigentum ihrer jeweiligen Inhaber."
     items:
       moe_audio: Audio zu Zeichen und Wörtern. Aufnahmen des taiwanischen Bildungsministeriums, Datenversion 20260626. Die Dateien werden unverändert ausgeliefert; die App beschränkt die Wiedergabe lediglich auf das Stichwort.
-      cc_cedict: Von der Community gepflegtes Chinesisch-Englisch-Wörterbuch – Lesungen, Bedeutungen und Paare aus Lang- und Kurzzeichen.
-      makemeahanzi: Zerlegung in Radikale und Etymologie der Zeichen.
+      cc_cedict: "Von der Community gepflegtes Chinesisch-Englisch-Wörterbuch. Es ergänzt eine Lesung oder eine englische Bedeutung, wo die Wörterbücher des Bildungsministeriums keine haben, und ist eine der Quellen dafür, welches Zählwort zu welchem Substantiv gehört."
+      makemeahanzi: "Zerlegung der Zeichen in ihre Bestandteile und Etymologie, dazu englische Ersatzbedeutungen und Pinyin, wo es keine andere Quelle gibt. Wir verwenden nur die Datei dictionary.txt."
       hanzi_writer: Die Engine für das Schreiben Strich für Strich und die Animationen im Schreibtraining.
-      hanzilookup: Handschrifterkennung, die deine gezeichneten Striche in ein Zeichen verwandelt, komplett offline. Die Engine steht unter der MIT-Lizenz; ihre Erkennungsdaten beruhen auf der Standard-Strichfolge des Bildungsministeriums, nach der in Taiwan unterrichtet wird.
-      unihan: Die Unicode-Han-Datenbank – maßgebliche Lesungen und Zeicheneigenschaften, dazu die japanischen Lesungen, die neuen Zeichenformen und die Jōyō- und Jinmeiyō-Listen, auf denen die japanische Ausgabe aufbaut. © 1991–2026 Unicode, Inc., unter der Unicode License V3.
+      hanzilookup: "Handschrifterkennung: verwandelt deine gezeichneten Striche in ein Zeichen, komplett offline. Die Engine ist eine Portierung von Jordan Kiangs HanziLookup und steht unter der GNU GPL. Die Erkennungsdaten haben wir selbst erstellt – aus der Standard-Strichfolge des Bildungsministeriums, nach der in Taiwan unterrichtet wird."
+      unihan: "Die Unicode-Han-Datenbank: Strichzahlen, japanische Lesungen, neue Zeichenformen und die Jōyō- und Jinmeiyō-Listen, auf denen die japanische Ausgabe aufbaut. © 1991–2026 Unicode, Inc., unter der Unicode License V3."
       opencc: Die Tabelle STCharacters, mit der Kurzzeichen in Langzeichen umgewandelt werden, wenn du Text einfügst. Jede Ersetzung wird dir aufgelistet. Ihre japanischen Variantentabellen (JPVariants, JPShinjitaiCharacters) ordnen den taiwanischen Zeichen für die japanische Ausgabe ihre japanischen Formen zu.
-      roboto: Die Schrift der Oberfläche, für lateinischen Text und Pinyin. Sie liegt auf unserem Server statt bei Google, deshalb geht beim Öffnen einer Seite keine Anfrage an Dritte.
-      noto_sans_tc: Die Standardschrift für Langzeichen. Ebenfalls auf unserem Server.
-      tw_kai: "Taiwans eigene Kaishu-Pinselschrift aus der Zeichendatenbank CNS11643 全字庫, herausgegeben vom Digitalministerium (數位發展部). Auf ihr beruht die Handschrift-Option, und das Logo der Seite ist nach ihrem 臺 gezeichnet. Wir liefern eine Teilmenge aus: Die Datei ist auf die Zeichen reduziert, die diese App tatsächlich verwendet, und das Logo enthält daraus entnommene Umrisse. Unsere Kopie ist also verändert, nicht original."
-      moe: Standardzeichenformen des Bildungsministeriums, die Liste der 4808 gebräuchlichen Zeichen und Zeichenhäufigkeiten.
+      cangjie_table: "Die Cangjie-Codetabelle der fünften Generation, 單字碼表《五倉世紀》 von chinesecj.com. Wir übernehmen daraus die Zeichen des Big5-Satzes; mehrdeutige Codes haben wir durchgearbeitet und präzisiert."
+      fsrs: "FSRS, der Algorithmus für die verteilte Wiederholung. Unser Planer ist eine Portierung von py-fsrs nach Ruby, mit dessen Standardparametern."
+      g2pw: "Ein Modell für die Lesung von Zeichen mit mehreren Aussprachen. Lief bei uns offline: Es hat Lesungen für Begriffe vorgeschlagen, die in den Wörterbüchern des Bildungsministeriums keinen Eintrag haben, sowie die Reihenfolge der Lesungen in den Wörterbucheinträgen. Nicht Teil der App."
+      ckip: "Erkennung von Eigennamen der Academia Sinica. Lief bei uns offline: Daraus ist die Namensliste entstanden, die beim Zerlegen von Texten in Wörter hilft. Nicht Teil der App."
+      interface: "Darauf beruht die Oberfläche: Navigation ohne Neuladen der Seite, eingeblendete Hinweise und die Gestaltung."
+      roboto: Die Hauptschrift der Oberfläche, für lateinischen Text und Pinyin. Sie liegt auf unserem Server statt bei Google, deshalb geht beim Öffnen einer Seite keine Anfrage an Dritte.
+      noto_sans_tc: Die Ersatzschrift für Langzeichen, die die Kaishu-Schrift nicht enthält. Ebenfalls auf unserem Server.
+      tw_kai: "Taiwans eigene Kaishu-Pinselschrift aus der Zeichendatenbank CNS11643 全字庫, herausgegeben vom Digitalministerium (數位發展部). In ihr setzt die Seite ihre Zeichen, und das Logo ist nach ihrem 臺 gezeichnet. Wir liefern eine Teilmenge aus: Die Datei ist auf die Zeichen reduziert, die diese App tatsächlich verwendet, und das Logo enthält daraus entnommene Umrisse. Unsere Kopie ist also verändert, nicht original."
+      moe: Die Standardzeichenformen des Bildungsministeriums und die Liste der 4808 gebräuchlichen Zeichen.
       bopomofo_audio: Aufnahmen der Zhuyin-Zeichen aus dem offenen Komponentenpaket zum Zhuyin-Handbuch 國語注音符號手冊 des Bildungsministeriums, separat unter CC BY 4.0 veröffentlicht. 2017 © 教育部,國語注音符號手冊-開放部件.
       tocfl: Die offiziellen TOCFL-Wortschatzlisten, Stufe für Stufe.
-      naer: National Academy for Educational Research – der TBCL-Standard, das COCT-Korpus und die allgemeine Worthäufigkeitstabelle.
+      naer: "National Academy for Educational Research: der TBCL-Standard mit Häufigkeitstabellen für Zeichen und Wörter und den Grammatikpunkten, das COCT-Korpus und die zweisprachigen Fachbegriffe aus 樂詞網."
       moe_strokes: Die amtliche Liste der Strichnamen, auf der das Inventar der Grund- und zusammengesetzten Striche beruht.
-      moe_stroke_order: "Strichfolge und Strichformen für die Animationen, das Schreibtraining und die Strichzahlen: der Standard, der in Taiwan gelehrt wird."
+      moe_stroke_order: "Strichfolge und Strichformen für die Animationen, das Schreibtraining und die Strichzahlen: der Standard, der in Taiwan gelehrt wird. Die Daten gehören dem Ministerium; wir ändern nur das Dateiformat – Reihenfolge und Form der Striche bleiben wie in der Quelle."
       cns11643: "Taiwans amtliche Zeichentabellen: Strichzahlen und Stricharten, die Silbenaufnahmen und die Lesungen seltener Zeichen, die in den Wörterbüchern des Bildungsministeriums fehlen."
-      moe_idioms: "Das offizielle Wörterbuch der 成語: Definition, klassische Quelle, Entstehungsgeschichte und Beispiele zu jeder Redewendung. Der Originaltext erscheint wortgetreu – die Lizenz verbietet Bearbeitungen; Übersetzungen und Erläuterungen schreiben wir selbst."
+      moe_idioms: "Das offizielle Wörterbuch der 成語: Erklärung, klassische Quelle, Entstehungsgeschichte und Beispiele zu jeder Redewendung. Die Texte des Wörterbuchs erscheinen wortgetreu – die Lizenz verbietet Bearbeitungen; Übersetzungen und Erläuterungen haben wir selbst geschrieben."
       cwa: Niederschlagsskalen, Taifun-Kategorien und die Stufen des UV-Index.
       tbrs: Teeklassifikation, Verarbeitungsschritte und Oxidationsgrade taiwanischer Sorten.
       hko: Die Tabellen zum Mondkalender und zu den Sonnenperioden, aus denen die Festtage berechnet werden.
-      xiaoxuetang: Nachgezeichnete alte Zeichenformen – Orakelknochen-, Bronze- und Siegelschrift. Gemeinfrei veröffentlicht.
+      xiaoxuetang: Die Reimtabellen des 廣韻, auf denen die phonetischen Reihen der Zeichen beruhen. Gemeinfrei.
+      ancient_scripts: Nachzeichnungen alter Zeichenformen – Orakelknochen-, Bronze-, Siegel- und Kanzleischrift. Gemeinfrei.
+      dgpa: "Der Arbeitskalender der Behörden: freie Tage, Feiertage und Arbeitssamstage."
+      tourism: Das Verzeichnis der taiwanischen Feiertage und Feste.
+      g0v: Ein Spiegel des Wörterbuchs des Bildungsministeriums, über den wir es laden. Der Inhalt des Wörterbuchs gehört dem Ministerium.
+      moe_taigi: Schreibung und Umschrift der Wörter aus dem taiwanischen Hokkien sind mit diesem Wörterbuch des Bildungsministeriums abgeglichen.
+      metro_map: Die Koordinaten der Stationen für den Linienplan der MRT.
+      lrclib: Die Suche nach Liedtexten, wenn du aus einem Lied einen Stapel erstellst. Die Liedtexte gehören ihren Urhebern.
+      moj_law: Taiwans Gesetzestexte. Daraus sind Worthäufigkeiten und das Modell zum Zerlegen von Texten in Wörter berechnet.
+      hplt: Ein offener Web-Crawl. Aus seinem taiwanischen Teil haben wir berechnet, welche Wörter nebeneinander vorkommen – für das Zerlegen von Texten in Wörter –, und den Datensatz twngrams erstellt.
+      contrast_voices: Aufnahmen von Sprecherinnen und Sprechern aus China von Wikimedia Commons. Sie dienen nur zur Kalibrierung der Aussprachebewertung, als Vergleichsmaterial. Aus ihnen werden keine Referenzen gebaut, und in der App sind sie nie zu hören.
   help:
     title: Hilfe
     intro: Ein kurzer Rundgang durch das, was du hier machen kannst. Wörterbücher, Lektionen und Listen sind für alle da – dein Fortschritt gehört nur dir.
@@ -3752,7 +3877,7 @@ de:
     attribution: Die Karte beruht auf offenen Stationskoordinaten – von den Mitwirkenden bei OpenStreetMap und aus Stationsdaten der Taipei Rapid Transit Corporation unter Taiwans Open Government Data License. Die Stationen sind lagegetreu eingezeichnet; leere Kreise sind Umsteigestationen. Zweiglinien sind als eigene Abschnitte gezeichnet – eine Lücke in einer Farbe ist also ein Abzweig, keine fehlende Strecke.
   culture:
     title: Kulturnotizen zu Taiwan
-    lede: "Kurze Notizen darüber, wie der Alltag in Taiwan tatsächlich funktioniert. Die meisten gehören zu einer Lektion des Kurses, von den ersten Wörtern bis A2."
+    lede: "Kurze Notizen darüber, wie der Alltag in Taiwan tatsächlich funktioniert. Die meisten gehören zu einer Lektion des Kurses, von den ersten Wörtern bis B1."
     stages: Kursabschnitte
     empty: Noch keine Notizen.
     from_lesson: Lektion %{number}
@@ -3876,7 +4001,7 @@ de:
   page_help:
     word_pairs_html: "<p>Wortpaare und -trios, die man leicht verwechselt, weil im Deutschen für alle ein einziges Wort steht: „können“ für 會, 能 und 可以, „nicht“ für 不 und 沒, „wieder“ für 再 und 又. Zuerst die Regel, dann Beispiele für jedes Wort, dann die häufigsten Fehler.</p><p>Die Übungen unten speichern nichts: Antworte, und du siehst sofort, warum genau dieses Wort richtig ist. Die Wörterbuchseiten dieser Wörter verlinken auf ihre Gruppe.</p>"
     dictation_html: "<p>Hör dir eine echte Aufnahme an und schreib auf, was du hörst. Es sprechen Muttersprachler aus Taiwan, und die Sätze sind nach Wortstufe sortiert: 1 ist am leichtesten.</p><p>Hör so oft zu, wie du willst. Ist es zu schnell, verlangsame es mit dem Button daneben. „Übersetzung“ verrät die Bedeutung, wenn du gar nichts verstehst.</p><p>Zhuyin kannst du direkt hier tippen: Schalte ㄅㄆㄇ ein und drück die Tasten der taiwanischen Belegung oder die Buttons auf dem Bildschirm. Die Tonzeichen liegen auf den Tasten 6, 3, 4 und 7; der erste Ton bleibt unmarkiert.</p>"
-    desk_html: "<p>Die Startseite richtet sich nach dem Modus, den du gewählt hast. <strong>TOCFL</strong> zeigt den Countdown bis zur Prüfung, deinen Stand pro Stufe, die offiziellen TOCFL-Prüfungen und die Grammatik der Stufe. <strong>Eigene Wörter</strong> zeigt die Wiederholungen deiner eigenen Stapel und einen schnellen Weg, Wörter aus dem Unterricht hinzuzufügen. <strong>Unsere Methode</strong> zeigt den nächsten Schritt in der Phonetik oder im Kurs und dazu die Karten des Tages. Den Modus wechselst du im Profil oder über den Link „ändern“ neben der Überschrift.</p><p>Die Zähler: <strong>fällig</strong> heißt, wie viele Karten heute laut FSRS-Plan dran sind, <strong>neu</strong>, wie viel ungesehenen Stoff die App zusätzlich hinzunehmen würde (das Pensum kommt aus deinem Prüfungsplan, ohne Plan aus den Einstellungen), und <strong>im Stapel</strong>, wie viele Karten überhaupt im Spiel sind. Der große Button führt immer dorthin, wo es sinnvoll weitergeht.</p>"
+    desk_html: "<p>Die Startseite richtet sich nach dem Modus, den du gewählt hast. <strong>TOCFL</strong> zeigt den Countdown bis zur Prüfung, deinen Stand pro Stufe, die offiziellen TOCFL-Prüfungen und die Grammatik der Stufe. <strong>Eigene Wörter</strong> zeigt die Wiederholungen deiner eigenen Stapel und einen schnellen Weg, Wörter aus dem Unterricht hinzuzufügen. <strong>Unsere Methode</strong> zeigt deine nächste Lektion (zuerst die ersten Schritte mit Lauten und Zhuyin, dann den Kurs) und dazu die Karten des Tages. Den Modus wechselst du im Profil oder über den Link „ändern“ neben der Überschrift.</p><p>Die Zähler: <strong>fällig</strong> heißt, wie viele Karten heute laut FSRS-Plan dran sind, <strong>neu</strong>, wie viele neue Wörter du heute noch dazunehmen kannst (das Tagespensum kommt aus deinem Prüfungsplan, ohne Plan aus den Einstellungen), und <strong>im Stapel</strong>, wie viele Wörter überhaupt im Spiel sind. Der große Button startet immer eine Runde mit deinen Karten: erst die Wiederholungen, dann neue Wörter.</p>"
     progress_html: "<p>Die <strong>Serie</strong> zählt, an wie vielen Tagen in Folge du wiederholt hast. Ein Tag geht von Mitternacht bis Mitternacht in der Zeitzone deines Geräts; wenn du verreist, bleiben die schon gezählten Tage, wie sie sind. Nach 30 Tagen in Folge beendet eine Pause von bis zu 2 Tagen die Serie nicht mehr, nach 90 Tagen in Folge ohne Ruhetag eine Pause von bis zu 4 Tagen. Ruhetage werden nicht mitgezählt, und nach einem Ruhetag beginnt die Zählung bis zum nächsten von vorn. Die <strong>Behaltensrate</strong> ist der Anteil von „Gut“ oder besser unter den Karten, die laut FSRS fällig waren: Liegt sie deutlich unter dem Zielwert in den Einstellungen, sind die Abstände zu lang.</p><p>Zustände: <strong>ungesehen</strong> wurde noch nie gezeigt, <strong>in Lernphase</strong> steckt noch in den Lernschritten, <strong>jung</strong> hat einen Abstand unter drei Wochen, <strong>ausgereift</strong> darüber. <strong>Problemkarten</strong> sind die, die du immer wieder vergisst; sie gezielt neu zu lernen ist günstiger, als sie weiter durch den Plan laufen zu lassen.</p>"
     plan_html: "<p>Nenne eine TOCFL-Zielstufe und ein Datum, und die App rechnet aus, wie viel neuer Stoff pro Tag nötig ist, um die Stufe bis dahin abzuschließen. Das Pensum wird täglich aus dem bereits Gelernten neu berechnet; ein ausgelassener Tag wirft den Plan also nicht um, er hebt das Pensum nur etwas an.</p><p>Ist das Pensum nicht zu schaffen, wird es orange markiert: Bis zu diesem Datum lässt sich die Stufe nicht abschließen. Verschieb dann das Datum oder nimm dir eine niedrigere Stufe vor.</p>"
     cangjie_lessons_html: "<p>Cangjie ist die taiwanische Art, Langzeichen nach ihrer Form statt nach ihrem Klang zu tippen: Ein Zeichen wird in sichtbare Teile zerlegt, und jedem Teil entspricht eine Buchstabentaste. Dieses Lehrbuch behandelt nur die fünfte Generation der Methode (倉頡五代) – nicht Cangjie 3 und nicht das vereinfachte Cangjie.</p><p>Die Reihenfolge: zuerst vier Lektionen dazu, wie ein Code aufgebaut ist, dann je eine Lektion für jede der sechsundzwanzig Tasten, dann die Zerlegungsregeln und die geschlossenen Ausnahmelisten. Am Ende stehen Taiwans eigene Zeichen und der gesamte Stoff von Novice 1–2.</p><p>Jede Lektion hat ihre eigenen Übungen: die Taste zu einer Form nennen, die erste Taste eines Zeichens nennen, die richtige Zerlegung wählen und einen vollständigen Code tippen. Freies Tippen gibt es getrennt davon im <strong>Cangjie-Trainer</strong> unter „Üben“.</p>"
@@ -3887,11 +4012,10 @@ de:
     zhuyin_trainer_html: "<p>Hier lernst du Zhuyin als eigenständige Schrift, ohne lateinische Krücke. Du hörst einen Laut und wählst das Zeichen – Pinyin ist absichtlich nicht zu sehen, sonst setzt sich „ㄅ ist der Buchstabe b“ fest statt „ㄅ ist dieser Laut“.</p><p>Die Zeichen kommen in Blöcken nach Artikulationsstelle, nicht der Reihe nach durch die Tabelle. Ein neuer Block öffnet sich, wenn der vorige geschafft ist. Die Antwortmöglichkeiten liegen absichtlich nah beieinander: ähnliche Formen und Laute von derselben Artikulationsstelle – zufällige Optionen würden nur Fortschritt vortäuschen.</p><p>Ein Zeichen gilt als gelernt, wenn du es dreimal hintereinander richtig erkennst, und zwar schnell: Wer richtig, aber langsam antwortet, rechnet noch, statt zu erkennen, und der Zähler bleibt stehen. Aufhören kannst du jederzeit.</p>"
     numbers_html: "<p>Für Zahlen brauchst du nur eine Handvoll Zeichen, und die brauchst du alle. Die eigentliche Schwierigkeit sind aber nicht die Zeichen, sondern die Größenordnungen.</p><p>Mandarin fasst Ziffern zu Vierergruppen zusammen: 萬 ist 10.000, und alles darüber baut darauf auf. Deshalb ist eine Million 一百萬 und eine Milliarde 十億. Die fünf Abschnitte unten führen von den Zeichen bis zu den Fallen; der letzte behandelt die 民國-Jahre, die auf jedem taiwanischen Formular stehen.</p>"
     practice_phonetics_html: "<p><strong>Zhuyin</strong> (ㄅㄆㄇㄈ, auch Bopomofo genannt) ist ein phonetisches Alphabet: 37 Zeichen, jedes fest an einen Laut des Mandarin gebunden, dazu Tonzeichen. Die Zeichen bedeuten für sich nichts, aus Gewohnheit falsch lesen kannst du sie also nicht. Mit ihnen werden in taiwanischen Wörterbüchern und Schulbüchern die Lesungen angegeben, und mit ihnen wird hier Text getippt.</p><p><strong>Pinyin</strong> ist eine Rechtschreibung – eine Art, dieselben Laute mit lateinischen Buchstaben nach eigenen Regeln zu schreiben. Diese Regeln sind auf Kürze angelegt, nicht auf Genauigkeit: Ein Buchstabe kann für verschiedene Laute stehen, und manche Vokale fallen in der Schreibung ganz weg. Als Stütze ist es nützlich, aber es führt in die Irre, sobald du es wie Deutsch liest: Pinyin z ist kein deutsches z, ch kein deutsches ch.</p><p>In den Tabellen unten steht zuerst der <strong>Anker</strong>: eine Zeile, die dir sagt, was du jetzt sprechen sollst. Dann folgt die Artikulation – wie sich die Sprechorgane bewegen. Am Ende jeder Zeile steht in Orange der Fehler, den du vermeiden solltest.</p>"
-    roadmap_html: "<p>Die beste Reihenfolge, die App durchzuarbeiten, wenn du bei null anfängst. Nichts davon ist Pflicht – alles ist ohnehin über das Menü erreichbar.</p><p>Schritte mit einem Training haken sich selbst ab: nach einem Durchgang des Lauttrainings, nach zehn richtig getippten Wörtern, nach zwanzig Wiederholungen. Die übrigen hakst du von Hand ab, sobald du dich bereit fühlst weiterzugehen.</p><p>Optionale Schritte kannst du ohne Folgen überspringen – der Weg gilt auch ohne sie als abgeschlossen.</p>"
     label: So funktioniert diese Seite
     typing_html: "<p>Die Tastatur hier zeigt die taiwanische Zhuyin-Belegung – sie ist auf den in Taiwan verkauften Tastaturen aufgedruckt, und die meisten dort tippen damit. Installieren musst du nichts: Drück dieselben Tasten, und das Zhuyin erscheint.</p><p>Tippe die Lesung des angezeigten Worts und drück dann die Leertaste oder Enter, um sie zu prüfen. Die Tontasten sind 6 (ˊ), 3 (ˇ), 4 (ˋ) und 7 (˙); eine Silbe im 1. Ton braucht keine Tontaste.</p><p>Die Wörter kommen aus deinem Wörterbuch in Lernreihenfolge – so übst du Lesungen und Tippen zugleich.</p>"
     reader_html: "<p>Lies echtes Mandarin mit eingebautem Wörterbuch. Wörter, die du schon kennst, sind ausgegraut; alles Neue ist nach Stufe eingefärbt und unterstrichen, die Lesung steht darüber.</p><p>Tippe auf ein Wort, und du bekommst den ganzen Eintrag, das Audio und einen Button, um es zu lernen. Den ganzen Text machst du mit einem Klick zu einem Stapel.</p><p>Füge selbst beliebigen Text ein oder importiere Liedtexte. Kurzzeichen werden immer zuerst in Langzeichen umgewandelt.</p>"
-    placement_html: "<p>Ein adaptiver Test, der in etwa fünf Minuten deine Stufe ermittelt und dann anbietet, alles bis einschließlich dieser Stufe als bekannt zu markieren.</p><p>Die Fragen werden schwerer, solange du richtig antwortest, und leichter, wenn du danebenliegst. Die Schätzung ist absichtlich grob – auf dem Ergebnisbildschirm kannst du sie vor dem Übernehmen anpassen.</p><p>Das Markieren ist sicher: Was du schon lernst, behält seinen Fortschritt, und die markierten Einträge werden über die nächsten Wochen verteilt, damit sich die Wiederholungen nie zu einem Berg auftürmen.</p>"
+    placement_html: "<p>Ein adaptiver Test, der deine Stufe ermittelt, zeigt, wie Hören, Wortschatz, Zeichen und Grammatik zueinander stehen, und dann anbietet, alles bis einschließlich dieser Stufe als bekannt zu markieren.</p><p>Die Fragen werden schwerer, solange du richtig antwortest, und leichter, wenn du danebenliegst. Acht schnelle Fragen liefern eine erste Einschätzung, eine längere Runde von etwa zehn Minuten macht sie genau. Vor dem Übernehmen kannst du das Ergebnis anpassen.</p><p>Das Markieren ist sicher: Was du schon lernst, behält seinen Fortschritt, und die markierten Einträge werden über die nächsten Wochen verteilt, damit sich die Wiederholungen nie zu einem Berg auftürmen.</p>"
     phrases_html: "<p>Ganze Äußerungen statt einzelner Vokabeln. Jede Karte ist ein Muster mit Lücken, die du aus dem Wörterbuch füllst – so deckt eine Zeile hundert Bestellungen im Teeladen ab.</p><p>Karten mit <strong>Du hörst</strong> sind die Hälfte, die jeder Sprachführer weglässt: die Fragen, die das Personal an der Theke auf dich abfeuert. Sie zu verstehen, ist wichtiger, als perfekte Sätze zu bilden.</p><p>Wo eine Form aus China zwar verstanden wird, aber importiert klingt, steht die taiwanische Form da und die andere ist durchgestrichen.</p>"
     everyday_html: "<p>Wortschatz, der wirklich taiwanisch ist und auf keiner Prüfungsliste steht – Kürzel zum Bestellen von Getränken, Slang aus dem taiwanischen Hokkien, die Wörter, die man in Taiwan benutzt, wo man in China etwas anderes sagt.</p><p>Filtere nach Lebensbereich oder nach der Herkunft des Worts. Was als derb markiert ist, ist auch derb. Wo China eine Entsprechung hat, wird sie gezeigt, damit du den Unterschied siehst, statt nur eine Form auswendig zu lernen.</p>"
     variants_html: "<p>Wo Taiwan von China, Hongkong und Singapur abweicht – darin, wie ein Wort gelesen wird, welches Zeichen man schreibt oder welches Wort man überhaupt wählt.</p><p>Genau diese Unterschiede verraten, dass jemand sein Mandarin anderswo gelernt hat. Was umstritten ist oder sich kürzlich geändert hat, ist im Text gekennzeichnet und wird nicht als entschieden hingestellt.</p>"
@@ -3907,7 +4031,7 @@ de:
     sentences_html: "<p>Vollständige Beispielsätze aus den Lektionen. Jedes Wort in einem Satz verlinkt auf seinen Wörterbucheintrag, du kannst also auf alles Unbekannte tippen. Mit dem Quellenfilter beschränkst du die Liste auf ein Buch oder eine Lektion.</p>"
     search_html: "<p>Drei Felder, die sich kombinieren lassen. <strong>Schreibung oder Bedeutung</strong> nimmt Zeichen oder ein Wort in einer der Sprachen der Seite: Deutsch, Englisch, Russisch, Vietnamesisch, Indonesisch oder Japanisch. <strong>Pinyin</strong> und <strong>Zhuyin</strong> nehmen eine Lesung; Töne kannst du als Tonzeichen, als Ziffern nach jeder Silbe oder gar nicht schreiben – <code>nǐhǎo</code>, <code>ni3hao3</code> und <code>ni hao</code> führen alle zum selben Wort. Gibst du Töne an, kommen zuerst die Einträge mit genau diesen Tönen und erst danach der Rest.</p><p>Setzt du den Haken bei <strong>Stattdessen in der Satzsammlung suchen</strong>, fällt die Einteilung nach Art weg: Jeder Treffer ist ein Satz, in dem dein Wort markiert ist, zehn pro Seite, filterbar nach Stufe und Stil. Stehen zwei Wörter in der Anfrage, sagt dir die Seite außerdem, ob sie zusammenpassen.</p>"
     radicals_html: "<p>Die 214 Kangxi-Radikale – die Bausteine, unter denen jedes Zeichen eingeordnet ist. Tippe auf ein Radikal, um die Zeichen zu sehen, die es enthalten.</p>"
-    zhuci_html: "<p>Die Partikeln, die das taiwanische Mandarin ans Satzende hängt: 啦, 喔, 耶, 嘛, 齁 und die übrigen. Eine Wörterbuchbedeutung tragen sie gar nicht, dafür alles, was im Tonfall liegt – Wärme, Ungeduld, eine freundliche Warnung, gespielte Empörung. Wer mit „doch“, „ja“ und „halt“ aufgewachsen ist, versteht das Prinzip sofort. Die Karten sind danach sortiert, wie oft die Partikel in unseren taiwanischen Korpora tatsächlich einen Satz abschließt; öffne eine, um alle Nuancen zu sehen, die sie ausdrücken kann – mit Beispielen, deren Übersetzung die Stimmung bewahrt.</p>"
+    zhuci_html: "<p>Die Partikeln, die das taiwanische Mandarin ans Satzende hängt: 啦, 喔, 耶, 嘛, 齁 und die übrigen. Eine Wörterbuchbedeutung tragen sie gar nicht, dafür alles, was im Tonfall liegt – Wärme, Ungeduld, eine freundliche Warnung, gespielte Empörung. Wer mit „doch“, „ja“ und „halt“ aufgewachsen ist, versteht das Prinzip sofort. Die Karten sind in Gruppen geordnet – Grundpartikeln, taiwanischer Alltag, Satzenden und feste Wendungen, Kombinationen –, und am Ende stehen die Schreibungen, die dir im Chat begegnen; öffne eine, um alle Nuancen zu sehen, die sie ausdrücken kann – mit Beispielen, deren Übersetzung die Stimmung bewahrt.</p>"
     liangci_html: "<p>Zählwörter (量詞) im taiwanischen Mandarin sind die kleinen Wörter zwischen Zahl und Nomen: 一<b>本</b>書, 三<b>隻</b>貓 – so wie „Glas“ in „ein Glas Wasser“, nur bei jedem Nomen. Jeder Eintrag zeigt, was das Zählwort zählt, zu welchen Nomen es tatsächlich gehört und wie es in echten Sätzen aussieht. Die Listen stammen aus 教育部國語辭典簡編本, CC-CEDICT und unseren taiwanischen Korpora. Außerdem gibt es ein Spiel, bei dem du das passende Zählwort zuordnest.</p>"
     tocfl_html: "<p>Dein Fortschritt auf dem Weg zu jeder offiziellen TOCFL-Stufe. Mitgezählt wird jedes Zeichen und jedes Wort, das du irgendwo in der App gelernt hast, nicht nur hier. Öffne eine Stufe, um sie direkt zu lernen oder genau zu sehen, was noch fehlt.</p>"
     study_html: "<p>Wisch einmal durch die ganze Runde – Karten, die du nicht wusstest, kommen zurück, die anderen sind erledigt. <strong>Nach rechts</strong> = „Gewusst“, <strong>nach links</strong> = „Nicht gewusst“, <strong>nach oben</strong> = „Leicht“, <strong>nach unten</strong> = „Mit Fehler“. Die Pfeiltasten funktionieren auch, und ein Tippen auf die Karte dreht sie um.</p><p>Neues kommt jeweils als Gruppe dazu, gemischt mit allem, was zur Wiederholung fällig ist. Geplant wird mit FSRS, eine Karte kommt also genau dann zurück, wenn du sie sonst vergessen würdest.</p>"
@@ -3920,29 +4044,75 @@ de:
     practice_progress_html: "<p>Zwei verschiedene Dinge an einem Ort, und sie stammen aus verschiedenen Übungen.</p><p>Unter <strong>Lautübungen</strong> siehst du deine Durchgänge durch die Erkennungskarten und den Zhuyin-Tipptrainer und die Zeichen, bei denen du am häufigsten danebenliegst. Der Abschnitt erscheint, sobald du den ersten Durchgang abgeschlossen hast.</p><p><strong>Eigene Aussprache</strong> beruht auf deinen Versuchen am Mikrofon: welche Töne und Anlaute zuverlässig gelingen und welche nicht. Solange du nichts ins Mikrofon gesprochen hast, bleibt dieser Abschnitt leer – das ist so gewollt: Er hängt nicht mit den Karten zusammen.</p>"
   placement:
     china:
-      title: Du hast das Mandarin aus China gelernt
+      title: Du hast Putonghua gelernt
       body: "Ganz offen: Kurzzeichen gibt es hier überhaupt nicht, Wortschatz aus China auch nicht. Nichts in dieser App führt dich Schritt für Schritt von 簡體 zu 正體 – sie zeigt dir immer nur die taiwanische Seite."
       traditional: Von den gezeigten Langzeichen hast du %{percent} %% gelesen.
       offer: "Die gute Nachricht: Fast alles lässt sich mitnehmen. Gesprochenes Mandarin ist dieselbe Sprache; anders sind die Schrift und ein paar hundert Wörter. Fang mit diesen beiden Dingen an, der Rest deines Wortschatzes zieht mit um."
       variants: Unterschiede ansehen
       phrases: Hören, wie man es in Taiwan sagt
-    start_short: Kurzfassung, %{count} Fragen
     play: Abspielen
-    skip: Diese Frage überspringen
     by_axis: Ergebnisse der einzelnen Teile
-    result_split: Zwei verschiedene Stufen
-    split_hint: Dein Hörverstehen ist deinem Lesen deutlich voraus, eine einzige Zahl wäre deshalb irreführend. Wähl aus, wonach sich die App richten soll.
     axes:
-      listening: Hörverstehen
+      listening: "Hören: Wörter"
+      listening_sentences: "Hören: Sätze"
       tones: Töne
+      syllables: Silben
+      script: Zhuyin
       characters: Zeichen
       lexis: Wortschatz
-      sentences: Sätze
+      sentences: Sätze lesen
+      grammar: Grammatik
+      replies: Antworten im Gespräch
+      taiwan: Wortwahl in Taiwan
       traditional: Langzeichen
-      writing: Schreiben
-    sides:
-      listening: Beim Hören
-      reading: Beim Lesen
+    ask:
+      listening: Hör zu und wähl aus, was das Wort bedeutet.
+      listening_sentences: Hör zu und wähl aus, was der Satz bedeutet.
+      tones: Hör zu und wähl den Ton aus, den du hörst.
+      syllables: Hör zu und wähl die Silbe aus, die du hörst.
+      script: Welches Zeichen wird so gelesen?
+      characters: Was bedeutet dieses Zeichen?
+      lexis: Was bedeutet dieses Wort?
+      sentences: Was bedeutet dieser Satz?
+      grammar: Welches Wort passt in die Lücke?
+      replies: Was würdest du hier antworten?
+      taiwan: Welches Wort benutzt man dafür in Taiwan?
+      traditional: Welches ist die Langzeichen-Form dieses Zeichens?
+    skills:
+      listening: Hörverstehen
+      reading: Wortschatz und Lesen
+      characters: Zeichen
+      grammar: Grammatik und Antworten
+    band_zero: Ganz am Anfang
+    unknown: Weiß ich nicht
+    unknown_hint: Nicht sicher? Dann sag das. Raten macht das Ergebnis nur ungenauer.
+    estimate:
+      title: Erste Einschätzung
+      level: Etwa TOCFL %{band}
+      body: Sie beruht auf nur wenigen Antworten und kann daher eine Stufe danebenliegen, nach oben wie nach unten. Ein paar Minuten mehr machen sie genauer und zeigen, wie Hören, Lesen, Zeichen und Grammatik zueinander stehen.
+      refine: Genauer bestimmen – noch etwa 8 Minuten
+      keep: Vorerst so übernehmen
+      keep_hint: Mit dieser Einschätzung allein stellen wir deine Stufe ein, markieren aber keine Wörter als bekannt.
+    next_title: Wie es weitergeht
+    next:
+      starter:
+        text: "Fang bei den allerersten Lauten und Wörtern an: Die Lektionen „Erste Schritte“ führen dich nacheinander hindurch."
+        link: "„Erste Schritte“ öffnen"
+      ear:
+        text: "Dein Hörverstehen hinkt deinem Lesen hinterher: Hör beim Lernen mit und schreib auf, was du hörst."
+        link: Diktat üben
+      characters:
+        text: "Du verstehst mehr, als du lesen kannst: Fang bei den Zeichen an."
+        link: Zu den Zeichen
+      zhuyin:
+        text: Zhuyin sitzt noch nicht sicher, und du hast es über den Zeichen eingeblendet. Ein kurzer Trainer bringt das schnell in Ordnung.
+        link: Zhuyin trainieren
+      grammar:
+        text: "Deine Grammatik hinkt deinem Wortschatz hinterher: Geh die Grammatikpunkte deiner Stufe durch."
+        link: Grammatik deiner Stufe
+      traditional:
+        text: "Langzeichen bringen dich noch ins Stolpern: Sieh dir an, wie sie sich von den Kurzzeichen unterscheiden, die du kennst."
+        link: Zeichenformen vergleichen
     intake:
       experience:
         question: Hast du schon einmal Mandarin gelernt?
@@ -3969,27 +4139,24 @@ de:
         question: Welche Variante hast du gelernt?
         options:
           taiwan: Taiwanisches Mandarin
-          china: Mandarin aus China
+          china: Putonghua (Norm der Volksrepublik China)
           unsure: Weiß ich nicht
           none: Keine, ich fange gerade an
+      incomplete: Bitte beantworte zuerst alle vier Fragen.
     what_to_expect: Was dich erwartet
-    expect_length: Höchstens %{max} Fragen – jeder Teil endet, sobald das Ergebnis feststeht
-    expect_time: Etwa fünf Minuten, jedes Mal vier Antworten zur Auswahl
+    expect_length: Zuerst %{first} schnelle Fragen, dann bis zu %{more} weitere, wenn du ein genaueres Ergebnis willst
+    expect_time: Etwa zwei Minuten für den schnellen Teil, rund zehn für den ganzen Test
+    expect_unknown: "Wenn du eine Antwort nicht weißt, tipp auf „Weiß ich nicht“: Raten verwischt das Ergebnis nur"
     expect_skip: Du kannst den Test später wiederholen oder das Ergebnis anpassen
     later: Erst einmal überspringen
     title: Einstufungstest
-    intro: "Ein kurzer adaptiver Test – jeweils ein paar Wörter und Zeichen. Er wird schwerer, solange du mithältst, und leichter, wenn du danebenliegst. Dauer: etwa fünf Minuten. Am Ende kannst du alles auf deiner Stufe und darunter als bekannt markieren, damit du die Grundlagen nicht noch einmal von vorn lernst."
+    intro: "Ein adaptiver Test: Er wird schwerer, solange du mithältst, und leichter, wenn du danebenliegst. Eine schnelle Runde mit acht Fragen liefert eine erste Einschätzung, eine längere Runde zeigt dann, wie Hören, Wortschatz, Zeichen und Grammatik zueinander stehen. Am Ende kannst du die Wörter auf deiner Stufe und darunter als bekannt markieren, damit du die Grundlagen nicht noch einmal von vorn lernst."
     start: Test starten
     retake: Test wiederholen
-    progress: Frage %{n}
+    progress: Frage %{n} von etwa %{total}
     answered:
       one: 1 Frage beantwortet
       other: "%{count} Fragen beantwortet"
-    kinds:
-      word: Was bedeutet dieses Wort?
-      character: Was bedeutet dieses Zeichen?
-      reading: Wie wird dieses Zeichen gelesen?
-      measure: Welches Zählwort passt?
     result_title: Deine geschätzte Stufe
     result_level: TBCL %{grade} · TOCFL %{band}
     result_zero: Ganz am Anfang
@@ -3997,6 +4164,9 @@ de:
     apply: Alles darunter als bekannt markieren
     apply_hint: "Wörter und Zeichen auf dieser Stufe und darunter gelten als bekannt: Sie tauchen ab und zu zur Wiederholung auf, statt als neu gelernt zu werden. Was du schon lernst, bleibt unverändert."
     applying: Wird markiert …
+    apply_partial: "Das ist die schnelle Einschätzung: Wenn du sie übernimmst, wird deine Stufe eingestellt, aber kein Wort als bekannt markiert. Mach die längere Runde, damit auch bekannte Wörter markiert werden."
+    apply_suggested: Zur Sicherheit empfehlen wir, eine Stufe unter der Schätzung anzufangen; du kannst aber auch eine andere wählen.
+    applied_level: Stufe eingestellt. Kein Wort wurde als bekannt markiert.
     guest:
       title: Melde dich an, um diese Stufe zu nutzen
       body: Mit einem Konto werden die Wörter und Zeichen unterhalb dieser Stufe als bekannt markiert, neue Karten beginnen auf der nächsten Stufe, und die schwierigsten der bekannten kommen ab und zu zur Kontrolle zurück. Deine Antworten aus diesem Test wandern mit ins Konto.
@@ -4077,222 +4247,91 @@ de:
       eyebrow: 臺灣華語 · 正體字 · 注音 · 成語 · 華語文能力測驗
       heading:
         - Alles für taiwanisches Mandarin
-        - an einem Ort
+        - und das Leben in Taiwan
       lede:
         variety:
-          - Kein Mandarin aus China, nachträglich in Langzeichen umgewandelt.
+          - Kein Putonghua, das bloß in Langzeichen umgeschrieben wurde.
           - Kein Wortschatz aus China, Hongkong, Singapur oder Malaysia.
-          - Durchgehend Zhuyin (ㄅㄆㄇㄈ) – Taiwans eigene Lautschrift.
-          - Nur Taiwans Aussprache, Taiwans Sprachgebrauch, Taiwans Normen.
-          - Hier ist alles Taiwan pur.
-        life:
-          - "Jedes Wort, jeder Satz, jede Situation stammt aus dem echten Alltag in Taiwan:"
-          - Convenience-Store, Teeladen, Nudelbude, MRT, Arztpraxis, taifunfrei.
+          - Taiwans Aussprache, Sprachgebrauch und Norm. Zhuyin (Bopomofo) überall.
+          - Hier gibt es nur Taiwan.
         audience:
-          - Für alle, die bei null anfangen, schon mittendrin sind,
+          - Für alle, die bei null anfangen oder schon taiwanisches Mandarin lernen,
           - bald nach Taiwan ziehen oder längst hier leben.
         behind:
-          - "Dahinter stecken: quantitative Linguistik, geprüfte Quellen,"
-          - meine eigene Lehrmethode, sehr viel Handarbeit
-          - "und eine grenzenlose Liebe zu Taiwan \U0001F1F9\U0001F1FC"
+          - Dahinter stecken über 15 Jahre in IT und Linguistik,
+          - echte Forschung, geprüfte und maßgebliche Quellen,
+          - Open-Source-Bibliotheken und Datensätze, viel Handarbeit
+          - "und eine Liebe zu Taiwan, die schon mehr als ein halbes Leben hält \U0001F1F9\U0001F1FC"
       cta: Jetzt loslegen
-      secondary: Reinschauen, was drin ist
-      note: Kostenlos. Ohne Werbung. Jetzt nicht und auch später nicht.
+      secondary: Was ist drin?
+      note: Kostenlos. Ohne Werbung. Ohne Kleingedrucktes.
+      signup: "Anmelden musst du dich nicht: Ein Konto brauchst du nur, um deinen Fortschritt zu speichern. Fast alles andere geht auch ohne."
       specimen:
         meaning: Ananas
-        caption: Ein Wort. Fünf Dinge, die man sich einzeln merken muss – jedes mit eigenem Wiederholungstermin.
+        caption: Ein Wort, sechs Fertigkeiten – jede mit ihrem eigenen Wiederholungstermin.
     start:
-      heading: Wo du anfangen kannst
-      lede: Diese Bereiche kannst du ohne Konto nutzen.
-      course:
-        one: "Mein eigener Kurs: %{count} Lektion von Novice 1 bis A2. Eine durchgehende Geschichte – du bist gerade in Taiwan gelandet – erzählt in Dialogen aus dem echten Leben. Der gesamte TOCFL-Wortschatz und jeder Grammatikpunkt Stufe für Stufe, dazu Schriftzeichen, Notizen zur Kultur und Übungen."
-        other: "Mein eigener Kurs: %{count} Lektionen von Novice 1 bis A2. Eine durchgehende Geschichte – du bist gerade in Taiwan gelandet – erzählt in Dialogen aus dem echten Leben. Der gesamte TOCFL-Wortschatz und jeder Grammatikpunkt Stufe für Stufe, dazu Schriftzeichen, Notizen zur Kultur und Übungen."
-      exams:
-        one: "%{count} offizielle Probeprüfung mit den Originalaufnahmen, einem Timer und einer Punktzahl nach der offiziellen Skala."
-        other: "%{count} offizielle Probeprüfungen mit den Originalaufnahmen, einem Timer und einer Punktzahl nach der offiziellen Skala."
-      graded:
-        one: "%{count} Geschichte, geschrieben für die Wörter, die du schon kennst."
-        other: "%{count} Geschichten, geschrieben für die Wörter, die du schon kennst."
-      grammar:
-        one: "%{count} Thema in einfacher Sprache, nach TOCFL-Stufen geordnet."
-        other: "%{count} Themen in einfacher Sprache, nach TOCFL-Stufen geordnet."
       hook:
         question: Die Hauptfigur der Lektionen bist du. Wie heißt du?
         placeholder: Name (optional)
         open: Erste Lektion öffnen
-        note: Dein Name bleibt in deinem Browser.
-    is:
-      heading: Was das hier ist
-      items:
-        taiwan: Taiwans Mandarin und sonst nichts – Langzeichen, Zhuyin, die TOCFL-Stufen und Taiwans eigene TBCL-Niveaus
-        decks: Wie Anki, nur ohne Stapel von Unbekannten und ohne Abende, an denen du eigene Karten abtippst – und ein Wort wird hier in fünf Fertigkeiten getrennt bewertet statt mit einem einzigen „kann ich / kann ich nicht“
-        dictionary: Wie Pleco, nur mehr als ein Nachschlagewerk – derselbe Eintrag speist die Übungen und einen Lernplan, der entscheidet, was du als Nächstes siehst. Und Taiwan steht vorn, nicht in der Fußnote
-        writing: Wie Skritter, nur ist Schreiben hier keine eigene App mit eigener Liste – du schreibst die Zeichen, die du diese Woche ohnehin lernst, und es zählt zum selben Fortschritt
-        reading: "Wie Du Chinese, nur sucht dir niemand den Text aus: ein Lieblingslied, eine Nachrichtenmeldung, ein Arbeitsblatt aus dem Unterricht, eine Chatnachricht – füg den Text ein und du bekommst ihn in Wörter zerlegt zurück, bereit für einen Stapel"
-        photo: Fotografier die Speisekarte an der Wand oder ein Schild an der Straße – die Zeichen, die du nicht lesen konntest, kommen in Wörter zerlegt zurück, bereit für einen Stapel
-        speaking: Keine Spracherkennung, die nur Ja oder Nein sagt – jede Silbe, die du sprichst, wird nach neunzehn akustischen Merkmalen bewertet. Maßstab ist, wie man in Taiwan spricht, nicht in China
-        everyday: "Das Taiwan, das in keinem Kurs vorkommt: im Teeladen bestellen, die Kassenbon-Lotterie, eine Wohnung mieten, der Arztbesuch, freie Tage wegen Taifun"
-        corpus: Jeden Beispielsatz hat jemand in Taiwan wirklich so geschrieben – Quelle und Lizenz stehen dabei
-        measured: "Hier wird nichts geschätzt: Wie häufig ein Wort ist, wie schwer es ist und zu welcher Stufe es gehört, ist an einem echten taiwanischen Korpus ausgezählt"
-        memory: "Ein einziger Lernstand hinter jedem Bildschirm: Was du beim Lesen eines Textes lernst, zählt auch im Wörterbuch, in den Übungen und beim Schreiben"
+        note: Dein Name bleibt nur in deinem Browser.
     isnt:
-      heading: Was das hier nicht ist
+      heading: Was TaiwanCards nicht ist
       items:
-        game: Kein Spiel – keine Punkte, keine Abzeichen, keine Bestenlisten und kein Comic-Tierchen, das dir ein schlechtes Gewissen macht, damit du morgen wiederkommst
-        machine: Keine ungeprüften KI-Inhalte. Jede Bedeutung, jedes Beispiel und jede Markierung ist durch die Hände eines Menschen gegangen, und jeder Satz lässt sich bis zu einer überprüfbaren Quelle zurückverfolgen. Die meisten Apps zeigen dir alles, was ein Modell erzeugt hat – diese hier nicht
-        decks: Kein Haufen geteilter Stapel, bei denen dir niemand sagen kann, wer sie erstellt hat, aus welchem Lehrbuch sie stammen und ob die Aussprache für Taiwan überhaupt stimmt
-        china: Kein Kurs aus China, in dem bloß die Zeichen gegen Langzeichen getauscht wurden – auch der Wortschatz, die Aussprache und der halbe Alltag sind anders
-        words: Ein Kurs aus China wird sich kaum lange mit 自由, 民主 oder 人權 aufhalten. Hier gibt es solche Wörter reichlich, und sie fehlen auf keiner Liste
-        course: Kein Lehrplan, den man von der ersten bis zur letzten Lektion absitzen muss – du steigst dort ein, wo du stehst, nimmst, was du brauchst, und überspringst den Rest
-        teacher: Kein Ersatz für eine Lehrkraft – das hier ist die Hälfte, die du zwischen den Unterrichtsstunden erledigst, die Hälfte, bei der dir niemand zusieht, und die Hälfte, die entscheidet, ob du vorankommst
-        hsk: Keine HSK-Vorbereitung – anderer Wortschatz, andere Aussprache und eine andere Welt hinter den Wörtern, selbst wenn du die Prüfung in Langzeichen ablegst
-        simplified: Nirgends Kurzzeichen und kein Schalter, um sie einzublenden – es gibt immer nur die taiwanische Seite, im Wörterbuch genauso wie in den Beispielen und Übungen
-        ads: Nicht werbefinanziert, und das bleibt so – nichts blinkt, nichts unterbricht, nichts lenkt dich vom Lernen ab oder davon, einfach ein Wort nachzuschlagen
-        tracking: Keine Überwachung – keine Analysedienste von Dritten, keinerlei Tracker, und deinen gesamten Lernstand kannst du jederzeit als Datei exportieren, die dir gehört
+        game: "Kein Spiel: keine Punkte, keine Abzeichen, keine Bestenlisten und kein Maskottchen, das sich beleidigt meldet, sobald du einen Tag auslässt"
+        china: "Kein Kurs aus China, bei dem bloß die Kurzzeichen gegen Langzeichen getauscht wurden: Auch Wortschatz, Aussprache und der halbe Alltag sind in Taiwan anders"
+        words: In einem Kurs aus China begegnen dir 自由 (Freiheit), 民主 (Demokratie) und 人權 (Menschenrechte) wohl kaum. Hier gibt es solche Wörter reichlich, und sie fehlen auf keiner Liste
+        course: "Kein Lehrplan, den du von der ersten bis zur letzten Lektion absitzen musst: Du nimmst, was du gerade brauchst, überspringst den Rest und kommst darauf zurück, wenn es so weit ist"
+        teacher: "Kein Ersatz für eine Lehrkraft aus Fleisch und Blut: Die Aussprache baust du am besten mit ihr auf. Hier werden deine Töne und deine Aussprache geprüft, du übst Hörverstehen und machst die offiziellen TOCFL-Probeprüfungen mit den Originalaufnahmen. Gesprächspraxis und ein Gegenüber zum Reden gibt es hier nicht, und daran versucht sich die App auch gar nicht"
+        tracking: "Keine Überwachung: keine Analysedienste von Dritten, keine Tracker. Deinen gesamten Lernstand kannst du jederzeit als Datei exportieren, und die Datei bleibt bei dir"
     counts:
-      heading: Schon vorhanden
+      heading: Schon drin
       radicals: Kangxi-Radikale
       characters: Schriftzeichen
       words: Wörterbucheinträge
       collocations: Redewendungen und Kollokationen
       sentences: Sätze und Beispiele
-    science:
-      heading: "Unter der Haube: quantitative Linguistik"
-      body: "Alles beruht auf Messung: Häufigkeit und Streuung im Korpus, Stärke von Kollokationen, kalibrierte Schwierigkeitsskalen, akustische Referenzen für jede Silbe. Was du siehst, ist die Spitze eines Eisbergs – darunter liegen Jahre des Sammelns, Messens und Prüfens, dazu eigene Bibliotheken und Datensätze, die der Forschung offenstehen. Alles ist frei zugänglich – Wissen gehört allen."
-      points:
-        corpus:
-          title: Gemessen, nicht geschätzt
-          body: Stufen, Schwierigkeit und Reihenfolge der Wörter stammen aus einem taiwanischen Korpus, das wir selbst aufgebaut und vermessen haben – Häufigkeit, Streuung, Kollokationsstärke, Stilebene.
-        open:
-          title: Offen einsehbar
-          body: Die Korpustabellen, das Silbeninventar und die Bibliotheken dahinter sind als Datensätze veröffentlicht, und diese Anwendung ist Open Source. Jede Quelle und jede Lizenz steht auf der Seite mit den Quellenangaben.
-        linked:
-          title: Ein Ort, alles verknüpft
-          body: Ein Zeichen führt zu seinen Wörtern, ein Wort zu echten Sätzen, ein Satz zurück zu seinem Grammatikpunkt – und alles, was dir begegnet, kann direkt in einen Stapel wandern.
-    quality:
-      heading: Woher die Qualität kommt
-      items:
-        audio:
-          title: Offizielle Aufnahmen
-          body: Zeichen und Wörter, eingesprochen für das staatliche Wörterbuch des taiwanischen Bildungsministeriums – nicht synthetisch erzeugt, nicht per Crowdsourcing gesammelt.
-        sources:
-          title: Taiwanische Quellen
-          body: Das staatliche Wörterbuch, die offiziellen Stufenlisten und Häufigkeitstabellen, Gesetzestexte, Nachrichten der Städte.
-        human:
-          title: Hinter jedem Eintrag steht ein Mensch
-          body: Bedeutungen, Beispiele und Verknüpfungen werden von Hand gegengelesen. Die deutsche Ausgabe ist mit maschineller Hilfe entstanden und wird weiter durchgesehen.
-        written:
-          title: Für Deutschsprachige geschrieben
-          body: "Keine Übersetzung aus dem Englischen: Die Erklärungen gehen von dem aus, was das Deutsche dir ins Ohr gelegt hat – vom ich-Laut über das ü bis zu „doch“ und „mal“ – und von den Fallen, die Pinyin stellt, wenn man es deutsch liest."
     tools:
-      heading: Alles, wofür du sonst fünf Apps installieren würdest
-      lede: Aufmachen, und alles ist schon da – nichts einzurichten, nichts zusammenzusuchen.
+      heading: Was drin ist – und wie alles zusammenhängt
+      lede: "Keine lose Sammlung von Bereichen, sondern ein einziges System. Ein Wort aus einer Lektion, einer Prüfung oder deinem eigenen Text landet in deinem Stapel. Derselbe Wörterbucheintrag führt zu den Zeichen, zu echten Sätzen und zur Grammatik. Und Wiederholen, Schreiben, Diktat und Sprechen ergeben einen gemeinsamen Fortschritt. Du musst nichts zusammensuchen und nichts einrichten: aufmachen und lernen."
+    versus:
+      heading: Was TaiwanCards besser kann als die Apps, die du schon nutzt
+      lede: Jede dieser Apps ist auf ihrem Gebiet gut. Aber taiwanisches Mandarin als Ganzes bringt dir keine bei, und miteinander verknüpft sind sie auch nicht.
       items:
-        study:
-          title: Karteikarten
-          body: Alles, was heute fällig ist, plus eine genau bemessene Portion Neues
-        speaking:
-          title: Aussprache
-          body: Sprich es laut aus und sieh, welche Silbe danebenlag – und wie weit
-        writing:
-          title: Handschrift
-          body: Zeichen aus dem Gedächtnis abrufen, dann Strich für Strich schreiben – in der richtigen Reihenfolge
-        zhuyin:
-          title: Zhuyin
-          body: Mit Ohr und Hand, bis dir das lateinische Alphabet nicht mehr dazwischenfunkt
-        tones:
-          title: Töne
-          body: Hören, zeichnen, sprechen – Silbe für Silbe
-        typing:
-          title: Tippen
-          body: Zhuyin und Cangjie – so, wie man in Taiwan tippt
-        reader:
-          title: Texte lesen
-          body: Artikel einfügen und lesen – das Wörterbuch ist schon aufgeschlagen
-        everyday:
-          title: Alltag in Taiwan
-          body: Essen bestellen, Wohnung mieten, Bank, Papierkram – alles, was der Unterricht auslässt
-        placement:
-          title: Einstufungstest
-          body: Fünf Minuten, und du weißt, wo du einsteigst
-        plan:
-          title: Prüfungsplan
-          body: TOCFL-Stufe und Termin angeben – das Tagespensum ergibt sich von selbst
-    core:
-      heading: Ein Wort nachschlagen – und alles sehen, was dazugehört
-      lede: "Aus Radikalen werden Zeichen, aus Zeichen Wörter, aus Wörtern Sätze. Jede Seite zeigt, wie alles zusammenhängt: woraus ein Wort besteht, wo es vorkommt und wie sicher du jeden Teil beherrschst."
-      layers:
-        radicals: Radikale
-        characters: Zeichen
-        words: Wörter
-      facets_note: Ein Wort kennen ist nicht gleich ein Wort kennen. Du kannst es auf dem Papier lesen und trotzdem ins Stocken geraten, sobald du es sagen sollst. Deshalb merkt sich die App jedes Wort in fünf getrennten Fertigkeiten, und nur die, die nachlässt, kommt wieder dran.
-      facets:
-        recognition: du siehst es und erkennst es
-        production: du kommst von der Bedeutung zum Wort
-        reading: du liest es richtig vor
-        tone: der Tonverlauf sitzt – per Stimme geprüft
-        writing: aus dem Gedächtnis, Strich für Strich
-    progress:
-      heading: Du weißt immer, wo du stehst
-      lede: Dasselbe Wissen, auf drei Arten gemessen. Nimm die, die dir etwas sagt.
-      items:
-        tocfl:
-          title: Nach TOCFL-Stufe
-          body: wie nah die nächste Prüfung wirklich ist
-        school:
-          title: Nach TBCL-Niveau
-          body: was Taiwans nationaler Standard auf dieser Stufe von Lernenden erwartet
-        frequency:
-          title: Nach Häufigkeit
-          body: wie viel von einer ganz normalen Seite du schon lesen kannst
-    bring:
-      heading: Was dir ins Auge fällt, wird zum Stapel
-      lede: "Füg einen Text ein: Er wird in Wörter zerlegt, nachgeschlagen und zu einem Stapel, der in denselben Lernstand einfließt wie alles andere."
-      soon: bald
-      items:
-        menu:
-          title: Die Karte im Café oder ein Straßenschild
-          body: Fotografieren – und die Zeichen, die du nicht lesen konntest, kommen in Wörter zerlegt zurück
-        textbook:
-          title: Neue Wörter aus Lehrbuch oder Unterricht
-          body: Die Liste komplett einfügen – Übersetzungen musst du nicht von Hand abtippen
-        song:
-          title: Ein Lied, das du liebst
-          body: Der Liedtext Wort für Wort, mit Aussprache, Tönen und Bedeutungen
-        feed:
-          title: Eine Nachrichtenmeldung, ein Kapitel, ein Kommentar auf Threads
-          body: Mit dem Wörterbuch zur Hand lesen und Neues direkt in einen Stapel schicken
-    instead:
-      heading: Im Vergleich zu dem, was du vielleicht schon nutzt
-      lede: Jede dieser Apps macht ihre Sache gut. Mühsam wird es, wenn fünf davon offen sind und nichts sie miteinander verbindet.
-      closing: Nachschlagen, prüfen, in einen Stapel schicken, zusehen, wie dein Niveau steigt, und dich auf den TOCFL vorbereiten – an einem Ort statt in fünf Tabs.
-      note: "Auf die HSK bereitet dich das hier nicht vor: Der Wortschatz und die Welt dahinter sind andere, selbst wenn du die Prüfung in Langzeichen ablegst."
+        duolingo:
+          theirs: "Bringt dir Putonghua bei: Kurzzeichen, kein Zhuyin, Stufen nicht nach TOCFL. Die Sätze sind für die Übung erfunden und haben mit dem echten Leben nichts zu tun. Die Stimmen sind synthetisch, Grammatik erklärt dir zwischendurch niemand, und Töne werden nicht bewertet."
+          ours: "Hier ist alles vom ersten Wort an taiwanisch: echte Sätze, echte Stimmen, Grammatik mit ihren Feinheiten direkt in der Lektion – und deine Töne werden an deiner eigenen Stimme geprüft."
+        anki:
+          theirs: "Eine leere Hülle: Den Stapel suchst du bei Fremden oder baust ihn selbst, und niemand sagt dir, ob die taiwanischen Lesungen darin stimmen. Was als Nächstes dran ist, entscheidest du selbst."
+          ours: "Hier ist alles schon gesammelt und geprüft: Die Übersetzungen sind verlässlich, die Feinheiten jedes Wortes erklärt. Du musst nichts selbst eintragen und nichts von Fremden nachprüfen. Die Reihenfolge der Wörter ergibt sich aus Stufe und Häufigkeit."
+        pleco:
+          theirs: "Ein Wörterbuch für Mandarin im Allgemeinen: Im Mittelpunkt steht Putonghua, und was in Taiwan anders ist, findest du in den Anmerkungen. Was du als Nächstes lernen sollst, sagt es dir nicht, deine gesprochenen Töne bewertet es nicht, und Add-ons gibt es ab 29,99 $."
+          ours: "Hier steht Taiwan an erster Stelle: echte taiwanische Sätze, Wörter, Aussprache, Texte und Schreibweise. Und derselbe Wörterbucheintrag wandert direkt in die Übungen und in den Wiederholungsplan."
+        skritter:
+          theirs: "Nur Schreiben: eine App für sich, mit eigener Wortliste. Töne werden gezeichnet, nicht gesprochen. Ab 99,99 $ im Jahr."
+          ours: "Hier ist die Strichfolge wirklich taiwanisch – nach der neuesten Fassung des taiwanischen Bildungsministeriums. Und kein Zeichen steht für sich allein: Zum Schreiben gehören Etymologie, Bestandteile und Wörter dazu. Du schreibst genau die Zeichen, die du diese Woche sowieso lernst, und alles fließt in denselben Fortschritt ein."
     compare:
-      heading: Im Vergleich zu dem, was du vielleicht schon nutzt
-      summary: "Apps für Mandarin unterrichten fast immer die Variante Chinas, und die starken Allzweckwerkzeuge überlassen die schwierigen Entscheidungen dir: welcher Stapel, welches Wort als Nächstes, wie oft. TaiwanCards ist mit Absicht enger gefasst und trifft diese Entscheidungen selbst."
-      honest: "Nichts davon macht die anderen zu schlechter Software, und die meisten wollen taiwanisches Mandarin gar nicht unterrichten. Das Ökosystem von Anki ist unerreicht. Plecos Wörterbücher gehen viel tiefer als alles hier. Skritters Handschriftprüfung Strich für Strich ist die beste ihrer Art. Und niemand bringt dich so zuverlässig dazu, morgen wiederzukommen, wie Duolingo. Zhong Chinese, ganz neu aus Taipeh, ist hier die einzige andere App, die das Mandarin Taiwans unterrichtet und nicht das Chinas, und sie ist eine Freude fürs Auge – das Material folgt einem einzigen Lehrbuch und das Wörterbuch ist klein, aber was drin ist, ist echt. 嗨嗨 \U0001F44B\U0001F3FB"
-      toggle: Vollständige Vergleichstabelle anzeigen
-      checked: Stand August 2026, geprüft anhand offizieller Dokumentation und der Einträge in den App-Stores. Funktionen und Preise ändern sich – prüf selbst nach, was dir wichtig ist.
+      honest: Schlecht sind die anderen deshalb nicht. Ankis Ökosystem ist unerreicht, Plecos Wörterbücher gehen tiefer als das Wörterbuch hier, Skritter prüft Handschrift Strich für Strich besser als jede andere App, und niemand bringt dich so zuverlässig dazu, morgen wiederzukommen, wie Duolingo. Für taiwanisches Mandarin von A bis Z reicht trotzdem keine davon.
+      toggle: Vergleichstabelle mit anderen Apps
+      checked: "Stand: August 2026, geprüft anhand der offiziellen Dokumentation und der Einträge in den App-Stores. Funktionen und Preise ändern sich – prüf selbst nach, was dir wichtig ist."
       rows:
         target: Taiwanisches Mandarin als Lernziel
         traditional: Langzeichen
         zhuyin: Zhuyin
         tocfl: TOCFL- und TBCL-Stufen
         order: Entscheidet, was du als Nächstes lernst
-        facets: Erfasste Fertigkeiten pro Eintrag
-        tone: Rückmeldung zu deinen Tönen beim Sprechen
+        facets: Fertigkeiten pro Eintrag
+        tone: Bewertet deine gesprochenen Töne
         handwriting: Handschrift Strich für Strich geprüft
         placement: Einstufungstest
-        scheduler: Wiederholungsplanung
+        scheduler: Wiederholungsplan
         price: Preis
       notes:
         all_of_it: ausschließlich
         simplified: Kurzzeichen
-        generic: sprachneutrale Engine
         deck: je nach Stapel
-        chinese_wide: Chinesisch allgemein
-        only: nur
-        unclear: nicht dokumentiert
+        chinese_wide: Mandarin allgemein
+        only: nichts anderes
         with_pinyin: mit Pinyin
         instead_of_pinyin: statt Pinyin
         seven_bands: sieben Stufen
@@ -4302,64 +4341,33 @@ de:
         community_imports: Community-Importe
         level_freq: erst Stufe, dann Häufigkeit
         fixed_path: fester Lernpfad
-        five: fünf
+        six: sechs
         four: vier
         one: eine
         if_configured: wenn du es einrichtest
         configurable: einstellbar
-        companion_service: Zusatzdienst
+        built_in: eingebaut
         speech_no_tone: Spracherkennung, keine Tonbewertung
         addon_no_tone: Add-ons, keine Töne
         drawn_not_spoken: gezeichnet, nicht gesprochen
         addons: Add-ons
         best_in_class: Klassenbester
-        lookup_only: nur Nachschlagen
+        lookup_only: nur zum Nachschlagen
         fsrs6: FSRS-6
         fsrs_builtin: FSRS eingebaut
         proprietary: proprietär
-        leitner: Leitner-System
-        not_published: nicht veröffentlicht
+        not_published: nicht offengelegt
         no_charge: kostenlos
         freemium: Freemium
-        free_tier: 20 Karten gratis
         free_paid_ios: kostenlos, iOS kostenpflichtig
-        per_year: ab 99,99 $ pro Jahr
+        per_year: ab 99,99 $ im Jahr
         one_time: ab 29,99 $ einmalig
-    wider:
-      heading: Der weitere Markt
-      lede: "Dieselben Fragen an die beliebten Mandarin-Apps für Android und iOS. Ein Fragezeichen heißt: Das Produkt dokumentiert die Funktion weder so noch so – ein fehlender Beleg ist kein Beleg für das Fehlen."
-      checked: Zusammengestellt im August 2026 aus dem jeweiligen Store-Eintrag oder der offiziellen Website des Produkts. Angaben, die nur in Werbetexten stehen, sind als „laut Anbieter“ markiert.
-      product: App
-      type: Art
-      types:
-        course: Kurs
-        reader: Lese-App
-        dictionary: Wörterbuch
-        trainer: Übungen
-        audio: Audiokurs
-      notes:
-        hsk: stattdessen HSK
-        cefr: stattdessen GER
-        no_exam: keine Angabe
-        ios_only: nur iOS-Eintrag
-        tw_textbooks: und Lehrbücher aus Taiwan
-        tagging: Wortschatz-Markierung
-        claimed: laut Anbieter
-        simplified_implied: vermutlich Kurzzeichen
-        no_srs: keine Wiederholungsplanung
-        training_only: Übungen ohne Bewertung
-    complement:
-      heading: Die rechte Hand deiner Lehrkraft
-      limits: "Eine gute Aussprache baut man am besten mit einer Lehrkraft aus Fleisch und Blut auf, und echten Unterricht ersetzt das hier nicht. Was du bekommst: eine Prüfung von Tönen und Aussprache, Übungen zum Hörverstehen und die offiziellen TOCFL-Probeprüfungen mit ihren Aufnahmen – einen Gesprächspartner gibt es hier aber nicht, und die App will auch keinen bieten."
-    honest:
-      heading: Warum es das gibt
-      body: Ich bin Linguist, ich lebe in Taiwan, und das hier ist die App, die ich mir immer gewünscht habe, als ich die Sprache hier gelernt habe. Entstanden ist sie aus einer Masterarbeit in Computerlinguistik und aus sehr viel ganz alltäglicher Praxis – Schilder, Speisekarten, Nachfragen, wenn ich etwas nicht verstanden habe. Werbung gibt es keine und wird es nie geben, und das ist schon der halbe Grund, warum es die App gibt.
     final:
       heading: Fang mit einer Frage an
       body: Mandarin ist neu für dich? Dann geht es bei den Lauten los. Schon ein bisschen gelernt? Fünf Minuten, und die App weiß, wo sie dich abholt.
       cta: Konto erstellen
     gold_card: Taiwan Gold Card
-    disclaimer_html: "TaiwanCards wird von einer einzigen Person entwickelt und gepflegt – einem Linguisten, dessen halbes Leben schon mit Taiwan verbunden ist, bis hin zur %{gold_card} im Portemonnaie. Ministerien, Prüfungen und Publikationen werden nur genannt, um die Herkunft der Daten auszuweisen – das Projekt steht mit keiner dieser Stellen in Verbindung und wird von keiner unterstützt. Fehler sind möglich: keine Gewähr für Richtigkeit, Verfügbarkeit oder Eignung für einen bestimmten Zweck. Nutz es als Lernhilfe und bewahr einen eigenen Export deines Lernstands auf."
+    disclaimer_html: "TaiwanCards wird von einer einzigen Person entwickelt und gepflegt – einem Linguisten, dessen halbes Leben schon mit Taiwan verbunden ist, bis hin zur %{gold_card} im Portemonnaie. Ministerien, Prüfungen und Publikationen werden nur genannt, um die Herkunft der Daten auszuweisen – das Projekt steht mit keiner dieser Stellen in Verbindung und wird von keiner unterstützt. Fehler sind möglich: keine Gewähr für Richtigkeit, Verfügbarkeit oder Eignung für einen bestimmten Zweck. Nutz es als Lernhilfe und sichere deinen Lernstand ab und zu per Export."
   onboarding:
     goal_question: Wie möchtest du lernen?
     goal_hint: Danach richten sich deine Startseite und die Menüs. Du kannst es jederzeit ändern.
@@ -4418,69 +4426,6 @@ de:
       heading: Was du erwarten kannst – und was nicht
       body: Die App erklärt dir, wie man liest und schreibt, zeigt dir Zhuyin und Pinyin und entscheidet, was du als Nächstes lernst. Du kannst beliebige Wörter und Texte hineinladen, sie üben, deinen Fortschritt verfolgen und an Aussprache, Tönen und Wortschatz feilen.
       gap: "Die Aussprache lernst du aber am besten bei einer Lehrkraft mit Mandarin als Muttersprache, und nichts davon ersetzt echten Unterricht. Hier werden deine Töne und deine Aussprache geprüft, du übst Hörverstehen und bearbeitest die offiziellen TOCFL-Probeprüfungen mit ihren Aufnahmen – es gibt aber keine echte Unterhaltung und kein Gespräch mit einem anderen Menschen: Das hat sich die App nicht vorgenommen. Sieh sie als rechte Hand deiner Lehrkraft, nicht als deren Ersatz."
-    path:
-      done_cta: Zur Startseite und zu deinen Karten →
-      back: "← Zurück zu allen Schritten"
-      title: Dein Weg
-      lede: Die Reihenfolge, die wir empfehlen. Die Schritte werden automatisch abgehakt, während du die App nutzt – du kannst sie aber auch von Hand abhaken.
-      counter: "%{done} von %{total} erledigt"
-      optional: optional
-      now: jetzt
-      open: Öffnen
-      mark_done: Als erledigt markieren
-      undo: Markierung aufheben
-      progress: "%{done} von %{target} Wiederholungen"
-      kinds:
-        theory: Theorie
-        practice: Übung
-      done_heading: Alle Schritte erledigt
-      done_body: Die Grundlagen sitzen. Deine ersten Karten warten schon – ab jetzt entscheidet die App, was sie dir in welcher Reihenfolge zeigt.
-      after_heading: Wie es weitergeht
-      after_body: "Sobald die Grundlagen stehen, entscheidet die App, was sie dir zeigt: zuerst nach Stufe, innerhalb der Stufe nach Häufigkeit. Den Rest nimmst du dir, wenn du ihn brauchst – „Texte lesen“, Aussprache, Schreiben von Hand und eigene Stapel aus jedem beliebigen Text."
-      change: Startstufe ändern
-      steps:
-        hanzi:
-          title: Wie ein Zeichen aufgebaut ist
-          body: "Bevor du Zeichen gleich dutzendweise lernst, lohnt sich ein Blick darauf, woraus sie bestehen: Das Radikal trägt die Bedeutung, der Lautträger den Klang, und die Strichfolge folgt bei allen denselben Regeln. Nach dieser Seite sind Zeichen keine Bildchen mehr, sondern ein System."
-        course:
-          title: "Der Kurs: die ersten Lektionen"
-          body: Ab hier kommst du mit Lektionen leichter voran als mit zufälligen Wörtern. Jede ist ein Dialog aus dem Leben in Taipeh; darunter stehen Wortschatz und Grammatik, dazu Übungen, die dich abfragen. Mit einem Klick wird aus der Lektion ein Stapel. Der Schritt zählt, sobald du deine erste Lektion abgeschlossen hast.
-        zhuyin_theory:
-          title: Wie die Laute funktionieren
-          body: "Sieh dir zuerst an, woraus eine Silbe besteht: womit sie anfangen kann, womit sie enden kann und was der Ton bewirkt. Die Zhuyin-Zeichen kommen in Gruppen, und jede Gruppe hat ihren eigenen Button, der genau diese Gruppe übt und sonst nichts."
-        tones_theory:
-          title: Wie die Töne funktionieren
-          body: "Vier Töne plus der neutrale – und die taiwanischen Besonderheiten, die Lehrbücher aus China weglassen: Der 3. Ton bleibt meist tief, statt wieder anzusteigen, und 一 und 不 ändern ihren Ton je nachdem, was folgt. Lies es durch und geh dann direkt von derselben Seite aus zur Übung."
-        tones:
-          title: Die vier Töne hören
-          body: "In Taiwan klingen die Töne nicht wie in den Lehrbüchern aus China: Der 3. Ton bleibt meist tief und steigt nicht wieder an. Du übst mit Studioaufnahmen jeder Silbe, abwechselnd mit einer Männer- und einer Frauenstimme."
-        phrases:
-          title: Lernen, was die Leute wirklich sagen
-          body: "Satzmuster, mit denen du durch einen Tag in Taiwan kommst – auch die Hälfte, die du nur verstehen musst: was man dich an der Kasse fragt."
-        bridge:
-          title: Von Pinyin zu Zhuyin wechseln
-          body: "Die Laute kennst du schon. Hier ordnest du sie den Zeichen zu, mit denen Taiwan sie schreibt, und lernst die Fallen kennen: den leeren Reim, y und w, die zusammengezogenen Auslaute iu, ui und un."
-        readings:
-          title: Taiwanische Lesungen neu lernen
-          body: Wörter, die in Taiwan anders gelesen werden als in China, und die vollen Töne, die Taiwan dort behält, wo Lehrbücher einen neutralen Ton angeben.
-        placement:
-          title: Deine Stufe finden
-          body: Ein kurzer adaptiver Test zu Hörverstehen, Tönen, Zeichen, Wortschatz und Sätzen. Er legt deine Startstufe fest und markiert, was du schon kannst.
-        zhuyin:
-          title: Zhuyin (ㄅㄆㄇㄈ)
-          body: "Taiwans Lautschrift: 37 Zeichen und vier Tonzeichen. Neben Pinyin wirkt das anfangs wie Mehrarbeit – aber Zhuyin steht in taiwanischen Wörterbüchern und Lehrbüchern bei den Lesungen, und damit wird hier getippt. Wenn du es einmal kannst, wird alles danach leichter."
-        drill:
-          title: Die Laute erkennen
-          body: Eine Übung zu Anlauten, Auslauten und Tönen, bis du sie ohne Nachdenken erkennst. Ein Durchgang reicht zum Abhaken, aber es lohnt sich, wiederzukommen.
-        typing:
-          title: Mit Zhuyin tippen
-          body: Genau die Belegung, die in Taiwan auf die Tastaturen gedruckt ist. Ohne sie kannst du weder eine Nachricht noch eine Suchanfrage schreiben. Der Schritt zählt, sobald du zehn Wörter richtig getippt hast.
-        first_cards:
-          title: Deine ersten Zeichen und Wörter
-          body: "Die Zeichen kommen sofort dran, statt auf später verschoben zu werden: Du fängst mit den häufigsten an. Zwanzig Wiederholungen, und der Schritt ist geschafft."
-        plan:
-          title: Ein Plan für deine Prüfung
-          body: Wenn du den TOCFL brauchst, nenn Stufe und Datum, und die App berechnet dein Tagespensum. Wenn nicht, überspring diesen Schritt.
   notices:
     title: Taiwan schwarz auf weiß
     subject: "Betreff:"

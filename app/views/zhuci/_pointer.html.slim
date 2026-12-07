@@ -1,0 +1,14 @@
+- spellings = pointer.variants.map { |row| row["text"] }
+.scroll-mt-20.rounded-xl.border.border-dashed.border-border.px-4.py-3 id=pointer.anchor
+  .flex.flex-wrap.items-baseline.gap-2
+    span.text-3xl.font-semibold lang="zh-TW" = pointer.text
+    - reading, reading_css = headline_reading({"pinyin" => pointer.pinyin, "zhuyin" => pointer.zhuyin})
+    span.text-sm.text-muted-foreground class=reading_css = reading
+    - if spellings.any?
+      span.text-xs.text-muted-foreground lang="zh-TW" = "· #{t("zhuci.in_chat")}: #{spellings.join("、")}"
+    span.ml-auto.shrink-0.rounded-full.border.border-border.text-xs.text-muted-foreground class="px-2 py-0.5" = t("zhuci.pointer")
+  p.mt-2.text-sm.leading-relaxed = pointer.summary
+  - if pointer.lessons.any?
+    .mt-2.flex.flex-wrap.gap-2.text-xs
+      - pointer.lessons.each do |lesson|
+        = link_to lesson.title(I18n.locale), grammar_lesson_path(lesson.slug), class: "inline-flex min-h-11 items-center rounded-full border border-border px-3 text-muted-foreground hover:bg-muted md:min-h-8"

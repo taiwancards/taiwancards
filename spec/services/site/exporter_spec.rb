@@ -158,7 +158,7 @@ RSpec.describe Site::Exporter do
   it "opens the landing with its own introduction and sends the visitor to the app to start" do
     html = page("ru", "index.html")
 
-    expect(html).to(include(I18n.t("landing.hero.lede.variety", locale: :ru).first))
+    expect(Nokogiri::HTML5(html).text).to(include(I18n.t("landing.hero.lede.variety", locale: :ru).first))
     expect(html).to(include("href=\"#{app_url}/ru/login\""))
     expect(html).not_to(include("data-door"))
     expect(html).not_to(match(/action="\//))
@@ -224,11 +224,11 @@ RSpec.describe Site::Exporter do
 
   it "sends every place to start to the app, and carries the name hook without Stimulus" do
     html = page("en", "index.html")
-    start = Nokogiri::HTML5(html).at_css("#start")
+    start = Nokogiri::HTML5(html).at_css("#tools")
     lesson = Site::Starts.new.first_named_lesson
 
-    expect(start.css("a").pluck("href")).to(
-      eq(["course", "course/#{lesson.slug}", "exams", "graded", "grammar"].map { |path| "#{app_url}/en/#{path}" })
+    expect(start.css("dl a").pluck("href")).to(
+      eq(["course", "course/#{lesson.slug}", "grammar", "graded", "exams"].map { |path| "#{app_url}/en/#{path}" })
     )
     expect(start.at_css("[data-controller='name-hook'] input[data-name-hook-target='name']")).to(be_present)
     expect(html).to(include("[data-name-hook-target=name]", "[data-name-hook-target=link]"))

@@ -14,7 +14,7 @@ module Pronunciation
         s = vals.sort
         {
           "median" => DTW::Statistics.median(s),
-          "mad" => DTW::Statistics.median_absolute_deviation(s),
+          "mad" => DTW::Statistics.robust_sigma(s),
           "sd" => DTW::Statistics.standard_deviation(s),
           "p05" => percentile(s, 0.05),
           "p95" => percentile(s, 0.95),
@@ -49,7 +49,7 @@ module Pronunciation
         low = columns.map { |c| percentile(c, BAND_CORE) }
         high = columns.map { |c| percentile(c, 1.0 - BAND_CORE) }
         {
-          "spread" => columns.map { |c| [DTW::Statistics.median_absolute_deviation(c), SPREAD_FLOOR].max.round(3) },
+          "spread" => columns.map { |c| [DTW::Statistics.robust_sigma(c), SPREAD_FLOOR].max.round(3) },
           "low" => low.each_index.map { |i| widen(low[i], high[i], -1).round(3) },
           "high" => low.each_index.map { |i| widen(low[i], high[i], 1).round(3) },
           "n_band" => usable.length,
@@ -73,7 +73,7 @@ module Pronunciation
 
         n = curves[0].length
         center = Array.new(n) { |i| DTW::Statistics.median(curves.map { |c| c[i] }) }
-        sigma = Array.new(n) { |i| DTW::Statistics.median_absolute_deviation(curves.map { |c| c[i] }) }
+        sigma = Array.new(n) { |i| DTW::Statistics.robust_sigma(curves.map { |c| c[i] }) }
         {"center" => center, "sigma" => sigma, "n" => curves.length}
       end
 
@@ -237,7 +237,7 @@ module Pronunciation
         med = Array.new(n) { |i| DTW::Statistics.median(curves.map { |c| c[i] }) }
         dists = curves.map { |c| Math.sqrt(c.each_with_index.sum { |v, i| (v - med[i]) ** 2 } / n) }
         m = DTW::Statistics.median(dists)
-        s = DTW::Statistics.median_absolute_deviation(dists)
+        s = DTW::Statistics.robust_sigma(dists)
         return [rows, 0] if s <= 1e-9
 
         kept = rows.each_with_index.reject { |_r, i| (dists[i] - m) / s > 3.5 }.map(&:first)

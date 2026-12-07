@@ -1,12 +1,17 @@
 - content_for(:title, "#{@entry.text} · #{t("zhuci.title")}")
 - locale = Locales.key
-- examples = Array(@entry.data["examples"]).select { |row| row.is_a?(Hash) && row["zh"].present? }
-- sentence_readings(examples.map { |row| row["zh"] }) if examples.any?
+- examples = @examples
+- by_sense = examples.group_by { |row| row["sense"] }
+- uses = @senses.size > 1 ? @senses : []
+- voiced = examples.any? { |row| row["sentence"].present? && Huayu::ListeningClips.for_text(row["sentence"]) }
 
 .py-6.space-y-6
-  = link_to zhuci_path, class: "inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground" do
-    span ←
-    span = t("zhuci.back")
+  nav.flex.items-center.justify-between.gap-3.text-sm
+    = link_to zhuci_path, class: "inline-flex min-h-11 items-center gap-1 text-muted-foreground hover:text-foreground md:min-h-8" do
+      span ←
+      span = t("zhuci.back")
+    - if voiced
+      = render("shared/audio_speed")
 
   header.space-y-3
     .flex.items-center.gap-4
@@ -35,6 +40,16 @@
     p.rounded-xl.border.px-4.py-3.text-sm.leading-relaxed class="border-primary/30 bg-primary/5" = force
   = regional_note("particles", @entry.text, css: nil)
 
+  - if uses.any?
+    nav.space-y-2 aria-label=t("zhuci.uses")
+      h2.text-sm.font-semibold.uppercase.tracking-wide.text-muted-foreground = t("zhuci.uses")
+      ol.grid.max-w-2xl.gap-1.text-sm class="sm:grid-cols-2"
+        - uses.each_with_index do |sense, index|
+          li
+            a.flex.min-h-11.items-center.gap-2.rounded-lg.px-2.hover:bg-muted class="md:min-h-8" href="##{sense["key"]}"
+              span.w-5.shrink-0.text-right.text-muted-foreground = index + 1
+              span = sense["title_#{locale}"].presence || sense["title_en"]
+
   - body = Array(@entry.data.dig("body", locale))
   - if body.any?
     section.space-y-3.text-sm.leading-relaxed
@@ -48,23 +63,41 @@
       ul.space-y-2
         - variants.each do |variant|
           li.rounded-xl.border.border-border.bg-card.px-3.py-2
-            .flex.items-baseline.gap-2
+            .flex.flex-wrap.items-baseline.gap-x-2.gap-y-1
               span.text-xl.font-semibold lang="zh-TW" = variant["text"]
-              span.text-xs.text-muted-foreground = variant["zhuyin"]
+              - if variant["zhuyin"].present?
+                span.text-xs.text-muted-foreground = variant["zhuyin"]
+              - unless variant["write"].nil?
+                span.rounded-full.border.text-xs class="px-2 py-0.5 #{variant["write"] ? "border-primary/40 text-primary" : "border-border text-muted-foreground"}"
+                  = t(variant["write"] ? "zhuci.write_yes" : "zhuci.write_no")
+            - where = Zhuci::Guide.localized(variant, "where")
+            - if where.present?
+              p.mt-1.text-xs.text-muted-foreground = where
             p.mt-1.text-sm.leading-relaxed.text-muted-foreground = Locales.pick(variant)
 
-  - if examples.any?
+  - if uses.any?
+    - uses.each_with_index do |sense, index|
+      section.scroll-mt-20.space-y-3 id=sense["key"]
+        header.space-y-1
+          h2.text-base.font-semibold
+            span.mr-2.text-muted-foreground = index + 1
+            span = sense["title_#{locale}"].presence || sense["title_en"]
+          p.text-sm.leading-relaxed.text-muted-foreground = sense["gist_#{locale}"].presence || sense["gist_en"]
+          - lessons = Array(sense["lessons"]).filter_map { |slug| @sense_lessons[slug] }
+          - if lessons.any?
+            .flex.flex-wrap.gap-2.pt-1.text-xs
+              - lessons.each do |lesson|
+                = link_to grammar_lesson_path(lesson.slug), class: "inline-flex min-h-11 items-center rounded-full border border-border px-3 text-muted-foreground hover:bg-muted md:min-h-8" do
+                  = "#{t("zhuci.as_grammar")}: #{lesson.title(I18n.locale)}"
+        - rows = Array(by_sense[sense["key"]])
+        - if rows.any?
+          ul.space-y-3
+            = render(partial: "zhuci/example", collection: rows, as: :example, locals: {lines: @lines})
+  - elsif examples.any?
     section.space-y-2
       h2.text-sm.font-semibold.uppercase.tracking-wide.text-muted-foreground = t("zhuci.examples")
       ul.space-y-3
-        - examples.each do |example|
-          li.space-y-1.rounded-xl.border.border-border.bg-card.px-4.py-3
-            p.text-lg.leading-relaxed lang="zh-TW" = example["zh"]
-            = reading_lines(example["zh"])
-            p.text-sm = Locales.pick(example)
-            - note = example["note_#{locale}"].presence || example["note_en"].presence
-            - if note
-              p.text-xs.leading-relaxed.text-muted-foreground = note
+        = render(partial: "zhuci/example", collection: examples, as: :example, locals: {lines: @lines})
 
   - warning = @entry.data.dig("warning", locale).presence
   - if warning
@@ -74,11 +107,11 @@
   nav.flex.items-center.justify-between.gap-3.border-t.border-border.pt-4.text-sm
     div
       - if previous
-        = link_to zhuci_entry_path(previous.text), class: "text-muted-foreground hover:text-foreground" do
+        = link_to zhuci_entry_path(previous.text), class: "inline-flex min-h-11 items-center text-muted-foreground hover:text-foreground md:min-h-8" do
           span ←
           span.ml-1 lang="zh-TW" = previous.text
     div
       - if following
-        = link_to zhuci_entry_path(following.text), class: "text-muted-foreground hover:text-foreground" do
+        = link_to zhuci_entry_path(following.text), class: "inline-flex min-h-11 items-center text-muted-foreground hover:text-foreground md:min-h-8" do
           span.mr-1 lang="zh-TW" = following.text
           span →

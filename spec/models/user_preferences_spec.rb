@@ -85,17 +85,5 @@ RSpec.describe User do
 
       expect(user.practice_runs).to(eq("pinyin" => 2, "zhuyin" => 1))
     end
-
-    it "adds and removes path steps without duplicating them" do
-      user.save!
-      user.mark_path_step!("intro")
-      user.mark_path_step!("intro")
-
-      expect(user.path_steps_done).to(eq(["intro"]))
-
-      user.unmark_path_step!("intro")
-
-      expect(user.path_steps_done).to(be_empty)
-    end
   end
 end

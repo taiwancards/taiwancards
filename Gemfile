@@ -10,8 +10,8 @@ gem "anthropic", require: false
 gem "aws-sdk-s3", require: false
 gem "bcrypt"
 gem "bootsnap", require: false
-gem "dsprb", ">= 2.0"
-gem "dtwrb", ">= 1.0"
+gem "dsprb", "~> 2.1", ">= 2.1.1"
+gem "dtwrb", "~> 1.2"
 gem "fastimage", require: false
 gem "importmap-rails"
 gem "json", ">= 3.0"
@@ -30,7 +30,7 @@ gem "solid_cache"
 gem "stimulus-rails"
 gem "tailwindcss-rails"
 gem "turbo-rails"
-gem "twfilter", "~> 0.1"
+gem "twfilter", "~> 0.2"
 gem "tzinfo-data", platforms: %i[ windows jruby ]
 
 group :development, :test do

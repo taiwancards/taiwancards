@@ -86,10 +86,8 @@ RSpec.describe "Desks" do
     expect(response.body).not_to(include("Readiness by TOCFL level"))
   end
 
-  it "tells a guided learner above A2 that the course is below their level and points to graded reading" do
-    learner = create(:user, prefs: {"goal" => "guided", "start_level" => "experienced", "level" => "5"})
-    Onboarding::Path.new(learner).steps.each { |step| learner.mark_path_step!(step[:key]) }
-    sign_in(learner)
+  it "tells a guided learner above B1 that the course is below their level and points to graded reading" do
+    sign_in(create(:user, prefs: {"goal" => "guided", "start_level" => "experienced", "level" => "6"}))
 
     get("/desk")
 
@@ -109,8 +107,47 @@ RSpec.describe "Desks" do
       card = Nokogiri::HTML(response.body).at_css("#setup-offer")
       expect(card).to(be_present)
       expect(card.text).to(include(I18n.t("doors.setup.title"), I18n.t("doors.setup.body")))
-      expect(card.css("a").pluck("href")).to(eq(%w[/en/start /en/path]))
+      expect(card.css("a").pluck("href")).to(eq(%w[/en/start]))
     end
+  end
+
+  def memory!(user, word, facet, due_at:, state: :review)
+    LexemeMemory.create!(user:, lexeme: word, facet:, state:, due_at:, activated_at: 2.days.ago)
+  end
+
+  def tiles
+    block = Nokogiri::HTML(response.body).at_css("#desk-start").ancestors("section").first
+    block.css(".text-3xl").to_h { |node| [node.next_element.text, node.text] }
+  end
+
+  it "counts due cards, not words, and new words still allowed today on the tiles" do
+    user = sign_in(create(:user, prefs: {"goal" => "guided", "start_level" => "experienced", "level" => "3"}))
+    word = create(:lexeme, kind: :word, text: "到期")
+    other = create(:lexeme, kind: :word, text: "明天")
+    memory!(user, word, :recognition, due_at: 1.hour.ago)
+    memory!(user, word, :listening, due_at: 1.hour.ago)
+    memory!(user, other, :recognition, due_at: 1.day.from_now)
+    memory!(user, other, :reading, due_at: 1.hour.ago, state: :unseen)
+    allow_any_instance_of(Study::DailyLoad).to(receive(:remaining).and_return(7))
+
+    get("/en/desk")
+
+    expect(tiles).to(include(I18n.t("desk.due") => "2", I18n.t("desk.unseen") => "7"))
+    expect(Nokogiri::HTML(response.body).css("#desk-start span").map(&:text)).to(
+      eq([I18n.t("desk.start"), I18n.t("desk.start_hint")])
+    )
+  end
+
+  it "shows an exam candidate the daily allowance of new words" do
+    tocfl_level
+    user = sign_in(create(:user, prefs: {"goal" => "tocfl", "level" => "1", "study" => {"daily_new_limit" => 12}}))
+    StudyPlan.create!(user:, target_level: "Novice1", target_date: 30.days.from_now.to_date)
+
+    get("/en/desk")
+
+    expect(response.body).to(include(I18n.t("desk.exam.quota", count: Study::DailyLoad.new(user).quota)))
+    expect(Study::DailyLoad.new(user).quota).to(be >= 12)
+    expect(response.body).to(include("words a day"))
   end
 
   it "drops the card once the goal and the starting point are known" do

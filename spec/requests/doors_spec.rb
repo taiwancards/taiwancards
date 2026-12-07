@@ -325,7 +325,7 @@ RSpec.describe "Doors for a newcomer", :no_auth do
       get("/desk")
 
       expect(response.body).not_to(include("id=\"language-dialog\"", "id=\"setup-strip\""))
-      expect(response.body).to(include("id=\"setup-offer\"", "/en/start", "/en/path"))
+      expect(response.body).to(include("id=\"setup-offer\"", "/en/start"))
       expect(response.body).to(include(I18n.t("doors.setup.no_goal")))
     end
 

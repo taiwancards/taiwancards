@@ -1,0 +1,36 @@
+- block = local_assigns.fetch(:block)
+- ctx = local_assigns.fetch(:ctx)
+- title = block.part("title")
+- issuer = block.part("issuer")
+- closing = block.part("closing")
+
+article.form-sheet.course-form class=("course-form-#{block.style}" if block.style) aria-label=(title&.zh || block.detail("heading"))
+  header.form-head
+    - if issuer
+      = render("course/part", part: issuer, ctx:, css: "form-issuer")
+    - if block.detail("heading")
+      .form-kind lang="zh-TW" = block.detail("heading")
+    - if title
+      = render("course/part", part: title, ctx:, css: "course-form-title")
+    - if (about = block.caption("about", I18n.locale)).present?
+      p.text-sm.leading-relaxed.text-muted-foreground = about
+
+  - fields = block.parts_of("field")
+  - if fields.any?
+    .form-fields
+      - fields.each do |field|
+        = render("course/part", part: field, ctx:, css: (field.detail("heading") ? "course-form-section" : "course-form-field"))
+
+  - rows = block.parts_of("row")
+  - if rows.any?
+    ul.course-form-rows
+      - rows.each do |row|
+        li
+          - before, after = course_row_marks(row)
+          = render("course/part", part: row, ctx:, css: "course-form-row", before:, after:)
+
+  - block.parts_of("handwriting").each do |note|
+    = render("course/part", part: note, ctx:, css: "course-ink")
+
+  - if closing
+    = render("course/part", part: closing, ctx:, css: "form-foot")

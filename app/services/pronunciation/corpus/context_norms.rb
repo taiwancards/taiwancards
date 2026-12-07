@@ -15,9 +15,18 @@ module Pronunciation
       end
 
       def call
-        cells, timing, codas = gather
+        cells, timing, codas = gather(:fitting)
         kept = cells.select { |_, curves| curves.length >= MIN_CELL }
-        @io&.puts("  tone cells #{kept.length} of #{cells.length}, tokens #{cells.values.sum(&:length)}")
+        lent = gather(:donor).first
+        topped = lent
+          .reject { |cell, _| kept.key?(cell) }
+          .to_h { |cell, curves| [cell, cells.fetch(cell, []) + curves] }
+          .select { |_, curves| curves.length >= MIN_CELL }
+        kept.merge!(topped)
+        @io&.puts(
+          "  tone cells #{kept.length} of #{cells.length}, tokens #{cells.values.sum(&:length)}, " \
+            "#{topped.length} topped up from #{lent.values.sum(&:length)} lent"
+        )
         stretch = lengths(timing)
         @io&.puts("  duration by position #{stretch.map { |k, v| "#{k} ×#{v}" }.join(", ")}")
         coda = coda_factors(codas)
@@ -44,12 +53,12 @@ module Pronunciation
 
       private
 
-      def gather
+      def gather(speakers)
         cells = Hash.new { |hash, cell| hash[cell] = [] }
         timing = Hash.new { |hash, spot| hash[spot] = [] }
         codas = Hash.new { |hash, onset| hash[onset] = [] }
 
-        recordings.each_value do |group|
+        recordings(speakers).each_value do |group|
           next if group.length < 2
 
           group.sort_by! { |row| row["_index"].to_i }
@@ -116,11 +125,11 @@ module Pronunciation
           .to_h
       end
 
-      def recordings
+      def recordings(speakers)
         found = Hash.new { |hash, file| hash[file] = [] }
 
         Tokens.available.each do |key|
-          Tokens.each(key, raw: true) do |row|
+          Tokens.each(key, raw: true, speakers: speakers) do |row|
             next if row["_n_syllables"].to_i < 2
 
             found[row["_file"]] << row.merge("_key" => key)

@@ -1,0 +1,20 @@
+- check = local_assigns.fetch(:check)
+- option_classes = "min-h-11 w-full rounded-lg border border-border px-3 py-2 text-left text-sm transition-colors hover:bg-muted md:min-h-0"
+
+li.space-y-3.rounded-xl.border.border-border.bg-card.p-4[
+  data-controller="course-task" data-course-task-kind-value="truth"
+  data-course-task-answer-value=(check.answer ? 0 : 1)
+  data-course-task-right-label-value=t("course.right") data-course-task-wrong-label-value=t("course.wrong")
+  data-task-id=check.key data-action="course-task:done->course-quiz#record" ]
+  .flex.items-start.gap-2
+    span.shrink-0.text-xs.tabular-nums.text-muted-foreground data-task-number="" = "#{local_assigns.fetch(:index) + 1}."
+    p.min-w-0.flex-1.break-words.text-xl.font-semibold lang="zh-TW" = persona_text(check.zh, Huayu::CoursePersona::MANDARIN)
+  .grid.grid-cols-2.gap-2
+    button class=option_classes type="button" data-course-task-target="option" data-slot=0 data-action="course-task#choose"
+      = t("course.checks.true")
+    button class=option_classes type="button" data-course-task-target="option" data-slot=1 data-action="course-task#choose"
+      = t("course.checks.false")
+  p.text-sm aria-live="polite" data-course-task-target="feedback"
+  - if (translation = check.translated(I18n.locale)).present?
+    p.text-sm.leading-relaxed.text-muted-foreground hidden=true data-course-task-target="note"
+      = persona_text(translation, check.translated_in(I18n.locale))

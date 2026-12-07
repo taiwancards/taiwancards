@@ -47,6 +47,42 @@ RSpec.describe Study::Run do
     expect(described_class.resume(described_class.start(mode: "daily").state)).to(be_examples)
   end
 
+  it "keeps the cards a sitting started with, however the schedule moves meanwhile" do
+    run = described_class.start(mode: "desk", collection: deck, random: Random.new(5))
+    queue = described_class.resume(run.state).queue
+    LexemeMemory
+      .owned_by(user)
+      .where(lexeme: characters.first)
+      .update_all(state: LexemeMemory.states[:review], due_at: 1.hour.from_now, stability: 3)
+    late = create(:lexeme, kind: :character, text: "晚")
+    deck.add_lexeme(late)
+    LexemeMemory.create!(
+      user:,
+      lexeme: late,
+      facet: :recognition,
+      state: :review,
+      due_at: 1.day.ago,
+      activated_at: 2.days.ago
+    )
+
+    expect(queue).not_to(be_empty)
+    expect(run.total).to(eq(queue.size))
+    expect(described_class.resume(run.state).queue).to(eq(queue))
+    expect(described_class.resume(run.state.deep_dup).queue).to(eq(queue))
+  end
+
+  it "packs a full sitting of 200 cards into a small part of the session cookie" do
+    facets = LexemeMemory.facets.keys
+    tokens = Array.new(200) { |index| "#{333_000 + (index * 997)}:#{facets[index % facets.size]}" }
+
+    packed = described_class.pack_cards(tokens)
+    state = {"sid" => SecureRandom.uuid, "mode" => "daily", "cards" => packed, "total" => 200}
+
+    expect(described_class.unpack_cards(packed)).to(eq(tokens))
+    expect(packed.bytesize).to(be < 1_250)
+    expect(state.to_json.bytesize).to(be < 1_350)
+  end
+
   it "does not add component characters to a desk run on resume" do
     deck.update!(settings: {})
 

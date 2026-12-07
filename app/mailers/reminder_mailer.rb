@@ -17,6 +17,8 @@ class ReminderMailer < ActionMailer::Base
       @settings_url = open_url(profile_url(locale: I18n.locale, anchor: "mail", only_path: true))
       @off_url = unsubscribe_all_url
       @subject = letter.subject
+      @lead = letter.lead
+      @button = letter.button
       headers["List-Unsubscribe"] = "<#{@off_url}>"
       headers["List-Unsubscribe-Post"] = "List-Unsubscribe=One-Click"
 

@@ -25,7 +25,6 @@ RSpec.describe Study::PlanCalculator do
     expect(calc.remaining).to(eq(5))
     expect(calc.days_left).to(eq(4))
     expect(calc.daily_new_quota).to(eq(2))
-    expect(calc.est_minutes_per_day).to(eq(3))
   end
 
   it "counts known words as done and excludes higher levels" do

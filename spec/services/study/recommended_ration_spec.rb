@@ -20,6 +20,7 @@ RSpec.describe Study::CardSet do
   before do
     Current.user = user
     user.update!(prefs: user.prefs.merge("level" => "3"))
+    allow(Huayu::ListeningClips).to(receive(:for_text).and_return("clip.mp3"))
   end
 
   after { Current.user = nil }
@@ -54,10 +55,12 @@ RSpec.describe Study::CardSet do
     sentence
   end
 
+  def picked(size) = described_class.new.sitting(mode: "daily", size:).map { |token| token.split(":").first.to_i }.uniq
+
   it "mixes grammar into the recommended sitting" do
     grammar_point("V了1", 1)
 
-    ids = described_class.new.select(mode: "daily", size: 20)
+    ids = picked(20)
 
     expect(Lexeme.where(id: ids).where(kind: :grammar)).to(be_any)
   end
@@ -69,7 +72,7 @@ RSpec.describe Study::CardSet do
       LexemeMemory.create!(lexeme: word, facet: :recognition, user:, state: :unseen, activated_at: 1.day.ago)
     end
 
-    ids = described_class.new.select(mode: "daily", size: 20)
+    ids = picked(20)
 
     expect(Lexeme.where(id: ids).where(kind: :grammar)).to(be_any)
   end
@@ -89,7 +92,7 @@ RSpec.describe Study::CardSet do
     other = known_word("咖啡")
     sentence = voiced_sentence("我喝咖啡。", words: [known, other])
 
-    ids = described_class.new.select(mode: "daily", size: 20)
+    ids = picked(20)
 
     expect(ids).to(include(sentence.id))
   end
@@ -99,7 +102,7 @@ RSpec.describe Study::CardSet do
     unknown = create(:lexeme, kind: :word, text: "紅茶")
     sentence = voiced_sentence("我喝紅茶。", words: [known, unknown])
 
-    ids = described_class.new.select(mode: "daily", size: 20)
+    ids = picked(20)
 
     expect(ids).not_to(include(sentence.id))
   end
@@ -107,7 +110,7 @@ RSpec.describe Study::CardSet do
   it "holds back a sentence that has no recording" do
     silent = voiced_sentence("我喝水。", words: [known_word("喝")], audio: nil)
 
-    ids = described_class.new.select(mode: "daily", size: 20)
+    ids = picked(20)
 
     expect(ids).not_to(include(silent.id))
   end
@@ -115,7 +118,7 @@ RSpec.describe Study::CardSet do
   it "holds back a sentence graded above the level the learner is working toward" do
     hard = voiced_sentence("我喝咖啡。", words: [known_word("喝")], level: 6)
 
-    ids = described_class.new.select(mode: "daily", size: 20)
+    ids = picked(20)
 
     expect(ids).not_to(include(hard.id))
   end
@@ -125,7 +128,7 @@ RSpec.describe Study::CardSet do
     later = voiced_sentence("我想喝。", words: [word], level: 3)
     sooner = voiced_sentence("我喝。", words: [word], level: 1)
 
-    ids = described_class.new.select(mode: "daily", size: 7)
+    ids = picked(7)
 
     expect(ids & [sooner.id, later.id]).to(eq([sooner.id]))
   end
@@ -133,7 +136,7 @@ RSpec.describe Study::CardSet do
   it "holds back a sentence the learner has no word for" do
     stray = voiced_sentence("你好。", words: [])
 
-    ids = described_class.new.select(mode: "daily", size: 20)
+    ids = picked(20)
 
     expect(ids).not_to(include(stray.id))
   end

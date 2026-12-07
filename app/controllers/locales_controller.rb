@@ -7,7 +7,7 @@ class LocalesController < ApplicationController
     code = params[:code].to_s
     return redirect_to(back_here(I18n.locale)) unless Locales.known?(code)
 
-    cookies.permanent[:locale] = {value: code, same_site: :lax}
+    cookies[:locale] = {value: code, expires: Authentication::COOKIE_LIFETIME, same_site: :lax}
     choose_language(code) if authenticated?
 
     redirect_to(back_here(code))

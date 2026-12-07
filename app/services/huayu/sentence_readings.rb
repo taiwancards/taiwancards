@@ -4,24 +4,69 @@ module Huayu
   class SentenceReadings
     HAN = /\p{Han}/
     Line = Data.define(:zhuyin, :pinyin)
+    Pin = Data.define(:range, :readings)
 
     def initialize(analyzer: TextAnalyzer.new)
       @analyzer = analyzer
     end
 
-    def call(sentences)
+    def call(sentences, pins: {})
       texts = Array(sentences).map(&:to_s).uniq.reject(&:blank?)
       return {} if texts.empty?
 
       chunks = texts.map { |text| SpokenReading.resplit(@analyzer.segment(text)) }
-      preload(chunks.flatten)
-      texts.zip(chunks).to_h { |text, tokens| [text, compose(tokens)] }
+      cuts = texts.zip(chunks).map { |text, tokens| cut(text, tokens, Array(pins[text])) }
+      preload(chunks.flatten + cuts.flatten.grep(String))
+      texts.zip(cuts).to_h { |text, parts| [text, compose(settle(parts))] }
     end
 
     private
 
+    def cut(text, tokens, pins)
+      whole = tokens.map { |token| [[nil, token]] }
+      return whole if pins.empty?
+
+      owners = Array.new(text.length)
+      pins.each { |pin| pin.range.each { |index| owners[index] = pin } }
+      from = 0
+      tokens.map do |token|
+        start = text.index(token, from)
+        return whole if start.nil?
+
+        from = start + token.length
+        (start...from).chunk_while { |a, b| owners[a].equal?(owners[b]) }.map { |run|
+          [owners[run.first], text[run.first, run.size]]
+        }
+      end
+    end
+
+    def settle(cuts)
+      cuts
+        .flat_map { |parts|
+          agrees?(parts) ? [parts.sum("") { |_, piece| piece }] : parts.map { |pin, piece| pin || piece }
+        }
+        .chunk_while { |a, b| a.is_a?(Pin) && a.equal?(b) }
+        .map(&:first)
+    end
+
+    def agrees?(parts)
+      return true if parts.none?(&:first)
+      return false if parts.size == 1 || parts.any? { |pin, piece| pin && pin.range.size != piece.length }
+
+      token = parts.sum("") { |_, piece| piece }
+      syllables = reading_for(token).first.split
+      return false unless syllables.size == token.length
+
+      at = 0
+      parts.all? do |pin, piece|
+        same = pin.nil? || syllables[at, piece.length] == first_variant(pin.readings["zhuyin"].to_s).split
+        at += piece.length
+        same
+      end
+    end
+
     def compose(tokens)
-      pairs = tokens.map { |token| reading_for(token) }
+      pairs = tokens.map { |token| token.is_a?(Pin) ? read(token.readings) : reading_for(token) }
       Line.new(
         zhuyin: pairs.map(&:first).join(" ").squeeze(" ").strip,
         pinyin: pairs.map(&:last).join(" ").squeeze(" ").strip

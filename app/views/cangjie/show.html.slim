@@ -1,11 +1,10 @@
 - content_for(:title, t("cangjie.title"))
 
 .py-6.space-y-6.pinyin-locked.zhuyin-locked
-  header.space-y-3
+  = render("shared/section_tabs")
+
+  header
     = render("shared/page_help", key: "cangjie", title: t("cangjie.title"))
-    = link_to cangjie_lessons_path, class: "inline-flex items-center gap-2 rounded-lg border border-border bg-card px-3 py-2 text-sm font-medium transition-colors hover:bg-muted" do
-      = icon(:book, css: "size-4")
-      = t("cangjie.open_lessons")
 
   - unless @available
     p.rounded-lg.border.border-dashed.border-border.px-4.py-10.text-center.text-sm.text-muted-foreground

@@ -13,23 +13,6 @@ class OnboardingController < ApplicationController
     redirect_to(after_start_path(start))
   end
 
-  def path
-    @path = Onboarding::Path.new(current_user)
-  end
-
-  def complete
-    key = params[:step].to_s
-    return redirect_to(roadmap_path) unless Onboarding::Path::STEPS.key?(key)
-
-    if params[:undo].present?
-      current_user.unmark_path_step!(key)
-    else
-      current_user.mark_path_step!(key)
-    end
-
-    redirect_to(roadmap_path)
-  end
-
   private
 
   def after_start_path(start)

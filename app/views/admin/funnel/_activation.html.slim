@@ -1,0 +1,49 @@
+- cell = "px-3 py-2 text-right tabular-nums"
+- share = -> (part, whole) { whole.to_i.zero? ? "—" : "#{part} · #{(part * 100.0 / whole).round}%" }
+
+section#activation.space-y-6
+  .space-y-2
+    h2.text-sm.font-semibold = t("admin.funnel.activation.title")
+    p.max-w-3xl.text-xs.text-muted-foreground = t("admin.funnel.activation.lede", weeks: Admin::Activation::WEEKS, days: Admin::Activation::WEEK_LATER)
+    .overflow-x-auto.rounded-xl.border.border-border
+      table.w-full.text-sm
+        thead.bg-muted.text-xs.uppercase.tracking-wide.text-muted-foreground
+          tr
+            th.px-3.py-2.text-left = t("admin.funnel.activation.week")
+            th class=cell = t("admin.funnel.activation.columns.signups")
+            th class=cell = t("admin.funnel.activation.columns.rated")
+            th class=cell = t("admin.funnel.activation.columns.ten", reviews: Admin::Activation::TEN_REVIEWS)
+            th class=cell = t("admin.funnel.activation.columns.second_day")
+            th class=cell = t("admin.funnel.activation.columns.week_later", days: Admin::Activation::WEEK_LATER)
+        tbody.divide-y.divide-border
+          - cohorts.each do |row|
+            tr class=("bg-muted/50 font-semibold" unless row.week) data-week=(row.week&.iso8601 || "total")
+              td.whitespace-nowrap.px-3.py-2 = row.week ? l(row.week, format: :short) : t("admin.funnel.activation.total")
+              td class=cell = row.signups
+              td class=cell = share.(row.rated, row.signups)
+              td class=cell = share.(row.ten, row.signups)
+              td class=cell = share.(row.second_day, row.second_day_base)
+              td class=cell = share.(row.week_later, row.week_later_base)
+
+  #reminder-outcomes.space-y-2
+    h2.text-sm.font-semibold = t("admin.funnel.activation.reminders")
+    p.max-w-3xl.text-xs.text-muted-foreground = t("admin.funnel.activation.reminders_lede", days: Admin::Activation::PERIOD)
+    .overflow-x-auto.rounded-xl.border.border-border
+      table.w-full.text-sm
+        thead.bg-muted.text-xs.uppercase.tracking-wide.text-muted-foreground
+          tr
+            th.px-3.py-2.text-left rowspan=2 = t("admin.reminders.trigger")
+            th.px-3.pt-2.text-center colspan=3 = t("admin.funnel.activation.recent", days: Admin::Activation::PERIOD)
+            th.px-3.pt-2.text-center colspan=3 = t("admin.funnel.activation.previous", days: Admin::Activation::PERIOD)
+          tr
+            - 2.times do
+              - %i[sent clicked studied].each do |key|
+                th class=cell = t("admin.funnel.activation.outcomes.#{key}")
+        tbody.divide-y.divide-border
+          - reminders.each do |row|
+            tr data-trigger=row.trigger
+              td.px-3.py-2 = row.trigger
+              - [row.recent, row.previous].each do |period|
+                td class=cell = period.sent
+                td class=cell = share.(period.clicked, period.sent)
+                td class=cell = share.(period.studied, period.sent)

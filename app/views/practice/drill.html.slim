@@ -8,6 +8,8 @@
   data-phonetics-drill-size-value=@size
   data-phonetics-drill-stage-value="consonants" ]
 
+  = render("shared/section_tabs")
+
   div
     = render("shared/page_help", key: "practice_drill", title: t("practice.drill.title"))
     p.mt-1.max-w-2xl.text-sm.text-muted-foreground = t("practice.drill.lede")

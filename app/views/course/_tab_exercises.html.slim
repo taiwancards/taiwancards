@@ -1,0 +1,45 @@
+- locale = I18n.locale
+- primary = local_assigns.fetch(:primary)
+- replies = @lesson.exercises.any? { |exercise| exercise.kind == "reply" }
+
+.space-y-6 data-controller="layers"
+  .flex.flex-wrap.items-center.justify-between.gap-3
+    h2.text-lg.font-semibold = local_assigns.fetch(:title)
+    .flex.items-center.gap-3
+      - if @lesson.task_count.positive?
+        span.text-sm.tabular-nums.text-muted-foreground data-course-quiz-target="tally"
+      - if replies
+        = render("shared/layer_button", layer: "aloud")
+
+  - if @lesson.retelling
+    = render("course/retelling", retelling: @lesson.retelling)
+
+  - if @lesson.exercises.any?
+    ol.space-y-3
+      - @lesson.exercises.each_with_index do |exercise, index|
+        = render("course/task", exercise:, index:, explainer: @explainer)
+
+  - if @lesson.task_count.positive?
+    - if authenticated?
+      p.text-xs.text-muted-foreground = t("course.lesson_save_hint")
+    - else
+      p.text-xs.text-muted-foreground
+        = t("course.sign_in_hint_html", link: link_to(t("course.sign_in"), login_path, class: "font-medium text-primary underline underline-offset-2"))
+
+    p.rounded-xl.border.border-emerald-500.px-4.py-3.text-sm.font-medium.text-emerald-700[
+      class="bg-emerald-500/10" hidden=true aria-live="polite" data-course-lesson-target="done" ]
+
+    section.space-y-3 hidden=true data-course-lesson-target="mistakes"
+      h3.text-sm.font-semibold.uppercase.tracking-wide.text-muted-foreground = t("course.mistakes")
+      ol.space-y-3 data-course-lesson-target="copies"
+
+  .space-y-3
+    - if @next
+      .space-y-3.rounded-2xl.border.border-brand.p-4 class="bg-brand-soft"
+        p.text-xs.font-medium.uppercase.tracking-wide.text-brand = t("course.next_lesson")
+        p.break-words.text-lg.font-bold.leading-snug = "#{@next.number} · #{@next.heading(locale)}"
+        - if (situation = @next.situation_for(locale)).present?
+          p.text-sm.leading-relaxed.text-muted-foreground = persona_text(situation, @next.situation_in(locale), interactive: false)
+        = link_to t("course.next_open"), course_lesson_path(@next), class: primary
+    - if @previous
+      = link_to "← #{@previous.heading(locale)}", course_lesson_path(@previous), class: "inline-flex min-h-11 min-w-0 items-center break-words text-sm text-muted-foreground hover:text-foreground md:min-h-8"

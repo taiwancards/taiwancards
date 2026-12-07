@@ -1,0 +1,13 @@
+- test = local_assigns.fetch(:test)
+- grade = test.estimate_grade
+
+section.space-y-4
+  .rounded-xl.border.border-border.bg-card.p-5.space-y-2
+    p.text-sm.text-muted-foreground = t("placement.estimate.title")
+    p.text-xl.font-bold = grade.zero? ? t("placement.result_zero") : t("placement.estimate.level", band: placement_band(grade))
+    p.text-sm.leading-relaxed.text-muted-foreground = t("placement.estimate.body")
+
+  .flex.flex-col.gap-2 class="sm:flex-row"
+    = button_to t("placement.estimate.refine"), placement_answer_path, method: :post, params: {decision: "refine"}, form: {class: "sm:flex-1"}, class: "min-h-11 w-full cursor-pointer rounded-lg bg-primary px-4 text-sm font-semibold text-primary-foreground hover:opacity-90"
+    = button_to t("placement.estimate.keep"), placement_answer_path, method: :post, params: {decision: "keep"}, form: {class: "sm:flex-1"}, class: "min-h-11 w-full cursor-pointer rounded-lg border border-border px-4 text-sm font-medium hover:bg-muted"
+  p.text-xs.leading-relaxed.text-muted-foreground = t("placement.estimate.keep_hint")

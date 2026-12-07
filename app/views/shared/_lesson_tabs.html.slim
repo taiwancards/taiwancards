@@ -1,0 +1,7 @@
+.inline-flex.max-w-full.scroll-mt-28.flex-wrap.gap-1.rounded-lg.border.border-border.bg-muted.p-1[
+  role="tablist" aria-label=local_assigns.fetch(:label) hidden=true data-tabs-target="list" class="md:scroll-mt-40" ]
+  - local_assigns.fetch(:tabs).each do |name, title|
+    button.min-h-11.rounded-md.px-3.text-sm.font-medium.transition-colors[
+      type="button" role="tab" id="lesson-tab-#{name}" aria-controls="lesson-#{name}"
+      data-tabs-target="tab" data-tab-name=name data-action="tabs#select keydown->tabs#move" class="md:min-h-8" ]
+      = title

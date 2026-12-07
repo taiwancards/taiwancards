@@ -4,11 +4,16 @@ require "action_dispatch/testing/integration"
 
 module Site
   class Exporter
-    PAGES = {"/" => ".", "/licenses" => "licenses", "/privacy" => "privacy", "/terms" => "terms"}.freeze
+    PAGES = {
+      "/" => ".",
+      "/licenses" => "licenses",
+      "/privacy" => "privacy",
+      "/terms" => "terms"
+    }.freeze
 
     STAYS_HERE = PAGES.keys.to_set
 
-    LEGACY = PAGES.except("/").values.freeze
+    LEGACY = %w[licenses privacy terms].freeze
 
     REQUIRED = %w[SITE_URL APP_URL ASSETS_BASE_URL].freeze
 
@@ -174,10 +179,6 @@ module Site
       <<~HTML
         <script>
         (function () {
-          var root = document.documentElement;
-          var stored = localStorage.getItem("hanzi_font");
-          if (stored !== null) root.classList.toggle("font-kai", stored === "kai");
-
           var hookLink = function (field) {
             var hook = field.closest("[data-controller~='name-hook']");
             var link = hook && hook.querySelector("[data-name-hook-target=link]");
@@ -221,16 +222,6 @@ module Site
             if (language) {
               try { localStorage.setItem("site_locale", language.dataset.languageMemoryCodeValue); } catch (error) {}
             }
-
-            var pref = event.target.closest("[data-controller~='display-pref']");
-            if (!pref) return;
-            var name = pref.dataset.displayPrefNameValue;
-            var css = pref.dataset.displayPrefCssValue;
-            var on = pref.dataset.displayPrefOnValue;
-            var next = localStorage.getItem(name) === on ? pref.dataset.displayPrefOffValue : on;
-            localStorage.setItem(name, next);
-            root.classList.toggle(css, next === on);
-            if (css === "font-kai" && next === on) warmKai();
           });
 
           if (navigator.sendBeacon) {

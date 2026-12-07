@@ -28,10 +28,10 @@ RSpec.describe Study::CardSet do
     desk_a = desk("Song lyrics", [shared])
     desk_b = desk("Newspaper", [shared, only_in_b])
 
-    Study::CardSet.new.build(mode: "desk", collection: desk_a)
+    Study::CardSet.new.sitting(mode: "desk", collection: desk_a)
     studied_today!(shared)
 
-    tokens = Study::CardSet.new.build(mode: "desk", collection: desk_b)
+    tokens = Study::CardSet.new.sitting(mode: "desk", collection: desk_b)
     lexeme_ids = tokens.map { |token| token.split(":").first.to_i }.uniq
 
     expect(lexeme_ids).not_to(include(shared.id))
@@ -42,7 +42,7 @@ RSpec.describe Study::CardSet do
     desk_b = desk("Newspaper", [shared, only_in_b])
     studied_today!(shared, next_due: 1.minute.ago)
 
-    tokens = Study::CardSet.new.build(mode: "desk", collection: desk_b)
+    tokens = Study::CardSet.new.sitting(mode: "desk", collection: desk_b)
     lexeme_ids = tokens.map { |token| token.split(":").first.to_i }.uniq
 
     expect(lexeme_ids).to(include(shared.id))

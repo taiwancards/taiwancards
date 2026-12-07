@@ -187,7 +187,6 @@ Disallow: /*sort=
 Disallow: /*/login
 Disallow: /*/logout
 Disallow: /*/start
-Disallow: /*/path
 Disallow: /*/desk
 Disallow: /*/desks
 Disallow: /*/study

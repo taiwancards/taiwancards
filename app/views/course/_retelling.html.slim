@@ -1,0 +1,36 @@
+- retelling = local_assigns.fetch(:retelling)
+- tile_classes = "min-h-11 min-w-11 rounded-lg border border-border px-3 py-1.5 text-base font-medium transition-colors hover:bg-muted md:min-h-0 md:min-w-0"
+- offset = 0
+
+section.space-y-3
+  h3.text-sm.font-semibold = t("course.retelling.title")
+  .space-y-3.rounded-xl.border.border-border.bg-card.p-4[
+    data-controller="cloze" data-cloze-answers-value=retelling.answers.to_json
+    data-cloze-right-label-value=t("course.right") data-cloze-wrong-label-value=t("course.retelling.retry")
+    data-cloze-late-label-value=t("course.retelling.late")
+    data-task-id=retelling.key data-action="cloze:done->course-quiz#record" ]
+    p.text-xs.text-muted-foreground = t("course.retelling.hint")
+    .space-y-3
+      - retelling.lines.each do |line|
+        - pieces = Textbook::Cloze.layout(line.zh, nil, offset:)
+        - offset += Textbook::Cloze.answers(line.zh).size
+        .space-y-1
+          p.break-words.text-xl.leading-loose lang="zh-TW"
+            - pieces.each do |piece|
+              - if piece.kind == :gap
+                span.inline-block.rounded-md.align-baseline class="mx-0.5" data-cloze-target="gap"
+                  button.inline-flex.min-h-11.items-center.justify-center.rounded-md.border.border-dashed.bg-muted.px-2.align-baseline.transition-colors[
+                    type="button" data-action="cloze#tap" data-index=piece.gap.index data-blank=" "
+                    aria-label=t("course.retelling.gap", number: piece.gap.index + 1)
+                    class="min-w-[2.5em] border-muted-foreground/50 md:min-h-9" ]
+                    = " "
+                  template = piece.gap.answer
+              - else
+                = persona_text(piece.text, Huayu::CoursePersona::MANDARIN, interactive: false)
+          - if (translation = line.translated(I18n.locale)).present?
+            p.text-sm.leading-relaxed.text-muted-foreground hidden=true data-cloze-target="reveal"
+              = persona_text(translation, line.translated_in(I18n.locale), interactive: false)
+    .flex.flex-wrap.gap-2 role="group" aria-label=t("course.retelling.bank")
+      - retelling.bank.each do |word|
+        button type="button" class=tile_classes lang="zh-TW" data-cloze-target="word" data-action="cloze#pick" = word
+    p.text-sm aria-live="polite" data-cloze-target="feedback"

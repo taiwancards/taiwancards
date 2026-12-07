@@ -9,22 +9,14 @@ module Placement
       "variety" => %w[none unsure china taiwan]
     }.freeze
 
-    EXPERIENCE_PRIOR = {"none" => 1, "some" => 2, "year" => 3, "more" => 5}.freeze
-    CHARACTER_PRIOR = {"none" => 1, "few" => 2, "read" => 4, "write" => 5}.freeze
+    EXPERIENCE_PRIOR = {"none" => 0, "some" => 1, "year" => 3, "more" => 5}.freeze
+    CHARACTER_PRIOR = {"few" => 2, "read" => 4, "write" => 5}.freeze
 
-    SANITY_BUDGET = 3
-    SHORT_BUDGET = 8
-    FULL_BUDGET = 24
+    HEARING_AXES = %w[listening listening_sentences].freeze
+    READING_AXES = %w[lexis characters sentences grammar replies].freeze
 
-    SOUND_AXES = %w[listening tones syllables].freeze
-    READING_AXES = %w[characters lexis vocab_size grammar sentences].freeze
-
-    Result = Data.define(:answers, :prior, :axes, :script, :budget, :mode) do
+    Result = Data.define(:answers, :prior, :axes, :script) do
       def axis?(name) = axes.include?(name.to_s)
-
-      def sanity? = mode == "sanity"
-
-      def script?(name) = script == name.to_s
 
       def reads? = answers["characters"] != "none"
 
@@ -33,18 +25,14 @@ module Placement
 
     def self.call(...) = new.call(...)
 
-    def call(answers, short: false)
-      answers = sanitize(answers)
-      mode = mode_for(answers, short)
+    def self.complete?(answers)
+      QUESTIONS.all? { |name, allowed| allowed.include?(answers.to_h[name].to_s) }
+    end
 
-      Result.new(
-        answers:,
-        prior: prior_for(answers),
-        axes: axes_for(answers, mode),
-        script: script_for(answers),
-        budget: budget_for(mode),
-        mode:
-      )
+    def call(answers)
+      answers = sanitize(answers)
+
+      Result.new(answers:, prior: prior_for(answers), axes: axes_for(answers), script: script_for(answers))
     end
 
     private
@@ -56,39 +44,22 @@ module Placement
       end
     end
 
-    def mode_for(answers, short)
-      return "sanity" if answers["experience"] == "none" && answers["characters"] == "none"
-      return "short" if short
-
-      "full"
-    end
-
-    def budget_for(mode)
-      case mode
-      when "sanity"
-        SANITY_BUDGET
-      when "short"
-        SHORT_BUDGET
-      else
-        FULL_BUDGET
-      end
-    end
-
     def prior_for(answers)
-      [EXPERIENCE_PRIOR.fetch(answers["experience"]), CHARACTER_PRIOR.fetch(answers["characters"])].min
+      heard = EXPERIENCE_PRIOR.fetch(answers["experience"])
+      read = CHARACTER_PRIOR[answers["characters"]]
+      read ? [heard, read].min : heard
     end
 
-    def axes_for(answers, mode)
-      return %w[listening lexis] if mode == "sanity"
-
-      axes = ["listening"]
+    def axes_for(answers)
+      axes = HEARING_AXES.dup
       axes << "tones" unless answers["experience"] == "none"
       axes << "syllables" if answers["script"] != "none"
-      axes.concat(READING_AXES) if answers["characters"] != "none"
-      axes << "script" unless answers["script"] == "none"
-      axes << "taiwan" if answers["variety"] == "china" || answers["characters"] != "none"
+      return axes if answers["characters"] == "none"
+
+      axes.concat(READING_AXES)
+      axes << "script" if script_for(answers) == "zhuyin"
+      axes << "taiwan"
       axes << "traditional" if answers["variety"] == "china"
-      axes << "writing" if answers["characters"] == "write"
       axes
     end
 

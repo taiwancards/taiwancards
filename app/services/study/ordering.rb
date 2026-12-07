@@ -5,35 +5,35 @@ module Study
     Card = Data.define(:lexeme_id, :facet, :difficulty, :familiarity, :derived) do
       def token = "#{lexeme_id}:#{facet}"
 
-      def fresh? = familiarity.zero?
+      def fresh? = familiarity.nil?
+
+      def facet_rank = [FACET_ORDER.index(facet) || FACET_ORDER.size, derived ? 1 : 0, facet]
     end
 
     KIND_WEIGHT = {"character" => 0, "word" => 1, "measure_word" => 1, "collocation" => 2, "phrase" => 2}.freeze
     FACET_ORDER = %w[recognition reading listening production tone writing].freeze
 
-    def call(cards)
+    def call(cards, sequence: nil)
       return [] if cards.empty?
 
-      deal(hands(cards))
+      deal(hands(cards, sequence))
+    end
+
+    def easiest_first(cards)
+      cards.sort_by { |card| [card.difficulty, card.lexeme_id, card.facet_rank] }
     end
 
     private
 
-    def hands(cards)
+    def hands(cards, sequence)
       grouped = cards.group_by(&:lexeme_id)
-      grouped
-        .keys
-        .sort_by { |id| [grouped[id].map(&:difficulty).min, id] }
-        .each_with_index
-        .map { |id, seat| rotate(grouped[id].sort_by { |card| facet_rank(card) }, seat) }
+      ranked = grouped.keys.sort_by { |id| [grouped[id].map(&:difficulty).min, id] }
+      seated = sequence ? (sequence & ranked) | ranked : ranked
+      seated.each_with_index.map { |id, seat| rotate(grouped[id].sort_by(&:facet_rank), seat) }
     end
 
     def rotate(pile, seat)
       pile.empty? ? pile : pile.rotate(seat % pile.size)
-    end
-
-    def facet_rank(card)
-      [FACET_ORDER.index(card.facet) || FACET_ORDER.size, card.derived ? 1 : 0, card.facet]
     end
 
     def deal(piles)

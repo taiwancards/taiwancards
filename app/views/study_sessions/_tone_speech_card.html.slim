@@ -17,9 +17,8 @@
   data-card-speech-label-scoring-value=t("study.speech.scoring")
   data-card-speech-label-queued-value=t("pronunciation.queued")
   data-card-speech-label-busy-value=t("pronunciation.busy")
-  data-card-speech-label-mic-denied-value=t("study.speech.mic_denied")
-  data-card-speech-label-offline-value=t("study.speech.offline")
-  data-card-speech-label-attempts-value=t("study.speech.attempts") ]
+  data-card-speech-label-attempts-value=t("study.speech.attempts")
+  data-card-speech-label-retry-value=t("study.speech.retry") ]
 
   = form_with url: study_review_path, method: :post, data: {card_speech_target: "form", turbo_stream: true} do |form|
     = form.hidden_field :lexeme_id, value: lexeme.id
@@ -63,4 +62,16 @@
         type="button" hidden=true class="hover:opacity-90" data-card-speech-target="next" data-action="card-speech#advance" ]
         = t("study.speech.next")
 
+    .text-center
+      button.inline-flex.min-h-11.items-center.px-2.text-sm.text-muted-foreground.underline.underline-offset-2[
+        type="button" class="hover:text-foreground md:min-h-8" data-action="card-speech#pickTone" ]
+        = t("study.speech.fallback")
+
     p.text-center.text-xs.text-muted-foreground = t("study.speech.hint")
+
+  - quiz = Huayu::ToneQuiz.new(lexeme)
+  template data-card-speech-target="fallback"
+    - if quiz.available?
+      = render("study_sessions/tone_quiz_card", lexeme:, facet:, session_id:, options: quiz.call)
+    - else
+      = render("study_sessions/swipe_card", lexeme:, facet:, session_id:, examples: false)

@@ -20,3 +20,17 @@ any kind, as sections 7 and 8 of the License set out.
 The linguistic data, dictionaries, corpora, audio recordings and fonts that this
 application reads are NOT covered by this License. Each carries its own license
 and is credited on the licenses page of the application.
+
+Third-party software bundled with this application keeps its own license and is
+NOT covered by the Apache License of this work. The license texts are in
+vendor/licenses/.
+
+  HanziLookupJS (vendor/javascript/hanzilookup.min.js), a port of Jordan Kiang's
+  HanziLookup by Gábor L Ugray — GNU General Public License, version 3.
+  Source: https://github.com/gugray/HanziLookupJS
+  Hanzi Writer, by David Chanin — MIT License.
+  Floating UI — MIT License.
+  Turbo and Stimulus, by 37signals — MIT License.
+  Tailwind CSS, by Tailwind Labs — MIT License.
+  tw-animate-css — MIT License.
+  Trix, by 37signals — MIT License.

@@ -1259,8 +1259,7 @@ export default class extends Controller {
     return h(
       "strong",
       {
-        class:
-          "font-bold [.font-kai_&]:[-webkit-text-stroke:0.035em_currentColor]",
+        class: "font-bold [-webkit-text-stroke:0.035em_currentColor]",
         "data-exam-emphasis": look.includes("u") ? "bold underline" : "bold",
       },
       underlined || text,

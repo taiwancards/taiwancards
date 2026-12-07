@@ -6,15 +6,20 @@
     h1.text-2xl.font-bold.tracking-tight = t("terms.title")
     p.text-muted-foreground = t("terms.effective")
 
-  - %w[service account use yours ours availability suspension liability changes].each do |key|
+  - %w[service account use yours ours suspension liability law changes].each do |key|
     = legal_section("terms.#{key}")
 
-  section.space-y-2
+  section#contact.space-y-2 class="scroll-mt-16"
     h2.text-lg.font-semibold = t("terms.contact.heading")
     p.text-sm.leading-6.text-muted-foreground
       = t("terms.contact.body")
       - if Site.support_email
-        =< mail_to Site.support_email, Site.support_email, class: link_class
+        =< veiled_mail(Site.support_email, class: link_class)
+    - if Site.postal_address
+      p.text-sm.leading-6.text-muted-foreground
+        = Site::OPERATOR
+        br
+        = veiled(Site.postal_address)
 
   section.space-y-2
     h2.text-lg.font-semibold = t("terms.related.heading")

@@ -1,0 +1,27 @@
+- section = guide.section("chat_spellings")
+- rows = guide.chat_rows
+- body = Array(section&.body)
+section.scroll-mt-20.space-y-3 id="chat"
+  h2.text-sm.font-semibold.uppercase.tracking-wide.text-muted-foreground = t("zhuci.families.chat")
+  - body.first(2).each do |paragraph|
+    p.max-w-3xl.text-sm.leading-relaxed = paragraph
+  - if rows.any?
+    .overflow-x-auto.rounded-xl.border.border-border
+      table.w-full.text-left.text-sm
+        thead.bg-muted.text-xs.text-muted-foreground
+          tr
+            th.px-3.py-2.font-medium = t("zhuci.chat_columns.particle")
+            th.px-3.py-2.font-medium = t("zhuci.chat_columns.zhuyin")
+            th.px-3.py-2.font-medium = t("zhuci.chat_columns.characters")
+            th.px-3.py-2.font-medium = t("zhuci.chat_columns.latin")
+        tbody.divide-y.divide-border lang="zh-TW"
+          - rows.each do |row|
+            tr
+              td.px-3.py-1
+                - target = row.pointer ? zhuci_path(anchor: row.pointer.anchor) : zhuci_entry_path(row.text)
+                = link_to row.text, target, class: "inline-flex min-h-11 items-center text-lg font-semibold hover:text-primary md:min-h-8"
+              td.px-3.py-1.text-base = row.zhuyin.join(" ")
+              td.px-3.py-1.text-base = row.characters.join(" ")
+              td.px-3.py-1.text-base lang="en" = row.latin.join(" ")
+  - body.drop(2).each do |paragraph|
+    p.max-w-3xl.text-sm.leading-relaxed.text-muted-foreground = paragraph

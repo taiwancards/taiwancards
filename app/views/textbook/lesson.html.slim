@@ -8,13 +8,7 @@
     = render("shared/reading_tools", translated: true, focus: false)
 
     .group.space-y-4 data-controller="tabs" data-tabs-fragment-value="true"
-      .inline-flex.max-w-full.flex-wrap.gap-1.rounded-lg.border.border-border.bg-muted.p-1[
-        role="tablist" aria-label=@textbook_lesson.title_for(:ru) hidden=true data-tabs-target="list" ]
-        - TextbookHelper::TEXTBOOK_TABS.each do |tab|
-          button.min-h-11.rounded-md.px-3.text-sm.font-medium.transition-colors[
-            type="button" role="tab" id="lesson-tab-#{tab}" aria-controls="lesson-#{tab}"
-            data-tabs-target="tab" data-tab-name=tab data-action="tabs#select keydown->tabs#move" class="md:min-h-8" ]
-            = t("textbook.lesson_page.tabs.#{tab}")
+      = render("shared/lesson_tabs", label: @textbook_lesson.title_for(:ru), tabs: TextbookHelper::TEXTBOOK_TABS.map { |tab| [tab, t("textbook.lesson_page.tabs.#{tab}")] })
 
       .grid.items-start.gap-4 class="lg:grid-cols-[minmax(0,1fr)_17rem]"
         .min-w-0

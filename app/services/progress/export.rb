@@ -197,6 +197,8 @@ module Progress
           "result_grade" => test.result_grade,
           "asked" => test.asked,
           "pending" => test.pending,
+          "intake" => test.intake,
+          "profile" => test.profile,
           "seeded_count" => test.seeded_count,
           "created_at" => test.created_at.iso8601
         }

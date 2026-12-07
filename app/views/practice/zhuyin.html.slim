@@ -1,5 +1,7 @@
 - content_for(:title) { t("practice.phonetics_title") }
 .py-6.space-y-6.pinyin-locked.zhuyin-locked
+  = render("shared/section_tabs")
+
   div
     = render("shared/page_help", key: "practice_phonetics", title: t("practice.phonetics_title"))
 
@@ -35,5 +37,3 @@
     - if (next_part = @part_neighbors[:next])
       = link_to t("practice.part_next", title: t("practice.parts.#{next_part}")), practice_zhuyin_path(part: next_part),
         class: "rounded-xl border border-border px-4 py-2 text-sm font-medium hover:bg-muted"
-
-  = render("shared/roadmap_return")

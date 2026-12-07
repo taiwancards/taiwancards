@@ -6,44 +6,67 @@ RSpec.describe Study::DailyLoad do
   let(:user) { create(:user) }
   let(:lexemes) { Array.new(6) { |index| create(:lexeme, kind: :word, text: "額度#{index}") } }
 
-  def review(lexeme, at:, state_before: LexemeMemory.states[:unseen])
-    memory = LexemeMemory.create!(lexeme:, user:, facet: :recognition, activated_at: at)
+  def review(lexeme, at:, state_before: LexemeMemory.states[:unseen], facet: :recognition)
+    memory = LexemeMemory.find_or_create_by!(lexeme:, user:, facet:) { |fresh| fresh.activated_at = at }
     LexemeReview.create!(
       lexeme_memory: memory,
       lexeme:,
       user:,
-      facet: :recognition,
+      facet:,
       rating: 3,
       reviewed_at: at,
       state_before:
     )
   end
 
-  before { user.write_prefs("study" => {"session_size" => 2}) and user.save! }
+  def limit(value)
+    user.write_prefs("study" => {"daily_new_limit" => value})
+    user.save!
+  end
 
-  it "counts only the new cards seen today" do
+  before { limit(2) }
+
+  it "counts the words seen for the first time ever today" do
     review(lexemes[0], at: Time.current)
     review(lexemes[1], at: Time.current, state_before: LexemeMemory.states[:review])
     review(lexemes[2], at: 2.days.ago)
+    review(lexemes[3], at: 2.days.ago)
+    review(lexemes[3], at: Time.current, state_before: LexemeMemory.states[:unseen], facet: :reading)
 
     load = described_class.new(user)
 
     expect(load.new_today).to(eq(1))
-    expect(load.reviews_today).to(eq(2))
+    expect(load.reviews_today).to(eq(3))
   end
 
-  it "reports the quota as reached once the sitting size is met" do
+  it "does not count a further card of a word that was marked as known without a review" do
+    LexemeMemory.create!(
+      lexeme: lexemes[0],
+      user:,
+      facet: :recognition,
+      state: :review,
+      reps: 1,
+      stability: 60,
+      activated_at: 3.days.ago
+    )
+    review(lexemes[0], at: Time.current, facet: :listening)
+
+    expect(described_class.new(user).new_today).to(eq(0))
+  end
+
+  it "reports the allowance as reached once the daily new-word setting is met" do
     2.times { |index| review(lexemes[index], at: Time.current) }
 
     load = described_class.new(user)
 
     expect(load.quota).to(eq(2))
+    expect(load.remaining).to(eq(0))
     expect(load).to(be_reached)
     expect(load.multiple).to(eq(1))
     expect(load).not_to(be_overreaching)
   end
 
-  it "warns once the day runs to twice the sitting size" do
+  it "warns once the day runs to twice the allowance" do
     4.times { |index| review(lexemes[index], at: Time.current) }
 
     load = described_class.new(user)
@@ -52,21 +75,47 @@ RSpec.describe Study::DailyLoad do
     expect(load).to(be_overreaching)
   end
 
-  it "stays quiet below the quota" do
+  it "stays quiet below the allowance" do
     review(lexemes[0], at: Time.current)
 
     load = described_class.new(user)
 
     expect(load).not_to(be_reached)
-    expect(load.remaining_in_quota).to(eq(1))
+    expect(load.remaining).to(eq(1))
   end
 
-  it "follows the person's own sitting size, not the installation default" do
+  it "follows the person's own setting, not the installation default nor the sitting size" do
     other = create(:user)
-    other.write_prefs("study" => {"session_size" => 40})
+    other.write_prefs("study" => {"daily_new_limit" => 40, "session_size" => 5})
     other.save!
 
     expect(described_class.new(other).quota).to(eq(40))
-    expect(described_class.new(user).quota).to(eq(2))
+    expect(described_class.new(create(:user)).quota).to(eq(Setting.instance.daily_new_limit))
+  end
+
+  it "takes the larger of the plan's daily quota and the setting, unless the setting is zero" do
+    words = Array.new(10) { |index| create(:lexeme, kind: :word, text: "計畫#{index}") }
+    Collection
+      .create!(kind: :tocfl, name: "TOCFL Novice 1", level_tag: "Novice1", position: 0)
+      .add_lexemes(words.map(&:id))
+    StudyPlan.create!(user:, target_level: "Novice1", target_date: 2.days.from_now.to_date)
+
+    quotas = [2, 8, 0].map do |value|
+      limit(value)
+      described_class.new(user.reload).quota
+    end
+
+    expect(quotas).to(eq([5, 8, 0]))
+  end
+
+  it "treats a setting of zero as no new words at all, without calling the day's set done" do
+    limit(0)
+    review(lexemes[0], at: Time.current)
+
+    load = described_class.new(user)
+
+    expect(load.remaining).to(eq(0))
+    expect(load).not_to(be_reached)
+    expect(load).not_to(be_overreaching)
   end
 end

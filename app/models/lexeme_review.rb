@@ -5,9 +5,34 @@ class LexemeReview < ApplicationRecord
   belongs_to :lexeme
   belongs_to :user, optional: true
 
+  FIRST_EVER_SQL = <<~SQL
+    NOT EXISTS (
+      SELECT 1 FROM lexeme_reviews earlier
+      WHERE earlier.user_id = lexeme_reviews.user_id AND earlier.lexeme_id = lexeme_reviews.lexeme_id
+      AND (earlier.reviewed_at, earlier.id) < (lexeme_reviews.reviewed_at, lexeme_reviews.id)
+    )
+    AND NOT EXISTS (
+      SELECT 1 FROM lexeme_memories seeded
+      WHERE seeded.user_id = lexeme_reviews.user_id AND seeded.lexeme_id = lexeme_reviews.lexeme_id
+      AND seeded.reps > 0
+      AND NOT EXISTS (
+        SELECT 1 FROM lexeme_reviews opening
+        WHERE opening.lexeme_memory_id = seeded.id AND opening.state_before = :unseen
+      )
+    )
+  SQL
+    .squish
+
   enum :facet, {recognition: 0, production: 1, reading: 2, tone: 3, writing: 4, listening: 5}, prefix: :facet
 
   scope :owned_by, -> (user) { where(user:) }
+  scope(
+    :first_ever,
+    -> {
+      unseen = LexemeMemory.states[:unseen]
+      where(state_before: unseen).where(FIRST_EVER_SQL, unseen:)
+    }
+  )
 
   before_create :stamp_day
 

@@ -18,7 +18,7 @@ class PageViewsController < ApplicationController
       host: request.host,
       user_agent: request.user_agent,
       country: request.headers["CF-IPCountry"],
-      signed_in: cookies.signed[:user_id].present?,
+      signed_in: signed_in_id.present?,
       via: PageView.entry_from(payload["referrer"], request.host)
     )
     head(:no_content)

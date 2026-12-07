@@ -3,7 +3,7 @@ footer.border-t.border-border.text-muted-foreground class="mt-10"
     .flex.justify-center
       = render "shared/script_prefs", inside_app: authenticated?, readings: true
   .mx-auto.w-full.px-4.pt-8.text-sm.flex.flex-wrap.items-center.gap-x-2.gap-y-1[
-    class="#{page_width_class} pb-[calc(env(safe-area-inset-bottom)+5rem)] md:pb-8" ]
+    class="#{page_width_class} #{content_for?(:without_tabs) ? "pb-[calc(env(safe-area-inset-bottom)+2rem)]" : "pb-[calc(env(safe-area-inset-bottom)+5rem)]"} md:pb-8" ]
     span
       => t("footer.made")
       ' 🇹🇼
@@ -16,6 +16,9 @@ footer.border-t.border-border.text-muted-foreground class="mt-10"
     = link_to t("footer.privacy"), privacy_path, class: "text-foreground hover:underline"
     span ·
     = link_to t("footer.terms"), terms_path, class: "text-foreground hover:underline"
+    - if imprint_link?
+      span ·
+      = link_to t("footer.imprint"), terms_path(anchor: "contact"), class: "text-foreground hover:underline"
     span ·
     = link_to t("offline.title"), offline_path, class: "text-foreground hover:underline"
     span ·

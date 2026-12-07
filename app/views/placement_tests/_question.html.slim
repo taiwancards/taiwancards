@@ -1,31 +1,41 @@
 - test = local_assigns.fetch(:test)
 - item = local_assigns.fetch(:item)
 - audio = item["audio"]
+- position, total = test.progress
+- answer_classes = "flex min-h-11 w-full items-baseline gap-2 rounded-xl border border-border bg-card px-4 py-3 text-left text-base transition-colors hover:border-primary/50 hover:bg-muted"
 
 section.space-y-4 data-controller="choice-keys"
-  p.text-sm.text-muted-foreground
-    = t("placement.progress", n: test.answered_count + 1)
-    span.mx-2 ·
-    = t("placement.axes.#{item["axis"]}")
+  .flex.flex-wrap.items-baseline.justify-between.gap-x-3.gap-y-1.text-sm.text-muted-foreground
+    span.tabular-nums = t("placement.progress", n: position, total:)
+    span = t("placement.axes.#{item["axis"]}")
 
-  .rounded-xl.border.border-border.bg-card.p-6.text-center.space-y-3
+  .space-y-4.rounded-xl.border.border-border.bg-card.p-5.text-center class="sm:p-6"
+    p.mx-auto.text-sm.font-medium = t("placement.ask.#{item["axis"]}")
     - if audio.present?
       div data-controller="audio" data-audio-url-value=audio["url"] data-audio-stop-ms-value=audio["stop_ms"].to_i
-        button.rounded-lg.border.border-border.px-4.py-2.text-sm.font-medium.transition-colors[
+        button.min-h-11.rounded-lg.border.border-border.px-5.text-sm.font-medium.transition-colors[
           type="button" data-action="audio#play" class="hover:bg-muted" ]
           = t("placement.play")
+    - if item["context"].present?
+      ol.space-y-3.text-left
+        - item["context"].each do |line|
+          li.space-y-0.5
+            p.text-xs.text-muted-foreground = line["who"]
+            p.break-words.text-xl.leading-relaxed lang="zh-TW" = line["zh"]
     - if item["prompt"].present?
-      p.font-bold lang="zh-TW" class=(item["axis"] == "sentences" ? "text-2xl leading-relaxed" : "text-4xl")
+      p.mx-auto.break-words.font-bold lang=item["prompt_lang"] class=placement_prompt_class(item)
         = item["prompt"]
-    - if item["hint"].present? && item["axis"] == "lexis"
-      p.text-base.text-muted-foreground = item["hint"]
+    - if item["hint"].present?
+      p.mx-auto.text-base.text-muted-foreground = item["hint"]
 
   .grid.gap-2
     - item["choices"].each_with_index do |choice, index|
-      = button_to placement_answer_path, method: :post, params: {choice: index}, form: {data: {choice_keys_target: "choice"}}, class: "w-full rounded-xl border border-border bg-card px-4 py-3 text-left text-base transition-colors hover:border-primary/50 hover:bg-muted" do
-        span.mr-2.text-xs.text-muted-foreground = index + 1
-        span class=("text-xl" if item["axis"] == "tones") = placement_choice_label(item["axis"], choice)
+      = button_to placement_answer_path, method: :post, params: {item: item["id"], choice: index}, form: {data: {choice_keys_target: "choice"}}, class: answer_classes do
+        span.shrink-0.text-xs.text-muted-foreground = index + 1
+        span.min-w-0.break-words lang=item["choice_lang"] class=("text-xl" if %w[tones syllables].include?(item["axis"]) || item["choice_lang"] == "zh-TW")
+          = placement_choice_label(item["axis"], choice)
 
-  .flex.items-center.justify-between
-    p.text-xs.text-muted-foreground = t("placement.keyboard_hint")
-    = button_to t("placement.skip"), placement_answer_path, method: :post, params: {choice: ""}, class: "text-xs text-muted-foreground underline underline-offset-2 hover:text-foreground"
+  .space-y-2
+    = button_to t("placement.unknown"), placement_answer_path, method: :post, params: {item: item["id"], choice: PlacementTest::UNKNOWN}, class: "min-h-11 w-full rounded-xl border border-dashed border-border px-4 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+    p.text-xs.text-muted-foreground = t("placement.unknown_hint")
+    p.hidden.text-xs.text-muted-foreground class="sm:block" = t("placement.keyboard_hint")

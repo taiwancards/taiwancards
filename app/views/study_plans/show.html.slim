@@ -21,7 +21,7 @@
             .text-xs.text-muted-foreground = t("plan.stat.#{key}")
 
       p.text-sm
-        = t("plan.per_day_html", count: @calculator.daily_new_quota, minutes: @calculator.est_minutes_per_day)
+        = t("plan.per_day_html", count: @quota)
       .flex.flex-wrap.gap-2.text-xs.text-muted-foreground
         - @calculator.remaining_by_kind.each do |kind, count|
           - next if count.zero?
@@ -31,7 +31,7 @@
       h2.text-sm.font-semibold.uppercase.tracking-wide.text-muted-foreground = t("plan.today_title")
       - if @today[:overloaded]
         .rounded-lg.border.border-amber-500.px-3.py-2.text-sm.text-amber-700 class="bg-amber-500/10"
-          = t("plan.overload", count: @today[:total])
+          = t("plan.overload", count: @today[:due])
       p.text-sm.text-muted-foreground
         = t("plan.today_counts", due: @today[:due], fresh: @today[:new])
       = link_to t("plan.today_button"), study_path(mode: "today"), class: "inline-block rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground hover:opacity-90"

@@ -15,7 +15,7 @@ RSpec.describe Huayu::CourseCast do
   let(:learner) { speakers.select { |who| Huayu::CourseLessons.speaker(who)&.learner? } }
 
   it "reads every speaker of the course, one zhuyin syllable to a character" do
-    expect(speakers.size).to(eq(34))
+    expect(speakers.size).to(eq(72))
     speakers.each do |who|
       member = described_class.find(who)
       expect(member).to(be_present, who)
@@ -64,7 +64,7 @@ RSpec.describe Huayu::CourseCast do
 
   describe "the forms of a cast member's name" do
     let(:names) { described_class.names.values }
-    let(:texts) { lessons.flat_map(&:lines).map(&:zh) }
+    let(:texts) { lessons.flat_map(&:texts) }
 
     it "gives every form a Taiwan reading, one syllable to a character, and finds it in the course text" do
       expect(described_class.forms).to(
@@ -102,17 +102,57 @@ RSpec.describe Huayu::CourseCast do
       expect([amy.reading(:zhuyin), amy.reading(:pinyin)]).to(eq(["Amy ㄐㄧㄝˇ", "Amy jiě"]))
     end
 
-    it "keeps every name of the cast whole in the lesson text, with no dictionary link" do
-      lines = lessons.flat_map(&:lines).select { |line| line.zh.match?(described_class.pattern) }
-      rows = Huayu::CourseText.new(analyzer: Huayu::TextAnalyzer.new(locale: :en)).tokens(lines)
+    it "reads a full name as one name of the member who also goes by its short form" do
+      line = Huayu::CourseLessons.find("wedding-banquet").texts.find { |text| text.start_with?("黃柏翰") }
+      row = Huayu::CourseText.new(analyzer: Huayu::TextAnalyzer.new(locale: :en)).token_map([line]).fetch(line)
 
-      expect(lines.size).to(be >= 40)
-      lines.zip(rows).each do |line, row|
+      expect(row.grep(described_class::Name).map { |name| [name.text, name.who] }).to(
+        eq([%w[黃柏翰 翰翰], %w[陳小雯 小雯]])
+      )
+      expect(described_class.names.fetch("許佩珊").who).to(eq("許主任"))
+    end
+
+    it "keeps every name of the cast whole in the lesson text, with no dictionary link" do
+      texts = lessons.flat_map(&:texts).select { |text| text.match?(described_class.pattern) }.uniq
+      rows = Huayu::CourseText.new(analyzer: Huayu::TextAnalyzer.new(locale: :en)).token_map(texts)
+
+      expect(texts.size).to(be >= 40)
+      rows.each do |text, row|
         found = row.grep(described_class::Name)
-        expect(found.map(&:text)).to(eq(line.zh.scan(described_class.pattern)), line.zh)
-        expect(found.map(&:lexeme)).to(all(be_nil), line.zh)
+        expect(found.map(&:text)).to(eq(text.scan(described_class.pattern)), text)
+        expect(found.map(&:lexeme)).to(all(be_nil), text)
         spelled = row.map { |token| token.is_a?(Huayu::CoursePersona::Slot) ? "" : token.text }.join
-        expect(spelled).to(eq(Huayu::CoursePersona.pieces(line.zh).grep(String).join), line.zh)
+        expect(spelled).to(eq(Huayu::CoursePersona.pieces(text).grep(String).join), text)
+      end
+    end
+  end
+
+  describe "a name set apart by spaces" do
+    let(:cast) do
+      {
+        "speakers" => {
+          "王主任" => {
+            "zhuyin" => "ㄨㄤˊ ㄓㄨˇ ㄖㄣˋ",
+            "pinyin" => "wáng zhǔ rèn",
+            "names" => [
+              {"zh" => "王主任", "zhuyin" => "ㄨㄤˊ ㄓㄨˇ ㄖㄣˋ", "pinyin" => "wáng zhǔ rèn"},
+              {"zh" => "王大同", "zhuyin" => "ㄨㄤˊ ㄉㄚˋ ㄊㄨㄥˊ", "pinyin" => "wáng dà tóng"}
+            ]
+          }
+        }
+      }
+    end
+
+    before { allow(described_class::DATA).to(receive(:value).and_return(cast)) }
+
+    it "keeps the spaces on both sides of the name in the lesson text" do
+      texts = {"○○公司 業務部主任 王大同　敬上" => " ", "王主任　王大同 您好" => "　"}
+      rows = Huayu::CourseText.new(analyzer: Huayu::TextAnalyzer.new(locale: :en)).token_map(texts.keys)
+
+      texts.each do |text, space|
+        row = rows.fetch(text).map { |token| [token.kind, token.text] }
+        expect(row.map(&:last).join).to(eq(text))
+        expect(row[row.index([:name, "王大同"]) - 1]).to(eq([:literal, space]), text)
       end
     end
   end

@@ -112,7 +112,7 @@ RSpec.describe "Public caching" do
 
     it "keeps a page private once the reader has set how it should look" do
       PubliclyCacheable::PERSONAL.each do |name|
-        cookies[name] = "kai"
+        cookies[name] = "off"
         get("/grammar")
 
         expect(response.headers["Cache-Control"].to_s).not_to(
@@ -124,6 +124,13 @@ RSpec.describe "Public caching" do
     end
 
     it "still shares the page with a reader who has set nothing" do
+      get("/grammar")
+
+      expect(response.headers["Cache-Control"]).to(include("public"))
+    end
+
+    it "still shares the page with a reader whose browser keeps a face choice the app no longer has" do
+      cookies[:hanzi_font] = "sans"
       get("/grammar")
 
       expect(response.headers["Cache-Control"]).to(include("public"))

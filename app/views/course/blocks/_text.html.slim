@@ -1,0 +1,18 @@
+- block = local_assigns.fetch(:block)
+- ctx = local_assigns.fetch(:ctx)
+- title = block.part("title")
+- author = block.part("author")
+- signature = block.part("signature")
+
+article.course-page class="course-page-#{block.detail("genre") || "article"}" aria-label=title&.zh
+  - if title || author
+    header.course-page-head
+      - if title
+        = render("course/part", part: title, ctx:, css: "course-page-title")
+      - if author
+        = render("course/part", part: author, ctx:, css: "course-page-author")
+  .course-page-body
+    - block.parts_of("paragraph").each do |paragraph|
+      = render("course/part", part: paragraph, ctx:, css: "course-page-paragraph")
+  - if signature
+    = render("course/part", part: signature, ctx:, css: "course-page-signature")

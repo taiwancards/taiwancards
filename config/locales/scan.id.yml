@@ -81,20 +81,12 @@ id:
         Fitur ini akan segera kembali. Sementara itu, tempel teksnya, atau gambar hanzi yang tidak bisa kamu baca di
         kotak pencarian.
     privacy:
-      heading: Foto yang kamu pindai
+      heading: "Foto yang kamu pindai"
       items:
-        - >-
-          Saat kamu memindai foto atau tangkapan layar, perangkatmu lebih dulu memperkecilnya, lalu aplikasi
-          mengirimkannya ke Anthropic, yang modelnya membaca teks hanzi di dalamnya. Anthropic memprosesnya berdasarkan
-          ketentuan komersialnya, sebagai penyedia layanan untuk aplikasi ini.
-        - Gambarnya sendiri tidak pernah disimpan oleh aplikasi. Tidak ada data lain dari akunmu yang ikut dikirim.
-        - >-
-          Teks yang terbaca dari gambar disimpan bersama akunmu dan tidak diberikan kepada siapa pun. Pembuat aplikasi
-          memakainya hanya untuk analisis kebahasaan, untuk menemukan kata dan ungkapan yang belum ada di kamus. Teks
-          itu dihapus bersama akunmu. Dek atau teks yang kamu buat darinya tetap ada di akunmu seperti yang lain.
-        - >-
-          Untuk batas harian, aplikasi menyimpan tanggal, hasil, dan ukuran setiap pindaian, serta selama 24 jam
-          menyimpan sidik jari satu arah dari alamat jaringan asalnya, tidak pernah alamat itu sendiri.
+        - "Saat kamu memindai foto atau tangkapan layar, perangkatmu lebih dulu memperkecilnya, lalu aplikasi mengirimkannya ke Anthropic, yang modelnya membaca teks di dalamnya. Anthropic memprosesnya sebagai penyedia layanan untuk aplikasi ini, berdasarkan ketentuan komersialnya. Tidak ada data lain dari akunmu yang ikut dikirim."
+        - "Aplikasi sendiri tidak pernah menyimpan gambarnya."
+        - "Teks yang terbaca dari gambar, beserta koreksimu atas teks itu, disimpan bersama akunmu. Pembuat aplikasi juga memakai teks-teks ini untuk menemukan kata dan ungkapan yang belum ada di kamus. Teks itu tidak diberikan kepada siapa pun dan dihapus bersama akunmu."
+        - "Untuk batas harian, aplikasi menyimpan tanggal, hasil, dan ukuran setiap pindaian, serta selama sekitar 24 jam menyimpan sidik jari satu arah dari alamat jaringan asalnya, tidak pernah alamat itu sendiri."
     admin:
       title: Pindaian
       lede: >-

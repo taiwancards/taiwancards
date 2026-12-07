@@ -11,7 +11,7 @@ RSpec.describe "Landing page" do
     expect(response.body).to(include(login_path))
   end
 
-  it "offers every language as a flag in the navigation, and no font choice there", :no_auth do
+  it "offers every language as a flag in the navigation, and no switch for the character face anywhere", :no_auth do
     get("/en")
 
     navigation = Nokogiri::HTML5(response.body).at_css("header")
@@ -23,7 +23,7 @@ RSpec.describe "Landing page" do
     expect(navigation.css("nav svg").length).to(eq(Locales::ALL.length))
     expect(navigation.css("a[hreflang]").pluck("href")).to(eq((flagged - ["en"]).map { |code| "/#{code}" }))
     expect(navigation.at_css("nav [aria-current=true]")["lang"]).to(eq("en"))
-    expect(navigation.at_css("[data-display-pref-css-value='font-kai']")).to(be_nil)
+    expect(response.body).not_to(include("hanzi_font"))
   end
 
   it "opens a bare address in the language of the visitor's country unless the browser says otherwise", :no_auth do
@@ -83,20 +83,20 @@ RSpec.describe "Landing page" do
     %i[en ru].each { |locale| expect(I18n.t("meta.description", locale:)).to(include("TaiwanCards")) }
   end
 
-  it "says what the app is and what it is not, before anything else", :no_auth do
+  it "says what is inside before what it is not, and both before the closing pitch", :no_auth do
     get(root_path)
 
-    is = response.body.index(CGI.escapeHTML(I18n.t("landing.is.heading")))
+    inside = response.body.index(CGI.escapeHTML(I18n.t("landing.tools.heading")))
     isnt = response.body.index(CGI.escapeHTML(I18n.t("landing.isnt.heading")))
 
-    expect(is).to(be_present)
-    expect(isnt).to(be > is)
+    expect(inside).to(be_present)
+    expect(isnt).to(be > inside)
     expect(isnt).to(be < response.body.index(CGI.escapeHTML(I18n.t("landing.final.heading"))))
   end
 
   it "names what it will never become, in both locales", :aggregate_failures do
     %i[en ru].each do |locale|
-      %w[game machine decks china course teacher ads].each do |key|
+      %w[game china course teacher tracking].each do |key|
         expect(I18n.t("landing.isnt.items.#{key}", locale:)).to(be_present)
       end
     end
@@ -166,8 +166,8 @@ RSpec.describe "Landing page" do
   it "announces the official audio and says whose it is", :no_auth do
     get(root_path)
 
-    expect(response.body).to(include(I18n.t("landing.quality.items.audio.title")))
-    expect(response.body).to(include(CGI.escapeHTML(I18n.t("landing.quality.items.audio.body"))))
+    expect(response.body).to(include(I18n.t("features.trust.items.real.title")))
+    expect(response.body).to(include(CGI.escapeHTML(I18n.t("features.trust.items.real.body"))))
   end
 
   it "keeps the sources one click away", :no_auth do
@@ -188,7 +188,7 @@ RSpec.describe "Landing page" do
     get(root_path)
 
     expect(response.body).to(include(*I18n.t("landing.hero.heading").map { |line| CGI.escapeHTML(line) }))
-    expect(response.body).to(include(CGI.escapeHTML(I18n.t("landing.hero.lede.variety").last)))
+    expect(Nokogiri::HTML5(response.body).text).to(include(I18n.t("landing.hero.lede.variety").last))
   end
 
   it "carries the app name that the OAuth consent screen is configured with", :no_auth do
@@ -223,12 +223,12 @@ RSpec.describe "Landing page" do
     expect(response.body).to(include("ad-free flashcard app for learning Taiwanese Mandarin"))
   end
 
-  it "promises no advertising freely, and promises no price only once", :no_auth do
+  it "promises no advertising freely, and no price twice: on the first screen and as the closing principle", :no_auth do
     {en: [/\bfree\b/i, /\bno ads\b/i], ru: [/бесплатн/i, /реклам/i]}.each do |locale, (price, ads)|
       get("/#{locale}")
       text = response.body.gsub(/<[^>]+>/, " ")
 
-      expect(text.scan(price).length).to(eq(1))
+      expect(text.scan(price).length).to(eq(2))
       expect(text.scan(ads).length).to(be >= 1)
     end
   end
@@ -243,68 +243,42 @@ RSpec.describe "Landing page" do
     end
   end
 
-  describe "where to start", :no_auth do
+  describe "what opens without signing up", :no_auth do
     let(:starts) { Site::Starts.new }
 
-    def start_section(locale)
+    def inside(locale)
       get("/#{locale}")
-      Nokogiri::HTML5(response.body).at_css("#start")
+      Nokogiri::HTML5(response.body).at_css("#tools")
     end
 
-    it "follows the introduction and opens the course, the exam hall, the reader and grammar" do
+    it "follows the comparison and opens the course, grammar, the reader and the exam hall" do
       get("/en")
       sections = Nokogiri::HTML5(response.body).css("main > section")
       lesson = starts.first_named_lesson
+      open = sections[3].css("dl a").pluck("href")
 
-      expect(sections[1]["id"]).to(eq("start"))
-      expect(sections[1].at_css("h2").text).to(eq(I18n.t("landing.start.heading")))
-      expect(sections[1].css("a").pluck("href")).to(
-        eq(["/en/course", "/en/course/#{lesson.slug}", "/en/exams", "/en/graded", "/en/grammar"])
-      )
+      expect(sections[3]["id"]).to(eq("tools"))
+      expect(sections[3].at_css("h2").text).to(eq(I18n.t("landing.tools.heading")))
+      expect(open).to(eq(["/en/course", "/en/course/#{lesson.slug}", "/en/grammar", "/en/graded", "/en/exams"]))
     end
 
     it "lets a guest into every section it links" do
-      start_section(:en).css("a").pluck("href").each do |href|
+      inside(:en).css("dl a").pluck("href").each do |href|
         get(href)
         expect(response).to(have_http_status(:ok), href)
       end
     end
 
-    it "names each section as the navigation does, in every language" do
+    it "makes the title of every open section the link, in every language" do
       I18n.available_locales.each do |locale|
-        titles = start_section(locale).css("h3 a, a > span > span:first-child").map { |node|
-          node.text.delete("→").strip
-        }
+        titles = inside(locale).css("dt > a").map { |node| node.text.delete("→").strip }
+        expected = FeaturesHelper::OPEN.keys.map do |item|
+          section = FeaturesHelper::SECTIONS.find { |_key, items| items.include?(item) }.first
+          I18n.t("features.sections.#{section}.items.#{item}.term", locale:)
+        end
 
-        expect(titles).to(eq(%w[course exams graded grammar].map { |key| I18n.t("nav.#{key}", locale:) }), locale.to_s)
+        expect(titles).to(eq(expected), locale.to_s)
       end
-    end
-
-    it "counts what each section holds from the data behind it" do
-      text = start_section(:en).text
-      counts = {
-        course: Huayu::CourseLessons.lessons.size,
-        exams: Huayu::TocflPapers.published.size,
-        graded: Graded::Library.all.size,
-        grammar: Huayu::GrammarLessons.taught.size
-      }
-
-      expect(counts.values).to(all(be_positive))
-      counts.each do |key, count|
-        expect(starts.count(key)).to(eq(count))
-        expect(text).to(include(I18n.t("landing.start.#{key}", count:)))
-      end
-    end
-
-    def russian(key, count) = I18n.t("landing.start.#{key}", count:, locale: :ru)
-
-    it "agrees the counts in Russian" do
-      expect(russian(:course, 137)).to(include("137 уроков от Novice 1 до A2"))
-      expect(russian(:exams, 30)).to(start_with("30 настоящих пробных"))
-      expect(russian(:graded, 86)).to(start_with("86 рассказов"))
-      expect(russian(:grammar, 582)).to(start_with("582 темы"))
-      expect(russian(:grammar, 585)).to(start_with("585 тем "))
-      expect(russian(:graded, 81)).to(start_with("81 рассказ, написанный "))
     end
 
     it "links the first lesson in which the learner is called by name" do
@@ -316,7 +290,7 @@ RSpec.describe "Landing page" do
     end
 
     it "asks for a name without a form, so nothing typed can be sent anywhere" do
-      hook = start_section(:en).at_css("[data-controller='name-hook']")
+      hook = inside(:en).at_css("[data-controller='name-hook']")
       field = hook.at_css("input[data-name-hook-target='name']")
       link = hook.at_css("a[data-name-hook-target='link']")
 

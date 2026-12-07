@@ -15,10 +15,10 @@ nav.sticky.z-30.hidden.border-b.border-border.md:block style="top: 3.5rem" class
               span.size-1.5.rounded-full.bg-brand aria-hidden="true"
             = icon(:chevron_down, css: "size-3.5 opacity-60")
           .absolute.left-0.top-full.z-50.hidden.mt-1.w-56.rounded-xl.border.border-border.bg-background.p-1.shadow-xl data-menu-target="panel"
-            - entry[:items].each do |key, label, path|
-              - item_active = current_page?(path)
-              = link_to path, class: nav_menu_item_classes(item_active) do
-                = icon(key, css: "size-4", stroke: item_active ? 2 : 1.6)
-                span.flex-1 = label
-                - if recommended?(path)
+            - entry[:items].each do |item|
+              - item_active = nav_item_active?(item)
+              = link_to item.path, class: nav_menu_item_classes(item_active) do
+                = icon(item.icon, css: "size-4", stroke: item_active ? 2 : 1.6)
+                span.flex-1 = item.label
+                - if nav_item_recommended?(item)
                   = render "shared/for_you"

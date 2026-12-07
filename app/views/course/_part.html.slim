@@ -1,0 +1,30 @@
+- part = local_assigns.fetch(:part)
+- ctx = local_assigns.fetch(:ctx)
+- mandarin = Huayu::CoursePersona::MANDARIN
+- if ctx[:plain]
+  div class=local_assigns[:css]
+    p.reading-text lang="zh-TW"
+      - if part.role == "field"
+        span.course-field-label = persona_text(part.zh, mandarin, interactive: false)
+        - if part.value
+          span.course-field-value = persona_text(part.value, mandarin, interactive: false)
+      - else
+        = local_assigns[:before]
+        span.course-part-text = persona_text(part.zh, mandarin, interactive: false)
+        = local_assigns[:after]
+- else
+  - row = course_row(part, ctx[:tokens], ctx[:labels], speaker: local_assigns.fetch(:speaker, true))
+  - known_ids = ctx[:known_ids]
+  - extras = {}
+  - if part.role == "field"
+    - extras[:pinyin] = course_value_pinyin(part)
+    - extras[:content] = capture do
+      span.course-field-label = render("shared/annotated_tokens", tokens: row[1], known_ids:, mark_unread: false)
+      - if part.value
+        span.course-field-value = render("shared/annotated_tokens", tokens: ctx[:tokens][part.value] || [], known_ids:, mark_unread: false)
+  - elsif local_assigns.key?(:before) || local_assigns.key?(:after)
+    - extras[:content] = capture do
+      = local_assigns[:before]
+      span.course-part-text = render("shared/annotated_tokens", tokens: row[1], known_ids:, mark_unread: false)
+      = local_assigns[:after]
+  = render("shared/annotated_line", row:, known_ids:, persona: true, css: local_assigns[:css], **extras)

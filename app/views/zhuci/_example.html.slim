@@ -1,0 +1,17 @@
+- locale = Locales.key
+- clip = example["sentence"].present? ? Huayu::ListeningClips.for_text(example["sentence"]) : nil
+li.rounded-xl.border.border-border.bg-card.px-4.py-3
+  .flex.items-start.gap-2
+    .min-w-0.flex-1.space-y-1
+      p.text-lg.leading-relaxed lang="zh-TW" = example["zh"]
+      = reading_lines(example["zh"], line: lines[example["zh"]])
+      p.text-sm = Locales.pick(example)
+      - note = example["note_#{locale}"].presence || example["note_en"].presence
+      - if note
+        p.text-xs.leading-relaxed.text-muted-foreground = note
+    - if clip || example["sentence_id"]
+      .flex.shrink-0.flex-col.items-center.gap-1
+        - if clip
+          = render("shared/speak", audio: {url: Huayu::ListeningClips.clip_url(clip.clip), stop_ms: 0, source: "common_voice"}, size: :sm)
+        - if example["sentence_id"]
+          = link_to "→", sentence_path(example["sentence_id"]), class: "inline-flex size-11 items-center justify-center rounded-full text-sm text-muted-foreground hover:bg-muted hover:text-foreground md:size-6", title: t("sentences.open"), aria: {label: t("sentences.open")}

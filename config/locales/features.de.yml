@@ -1,0 +1,128 @@
+de:
+  features:
+    trust:
+      heading: "Warum du dich darauf verlassen kannst"
+      items:
+        sources:
+          title: "Offizielle Quellen"
+          body: "Wörterbücher und die Schreibweise der Zeichen folgen den Daten des taiwanischen Bildungsministeriums, Wörter und Grammatik seinen TOCFL- und TBCL-Listen. Nicht irgendeinem anonymen Stapel."
+        real:
+          title: "Echte Stimmen, echte Texte"
+          body: "Die Wörter hörst du von den Sprecherinnen und Sprechern aus dem staatlichen Wörterbuch des Bildungsministeriums. Wo es keine Aufnahme gibt, gibt es auch keinen Button zum Abspielen. Die Beispiele sind aus offiziellen Datensätzen und großen Korpora ausgewählt, in denen Taiwan wirklich spricht und schreibt. Nichts Generiertes, kein KI-Slop, keine x-beliebigen KI-Übersetzungen."
+        measured:
+          title: "Gemessen, nicht geschätzt"
+          body: "Stufen, Schwierigkeit und Reihenfolge der Wörter sind aus einem taiwanischen Korpus abgeleitet, das wir selbst aufgebaut und vermessen haben: Häufigkeit, Streuung, Kollokationsstärke, Stilebene."
+        written:
+          title: "Für deutsche Muttersprachler geschrieben"
+          body: "Keine Übersetzung aus dem Englischen. Phonetik, Grammatik und alles andere sind vom Deutschen aus erklärt. Wenn Deutsch deine Muttersprache ist, stell die Oberfläche also ruhig auf Deutsch um und genieß alles, was es hier gibt."
+        open:
+          title: "Offener Code, offene Daten"
+          body: "Der Code der App ist offen und mit Tests abgesichert. Eigenständig veröffentlicht sind diese Bibliotheken und Datensätze: taiwan-strokes (Strichfolge), twsyllables (die Silben des taiwanischen Mandarin), twngrams (Häufigkeiten aus einem taiwanischen Korpus), twfilter (wählt taiwanische Texte aus), dsprb und dtwrb (zerlegen und vergleichen Audiosignale). Bedien dich."
+    sections:
+      learn:
+        name: "Wörter lernen"
+        lede: "Damit ein Wort im Kopf bleibt und nicht bloß auf einer Liste steht. Die App behält jedes einzeln im Blick, bis es beim Lesen, beim Hören und beim eigenen Sprechen sitzt."
+        items:
+          session:
+            term: "Die Runde „Lernen“"
+            body: "Ein Button. Was du wiederholst und was neu dazukommt, entscheidet die App. Jede Fertigkeit hat bei jedem Wort ihren eigenen Rhythmus: Was sitzt, musst du nicht ständig wiederholen."
+          sides:
+            term: "Sechs Fertigkeiten pro Wort"
+            body: "Erkennen, lesen, hören, abrufen, den Ton treffen, schreiben. Du erkennst ein Wort beim Lesen, aber nicht beim Hören? Dann übst du gezielt das Hören."
+          deck:
+            term: "Aus allem wird ein Stapel"
+            body: "Ein Artikel, ein Chat, ein Songtext, ein Foto der Speisekarte oder einer Lehrbuchseite, eine Liste aus Pleco, Anki oder Quizlet. Eine Minute später liegen die unbekannten Wörter in deinem Stapel."
+      course:
+        name: "Kurs und Lesen"
+        lede: "Damit es ums echte Leben geht, nicht ums Lehrbuch. Jedes Wort einer Lektion öffnet seinen Wörterbucheintrag, jede Regel ihr Thema in der Grammatik."
+        items:
+          course:
+            term: "Ein eigener Kurs"
+            body:
+              one: "%{number} Lektion von null bis B1. Eine durchgehende Geschichte statt gestellter Lehrbuchszenen: Du landest in Taipeh und lebst dort – bestellst einen 大冰美, holst ein Paket bei 萊爾富 ab, mietest eine Wohnung, gehst zum Arzt. Lauter Situationen, die jeder erlebt, der hier wohnt. Und nicht nur Dialoge, sondern auch Aushänge, Formulare und App-Bildschirme."
+              other: "%{number} Lektionen von null bis B1. Eine durchgehende Geschichte statt gestellter Lehrbuchszenen: Du landest in Taipeh und lebst dort – bestellst einen 大冰美, holst ein Paket bei 萊爾富 ab, mietest eine Wohnung, gehst zum Arzt. Lauter Situationen, die jeder erlebt, der hier wohnt. Und nicht nur Dialoge, sondern auch Aushänge, Formulare und App-Bildschirme."
+          grammar:
+            term: "Grammatik"
+            body:
+              one: "%{number} Thema mit Beispielen – auch das, was alle sagen und kein Lehrbuch erklärt. Von der Lektion zum Thema, vom Thema zu den Übungen."
+              other: "%{number} Themen mit Beispielen – auch das, was alle sagen und kein Lehrbuch erklärt. Von der Lektion zum Thema, vom Thema zu den Übungen."
+          graded:
+            term: "Stufenlektüre"
+            body:
+              one: "%{number} Übungstext, geschrieben für den Wortschatz seiner Stufe."
+              other: "%{number} Übungstexte, jeder für den Wortschatz seiner Stufe geschrieben."
+      dictionary:
+        name: "Ein Wörterbuch, in dem alles zusammenhängt"
+        lede: "Damit du hinter einem Wort das ganze Bild siehst: woraus es besteht, wie es klingt, wo es vorkommt und was dazugehört."
+        items:
+          words:
+            term: "Wörter und Zeichen"
+            body: "Zum Wort: Bedeutungen, Beispiele aus echten Texten, Stilebene und Gebrauchshinweise, Synonyme und Antonyme, Zählwort, Stufe, Aufnahme eines Muttersprachlers. Zum Zeichen: Etymologie, Bestandteile, Radikal und Strichfolge."
+          particles:
+            term: "Modalpartikeln"
+            body:
+              one: "%{number} Partikel der gesprochenen Sprache – 啦, 喔, 耶, 齁 – nach Nuancen sortiert, mit einem Beispiel für jede. In Lehrbüchern fehlen sie, aber ohne sie verstehst du kein Gespräch."
+              other: "%{number} Partikeln der gesprochenen Sprache – 啦, 喔, 耶, 齁 – nach Nuancen sortiert, mit einem Beispiel für jede. In Lehrbüchern fehlen sie, aber ohne sie verstehst du kein Gespräch."
+          links:
+            term: "Querverbindungen"
+            body: "Ein Wort führt zu seinen Zeichen und zu echten Sätzen, ein Satz zurück zu den Wörtern und zur Grammatik. Und von überall legst du ein Wort mit einem Fingertipp in deinen Stapel."
+      sound:
+        name: "Hören und Sprechen"
+        lede: "Damit man dich auf Anhieb versteht – und damit du selbst die Unterschiede hörst, die dir sonst niemand erklärt."
+        items:
+          pronunciation:
+            term: "Aussprachebewertung"
+            body: "Sprich ein Wort oder einen Satz ins Mikrofon. Ein selbst entwickeltes System misst an jeder Silbe über 30 akustische Werte: 15 allein für den Ton (wo er beginnt, wohin er sich bewegt, wie er endet), dazu Behauchung, das Spektrum der Zischlaute, die Formanten des Vokals, das nasale Silbenende und die Dauer. Verglichen wird alles mit Sprecherinnen und Sprechern aus Taiwan. Deshalb siehst du nicht bloß „richtig“ oder „falsch“, sondern was genau verrutscht ist: Konsonant, Vokal oder Ton. Abgestimmt auf taiwanisches Mandarin, nicht auf Putonghua."
+          tones:
+            term: "Zhuyin und Töne"
+            body: "Zhuyin kommt hier zuerst, denn darauf beruhen in Taiwan Lesen und Tippen. Theorie, Hörtraining, eine Silbentabelle mit Aufnahmen."
+          dictation:
+            term: "Diktat und Zahlen"
+            body: "Preise, Telefonnummern und Datumsangaben im echten Sprechtempo."
+      writing:
+        name: "Schreiben und Tippen"
+        lede: "Damit du schreibst und tippst wie in Taiwan: von Hand, mit Zhuyin und mit Cangjie."
+        items:
+          strokes:
+            term: "Schreiben nach dem geltenden taiwanischen Standard"
+            body:
+              one: "Die Strichfolge hält sich streng an die neueste Fassung des taiwanischen Bildungsministeriums – für %{number} Zeichen. Soweit wir wissen, gibt es sie in dieser Form nirgendwo sonst. Wir haben sie als offene Bibliothek taiwan-strokes veröffentlicht."
+              other: "Die Strichfolge hält sich streng an die neueste Fassung des taiwanischen Bildungsministeriums – für %{number} Zeichen. Soweit wir wissen, gibt es sie in dieser Form nirgendwo sonst. Wir haben sie als offene Bibliothek taiwan-strokes veröffentlicht."
+          cangjie:
+            term: "Cangjie und Zhuyin-Tippen"
+            body:
+              one: "Cangjie ist eine seltene, aber nützliche Eingabemethode. Dafür gibt es ein Lehrbuch mit %{number} Lektion und einen Trainer. Dazu kommt ein eigener Trainer fürs Zhuyin-Tippen mit der taiwanischen Tastaturbelegung."
+              other: "Cangjie ist eine seltene, aber nützliche Eingabemethode. Dafür gibt es ein Lehrbuch mit %{number} Lektionen und einen Trainer. Dazu kommt ein eigener Trainer fürs Zhuyin-Tippen mit der taiwanischen Tastaturbelegung."
+      exam:
+        name: "TOCFL-Prüfung"
+        lede: "Damit dich in der Prüfung nichts überrascht: dasselbe Format, dieselben Aufnahmen, dieselbe Bewertung."
+        items:
+          papers:
+            term: "Echte Prüfungen"
+            body:
+              one: "%{number} Prüfung mit den Originalaufnahmen, Timer und den offiziellen Bestehensgrenzen – wie am echten Prüfungstag."
+              other: "%{number} Prüfungen mit den Originalaufnahmen, Timer und den offiziellen Bestehensgrenzen – wie am echten Prüfungstag."
+          plan:
+            term: "Prüfungsplan und Wortlisten"
+            body: "Gib Stufe und Prüfungstag an, und du bekommst ein Tagespensum und siehst, wie prüfungsreif du auf jeder Stufe bist. Dazu die Wortlisten von TOCFL und TBCL, Stufe für Stufe mit deinem Fortschritt."
+      life:
+        name: "Leben in Taiwan"
+        lede: "Damit du schon am ersten Tag verstehst, was man dir im Laden, in der Bank und beim Arzt sagt."
+        items:
+          everyday:
+            term: "Alltagswortschatz und Sprachführer"
+            body: "Was in keiner Prüfung vorkommt, du aber vom ersten Tag an brauchst: 載具, 加購, 內用."
+          notices:
+            term: "Aushänge"
+            body: "Echte Aushänge aus dem Treppenhaus, dem Laden und der MRT, jeder mit Erklärung."
+          city:
+            term: "Medizin, MRT, Kalender, Kultur"
+            body: "Wie du einen Arzttermin bekommst, welche Durchsagen du am Bahnsteig hörst, wann was gefeiert wird und was hier üblich ist. Geschrieben von jemandem, der das jeden Tag selbst erlebt."
+    why:
+      heading: "Wozu das alles?"
+      story: "Als ich nach Taiwan gezogen bin, hätte ich mir genau so eine Seite gewünscht, mit all diesem Material: eine, auf der das Mandarin wirklich durch und durch taiwanisch ist und alles über Taiwan an einem Ort zusammenkommt."
+      gift: "Alles hier kommt von Herzen und aus Liebe zu Taiwan – aus eigenem Antrieb, privat und unbezahlt. Und ich habe es einfach so veröffentlicht: In-App-Käufe gibt es nicht und wird es nie geben. Ich war und bin überzeugt, dass Bildung gut sein muss und für alle kostenlos."
+      always: "Immer."
+      ask: "Im Gegenzug bitte ich nur um eins:"
+      price: "Lerne fleißig (die Seite hilft dir dabei), liebe und respektiere Taiwan, seine Völker, seine Sprachen, seine Kultur, seine Traditionen und seine Geschichte."
+      enough: "Das reicht :)"

@@ -224,7 +224,7 @@ module Huayu
       )
     end
 
-    COMPAT = /[\u{2E80}-\u{2FDF}\u{F900}-\u{FAFF}]/
+    COMPAT = /[\u{2E80}-\u{2FDF}\u{F900}-\u{FAFF}\u{2F800}-\u{2FA1F}]/
 
     def normalize(text)
       text = text

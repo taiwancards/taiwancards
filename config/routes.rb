@@ -67,10 +67,10 @@ Rails.application.routes.draw do
   get("sw.js", to: "offline#worker", as: :service_worker)
   get("sitemap", to: "sitemaps#index", as: :sitemap, defaults: {format: :xml})
   get(
-    "sitemaps/:name",
+    "sitemaps/:name.xml.gz",
     to: "sitemaps#show",
     as: :sitemap_section,
-    defaults: {format: :xml},
+    format: false,
     constraints: {name: /[a-z]+(?:-\d+)?/}
   )
 
@@ -370,14 +370,12 @@ Rails.application.routes.draw do
       get("exam/:stage", to: "course#exam", as: :course_exam)
       post("exam/:stage", to: "course#complete_exam", as: :course_exam_done)
       get(":slug", to: "course#show", as: :course_lesson)
-      post(":slug/done", to: "course#complete", as: :course_lesson_done)
+      post(":slug/place", to: "course#place", as: :course_lesson_place)
       post(":slug/deck", to: "course#deck", as: :course_lesson_deck)
     end
 
     get("start", to: "onboarding#show", as: :onboarding_start)
     post("start", to: "onboarding#create")
-    get("path", to: "onboarding#path", as: :roadmap)
-    post("path/step", to: "onboarding#complete", as: :roadmap_step)
 
     get("tones", to: "tones#show", as: :tones)
     get("tones/drill", to: "tones#drill", as: :tones_drill)

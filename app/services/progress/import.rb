@@ -225,7 +225,9 @@ module Progress
         current_grade: row["current_grade"],
         result_grade: row["result_grade"],
         asked: row["asked"] || [],
-        pending: row["pending"] || [],
+        pending: row["pending"] || {},
+        intake: row["intake"] || {},
+        profile: row["profile"] || {},
         seeded_count: row["seeded_count"].to_i
       )
       test.save!

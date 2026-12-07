@@ -51,6 +51,23 @@ RSpec.describe "Customizable bottom tabs" do
     tabs.each { |path| expect(bottom_nav).to(include(path)) }
   end
 
+  it "keeps a page that became a section tab pinnable, under its own name" do
+    tabs = [zhuyin_training_path, practice_drill_path, tones_drill_path, hanzi_path]
+    sign_in(create(:user, prefs: {"mobile_tabs" => tabs}))
+
+    get("/desk")
+
+    expect(Nokogiri::HTML(bottom_nav).css("a").pluck("href")).to(eq(tabs))
+
+    get("/profile/display")
+
+    (tabs + [syllables_path, cangjie_path, tocfl_exam_path]).each do |path|
+      expect(response.body).to(include("value=\"#{path}\""))
+    end
+
+    expect(response.body).to(include(CGI.escapeHTML(I18n.t("nav.zhuyin_trainer"))))
+  end
+
   it "drops a destination that no longer exists in the menu" do
     sign_in(create(:user, prefs: {"mobile_tabs" => %w[/gone-for-good]}))
 
@@ -61,7 +78,7 @@ RSpec.describe "Customizable bottom tabs" do
   end
 
   it "never shows more than the available slots" do
-    tabs = [desk_path, roadmap_path, dict_path, characters_path, reader_path, writing_path]
+    tabs = [desk_path, course_path, dict_path, characters_path, reader_path, writing_path]
     sign_in(create(:user, prefs: {"mobile_tabs" => tabs}))
 
     get("/desk")
@@ -71,7 +88,7 @@ RSpec.describe "Customizable bottom tabs" do
 
   it "saves the choice from the profile, capped at the slot count" do
     user = sign_in(create(:user))
-    tabs = [desk_path, roadmap_path, dict_path, characters_path, reader_path]
+    tabs = [desk_path, course_path, dict_path, characters_path, reader_path]
 
     patch("/profile", params: {tab: "display", user: {mobile_tabs: tabs}})
 

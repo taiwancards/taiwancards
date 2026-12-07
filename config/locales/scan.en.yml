@@ -75,21 +75,12 @@ en:
       paused: >-
         It will be back shortly. Until then, paste the text, or draw a character you cannot read in the search box.
     privacy:
-      heading: Photos you scan
+      heading: "Photos you scan"
       items:
-        - >-
-          When you scan a photo or a screenshot, your device first makes it smaller, and the app sends it to Anthropic,
-          whose model reads the Chinese text in it. Anthropic processes it under its commercial terms, as a service
-          provider to this app.
-        - The image itself is never stored by the app. Nothing else from your account is sent with it.
-        - >-
-          The text read from the image is saved with your account and is not passed on to anyone. The author of the app
-          uses it only for linguistic analysis, to find words and expressions the dictionary does not have yet. It is
-          deleted together with your account. A deck or a reader text you make from it stays in your account like any
-          other.
-        - >-
-          For the daily limit, the app keeps the date of each scan, its outcome and its size, and for 24 hours a
-          one-way fingerprint of the network address it came from, never the address itself.
+        - "When you scan a photo or a screenshot, your device first makes it smaller, and the app sends it to Anthropic, whose model reads the text in it. Anthropic processes it as a service provider to this app, under its commercial terms. Nothing else from your account is sent with it."
+        - "The app itself never stores the image."
+        - "The text read from the image, and your corrections to it, are saved with your account. The author also uses these texts to find words and expressions the dictionary does not have yet. They are not passed on to anyone and are deleted together with your account."
+        - "For the daily limit, the app keeps the date of each scan, its outcome and its size, and for about 24 hours a one-way fingerprint of the network address it came from, never the address itself."
     admin:
       title: Scans
       lede: >-

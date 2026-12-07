@@ -1,0 +1,42 @@
+- block = local_assigns.fetch(:block)
+- ctx = local_assigns.fetch(:ctx)
+- title = block.part("title")
+- issuer = block.part("issuer")
+- closing = block.part("closing")
+
+article.notice-sheet.course-notice aria-label=(title&.zh || block.detail("heading"))
+  header.space-y-1
+    .flex.flex-wrap.items-baseline.justify-between.gap-2
+      - if block.detail("heading")
+        span.notice-kind lang="zh-TW" = block.detail("heading")
+      - if block.detail("date") || block.detail("doc")
+        .text-right.text-xs.text-muted-foreground
+          - if block.detail("date")
+            div lang="zh-TW" = block.detail("date")
+          - if block.detail("doc")
+            div lang="zh-TW" = block.detail("doc")
+    - if title
+      = render("course/part", part: title, ctx:, css: "course-notice-title")
+    - if (about = block.caption("about", I18n.locale)).present?
+      p.text-sm.text-muted-foreground = about
+
+  - items = block.parts_of("item")
+  - if items.any?
+    ol.notice-items class=("notice-steps" if block.style == "steps")
+      - items.each_with_index do |item, index|
+        li.notice-item
+          - mark = item.detail("mark").presence || (block.style == "steps" ? (index + 1).to_s : nil)
+          - if mark
+            span.notice-mark lang="zh-TW" = mark
+          .min-w-0.flex-1
+            = render("course/part", part: item, ctx:)
+
+  - if closing || issuer
+    footer.space-y-1.pt-2
+      - if closing
+        = render("course/part", part: closing, ctx:, css: "course-notice-closing")
+      - if issuer
+        .course-notice-issuer
+          .min-w-0
+            = render("course/part", part: issuer, ctx:)
+          span.notice-seal lang="zh-TW" aria-hidden="true" 公告章

@@ -1,6 +1,8 @@
 - content_for(:title, t("writing.title"))
 
 .py-6.space-y-6.pinyin-locked.zhuyin-locked
+  = render("shared/section_tabs")
+
   header.flex.flex-wrap.items-center.justify-between.gap-3
     .space-y-1
       = render("shared/page_help", key: "writing", title: t("writing.title"))

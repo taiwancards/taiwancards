@@ -125,6 +125,65 @@ RSpec.describe Placement::Seeder do
     expect(LexemeMemory.owned_by(user).count).to(eq(0))
   end
 
+  describe "with a separate listening grade" do
+    before {
+      allow(Huayu::MoeAudio).to(receive(:for)) { |text, **|
+        text == "啞" ? nil : Huayu::MoeAudio::Clip.new(
+          scope: "words",
+          id: "ABCD12",
+          head_ms: 0,
+          zhuyin: nil,
+          pinyin: nil
+        )
+      }
+    }
+
+    it "marks words known by ear up to the listening grade and by sight up to the reading grade" do
+      easy = word("學校", {"tbcl_grade" => 1, "freq_rank" => 5})
+      heard = word("聊天", {"tbcl_grade" => 4, "freq_rank" => 50})
+
+      described_class.new(user, now:).call(2, listening: 5)
+
+      facets = -> (lexeme) { LexemeMemory.owned_by(user).where(lexeme:).map(&:facet) }
+      expect(facets.call(easy)).to(contain_exactly("recognition", "reading", "listening"))
+      expect(facets.call(heard)).to(contain_exactly("listening"))
+    end
+
+    it "gives a book learner listening cards for words they can already read" do
+      read = word("圖書館", {"tbcl_grade" => 4, "freq_rank" => 50})
+
+      described_class.new(user, now:).call(5, listening: 1)
+
+      expect(LexemeMemory.owned_by(user).where(lexeme: read).map(&:facet)).to(contain_exactly("recognition", "reading"))
+    end
+
+    it "seeds listening only for words that have a recording" do
+      silent = word("啞", {"tbcl_grade" => 1, "freq_rank" => 5})
+
+      described_class.new(user, now:).call(0, listening: 3)
+
+      expect(LexemeMemory.owned_by(user).where(lexeme: silent)).to(be_empty)
+    end
+
+    it "keeps a placement's listening seeds when another caller reseats the reading level" do
+      target = word("聊天", {"tbcl_grade" => 4, "freq_rank" => 50})
+      described_class.new(user, now:).call(1, listening: 5)
+
+      described_class.new(user, now:).reseat(2)
+
+      expect(LexemeMemory.owned_by(user).where(lexeme: target).map(&:facet)).to(eq(["listening"]))
+    end
+
+    it "clears every untouched seed when a learner starts over" do
+      word("學校", {"tbcl_grade" => 1, "freq_rank" => 5})
+      described_class.new(user, now:).call(3, listening: 3)
+
+      described_class.new(user, now:).reseat(0, listening: 0)
+
+      expect(LexemeMemory.owned_by(user)).to(be_empty)
+    end
+  end
+
   it "skips restricted lexemes" do
     create(
       :lexeme,

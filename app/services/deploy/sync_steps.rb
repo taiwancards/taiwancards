@@ -107,12 +107,6 @@ module Deploy
         ]
       ),
       Step.new(
-        name: "particles",
-        task: "huayu:import_particles",
-        paths: %w[huayu/particles.json],
-        code: %w[app/services/huayu/particle_importer.rb]
-      ),
-      Step.new(
         name: "naer_terms",
         task: "huayu:import_naer",
         paths: %w[huayu/naer_terms.json],
@@ -369,6 +363,12 @@ module Deploy
           app/services/huayu/reject_store.rb
           app/services/huayu/sentence_reject_store.rb
         ]
+      ),
+      Step.new(
+        name: "particles",
+        task: "huayu:import_particles",
+        paths: %w[huayu/particles.json],
+        code: %w[app/services/huayu/particle_importer.rb]
       ),
       Step.new(
         name: "segmentation",

@@ -11,7 +11,10 @@ module Study
     end
 
     def quota
-      @quota ||= [@preferences.session_size, 1].max
+      @quota ||= begin
+        limit = @preferences.daily_new_limit
+        limit.zero? || plan.nil? ? limit : [Study::PlanCalculator.new(plan).daily_new_quota, limit].max
+      end
     end
 
     def reviews_today
@@ -20,22 +23,27 @@ module Study
 
     def new_today
       @new_today ||= LexemeReview
-        .where(user: @user, reviewed_at: today, state_before: LexemeMemory.states[:unseen])
+        .first_ever
+        .where(user: @user, reviewed_at: today)
         .distinct
         .count(:lexeme_id)
     end
 
-    def multiple
-      new_today / quota
-    end
+    def remaining = [quota - new_today, 0].max
+
+    def multiple = quota.positive? ? new_today / quota : 0
 
     def reached? = multiple.positive?
 
     def overreaching? = multiple >= SOFT_MULTIPLE
 
-    def remaining_in_quota = [quota - (new_today % quota), 0].max
-
     private
+
+    def plan
+      return @plan if defined?(@plan)
+
+      @plan = @user.is_a?(User) ? StudyPlan.find_by(user: @user) : nil
+    end
 
     def today
       @today ||= @now.in_time_zone.beginning_of_day..@now.in_time_zone.end_of_day

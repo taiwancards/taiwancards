@@ -17,7 +17,7 @@ RSpec.describe Study::CardSet do
       create(:lexeme, :character, text: "字", data: {"freq_rank" => 5})
       word = create(:lexeme, kind: :word, text: "詞語", data: {"freq_rank" => 1})
 
-      tokens = described_class.new.build(mode: "daily", size: 4)
+      tokens = described_class.new.sitting(mode: "daily", size: 4)
 
       expect(lexeme_ids(tokens)).to(include(word.id))
     end
@@ -27,7 +27,7 @@ RSpec.describe Study::CardSet do
       create(:lexeme, kind: :word, text: "早詞", data: {"tbcl_grade" => 1, "freq_rank" => 1})
       upcoming = create(:lexeme, kind: :word, text: "新詞", data: {"tbcl_grade" => 3, "freq_rank" => 900})
 
-      tokens = described_class.new.build(mode: "daily", size: 1)
+      tokens = described_class.new.sitting(mode: "daily", size: 1)
 
       expect(lexeme_ids(tokens).uniq).to(eq([upcoming.id]))
     end
@@ -39,7 +39,7 @@ RSpec.describe Study::CardSet do
       desk = Collection.create!(kind: :manual, name: "D", user:)
       desk.add_lexeme(word)
 
-      tokens = described_class.new.build(mode: "desk", collection: desk)
+      tokens = described_class.new.sitting(mode: "desk", collection: desk)
 
       expect(lexeme_ids(tokens)).to(include(word.id))
     end
@@ -49,7 +49,7 @@ RSpec.describe Study::CardSet do
       desk = Collection.create!(kind: :manual, name: "D", user:, settings: {"facets" => ["recognition"]})
       desk.add_lexeme(word)
 
-      tokens = described_class.new.build(mode: "desk", collection: desk)
+      tokens = described_class.new.sitting(mode: "desk", collection: desk)
 
       expect(tokens.map { |token| token.split(":").last }.uniq).to(eq(["recognition"]))
     end
@@ -64,7 +64,7 @@ RSpec.describe Study::CardSet do
       )
       desk.add_lexeme(word)
 
-      tokens = described_class.new.build(mode: "desk", collection: desk)
+      tokens = described_class.new.sitting(mode: "desk", collection: desk)
 
       expect(tokens.map { |token| token.split(":").last }.uniq).to(eq(%w[recognition tone writing]))
     end
@@ -75,7 +75,7 @@ RSpec.describe Study::CardSet do
       Collection.create!(kind: :manual, name: "Class", user:).add_lexeme(mine)
       Collection.create!(kind: :manual, name: "Theirs", user: create(:user)).add_lexeme(other)
 
-      ids = lexeme_ids(described_class.new.build(mode: "decks")).uniq
+      ids = lexeme_ids(described_class.new.sitting(mode: "decks")).uniq
 
       expect(ids).to(eq([mine.id]))
     end
@@ -83,7 +83,7 @@ RSpec.describe Study::CardSet do
     it "keeps tone and handwriting out of the default daily session" do
       create(:lexeme, kind: :word, text: "詞語", data: {"freq_rank" => 1})
 
-      tokens = described_class.new.build(mode: "daily", size: 4)
+      tokens = described_class.new.sitting(mode: "daily", size: 4)
 
       facets = tokens.map { |token| token.split(":").last }.uniq
       expect(facets).to(all(be_in(described_class::SWIPE_FACETS)))

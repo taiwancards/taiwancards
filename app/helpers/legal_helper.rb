@@ -1,6 +1,10 @@
 # frozen_string_literal: true
 
 module LegalHelper
+  IMPRINT_LOCALES = %i[de].freeze
+
+  def imprint_link? = IMPRINT_LOCALES.include?(I18n.locale) && Site.postal_address.present?
+
   def legal_section(key)
     tag.section(class: "space-y-2") do
       safe_join([tag.h2(t("#{key}.heading"), class: "text-lg font-semibold"), *legal_body(key)])

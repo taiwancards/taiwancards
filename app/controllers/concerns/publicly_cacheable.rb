@@ -9,7 +9,6 @@ module PubliclyCacheable
   ADDRESSED_FORMATS = %w[html csv json].freeze
 
   PERSONAL = [
-    ZhuyinHelper::HANZI_FONT_COOKIE,
     ZhuyinHelper::READINGS_COOKIE,
     DetailLevelHelper::DETAIL_COOKIE
   ].freeze

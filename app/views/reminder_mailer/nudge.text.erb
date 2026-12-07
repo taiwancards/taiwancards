@@ -1,4 +1,6 @@
-<% if @delivery.count.positive? %><%= @delivery.count %> <% end %><%= t("#{@key}.title", **@vars) %>
+<% if @lead %><%= @lead %>
+
+<% end %><% if @delivery.count.positive? %><%= @delivery.count %> <% end %><%= t("#{@key}.title", **@vars) %>
 
 <% Array.wrap(t("#{@key}.body", **@vars)).each do |paragraph| %><%= paragraph %>
 

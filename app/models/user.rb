@@ -47,6 +47,7 @@ class User < ApplicationRecord
   before_destroy :forget_mail_journal, prepend: true
   after_create_commit :log_mailing_signup
   after_update_commit :log_mailing_changes
+  after_destroy_commit :withdraw_google_grant
 
   validates :email, presence: true, uniqueness: {case_sensitive: false}, format: {with: URI::MailTo::EMAIL_REGEXP}
   validates :password, length: {minimum: 8}, allow_nil: true
@@ -273,7 +274,6 @@ class User < ApplicationRecord
 
   LEVELS = %w[zero phonetics 1 2 3 4 5 6 7].freeze
   START_LEVELS = %w[zero phonetics zhuyin characters experienced].freeze
-  MAX_PATH_STEPS = 20
   MAX_PRACTICE_RUNS = 9999
 
   preference :start_level, one_of: START_LEVELS, allow_nil: true
@@ -286,7 +286,18 @@ class User < ApplicationRecord
   end
 
   def level=(value)
-    write_prefs("level" => value.to_s.presence_in(LEVELS) || LEVELS.first)
+    chosen = value.to_s.presence_in(LEVELS) || LEVELS.first
+    return if prefs["level"] == chosen
+
+    write_prefs("level" => chosen, "level_set_at" => Time.current.iso8601)
+  end
+
+  def level_set_at = prefs["level_set_at"].presence&.then { |stamp| Time.zone.parse(stamp) }
+
+  def skip_hint_at = prefs["skip_hint_at"].presence&.then { |stamp| Time.zone.parse(stamp) }
+
+  def skip_hint_at=(time)
+    write_prefs("skip_hint_at" => time.iso8601)
   end
 
   def level_grade
@@ -310,18 +321,6 @@ class User < ApplicationRecord
     self.level = "phonetics" if start_level == "phonetics" && level_grade.zero?
   end
 
-  def path_steps_done
-    Array(prefs["path_steps"]).map(&:to_s)
-  end
-
-  def mark_path_step!(key)
-    update!(prefs: prefs.merge("path_steps" => (path_steps_done | [key.to_s]).first(MAX_PATH_STEPS)))
-  end
-
-  def unmark_path_step!(key)
-    update!(prefs: prefs.merge("path_steps" => path_steps_done - [key.to_s]))
-  end
-
   def zhuyin_mastery
     Hash(prefs["zhuyin_mastery"])
   end
@@ -343,6 +342,8 @@ class User < ApplicationRecord
   private
 
   def forget_mail_journal = mail_events.anonymize!
+
+  def withdraw_google_grant = Google::GrantRevocation.call(self)
 
   def settle_admin
     self.admin = admin?

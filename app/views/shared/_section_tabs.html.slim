@@ -1,0 +1,2 @@
+- if (item = nav_section_item)
+  = render("shared/tabs", tabs: item.tabs.map { |tab| [tab.label, tab.path] }, label: item.label, wrap: true)

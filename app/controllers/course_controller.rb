@@ -6,7 +6,7 @@ class CourseController < ApplicationController
   allow_unauthenticated_access only: %i[index show exam countries]
   publicly_cacheable only: %i[index show exam countries]
 
-  before_action :set_lesson, only: %i[show complete deck]
+  before_action :set_lesson, only: %i[show deck place]
   before_action :set_stage, only: %i[exam complete_exam]
 
   def index
@@ -14,20 +14,23 @@ class CourseController < ApplicationController
     @stages = Huayu::CourseLessons.stages.select { |stage| @by_stage[stage.slug].present? }
     @progress = learner_progress
     @completions = completions
-    @resume = Huayu::CourseLessons.lessons.find { |lesson| @completions[lesson.slug].nil? } if @progress
+    @started = @progress&.started || {}
+    @resume = @progress&.resume
     @starter = Learn::Starter.new(current_user)
-    @stage_tab = starter_first? ? "starter" : (@resume&.stage || @stages.first&.slug)
+    @stage_tab = starter_first? ? "starter" : (@resume&.lesson&.stage || @stages.first&.slug)
   end
 
   def show
     text = Huayu::CourseText.new(locale: I18n.locale)
-    @tokens = text.tokens(@lesson.lines)
+    @tokens = text.token_map(@lesson.texts)
     @labels = text.labels(@lesson.lines.map(&:who))
-    @known_ids = started_lexeme_ids(@tokens.flatten.filter_map { |token| token.lexeme&.id }.uniq)
+    @known_ids = started_lexeme_ids(@tokens.values.flatten.filter_map { |token| token.lexeme&.id }.uniq)
     @entries = vocabulary_entries
     @characters = Huayu::LessonCharacters.new(@lesson).call
-    @grammar = @lesson.grammar.filter_map { |ref| [ref.lesson, @lesson.carrier(ref.slug)] if ref.lesson }
     @completion = completions[@lesson.slug]
+    started = learner_progress&.started&.[](@lesson.slug)
+    @answers = started&.lesson_answers(@lesson)
+    @place_tab = started&.tab
     @slice = learner_progress&.slice_for(@lesson.stage)
     @previous, @next = Huayu::CourseLessons.neighbors(@lesson)
     @explainer = Huayu::CourseExplainer.new([@lesson])
@@ -58,10 +61,9 @@ class CourseController < ApplicationController
     end
   end
 
-  def complete
-    total = @lesson.exercises.size
-    CourseCompletion.record(user: current_user, slug: @lesson.slug, score: params[:score].to_i.clamp(0, total), total:)
-    redirect_to(course_lesson_path(@lesson), notice: t("course.saved"))
+  def place
+    row = CourseCompletion.progress(user: current_user, lesson: @lesson, tab: params[:tab], answers: sent_answers)
+    render(json: {score: row.score, total: row.total, completed: row.finished?})
   end
 
   def complete_exam
@@ -105,6 +107,11 @@ class CourseController < ApplicationController
   end
 
   def exam_slug = @stage.exam_slug
+
+  def sent_answers
+    answers = params[:answers]
+    answers.respond_to?(:to_unsafe_h) ? answers.to_unsafe_h : {}
+  end
 
   def with_word(row, token)
     return row if token.nil?

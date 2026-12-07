@@ -1,0 +1,18 @@
+- locale = Locales.key
+- variants = Array(entry.data["variants"]).reject { |row| row["write"] == false }.map { |row| row["text"].split(Zhuci::Guide::SEPARATOR).first }
+= link_to zhuci_entry_path(entry.text), class: "block rounded-xl border border-border bg-card px-4 py-3 transition-colors hover:border-primary/50 hover:bg-muted" do
+  .flex.flex-wrap.items-baseline.gap-2
+    span.text-3xl.font-semibold lang="zh-TW" = entry.text
+    - reading, reading_css = headline_reading(entry.readings)
+    span.text-sm.text-muted-foreground class=reading_css = reading
+    - if variants.any?
+      span.text-xs.text-muted-foreground lang="zh-TW" = "· #{variants.join("、")}"
+    - uses = Array(entry.data["senses"]).size
+    span.ml-auto.flex.shrink-0.items-center.gap-2.text-xs.text-muted-foreground
+      - if uses > 1
+        span = t("zhuci.uses_count", count: uses)
+      span.rounded-full.border.border-border class="px-2 py-0.5" = t("zhuci.families.#{entry.data["family"]}")
+  p.mt-2.text-sm.leading-relaxed = entry.meaning
+  - force = entry.data.dig("force", locale).presence
+  - if force
+    p.mt-1.text-xs.leading-relaxed.text-muted-foreground = force

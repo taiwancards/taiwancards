@@ -60,4 +60,51 @@ RSpec.describe "Study sessions" do
     expect(response).to(have_http_status(:ok))
     expect(response.body).to(include("0 / "))
   end
+
+  def easy_first_answers
+    10.times do |index|
+      word = create(:lexeme, kind: :word, text: "升級#{index}", data: {"tbcl_grade" => 1})
+      memory = LexemeMemory.create!(lexeme: word, user: current_user, facet: :recognition, activated_at: 1.hour.ago)
+      LexemeReview.create!(
+        lexeme_memory: memory,
+        lexeme: word,
+        user: current_user,
+        facet: :recognition,
+        rating: Fsrs::Scheduler::RATINGS[index < 8 ? :easy : :good],
+        reviewed_at: 1.hour.ago,
+        state_before: LexemeMemory.states[:unseen]
+      )
+    end
+  end
+
+  it "tells the learner once that their easy answers moved them up a level" do
+    use_starter_fixture
+    Learn::Starter.new(current_user).skip!
+    easy_first_answers
+
+    get("/study", params: {mode: "today"})
+
+    expect(response.body).to(include(I18n.t("study.level_up.placement"), "href=\"#{placement_path}\""))
+    expect(current_user.reload.level).to(eq("1"))
+
+    get("/study", params: {mode: "today"})
+
+    expect(response.body).not_to(include(I18n.t("study.level_up.placement")))
+  end
+
+  it "points a beginner with the pre-course still ahead to skipping it, once, instead of moving them up" do
+    use_starter_fixture
+    current_user.update!(prefs: current_user.prefs.merge("goal" => "guided", "start_level" => "zero"))
+    easy_first_answers
+
+    get("/study", params: {mode: "today"})
+
+    expect(response.body).to(include(I18n.t("study.skip_hint.skip"), "href=\"#{desk_path(anchor: "precourse")}\""))
+    expect(response.body).to(include("href=\"#{placement_path}\""))
+    expect(current_user.reload.level_grade).to(eq(0))
+
+    get("/study", params: {mode: "today"})
+
+    expect(response.body).not_to(include(I18n.t("study.skip_hint.skip")))
+  end
 end
