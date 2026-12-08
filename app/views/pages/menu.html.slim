@@ -13,7 +13,7 @@
       autocomplete="off" data-filter-target="query" data-action="input->filter#run search->filter#run" ]
 
   .flex.min-h-12.items-center.justify-center.rounded-xl.border.border-border.bg-card.px-3.py-2
-    = render "shared/script_prefs", inside_app: authenticated?, readings: true
+    = render "shared/script_prefs"
 
   - (settings_entries + group_entries).each do |entry|
     section.space-y-2 data-filter-target="section"

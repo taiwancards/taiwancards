@@ -81,16 +81,6 @@ RSpec.describe "Character readings" do
     expect(sleeping.text).not_to(include("覺得"))
   end
 
-  it "keeps the readings apart in the brief view too" do
-    cookies["dict_detail"] = "brief"
-    doc = page
-
-    container = doc.css("section").find { |node| node.at_css("h2")&.text&.strip == I18n.t("characters.readings") }
-
-    expect(container).to(be_present)
-    expect(container.text).to(include("ㄐㄩㄝˊ").and(include("ㄐㄧㄠˋ")).and(include("睡覺")))
-  end
-
   it "keeps a word of unknown reading out of the reading groups" do
     doc = page
 

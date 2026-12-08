@@ -109,7 +109,6 @@ Rails.application.routes.draw do
     get("offline", to: "offline#show", as: :offline)
     get("offline/browse", to: "offline#browse", as: :offline_browse)
     get("offline/fallback", to: "offline#fallback", as: :offline_fallback)
-    post("prefs/detail", to: "detail_prefs#update", as: :detail_pref)
 
     namespace(:admin) do
       resources(:users, only: %i[index show update destroy])

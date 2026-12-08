@@ -23,18 +23,17 @@
     - if @entry.data.dig("notes", Locales.key).present?
       p.rounded-lg.border.border-border.bg-card.px-3.py-2.text-sm.text-muted-foreground
         = @entry.data.dig("notes", Locales.key)
-    - if detailed? && @entry.data["moe_gloss"].present?
+    - if @entry.data["moe_gloss"].present?
       details.rounded-lg.border.border-border.px-3.py-2
         summary.cursor-pointer.text-xs.text-muted-foreground = t("liangci.moe_gloss")
         p.mt-2.text-sm lang="zh-TW" = @entry.data["moe_gloss"]
 
-  - nouns = detailed? ? @nouns : @nouns.first(24)
-  - if nouns.any?
+  - if @nouns.any?
     section.space-y-2
       h2.text-sm.font-semibold.uppercase.tracking-wide.text-muted-foreground = t("liangci.used_with")
       p.text-xs.text-muted-foreground = t("liangci.used_with_hint", count: @nouns.size)
       .grid.gap-2 class="sm:grid-cols-2"
-        - nouns.each do |noun|
+        - @nouns.each do |noun|
           - path = noun.character? ? character_path(noun.text) : dict_entry_path(noun.text)
           = link_to path, class: "flex min-w-0 items-baseline justify-between gap-3 rounded-xl border border-border bg-card px-3 py-2 transition-colors hover:border-primary/50 hover:bg-muted" do
             .min-w-0

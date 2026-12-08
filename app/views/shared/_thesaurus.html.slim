@@ -1,5 +1,5 @@
 - thesaurus = local_assigns.fetch(:thesaurus)
-- groups = local_assigns.fetch(:groups, Lexemes::Thesaurus::GROUPS)
+- groups = Lexemes::Thesaurus::GROUPS
 - if thesaurus && groups.any? { |group| thesaurus.groups[group].present? }
   section class="space-y-1.5"
     - groups.each do |group|

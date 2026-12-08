@@ -76,14 +76,4 @@ RSpec.describe "Cookie lifetime", :no_auth do
       expect(expiry_of(:locale)).to(be_within(1.minute).of(1.year.from_now))
     end
   end
-
-  it "remembers the dictionary detail level for one year" do
-    sign_in(user)
-
-    freeze_time do
-      post(detail_pref_path, params: {mode: DetailLevelHelper::DETAIL_MODES.last})
-
-      expect(expiry_of(DetailLevelHelper::DETAIL_COOKIE)).to(be_within(1.minute).of(1.year.from_now))
-    end
-  end
 end

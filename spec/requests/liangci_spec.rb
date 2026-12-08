@@ -65,7 +65,6 @@ RSpec.describe "Measure words" do
   end
 
   it "shows the nouns a measure word counts" do
-    cookies["dict_detail"] = "full"
     get("/liangci/#{CGI.escape("隻")}")
 
     expect(response).to(have_http_status(:ok))

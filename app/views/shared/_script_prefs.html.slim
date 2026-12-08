@@ -1,16 +1,7 @@
-- inside_app = local_assigns.fetch(:inside_app, false)
 - compact = local_assigns.fetch(:compact, false)
-- language = local_assigns.fetch(:language, true)
-- readings = local_assigns.fetch(:readings, inside_app)
 - button_classes = "inline-flex size-10 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
-- wide_classes = compact ? button_classes.sub("inline-flex", "hidden md:inline-flex") : button_classes
+- language_classes = compact ? button_classes.sub("inline-flex", "hidden md:inline-flex") : button_classes
 
 .flex.items-center.rounded-lg.border.border-border title=t("nav.script_setup_hint")
-  - if readings
-    = render "shared/prefs/readings", class: button_classes
-
-  - if inside_app
-    = render "shared/prefs/detail", class: wide_classes
-
-  - if language
-    = render "shared/prefs/language", class: wide_classes
+  = render "shared/prefs/readings", class: button_classes
+  = render "shared/prefs/language", class: language_classes

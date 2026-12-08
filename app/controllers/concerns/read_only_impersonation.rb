@@ -7,7 +7,6 @@ module ReadOnlyImpersonation
     admin/impersonations#destroy
     sessions#destroy
     locales#update
-    detail_prefs#update
   ].to_set.freeze
   ACTING = %w[omniauth_callbacks#google_oauth2].to_set.freeze
 

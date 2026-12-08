@@ -38,7 +38,6 @@ RSpec.describe "Deleting an account" do
   it "logs the browser out and clears what it was carrying, so the next sign-in starts clean" do
     victim = sign_in(create(:user))
     cookies[ZhuyinHelper::READINGS_COOKIE] = "off"
-    cookies[DetailLevelHelper::DETAIL_COOKIE] = "brief"
     victim.destroy!
 
     get("/en/progress")
@@ -46,7 +45,6 @@ RSpec.describe "Deleting an account" do
     expect(response).to(redirect_to(login_path))
     expect(cookies[:user_id]).to(be_blank)
     expect(cookies[ZhuyinHelper::READINGS_COOKIE]).to(be_blank)
-    expect(cookies[DetailLevelHelper::DETAIL_COOKIE]).to(be_blank)
   end
 
   it "lets the account holder delete themselves, exactly as an admin would" do

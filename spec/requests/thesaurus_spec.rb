@@ -29,7 +29,6 @@ RSpec.describe "Thesaurus" do
   end
 
   it "shows every relation in its own group on the word page" do
-    cookies["dict_detail"] = "full"
     get("/dict/#{CGI.escape("高興")}")
 
     expect(response).to(have_http_status(:ok))
@@ -39,16 +38,6 @@ RSpec.describe "Thesaurus" do
     expect(response.body).to(include(I18n.t("thesaurus.collocates")))
     expect(response.body).to(include("快樂"))
     expect(response.body).to(include("傷心"))
-  end
-
-  it "keeps only synonyms and antonyms in the brief view" do
-    cookies["dict_detail"] = "brief"
-    get("/dict/#{CGI.escape("高興")}")
-
-    expect(response.body).to(include(I18n.t("thesaurus.synonyms")))
-    expect(response.body).to(include(I18n.t("thesaurus.antonyms")))
-    expect(response.body).not_to(include(I18n.t("thesaurus.related")))
-    expect(response.body).not_to(include(I18n.t("thesaurus.collocates")))
   end
 
   it "puts the frequent synonym before the rare one" do

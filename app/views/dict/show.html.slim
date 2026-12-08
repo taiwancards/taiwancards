@@ -9,8 +9,7 @@
         span = t("dict.back")
       .flex.flex-wrap.items-center.text-xs class="gap-1.5 sm:justify-end"
         .flex.flex-wrap.items-center class="gap-1.5 sm:flex-nowrap"
-          - if detailed?
-            = score_badge(lexeme)
+          = score_badge(lexeme)
           - parts_of_speech(lexeme).each do |label|
             span.rounded-full.bg-muted.font-medium class="px-2.5 py-1" = label
           = level_badges(lexeme, profile: @sentence_profile, marks: true)
@@ -36,10 +35,10 @@
           = link_to chengyu_path, class: "inline-flex items-center gap-1.5 rounded-full bg-primary/10 px-2.5 py-1 font-medium text-primary hover:bg-primary/20" do
             span lang="zh-TW" 成語
             - chengyu_tone = lexeme.data["chengyu_tone"]
-            - if detailed? && chengyu_tone.present?
+            - if chengyu_tone.present?
               span.size-2.rounded-full class=chengyu_tone_dot(chengyu_tone)
               span = t("chengyu.tones.#{chengyu_tone}")
-        - if detailed? && @sentence_profile
+        - if @sentence_profile
           = render("sentences/badges", profile: @sentence_profile, lexeme:, sources: lexeme.content_sources, levels: false)
         - if @profile.taiwan_specific?
           span.rounded-full.bg-primary/10.font-medium.text-primary class="px-2.5 py-1" title=t("words.taiwan_specific_hint")
@@ -53,12 +52,11 @@
         - if register && register != "neutral"
           span.rounded-full.bg-muted.font-medium class="px-2.5 py-1"
             = t("everyday.registers.#{register}", default: register)
-        - if detailed? && lexeme.data["corpus_attested"] == false
+        - if lexeme.data["corpus_attested"] == false
           span.rounded-full.border.border-dashed.border-border.text-muted-foreground class="px-2.5 py-1" title=t("words.no_corpus_hint")
             = t("words.no_corpus")
-        - if detailed?
-          - @profile.sources.each do |source|
-            = source_badge(source)
+        - @profile.sources.each do |source|
+          = source_badge(source)
         - if current_user
           .flex.shrink-0.items-center.gap-2
             = button_to t("words.add_study"), dict_activate_path(lexeme.text),
@@ -145,10 +143,9 @@
             - if example_gloss
               p.text-sm.text-muted-foreground = example_gloss
 
-  = render("shared/thesaurus", thesaurus: @thesaurus, groups: detailed? ? Lexemes::Thesaurus::GROUPS : %w[synonyms antonyms])
+  = render("shared/thesaurus", thesaurus: @thesaurus)
 
-  - if detailed?
-    = render("shared/word_sketch", sketch: @sketch, lexemes: @sketch_lexemes)
+  = render("shared/word_sketch", sketch: @sketch, lexemes: @sketch_lexemes)
 
   - if @revised.any?
     section.space-y-2
@@ -161,7 +158,7 @@
               p.text-2xs.text-muted-foreground lang="zh-TW" = [sense.pos, sense.reading].compact_blank.join(" · ")
       p.text-2xs.text-muted-foreground = t("dict.revised.note", source: Huayu::MoeRevised::ATTRIBUTION)
 
-  - if detailed? && @profile.collocations.any?
+  - if @profile.collocations.any?
     section.space-y-2
       h2.text-sm.font-semibold.uppercase.tracking-wide.text-muted-foreground = t("words.collocations")
       .flex.flex-wrap.gap-2
@@ -171,7 +168,7 @@
             - if collocation.meaning.present?
               span.ml-2.text-xs.text-muted-foreground = truncate(collocation.meaning, length: 34)
 
-  - if detailed? && (lexeme.data["chengyu_gloss"].present? || lexeme.data["chengyu_story"].present?)
+  - if lexeme.data["chengyu_gloss"].present? || lexeme.data["chengyu_story"].present?
     section.space-y-2
       h2.text-sm.font-semibold.uppercase.tracking-wide.text-muted-foreground = t("chengyu.origin")
       .space-y-3.rounded-xl.border.border-border.p-3
@@ -190,7 +187,7 @@
           p.text-xs.text-muted-foreground lang="zh-TW" = lexeme.data["chengyu_category"]
         p.text-xs.text-muted-foreground = t("chengyu.moe_credit")
 
-  - if detailed? && lexeme.data["chengyu_examples"].present?
+  - if lexeme.data["chengyu_examples"].present?
     section.space-y-2
       h2.text-sm.font-semibold.uppercase.tracking-wide.text-muted-foreground = t("chengyu.examples")
       div class="space-y-1.5"
@@ -210,7 +207,7 @@
           - else
             span.rounded-lg.border.border-dashed.border-border.px-3.text-base.text-muted-foreground class="py-1.5" lang="zh-TW" = other
 
-  - if detailed? && @profile.appears_in.any?
+  - if @profile.appears_in.any?
     section.space-y-2
       h2.text-sm.font-semibold.uppercase.tracking-wide.text-muted-foreground = t("collocations.appears_in")
       div class="space-y-1.5"
@@ -220,15 +217,14 @@
             - if sense.meaning(I18n.locale).present?
               span.text-sm.text-muted-foreground = sense.meaning(I18n.locale)
 
-  - if detailed? && @profile.etymology.present?
+  - if @profile.etymology.present?
     section.space-y-2
       h2.text-sm.font-semibold.uppercase.tracking-wide.text-muted-foreground = t("words.etymology")
       p.rounded-xl.border.border-border.p-3.text-sm.leading-relaxed = @profile.etymology
 
-  - if detailed?
-    = render("shared/register_mix", lexeme:)
+  = render("shared/register_mix", lexeme:)
 
-  - if detailed? && @profile.component_words.any?
+  - if @profile.component_words.any?
     section.space-y-2
       h2.text-sm.font-semibold.uppercase.tracking-wide.text-muted-foreground = t("collocations.words")
       .flex.flex-wrap.gap-2
@@ -254,7 +250,7 @@
               - if char.meaning.present?
                 .truncate.text-xs.text-muted-foreground style="max-width: 9rem" = char.meaning
 
-  - if current_user && detailed?
+  - if current_user
     - if @profile.memories.any?
       section.grid.gap-2 class="sm:grid-cols-2"
         - @profile.memories.each do |facet, memory|
@@ -267,7 +263,7 @@
       p.rounded-lg.border.border-dashed.border-border.px-4.py-3.text-sm.text-muted-foreground
         = t("words.not_studied")
 
-  - sentences = detailed? ? @profile.sentences : @profile.sentences.first(10)
+  - sentences = @profile.sentences
   - if sentences.any?
     section.space-y-2
       h2.text-sm.font-semibold.uppercase.tracking-wide.text-muted-foreground = t("words.sentences")
@@ -287,7 +283,7 @@
                   = icon(:speaker, css: "size-4")
             - if sentence.meaning.present?
               .mt-1.text-sm.text-muted-foreground = sentence.meaning
-            - if detailed? && sentence.sentence_profile
+            - if sentence.sentence_profile
               .mt-1.flex.flex-wrap.items-center.gap-2.text-xs.text-muted-foreground
                 = render("sentences/badges", profile: sentence.sentence_profile, lexeme: sentence, sources: sentence.content_sources)
       .pt-1

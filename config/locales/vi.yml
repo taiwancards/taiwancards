@@ -37,7 +37,7 @@ vi:
     cookies:
       heading: "Cookie và bộ nhớ trình duyệt"
       items:
-        - "Cookie, tất cả do chính ứng dụng đặt và đều cần thiết để ứng dụng hoạt động: một cookie giữ bạn ở trạng thái đăng nhập (user_id) và một cookie báo cho nhà cung cấp mạng của chúng tôi không hiển thị trang khách đã lưu sẵn cho người đã đăng nhập (edge_pass), cả hai tồn tại một năm kể từ lần truy cập cuối của bạn hoặc cho tới khi bạn đăng xuất; một cookie phiên tồn tại cho tới khi bạn đóng trình duyệt; ba cookie ghi nhớ ngôn ngữ giao diện và các lựa chọn hiển thị của bạn trong một năm (locale, readings, dict_detail)."
+        - "Cookie, tất cả do chính ứng dụng đặt và đều cần thiết để ứng dụng hoạt động: một cookie giữ bạn ở trạng thái đăng nhập (user_id) và một cookie báo cho nhà cung cấp mạng của chúng tôi không hiển thị trang khách đã lưu sẵn cho người đã đăng nhập (edge_pass), cả hai tồn tại một năm kể từ lần truy cập cuối của bạn hoặc cho tới khi bạn đăng xuất; một cookie phiên tồn tại cho tới khi bạn đóng trình duyệt; hai cookie ghi nhớ ngôn ngữ giao diện và lựa chọn hiển thị của bạn trong một năm (locale, readings)."
         - "Bộ nhớ trình duyệt: câu trả lời trong khóa học và kết quả thi của khách, tên bạn đặt trong khóa học, tốc độ âm thanh và các cài đặt tương tự, cùng những trang được lưu để dùng ngoại tuyến đều nằm trên thiết bị của bạn. Kết quả thi đang chờ ở đó sẽ được lưu vào tài khoản khi bạn đăng nhập."
         - "Không có cookie quảng cáo hay theo dõi. Cloudflare có thể tự đặt một cookie bảo mật ngắn hạn của mình, như __cf_bm, để phân biệt người thật với bot."
     emails:
@@ -404,15 +404,7 @@ vi:
     audio_rate_hint: >-
       Tốc độ phát, ba mức: bình thường, ¾ và ½. Khi phát chậm, âm thanh được kéo dài mà không đổi cao độ, nên
       thanh điệu giữ nguyên. Áp dụng cho mọi nút nghe cho tới khi bạn đổi lại.
-    detail_toggle: Mức chi tiết của trang từ điển
-    detail_hint: >-
-      Mức chi tiết của trang từ điển. 詳 — mọi thứ chúng tôi có: điểm độ hiếm, phân bố ngữ vực, thẻ ghi nhớ,
-      từ điển đồng nghĩa, nguồn gốc chữ. 簡 — phần cần dùng: cách đọc, nghĩa, từ loại, lượng từ, từ đồng nghĩa
-      và trái nghĩa, luyện viết nét, vài câu ví dụ. Bắt đầu ở 簡 cho tới khi bạn vượt qua TOCFL Novice, sau đó
-      chuyển sang 詳; từ đó trở đi giữ nguyên theo lựa chọn của bạn.
-    script_setup_hint: >-
-      Cách hiển thị ngôn ngữ: chú âm và bính âm, mức chi tiết của trang từ điển — và ngôn ngữ bạn dùng để đọc
-      trang web.
+    script_setup_hint: "Cách hiển thị ngôn ngữ: chú âm và bính âm — và ngôn ngữ bạn dùng để đọc trang web."
     readings_hint: >-
       Cách đọc phía trên chữ Hán, ba mức: chỉ chú âm, chú âm kèm bính âm, và không hiện gì. Bính âm không bao
       giờ hiện thiếu chú âm — người Đài Loan đọc bằng chú âm. Mặc định chỉ có chú âm, và lựa chọn của bạn giữ
@@ -1665,7 +1657,6 @@ vi:
       other: "破音字 (chữ đa âm): chữ này có %{count} cách đọc, mỗi cách đọc có nghĩa và từ ghép riêng"
     reading_unknown: Chưa xác định cách đọc
     words: Từ
-    top_words: Từ thông dụng có chữ này
     no_words: Chưa có từ liên kết.
     phrases: Cụm từ và câu
     states:
@@ -3023,7 +3014,6 @@ vi:
     title: Bộ thủ
     subtitle: 214 bộ thủ Khang Hy — những khối nền mà mọi chữ Hán được xếp vào.
     back: Bộ thủ
-    showing_first: Đang hiện %{shown} bộ thông dụng nhất trong %{total}. Chuyển bảng sang 詳 để xem danh sách đầy đủ.
     number: Bộ %{number}
     strokes_group:
       other: "%{count} nét"

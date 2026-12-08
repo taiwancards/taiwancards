@@ -37,7 +37,7 @@ id:
     cookies:
       heading: "Cookie dan penyimpanan browser"
       items:
-        - "Cookie, semuanya dipasang oleh aplikasi sendiri dan semuanya diperlukan agar aplikasi berjalan: satu membuatmu tetap masuk (user_id) dan satu memberi tahu penyedia jaringan kami agar tidak menampilkan halaman tamu yang tersimpan kepada orang yang sedang masuk (edge_pass), keduanya berlaku satu tahun sejak kunjungan terakhirmu atau sampai kamu keluar; cookie sesi berlaku sampai kamu menutup browser; tiga mengingat bahasa antarmuka dan pilihan tampilanmu selama satu tahun (locale, readings, dict_detail)."
+        - "Cookie, semuanya dipasang oleh aplikasi sendiri dan semuanya diperlukan agar aplikasi berjalan: satu membuatmu tetap masuk (user_id) dan satu memberi tahu penyedia jaringan kami agar tidak menampilkan halaman tamu yang tersimpan kepada orang yang sedang masuk (edge_pass), keduanya berlaku satu tahun sejak kunjungan terakhirmu atau sampai kamu keluar; cookie sesi berlaku sampai kamu menutup browser; dua mengingat bahasa antarmuka dan pilihan tampilanmu selama satu tahun (locale, readings)."
         - "Penyimpanan browser: jawaban kursus dan hasil ujian milik tamu, nama yang kamu berikan di kursus, kecepatan audio dan pengaturan serupa, serta halaman yang disimpan untuk dipakai offline tetap berada di perangkatmu. Hasil ujian yang masih menunggu di sana disimpan ke akunmu saat kamu masuk."
         - "Tidak ada cookie iklan atau pelacak. Cloudflare bisa menambahkan cookie keamanannya sendiri yang berumur pendek, misalnya __cf_bm, untuk membedakan manusia dari bot."
     emails:
@@ -370,9 +370,7 @@ id:
     readings_toggle: Zhuyin dan pinyin
     audio_rate_toggle: Kecepatan audio
     audio_rate_hint: "Kecepatan putar dalam tiga tingkat: normal, ¾, dan ½. Saat diperlambat, bunyi direntangkan tanpa mengubah tinggi nada, jadi nadanya tetap utuh. Berlaku untuk semua tombol dengar sampai kamu mengubahnya."
-    detail_toggle: Kelengkapan halaman kamus
-    detail_hint: "Seberapa banyak yang ditampilkan halaman kamus. 詳 — semua yang kami punya: skor kelangkaan, sebaran ragam bahasa, kartu pengingat, tesaurus, kisah asal-usul. 簡 — yang dipakai sehari-hari: bacaan, arti, kelas kata, kata penggolong, sinonim dan antonim, latihan goresan, beberapa kalimat. Awalnya 簡 sampai kamu melewati TOCFL Novice, lalu 詳; setelah itu tetap seperti yang kamu pilih."
-    script_setup_hint: "Cara bahasa ditampilkan: zhuyin dan pinyin, kelengkapan halaman kamus — dan bahasa yang kamu pakai untuk membaca situs ini."
+    script_setup_hint: "Cara bahasa ditampilkan: zhuyin dan pinyin — dan bahasa yang kamu pakai untuk membaca situs ini."
     readings_hint: "Bacaan di atas hanzi, dalam tiga pilihan: zhuyin saja, zhuyin dengan pinyin, atau tidak ada sama sekali. Pinyin tidak pernah tampil tanpa zhuyin — Taiwan membaca dengan zhuyin. Bawaannya zhuyin saja, dan pilihanmu berlaku di semua halaman sampai kamu mengubahnya."
     locale_switch: ID
     textbook: Pelajaran buku
@@ -1648,7 +1646,6 @@ id:
       other: "破音字: hanzi ini punya %{count} bacaan, masing-masing dengan arti dan kata sendiri"
     reading_unknown: Bacaan belum dipastikan
     words: Kata
-    top_words: Kata umum yang memakainya
     no_words: Belum ada kata yang terhubung.
     phrases: Frasa dan kalimat
     states:
@@ -2989,7 +2986,6 @@ id:
     title: Radikal
     subtitle: 214 radikal Kangxi — komponen dasar yang menjadi tempat setiap hanzi dikelompokkan.
     back: Radikal
-    showing_first: Menampilkan %{shown} yang paling umum dari %{total}. Ubah panel ke 詳 untuk daftar lengkapnya.
     number: Radikal %{number}
     strokes_group:
       one: "%{count} goresan"

@@ -17,14 +17,12 @@
     - if @sentence.meaning.present?
       p.mt-2.text-base.leading-relaxed.text-muted-foreground = @sentence.meaning
 
-    - if detailed?
-      .mt-3.flex.flex-wrap.items-center.gap-2.text-xs
-        = score_badge(@sentence)
-        - if @profile
-          = render("sentences/badges", profile: @profile, lexeme: @sentence, sources: @sentence.content_sources, marks: true)
+    .mt-3.flex.flex-wrap.items-center.gap-2.text-xs
+      = score_badge(@sentence)
+      - if @profile
+        = render("sentences/badges", profile: @profile, lexeme: @sentence, sources: @sentence.content_sources, marks: true)
 
-  - if detailed?
-    = render("shared/register_mix", lexeme: @sentence)
+  = render("shared/register_mix", lexeme: @sentence)
 
   - if @grammar.any?
     section.space-y-2
@@ -60,14 +58,13 @@
           = link_to character_path(char.lexeme.text), class: "flex items-center gap-2 rounded-lg border border-border px-2.5 py-1.5 hover:bg-muted" do
             span.text-lg lang="zh-TW" = char.text
             .flex.min-w-0.flex-col
-              - if detailed?
-                .flex.items-center.gap-1
-                  - if char.level
-                    span.text-2xs.rounded.bg-primary/10.px-1.font-medium = char.level
-                  - elsif char.grade
-                    span.text-2xs.rounded.bg-muted.px-1.text-muted-foreground = t("sentences.grade", n: char.grade)
-                  - if char.rank&.positive?
-                    span.text-2xs.text-muted-foreground = "##{char.rank}"
+              .flex.items-center.gap-1
+                - if char.level
+                  span.text-2xs.rounded.bg-primary/10.px-1.font-medium = char.level
+                - elsif char.grade
+                  span.text-2xs.rounded.bg-muted.px-1.text-muted-foreground = t("sentences.grade", n: char.grade)
+                - if char.rank&.positive?
+                  span.text-2xs.text-muted-foreground = "##{char.rank}"
               - char_reading = char.lexeme.reading_set.first
               - if char_reading
                 - char_headline, char_headline_css = headline_reading(char_reading)

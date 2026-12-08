@@ -69,7 +69,6 @@ RSpec.describe "Idioms" do
   end
 
   it "shows origin, examples and synonyms on the entry page" do
-    cookies["dict_detail"] = "full"
     get("/dict/#{CGI.escape("一毛不拔")}")
     expect(response).to(have_http_status(:ok))
     expect(response.body).to(include("《孟子．盡心上》"))

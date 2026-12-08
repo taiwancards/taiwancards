@@ -19,14 +19,11 @@
         p.text-base = @radical.meaning
       .text-xs.text-muted-foreground = t("radicals.strokes_group", count: @radical.data["strokes"])
 
-  - shown = detailed? ? @characters : @characters.first(60)
   section.space-y-2
     h2.text-sm.font-semibold.uppercase.tracking-wide.text-muted-foreground
       = t("radicals.characters", count: @characters.size)
-    - if shown.size < @characters.size
-      p.text-xs.text-muted-foreground = t("radicals.showing_first", shown: shown.size, total: @characters.size)
     .grid.gap-1 style="grid-template-columns: repeat(auto-fill, minmax(3.25rem, 1fr))"
-      - shown.each do |character|
+      - @characters.each do |character|
         = link_to character_path(character.text),
           class: class_names("group flex aspect-square flex-col items-center justify-center rounded-lg border transition-colors",
             @studied_ids.include?(character.id) ? "border-primary/60 bg-primary/10" : "border-border hover:bg-muted") do

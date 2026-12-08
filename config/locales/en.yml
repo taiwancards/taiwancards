@@ -38,7 +38,7 @@ en:
     cookies:
       heading: "Cookies and browser storage"
       items:
-        - "Cookies, all set by the app itself and all needed for it to work: one keeps you signed in (user_id) and one tells our network provider not to show a signed-in person a stored guest page (edge_pass), both for one year from your last visit or until you sign out; a session cookie lasts until you close the browser; three remember your interface language and display choices for one year (locale, readings, dict_detail)."
+        - "Cookies, all set by the app itself and all needed for it to work: one keeps you signed in (user_id) and one tells our network provider not to show a signed-in person a stored guest page (edge_pass), both for one year from your last visit or until you sign out; a session cookie lasts until you close the browser; two remember your interface language and reading display for one year (locale, readings)."
         - "Browser storage: a guest's course answers and exam results, the name you give in the course, the audio speed and similar settings, and pages saved for offline use stay on your device. Exam results waiting there are saved to your account when you sign in."
         - "There are no advertising or tracking cookies. Cloudflare may add a short-lived security cookie of its own, such as __cf_bm, to tell people from bots."
     emails:
@@ -412,15 +412,7 @@ en:
     audio_rate_hint: >-
       Playback speed, in three steps: normal, ¾ and ½. Slowing stretches the sound without changing its pitch, so the tones
       stay where they are. It applies to every listen button until you change it.
-    detail_toggle: How much a dictionary page shows
-    detail_hint: >-
-      How much a dictionary page shows. 詳 — everything we hold: rarity score, register mix, memory cards,
-      thesaurus, origin stories. 簡 — the working set: readings, meanings, part of speech, measure word,
-      synonyms and antonyms, stroke practice, a handful of sentences. Starts at 簡 until you are past TOCFL
-      Novice, then at 詳; after that it stays wherever you put it.
-    script_setup_hint: >-
-      How the language is shown: zhuyin and pinyin, how much a dictionary page shows — and the language you read
-      the site in.
+    script_setup_hint: "How the language is shown: zhuyin and pinyin — and the language you read the site in."
     readings_hint: >-
       Readings above the characters, in three steps: zhuyin alone, zhuyin with pinyin, and nothing at all.
       Pinyin never comes without zhuyin — Taiwan reads by zhuyin. Zhuyin alone by default, and whatever you
@@ -1715,7 +1707,6 @@ en:
       other: "破音字: this character has %{count} readings, each with its own meaning and words"
     reading_unknown: Reading not established
     words: Words
-    top_words: Common words with it
     no_words: No linked words yet.
     phrases: Phrases & sentences
     states:
@@ -3079,7 +3070,6 @@ en:
     title: Radicals
     subtitle: The 214 Kangxi radicals — the building blocks every character is filed under.
     back: Radicals
-    showing_first: Showing the %{shown} most common of %{total}. Switch the panel to 詳 for the full list.
     number: Radical %{number}
     strokes_group:
       one: "%{count} stroke"

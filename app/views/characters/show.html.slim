@@ -22,13 +22,12 @@
         = render("shared/erhua_note", text: lexeme.text)
         = render("shared/pronounce", lexeme:)
     .flex.flex-wrap.items-center.text-xs class="gap-1.5 sm:max-w-sm sm:justify-end"
-      - if detailed?
-        = score_badge(lexeme)
-        - if @profile.moe_index.present?
-          span.rounded-full.bg-muted.font-medium class="px-2.5 py-1" title=t("characters.moe_index_hint")
-            = t("characters.moe_index", number: @profile.moe_index)
-        - parts_of_speech(lexeme).each do |label|
-          span.rounded-full.bg-muted.font-medium class="px-2.5 py-1" = label
+      = score_badge(lexeme)
+      - if @profile.moe_index.present?
+        span.rounded-full.bg-muted.font-medium class="px-2.5 py-1" title=t("characters.moe_index_hint")
+          = t("characters.moe_index", number: @profile.moe_index)
+      - parts_of_speech(lexeme).each do |label|
+        span.rounded-full.bg-muted.font-medium class="px-2.5 py-1" = label
       - if @profile.radical.present?
         - canonical = lexeme.data["radical_canonical"]
         - radical_body = capture do
@@ -45,7 +44,7 @@
           = t("characters.strokes", count: @profile.strokes)
           - if (indexed = @profile.indexed_strokes)
             span.text-muted-foreground = " · #{t("characters.indexed_strokes", count: indexed)}"
-      - if detailed? && (cangjie = lexeme.data["cangjie"]).present?
+      - if (cangjie = lexeme.data["cangjie"]).present?
         span.inline-flex.items-center.rounded-full.bg-muted class="gap-1.5 px-2.5 py-1"
           span.text-muted-foreground = t("characters.cangjie")
           span.font-semibold lang="zh-TW" = Huayu::Cangjie.radicals(cangjie)
@@ -90,7 +89,7 @@
           .text-2xl.font-semibold.text-emerald-600.min-h-8[
             data-hanzi-writer-target="status" data-practicing=t("characters.practicing") data-done=t("characters.practice_done") ]
 
-  - narrative = detailed? && @profile.etymology_text.present?
+  - narrative = @profile.etymology_text.present?
   - if @profile.etymology.present? || @profile.decomposition.present? || narrative
     section.space-y-2
       h2.text-sm.font-semibold.uppercase.tracking-wide.text-muted-foreground = t("characters.etymology")
@@ -121,94 +120,82 @@
                 - if @profile.etymology_translated?
                   span.ml-1 = t("characters.etymology_translated")
 
-  - if detailed? || @profile.several_readings?
-    - groups = @profile.reading_groups(limit: detailed? ? nil : 6)
-    section.space-y-3
-      h2.text-sm.font-semibold.uppercase.tracking-wide.text-muted-foreground
-        = @profile.several_readings? ? t("characters.readings") : t("characters.words")
-      - if groups.empty?
-        p.text-sm.text-muted-foreground = t("characters.no_words")
-      - groups.each do |group|
-        section.space-y-2 class=(@profile.several_readings? ? "rounded-xl border border-border p-3" : nil)
-          - if @profile.several_readings?
-            .flex.flex-wrap.items-start.gap-3
-              - if group.reading
-                = render "shared/reading", lexeme: lexeme, reading: group.reading, size: :small
-              - else
-                span.rounded-xl.border.border-dashed.border-border.px-3.py-2.text-xs.text-muted-foreground
-                  = t("characters.reading_unknown")
-              - if group.senses.any?
-                ol.min-w-0.flex-1.space-y-1.text-sm
-                  - group.senses.first(4).each_with_index do |sense, index|
-                    li.flex.items-baseline.gap-2
-                      span.shrink-0.text-xs.text-muted-foreground.tabular-nums = "#{index + 1}."
-                      - meaning = sense.meaning(I18n.locale)
-                      - if meaning.present?
-                        span = meaning
-                      - else
-                        span.text-muted-foreground lang="zh-TW" = Huayu::ConcisedMarkup.definition(sense.gloss_zh)
-          .flex.flex-wrap.gap-2
-            - group.words.each do |word|
-              = render("characters/word_card", word: word)
-  - else
-    section.space-y-2
-      h2.text-sm.font-semibold.uppercase.tracking-wide.text-muted-foreground = t("characters.top_words")
-      - top_words = @profile.top_words
-      - if top_words.empty?
-        p.text-sm.text-muted-foreground = t("characters.no_words")
-      - else
+  - groups = @profile.reading_groups
+  section.space-y-3
+    h2.text-sm.font-semibold.uppercase.tracking-wide.text-muted-foreground
+      = @profile.several_readings? ? t("characters.readings") : t("characters.words")
+    - if groups.empty?
+      p.text-sm.text-muted-foreground = t("characters.no_words")
+    - groups.each do |group|
+      section.space-y-2 class=(@profile.several_readings? ? "rounded-xl border border-border p-3" : nil)
+        - if @profile.several_readings?
+          .flex.flex-wrap.items-start.gap-3
+            - if group.reading
+              = render "shared/reading", lexeme: lexeme, reading: group.reading, size: :small
+            - else
+              span.rounded-xl.border.border-dashed.border-border.px-3.py-2.text-xs.text-muted-foreground
+                = t("characters.reading_unknown")
+            - if group.senses.any?
+              ol.min-w-0.flex-1.space-y-1.text-sm
+                - group.senses.first(4).each_with_index do |sense, index|
+                  li.flex.items-baseline.gap-2
+                    span.shrink-0.text-xs.text-muted-foreground.tabular-nums = "#{index + 1}."
+                    - meaning = sense.meaning(I18n.locale)
+                    - if meaning.present?
+                      span = meaning
+                    - else
+                      span.text-muted-foreground lang="zh-TW" = Huayu::ConcisedMarkup.definition(sense.gloss_zh)
         .flex.flex-wrap.gap-2
-          - top_words.each do |word|
+          - group.words.each do |word|
             = render("characters/word_card", word: word)
 
-  - if detailed?
-    - if @word.nil?
-      = render("shared/liangci", sidecar: @liangci)
+  - if @word.nil?
+    = render("shared/liangci", sidecar: @liangci)
 
-      = render("shared/thesaurus", thesaurus: @thesaurus)
+    = render("shared/thesaurus", thesaurus: @thesaurus)
 
-      - if (series = @profile.series)
-        section.rounded-2xl.border.border-border.p-4.space-y-2
-          h2.text-sm.font-semibold.uppercase.tracking-wide.text-muted-foreground = t("characters.series.title")
-          p.text-sm
-            span.text-2xl.font-semibold lang="zh-TW" = series.component
-            span.ml-3.text-muted-foreground
-              = t("characters.series.payoff", percent: series.percent, rime: series.rime, count: series.size)
-          - if series.diverged?
-            p.text-xs.text-amber-600 = t("characters.series.diverged", group: series.group)
-          .flex.flex-wrap.gap-1
-            - series.members.each do |member|
-              = link_to member, character_path(member), lang: "zh-TW",
-                class: class_names("rounded-lg border px-2 py-1 text-lg", "border-primary bg-primary/10" => member == lexeme.text, "border-border hover:bg-muted" => member != lexeme.text)
+    - if (series = @profile.series)
+      section.rounded-2xl.border.border-border.p-4.space-y-2
+        h2.text-sm.font-semibold.uppercase.tracking-wide.text-muted-foreground = t("characters.series.title")
+        p.text-sm
+          span.text-2xl.font-semibold lang="zh-TW" = series.component
+          span.ml-3.text-muted-foreground
+            = t("characters.series.payoff", percent: series.percent, rime: series.rime, count: series.size)
+        - if series.diverged?
+          p.text-xs.text-amber-600 = t("characters.series.diverged", group: series.group)
+        .flex.flex-wrap.gap-1
+          - series.members.each do |member|
+            = link_to member, character_path(member), lang: "zh-TW",
+              class: class_names("rounded-lg border px-2 py-1 text-lg", "border-primary bg-primary/10" => member == lexeme.text, "border-border hover:bg-muted" => member != lexeme.text)
 
-      - if @profile.confusable.any?
-        section.rounded-2xl.border.border-border.p-4.space-y-2
-          h2.text-sm.font-semibold.uppercase.tracking-wide.text-muted-foreground = t("characters.confusable.title")
-          p.text-xs.text-muted-foreground = t("characters.confusable.note")
-          .flex.flex-wrap.gap-1
-            - @profile.confusable.each do |other|
-              = link_to other, character_path(other), lang: "zh-TW",
-                class: "rounded-lg border border-border px-2 py-1 text-lg hover:bg-muted"
+    - if @profile.confusable.any?
+      section.rounded-2xl.border.border-border.p-4.space-y-2
+        h2.text-sm.font-semibold.uppercase.tracking-wide.text-muted-foreground = t("characters.confusable.title")
+        p.text-xs.text-muted-foreground = t("characters.confusable.note")
+        .flex.flex-wrap.gap-1
+          - @profile.confusable.each do |other|
+            = link_to other, character_path(other), lang: "zh-TW",
+              class: "rounded-lg border border-border px-2 py-1 text-lg hover:bg-muted"
 
-    - if @profile.phrases.any?
-      section.space-y-2
-        h2.text-sm.font-semibold.uppercase.tracking-wide.text-muted-foreground = t("characters.phrases")
-        div class="space-y-1.5"
-          - @profile.phrases.each do |phrase|
-            .rounded-lg.border.border-border.bg-card.px-3.py-2
-              .text-sm lang="zh-TW" = hanzi(phrase.text, skip: lexeme.text)
-              - if phrase.meaning.present?
-                .text-xs.text-muted-foreground = phrase.meaning
+  - if @profile.phrases.any?
+    section.space-y-2
+      h2.text-sm.font-semibold.uppercase.tracking-wide.text-muted-foreground = t("characters.phrases")
+      div class="space-y-1.5"
+        - @profile.phrases.each do |phrase|
+          .rounded-lg.border.border-border.bg-card.px-3.py-2
+            .text-sm lang="zh-TW" = hanzi(phrase.text, skip: lexeme.text)
+            - if phrase.meaning.present?
+              .text-xs.text-muted-foreground = phrase.meaning
 
-    - if current_user
-      - if @profile.memories.any?
-        section.grid.gap-2.sm:grid-cols-2
-          - @profile.memories.each do |facet, memory|
-            .rounded-xl.border.border-border.bg-card.px-4.py-3
-              .text-xs.uppercase.tracking-wide.text-muted-foreground = t("memories.#{facet}")
-              .mt-1.text-sm.font-medium = t("characters.states.#{memory.state}")
-              - if memory.due_at.present?
-                .text-xs.text-muted-foreground = t("characters.due", when: l(memory.due_at, format: :short))
-      - else
-        p.rounded-lg.border.border-dashed.border-border.px-4.py-3.text-sm.text-muted-foreground
-          = t("characters.not_studied")
+  - if current_user
+    - if @profile.memories.any?
+      section.grid.gap-2.sm:grid-cols-2
+        - @profile.memories.each do |facet, memory|
+          .rounded-xl.border.border-border.bg-card.px-4.py-3
+            .text-xs.uppercase.tracking-wide.text-muted-foreground = t("memories.#{facet}")
+            .mt-1.text-sm.font-medium = t("characters.states.#{memory.state}")
+            - if memory.due_at.present?
+              .text-xs.text-muted-foreground = t("characters.due", when: l(memory.due_at, format: :short))
+    - else
+      p.rounded-lg.border.border-dashed.border-border.px-4.py-3.text-sm.text-muted-foreground
+        = t("characters.not_studied")

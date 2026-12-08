@@ -37,7 +37,7 @@ de:
     cookies:
       heading: "Cookies und Speicher im Browser"
       items:
-        - "Cookies, alle von der App selbst gesetzt und alle für ihre Funktion nötig: eines hält dich angemeldet (user_id), und eines sagt unserem Netzwerkanbieter, dass er einer angemeldeten Person keine gespeicherte Gastseite zeigen soll (edge_pass) – beide gelten ein Jahr ab deinem letzten Besuch oder bis du dich abmeldest; ein Sitzungs-Cookie gilt, bis du den Browser schließt; drei merken sich ein Jahr lang deine Oberflächensprache und deine Anzeigeeinstellungen (locale, readings, dict_detail)."
+        - "Cookies, alle von der App selbst gesetzt und alle für ihre Funktion nötig: eines hält dich angemeldet (user_id), und eines sagt unserem Netzwerkanbieter, dass er einer angemeldeten Person keine gespeicherte Gastseite zeigen soll (edge_pass) – beide gelten ein Jahr ab deinem letzten Besuch oder bis du dich abmeldest; ein Sitzungs-Cookie gilt, bis du den Browser schließt; zwei merken sich ein Jahr lang deine Oberflächensprache und deine Anzeigeeinstellung (locale, readings)."
         - "Speicher im Browser: die Kursantworten und Prüfungsergebnisse eines Gastes, der Name, den du im Kurs angibst, das Wiedergabetempo und ähnliche Einstellungen sowie Seiten, die du für die Offline-Nutzung speicherst, bleiben auf deinem Gerät. Prüfungsergebnisse, die dort noch warten, werden in deinem Konto gespeichert, sobald du dich anmeldest."
         - "Werbe- oder Tracking-Cookies gibt es nicht. Cloudflare kann ein eigenes, kurzlebiges Sicherheits-Cookie wie __cf_bm setzen, um Menschen von Bots zu unterscheiden."
     emails:
@@ -371,9 +371,7 @@ de:
     readings_toggle: Zhuyin und Pinyin
     audio_rate_toggle: Wiedergabetempo
     audio_rate_hint: "Wiedergabetempo in drei Stufen: normal, ¾ und ½. Beim Verlangsamen wird der Klang gedehnt, ohne dass sich die Tonhöhe ändert – die Töne bleiben also, wo sie sind. Das Tempo gilt für jeden Abspielbutton, bis du es änderst."
-    detail_toggle: Wie viel eine Wörterbuchseite zeigt
-    detail_hint: "Wie viel eine Wörterbuchseite zeigt. 詳 – alles, was wir haben: Seltenheitsgrad, Verteilung der Stilebenen, Merkhilfen, Thesaurus, Herkunftsgeschichten. 簡 – das Wichtigste zum Arbeiten: Lesungen, Bedeutungen, Wortart, Zählwort, Synonyme und Antonyme, Schreibübung, eine Handvoll Sätze. Bis du TOCFL Novice hinter dir hast, steht es auf 簡, danach auf 詳; ab dann bleibt es, wo du es einstellst."
-    script_setup_hint: "Wie die Sprache angezeigt wird: Zhuyin und Pinyin, wie viel eine Wörterbuchseite zeigt – und die Sprache, in der du die Website liest."
+    script_setup_hint: "Wie die Sprache angezeigt wird: Zhuyin und Pinyin – und die Sprache, in der du die Website liest."
     readings_hint: "Lesungen über den Zeichen, in drei Stufen: nur Zhuyin, Zhuyin mit Pinyin und gar nichts. Pinyin gibt es nie ohne Zhuyin – in Taiwan liest man mit Zhuyin. Standardmäßig nur Zhuyin; was du wählst, gilt auf jeder Seite, bis du es änderst."
     locale_switch: DE
     textbook: Lehrbuchlektionen
@@ -1651,7 +1649,6 @@ de:
       other: "破音字: Dieses Zeichen hat %{count} Lesungen, jede mit eigener Bedeutung und eigenen Wörtern"
     reading_unknown: Lesung nicht ermittelt
     words: Wörter
-    top_words: Häufige Wörter damit
     no_words: Noch keine verknüpften Wörter.
     phrases: Wendungen und Sätze
     states:
@@ -2992,7 +2989,6 @@ de:
     title: Radikale
     subtitle: Die 214 Kangxi-Radikale – die Bausteine, nach denen jedes Schriftzeichen eingeordnet ist.
     back: Radikale
-    showing_first: Angezeigt werden die %{shown} häufigsten von %{total}. Schalte die Anzeige auf 詳, um die vollständige Liste zu sehen.
     number: Radikal %{number}
     strokes_group:
       one: "%{count} Strich"

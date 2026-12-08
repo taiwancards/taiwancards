@@ -8,10 +8,7 @@ module PubliclyCacheable
   SHARED_VARY = "Accept-Encoding"
   ADDRESSED_FORMATS = %w[html csv json].freeze
 
-  PERSONAL = [
-    ZhuyinHelper::READINGS_COOKIE,
-    DetailLevelHelper::DETAIL_COOKIE
-  ].freeze
+  PERSONAL = [ZhuyinHelper::READINGS_COOKIE].freeze
 
   included do
     class_attribute(:public_cache_actions, default: nil)
