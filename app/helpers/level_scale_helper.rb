@@ -23,11 +23,9 @@ module LevelScaleHelper
     ].compact.join(" · ")
   end
 
-  def level_scale_equivalent(step) = level_scale_hsk(step) || "TBCL #{step.grade}"
+  def level_scale_equivalent(step) = level_scale_hsk(step)
 
-  def level_scale_hsk(step)
-    t("onboarding.scale.hsk", level: step.hsk) if Locales.compares_china?
-  end
+  def level_scale_hsk(step) = t("onboarding.scale.hsk", level: step.hsk)
 
   private
 

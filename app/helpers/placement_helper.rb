@@ -34,7 +34,7 @@ module PlacementHelper
     ],
     [
       "traditional",
-      -> (facts) { facts[:china] && facts[:simplified] && facts[:diagnostics].fetch("traditional", 1.0) < WEAK_SHARE },
+      -> (facts) { facts[:simplified] && facts[:diagnostics].fetch("traditional", 1.0) < WEAK_SHARE },
       -> (view, _facts) { view.variants_path(section: "glyph") }
     ]
   ].freeze
@@ -91,7 +91,6 @@ module PlacementHelper
       skills: test.skills.transform_values { |row| row["grade"].to_i },
       diagnostics: test.diagnostics,
       simplified: test.intake_result.simplified?,
-      china: Locales.compares_china?,
       zhuyin_shown: show_zhuyin?,
       grammar_level: grammar_level_for(test.result_grade.to_i)
     }

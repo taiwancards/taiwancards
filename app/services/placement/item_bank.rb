@@ -382,8 +382,6 @@ module Placement
     end
 
     def taiwan_item
-      return nil unless Locales.compares_china?(@locale)
-
       markers = ChinaMarker.where(active: true).band_hard.where.not(taiwan_form: [nil, ""]).to_a.shuffle(random: @rng)
       words = Lexeme
         .unrestricted

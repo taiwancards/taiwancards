@@ -157,9 +157,11 @@ RSpec.describe "Guest access", :no_auth do
     expect(response.body).to(include("content=\"index, follow\" name=\"robots\""))
   end
 
-  it "explains on the login page that an account only unlocks more" do
+  it "explains on the login page what stays open and what an account adds, below the sign-in button" do
     get(login_path)
+    text = Nokogiri::HTML5(response.body).at_css("main").text
 
-    expect(response.body).to(include(CGI.escapeHTML(I18n.t("auth.login_pitch"))))
+    %w[login_open login_account login_privacy].each { |key| expect(text).to(include(I18n.t("auth.#{key}"))) }
+    expect(text.index(I18n.t("auth.continue_google"))).to(be < text.index(I18n.t("auth.login_open")))
   end
 end

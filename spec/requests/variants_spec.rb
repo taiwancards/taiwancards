@@ -3,10 +3,11 @@
 require "rails_helper"
 
 RSpec.describe "Regional variants" do
-  it "sends a Vietnamese reader to the Taiwan character page instead of a comparison", :no_auth do
+  it "shows a Vietnamese reader the same comparison with China", :no_auth do
     get("/vi/variants")
 
-    expect(response).to(redirect_to("/vi/hanzi"))
+    expect(response).to(have_http_status(:ok))
+    expect(response.body).to(include(I18n.t("variants.china", locale: :vi)))
   end
 
   it "shows the reading differences by default" do
@@ -43,6 +44,13 @@ RSpec.describe "Regional variants" do
     get(variants_path(section: "nope"))
 
     expect(response.body).to(include(I18n.t("variants.intro.reading")))
+  end
+
+  it "names what each compared word means in the reader's own language", :no_auth do
+    get("/vi/variants", params: {section: "word"})
+
+    expect(response.body).to(include("xe buýt", "khoai tây"))
+    expect(response.body).not_to(include(">pineapple<"))
   end
 
   it "never claims a reading it could not stand behind" do

@@ -1,23 +1,23 @@
 vi:
   features:
     trust:
-      heading: "Vì sao bạn có thể tin tưởng"
+      heading: "Khoa học và công sức thật, không phải rác AI"
       items:
         sources:
           title: "Nguồn chính thức"
           body: "Từ điển và cách viết chữ Hán theo dữ liệu của Bộ Giáo dục Đài Loan, từ vựng và ngữ pháp theo các danh sách TOCFL và TBCL của Bộ. Không dựa trên bộ thẻ vô danh của ai đó."
         real:
-          title: "Giọng thật, văn bản thật"
-          body: "Các từ do chính những giọng đọc của bộ từ điển quốc gia thuộc Bộ Giáo dục thu âm; từ nào không có bản ghi thì không có nút nghe. Ví dụ được chọn từ các bộ dữ liệu chính thức và những kho ngữ liệu lớn gồm lời nói và chữ viết thật ở Đài Loan. Không có nội dung do AI tạo ra, không rác AI, không bản dịch AI vô tội vạ."
+          title: "Chỉ có giọng thật và văn bản thật"
+          body: "Không có một giọng đọc nhân tạo nào: các từ do người đọc của bộ từ điển quốc gia thuộc Bộ Giáo dục thu âm, còn câu và đề thi nghe đúng như bản ghi âm của người thật. Từ nào không có bản ghi thì không có nút nghe. Ví dụ được chọn từ các bộ dữ liệu chính thức và những kho ngữ liệu lớn gồm lời nói và chữ viết thật ở Đài Loan. Không có nội dung do AI tạo ra, không rác AI, không bản dịch AI vô tội vạ."
         measured:
           title: "Đo đếm, không phỏng đoán"
-          body: "Cấp độ, độ khó và thứ tự học từ đều được tính từ một kho ngữ liệu Đài Loan do chúng tôi tự xây dựng và tự đo: tần suất, độ phân tán, độ gắn kết của các kết hợp từ, ngữ vực."
+          body: "Cấp độ, độ khó và thứ tự học từ đều được tính từ một kho ngữ liệu Đài Loan do chúng tôi tự xây dựng và tự đo: tần suất, độ phân tán, độ gắn kết của các kết hợp từ, ngữ vực. Phát âm của bạn cũng được chấm bằng các phép đo âm học và so với giọng người đọc thật ở Đài Loan, chứ không phải để AI đoán mò."
         written:
           title: "Viết riêng cho người Việt"
-          body: "Không phải bản dịch từ tiếng Anh. Ngữ âm, ngữ pháp và mọi thứ khác đều được giải thích qua lăng kính tiếng Việt (giọng Hà Nội). Vì vậy, nếu tiếng Việt là tiếng mẹ đẻ của bạn, cứ mạnh dạn chọn giao diện tiếng Việt và tận hưởng trọn vẹn mọi thứ trên trang."
+          body: "Không phải bản dịch từ tiếng Anh, cũng không phải kiểu dịch Google từng chữ, mà là một phiên bản được biên soạn kỹ lưỡng từ đầu đến cuối dành cho người Việt. Ngữ âm, ngữ pháp và mọi thứ khác đều được giải thích qua lăng kính tiếng Việt (giọng Hà Nội). Vì vậy, nếu tiếng Việt là tiếng mẹ đẻ của bạn, cứ mạnh dạn chọn giao diện tiếng Việt và tận hưởng trọn vẹn mọi thứ trên trang."
         open:
-          title: "Mã nguồn và dữ liệu mở"
-          body: "Ứng dụng là mã nguồn mở và có kiểm thử. Các thư viện và bộ dữ liệu được công bố riêng: taiwan-strokes (thứ tự nét), twsyllables (âm tiết tiếng Quan thoại Đài Loan), twngrams (tần suất tính từ kho ngữ liệu Đài Loan), twfilter (lọc ra văn bản Đài Loan), dsprb và dtwrb (phân tích và so sánh âm thanh). Cứ lấy mà dùng."
+          title: "Không phải thêm một app flashcard “vibe code” cho có"
+          body: "Mã nguồn chất lượng, có kiểm thử, và dữ liệu của bạn được giữ gìn cẩn thận: không công cụ theo dõi, không quảng cáo, không bán dữ liệu. Tất cả đều mở và do con người làm ra. Các thư viện và bộ dữ liệu được công bố riêng: taiwan-strokes (thứ tự nét), twsyllables (âm tiết tiếng Quan thoại Đài Loan), twngrams (tần suất tính từ kho ngữ liệu Đài Loan), twfilter (lọc ra văn bản Đài Loan), dsprb và dtwrb (phân tích và so sánh âm thanh). Cứ lấy về, kiểm tra và dùng."
     sections:
       learn:
         name: "Học từ vựng"
@@ -68,7 +68,7 @@ vi:
         items:
           pronunciation:
             term: "Chấm phát âm"
-            body: "Bạn nói một từ hay một câu. Hệ thống do chúng tôi tự xây dựng đo hơn 30 chỉ số âm học trên mỗi âm tiết. Riêng thanh điệu đã có 15 chỉ số: bắt đầu ở đâu, đổi hướng ở đâu, kết thúc thế nào. Phần còn lại đo độ bật hơi, phổ của các phụ âm xát, formant của nguyên âm, âm mũi cuối âm tiết và độ dài. Tất cả được so với giọng người Đài Loan thu trong phòng thu, nên bạn không chỉ thấy “đúng” hay “sai” mà thấy chính xác chỗ nào bị lệch: phụ âm, nguyên âm hay thanh điệu. Hệ thống được tinh chỉnh riêng cho tiếng Quan thoại Đài Loan."
+            body: "Bạn nói một từ hay một câu. Hệ thống do chúng tôi tự xây dựng đo hơn 30 chỉ số âm học trên mỗi âm tiết. Riêng thanh điệu đã có 15 chỉ số: bắt đầu ở đâu, đổi hướng ở đâu, kết thúc thế nào. Phần còn lại đo độ bật hơi, phổ của các phụ âm xát, formant của nguyên âm, âm mũi cuối âm tiết và độ dài. Tất cả được so với giọng người Đài Loan thu trong phòng thu, nên bạn không chỉ thấy “đúng” hay “sai” mà thấy chính xác chỗ nào bị lệch: phụ âm, nguyên âm hay thanh điệu. Hệ thống được tinh chỉnh cho tiếng Quan thoại Đài Loan, chứ không phải cho tiếng Phổ thông."
           tones:
             term: "Chú âm và thanh điệu"
             body: "Ở đây chú âm đi trước: đó là nền tảng để đọc và gõ chữ ở Đài Loan. Có lý thuyết, bài luyện nghe và bảng âm tiết kèm bản ghi âm."

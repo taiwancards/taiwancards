@@ -26,17 +26,10 @@ RSpec.describe "Sitemap", :no_auth do
     expect(sitemap_text).to(include("hreflang=\"x-default\" href=\"http://www.example.com/en/dict\""))
   end
 
-  it "leaves the Vietnamese edition out of the comparison with other varieties" do
+  it "lists the comparison with other varieties in every edition" do
     get("/sitemaps/pages.xml.gz")
 
-    expect(sitemap_text).to(include("hreflang=\"ru\" href=\"http://www.example.com/ru/variants\""))
-    expect(sitemap_text).not_to(include("http://www.example.com/vi/variants"))
-    expect(sitemap_text).to(include("hreflang=\"vi\" href=\"http://www.example.com/vi/dict\""))
-  end
-
-  it "keeps the German edition in the comparison with other varieties" do
-    get("/sitemaps/pages.xml.gz")
-
+    expect(sitemap_text).to(include("hreflang=\"vi\" href=\"http://www.example.com/vi/variants\""))
     expect(sitemap_text).to(include("hreflang=\"de\" href=\"http://www.example.com/de/variants\""))
     expect(sitemap_text).to(include("hreflang=\"de\" href=\"http://www.example.com/de/dict\""))
     expect(sitemap_text).to(include("hreflang=\"id\" href=\"http://www.example.com/id/variants\""))

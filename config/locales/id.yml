@@ -1829,7 +1829,11 @@ id:
     interface_language: Bahasa antarmuka
     login_title: Masuk
     login_subtitle: Masuk untuk lanjut belajar.
-    login_pitch: "Gratis, tanpa iklan. Kamus, panduan bahasa, dan bagian tentang Taiwan terbuka tanpa akun. Masuk hanya membuka sisanya: latihan, kartu, dan semua yang mencatat progres pribadimu."
+    login_open_title: "Tanpa akun"
+    login_open: "Kamus, panduan bahasa, bacaan, dan bagian tentang Taiwan terbuka untuk semua orang."
+    login_account_title: "Dengan akun"
+    login_account: "Aplikasi ini mengingatmu: menyimpan apa yang sudah kamu pelajari dan progresmu, menyimpan dek-dekmu, dan menyesuaikan jadwal pengulangan untukmu."
+    login_privacy: "Gratis, tanpa iklan. Kami hanya menyimpan yang diperlukan untuk itu, dan datamu tidak pernah dijual atau dibagikan untuk iklan maupun analitik."
     login: Masuk
     logout: Keluar
     email: Email
@@ -3846,6 +3850,37 @@ id:
       casual: santai
       vulgar: kasar
   variants:
+    meanings:
+      taxi: "taksi"
+      bus: "bus"
+      scooter: "sepeda motor"
+      bicycle: "sepeda"
+      pineapple: "nanas"
+      potato: "kentang"
+      peanut: "kacang tanah"
+      tomato: "tomat"
+      instant_noodles: "mi instan"
+      air_conditioning: "AC"
+      software: "perangkat lunak"
+      hardware: "perangkat keras"
+      information: "informasi"
+      internet: "internet"
+      blog: "blog"
+      wet_market: "pasar tradisional"
+      usb_drive: "flashdisk"
+      program: "program"
+      mouse: "mouse"
+      printer: "printer"
+      laser: "laser"
+      digital: "digital"
+      quality: "kualitas"
+      refrigerator: "kulkas"
+      ballpoint_pen: "pulpen"
+      text_message: "SMS"
+      plastic_bag: "kantong plastik"
+      good_morning: "selamat pagi"
+      video: "video"
+      toilet_paper: "tisu toilet"
     title: Taiwan dan tempat lain
     word: Kata
     reading: Cara baca
@@ -4261,8 +4296,9 @@ id:
           - "dan cinta pada Taiwan selama lebih dari separuh hidup \U0001F1F9\U0001F1FC"
       cta: Mulai belajar
       secondary: Lihat isinya
-      note: Gratis. Tanpa iklan. Tanpa syarat tersembunyi.
-      signup: "Tidak wajib daftar: akun cuma dipakai untuk menyimpan progresmu. Hampir semua yang lain bisa dibuka tanpa akun."
+      note:
+        - "Gratis. Tanpa iklan. Tanpa syarat tersembunyi."
+        - "Tanpa AI slop dan tanpa konten buatan AI."
       specimen:
         meaning: nanas
         caption: Satu kata, enam keterampilan berbeda. Masing-masing punya jadwal pengulangannya sendiri.
@@ -4273,9 +4309,10 @@ id:
         open: Buka pelajaran pertama
         note: Namamu hanya tersimpan di browsermu.
     isnt:
-      heading: Apa yang bukan TaiwanCards
+      heading: "TaiwanCards itu bukan…"
       items:
-        game: "Bukan game: tanpa XP, lencana, papan peringkat, dan tanpa maskot binatang yang membuatmu merasa bersalah kalau besok tidak kembali"
+        game: "Bukan game: tanpa XP, lencana, papan peringkat, dan tanpa maskot binatang yang membuatmu merasa bersalah gara-gara absen sehari"
+        ai: "Bukan chatbot atau asisten AI: tidak ada yang mengarang jawaban, terjemahan, atau penjelasan untukmu saat itu juga. Kamu belajar hanya dari materi jadi yang sudah dikumpulkan dan diperiksa sebelumnya"
         china: "Bukan kursus dari Tiongkok yang hanzinya tinggal ditukar ke tradisional: kosakata, cara baca, dan separuh kehidupan sehari-harinya juga berbeda"
         words: Kursus dari Tiongkok kemungkinan besar tidak akan berlama-lama membahas 自由 (kebebasan), 民主 (demokrasi), atau 人權 (hak asasi manusia). Di sini kata seperti itu banyak, dan tidak ada satu daftar pun yang melewatkannya
         course: "Bukan silabus yang harus diikuti dari pelajaran pertama sampai terakhir: kamu mulai dari posisimu sekarang, ambil yang kamu perlukan, dan lewati yang tidak"
@@ -4317,7 +4354,7 @@ id:
         zhuyin: Zhuyin
         tocfl: Level TOCFL dan TBCL
         order: Menentukan apa yang kamu pelajari berikutnya
-        facets: Keterampilan yang dipantau per entri
+        facets: "Keterampilan yang dipantau per kata"
         tone: Penilaian nada dari suaramu
         handwriting: Tulisan tangan dicek per goresan
         placement: Tes penempatan

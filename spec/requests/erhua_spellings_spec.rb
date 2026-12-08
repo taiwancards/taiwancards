@@ -60,15 +60,16 @@ RSpec.describe "Erhua spellings" do
     expect(response.body).to(match(/<[^>]+lang="zh-TW"[^>]*>茶館兒</))
   end
 
-  it "keeps the Vietnamese note about Taiwan alone" do
+  it "names the Beijing origin in the Vietnamese note, as every edition does" do
     read_in("vi")
     create(:lexeme, kind: :word, text: "冰塊", meanings: {"en" => "ice cube", "vi" => "đá viên"})
 
     get("/vi/dict/#{CGI.escape("冰塊兒")}")
 
     expect(response).to(have_http_status(:ok))
-    expect(response.body).to(include("冰塊兒 rất ít được dùng ở Đài Loan"))
-    expect(response.body).not_to(include("Bắc Kinh"))
+    expect(response.body).to(
+      include("冰塊兒 là biến thể kiểu Bắc Kinh; ở Đài Loan rất ít được dùng")
+    )
   end
 
   it "does not turn a word where 兒 means child into its stem" do

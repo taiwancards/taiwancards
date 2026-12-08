@@ -11,10 +11,8 @@ module Locales
   PATTERN = Regexp.union(ALL)
   OPEN_GRAPH = {"en" => "en_US", "ru" => "ru_RU", "vi" => "vi_VN", "de" => "de_DE", "id" => "id_ID", "ja" => "ja_JP"}.freeze
   SEGMENT = /\A(#{ALL.join("|")})\z/
-  TAIWAN_ONLY = %w[vi].freeze
   HAN_PROSE = %w[ja].freeze
   OWN_SENTENCES_ONLY = %w[ja].freeze
-  CHINA_COMPARISONS = %w[/variants].freeze
   KANJI_READERS = %w[ja].freeze
   KANJI_BRIDGE = %w[/kanji].freeze
   COUNTRIES = {
@@ -30,17 +28,11 @@ module Locales
 
   def known?(code) = ALL.include?(code.to_s)
 
-  def compares_china?(locale = I18n.locale) = !TAIWAN_ONLY.include?(locale.to_s)
-
   def writes_han?(locale = I18n.locale) = HAN_PROSE.include?(locale.to_s)
 
   def kanji_bridge?(locale = I18n.locale) = KANJI_READERS.include?(locale.to_s)
 
-  def serves?(path, locale)
-    return kanji_bridge?(locale) if KANJI_BRIDGE.include?(path)
-
-    compares_china?(locale) || !CHINA_COMPARISONS.include?(path)
-  end
+  def serves?(path, locale) = !KANJI_BRIDGE.include?(path) || kanji_bridge?(locale)
 
   def key(locale = I18n.locale) = KEYS.fetch(locale.to_s, locale.to_s)
 

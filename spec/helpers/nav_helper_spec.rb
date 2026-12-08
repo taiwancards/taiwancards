@@ -88,7 +88,7 @@ RSpec.describe NavHelper do
     expect(tab_paths(nav, "characters", cangjie_lessons_path)).to(eq([cangjie_lessons_path, cangjie_path]))
 
     I18n.with_locale(:ja) { expect(item_paths(as(learner).language_nav, "characters")).to(include(kanji_path)) }
-    I18n.with_locale(:vi) { expect(item_paths(as(learner).language_nav, "characters")).not_to(include(variants_path)) }
+    I18n.with_locale(:vi) { expect(item_paths(as(learner).language_nav, "characters")).to(include(variants_path)) }
     expect(item_paths(as(nil).language_nav, "characters")).to(eq(item_paths(nav, "characters")))
   end
 

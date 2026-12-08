@@ -1,23 +1,23 @@
 id:
   features:
     trust:
-      heading: "Kenapa bisa dipercaya"
+      heading: "Sains dan kerja keras, bukan AI slop"
       items:
         sources:
           title: "Sumber resmi"
           body: "Kamus dan penulisan hanzi mengikuti data Kementerian Pendidikan Taiwan, kata dan tata bahasa mengikuti daftar TOCFL dan TBCL dari kementerian yang sama. Bukan dek anonim buatan entah siapa."
         real:
-          title: "Suara asli, teks sungguhan"
-          body: "Kata-katanya dibacakan oleh pengisi suara kamus resmi Kementerian Pendidikan Taiwan. Kalau rekamannya tidak ada, tombol suaranya juga tidak ada. Contoh kalimat dipilih dari dataset resmi dan korpus besar ucapan serta tulisan nyata dari Taiwan. Tanpa konten buatan AI, tanpa AI slop, tanpa terjemahan AI yang asal-asalan."
+          title: "Hanya suara asli dan teks sungguhan"
+          body: "Tidak ada satu pun suara sintetis: kata-katanya dibacakan oleh pengisi suara kamus resmi Kementerian Pendidikan Taiwan, sedangkan kalimat dan soal ujian terdengar persis seperti yang direkam orang sungguhan. Kalau rekamannya tidak ada, tombol suaranya juga tidak ada. Contoh kalimat dipilih dari dataset resmi dan korpus besar ucapan serta tulisan nyata dari Taiwan. Tanpa konten buatan AI, tanpa AI slop, tanpa terjemahan AI yang asal-asalan."
         measured:
           title: "Diukur, bukan dikira-kira"
-          body: "Level, tingkat kesulitan, dan urutan kata dihitung dari korpus Taiwan yang kami susun dan ukur sendiri: frekuensi, sebaran, kekuatan kolokasi, dan ragam bahasa."
+          body: "Level, tingkat kesulitan, dan urutan kata dihitung dari korpus Taiwan yang kami susun dan ukur sendiri: frekuensi, sebaran, kekuatan kolokasi, dan ragam bahasa. Pelafalanmu juga dinilai lewat pengukuran akustik yang dibandingkan dengan penutur asli Taiwan, bukan ditebak-tebak oleh AI."
         written:
           title: "Ditulis untuk penutur bahasa Indonesia"
-          body: "Bukan terjemahan dari bahasa Inggris. Fonetik, tata bahasa, dan semua yang lain dijelaskan lewat kacamata bahasa Indonesia. Jadi kalau bahasa Indonesia memang bahasamu, jangan ragu memakainya sebagai bahasa antarmuka, lalu nikmati semua materi di situs ini."
+          body: "Bukan terjemahan dari bahasa Inggris, apalagi terjemahan Google kata per kata, melainkan versi yang dikurasi utuh untuk penutur bahasa Indonesia. Fonetik, tata bahasa, dan semua yang lain dijelaskan lewat kacamata bahasa Indonesia. Jadi kalau bahasa Indonesia memang bahasamu, jangan ragu memakainya sebagai bahasa antarmuka, lalu nikmati semua materi di situs ini."
         open:
-          title: "Kode dan data terbuka"
-          body: "Kode aplikasinya terbuka dan dilengkapi tes. Kami juga merilis pustaka dan dataset terpisah: taiwan-strokes (urutan goresan), twsyllables (suku kata bahasa Mandarin Taiwan), twngrams (frekuensi dari korpus Taiwan), twfilter (penyaring teks Taiwan), serta dsprb dan dtwrb (analisis dan perbandingan suara). Silakan ambil dan pakai."
+          title: "Bukan sekadar aplikasi flashcard hasil vibe coding"
+          body: "Kode berkualitas yang dilengkapi tes, dan datamu dijaga ketat: tanpa pelacak, tanpa iklan, dan datamu tidak pernah dijual. Semuanya terbuka dan dibuat oleh manusia. Kami juga merilis pustaka dan dataset terpisah: taiwan-strokes (urutan goresan), twsyllables (suku kata bahasa Mandarin Taiwan), twngrams (frekuensi dari korpus Taiwan), twfilter (penyaring teks Taiwan), serta dsprb dan dtwrb (analisis dan perbandingan suara). Silakan ambil, cek, dan pakai."
     sections:
       learn:
         name: "Belajar kata"
@@ -100,7 +100,7 @@ id:
             body: "Masukkan level dan tanggal ujianmu, lalu kamu dapat target harian dan gambaran kesiapanmu per level. Daftar TOCFL dan TBCL dilengkapi progres di setiap level."
       life:
         name: "Hidup di Taiwan"
-        lede: "Supaya sejak hari pertama kamu paham apa yang orang katakan kepadamu di toko, di bank, dan di dokter."
+        lede: "Supaya sejak hari pertama kamu paham apa yang orang katakan kepadamu di toko, di bank, dan di klinik."
         items:
           everyday:
             term: "Kosakata sehari-hari dan buku frasa"
@@ -114,7 +114,7 @@ id:
     why:
       heading: "Untuk apa semua ini?"
       story: "Waktu pindah ke Taiwan dulu, saya berharap ada situs seperti ini, lengkap dengan semua materinya: bahasa Mandarinnya benar-benar murni Taiwan, dan semua tentang Taiwan terkumpul di satu tempat."
-      gift: "Semua yang ada di sini dibuat dengan sepenuh hati dan karena cinta pada Taiwan, atas inisiatif saya sendiri, sebagai proyek pribadi tanpa bayaran. Saya juga merilisnya secara cuma-cuma: tidak ada pembelian di dalam aplikasi, dan tidak akan pernah ada. Dari dulu sampai sekarang saya yakin pendidikan harus berkualitas dan gratis untuk semua orang."
+      gift: "Semua yang ada di sini dibuat dengan sepenuh hati dan karena cinta pada Taiwan, atas inisiatif saya sendiri, sebagai proyek pribadi tanpa bayaran. Dan semuanya saya bagikan cuma-cuma: tidak ada pembelian di dalam aplikasi, dan tidak akan pernah ada. Dari dulu sampai sekarang saya yakin pendidikan harus berkualitas dan gratis untuk semua orang."
       always: "Selalu."
       ask: "Sebagai gantinya, saya minta satu hal:"
       price: "belajarlah dengan tekun (situs ini akan membantumu), serta cintai dan hormati Taiwan, suku-suku bangsanya, bahasa-bahasanya, budayanya, tradisinya, dan sejarahnya."

@@ -1,23 +1,23 @@
 de:
   features:
     trust:
-      heading: "Warum du dich darauf verlassen kannst"
+      heading: "Wissenschaft und Handarbeit statt KI-Slop"
       items:
         sources:
           title: "Offizielle Quellen"
           body: "Wörterbücher und die Schreibweise der Zeichen folgen den Daten des taiwanischen Bildungsministeriums, Wörter und Grammatik seinen TOCFL- und TBCL-Listen. Nicht irgendeinem anonymen Stapel."
         real:
-          title: "Echte Stimmen, echte Texte"
-          body: "Die Wörter hörst du von den Sprecherinnen und Sprechern aus dem staatlichen Wörterbuch des Bildungsministeriums. Wo es keine Aufnahme gibt, gibt es auch keinen Button zum Abspielen. Die Beispiele sind aus offiziellen Datensätzen und großen Korpora ausgewählt, in denen Taiwan wirklich spricht und schreibt. Nichts Generiertes, kein KI-Slop, keine x-beliebigen KI-Übersetzungen."
+          title: "Nur echte Stimmen und echte Texte"
+          body: "Keine einzige synthetische Stimme: Die Wörter sprechen die Sprecherinnen und Sprecher aus dem staatlichen Wörterbuch des Bildungsministeriums, und Sätze und Prüfungsaufgaben klingen genau so, wie echte Menschen sie aufgenommen haben. Wo es keine Aufnahme gibt, gibt es auch keinen Button zum Abspielen. Die Beispiele sind aus offiziellen Datensätzen und großen Korpora ausgewählt, in denen Taiwan wirklich spricht und schreibt. Nichts Generiertes, kein KI-Slop, keine x-beliebigen KI-Übersetzungen."
         measured:
           title: "Gemessen, nicht geschätzt"
-          body: "Stufen, Schwierigkeit und Reihenfolge der Wörter sind aus einem taiwanischen Korpus abgeleitet, das wir selbst aufgebaut und vermessen haben: Häufigkeit, Streuung, Kollokationsstärke, Stilebene."
+          body: "Stufen, Schwierigkeit und Reihenfolge der Wörter sind aus einem taiwanischen Korpus abgeleitet, das wir selbst aufgebaut und vermessen haben: Häufigkeit, Streuung, Kollokationsstärke, Stilebene. Auch deine Aussprache bewerten akustische Messungen im Vergleich mit echten Sprecherinnen und Sprechern aus Taiwan, nicht das Raten eines neuronalen Netzes."
         written:
           title: "Für deutsche Muttersprachler geschrieben"
-          body: "Keine Übersetzung aus dem Englischen. Phonetik, Grammatik und alles andere sind vom Deutschen aus erklärt. Wenn Deutsch deine Muttersprache ist, stell die Oberfläche also ruhig auf Deutsch um und genieß alles, was es hier gibt."
+          body: "Keine Übersetzung aus dem Englischen und kein Wort-für-Wort-Google-Translate, sondern eine durchgehend kuratierte Fassung für deutsche Muttersprachler. Phonetik, Grammatik und alles andere sind vom Deutschen aus erklärt. Wenn Deutsch deine Muttersprache ist, stell die Oberfläche also ruhig auf Deutsch um und genieß alles, was es hier gibt."
         open:
-          title: "Offener Code, offene Daten"
-          body: "Der Code der App ist offen und mit Tests abgesichert. Eigenständig veröffentlicht sind diese Bibliotheken und Datensätze: taiwan-strokes (Strichfolge), twsyllables (die Silben des taiwanischen Mandarin), twngrams (Häufigkeiten aus einem taiwanischen Korpus), twfilter (wählt taiwanische Texte aus), dsprb und dtwrb (zerlegen und vergleichen Audiosignale). Bedien dich."
+          title: "Kein vibe-gecodetes Karteikartenprojekt"
+          body: "Sauberer Code mit Tests und ein sorgsamer Umgang mit deinen Daten: keine Tracker, keine Werbung, kein Verkauf deiner Daten. Alles ist offen und von einem Menschen gemacht. Eigenständig veröffentlicht sind diese Bibliotheken und Datensätze: taiwan-strokes (Strichfolge), twsyllables (die Silben des taiwanischen Mandarin), twngrams (Häufigkeiten aus einem taiwanischen Korpus), twfilter (wählt taiwanische Texte aus), dsprb und dtwrb (zerlegen und vergleichen Audiosignale). Nimm sie, prüf sie, nutz sie."
     sections:
       learn:
         name: "Wörter lernen"
@@ -86,8 +86,8 @@ de:
           strokes:
             term: "Schreiben nach dem geltenden taiwanischen Standard"
             body:
-              one: "Die Strichfolge hält sich streng an die neueste Fassung des taiwanischen Bildungsministeriums – für %{number} Zeichen. Soweit wir wissen, gibt es sie in dieser Form nirgendwo sonst. Wir haben sie als offene Bibliothek taiwan-strokes veröffentlicht."
-              other: "Die Strichfolge hält sich streng an die neueste Fassung des taiwanischen Bildungsministeriums – für %{number} Zeichen. Soweit wir wissen, gibt es sie in dieser Form nirgendwo sonst. Wir haben sie als offene Bibliothek taiwan-strokes veröffentlicht."
+              one: "Die Strichfolge hält sich streng an den neuesten Standard des taiwanischen Bildungsministeriums – für %{number} Zeichen. Soweit wir wissen, gibt es sie in dieser Form nirgendwo sonst. Wir haben sie als offene Bibliothek taiwan-strokes veröffentlicht."
+              other: "Die Strichfolge hält sich streng an den neuesten Standard des taiwanischen Bildungsministeriums – für %{number} Zeichen. Soweit wir wissen, gibt es sie in dieser Form nirgendwo sonst. Wir haben sie als offene Bibliothek taiwan-strokes veröffentlicht."
           cangjie:
             term: "Cangjie und Zhuyin-Tippen"
             body:
@@ -121,7 +121,7 @@ de:
     why:
       heading: "Wozu das alles?"
       story: "Als ich nach Taiwan gezogen bin, hätte ich mir genau so eine Seite gewünscht, mit all diesem Material: eine, auf der das Mandarin wirklich durch und durch taiwanisch ist und alles über Taiwan an einem Ort zusammenkommt."
-      gift: "Alles hier kommt von Herzen und aus Liebe zu Taiwan – aus eigenem Antrieb, privat und unbezahlt. Und ich habe es einfach so veröffentlicht: In-App-Käufe gibt es nicht und wird es nie geben. Ich war und bin überzeugt, dass Bildung gut sein muss und für alle kostenlos."
+      gift: "Alles hier kommt von Herzen und aus Liebe zu Taiwan – aus eigenem Antrieb, privat und unbezahlt. Und ich verschenke es einfach so: In-App-Käufe gibt es nicht und wird es nie geben. Ich war und bin überzeugt, dass Bildung gut sein muss und für alle kostenlos."
       always: "Immer."
       ask: "Im Gegenzug bitte ich nur um eins:"
       price: "Lerne fleißig (die Seite hilft dir dabei), liebe und respektiere Taiwan, seine Völker, seine Sprachen, seine Kultur, seine Traditionen und seine Geschichte."

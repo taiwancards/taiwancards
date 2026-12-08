@@ -1,7 +1,6 @@
 - content_for(:full_bleed, true)
 
-- isnt_items = %w[game china words course teacher tracking]
-- isnt_items -= %w[china] unless Locales.compares_china?
+- isnt_items = %w[game ai china words course teacher tracking]
 - feature_sections = FeaturesHelper::SECTIONS.keys.zip(FeaturesHelper::NUMERALS)
 - feature_numbers = feature_counts(@starts)
 
@@ -23,9 +22,7 @@ main.pb-6
             - else
               = link_to t("landing.hero.cta"), login_path, class: "rounded-xl bg-brand px-5 py-3 text-sm font-semibold text-white shadow-sm transition-opacity hover:opacity-90"
             = link_to t("landing.hero.secondary"), "#tools", class: "rounded-xl border border-border px-5 py-3 text-sm font-medium transition-colors hover:bg-muted"
-          p.mt-4.text-sm.font-medium = t("landing.hero.note")
-          - unless authenticated?
-            p.mt-1.max-w-xl.text-sm.leading-snug.text-muted-foreground = t("landing.hero.signup")
+          p.mt-4.text-sm.font-medium = landing_lines(t("landing.hero.note"), breaks: "block")
           .mt-5.max-w-xl.text-sm.leading-snug.text-muted-foreground class="space-y-2"
             - %w[audience behind].each do |block|
               p = landing_lines(t("landing.hero.lede.#{block}")) { |line| with_glossary(mark_script(line)) }
@@ -56,6 +53,18 @@ main.pb-6
             div
               .text-2xl.font-bold.tracking-tight class="md:text-3xl" = number_with_delimiter(@counts[key])
               .mt-1.text-xs.leading-snug.text-muted-foreground class="md:text-sm" = t("landing.counts.#{key}")
+
+  section.border-b.border-border aria-labelledby="trust-heading"
+    .mx-auto.w-full.max-w-5xl.px-4.py-14 class="md:py-16"
+      h2#trust-heading.text-3xl.font-bold.tracking-tight = t("features.trust.heading")
+      .mt-8.grid.gap-4 class="sm:grid-cols-2 lg:grid-cols-3"
+        - FeaturesHelper::TRUST.each do |item|
+          .rounded-2xl.border.border-border.bg-card.p-5 class=("sm:col-span-2" if item == "open")
+            .text-base.font-semibold = t("features.trust.items.#{item}.title")
+            p.mt-2.text-sm.leading-relaxed.text-muted-foreground = feature_text("features.trust.items.#{item}.body")
+            - if item == "open"
+              p.mt-1
+                = link_to t("footer.licenses"), licenses_path, class: "inline-flex min-h-11 items-center text-sm font-medium underline underline-offset-4 hover:text-brand sm:min-h-9"
 
   section.border-b.border-border aria-labelledby="versus-heading"
     .mx-auto.w-full.max-w-5xl.px-4.py-14 class="md:py-16"
@@ -135,18 +144,6 @@ main.pb-6
                           class: "inline-flex min-h-11 items-center gap-1.5 self-start text-sm font-medium text-brand underline-offset-4 hover:underline sm:min-h-9",
                           data: {name_hook_target: "link", action: "click->name-hook#update"}
                       p.mt-2.text-xs.text-muted-foreground = t("landing.start.hook.note")
-
-  section.border-b.border-border aria-labelledby="trust-heading"
-    .mx-auto.w-full.max-w-5xl.px-4.py-14 class="md:py-16"
-      h2#trust-heading.text-3xl.font-bold.tracking-tight = t("features.trust.heading")
-      .mt-8.grid.gap-4 class="sm:grid-cols-2 lg:grid-cols-3"
-        - FeaturesHelper::TRUST.each do |item|
-          .rounded-2xl.border.border-border.bg-card.p-5 class=("sm:col-span-2" if item == "open")
-            .text-base.font-semibold = t("features.trust.items.#{item}.title")
-            p.mt-2.text-sm.leading-relaxed.text-muted-foreground = feature_text("features.trust.items.#{item}.body")
-            - if item == "open"
-              p.mt-1
-                = link_to t("footer.licenses"), licenses_path, class: "inline-flex min-h-11 items-center text-sm font-medium underline underline-offset-4 hover:text-brand sm:min-h-9"
 
   section.border-b.border-border aria-labelledby="isnt-heading"
     .mx-auto.w-full.max-w-5xl.px-4.py-14 class="md:py-16"

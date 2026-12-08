@@ -31,7 +31,7 @@ section.space-y-4
             p.text-sm.leading-relaxed = t("placement.next.#{key}.text")
             = link_to t("placement.next.#{key}.link"), path, class: "inline-flex min-h-11 items-center text-sm font-medium text-primary underline underline-offset-2"
 
-  - if test.intake_result.simplified? && Locales.compares_china?
+  - if test.intake_result.simplified?
     .rounded-xl.border.p-4.space-y-2 class="border-amber-500/40 bg-amber-500/5"
       p.text-sm.font-medium = t("placement.china.title")
       p.text-sm.text-muted-foreground = t("placement.china.body")

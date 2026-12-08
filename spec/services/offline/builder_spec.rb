@@ -48,13 +48,10 @@ RSpec.describe Offline::Builder do
     expect(chunk.values.first.keys).to(match_array(%w[t m]))
   end
 
-  it "leaves China comparisons out of the Taiwan-only locales" do
+  it "packs the comparison with China for every locale" do
     build
 
-    expect(renderer).to(have_received(:call).with("/variants", "en"))
-    expect(renderer).to(have_received(:call).with("/variants", "de"))
-    expect(renderer).to(have_received(:call).with("/variants", "id"))
-    expect(renderer).not_to(have_received(:call).with("/variants", "vi"))
+    %w[en de id vi].each { |locale| expect(renderer).to(have_received(:call).with("/variants", locale)) }
   end
 
   it "ships the offline shells with the core pack" do

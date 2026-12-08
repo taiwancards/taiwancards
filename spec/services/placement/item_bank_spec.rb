@@ -288,8 +288,10 @@ RSpec.describe Placement::ItemBank do
       expect(row["guess"]).to(eq(0.5))
     end
 
-    it "is not asked in a language that never compares with China" do
-      expect(I18n.with_locale(:vi) { item("taiwan", locale: :vi) }).to(be_nil)
+    it "is asked in Vietnamese as in every other language" do
+      row = I18n.with_locale(:vi) { item("taiwan", locale: :vi) }
+
+      expect(row["choices"]).to(contain_exactly("計程車", "出租車"))
     end
   end
 

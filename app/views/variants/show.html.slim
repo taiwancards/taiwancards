@@ -60,7 +60,7 @@
         tbody
           - VariantsHelper::WORDS.each do |meaning, tw, pinyin, cn, hk, sg|
             tr.border-b.border-border class="last:border-b-0"
-              td.px-3.py-2.text-xs.text-muted-foreground = meaning
+              td.px-3.py-2.text-xs.text-muted-foreground = t("variants.meanings.#{meaning}")
               td.px-3.py-2
                 .font-semibold.text-brand = lexeme_link(tw)
                 .text-xs.text-muted-foreground = pinyin

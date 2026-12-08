@@ -151,7 +151,7 @@ module NavHelper
           [t("nav.section_tab.trainer"), cangjie_path, t("nav.cangjie")]
         ]
       ),
-      (nav_item(:characters, t("nav.variants"), variants_path) if Locales.compares_china?),
+      nav_item(:characters, t("nav.variants"), variants_path),
       (nav_item(:characters, t("kanji_bridge.nav"), kanji_path) if Locales.kanji_bridge?)
     ].compact
   end

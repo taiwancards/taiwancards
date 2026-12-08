@@ -102,10 +102,11 @@ RSpec.describe "Landing page" do
     end
   end
 
-  it "keeps every outside variety and exam off the Vietnamese landing", :no_auth do
+  it "tells a Vietnamese visitor up front, like every other edition, that this is not a course from China", :no_auth do
     get("/vi")
+    text = CGI.unescapeHTML(response.body.gsub(/<[^>]+>/, ""))
 
-    expect(response.body).not_to(include("HSK", "Trung Quốc", "giản thể"))
+    expect(text).to(include(I18n.t("landing.isnt.items.china", locale: :vi), "Trung Quốc", "tiếng Phổ thông"))
   end
 
   it "offers the visitor the other language as a plain link, needing no session", :no_auth do
@@ -255,10 +256,11 @@ RSpec.describe "Landing page" do
       get("/en")
       sections = Nokogiri::HTML5(response.body).css("main > section")
       lesson = starts.first_named_lesson
-      open = sections[3].css("dl a").pluck("href")
+      index = sections.index { |section| section["id"] == "tools" }
+      open = sections[index].css("dl a").pluck("href")
 
-      expect(sections[3]["id"]).to(eq("tools"))
-      expect(sections[3].at_css("h2").text).to(eq(I18n.t("landing.tools.heading")))
+      expect(sections[index - 1]["aria-labelledby"]).to(eq("versus-heading"))
+      expect(sections[index].at_css("h2").text).to(eq(I18n.t("landing.tools.heading")))
       expect(open).to(eq(["/en/course", "/en/course/#{lesson.slug}", "/en/grammar", "/en/graded", "/en/exams"]))
     end
 

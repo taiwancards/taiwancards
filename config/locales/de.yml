@@ -1832,7 +1832,11 @@ de:
     interface_language: Sprache der Oberfläche
     login_title: Anmelden
     login_subtitle: Melde dich an, um weiterzulernen.
-    login_pitch: "Kostenlos, ohne Werbung. Das Wörterbuch, die Sprachratgeber und die Taiwan-Bereiche kannst du ohne Konto nutzen. Mit der Anmeldung kommt der Rest dazu: die Übungen, die Karten und alles, was deinen persönlichen Fortschritt festhält."
+    login_open_title: "Ohne Konto"
+    login_open: "Wörterbuch, Sprachratgeber, Texte und die Taiwan-Bereiche sind für alle offen."
+    login_account_title: "Mit Konto"
+    login_account: "Die App merkt sich dich: Sie speichert, was du geschafft hast, und deinen Fortschritt, hebt deine Stapel auf und stimmt die Wiederholungen auf dich ab."
+    login_privacy: "Kostenlos, ohne Werbung. Wir speichern nur, was dafür nötig ist, und deine Daten werden weder verkauft noch für Werbung oder Analyse weitergegeben."
     login: Anmelden
     logout: Abmelden
     email: E-Mail
@@ -3849,6 +3853,37 @@ de:
       casual: umgangssprachlich
       vulgar: derb
   variants:
+    meanings:
+      taxi: "Taxi"
+      bus: "Bus"
+      scooter: "Motorroller"
+      bicycle: "Fahrrad"
+      pineapple: "Ananas"
+      potato: "Kartoffel"
+      peanut: "Erdnuss"
+      tomato: "Tomate"
+      instant_noodles: "Instantnudeln"
+      air_conditioning: "Klimaanlage"
+      software: "Software"
+      hardware: "Hardware"
+      information: "Information"
+      internet: "Internet"
+      blog: "Blog"
+      wet_market: "Frischemarkt"
+      usb_drive: "USB-Stick"
+      program: "Programm"
+      mouse: "Maus"
+      printer: "Drucker"
+      laser: "Laser"
+      digital: "digital"
+      quality: "Qualität"
+      refrigerator: "Kühlschrank"
+      ballpoint_pen: "Kugelschreiber"
+      text_message: "SMS"
+      plastic_bag: "Plastiktüte"
+      good_morning: "Guten Morgen"
+      video: "Video"
+      toilet_paper: "Toilettenpapier"
     title: Taiwan im Vergleich
     word: Wort
     reading: Lesung
@@ -4264,8 +4299,9 @@ de:
           - "und eine Liebe zu Taiwan, die schon mehr als ein halbes Leben hält \U0001F1F9\U0001F1FC"
       cta: Jetzt loslegen
       secondary: Was ist drin?
-      note: Kostenlos. Ohne Werbung. Ohne Kleingedrucktes.
-      signup: "Anmelden musst du dich nicht: Ein Konto brauchst du nur, um deinen Fortschritt zu speichern. Fast alles andere geht auch ohne."
+      note:
+        - "Kostenlos. Ohne Werbung. Ohne Kleingedrucktes."
+        - "Ohne KI-Slop und ohne generierte Inhalte."
       specimen:
         meaning: Ananas
         caption: Ein Wort, sechs Fertigkeiten – jede mit ihrem eigenen Wiederholungstermin.
@@ -4279,8 +4315,9 @@ de:
       heading: Was TaiwanCards nicht ist
       items:
         game: "Kein Spiel: keine Punkte, keine Abzeichen, keine Bestenlisten und kein Maskottchen, das sich beleidigt meldet, sobald du einen Tag auslässt"
+        ai: "Kein KI-Chat und kein KI-Assistent: Niemand denkt sich spontan Antworten, Übersetzungen oder Erklärungen für dich aus. Du lernst nur mit fertigem Material, das vorher zusammengetragen und geprüft wurde"
         china: "Kein Kurs aus China, bei dem bloß die Kurzzeichen gegen Langzeichen getauscht wurden: Auch Wortschatz, Aussprache und der halbe Alltag sind in Taiwan anders"
-        words: In einem Kurs aus China begegnen dir 自由 (Freiheit), 民主 (Demokratie) und 人權 (Menschenrechte) wohl kaum. Hier gibt es solche Wörter reichlich, und sie fehlen auf keiner Liste
+        words: "In einem Kurs aus China begegnen dir 自由 (Freiheit), 民主 (Demokratie) und 人權 (Menschenrechte) wohl kaum. Hier gibt es solche Wörter reichlich, und von keiner Liste wurde eins gestrichen"
         course: "Kein Lehrplan, den du von der ersten bis zur letzten Lektion absitzen musst: Du nimmst, was du gerade brauchst, überspringst den Rest und kommst darauf zurück, wenn es so weit ist"
         teacher: "Kein Ersatz für eine Lehrkraft aus Fleisch und Blut: Die Aussprache baust du am besten mit ihr auf. Hier werden deine Töne und deine Aussprache geprüft, du übst Hörverstehen und machst die offiziellen TOCFL-Probeprüfungen mit den Originalaufnahmen. Gesprächspraxis und ein Gegenüber zum Reden gibt es hier nicht, und daran versucht sich die App auch gar nicht"
         tracking: "Keine Überwachung: keine Analysedienste von Dritten, keine Tracker. Deinen gesamten Lernstand kannst du jederzeit als Datei exportieren, und die Datei bleibt bei dir"
@@ -4309,7 +4346,7 @@ de:
           ours: "Hier steht Taiwan an erster Stelle: echte taiwanische Sätze, Wörter, Aussprache, Texte und Schreibweise. Und derselbe Wörterbucheintrag wandert direkt in die Übungen und in den Wiederholungsplan."
         skritter:
           theirs: "Nur Schreiben: eine App für sich, mit eigener Wortliste. Töne werden gezeichnet, nicht gesprochen. Ab 99,99 $ im Jahr."
-          ours: "Hier ist die Strichfolge wirklich taiwanisch – nach der neuesten Fassung des taiwanischen Bildungsministeriums. Und kein Zeichen steht für sich allein: Zum Schreiben gehören Etymologie, Bestandteile und Wörter dazu. Du schreibst genau die Zeichen, die du diese Woche sowieso lernst, und alles fließt in denselben Fortschritt ein."
+          ours: "Hier ist die Strichfolge wirklich taiwanisch – nach dem neuesten Standard des taiwanischen Bildungsministeriums. Und kein Zeichen steht für sich allein: Zum Schreiben gehören Etymologie, Bestandteile und Wörter dazu. Du schreibst genau die Zeichen, die du diese Woche sowieso lernst, und alles fließt in denselben Fortschritt ein."
     compare:
       honest: Schlecht sind die anderen deshalb nicht. Ankis Ökosystem ist unerreicht, Plecos Wörterbücher gehen tiefer als das Wörterbuch hier, Skritter prüft Handschrift Strich für Strich besser als jede andere App, und niemand bringt dich so zuverlässig dazu, morgen wiederzukommen, wie Duolingo. Für taiwanisches Mandarin von A bis Z reicht trotzdem keine davon.
       toggle: Vergleichstabelle mit anderen Apps
@@ -4320,7 +4357,7 @@ de:
         zhuyin: Zhuyin
         tocfl: TOCFL- und TBCL-Stufen
         order: Entscheidet, was du als Nächstes lernst
-        facets: Fertigkeiten pro Eintrag
+        facets: "Fertigkeiten pro Wort"
         tone: Bewertet deine gesprochenen Töne
         handwriting: Handschrift Strich für Strich geprüft
         placement: Einstufungstest

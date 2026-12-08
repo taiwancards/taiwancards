@@ -150,7 +150,7 @@ vi:
     tbcl: TBCL
     zhuyin: chú âm
     pinyin: bính âm
-    putonghua: chuẩn ngữ khác
+    putonghua: "tiếng Phổ thông"
     hokkien: tiếng Mân Nam Đài Loan
     hanzi: chữ phồn thể
   glossary:
@@ -158,10 +158,10 @@ vi:
     tocfl: Kỳ thi năng lực Hoa ngữ quốc gia của Đài Loan cùng thang cấp độ của nó, từ Novice đến Band C.
     tbcl: "Bộ chuẩn năng lực Hoa ngữ của Đài Loan: chuẩn quốc gia bảy cấp để dạy tiếng Quan thoại như ngôn ngữ thứ hai."
     zhuyin: Bảng chữ cái ghi âm của Đài Loan, ㄅㄆㄇㄈ. Trẻ em Đài Loan học chú âm thay cho bính âm, và người Đài Loan gõ chữ bằng chú âm.
-    pinyin: Cách ghi âm tiết tiếng Quan thoại bằng chữ Latinh. Ở Đài Loan chỉ là công cụ phụ trợ, gặp trên biển tên đường và ga tàu.
-    putonghua: Một chuẩn tiếng Quan thoại khác với chuẩn của Đài Loan; ứng dụng này không dạy chuẩn đó.
+    pinyin: "Cách ghi âm tiết tiếng Quan thoại bằng chữ Latinh. Là hệ thống chính ở Trung Quốc; ở Đài Loan chỉ là công cụ phụ trợ, gặp trên biển tên đường và ga tàu."
+    putonghua: "Chuẩn tiếng Quan thoại được dùng ở Trung Quốc (Cộng hòa Nhân dân Trung Hoa)."
     hokkien: Tiếng Mân Nam Đài Loan (tiếng Đài), một ngôn ngữ Mân Nam được phần lớn dân số Đài Loan sử dụng. Đây là một ngôn ngữ riêng, không phải phương ngữ của tiếng Quan thoại.
-    hanzi: Dạng chữ Hán đầy đủ, nét chữ truyền thống mà Đài Loan dùng trong trường học, báo chí và mọi văn bản chính thức.
+    hanzi: "Dạng chữ Hán đầy đủ, nét chữ truyền thống, được giữ ở Đài Loan, Hồng Kông và Ma Cao, khác với chữ giản thể dùng ở Trung Quốc."
   locales:
     en: English
     ru: Русский
@@ -501,7 +501,7 @@ vi:
       practice-numbers: "Số đếm, tiền, ngày tháng, năm Dân Quốc và những bẫy quanh 零 và 兩."
       grammar: "582 mẫu ngữ pháp theo cấp độ, mỗi mẫu có phân tích, ví dụ từ kho ngữ liệu và chủ đề liên quan."
       zhuci: "Trợ từ ngữ khí 語氣詞: 吧, 啊, 呢 và 嘛 làm gì với câu nói."
-      variants: "Chỗ Đài Loan khác các nơi khác — cách đọc, tự dạng, từ vựng."
+      variants: "Chỗ Đài Loan khác Trung Quốc — cách đọc, tự dạng, từ vựng."
       names: "Tên người Đài Loan được cấu tạo thế nào, kèm số liệu hộ tịch về các họ."
       practice-zhuyin-trainer: "Nghe chú âm theo nhóm: nhóm tiếp theo chỉ mở khi bạn đã nắm nhóm này."
       practice-drill: "Chú âm đối chiếu bính âm theo tốc độ, ký hiệu bạn còn yếu sẽ xuất hiện nhiều hơn."
@@ -1302,7 +1302,7 @@ vi:
       ready: Sẽ được thêm
       converted: Đã đổi sang chữ phồn thể
       choices: Cần chọn
-      china: Không dùng ở Đài Loan
+      china: "Dùng ở Trung Quốc"
       missing: Không có trong từ điển
       duplicates: Bị lặp
       skipped: Dòng không có chữ Hán
@@ -1846,9 +1846,11 @@ vi:
     interface_language: Ngôn ngữ giao diện
     login_title: Đăng nhập
     login_subtitle: Đăng nhập để tiếp tục học.
-    login_pitch: >-
-      Miễn phí, không quảng cáo. Từ điển, các bài về ngôn ngữ và các mục về Đài Loan đều mở mà không cần tài
-      khoản. Đăng nhập chỉ mở thêm phần còn lại: các bài luyện, thẻ và mọi thứ theo dõi tiến độ của riêng bạn.
+    login_open_title: "Không cần đăng nhập"
+    login_open: "Từ điển, các bài về ngôn ngữ, các bài đọc và các mục về Đài Loan đều mở cho mọi người."
+    login_account_title: "Khi đăng nhập"
+    login_account: "Ứng dụng nhớ bạn: lưu những gì bạn đã học và tiến độ, giữ các bộ thẻ của bạn và sắp lịch ôn hợp với riêng bạn."
+    login_privacy: "Miễn phí, không quảng cáo. Chúng tôi chỉ lưu những gì cần cho việc đó, và dữ liệu của bạn không bao giờ bị bán hay chia sẻ cho quảng cáo hoặc phân tích."
     login: Đăng nhập
     logout: Đăng xuất
     email: Email
@@ -3908,6 +3910,37 @@ vi:
       casual: thân mật
       vulgar: thô tục
   variants:
+    meanings:
+      taxi: "taxi"
+      bus: "xe buýt"
+      scooter: "xe máy"
+      bicycle: "xe đạp"
+      pineapple: "quả dứa"
+      potato: "khoai tây"
+      peanut: "lạc"
+      tomato: "cà chua"
+      instant_noodles: "mì ăn liền"
+      air_conditioning: "điều hòa"
+      software: "phần mềm"
+      hardware: "phần cứng"
+      information: "thông tin"
+      internet: "internet"
+      blog: "blog"
+      wet_market: "chợ dân sinh"
+      usb_drive: "USB"
+      program: "chương trình máy tính"
+      mouse: "chuột máy tính"
+      printer: "máy in"
+      laser: "laser"
+      digital: "kỹ thuật số"
+      quality: "chất lượng"
+      refrigerator: "tủ lạnh"
+      ballpoint_pen: "bút bi"
+      text_message: "tin nhắn"
+      plastic_bag: "túi ni lông"
+      good_morning: "chào buổi sáng"
+      video: "video"
+      toilet_paper: "giấy vệ sinh"
     title: Đài Loan và các nơi khác
     word: Từ
     reading: Cách đọc
@@ -3984,8 +4017,8 @@ vi:
         body: "Lối chơi mười sáu quân là của Đài Loan, không phải chung cho mọi nơi nói tiếng Hán. Một ván bài gồm năm bộ cộng một đôi, điểm theo mẫu được cộng dồn bằng đài (台) chứ không nhân lên, tám quân hoa được tính điểm riêng, và lãi lỗ cả buổi tối nằm ở chuỗi thắng của nhà cái. Không có mức tối thiểu: ván bài không đài vẫn là ván thắng."
         note: "Đây là thuật ngữ và ý nghĩa của chúng, không phải sách luật."
       mcr:
-        title: "Mạt chược quốc tế (luật thi đấu)"
-        body: "Luật thi đấu quốc tế thông qua năm 1998. Mười ba quân, 81 mẫu và ngưỡng tám điểm: ván dưới tám điểm hoàn toàn không được tính là thắng. Đơn vị điểm là phiên (番) chứ không phải đài, và nhiều mẫu của nó hoàn toàn xa lạ ở bàn chơi Đài Loan."
+        title: "Mạt chược thi đấu của Trung Quốc"
+        body: "Luật thi đấu được Trung Quốc ban hành năm 1998. Mười ba quân, 81 mẫu và ngưỡng tám điểm: ván dưới tám điểm hoàn toàn không được tính là thắng. Đơn vị điểm là phiên (番) chứ không phải đài, và nhiều mẫu của nó hoàn toàn xa lạ ở bàn chơi Đài Loan."
         note: "Ở Đài Loan người ta chơi luật này trong giải đấu, còn ở nhà thì chơi luật của mình."
       xiangqi:
         title: "Cờ tướng"
@@ -4147,20 +4180,9 @@ vi:
       mười phút, làm nó chính xác. Bạn có thể điều chỉnh kết quả trước khi áp dụng.</p><p>Việc
       đánh dấu an toàn: những gì bạn đang học vẫn giữ tiến độ, và các mục được đánh dấu được rải ra trong những
       tuần tới để bạn không bao giờ gặp một bức tường thẻ ôn.</p>
-    phrases_html: >-
-      <p>Cả câu nói trọn vẹn, không phải từ vựng rời. Mỗi thẻ là một mẫu câu có chỗ trống để điền từ trong từ
-      điển, nên một dòng đủ cho cả trăm lần gọi đồ uống.</p><p>Các thẻ đánh dấu <strong>Họ nói</strong> là nửa
-      mà sổ tay nào cũng bỏ qua: những câu nhân viên hỏi bạn ở quầy. Nghe hiểu những câu đó quan trọng hơn nói
-      ra những câu hoàn hảo.</p><p>Khi một cách nói vẫn được hiểu nhưng nghe lạ tai ở Đài Loan, dạng của Đài
-      Loan được đưa ra và dạng kia bị gạch đi.</p>
-    everyday_html: >-
-      <p>Từ vựng đậm chất Đài Loan và nằm ngoài mọi danh sách thi — cách gọi đồ uống ngắn gọn, tiếng lóng
-      từ tiếng Mân Nam Đài Loan, từ mượn tiếng Nhật và những từ chỉ Đài Loan mới có.</p><p>Lọc theo lĩnh vực
-      đời sống hoặc theo nguồn gốc của từ. Những gì được đánh dấu là thô tục thì đúng là thô tục.</p>
-    variants_html: >-
-      <p>Chỗ Đài Loan khác Trung Quốc, Hồng Kông và Singapore — ở cách đọc một từ, ở chữ được viết, hay ở
-      chính việc chọn từ.</p><p>Đây là những khác biệt cho thấy bạn đã học tiếng Quan thoại ở nơi khác. Những
-      gì còn tranh cãi hoặc mới thay đổi đều được ghi chú trong bài thay vì trình bày như đã ngã ngũ.</p>
+    phrases_html: "<p>Cả câu nói trọn vẹn, không phải từ vựng rời. Mỗi thẻ là một mẫu câu có chỗ trống để điền từ trong từ điển, nên một dòng đủ cho cả trăm lần gọi đồ uống.</p><p>Các thẻ đánh dấu <strong>Họ nói</strong> là nửa mà sổ tay nào cũng bỏ qua: những câu nhân viên hỏi bạn ở quầy. Nghe hiểu những câu đó quan trọng hơn nói ra những câu hoàn hảo.</p><p>Khi một cách nói của Trung Quốc vẫn được hiểu nhưng nghe như “hàng nhập” ở Đài Loan, dạng của Đài Loan được đưa ra và dạng kia bị gạch đi.</p>"
+    everyday_html: "<p>Từ vựng đậm chất Đài Loan và nằm ngoài mọi danh sách thi — cách gọi đồ uống ngắn gọn, tiếng lóng từ tiếng Mân Nam Đài Loan, từ mượn tiếng Nhật và những từ Đài Loan dùng ở chỗ Trung Quốc nói khác.</p><p>Lọc theo lĩnh vực đời sống hoặc theo nguồn gốc của từ. Những gì được đánh dấu là thô tục thì đúng là thô tục. Khi Trung Quốc có từ tương ứng, từ đó được ghi kèm để bạn thấy sự khác biệt thay vì chỉ học thuộc một dạng.</p>"
+    variants_html: "<p>Chỗ Đài Loan khác Trung Quốc, Hồng Kông và Singapore — ở cách đọc một từ, ở chữ được viết, hay ở chính việc chọn từ.</p><p>Đây là những khác biệt lộ ra ngay là bạn đã học tiếng Quan thoại ở nơi khác. Những gì còn tranh cãi hoặc mới thay đổi đều được ghi chú trong bài thay vì trình bày như đã ngã ngũ.</p>"
     calendar_html: >-
       <p>Mười hai dịp lễ thực sự định hình một năm ở Đài Loan, mỗi dịp kèm quy tắc xác định ngày của nó thay
       vì một ngày cụ thể bạn phải tra lại vào năm sau. Phần lớn chúng trùng với các dịp lễ âm lịch của người
@@ -4172,15 +4194,9 @@ vi:
       <p>Mọi tuyến của mạng lưới Đài Bắc và Tân Bắc, kèm các ga theo thứ tự chính thức. Chạm vào một ga, thẻ
       ở trên cùng sẽ hiện chú âm, bính âm và nghĩa; từ đó bạn có thể mở mục từ điển đầy đủ hoặc thêm vào bộ
       thẻ.</p><p>Chấm rỗng là ga chuyển tuyến — thẻ liệt kê mọi tuyến đi qua ga đó. Bản đồ được vẽ theo tọa độ thật của các ga, nên mỗi ga nằm đúng vị trí thực tế.</p>
-    games_html: "<p>Từ vựng của mạt chược Đài Loan, mạt chược quốc tế, cờ tướng, cờ vây và board game, mỗi từ được giải thích bằng vai trò của nó trong trò chơi. Đây không phải sách luật: mục đích là theo kịp câu chuyện bên bàn chơi và đọc được biển hiệu, ứng dụng, buổi phát trực tiếp.</p><p>Các tab chia từ vựng theo trò chơi, và trong mỗi trò chơi theo vai trò: quân bài và quân cờ, diễn biến ván chơi, hô bài, mẫu bài, chiến lược, người chơi nói gì. Chấm xanh lá đánh dấu những gì chỉ người Đài Loan nói như vậy. Nghĩa được đối chiếu với từ điển của Bộ Giáo dục Đài Loan, luật mười sáu quân của Đài Loan và luật thi đấu quốc tế năm 1998.</p>"
+    games_html: "<p>Từ vựng của mạt chược Đài Loan, mạt chược thi đấu của Trung Quốc, cờ tướng, cờ vây và board game, mỗi từ được giải thích bằng vai trò của nó trong trò chơi. Đây không phải sách luật: mục đích là theo kịp câu chuyện bên bàn chơi và đọc được biển hiệu, ứng dụng, buổi phát trực tiếp.</p><p>Các tab chia từ vựng theo trò chơi, và trong mỗi trò chơi theo vai trò: quân bài và quân cờ, diễn biến ván chơi, hô bài, mẫu bài, chiến lược, người chơi nói gì. Chấm xanh lá đánh dấu những gì ngoài Đài Loan người ta nói khác, và chỗ nào Trung Quốc dùng từ khác thì từ đó được ghi bên cạnh. Nghĩa được đối chiếu với từ điển của Bộ Giáo dục Đài Loan, luật mười sáu quân của Đài Loan và luật thi đấu năm 1998 của Trung Quốc.</p>"
     notices_html: "<p>Những giấy tờ người mới đến Đài Loan phải đọc, xếp theo nơi bạn gặp chúng: phòng khám, chỗ làm, ngân hàng và bưu điện, nhà ở, trường học. Mỗi tờ được vẽ thành một mẫu với thông tin bịa ra, nhưng tên các ô và câu chữ in sẵn là thật, nên những gì bạn học ở đây cũng là những gì bạn sẽ thấy trên giấy thật.</p><p>Dưới mỗi ô là ý nghĩa của nó và việc bạn cần làm; dòng quan trọng nhất — liều thuốc, số tiền thực lĩnh, hạn nộp tiền — được đánh dấu. Chạm vào từ bất kỳ để xem cách đọc và nghĩa, hoặc bật chú âm ở thanh trên cùng để thấy cách đọc trên từng chữ.</p>"
-    medicine_html: >-
-      <p>Y học hiện đại theo cách người Đài Loan thực sự nói: cơ thể và nội tạng, tên bệnh bác sĩ gọi và từ
-      người nhà dùng, vắc-xin trong lịch tiêm của CDC, và các biển chỉ dẫn bạn đi theo trong bệnh viện — 掛號,
-      批價, 領藥. Chạm vào nhãn bất kỳ trên hình để xem cách đọc, rồi mở mục từ điển đầy đủ.</p><p>Khi thuật ngữ
-      y học có từ tương ứng trong đời thường (闌尾炎 bên cạnh 盲腸炎), cặp từ được đặt cạnh nhau. Từ mượn
-      tiếng Mân Nam Đài Loan kèm cách đọc Tâi-lô. Mọi thứ
-      đều được đối chiếu với từ điển của Bộ Giáo dục và cơ quan y tế của Đài Loan.</p>
+    medicine_html: "<p>Y học hiện đại theo cách người Đài Loan thực sự nói: cơ thể và nội tạng, tên bệnh bác sĩ gọi và từ người nhà dùng, vắc-xin trong lịch tiêm của CDC, và các biển chỉ dẫn bạn đi theo trong bệnh viện — 掛號, 批價, 領藥. Chạm vào nhãn bất kỳ trên hình để xem cách đọc, rồi mở mục từ điển đầy đủ.</p><p>Khi thuật ngữ y học có từ tương ứng trong đời thường (闌尾炎 bên cạnh 盲腸炎), cặp từ được đặt cạnh nhau. Thuật ngữ khác với cách dùng ở Trung Quốc được đánh dấu, còn từ mượn tiếng Mân Nam Đài Loan kèm cách đọc Tâi-lô. Mọi thứ đều được đối chiếu với từ điển của Bộ Giáo dục và cơ quan y tế của Đài Loan.</p>"
     dict_html: >-
       <p>Một từ điển duy nhất: từ đơn và cụm cố định đều chỉ là mục từ ở đây, không tách riêng. Ranh giới đó
       vốn tùy tiện — 便利商店 và 超商 cùng nghĩa (đều là cửa hàng tiện lợi), và tìm chúng trong hai danh sách
@@ -4255,8 +4271,8 @@ vi:
       bạn nói vào micrô, phần này còn trống — điều đó là bình thường, nó không liên quan tới thẻ.</p>
   placement:
     china:
-      title: "Bạn đã học một biến thể khác"
-      body: "Nói thẳng với bạn: ở đây chỉ có chữ phồn thể và từ vựng của Đài Loan. Ứng dụng này chỉ cho bạn thấy phía Đài Loan."
+      title: "Bạn đã học tiếng Phổ thông"
+      body: "Nói thẳng với bạn: ở đây hoàn toàn không có chữ giản thể và không có từ vựng của Trung Quốc. Ứng dụng này không dẫn bạn từ 簡體 sang 正體 — nó chỉ cho bạn thấy phía Đài Loan."
       traditional: "Bạn đọc được %{percent}%% số chữ phồn thể chúng tôi đưa ra."
       offer: "Tin tốt là gần như mọi thứ đều dùng lại được. Khẩu ngữ vẫn là cùng một ngôn ngữ; cái thay đổi là chữ viết và vài trăm từ. Hãy bắt đầu từ hai điều đó, phần từ vựng còn lại sẽ theo bạn sang."
       variants: "Xem những gì khác nhau"
@@ -4350,7 +4366,7 @@ vi:
         question: "Bạn đã học biến thể nào?"
         options:
           taiwan: "Tiếng Quan thoại Đài Loan"
-          china: "Một biến thể khác, viết chữ giản thể"
+          china: "Tiếng Phổ thông (chuẩn của Trung Quốc)"
           unsure: "Không chắc"
           none: "Chưa học, giờ mới bắt đầu"
       incomplete: "Hãy trả lời cả bốn câu hỏi trước."
@@ -4460,24 +4476,23 @@ vi:
         - và sống ở Đài Loan
       lede:
         variety:
-          - Tiếng Quan thoại của Đài Loan, ngay từ chữ đầu tiên.
-          - Từ vựng đời sống Đài Loan, không lẫn từ ngữ nơi khác.
-          - Cách đọc, cách dùng đều theo chuẩn Đài Loan. Chú âm (bopomofo) ở khắp nơi.
+          - Không phải tiếng Phổ thông chỉ được chép lại bằng chữ phồn thể.
+          - Không lẫn từ vựng của Trung Quốc, Hồng Kông, Singapore hay Malaysia.
+          - Cách đọc, cách dùng đều theo chuẩn Đài Loan. Chỗ nào cũng có chú âm (bopomofo).
           - Ở đây chỉ có Đài Loan.
         audience:
           - Dành cho người mới bắt đầu hoặc đang học tiếng Quan thoại Đài Loan,
           - sắp sang Đài Loan hoặc đang sống ở đây.
         behind:
-          - Đằng sau hệ thống này là hơn 15 năm làm IT và ngôn ngữ học,
+          - Đằng sau hệ thống này là hơn 15 năm làm trong ngành IT và ngôn ngữ học,
           - nghiên cứu thật, các nguồn uy tín đã được kiểm chứng,
           - các thư viện và bộ dữ liệu mở đã công bố, rất nhiều việc tự tay làm
           - và tình yêu dành cho Đài Loan đã kéo dài hơn nửa đời người 🇹🇼
       cta: Bắt đầu học
       secondary: Xem bên trong có gì
-      note: Miễn phí. Không quảng cáo. Không ràng buộc.
-      signup: >-
-        Không bắt buộc đăng ký: tài khoản chỉ dùng để lưu tiến độ của bạn. Gần như mọi thứ khác đều mở sẵn,
-        không cần tài khoản.
+      note:
+        - "Miễn phí. Không quảng cáo. Không ràng buộc."
+        - "Không rác AI, không nội dung do AI tạo ra."
       specimen:
         meaning: quả dứa
         caption: Một từ, sáu kỹ năng. Mỗi kỹ năng có lịch ôn riêng.
@@ -4493,16 +4508,13 @@ vi:
         game: >-
           Không phải trò chơi: không điểm kinh nghiệm, không huy hiệu, không bảng xếp hạng, cũng không có con
           linh vật nào giận dỗi nhắc bạn mỗi khi bạn nghỉ một ngày
-        china: >-
-          Không phải một khóa học của Trung Quốc được thay sang chữ phồn thể — từ vựng, cách đọc và một nửa thực
-          tế đời sống cũng khác nhau
-        words: >-
-          Không né những từ như 自由 (tự do), 民主 (dân chủ) hay 人權 (nhân quyền): đó là một phần của đời sống Đài Loan, và không danh sách
-          nào thiếu chúng
+        ai: "Không phải chatbot hay trợ lý AI: không có gì tự “bịa” ra câu trả lời, bản dịch hay lời giải thích cho bạn. Bạn chỉ học từ tài liệu có sẵn, đã được thu thập và kiểm tra từ trước"
+        china: "Không phải khóa học của Trung Quốc chỉ đổi chữ giản thể sang phồn thể: ở Đài Loan từ vựng, cách đọc và cả nửa đời sống thường ngày đều khác"
+        words: "Trong một khóa học của Trung Quốc, bạn khó mà gặp 自由 (tự do), 民主 (dân chủ) hay 人權 (nhân quyền). Ở đây những từ như vậy có rất nhiều, và không từ nào bị lặng lẽ gạch khỏi danh sách"
         course: >-
           Không phải chương trình bắt bạn ngồi học từ bài đầu đến bài cuối: lúc này cần gì thì học nấy, phần
           còn lại cứ bỏ qua, khi nào cần thì quay lại
-        teacher: "Không thay được giáo viên thật: phát âm thì tốt nhất nên có thầy cô uốn nắn từ đầu. Ở đây có chấm thanh điệu và phát âm, có luyện nghe và các đề thi thử TOCFL chính thức kèm bản ghi âm, nhưng không có luyện hội thoại, cũng không có người cùng luyện nói, và ứng dụng không nhận phần việc đó"
+        teacher: "Không thay được giáo viên thật: phát âm thì tốt nhất nên có thầy cô uốn nắn từ đầu. Ở đây có chấm thanh điệu và phát âm, có luyện nghe và các đề thi thử TOCFL chính thức kèm bản ghi âm, nhưng không có luyện hội thoại, cũng không có người cùng luyện nói, và ứng dụng cũng không định làm thay phần đó"
         tracking: >-
           Không theo dõi bạn: không dùng dịch vụ phân tích của bên thứ ba, không có công cụ theo dõi nào. Toàn
           bộ tiến độ có thể xuất ra một tệp bất cứ lúc nào, và tệp đó do bạn giữ
@@ -4527,10 +4539,7 @@ vi:
         Loan, và chúng cũng chẳng liên kết gì với nhau.
       items:
         duolingo:
-          theirs: >-
-            Không dạy theo chuẩn Đài Loan: không có chú âm, cấp độ không theo TOCFL. Câu đặt ra chỉ để làm bài
-            tập, chẳng dính gì tới đời thật. Giọng đọc là giọng tổng hợp, ngữ pháp không ai giải thích trong
-            lúc học, thanh điệu không được chấm.
+          theirs: "Dạy tiếng Phổ thông: chữ giản thể, không có chú âm, cấp độ không theo TOCFL. Câu đặt ra chỉ để làm bài tập, chẳng dính gì tới đời thật. Giọng đọc là giọng tổng hợp, ngữ pháp không ai giải thích trong lúc học, thanh điệu không được chấm."
           ours: >-
             Ở đây mọi thứ đều là của Đài Loan ngay từ chữ đầu tiên: câu thật, giọng người thật, ngữ pháp kèm
             sắc thái ngay trong bài học, và thanh điệu được chấm bằng chính giọng của bạn.
@@ -4543,9 +4552,7 @@ vi:
             không phải tự nhập, cũng không phải soát lại đồ của người khác. Từ nào học trước, từ nào học sau đã
             được xếp theo cấp độ và tần suất.
         pleco:
-          theirs: >-
-            Từ điển tiếng Quan thoại nói chung, phần của Đài Loan nằm trong ghi chú. Không gợi ý học gì tiếp, không
-            chấm thanh điệu qua giọng nói, tiện ích bổ sung có giá từ 29,99 USD.
+          theirs: "Từ điển tiếng Quan thoại nói chung, lấy tiếng Phổ thông làm trung tâm, còn cách dùng của Đài Loan nằm trong ghi chú. Không gợi ý học gì tiếp, không chấm thanh điệu qua giọng nói, các gói mở rộng có giá từ 29,99 USD."
           ours: >-
             Ở đây Đài Loan luôn được đặt lên đầu: câu, từ, cách phát âm, văn bản và cách viết đều là của Đài
             Loan thật. Chính mục từ điển bạn vừa tra cũng đi thẳng vào bài luyện và lịch ôn.
@@ -4572,7 +4579,7 @@ vi:
         zhuyin: Chú âm
         tocfl: Cấp độ TOCFL và TBCL
         order: Chọn giúp bạn nên học gì tiếp
-        facets: Số kỹ năng được theo dõi ở mỗi mục
+        facets: "Số kỹ năng được theo dõi ở mỗi từ"
         tone: Chấm thanh điệu qua giọng nói của bạn
         handwriting: Chấm chữ viết tay từng nét
         placement: Kiểm tra trình độ
@@ -4580,7 +4587,7 @@ vi:
         price: Giá
       notes:
         all_of_it: toàn bộ
-        simplified: biến thể khác
+        simplified: "giản thể"
         deck: tùy bộ thẻ
         chinese_wide: tiếng Quan thoại nói chung
         only: chỉ phồn thể

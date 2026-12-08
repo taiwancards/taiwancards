@@ -77,12 +77,4 @@ RSpec.describe Huayu::RegionalNotes do
       end
     end
   end
-
-  it "never brings China into a Vietnamese note" do
-    described_class.data.fetch("vi").each_value do |notes|
-      notes.each do |key, text|
-        expect(text).not_to(match(/Trung Quốc|Bắc Kinh|đại lục|phổ thông thoại|HSK/i), key)
-      end
-    end
-  end
 end

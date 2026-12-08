@@ -1896,10 +1896,11 @@ en:
     interface_language: Interface language
     login_title: Sign in
     login_subtitle: Sign in to continue studying.
-    login_pitch: >-
-      Free, no ads. The dictionary, the language guides and the Taiwan sections are open without an
-      account. Signing in simply unlocks the rest: the drills, the cards and everything that
-      tracks your personal progress.
+    login_open_title: "Without an account"
+    login_open: "The dictionary, the language guides, the texts and the Taiwan sections are open to everyone."
+    login_account_title: "With an account"
+    login_account: "The app remembers you: it saves what you've done and your progress, keeps your decks and fits your reviews to you."
+    login_privacy: "Free, no ads. We store only what that takes, and your data is never sold or shared for ads or analytics."
     login: Sign in
     logout: Sign out
     email: Email
@@ -3977,6 +3978,37 @@ en:
       casual: casual
       vulgar: strong language
   variants:
+    meanings:
+      taxi: "taxi"
+      bus: "bus"
+      scooter: "scooter"
+      bicycle: "bicycle"
+      pineapple: "pineapple"
+      potato: "potato"
+      peanut: "peanut"
+      tomato: "tomato"
+      instant_noodles: "instant noodles"
+      air_conditioning: "air conditioning"
+      software: "software"
+      hardware: "hardware"
+      information: "information"
+      internet: "internet"
+      blog: "blog"
+      wet_market: "wet market"
+      usb_drive: "USB drive"
+      program: "program"
+      mouse: "mouse"
+      printer: "printer"
+      laser: "laser"
+      digital: "digital"
+      quality: "quality"
+      refrigerator: "refrigerator"
+      ballpoint_pen: "ballpoint pen"
+      text_message: "text message"
+      plastic_bag: "plastic bag"
+      good_morning: "good morning"
+      video: "video"
+      toilet_paper: "toilet paper"
     title: Taiwan vs elsewhere
     word: Word
     reading: Reading
@@ -4607,10 +4639,9 @@ en:
           - and a love for Taiwan that has lasted more than half a lifetime 🇹🇼
       cta: Start learning
       secondary: See what's inside
-      note: Free. No ads. No fine print.
-      signup: >-
-        Signing up is optional. An account is only there to save your progress, and almost everything
-        else is open without one.
+      note:
+        - "Free. No ads. No fine print."
+        - "No AI slop, no generated content."
       specimen:
         meaning: pineapple
         caption: One word. Six separate skills, each with its own review date.
@@ -4626,12 +4657,11 @@ en:
         game: >-
           Not a game — no XP, no badges, no leaderboards and no cartoon animal guilt-tripping
           you for skipping a day
+        ai: "Not an AI chatbot or assistant — nothing makes up answers, translations or explanations for you on the fly. You learn only from ready-made material that was collected and checked in advance"
         china: >-
           Not a course from China with traditional characters swapped in — the vocabulary, the readings and
           half of everyday life are different too
-        words: >-
-          In a course from China, you're unlikely to run into 自由 (freedom), 民主 (democracy) or 人權 (human rights). Here there are plenty of
-          words like these, and no list they've been dropped from
+        words: "In a course from China, you're unlikely to run into 自由 (freedom), 民主 (democracy) or 人權 (human rights). Here you'll find plenty of words like these, and none of them has been quietly cut from a list"
         course: >-
           Not a syllabus you have to sit through from the first lesson to the last — start where you are,
           take what you need now, skip the rest and come back for it later
@@ -4689,10 +4719,7 @@ en:
           theirs: >-
             Writing only: a separate app with its own word list. Tones are drawn, not spoken. From $99.99 a
             year.
-          ours: >-
-            Here the stroke order is truly Taiwanese: it follows the latest edition from Taiwan's Ministry of
-            Education. And a character never stands alone. It comes with its etymology, components and words.
-            You write what you're already learning this week, and it all counts toward the same progress.
+          ours: "Here the stroke order is truly Taiwanese: it follows the latest standard from Taiwan's Ministry of Education. And a character never stands alone. It comes with its etymology, components and words. You write what you're already learning this week, and it all counts toward the same progress."
     compare:
       honest: >-
         None of this makes the others bad. Anki's ecosystem is unmatched, Pleco's dictionaries go deeper

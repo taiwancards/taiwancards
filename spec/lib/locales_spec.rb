@@ -51,8 +51,10 @@ RSpec.describe Locales do
       expect(described_class::ALL.select { |code| described_class.serves?("/kanji", code) }).to(eq(%w[ja]))
     end
 
-    it "still keeps the China comparison from Vietnamese readers only" do
-      expect(described_class::ALL.reject { |code| described_class.serves?("/variants", code) }).to(eq(%w[vi]))
+    it "serves the comparison with China to every edition" do
+      expect(described_class::ALL.select { |code| described_class.serves?("/variants", code) }).to(
+        eq(described_class::ALL)
+      )
     end
   end
 
@@ -103,14 +105,12 @@ RSpec.describe Locales do
       expect(described_class::OPEN_GRAPH.fetch("id")).to(eq("id_ID"))
       expect(described_class.prefix("/id/grammar")).to(eq("id"))
       expect(described_class.strip("/id/grammar")).to(eq("/grammar"))
-      expect(described_class.compares_china?("id")).to(be(true))
     end
   end
 
-  it "knows German, links it to its Open Graph locale and lets it compare with China" do
+  it "knows German, links it to its Open Graph locale and serves it the comparison with China" do
     expect(described_class.known?("de")).to(be(true))
     expect(described_class::OPEN_GRAPH.fetch("de")).to(eq("de_DE"))
-    expect(described_class.compares_china?("de")).to(be(true))
     expect(described_class.serves?("/variants", "de")).to(be(true))
   end
 
@@ -148,8 +148,7 @@ RSpec.describe Locales do
       expect(described_class.sentence(row, "vi")).to(eq("Tôi uống trà."))
     end
 
-    it "compares with China and is the one edition whose own prose is written in Han characters" do
-      expect(described_class.compares_china?("ja")).to(be(true))
+    it "is the one edition whose own prose is written in Han characters" do
       expect(described_class::ALL.select { |code| described_class.writes_han?(code) }).to(eq(%w[ja]))
     end
   end
