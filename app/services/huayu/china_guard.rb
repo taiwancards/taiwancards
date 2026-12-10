@@ -26,6 +26,10 @@ module Huayu
 
     def marker?(text) = !offender(text).nil?
 
+    def erhua?(text) = !erhua_offender(text.to_s).nil?
+
+    attr_reader :markers
+
     private
 
     def erhua_offender(value)

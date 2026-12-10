@@ -174,7 +174,6 @@ Rails.application.routes.draw do
     get("characters/:text", to: "characters#show", as: :character, constraints: {text: /[^\/]+/})
     get("dict", to: "dict#index", as: :dict)
     get("dict/:text", to: "dict#show", as: :dict_entry, constraints: {text: /[^\/]+/})
-    post("dict/:text/activate", to: "dict#activate", as: :dict_activate, constraints: {text: /[^\/]+/})
     get("markup", to: "markup#show", as: :markup)
     get("markup/:id", to: "markup#show", as: :markup_sentence)
     patch("markup/:id", to: "markup#update")
@@ -302,6 +301,8 @@ Rails.application.routes.draw do
       constraints: {lexeme_id: /\d+/}
     )
     post("quick_add", to: "quick_adds#create", as: :quick_add)
+    delete("quick_add", to: "quick_adds#destroy")
+    get("quick_add/:lexeme_id", to: "quick_adds#show", as: :quick_add_sheet, constraints: {lexeme_id: /\d+/})
 
     post("groups/reorder", to: "collection_groups#reorder", as: :reorder_groups)
     post("groups", to: "collection_groups#create", as: :groups)

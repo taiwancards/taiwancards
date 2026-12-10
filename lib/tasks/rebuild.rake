@@ -164,7 +164,7 @@ namespace(:huayu) do
     Huayu::ChinaMarkerImporter.new.call
   end
 
-  desc("Remove dictionary entries that are China usage, erhua included. DRY_RUN=1 to only list them")
+  desc("Remove dictionary entries that are China usage: erhua, China markers, off_taiwan rejects. DRY_RUN=1 to only list them")
   task(purge_china_vocabulary: :environment) do
     pp(Huayu::ChinaVocabularyPurge.new.call(dry_run: ENV["DRY_RUN"].present?))
   end

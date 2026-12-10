@@ -1,0 +1,25 @@
+- held, rest = sheet_desks(lexeme)
+- rows = held.map { |desk| [desk, true] } + rest.map { |desk| [desk, false] }
+.flex.flex-col class="max-h-[85dvh] pb-[env(safe-area-inset-bottom)]" data-desk-sheet-for=lexeme.id data-controller="filter"
+  .flex.items-center.gap-3.border-b.border-border.py-2 class="pl-4 pr-2"
+    .min-w-0.flex-1
+      h2#desk-sheet-title.text-base.font-semibold = t("desks.sheet_title")
+      p.truncate.text-sm.text-muted-foreground lang="zh-TW" = lexeme.text
+    button type="button" data-action="desk-sheet#close" title=t("desks.sheet_close") aria-label=t("desks.sheet_close") class="inline-flex size-11 shrink-0 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-muted hover:text-foreground md:size-9"
+      = icon(:close, css: "size-5", stroke: 2)
+  - if rows.size >= DesksHelper::SHEET_FILTER_FROM
+    .px-3.pt-3
+      input.w-full.rounded-lg.border.border-border.bg-background.px-3.text-sm[
+        class="min-h-11 md:min-h-9" type="search" autocomplete="off" placeholder=t("desks.sheet_filter")
+        aria-label=t("desks.sheet_filter") data-filter-target="query" data-action="input->filter#run" ]
+  ul.min-h-0.flex-1.overflow-y-auto.overscroll-contain.p-2 data-desk-sheet-list=lexeme.id
+    - rows.each do |desk, inside|
+      = render("quick_adds/row", lexeme:, desk:, inside:)
+  p.hidden.px-4.pb-3.text-sm.text-muted-foreground data-filter-target="empty" = t("desks.sheet_nothing")
+  = form_with url: quick_add_path, method: :post, class: "flex items-center gap-2 border-t border-border p-3", data: {action: "turbo:submit-end->desk-sheet#clear"} do
+    = hidden_field_tag :lexeme_id, lexeme.id, id: nil
+    = text_field_tag :new_desk, nil, id: nil, maxlength: 200, autocomplete: "off",
+      placeholder: t("desks.new_desk_placeholder"), aria: {label: t("desks.new_desk_placeholder")},
+      class: "min-h-11 min-w-0 flex-1 rounded-lg border border-border bg-background px-3 text-sm md:min-h-9"
+    = button_tag t("desks.new_desk_create"), type: "submit",
+      class: "inline-flex min-h-11 shrink-0 items-center rounded-lg bg-primary px-3 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90 md:min-h-9"

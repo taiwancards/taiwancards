@@ -1402,11 +1402,23 @@ ja:
       all: すべて
       spoken: 音と意味
       meaning: 意味だけ
-    quick_add: デッキに追加
     quick_added: "%{name}に追加しました"
+    quick_removed: "%{name}から外しました"
     quick_add_failed: この単語を追加できませんでした。
     pick_desk: デッキを選ぶ
-    new_desk_option: 新しいデッキ…
+    add_to: "%{name}に追加"
+    remove_from: "%{name}から外す"
+    to_new_desk: "新しいデッキへ"
+    also_in:
+      other: "ほかのデッキ%{count}個にも入っています"
+    already_in:
+      other: "デッキ%{count}個に入っています"
+    sheet_title: "デッキ"
+    sheet_close: "閉じる"
+    sheet_filter: "デッキを検索"
+    sheet_nothing: "該当するデッキはありません。"
+    new_desk_placeholder: "新しいデッキ"
+    new_desk_create: "作成"
     tabs:
       text: テキストかリスト
       import: Pleco・Anki・Quizlet
@@ -2176,8 +2188,6 @@ ja:
     back: 単語
     characters: 漢字
     sentences: 例文・フレーズ
-    add_study: 学習に追加
-    added: 学習リストに追加しました。
     not_studied: まだ学習していません。
     not_in_dictionary: この単語はまだ辞書に収録されていません。
     progress:

@@ -3,6 +3,7 @@
 module Huayu
   class SenseImporter
     SOURCE_SLUG = "moe_concised"
+    KINDS = %i[word character].freeze
 
     def initialize(path: nil, io: $stdout)
       @path = path || Rails.root.join("dict_and_corpora/corpora/concised.json")
@@ -11,12 +12,10 @@ module Huayu
 
     def call
       source = ContentSource.find_by!(slug: SOURCE_SLUG)
-      entries = JSON.parse(File.read(@path))
-      by_text = entries.group_by { |entry| entry["word"] }
+      by_text = entries_by_text
+      stats = empty_stats
 
-      stats = {lexemes: 0, senses: 0, sentences: 0, collocations: 0, readings: 0}
-
-      Lexeme.where(kind: %i[word character]).find_each do |lexeme|
+      Lexeme.where(kind: KINDS).find_each do |lexeme|
         found = by_text[lexeme.text]
         next if found.nil?
 
@@ -27,7 +26,38 @@ module Huayu
       stats
     end
 
+    def drift? = missing.any?
+
+    def fill_missing
+      source = ContentSource.find_by!(slug: SOURCE_SLUG)
+      stats = empty_stats
+      missing.each { |lexeme, found| import_entry(lexeme, ordered_for(lexeme, found), source, stats) }
+      @missing = nil
+
+      report(stats)
+      stats
+    end
+
     private
+
+    def missing
+      @missing ||= @path.exist? ? senseless(entries_by_text) : []
+    end
+
+    def senseless(by_text)
+      ids = Lexeme
+        .where(kind: KINDS)
+        .where
+        .not(id: LexemeSense.select(:lexeme_id))
+        .pluck(:id, :text)
+        .filter_map { |id, text| id if by_text.key?(text) }
+
+      Lexeme.where(id: ids).order(:id).map { |lexeme| [lexeme, by_text[lexeme.text]] }
+    end
+
+    def entries_by_text = JSON.parse(File.read(@path)).group_by { |entry| entry["word"] }
+
+    def empty_stats = {lexemes: 0, senses: 0, sentences: 0, collocations: 0, readings: 0}
 
     def ordered_for(lexeme, entries)
       return entries if entries.size < 2

@@ -92,4 +92,33 @@ RSpec.describe Huayu::SenseImporter do
 
     expect(lexeme.senses.ordered.map(&:reading)).to(eq([nil]))
   end
+
+  describe "#fill_missing" do
+    let(:importer) { described_class.new(path:, io: StringIO.new) }
+
+    it "gives a word added after the last full import its dictionary senses" do
+      cat = create(:lexeme, :word, text: "貓", readings: {"pinyin" => "māo", "zhuyin" => "ㄇㄠ"})
+
+      expect(importer.drift?).to(be(true))
+      importer.fill_missing
+
+      expect(cat.senses.pluck(:gloss_zh)).to(eq(["動物名。"]))
+      expect(described_class.new(path:, io: StringIO.new).drift?).to(be(false))
+    end
+
+    it "leaves senses that are already in place untouched" do
+      cat = create(:lexeme, :word, text: "貓", readings: {"pinyin" => "māo", "zhuyin" => "ㄇㄠ"})
+      kept = cat.senses.create!(position: 0, gloss_zh: "家貓。", content_source: source)
+
+      importer.fill_missing
+
+      expect(cat.senses.reload.pluck(:id)).to(eq([kept.id]))
+    end
+
+    it "reports no drift where the dictionary file is absent" do
+      create(:lexeme, :word, text: "貓")
+
+      expect(described_class.new(path: dir.join("absent.json"), io: StringIO.new).drift?).to(be(false))
+    end
+  end
 end

@@ -116,7 +116,7 @@ RSpec.describe "Guest access", :no_auth do
 
     expect(response).to(have_http_status(:ok))
     expect(response.body).not_to(include("quick_add"))
-    expect(response.body).not_to(include(I18n.t("words.add_study")))
+    expect(response.body).not_to(include("desk-sheet"))
     expect(response.body).not_to(include(new_desk_path))
   end
 

@@ -1502,11 +1502,29 @@ ru:
       all: Всё
       spoken: Звучание и значение
       meaning: Только значение
-    quick_add: Добавить в колоду
     quick_added: Добавлено в «%{name}»
+    quick_removed: "Убрано из «%{name}»"
     quick_add_failed: Не удалось добавить слово.
     pick_desk: Выбрать колоду
-    new_desk_option: Новая колода…
+    add_to: "Добавить в «%{name}»"
+    remove_from: "Убрать из «%{name}»"
+    to_new_desk: "В новую колоду"
+    also_in:
+      one: "Ещё в %{count} колоде"
+      few: "Ещё в %{count} колодах"
+      many: "Ещё в %{count} колодах"
+      other: "Ещё в %{count} колодах"
+    already_in:
+      one: "Уже в %{count} колоде"
+      few: "Уже в %{count} колодах"
+      many: "Уже в %{count} колодах"
+      other: "Уже в %{count} колодах"
+    sheet_title: "Колоды"
+    sheet_close: "Закрыть"
+    sheet_filter: "Найти колоду"
+    sheet_nothing: "Таких колод нет."
+    new_desk_placeholder: "Новая колода"
+    new_desk_create: "Создать"
     tabs:
       text: Текст или список
       import: Pleco, Anki, Quizlet
@@ -2308,8 +2326,6 @@ ru:
     back: Слова
     characters: Иероглифы
     sentences: Предложения и фразы
-    add_study: В учёбу
-    added: Добавлено в набор для изучения.
     not_studied: Ещё не изучалось.
     not_in_dictionary: Этого слова пока нет в словаре.
     progress:

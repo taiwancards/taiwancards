@@ -27,11 +27,67 @@ RSpec.describe Huayu::ChinaVocabularyPurge do
     expect(Lexeme.exists?(model.id)).to(be(true))
   end
 
-  it "leaves untagged entries for review instead of deleting them" do
+  it "removes erhua entries that carry no curriculum level" do
     stray = word("打盹兒")
+    described_class.new(io: StringIO.new).call
+    expect(Lexeme.exists?(stray.id)).to(be(false))
+  end
+
+  it "removes an untagged entry that is itself a China marker" do
+    marker = word("信息")
+    described_class.new(io: StringIO.new).call
+    expect(Lexeme.exists?(marker.id)).to(be(false))
+  end
+
+  it "leaves an untagged compound that only contains a China marker for review" do
+    compound = word("複印文件服務")
     result = described_class.new(io: StringIO.new).call
-    expect(result[:review]).to(be >= 1)
-    expect(Lexeme.exists?(stray.id)).to(be(true))
+    expect(result[:review]).to(eq(1))
+    expect(Lexeme.exists?(compound.id)).to(be(true))
+  end
+
+  it "keeps the curated Taiwan everyday entries" do
+    curated = Lexeme.create!(kind: :word, text: "信息", sources: [Huayu::TaiwanEverydayImporter::SOURCE])
+    described_class.new(io: StringIO.new).call
+    expect(Lexeme.exists?(curated.id)).to(be(true))
+  end
+
+  context("with the reject stores") do
+    let(:scratch) { Pathname(Dir.mktmpdir) }
+
+    before do
+      allow(Huayu::WordRejectStore).to(receive(:path).and_return(scratch.join("word_rejects.jsonl")))
+      allow(Huayu::CollocationRejectStore).to(receive(:path).and_return(scratch.join("collocation_rejects.jsonl")))
+    end
+
+    after { scratch.rmtree }
+
+    def listed(text, reason)
+      Huayu::WordRejectStore.append([Huayu::WordRejectStore::Entry.new(text:, reason:)])
+    end
+
+    it "removes off-Taiwan rejects again after an importer brought them back, studied or not" do
+      listed("國台辦", "off_taiwan")
+      returned = word("國台辦")
+      LexemeMemory.create!(lexeme: returned, user: nil, facet: :recognition, activated_at: Time.current)
+      described_class.new(io: StringIO.new).call
+      expect(Lexeme.exists?(returned.id)).to(be(false))
+    end
+
+    it "leaves rejects with other reasons to their own purge" do
+      listed("改名詞", "renamed")
+      renamed = word("改名詞")
+      described_class.new(io: StringIO.new).call
+      expect(Lexeme.exists?(renamed.id)).to(be(true))
+    end
+  end
+
+  it "reports drift only while China vocabulary is present" do
+    word("相片兒", level: "A1")
+    purge = described_class.new(io: StringIO.new)
+    expect(purge.drift?).to(be(true))
+    purge.call
+    expect(described_class.new(io: StringIO.new).drift?).to(be(false))
   end
 
   it "removes a studied entry together with its memories and reviews" do

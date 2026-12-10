@@ -177,14 +177,6 @@ RSpec.describe "Dictionary" do
     expect(response.body).to(include("超商"))
   end
 
-  it "activates an entry into the study set" do
-    expect do
-      post("/dict/#{CGI.escape("學校")}/activate")
-    end
-      .to(change(LexemeMemory.active, :count).by_at_least(1))
-    expect(response).to(redirect_to("/en/dict/#{CGI.escape("學校")}"))
-  end
-
   it "redirects the old word and collocation urls" do
     get("/words/#{CGI.escape("學校")}")
     expect(response).to(redirect_to("/en/dict/#{CGI.escape("學校")}"))

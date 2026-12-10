@@ -23,4 +23,4 @@
   .flex.shrink-0.items-center
     = render("shared/speak", audio:, size: :sm)
     - if current_user
-      = render("shared/quick_add", lexeme:, compact: true)
+      = render("shared/quick_add", lexeme:, variant: "toggle")

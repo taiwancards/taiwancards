@@ -1,0 +1,9 @@
+li data-filter-target="item" data-filter-text=desk.name.downcase data-desk-sheet-row="#{lexeme.id}-#{desk.id}"
+  = button_to quick_add_path, method: (inside ? :delete : :post), params: {lexeme_id: lexeme.id, collection_id: desk.id},
+    form: {class: "block"}, aria: {pressed: inside},
+    class: "flex min-h-11 w-full items-center gap-3 rounded-lg px-2 py-2 text-left text-sm transition-colors hover:bg-muted" do
+    span.inline-flex.size-5.shrink-0.items-center.justify-center.rounded-md.border class=(inside ? "border-primary bg-primary text-primary-foreground" : "border-border")
+      - if inside
+        = icon(:check, css: "size-3.5", stroke: 3)
+    span.min-w-0.flex-1.line-clamp-2.break-words = desk.name
+    span.shrink-0.text-xs.tabular-nums.text-muted-foreground = desk.items_count

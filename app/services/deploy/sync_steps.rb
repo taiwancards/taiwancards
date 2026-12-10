@@ -418,11 +418,32 @@ module Deploy
 
         :ran
       },
+      "china_markers" => -> {
+        importer = Huayu::ChinaMarkerImporter.new
+        next :skipped unless importer.drift?
+
+        importer.call
+        :ran
+      },
+      "taiwan_only" => -> {
+        purge = Huayu::ChinaVocabularyPurge.new
+        next :skipped unless purge.drift?
+
+        purge.call
+        :ran
+      },
       "kind_merge" => -> {
         merge = Lexemes::KindMerge.new
         next :skipped unless merge.drift?
 
         merge.call
+        :ran
+      },
+      "component_links" => -> {
+        linker = Huayu::ComponentLinker.new
+        next :skipped unless linker.drift?
+
+        linker.call
         :ran
       },
       "reading_links" => -> {
@@ -444,6 +465,16 @@ module Deploy
         next :skipped unless overrides.drift?
 
         overrides.call
+        :ran
+      },
+      "moe_senses" => -> {
+        importer = Huayu::SenseImporter.new
+        next :skipped unless importer.drift?
+
+        importer.fill_missing
+        Huayu::SenseMeaningFiller.new.call
+        GLOSS_LOCALES.each { |locale| Huayu::LocaleGlossEnricher.new(locale:).call }
+        Huayu::ExampleLinker.new.call
         :ran
       },
       "sense_order" => -> {

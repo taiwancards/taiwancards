@@ -1400,11 +1400,25 @@ id:
       all: Semuanya
       spoken: Bunyi dan arti
       meaning: Arti saja
-    quick_add: Tambah ke dek
     quick_added: Ditambahkan ke %{name}
+    quick_removed: "Dihapus dari %{name}"
     quick_add_failed: Kata itu tidak bisa ditambahkan.
     pick_desk: Pilih dek
-    new_desk_option: Dek baru…
+    add_to: "Tambah ke %{name}"
+    remove_from: "Hapus dari %{name}"
+    to_new_desk: "Dek baru"
+    also_in:
+      one: "Juga ada di %{count} dek lain"
+      other: "Juga ada di %{count} dek lain"
+    already_in:
+      one: "Sudah ada di %{count} dek"
+      other: "Sudah ada di %{count} dek"
+    sheet_title: "Dek"
+    sheet_close: "Tutup"
+    sheet_filter: "Cari dek"
+    sheet_nothing: "Tidak ada dek yang cocok."
+    new_desk_placeholder: "Dek baru"
+    new_desk_create: "Buat"
     tabs:
       text: Teks atau daftar
       import: Pleco, Anki, Quizlet
@@ -2174,8 +2188,6 @@ id:
     back: Kata
     characters: Hanzi
     sentences: Kalimat dan frasa
-    add_study: Tambah ke daftar belajar
-    added: Sudah ditambahkan ke daftar belajarmu.
     not_studied: Belum dipelajari.
     not_in_dictionary: Kata ini belum ada di kamus.
     progress:

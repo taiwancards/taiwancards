@@ -6,6 +6,29 @@ module Huayu
       @io = io
     end
 
+    MISSING_CHARACTER_LINK = <<~SQL
+      SELECT 1 FROM lexemes words
+      CROSS JOIN LATERAL regexp_split_to_table(words.text, '') WITH ORDINALITY AS chars(char, position)
+      JOIN lexemes characters ON characters.kind = :character AND characters.text = chars.char
+      WHERE words.kind IN (:parents)
+        AND NOT EXISTS (
+          SELECT 1 FROM lexeme_links links
+          WHERE links.parent_id = words.id AND links.child_id = characters.id AND links.position = chars.position - 1
+        )
+      LIMIT 1
+    SQL
+      .squish
+
+    def drift?
+      sql = ActiveRecord::Base.sanitize_sql_array(
+        [
+          MISSING_CHARACTER_LINK,
+          {character: Lexeme.kinds[:character], parents: Lexeme.kinds.values_at(:word, :collocation)}
+        ]
+      )
+      ActiveRecord::Base.connection.select_value(sql).present?
+    end
+
     def call
       characters = Lexeme.where(kind: :character).pluck(:text, :id).to_h
       words = Lexeme.where(kind: %i[word collocation]).pluck(:text, :id).to_h

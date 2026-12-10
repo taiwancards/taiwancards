@@ -1420,11 +1420,23 @@ vi:
       all: Tất cả
       spoken: Âm và nghĩa
       meaning: Chỉ nghĩa
-    quick_add: Thêm vào bộ thẻ
     quick_added: Đã thêm vào %{name}
+    quick_removed: "Đã bỏ khỏi %{name}"
     quick_add_failed: Không thêm được từ này.
     pick_desk: Chọn bộ thẻ
-    new_desk_option: Bộ thẻ mới…
+    add_to: "Thêm vào %{name}"
+    remove_from: "Bỏ khỏi %{name}"
+    to_new_desk: "Bộ thẻ mới"
+    also_in:
+      other: "Còn có trong %{count} bộ thẻ khác"
+    already_in:
+      other: "Đã có trong %{count} bộ thẻ"
+    sheet_title: "Bộ thẻ"
+    sheet_close: "Đóng"
+    sheet_filter: "Tìm bộ thẻ"
+    sheet_nothing: "Không có bộ thẻ nào khớp."
+    new_desk_placeholder: "Bộ thẻ mới"
+    new_desk_create: "Tạo"
     tabs:
       text: Văn bản hoặc danh sách
       import: Pleco, Anki, Quizlet
@@ -2186,8 +2198,6 @@ vi:
     back: Từ
     characters: Chữ Hán
     sentences: Câu và cụm từ
-    add_study: Thêm vào danh sách học
-    added: Đã thêm vào danh sách học của bạn.
     not_studied: Chưa học.
     not_in_dictionary: Từ này chưa có trong từ điển.
     progress:

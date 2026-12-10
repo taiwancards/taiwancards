@@ -1457,11 +1457,25 @@ en:
       all: Everything
       spoken: Sound and meaning
       meaning: Meaning only
-    quick_add: Add to a deck
     quick_added: Added to %{name}
+    quick_removed: "Removed from %{name}"
     quick_add_failed: Couldn't add that word.
     pick_desk: Pick a deck
-    new_desk_option: New deck…
+    add_to: "Add to %{name}"
+    remove_from: "Remove from %{name}"
+    to_new_desk: "New deck"
+    also_in:
+      one: "Also in %{count} other deck"
+      other: "Also in %{count} other decks"
+    already_in:
+      one: "Already in %{count} deck"
+      other: "Already in %{count} decks"
+    sheet_title: "Decks"
+    sheet_close: "Close"
+    sheet_filter: "Find a deck"
+    sheet_nothing: "No decks match."
+    new_desk_placeholder: "New deck"
+    new_desk_create: "Create"
     tabs:
       text: Text or a list
       import: Pleco, Anki, Quizlet
@@ -2239,8 +2253,6 @@ en:
     back: Words
     characters: Characters
     sentences: Sentences & phrases
-    add_study: Add to study
-    added: Added to your study set.
     not_studied: Not studied yet.
     not_in_dictionary: This word isn't in the dictionary yet.
     progress:

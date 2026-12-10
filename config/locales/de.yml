@@ -1403,11 +1403,25 @@ de:
       all: Alles
       spoken: Klang und Bedeutung
       meaning: Nur Bedeutung
-    quick_add: Zu einem Stapel hinzufügen
     quick_added: Zu %{name} hinzugefügt
+    quick_removed: "Aus %{name} entfernt"
     quick_add_failed: Das Wort ließ sich nicht hinzufügen.
     pick_desk: Stapel wählen
-    new_desk_option: Neuer Stapel …
+    add_to: "Zu %{name} hinzufügen"
+    remove_from: "Aus %{name} entfernen"
+    to_new_desk: "Neuer Stapel"
+    also_in:
+      one: "Auch in %{count} weiteren Stapel"
+      other: "Auch in %{count} weiteren Stapeln"
+    already_in:
+      one: "Schon in %{count} Stapel"
+      other: "Schon in %{count} Stapeln"
+    sheet_title: "Stapel"
+    sheet_close: "Schließen"
+    sheet_filter: "Stapel suchen"
+    sheet_nothing: "Kein passender Stapel."
+    new_desk_placeholder: "Neuer Stapel"
+    new_desk_create: "Anlegen"
     tabs:
       text: Text oder Liste
       import: Pleco, Anki, Quizlet
@@ -2177,8 +2191,6 @@ de:
     back: Wörter
     characters: Schriftzeichen
     sentences: Sätze und Wendungen
-    add_study: Zum Lernen hinzufügen
-    added: Zu deinen Lernkarten hinzugefügt.
     not_studied: Noch nicht gelernt.
     not_in_dictionary: Dieses Wort steht noch nicht im Wörterbuch.
     progress:

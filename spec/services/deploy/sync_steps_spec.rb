@@ -103,6 +103,22 @@ RSpec.describe Deploy::SyncSteps do
     expect(names.index("reading_overrides")).to(eq(names.index("reading_order") + 1))
   end
 
+  it "loads the current China markers and removes China vocabulary on every sync, after every importer" do
+    names = described_class::ALWAYS.keys
+    expect(names.index("taiwan_only")).to(eq(names.index("china_markers") + 1))
+    expect(described_class::ACCOUNT).not_to(include("taiwan_only"))
+  end
+
+  it "gives new words their dictionary senses before the senses are ordered" do
+    names = described_class::ALWAYS.keys
+    expect(names.index("sense_order")).to(eq(names.index("moe_senses") + 1))
+  end
+
+  it "links new words to their characters before their readings are marked" do
+    names = described_class::ALWAYS.keys
+    expect(names.index("reading_links")).to(eq(names.index("component_links") + 1))
+  end
+
   it "keeps a step that only warms apart from one that rewrites content" do
     expect(described_class::ALWAYS.keys - described_class::WARMING).not_to(be_empty)
     expect(described_class::ALWAYS.keys).to(include(*described_class::ACCOUNT))

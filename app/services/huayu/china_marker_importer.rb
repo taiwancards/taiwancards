@@ -8,6 +8,8 @@ module Huayu
       @io = io
     end
 
+    def drift? = ChinaMarker.active.pluck(:word, :band).to_set != expected
+
     def call
       seen = TABLES.flat_map { |band, table| import(band, table) }
       ChinaMarker.where.not(word: seen).update_all(active: false)
@@ -17,6 +19,10 @@ module Huayu
     end
 
     private
+
+    def expected
+      TABLES.flat_map { |band, table| TWFilter::Tables.columns(table).map { |word, *| [word, band.to_s] } }.to_set
+    end
 
     def import(band, table)
       TWFilter::Tables.columns(table).map do |word, taiwan_form, china_hits, taiwan_hits|

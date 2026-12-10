@@ -71,12 +71,6 @@ class DictController < ApplicationController
     )
   end
 
-  def activate
-    lexeme = find_entry(params[:text]) || raise(ActiveRecord::RecordNotFound)
-    Lexemes::Activator.new(user: current_user).call(lexeme)
-    redirect_to(lexeme_page_path(lexeme), notice: t("words.added"))
-  end
-
   private
 
   def resolve_collocates(sketch)

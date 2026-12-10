@@ -196,7 +196,7 @@ RSpec.describe "Admin changelog releases" do
       get(preview_admin_changelog_release_path(release, lang: "ru"))
 
       expect(response).to(have_http_status(:ok))
-      expect(response.body.scan("<dialog").size).to(eq(1))
+      expect(Nokogiri::HTML(response.body).css("dialog[data-controller='changelog']").size).to(eq(1))
       expect(response.body).to(
         include("Полтора года", "Второе", "Что нового", "href=\"/ru/changelog\"")
       )

@@ -15,7 +15,7 @@ module Huayu
       counts = Hash.new(0)
       JSON.parse(@path.read).each do |row|
         text = row["traditional"].to_s.strip
-        next if text.blank? || !text.match?(HAN)
+        next if text.blank? || !text.match?(HAN) || ChinaGuard.marker?(text)
 
         grade = row["level"].to_s[/第(\d)/, 1]&.to_i
         band = row["level"].to_s[/\A(\p{Han}+)/, 1]

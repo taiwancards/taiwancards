@@ -133,5 +133,18 @@ RSpec.describe "The twfilter overlay" do
     ensure
       ChinaMarker.reset_cache!
     end
+
+    it "reports drift until the stored markers match the twfilter tables" do
+      importer = Huayu::ChinaMarkerImporter.new(io: StringIO.new)
+      ChinaMarker.create!(word: "舊標記", band: :hard, active: true)
+      expect(importer.drift?).to(be(true))
+
+      importer.call
+
+      expect(importer.drift?).to(be(false))
+      expect(ChinaMarker.find_by(word: "舊標記").active).to(be(false))
+    ensure
+      ChinaMarker.reset_cache!
+    end
   end
 end

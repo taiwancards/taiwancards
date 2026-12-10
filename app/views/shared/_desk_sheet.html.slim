@@ -1,0 +1,8 @@
+dialog#desk-sheet.m-0.mt-auto.w-full.max-w-none.overflow-hidden.rounded-t-2xl.border.border-border.bg-card.p-0.text-foreground.shadow-xl[
+  class="max-h-[85dvh] backdrop:bg-black/40 md:m-auto md:max-w-md md:rounded-2xl"
+  aria-labelledby="desk-sheet-title"
+  data-controller="desk-sheet"
+  data-action="turbo:before-fetch-request->desk-sheet#open close->desk-sheet#reset pointerdown->desk-sheet#press click->desk-sheet#backdrop" ]
+  = turbo_frame_tag "desk_sheet", class: "block", data: {desk_sheet_target: "frame"} do
+    .flex.h-40.items-center.justify-center aria-busy="true"
+      span.size-6.animate-spin.rounded-full.border-2.border-border.border-t-primary

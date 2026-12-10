@@ -40,6 +40,7 @@ html lang=I18n.locale class=html_preference_classes
       - unless content_for?(:full_bleed)
         = render "shared/footer"
       = render "shared/bottom_nav" unless content_for?(:without_tabs)
+      = render "shared/desk_sheet" if authenticated?
       - if authenticated? && !content_for?(:full_bleed)
         = render "shared/local_reset"
         - unless impersonating?

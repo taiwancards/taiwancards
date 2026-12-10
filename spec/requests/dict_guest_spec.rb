@@ -6,7 +6,7 @@ RSpec.describe "The dictionary for a guest", :no_auth do
   let!(:word) { create(:lexeme, kind: :word, text: "學校", meanings: {"en" => "school"}) }
 
   it "sends a guest who tries to add an entry to sign in and stores nothing" do
-    expect { post("/en/dict/#{CGI.escape("學校")}/activate") }.not_to(change(LexemeMemory, :count))
+    expect { post("/quick_add", params: {lexeme_id: word.id}) }.not_to(change(LexemeMemory, :count))
 
     expect(response).to(redirect_to(login_path))
   end
