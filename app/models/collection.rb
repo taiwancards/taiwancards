@@ -34,6 +34,7 @@ class Collection < ApplicationRecord
 
   def add_lexemes(lexeme_ids, start: nil)
     ids = normalize(lexeme_ids)
+    ids &= Lexeme.where(id: ids).pluck(:id) if ids.any?
     room = room_left
     ids = ids.first(room) if room
     return 0 if ids.empty?

@@ -43,4 +43,13 @@ RSpec.describe Collection do
       expect(described_class.new(kind: :everyday, name: "Everyday")).to(be_valid)
     end
   end
+
+  describe "#add_lexemes" do
+    it "passes over a word that no longer exists" do
+      word = Lexeme.create!(kind: :word, text: "相片")
+
+      expect(own.add_lexemes([word.id, 987_654_321])).to(eq(1))
+      expect(own.reload.items_count).to(eq(1))
+    end
+  end
 end

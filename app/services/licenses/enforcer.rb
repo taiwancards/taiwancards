@@ -9,6 +9,7 @@ module Licenses
       ["lexeme_reviews", "lexeme_id"],
       ["lexeme_senses", "lexeme_id"],
       ["pronunciation_attempts", "lexeme_id"],
+      ["pronunciation_recordings", "lexeme_id"],
       ["sense_examples", "lexeme_id"],
       ["sentence_profiles", "lexeme_id"],
       ["lexeme_links", "child_id"],
@@ -54,11 +55,18 @@ module Licenses
     end
 
     def purge
+      ids = connection.select_values("SELECT id FROM #{SCRATCH}")
+      raw = connection.raw_connection
+      decks = Lexemes::Removal.decks_holding(raw, ids)
+      entries = Lexemes::Removal.entries(raw, ids)
+
       DEPENDENTS.each do |table, column|
         connection.execute("DELETE FROM #{table} WHERE #{column} IN (SELECT id FROM #{SCRATCH})")
       end
 
-      connection.exec_delete("DELETE FROM lexemes WHERE id IN (SELECT id FROM #{SCRATCH})")
+      removed = connection.exec_delete("DELETE FROM lexemes WHERE id IN (SELECT id FROM #{SCRATCH})")
+      Lexemes::Removal.tidy(raw, decks:, entries:)
+      removed
     end
   end
 end

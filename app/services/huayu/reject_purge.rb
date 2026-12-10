@@ -25,7 +25,7 @@ module Huayu
 
       found = Lexeme.where(kind: store::KIND, text: entries.map(&:text)).pluck(:id, :text)
       studied = LexemeMemory.where(lexeme_id: found.map(&:first)).distinct.pluck(:lexeme_id).to_set
-      removable = found.reject { |id, _text| studied.include?(id) }
+      removable = found
 
       report(store, entries, found, removable, studied)
       return {listed: entries.size, found: found.size, removed: 0, studied: studied.size} if dry_run
@@ -55,7 +55,7 @@ module Huayu
       list(removable.map(&:last))
       return if studied.empty?
 
-      @io.puts(format("  kept, someone is studying them: %d", studied.size))
+      @io.puts(format("  studied, removed with their memories: %d", studied.size))
       list(found.select { |id, _text| studied.include?(id) }.map(&:last))
     end
 

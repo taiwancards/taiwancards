@@ -102,4 +102,37 @@ RSpec.describe Lexemes::KindMerge do
 
     expect(LexemeLink.where(parent_id: keeper.id).pluck(:child_id)).to(eq([child.id]))
   end
+
+  it "keeps a learner's deck and recordings on the surviving copy, with the right card count" do
+    user = create(:user)
+    keeper = create(:lexeme, kind: :collocation, text: "超商")
+    loser = create(:lexeme, kind: :word, text: "超商")
+    deck = Collection.create!(kind: :manual, name: "Mine", user:)
+    deck.add_lexemes([keeper.id, loser.id])
+    recording = PronunciationRecording.create!(
+      user:,
+      lexeme: loser,
+      text: "超商",
+      syllable_keys: [],
+      syllables: [],
+      expected: [],
+      audio: "x",
+      rejected_indices: []
+    )
+    shared = DeckShare.create!(
+      user:,
+      kind: :deck,
+      name: "Mine",
+      cards_count: 1,
+      payload: {"v" => 1, "decks" => [{"name" => "Mine", "items" => [["word", "超商"]]}]}
+    )
+
+    merge
+
+    expect(deck.reload.items_count).to(eq(1))
+    expect(deck.collection_items.pluck(:lexeme_id)).to(eq([keeper.id]))
+    expect(recording.reload.lexeme_id).to(eq(keeper.id))
+    expect(shared.reload.payload["decks"].first["items"]).to(eq([["word", "超商"]]))
+    expect(Decks::Resolver.new(user).call(shared.payload["decks"])).to(eq(["word", "超商"] => keeper.id))
+  end
 end

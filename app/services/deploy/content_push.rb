@@ -81,8 +81,12 @@ module Deploy
       diff = ContentDiff.new(source: mirror, target: prod)
 
       prod.transaction do
+        ids = report.deleted_lexemes.flatten.map(&:to_i)
+        decks = Lexemes::Removal.decks_holding(prod, ids)
+        entries = Lexemes::Removal.entries(prod, ids)
         cascade_user_rows(prod, report) if cascade
         transfer(diff, report.plans, "push")
+        Lexemes::Removal.tidy(prod, decks:, entries:)
         merge_settings(mirror, prod)
       end
 
@@ -173,14 +177,22 @@ module Deploy
     def check_written_tables(mirror, snapshot)
       before = snapshot.fetch("stats")
       strays = stats(mirror).select do |name, counts|
-        counts != before.fetch(name, counts) &&
+        earlier = before.fetch(name, counts)
+        counts != earlier &&
           !ContentTables.names.include?(name) &&
-          !ContentTables::BOOKKEEPING.include?(name)
+          !ContentTables::BOOKKEEPING.include?(name) &&
+          !follows_deleted_lexemes?(name, counts, earlier)
       end
 
       return if strays.empty?
 
       raise Refused, "the sync wrote to #{strays.keys.join(", ")}, which content push does not carry"
+    end
+
+    def follows_deleted_lexemes?(name, counts, earlier)
+      return counts.first(2) == earlier.first(2) if ContentTables::USER_REFERENCES.key?(name)
+
+      ContentTables::REWRITTEN_BY_REMOVALS.include?(name) && counts.values_at(0, 2) == earlier.values_at(0, 2)
     end
 
     def check_untouched_production(diff, prod, snapshot)
@@ -218,10 +230,12 @@ module Deploy
     end
 
     def cascade_user_rows(prod, report)
-      ids = "{#{report.deleted_lexemes.flatten.join(",")}}"
+      ids = deleted_ids(report)
       ContentTables::USER_REFERENCES.each do |table, column|
         prod.exec_params("DELETE FROM #{table} WHERE #{column} = ANY($1::bigint[])", [ids])
       end
     end
+
+    def deleted_ids(report) = "{#{report.deleted_lexemes.flatten.join(",")}}"
   end
 end

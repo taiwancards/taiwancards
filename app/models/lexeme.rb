@@ -1,8 +1,12 @@
 # frozen_string_literal: true
 
 class Lexeme < ApplicationRecord
+  before_destroy :remember_placements
+  after_destroy :tidy_decks
+
   has_many :memories, class_name: "LexemeMemory", dependent: :destroy
   has_many :pronunciation_attempts, dependent: :delete_all
+  has_many :pronunciation_recordings, dependent: :delete_all
   has_many :parent_links, class_name: "LexemeLink", foreign_key: :child_id, dependent: :destroy, inverse_of: :child
   has_many(
     :child_links,
@@ -305,6 +309,14 @@ class Lexeme < ApplicationRecord
   end
 
   private
+
+  def remember_placements
+    @decks_holding = CollectionItem.where(lexeme_id: id).distinct.pluck(:collection_id)
+  end
+
+  def tidy_decks
+    Lexemes::Removal.tidy(self.class.connection.raw_connection, decks: @decks_holding.to_a, entries: [[kind, text]])
+  end
 
   def assign_public_id
     return unless PUBLIC_ID_KINDS.include?(kind&.to_sym)

@@ -56,10 +56,13 @@ module Deploy
     ]
       .freeze
 
+    REWRITTEN_BY_REMOVALS = %w[deck_shares].freeze
+
     USER_REFERENCES = {
       "lexeme_reviews" => "lexeme_id",
       "lexeme_memories" => "lexeme_id",
-      "pronunciation_attempts" => "lexeme_id"
+      "pronunciation_attempts" => "lexeme_id",
+      "pronunciation_recordings" => "lexeme_id"
     }.freeze
 
     module_function

@@ -90,4 +90,15 @@ RSpec.describe Study::Run do
 
     expect(ids(run)).to(match_array(deck.ordered_lexeme_ids))
   end
+
+  it "skips a card whose word was removed after the sitting began" do
+    kept, gone = characters.first(2)
+    state = {"cards" => described_class.pack_cards(["#{kept.id}:recognition", "#{gone.id}:recognition"]), "total" => 2}
+    gone.destroy!
+
+    run = described_class.resume(state)
+
+    expect(run.queue).to(eq(["#{kept.id}:recognition"]))
+    expect(run.total).to(eq(1))
+  end
 end

@@ -55,7 +55,10 @@ RSpec.describe Deploy::ContentPush do
   after do
     prod.exec(
       <<~SQL
+        DELETE FROM lexeme_reviews WHERE user_id = #{user_id};
         DELETE FROM lexeme_memories WHERE user_id = #{user_id};
+        DELETE FROM collections WHERE user_id = #{user_id};
+        DELETE FROM deck_shares WHERE user_id = #{user_id};
         DELETE FROM users WHERE id = #{user_id};
         DELETE FROM sentence_words WHERE lexeme_id >= 900000 OR sentence_id >= 900000;
         DELETE FROM sentence_profiles WHERE lexeme_id >= 900000;
@@ -170,6 +173,61 @@ RSpec.describe Deploy::ContentPush do
     flushed(mirror)
 
     expect { push.plan }.to(raise_error(described_class::Refused, /wrote to users/))
+  end
+
+  it "accepts a mirror run that only deleted study rows along with the lexemes it removed" do
+    prod.exec("CREATE TABLE #{schema}.lexeme_memories (LIKE public.lexeme_memories INCLUDING ALL)")
+    mirror.exec(
+      "INSERT INTO lexeme_memories (lexeme_id, user_id, created_at, updated_at) VALUES (#{word_id}, NULL, now(), now())"
+    )
+    flushed(mirror)
+    push.refresh
+    mirror.exec(
+      "DELETE FROM lexeme_memories WHERE lexeme_id = #{word_id}; " \
+        "DELETE FROM sentence_words WHERE lexeme_id = #{word_id}; DELETE FROM lexemes WHERE id = #{word_id}"
+    )
+    flushed(mirror)
+
+    expect(push.plan.deleted_lexemes.flatten.map(&:to_i)).to(eq([word_id]))
+  end
+
+  it "still refuses a mirror run that added study rows" do
+    prod.exec("CREATE TABLE #{schema}.lexeme_memories (LIKE public.lexeme_memories INCLUDING ALL)")
+    push.refresh
+    mirror.exec(
+      "INSERT INTO lexeme_memories (lexeme_id, user_id, created_at, updated_at) VALUES (#{word_id}, NULL, now(), now())"
+    )
+    flushed(mirror)
+
+    expect { push.plan }.to(raise_error(described_class::Refused, /wrote to lexeme_memories/))
+  end
+
+  it "drops a studied lexeme without a trace in study history or decks" do
+    push.refresh
+    prod.exec(
+      <<~SQL
+        INSERT INTO users (id, email, password_digest, created_at, updated_at) VALUES (#{user_id}, 'push-spec@example.test', 'x', now(), now());
+        INSERT INTO lexeme_memories (id, lexeme_id, user_id, created_at, updated_at) VALUES (900001, #{word_id}, #{user_id}, now(), now());
+        INSERT INTO lexeme_reviews (lexeme_id, lexeme_memory_id, user_id, rating, reviewed_at, reviewed_on)
+          VALUES (#{word_id}, 900001, #{user_id}, 3, now(), current_date);
+        INSERT INTO collections (id, user_id, name, items_count, created_at, updated_at) VALUES (900001, #{user_id}, 'Mine', 1, now(), now());
+        INSERT INTO collection_items (collection_id, lexeme_id, position) VALUES (900001, #{word_id}, 1);
+        INSERT INTO deck_shares (user_id, token, name, cards_count, payload, created_at, updated_at)
+          VALUES (#{user_id}, 'push-spec-share', 'Mine', 1,
+            '{"v": 1, "decks": [{"name": "Mine", "items": [["word", "push-spec-word"]]}]}', now(), now());
+      SQL
+    )
+    mirror.exec("DELETE FROM sentence_words WHERE lexeme_id = #{word_id}; DELETE FROM lexemes WHERE id = #{word_id}")
+    flushed(mirror)
+
+    push.push(cascade: true)
+
+    expect(count(prod, "lexeme_reviews WHERE user_id = #{user_id}")).to(eq(0))
+    expect(prod.exec("SELECT items_count FROM collections WHERE id = 900001").getvalue(0, 0)).to(eq("0"))
+    share = prod.exec("SELECT payload, cards_count FROM deck_shares WHERE token = 'push-spec-share'").first
+    expect(JSON.parse(share["payload"])["decks"].first["items"]).to(eq([]))
+    expect(share["cards_count"]).to(eq("0"))
+    expect(count(prod, "lexeme_memories")).to(eq(0))
   end
 
   it "refuses to drop a lexeme users still study unless told to cascade, then removes their rows too" do

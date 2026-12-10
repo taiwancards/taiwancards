@@ -54,14 +54,22 @@ RSpec.describe Huayu::RejectPurge do
     expect(Lexeme.exists?(keeper.id)).to(be(true))
   end
 
-  it "spares a sentence someone is already studying" do
+  it "removes a sentence even when someone is studying it, with its study history" do
     doomed = sentence("會走路的錢")
-    LexemeMemory.create!(lexeme: doomed, user: nil, facet: :recognition, activated_at: Time.current)
+    memory = LexemeMemory.create!(lexeme: doomed, user: nil, facet: :recognition, activated_at: Time.current)
+    review = LexemeReview.create!(
+      lexeme: doomed,
+      lexeme_memory: memory,
+      facet: :recognition,
+      rating: 3,
+      reviewed_at: Time.current
+    )
     listed(doomed.text, "ambiguous")
 
     result = described_class.new(io: StringIO.new).call[:sentence]
-    expect(Lexeme.exists?(doomed.id)).to(be(true))
-    expect(result).to(include(removed: 0, studied: 1))
+    expect(Lexeme.exists?(doomed.id)).to(be(false))
+    expect(result).to(include(removed: 1, studied: 1))
+    expect(LexemeReview.exists?(review.id)).to(be(false))
   end
 
   it "removes only the entries listed for the given reasons" do
@@ -120,13 +128,13 @@ RSpec.describe Huayu::RejectPurge do
     expect(Lexeme.exists?(keeper.id)).to(be(true))
   end
 
-  it "spares a listed word someone is already studying" do
+  it "removes a listed word even when someone is studying it" do
     studied = Lexeme.create!(kind: :word, text: "鼠標")
     LexemeMemory.create!(lexeme: studied, user: nil, facet: :recognition, activated_at: Time.current)
     listed(studied.text, "off_taiwan", into: words)
 
-    expect(described_class.new(io: StringIO.new).call[:word]).to(include(removed: 0, studied: 1))
-    expect(Lexeme.exists?(studied.id)).to(be(true))
+    expect(described_class.new(io: StringIO.new).call[:word]).to(include(removed: 1, studied: 1))
+    expect(Lexeme.exists?(studied.id)).to(be(false))
   end
 
   it "removes nothing the second time" do
@@ -147,7 +155,7 @@ RSpec.describe Huayu::RejectPurge do
     expect(Huayu::TextAnalyzer).to(have_received(:reset_vocabulary!))
   end
 
-  it "names the words it would remove and the ones it keeps" do
+  it "names the words it would remove and the studied ones among them" do
     Lexeme.create!(kind: :word, text: "定式")
     studied = Lexeme.create!(kind: :word, text: "鼠標")
     LexemeMemory.create!(lexeme: studied, user: nil, facet: :recognition, activated_at: Time.current)
@@ -157,7 +165,7 @@ RSpec.describe Huayu::RejectPurge do
 
     described_class.new(io:).call(dry_run: true)
 
-    expect(io.string).to(include("to remove 1\n    定式\n", "studying them: 1\n    鼠標\n"))
+    expect(io.string).to(include("to remove 2\n", "removed with their memories: 1\n    鼠標\n"))
   end
 
   it "acts only on the stores it is given" do

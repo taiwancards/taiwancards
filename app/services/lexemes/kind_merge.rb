@@ -8,7 +8,15 @@ module Lexemes
       "sentence_words" => %w[sentence_id gdex],
       "lexeme_content_sources" => %w[content_source_id created_at]
     }.freeze
-    LOOSE = %w[lexeme_memories lexeme_reviews lexeme_senses sense_examples pronunciation_attempts].freeze
+    LOOSE = %w[
+      lexeme_memories
+      lexeme_reviews
+      lexeme_senses
+      sense_examples
+      pronunciation_attempts
+      pronunciation_recordings
+    ]
+      .freeze
 
     Result = Data.define(:merged)
 
@@ -26,15 +34,19 @@ module Lexemes
 
     def absorb(keeper, loser)
       ActiveRecord::Base.transaction do
+        decks = Lexemes::Removal.decks_holding(raw, [loser.id])
         OWNED.each { |table, keys| repoint(table, keys, keeper, loser) }
         LOOSE.each { |table| move(table, keeper, loser) }
         relink(keeper, loser)
         adopt(keeper, loser)
         loser.destroy!
+        Lexemes::Removal.tidy(raw, decks:, entries: [])
       end
     end
 
     private
+
+    def raw = ActiveRecord::Base.connection.raw_connection
 
     def duplicated
       Lexeme.where(kind: KINDS).group(:text).having("count(*) > 1").count.keys

@@ -510,7 +510,7 @@ RSpec.describe "Deck sharing" do
       share = legacy_link(deck)
 
       deck.destroy!
-      cloud.destroy!
+      Lexeme.where(id: cloud.id).delete_all
       rebuilt = create(:lexeme, kind: :word, text: "雲橋")
 
       post(share_path_of(share))

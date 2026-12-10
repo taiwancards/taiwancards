@@ -77,7 +77,7 @@ RSpec.describe "Editing a deck" do
 
     report = count_queries { target.add_lexemes(words.map(&:id)) }
 
-    expect(report.count).to(be <= 3)
+    expect(report.count).to(be <= 4)
     expect(deck.reload.items_count).to(eq(30))
   end
 end

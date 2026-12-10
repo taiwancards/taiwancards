@@ -21,11 +21,13 @@ module Decks
       end
 
       by_kind.each_with_object({}) do |(kind, texts), index|
+        kinds = Lexemes::Removal::TWINS.include?(kind) ? [kind, *(Lexemes::Removal::TWINS - [kind])] : [kind]
         Lexeme
           .visible_to(@user)
-          .where(kind:, text: texts.uniq)
+          .where(kind: kinds, text: texts.uniq)
+          .in_order_of(:kind, kinds)
           .pluck(:text, :id)
-          .each { |text, id| index[[kind, text]] = id }
+          .each { |text, id| index[[kind, text]] ||= id }
       end
     end
   end

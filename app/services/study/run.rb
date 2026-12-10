@@ -95,7 +95,7 @@ module Study
 
     def offset = @state["off"].to_i
 
-    def total = @state["total"].to_i
+    def total = @state.key?("cards") ? all_tokens.size : @state["total"].to_i
 
     def deck? = @state["deck"].present?
 
@@ -155,12 +155,18 @@ module Study
 
     def all_tokens
       @all_tokens ||= if @state.key?("cards")
-        self.class.unpack_cards(@state["cards"])
+        existing(self.class.unpack_cards(@state["cards"]))
       elsif lexeme_ids.empty?
         []
       else
         CardSet.new.tokens(lexeme_ids, facets:, derive: !deck?)
       end
+    end
+
+    def existing(tokens)
+      ids = tokens.map { |token| token.split(":").first.to_i }.uniq
+      kept = Lexeme.where(id: ids).pluck(:id).to_set
+      tokens.select { |token| kept.include?(token.split(":").first.to_i) }
     end
 
     def sitting_lexeme_ids
