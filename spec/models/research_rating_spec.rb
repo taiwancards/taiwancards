@@ -13,7 +13,6 @@ RSpec.describe ResearchRating do
       participant:,
       item:,
       verdict: 2,
-      marks: [1],
       note: "怪怪的",
       elapsed_ms: 1500,
       batch: 1,
@@ -23,10 +22,10 @@ RSpec.describe ResearchRating do
 
   it "writes one row per participant and sentence however often it is sent" do
     3.times { record }
-    record(verdict: 3, marks: [], note: "")
+    record(verdict: 3, note: "")
 
     expect(described_class.sole).to(
-      have_attributes(item_key: "o0001", verdict: 3, marks: [], note: nil, elapsed_ms: 1500, batch: 1)
+      have_attributes(item_key: "o0001", verdict: 3, note: nil, elapsed_ms: 1500, batch: 1)
     )
   end
 
@@ -35,12 +34,6 @@ RSpec.describe ResearchRating do
     record(verdict: nil)
 
     expect(described_class.sole.verdict).to(be_nil)
-  end
-
-  it "keeps only marks that point at a character of the sentence" do
-    record(marks: [5, 0, 0, 6, -1, "2", "x", 3.5])
-
-    expect(described_class.sole.marks).to(eq([0, 2, 5]))
   end
 
   it "refuses a verdict outside one to four" do

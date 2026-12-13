@@ -41,7 +41,6 @@ RSpec.describe "Research annotation", :no_auth do
           "href=\"mailto:hi@dpat.in\"",
           "國小到高中主要在哪裡讀？",
           "臺東縣",
-          "哪裡不像？點一下那幾個字（可略過）",
           "想列入致謝名單，或收到研究結果嗎？（選填）",
           "data-research-edition-value=\"tw\""
         )
@@ -127,7 +126,6 @@ RSpec.describe "Research annotation", :no_auth do
           "在大陆以外生活过多久？",
           "平时会看台湾的电视剧、综艺或者视频吗？",
           "有点像",
-          "哪里不像？点一下那几个字（可以跳过）",
           "想出现在致谢名单里，或者收到研究结果吗？（选填）",
           "data-research-participants-url-value=\"/research_cn/participants\"",
           "data-research-edition-value=\"cn\"",
@@ -214,13 +212,13 @@ RSpec.describe "Research annotation", :no_auth do
       expect(ResearchRating.count).to(eq(0))
     end
 
-    it "rates a Mainland sentence against the Mainland text" do
+    it "rates a sentence of the Mainland set" do
       participant = create(:research_participant, :mainland)
 
-      json(:put, "/research_cn/ratings", {token: participant.token, key: "tw_kept-3", verdict: 2, marks: [0, 40]})
+      json(:put, "/research_cn/ratings", {token: participant.token, key: "tw_kept-3", verdict: 2})
 
       expect(response).to(have_http_status(:no_content))
-      expect(ResearchRating.sole).to(have_attributes(item_key: "tw_kept-3", marks: [0]))
+      expect(ResearchRating.sole).to(have_attributes(item_key: "tw_kept-3", verdict: 2))
     end
 
     it "still asks Turnstile before anyone joins" do
@@ -420,24 +418,23 @@ RSpec.describe "Research annotation", :no_auth do
     )
 
     it "stores a rating, updates it in place, clears it, and repeats harmlessly" do
-      rate(verdict: 2, marks: [0, 2], note: "第一個字怪", elapsed_ms: 2400)
+      rate(verdict: 2, note: "第一個字怪", elapsed_ms: 2400)
       expect(response).to(have_http_status(:no_content))
       expect(response.headers["Set-Cookie"]).to(be_blank)
 
-      rate(verdict: 2, marks: [0, 2], note: "第一個字怪", elapsed_ms: 2400)
+      rate(verdict: 2, note: "第一個字怪", elapsed_ms: 2400)
       expect(ResearchRating.sole).to(
         have_attributes(
           item_key: "o0003",
           verdict: 2,
-          marks: [0, 2],
           note: "第一個字怪",
           elapsed_ms: 2400,
           batch: 1
         )
       )
 
-      rate(verdict: nil, marks: [], note: "")
-      expect(ResearchRating.sole).to(have_attributes(verdict: nil, marks: [], note: nil))
+      rate(verdict: nil, note: "")
+      expect(ResearchRating.sole).to(have_attributes(verdict: nil, note: nil))
     end
 
     it "accepts the checks as items" do

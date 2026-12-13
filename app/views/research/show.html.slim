@@ -116,12 +116,11 @@
       article.rounded-xl.border.border-border.bg-card.p-4
         .flex.items-start.justify-between.gap-3
           p.font-hanzi.text-2xl.leading-relaxed lang=copy["lang"] data-sentence=true
-          span.mt-1.shrink-0.text-sm.font-bold.text-success data-saved=true hidden=true aria-label=copy.dig("card", "saved") ✓
+          span.invisible.mt-1.shrink-0.text-sm.font-bold.text-success data-saved=true aria-label=copy.dig("card", "saved") ✓
         .mt-3.grid.grid-cols-2.gap-2.sm:grid-cols-4 role="group" aria-label=copy.dig("card", "question")
           - copy.dig("card", "verdicts").each do |verdict, label|
             button.flex.min-h-12.items-center.justify-center.rounded-lg.border.border-border.bg-background.px-2.font-medium.motion-safe:transition-colors.hover:bg-muted.focus-visible:outline-none.focus-visible:ring-2.focus-visible:ring-ring.aria-pressed:border-primary.aria-pressed:bg-primary.aria-pressed:text-primary-foreground[
               type="button" aria-pressed="false" data-verdict=verdict data-action="research#verdict" ] = label
-        p.mt-3.text-sm.text-muted-foreground data-hint=true hidden=true = copy.dig("card", "hint")
         button.mt-2.inline-flex.min-h-11.items-center.text-sm.text-muted-foreground.underline.underline-offset-2.focus-visible:outline-none.focus-visible:ring-2.focus-visible:ring-ring[
           type="button" data-note-toggle=true data-action="research#openNote" ] = copy.dig("card", "note_toggle")
         textarea.mt-1.min-h-20.w-full.rounded-lg.border.border-border.bg-background.p-3.text-base.focus-visible:outline-none.focus-visible:ring-2.focus-visible:ring-ring[

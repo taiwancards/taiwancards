@@ -16,7 +16,6 @@ module Research
         participant:,
         item:,
         verdict: params[:verdict],
-        marks: params[:marks],
         note: params[:note],
         elapsed_ms: params[:elapsed_ms],
         batch: params[:batch]

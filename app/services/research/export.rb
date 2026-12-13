@@ -30,7 +30,6 @@ module Research
       {
         key: rating.item_key,
         verdict: rating.verdict,
-        marks: rating.marks,
         note: rating.note,
         elapsed_ms: rating.elapsed_ms,
         batch: rating.batch,

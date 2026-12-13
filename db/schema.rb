@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_13_054551) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_14_000000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension("pg_catalog.plpgsql")
   enable_extension("pg_trgm")
@@ -649,7 +649,6 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_13_054551) do
     t.bigint("research_participant_id", null: false)
     t.string("item_key", null: false)
     t.integer("verdict", limit: 2)
-    t.jsonb("marks", default: [], null: false)
     t.text("note")
     t.integer("elapsed_ms")
     t.integer("batch")

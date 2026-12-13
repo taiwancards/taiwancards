@@ -21,7 +21,6 @@ RSpec.describe Research::Export do
       participant: first,
       item_key: "o0002",
       verdict: 1,
-      marks: [0, 3],
       note: "怪",
       elapsed_ms: 900
     )
@@ -46,8 +45,8 @@ RSpec.describe Research::Export do
     expect(lines.first["ratings"].map { |rating| rating.except("updated_at") }).to(
       eq(
         [
-          {"key" => "o0002", "verdict" => 1, "marks" => [0, 3], "note" => "怪", "elapsed_ms" => 900, "batch" => 1},
-          {"key" => "check-tw-1", "verdict" => nil, "marks" => [], "note" => nil, "elapsed_ms" => nil, "batch" => 1}
+          {"key" => "o0002", "verdict" => 1, "note" => "怪", "elapsed_ms" => 900, "batch" => 1},
+          {"key" => "check-tw-1", "verdict" => nil, "note" => nil, "elapsed_ms" => nil, "batch" => 1}
         ]
       )
     )

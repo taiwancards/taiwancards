@@ -2,7 +2,6 @@ import { Controller } from "@hotwired/stimulus";
 
 const STORE = "tc-research";
 const PAGE = 5;
-const MARKABLE = [1, 2];
 const LISTS = ["home_languages"];
 const ALONE = "mandarin_only";
 const MINOR = "under18";
@@ -382,36 +381,12 @@ export default class extends Controller {
 
   fillCard(card, item) {
     const answer = this.state.answers[item.key] || {};
-    const markable = MARKABLE.includes(answer.verdict);
-    const marks = answer.marks || [];
-    const sentence = card.querySelector("[data-sentence]");
-
-    sentence.replaceChildren(
-      ...Array.from(item.text).map((char, index) => {
-        if (!markable) {
-          const span = document.createElement("span");
-          span.textContent = char;
-          return span;
-        }
-
-        const button = document.createElement("button");
-        button.type = "button";
-        button.textContent = char;
-        button.dataset.index = index;
-        button.dataset.action = "research#mark";
-        const on = marks.includes(index);
-        button.setAttribute("aria-pressed", on ? "true" : "false");
-        button.className =
-          "inline-flex size-11 items-center justify-center rounded-md align-middle hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring aria-pressed:bg-destructive/15 aria-pressed:text-destructive aria-pressed:underline aria-pressed:decoration-2 aria-pressed:underline-offset-4";
-        return button;
-      }),
-    );
+    card.querySelector("[data-sentence]").textContent = item.text;
 
     card.querySelectorAll("[data-verdict]").forEach((button) => {
       const on = Number(button.dataset.verdict) === answer.verdict;
       button.setAttribute("aria-pressed", on ? "true" : "false");
     });
-    card.querySelector("[data-hint]").hidden = !markable;
     this.refreshSaved(card);
   }
 
@@ -419,7 +394,9 @@ export default class extends Controller {
     const key = card.dataset.key;
     const answer = this.state.answers[key];
     const pending = this.queue.some((op) => op.id === `rating:${key}`);
-    card.querySelector("[data-saved]").hidden = !answer?.verdict || pending;
+    card
+      .querySelector("[data-saved]")
+      .classList.toggle("invisible", !answer?.verdict || pending);
   }
 
   cardOf(event) {
@@ -429,7 +406,6 @@ export default class extends Controller {
     );
     const answer = (this.state.answers[item.key] ||= {
       verdict: null,
-      marks: [],
       note: "",
       elapsed_ms: null,
     });
@@ -446,25 +422,11 @@ export default class extends Controller {
       answer.elapsed_ms = now - Math.max(this.shownAt, this.lastAnswerAt);
       this.lastAnswerAt = now;
     }
-    if (!MARKABLE.includes(answer.verdict)) answer.marks = [];
 
     this.save();
     this.saveRating(item.key);
     this.fillCard(card, item);
     this.refreshProgress();
-  }
-
-  mark(event) {
-    const { card, item, answer } = this.cardOf(event);
-    const index = Number(event.currentTarget.dataset.index);
-    answer.marks = answer.marks.includes(index)
-      ? answer.marks.filter((mark) => mark !== index)
-      : [...answer.marks, index].sort((a, b) => a - b);
-
-    this.save();
-    this.saveRating(item.key);
-    this.fillCard(card, item);
-    card.querySelector(`[data-index="${index}"]`)?.focus();
   }
 
   openNote(event) {
@@ -506,7 +468,6 @@ export default class extends Controller {
       token: this.state.token,
       key,
       verdict: answer.verdict,
-      marks: answer.marks,
       note: answer.note,
       elapsed_ms: answer.elapsed_ms,
       batch: this.state.batch.number,

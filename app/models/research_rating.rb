@@ -16,19 +16,18 @@ class ResearchRating < ApplicationRecord
   validates :item_key, presence: true
   validates :verdict, inclusion: {in: VERDICTS}, allow_nil: true
 
-  def self.record!(participant:, item:, verdict:, marks:, note:, elapsed_ms:, batch:)
+  def self.record!(participant:, item:, verdict:, note:, elapsed_ms:, batch:)
     upsert(
       {
         research_participant_id: participant.id,
         item_key: item.key,
         verdict: verdict_from(verdict),
-        marks: marks_within(marks, item.text),
         note: note.to_s.strip.first(NOTE_LIMIT).presence,
         elapsed_ms: whole(elapsed_ms, 0..ELAPSED_LIMIT),
         batch: whole(batch, 1..BATCH_LIMIT)
       },
       unique_by: %i[research_participant_id item_key],
-      update_only: %i[verdict marks note elapsed_ms batch]
+      update_only: %i[verdict note elapsed_ms batch]
     )
   end
 
@@ -39,11 +38,6 @@ class ResearchRating < ApplicationRecord
     raise ArgumentError, "verdict" unless value.nil? || value == ""
 
     nil
-  end
-
-  def self.marks_within(marks, text)
-    length = text.each_char.count
-    Array(marks).filter_map { |mark| whole(mark, 0...length) }.uniq.sort
   end
 
   def self.whole(value, range)

@@ -98,7 +98,6 @@ tw:
       2: 不太像
       1: 不像
     saved: 已儲存
-    hint: 哪裡不像？點一下那幾個字（可略過）
     note_toggle: ＋備註
     note: 備註
   contact:
@@ -198,7 +197,6 @@ cn:
       2: 不太像
       1: 不像
     saved: 已保存
-    hint: 哪里不像？点一下那几个字（可以跳过）
     note_toggle: ＋备注
     note: 备注
   contact:
