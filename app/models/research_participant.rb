@@ -166,8 +166,6 @@ class ResearchParticipant < ApplicationRecord
     self.class.where(id:, contact_left: false).where("batches_done > 0").update_all(contact_left: true) == 1
   end
 
-  def consent! = consented_at || update!(consented_at: Time.current)
-
   def consented? = consented_at.present?
 
   def next_batch = batches_done + 1

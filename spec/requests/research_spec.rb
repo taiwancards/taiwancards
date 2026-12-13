@@ -142,7 +142,7 @@ RSpec.describe "Research annotation", :no_auth do
       json(
         :post,
         "/research_cn/participants",
-        {turnstile: "t", background: {age: "18-24", grew_up: "广东省", outside_stay: "1-3", china_stay: "never"}}
+        {turnstile: "t", consent: true, background: {age: "18-24", grew_up: "广东省", outside_stay: "1-3", china_stay: "never"}}
       )
 
       expect(response).to(have_http_status(:created))
@@ -224,7 +224,7 @@ RSpec.describe "Research annotation", :no_auth do
     it "still asks Turnstile before anyone joins" do
       turnstile_says(false)
 
-      expect { json(:post, "/research_cn/participants", {turnstile: "bad"}) }.not_to(
+      expect { json(:post, "/research_cn/participants", {turnstile: "bad", consent: true}) }.not_to(
         change(ResearchParticipant, :count)
       )
       expect(response).to(have_http_status(:unprocessable_content))
@@ -235,14 +235,19 @@ RSpec.describe "Research annotation", :no_auth do
   end
 
   describe "joining" do
-    it "creates a participant once Turnstile vouches for the visitor" do
+    it "creates a participant with the consent once Turnstile vouches for the visitor" do
       turnstile_says(true)
+
+      expect { json(:post, "/research_tw/participants", {turnstile: "t", background: {age: "30-34"}}) }.not_to(
+        change(ResearchParticipant, :count)
+      )
+      expect(response).to(have_http_status(:unprocessable_content))
 
       expect {
         json(
           :post,
           "/research_tw/participants",
-          {turnstile: "XXXX.DUMMY.TOKEN.XXXX", background: {age: "30-34", ip: "1.2.3.4"}}
+          {turnstile: "XXXX.DUMMY.TOKEN.XXXX", consent: true, background: {age: "30-34", ip: "1.2.3.4"}}
         )
       }
         .to(change(ResearchParticipant, :count).by(1))
@@ -250,6 +255,7 @@ RSpec.describe "Research annotation", :no_auth do
       expect(response).to(have_http_status(:created))
       expect(response.headers["Set-Cookie"]).to(be_blank)
       expect(ResearchParticipant.sole).to(have_attributes(token: body["token"], background: {"age" => "30-34"}))
+      expect(ResearchParticipant.sole.consented_at).to(be_present)
       expect(verified.sole).to(
         eq("secret" => Research::Turnstile::TEST_SECRET_KEY, "response" => "XXXX.DUMMY.TOKEN.XXXX")
       )
@@ -258,19 +264,18 @@ RSpec.describe "Research annotation", :no_auth do
     it "keeps a valid recruitment code and drops anything else" do
       turnstile_says(true)
 
-      json(:post, "/research_tw/participants", {turnstile: "t", source: "line_group-2"})
-      json(:post, "/research_tw/participants", {turnstile: "t", source: "bad code!"})
-      json(:post, "/research_tw/participants", {turnstile: "t", source: "x" * 33})
-      json(:post, "/research_tw/participants", {turnstile: "t"})
+      json(:post, "/research_tw/participants", {turnstile: "t", consent: true, source: "line_group-2"})
+      json(:post, "/research_tw/participants", {turnstile: "t", consent: true, source: "bad code!"})
+      json(:post, "/research_tw/participants", {turnstile: "t", consent: true, source: "x" * 33})
+      json(:post, "/research_tw/participants", {turnstile: "t", consent: true})
 
       expect(ResearchParticipant.order(:id).pluck(:source_code)).to(eq(["line_group-2", nil, nil, nil]))
-      expect(ResearchParticipant.pluck(:consented_at).compact).to(be_empty)
     end
 
     it "turns the visitor away when Turnstile does not" do
       turnstile_says(false)
 
-      expect { json(:post, "/research_tw/participants", {turnstile: "bad"}) }.not_to(
+      expect { json(:post, "/research_tw/participants", {turnstile: "bad", consent: true}) }.not_to(
         change(ResearchParticipant, :count)
       )
       expect(response).to(have_http_status(:unprocessable_content))
@@ -280,7 +285,7 @@ RSpec.describe "Research annotation", :no_auth do
       allow(Research::Turnstile).to(receive(:secret_key).and_return("real-secret"))
       turnstile_says(true, hostname: "elsewhere.example")
 
-      json(:post, "/research_tw/participants", {turnstile: "token"})
+      json(:post, "/research_tw/participants", {turnstile: "token", consent: true})
 
       expect(response).to(have_http_status(:unprocessable_content))
     end
@@ -288,7 +293,7 @@ RSpec.describe "Research annotation", :no_auth do
     it "is rate limited" do
       allow(Research::ParticipantsController.cache_store).to(receive(:increment).and_return(1_000))
 
-      expect { json(:post, "/research_tw/participants", {turnstile: "x"}) }.not_to(change(ResearchParticipant, :count))
+      expect { json(:post, "/research_tw/participants", {turnstile: "x", consent: true}) }.not_to(change(ResearchParticipant, :count))
       expect(response).to(have_http_status(:too_many_requests))
     end
   end
@@ -319,18 +324,6 @@ RSpec.describe "Research annotation", :no_auth do
       json(:patch, "/research_tw/participants/#{participant.token}", {background: {china_stay: nil}})
 
       expect(participant.reload.background).not_to(have_key("china_stay"))
-    end
-
-    it "records consent once, when the participant presses start" do
-      fresh = create(:research_participant, consented_at: nil)
-
-      json(:patch, "/research_tw/participants/#{fresh.token}", {consent: true})
-      first = fresh.reload.consented_at
-      travel(1.hour) { json(:patch, "/research_tw/participants/#{fresh.token}", {consent: true}) }
-      json(:patch, "/research_tw/participants/#{fresh.token}", {consent: "yes"})
-
-      expect(first).to(be_present)
-      expect(fresh.reload.consented_at).to(eq(first))
     end
 
     it "keeps a closing comment" do

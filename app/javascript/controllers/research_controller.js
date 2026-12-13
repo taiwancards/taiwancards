@@ -192,7 +192,7 @@ export default class extends Controller {
     const ready =
       this.requiredValue.every((field) => background[field]) &&
       !minor &&
-      this.state.token;
+      Boolean(this.state.token || this.verified);
     this.minorTarget.hidden = !minor;
     this.startTarget.disabled = !ready;
   }
@@ -207,7 +207,8 @@ export default class extends Controller {
           sitekey: this.siteKeyValue,
           language: this.copyValue.turnstile_language,
           size: "flexible",
-          callback: (token) => this.join(token),
+          callback: (token) => this.passed(token),
+          "expired-callback": () => this.passed(null),
           "error-callback": () => this.verifyFailed(),
         });
       })
@@ -227,13 +228,21 @@ export default class extends Controller {
     });
   }
 
-  async join(turnstile) {
-    this.verifyErrorTarget.hidden = true;
+  passed(token) {
+    this.verified = token;
+    if (token) this.verifyErrorTarget.hidden = true;
+    this.refreshStart();
+  }
+
+  async join() {
+    const turnstile = this.verified;
+    this.verified = null;
     try {
       const response = await this.send("POST", this.participantsUrlValue, {
         turnstile,
         source: this.state.source || null,
         background: this.state.background,
+        consent: true,
       });
       if (!response.ok) throw new Error(String(response.status));
 
@@ -241,16 +250,16 @@ export default class extends Controller {
       this.state.token = token;
       this.save();
       this.verifyTarget.hidden = true;
-      this.refreshStart();
-      this.enqueue("background", "PATCH", this.participantUrl(), {
-        background: this.state.background,
-      });
+      return true;
     } catch {
-      this.verifyFailed();
+      if (window.turnstile && this.widget) window.turnstile.reset(this.widget);
+      return false;
     }
   }
 
   verifyFailed() {
+    this.verified = null;
+    this.refreshStart();
     this.verifyErrorTarget.hidden = false;
     if (window.turnstile && this.widget) window.turnstile.reset(this.widget);
   }
@@ -258,8 +267,8 @@ export default class extends Controller {
   async start() {
     this.startTarget.disabled = true;
     this.startErrorTarget.hidden = true;
-    this.enqueue("consent", "PATCH", this.participantUrl(), { consent: true });
-    const ok = await this.nextBatch();
+    const ok =
+      (this.state.token || (await this.join())) && (await this.nextBatch());
     if (!ok) this.startErrorTarget.hidden = false;
     this.refreshStart();
   }
@@ -313,6 +322,7 @@ export default class extends Controller {
 
   forget() {
     this.state = { background: this.state.background, answers: {} };
+    this.verified = null;
     this.save();
     if (window.turnstile && this.widget) window.turnstile.remove(this.widget);
     this.widget = undefined;
