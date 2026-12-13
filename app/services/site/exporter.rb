@@ -19,6 +19,15 @@ module Site
 
     ASSET_LINKS = ".well-known/assetlinks.json"
 
+    SHORT_LINKS = Research::Copy::EDITIONS
+      .to_h { |edition, copy|
+        [
+          "research_#{edition}",
+          {path: "/research_#{edition}", lang: copy["lang"], title: copy["title"], label: copy["short_link_label"]}
+        ]
+      }
+      .freeze
+
     def initialize(root: Rails.root.join("site"), io: $stdout)
       @root = Pathname(root)
       @io = io
@@ -38,6 +47,7 @@ module Site
         write_sitemap
         write_root_fallback
         write_legacy_copies
+        write_short_links
         report
       end
     end
@@ -336,6 +346,33 @@ module Site
         target.dirname.mkpath
         target.write(@root.join(I18n.default_locale.to_s, folder, "index.html").read)
       end
+    end
+
+    def write_short_links
+      SHORT_LINKS.each do |folder, link|
+        target = @root.join(folder, "index.html")
+        target.dirname.mkpath
+        target.write(short_link(**link))
+      end
+    end
+
+    def short_link(path:, lang:, title:, label:)
+      url = "#{app_url}#{path}"
+      <<~HTML
+        <!doctype html>
+        <html lang="#{lang}">
+        <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width,initial-scale=1">
+        <meta name="robots" content="noindex">
+        <title>#{ERB::Util.html_escape(title)}</title>
+        <link rel="canonical" href="#{url}">
+        <meta http-equiv="refresh" content="0; url=#{url}">
+        <script>location.replace(#{url.to_json});</script>
+        </head>
+        <body><p><a href="#{url}">#{ERB::Util.html_escape(label)}</a></p></body>
+        </html>
+      HTML
     end
 
     def write_sitemap

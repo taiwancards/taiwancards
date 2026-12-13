@@ -1,0 +1,25 @@
+doctype html
+html lang=@copy["lang"]
+  head
+    meta charset="utf-8"
+    meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"
+    title = content_for(:title)
+    meta name="description" content=content_for(:description)
+    meta name="robots" content="noindex"
+    meta name="referrer" content="strict-origin-when-cross-origin"
+    meta name="theme-color" content="#ffffff"
+    meta name="format-detection" content="telephone=no"
+    meta property="og:title" content=content_for(:title)
+    meta property="og:description" content=content_for(:description)
+    meta property="og:type" content="website"
+    meta property="og:locale" content=@copy["og_locale"]
+    meta property="og:image" content="#{request.base_url}/og.png?v=3"
+    link rel="icon" href="/favicon.ico?v=6" sizes="16x16 32x32"
+    link rel="icon" href="/icon.svg?v=6" type="image/svg+xml"
+    link rel="apple-touch-icon" href="/apple-touch-icon.png?v=6"
+    = stylesheet_link_tag :app
+    = javascript_importmap_tags
+
+  body.min-h-dvh.bg-background.text-foreground.antialiased
+    main.mx-auto.w-full.max-w-xl.px-4.pb-16
+      = yield

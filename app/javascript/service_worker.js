@@ -49,6 +49,8 @@ const NEVER = [
   new RegExp(`^/(${LANG})/login$`),
   /^\/up$/,
   /^\/changelog\//,
+  /^\/research_(?:tw|cn)(?:\/|$)/,
+  /^\/turnstile\//,
 ];
 
 const PACKS = /\/packs\//;

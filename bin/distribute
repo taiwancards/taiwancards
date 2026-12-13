@@ -288,6 +288,8 @@ RUNTIME_ARCHIVES=(
 RUNTIME_FILES=(
   "data/content_sources.json|content_sources.json"
   "data/fonts.json|fonts.json"
+  "data/research/sentences.json|research/sentences.json"
+  "data/research/sentences_cn.json|research/sentences_cn.json"
   "dict_and_corpora/dictionaries/cedict.json|dictionaries/cedict.json"
   "dict_and_corpora/dictionaries/simp_to_trad.txt|dictionaries/simp_to_trad.txt"
   "dict_and_corpora/dictionaries/makemeahanzi/dictionary.txt|dictionaries/makemeahanzi/dictionary.txt"

@@ -19,7 +19,14 @@ RSpec.describe "Writing routes for a visitor with no account", :no_auth do
     placement_tests#answer
   ]
 
-  def token_guarded = %w[reminders#run]
+  def token_guarded = %w[
+    reminders#run
+    research/participants#create
+    research/participants#update
+    research/participants#finish
+    research/contacts#create
+    research/ratings#update
+  ]
 
   def script_only = %w[scans#create scans#update scans#words]
 
@@ -45,7 +52,7 @@ RSpec.describe "Writing routes for a visitor with no account", :no_auth do
   def address(pattern)
     path = pattern.sub("(/:locale)", "/en")
     nil while path.sub!(/\([^()]*\)/, "")
-    path.gsub(/[:*](\w+)/) { Regexp.last_match(1) == "code" ? "ru" : "1" }
+    path.gsub(/[:*](\w+)/) { {"code" => "ru", "edition" => "tw"}.fetch(Regexp.last_match(1), "1") }
   end
 
   def writes
@@ -84,7 +91,7 @@ RSpec.describe "Writing routes for a visitor with no account", :no_auth do
     end
   end
 
-  it "turns away a scheduler call that carries no token, without writing anything" do
+  it "turns away a call that carries no valid token, without writing anything" do
     routes = writing_routes.select { |_, _, endpoint| token_guarded.include?(endpoint) }
 
     expect(routes.map(&:last)).to(match_array(token_guarded))

@@ -7,6 +7,7 @@ module Deploy
       "textbook" => :data,
       "dictionaries" => :data,
       "pronunciation" => :data,
+      "research" => :data,
       "content_sources.json" => :data,
       "fonts.json" => :data,
       "media/listening" => :media,

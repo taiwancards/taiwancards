@@ -73,9 +73,30 @@ RSpec.describe Site::Exporter do
         "ja/terms/index.html",
         "licenses/index.html",
         "privacy/index.html",
-        "terms/index.html"
+        "terms/index.html",
+        "research_tw/index.html",
+        "research_cn/index.html"
       )
     )
+  end
+
+  it "sends each research short link on to its edition, unindexed and without scripts too" do
+    {
+      "tw" => ["zh-Hant-TW", "這句話，像臺灣人寫的嗎？"],
+      "cn" => ["zh-Hans-CN", "这句话像大陆人写的吗？"]
+    }.each do |edition, (lang, title)|
+      html = page("research_#{edition}", "index.html")
+      url = "#{app_url}/research_#{edition}"
+
+      expect(html).to(
+        include("lang=\"#{lang}\"", "<title>#{title}</title>", "<meta name=\"robots\" content=\"noindex\">")
+      )
+      expect(html).to(include("<meta http-equiv=\"refresh\" content=\"0; url=#{url}\">"))
+      expect(html).to(include("location.replace(\"#{url}\")", "<a href=\"#{url}\">"))
+    end
+
+    expect(root.join("research")).not_to(exist)
+    expect(page("robots.txt")).to(include("Disallow: /research_tw\n", "Disallow: /research_cn\n"))
   end
 
   it "renders each locale in its own language" do

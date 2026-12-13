@@ -87,6 +87,32 @@ Rails.application.routes.draw do
     format: false
   )
 
+  get("research_:edition", to: "research#show", as: :research, constraints: {edition: /tw|cn/})
+  scope(
+    "research_:edition",
+    module: "research",
+    as: "research",
+    constraints: {edition: /tw|cn/},
+    defaults: {format: :json}
+  ) do
+    post("participants", to: "participants#create", as: :participants)
+    patch("participants/:token", to: "participants#update", as: :participant, constraints: {token: /[A-Za-z0-9]+/})
+    post(
+      "participants/:token/finish",
+      to: "participants#finish",
+      as: :participant_finish,
+      constraints: {token: /[A-Za-z0-9]+/}
+    )
+    post(
+      "participants/:token/contact",
+      to: "contacts#create",
+      as: :participant_contact,
+      constraints: {token: /[A-Za-z0-9]+/}
+    )
+    get("batch", to: "batches#show", as: :batch)
+    put("ratings", to: "ratings#update", as: :ratings)
+  end
+
   scope("(:locale)", locale: Locales::PATTERN) do
     to_localized = lambda do |&suffix|
       redirect do |params, _request|

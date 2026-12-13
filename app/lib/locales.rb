@@ -109,7 +109,7 @@ module Locales
   BARE = %r{\A/(?:up|auth|audio|manifest|\.well-known|configurations|assets|rails|locale|time_zone|sitemap|sitemaps|
     textbook/audio|listening/clips|word_clips|export|tones/refill|n|l|u|hit|unsubscribe|reminders/run|newsletter_images|letter_opener|
     characters/[^/]+/strokes|scans|course/countries|changelog/(?:news|seen)|
-    pronunciation/(?:health|grade|thresholds|templates))(?:/|\.|\z|\?)}x
+    pronunciation/(?:health|grade|thresholds|templates)|research_(?:tw|cn))(?:/|\.|\z|\?)}x
 
   def prefixable?(path)
     return false unless path.to_s.start_with?("/")

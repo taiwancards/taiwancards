@@ -14,5 +14,6 @@ Rails.application.config.filter_parameters += [
   /\Aphotos?\z/,
   /\Areading_text\.body\z/,
   /\Ascan\.text\z/,
+  /\Acontact\.name\z/,
   /\Ahandover\./
 ]

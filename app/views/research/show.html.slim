@@ -1,0 +1,128 @@
+- copy = @copy
+- content_for(:title, copy["title"])
+- content_for(:description, copy["description"])
+- questions = ResearchParticipant::BACKGROUND.fetch(@edition)
+- required = ResearchParticipant::REQUIRED.fetch(@edition)
+- field_class = "min-h-11 w-full rounded-lg border border-border bg-background px-3 text-base focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+- check_class = "size-5 shrink-0 accent-primary"
+- primary_button = "flex min-h-14 w-full items-center justify-center rounded-xl bg-primary text-lg font-bold text-primary-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:opacity-40"
+- required_mark = capture do
+  span.ml-1.text-xs.font-normal.text-muted-foreground = copy["required"]
+
+- if @site_key.nil?
+  section.pt-16.text-center
+    h1.text-2xl.font-bold = copy["paused"]
+- else
+  div[
+    data-controller="research"
+    data-research-edition-value=@edition
+    data-research-site-key-value=@site_key
+    data-research-script-value=Research::Turnstile::SCRIPT
+    data-research-participants-url-value=research_participants_path(edition: @edition, locale: nil)
+    data-research-batch-url-value=research_batch_path(edition: @edition, locale: nil)
+    data-research-ratings-url-value=research_ratings_path(edition: @edition, locale: nil)
+    data-research-required-value=required.to_json
+    data-research-copy-value=copy.fetch("script").merge("turnstile_language" => copy["turnstile_language"]).to_json ]
+
+    section.pt-8 data-research-target="intro" hidden=true
+      h1.text-2xl.font-bold.leading-snug = copy["title"]
+      .mt-2.space-y-2.text-muted-foreground
+        - copy["intro"].each do |line|
+          p = line
+
+      .mt-6.space-y-5
+        - required.each do |field|
+          = render("question", field:, options: questions.fetch(field), copy:, mark: required_mark)
+          - if field == "age"
+            p.rounded-lg.bg-muted.px-3.py-2.text-sm data-research-target="minor" hidden=true = copy["minor"]
+
+      h2.mt-8.border-t.border-border.pt-5.text-sm.font-medium.text-muted-foreground = copy["optional"]
+      .mt-4.space-y-5
+        - (questions.keys - required).each do |field|
+          = render("question", field:, options: questions.fetch(field), copy:, mark: nil)
+
+      .mt-8.min-h-16 data-research-target="verify"
+      p.mt-2.text-sm.text-destructive data-research-target="verifyError" hidden=true = copy["verify_error"]
+      button.mt-4 class=primary_button type="button" disabled=true data-research-target="start" data-action="research#start" = copy["start"]
+      p.mt-2.text-center.text-sm.text-destructive data-research-target="startError" hidden=true = copy["offline"]
+      p.mt-4.text-xs.leading-relaxed.text-muted-foreground
+        = copy["small_print"]
+        br
+        = "#{copy["lead"]} · "
+        a.underline.underline-offset-2 href="mailto:#{copy["lead_email"]}" = copy["lead_email"]
+
+    section.pt-16.text-center data-research-target="resume" hidden=true
+      h1.text-2xl.font-bold.leading-snug = copy["title"]
+      p.mt-2.text-muted-foreground data-research-target="resumeNote"
+      button.mt-8 class=primary_button type="button" data-action="research#resume" = copy["resume"]
+
+    section data-research-target="annotate" hidden=true
+      .sticky.top-0.z-10.-mx-4.border-b.border-border.px-4.pt-3.pb-2 class="bg-background/95 backdrop-blur"
+        .flex.items-baseline.justify-between.gap-3
+          p.text-sm.font-medium.tabular-nums data-research-target="progressText" aria-live="polite"
+          p.text-xs.text-muted-foreground data-research-target="status" aria-live="polite"
+        .mt-2.h-1.5.overflow-hidden.rounded-full.bg-muted
+          .h-full.w-0.rounded-full.bg-brand.motion-safe:transition-all data-research-target="progressBar"
+      .mt-4.space-y-4 data-research-target="cards"
+      .mt-6.grid.grid-cols-2.gap-3
+        button.flex.min-h-12.items-center.justify-center.rounded-xl.border.border-border.font-medium.focus-visible:outline-none.focus-visible:ring-2.focus-visible:ring-ring.disabled:opacity-40[
+          type="button" data-research-target="previous" data-action="research#previous" ] = copy["previous"]
+        button.flex.min-h-12.items-center.justify-center.rounded-xl.bg-primary.font-bold.text-primary-foreground.focus-visible:outline-none.focus-visible:ring-2.focus-visible:ring-ring.focus-visible:ring-offset-2[
+          type="button" data-research-target="next" data-action="research#next" ] = copy["next"]
+        button.flex.min-h-12.items-center.justify-center.rounded-xl.bg-primary.font-bold.text-primary-foreground.focus-visible:outline-none.focus-visible:ring-2.focus-visible:ring-ring.focus-visible:ring-offset-2[
+          type="button" hidden=true data-research-target="finish" data-action="research#finish" ] = copy["finish"]
+
+    section.pt-12 data-research-target="thanks" hidden=true
+      h1.text-2xl.font-bold.leading-snug = copy["thanks"]
+      p.mt-2.text-muted-foreground = copy["thanks_line"]
+      p.mt-4.rounded-lg.bg-muted.px-3.py-2 data-research-target="done" hidden=true = copy["done"]
+      label.mt-6.block
+        span.mb-1.5.block.font-medium = copy["comment"]
+        textarea.min-h-24.w-full.rounded-lg.border.border-border.bg-background.p-3.text-base.focus-visible:outline-none.focus-visible:ring-2.focus-visible:ring-ring[
+          maxlength=ResearchParticipant::COMMENT_LIMIT data-research-target="comment" data-action="input->research#commentInput blur->research#commentBlur" ]
+      p.mt-1.min-h-4.text-xs.text-muted-foreground data-research-target="status" aria-live="polite"
+      button.mt-4 class=primary_button type="button" data-research-target="more" data-action="research#more" = copy["more"]
+      p.mt-2.text-center.text-sm.text-destructive data-research-target="moreError" hidden=true = copy["offline"]
+
+      section.mt-10.rounded-xl.border.border-border.p-4 data-research-target="contact" aria-labelledby="research-contact"
+        h2#research-contact.font-medium = copy.dig("contact", "prompt")
+        form.mt-4.space-y-4 data-research-target="contactForm" data-action="submit->research#contact" novalidate=true
+          label.block
+            span.mb-1.5.block.text-sm = copy.dig("contact", "name")
+            input type="text" class=field_class maxlength=ResearchContact::NAME_LIMIT autocomplete="name" data-research-target="contactName"
+          label.block
+            span.mb-1.5.block.text-sm = copy.dig("contact", "email")
+            input type="email" class=field_class maxlength=ResearchContact::EMAIL_LIMIT autocomplete="email" inputmode="email" data-research-target="contactEmail"
+          label.flex.min-h-11.items-center.gap-3
+            input type="checkbox" class=check_class data-research-target="contactCredit"
+            span = copy.dig("contact", "credit")
+          label.flex.min-h-11.items-center.gap-3
+            input type="checkbox" class=check_class data-research-target="contactResults"
+            span = copy.dig("contact", "results")
+          p.text-xs.leading-relaxed.text-muted-foreground = copy.dig("contact", "note")
+          p.text-sm.text-destructive data-research-target="contactError" aria-live="polite" hidden=true
+          button.flex.min-h-12.w-full.items-center.justify-center.rounded-xl.border.border-border.font-medium.focus-visible:outline-none.focus-visible:ring-2.focus-visible:ring-ring.disabled:opacity-40[
+            type="submit" data-research-target="contactSubmit" ] = copy.dig("contact", "submit")
+        p.mt-3.font-medium.text-success data-research-target="contactSaved" aria-live="polite" hidden=true = copy.dig("script", "contact_saved")
+
+      h2.mt-10.text-sm.font-medium.text-muted-foreground = copy["results_title"]
+      ul.mt-2.space-y-2.text-sm
+        - {"twfilter" => "https://github.com/taiwan-corpora/twfilter", "twfilter-tables" => "https://huggingface.co/datasets/taiwan-corpora/twfilter-tables", "twngrams" => "https://huggingface.co/datasets/taiwan-corpora/twngrams", "TaiwanCards" => "https://taiwancards.app"}.each do |name, href|
+          li
+            a.font-medium.text-brand.underline.underline-offset-2 href=href target="_blank" rel="noopener" = name
+            span.text-muted-foreground = " · #{copy.dig("results", name)}"
+
+    template data-research-target="cardTemplate"
+      article.rounded-xl.border.border-border.bg-card.p-4
+        .flex.items-start.justify-between.gap-3
+          p.font-hanzi.text-2xl.leading-relaxed lang=copy["lang"] data-sentence=true
+          span.mt-1.shrink-0.text-sm.font-bold.text-success data-saved=true hidden=true aria-label=copy.dig("card", "saved") ✓
+        .mt-3.grid.grid-cols-2.gap-2.sm:grid-cols-4 role="group" aria-label=copy.dig("card", "question")
+          - copy.dig("card", "verdicts").each do |verdict, label|
+            button.flex.min-h-12.items-center.justify-center.rounded-lg.border.border-border.bg-background.px-2.font-medium.motion-safe:transition-colors.hover:bg-muted.focus-visible:outline-none.focus-visible:ring-2.focus-visible:ring-ring.aria-pressed:border-primary.aria-pressed:bg-primary.aria-pressed:text-primary-foreground[
+              type="button" aria-pressed="false" data-verdict=verdict data-action="research#verdict" ] = label
+        p.mt-3.text-sm.text-muted-foreground data-hint=true hidden=true = copy.dig("card", "hint")
+        button.mt-2.inline-flex.min-h-11.items-center.text-sm.text-muted-foreground.underline.underline-offset-2.focus-visible:outline-none.focus-visible:ring-2.focus-visible:ring-ring[
+          type="button" data-note-toggle=true data-action="research#openNote" ] = copy.dig("card", "note_toggle")
+        textarea.mt-1.min-h-20.w-full.rounded-lg.border.border-border.bg-background.p-3.text-base.focus-visible:outline-none.focus-visible:ring-2.focus-visible:ring-ring[
+          hidden=true maxlength=ResearchRating::NOTE_LIMIT aria-label=copy.dig("card", "note") data-note=true data-action="input->research#noteInput blur->research#noteBlur" ]

@@ -1,0 +1,222 @@
+tw:
+  lang: zh-Hant-TW
+  og_locale: zh_TW
+  turnstile_language: zh-tw
+  title: 這句話，像臺灣人寫的嗎？
+  description: 每組 30 句，大概 4 分鐘。點一下就好，隨時可以離開。
+  short_link_label: 沒有自動轉跳的話，點這裡
+  paused: 問卷暫停中，晚點再來喔
+  intro:
+    - 看一句，憑第一感覺點一下就好。沒有標準答案，不用想太久。
+    - 只看用詞跟語感，不用管內容對不對。
+    - 每組 30 句，大概 4 分鐘。隨時可以離開，答過的會自動存。
+    - 網路上很多繁體中文其實是簡體轉過來的。你的感覺能幫我們找出真正的臺灣華語，做成免費公開的研究資料。
+  required: 必填
+  choose: 請選擇
+  minor: 謝謝你！這次只開放 18 歲以上參加 🙏
+  optional: 以下選填
+  questions:
+    age: 你幾歲？
+    grew_up: 國小到高中主要在哪裡讀？
+    china_stay: 在中國住過多久？
+    lives_in: 現在住哪裡？
+    father: 爸爸在哪裡長大？
+    mother: 媽媽在哪裡長大？
+    home_languages: 家裡除了華語還說什麼？（可複選）
+    china_apps: 平常會用小紅書、抖音、B 站嗎？
+    text_work: 工作跟文字有關嗎？（老師、編輯、記者、翻譯…）
+    gender: 性別
+  options:
+    age:
+      under18: 未滿 18
+      "65+": 65 以上
+    grew_up:
+      abroad: 國外
+    lives_in:
+      abroad: 國外
+    father: &tw_parents
+      taiwan: 臺灣
+      china: 中國
+      hk_macau: 港澳
+      southeast_asia: 東南亞
+      other: 其他
+      skip: 不想說
+    mother: *tw_parents
+    home_languages:
+      taiwanese: 臺語
+      hakka: 客語
+      indigenous: 原住民族語
+      cantonese: 粵語
+      southeast_asian: 東南亞語言
+      english: 英文
+      japanese: 日文
+      other: 其他
+      mandarin_only: 只說華語
+    china_stay:
+      never: 沒住過
+      under1: 不到 1 年
+      1-3: 1–3 年
+      over3: 超過 3 年
+    china_apps:
+      rarely: 幾乎不用
+      sometimes: 有時候
+      daily: 每天
+    text_work:
+      "yes": 有
+      "no": 沒有
+    gender:
+      female: 女
+      male: 男
+      other: 其他
+      skip: 不想說
+  verify_error: 驗證沒過，再試一次
+  start: 開始
+  offline: 連不上網路，等一下再試一次
+  small_print: 回答是匿名的，不用註冊。最後可以留名字跟 Email（選填），會跟回答分開存。
+  lead: 研究負責人：丁丹旭 Den Patin
+  lead_email: hi@dpat.in
+  resume: 繼續上次的進度
+  previous: 上一頁
+  next: 下一頁
+  finish: 完成並送出
+  thanks: 謝謝你！🙌
+  thanks_line: 你的回答對臺灣華語的開放研究很有幫助。
+  done: 全部的句子你都答完了，太強了！
+  comment: 還有想說的嗎？（選填，什麼語言都可以）
+  more: 再做一組（30 句）
+  results_title: 結果會用在這裡：
+  results:
+    twfilter: 分辨臺灣用語的開源工具
+    twfilter-tables: 臺灣跟中國用詞的對照資料
+    twngrams: 臺灣華語的詞頻資料
+    TaiwanCards: 學臺灣華語的網站
+  card:
+    question: 這句話，像臺灣人寫的嗎？
+    verdicts:
+      4: 像
+      3: 有點像
+      2: 不太像
+      1: 不像
+    saved: 已儲存
+    hint: 哪裡不像？點一下那幾個字（可略過）
+    note_toggle: ＋備註
+    note: 備註
+  contact:
+    prompt: 想列入致謝名單，或收到研究結果嗎？（選填）
+    name: 名字（會公開在致謝名單）
+    email: Email（只用來寄結果，寄完就刪）
+    credit: 把我的名字放進致謝名單
+    results: 結果出來寄給我
+    note: 名字跟 Email 分開存，不會跟你的回答連在一起。
+    submit: 送出
+  script:
+    saved: 已儲存 ✓
+    saving: 儲存中…
+    offline: 離線中，連上網路後會自動儲存
+    resume_note: 第 %{batch} 組 · 已答 %{done}／%{total}
+    progress: 第 %{page}／%{pages} 頁 · 已答 %{done}／%{total}
+    contact_saved: 收到了，謝謝！
+    contact_pick: 請至少勾一個
+    contact_name: 要放進致謝名單，請填名字
+    contact_email: 要收到結果，請填正確的 Email
+    contact_failed: 沒送出去，等一下再試一次
+
+cn:
+  lang: zh-Hans-CN
+  og_locale: zh_CN
+  turnstile_language: zh-cn
+  title: 这句话像大陆人写的吗？
+  description: 每组 30 句，大概 4 分钟。点一下就行，随时可以退出。
+  short_link_label: 如果没有自动跳转，请点这里
+  paused: 问卷暂停中，晚点再来吧
+  intro:
+    - 看一句，凭第一感觉点一下就行。没有标准答案，不用多想。
+    - 只看用词和语感，不用管内容对不对。
+    - 每组 30 句，大概 4 分钟。随时可以退出，答过的会自动保存。
+    - 你的判断能帮我们研究大陆和台湾的用语差异，做成免费公开的语言研究数据。
+  required: 必填
+  choose: 请选择
+  minor: 谢谢你！这次只限 18 岁以上参加 🙏
+  optional: 以下选填
+  questions:
+    age: 你多大？
+    grew_up: 小学到高中主要在哪里上的学？
+    outside_stay: 在大陆以外生活过多久？
+    taiwan_media: 平时会看台湾的电视剧、综艺或者视频吗？
+    text_work: 工作和文字有关吗？（老师、编辑、记者、翻译…）
+    gender: 性别
+  options:
+    age:
+      under18: 未满 18
+      "65+": 65 以上
+    grew_up:
+      hk_mo_tw: 港澳台
+      abroad: 国外
+    outside_stay:
+      never: 没有
+      under1: 不到 1 年
+      1-3: 1–3 年
+      over3: 3 年以上
+    taiwan_media:
+      rarely: 几乎不看
+      sometimes: 有时候
+      often: 经常
+    text_work:
+      "yes": 有
+      "no": 没有
+    gender:
+      female: 女
+      male: 男
+      other: 其他
+      skip: 不想说
+  verify_error: 验证没通过，再试一次
+  start: 开始
+  offline: 网络连不上，等会儿再试一次
+  small_print: 回答是匿名的，不用注册。最后可以留名字和邮箱（选填），和回答分开保存。
+  lead: 研究负责人：丁丹旭 Den Patin
+  lead_email: hi@dpat.in
+  resume: 继续上次的进度
+  previous: 上一页
+  next: 下一页
+  finish: 完成并提交
+  thanks: 谢谢你！🙌
+  thanks_line: 你的回答对大陆和台湾用语差异的开放研究很有帮助。
+  done: 所有句子你都答完了，太厉害了！
+  comment: 还有什么想说的吗？（选填，用什么语言都行）
+  more: 再来一组（30 句）
+  results_title: 结果会用在这些地方：
+  results:
+    twfilter: 区分台湾用语的开源工具
+    twfilter-tables: 大陆和台湾用词对照数据
+    twngrams: 台湾华语词频数据
+    TaiwanCards: 学台湾华语的网站
+  card:
+    question: 这句话像大陆人写的吗？
+    verdicts:
+      4: 像
+      3: 有点像
+      2: 不太像
+      1: 不像
+    saved: 已保存
+    hint: 哪里不像？点一下那几个字（可以跳过）
+    note_toggle: ＋备注
+    note: 备注
+  contact:
+    prompt: 想出现在致谢名单里，或者收到研究结果吗？（选填）
+    name: 名字（会公开在致谢名单里）
+    email: 邮箱（只用来发结果，发完就删）
+    credit: 把我的名字放进致谢名单
+    results: 结果出来后发邮件告诉我
+    note: 名字和邮箱分开保存，不会和你的回答放在一起。
+    submit: 提交
+  script:
+    saved: 已保存 ✓
+    saving: 保存中…
+    offline: 网络断了，联网后会自动保存
+    resume_note: 第 %{batch} 组 · 已答 %{done}／%{total}
+    progress: 第 %{page}／%{pages} 页 · 已答 %{done}／%{total}
+    contact_saved: 收到了，谢谢！
+    contact_pick: 请至少勾选一项
+    contact_name: 要放进致谢名单的话，请填名字
+    contact_email: 要收到结果的话，请填正确的邮箱
+    contact_failed: 没提交成功，等会儿再试一次

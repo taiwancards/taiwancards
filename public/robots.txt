@@ -220,6 +220,8 @@ Disallow: /*/s/
 Disallow: /auth/
 Disallow: /export
 Disallow: /configurations/
+Disallow: /research_tw
+Disallow: /research_cn
 Crawl-delay: 5
 
 Sitemap: https://study.taiwancards.app/sitemap.xml

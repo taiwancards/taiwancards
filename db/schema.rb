@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_06_120000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_13_054551) do
   # These are extensions that must be enabled in order to support this database
   enable_extension("pg_catalog.plpgsql")
   enable_extension("pg_trgm")
@@ -611,6 +611,59 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_06_120000) do
     t.index(["user_id", "created_at"], name: "index_reminder_deliveries_on_user_id_and_created_at")
   end
 
+  create_table("research_contacts", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade) do |t|
+    t.string("name", limit: 100)
+    t.string("email", limit: 254)
+    t.boolean("credit", default: false, null: false)
+    t.boolean("results", default: false, null: false)
+    t.string("edition", null: false)
+    t.date("created_on", null: false)
+    t.check_constraint("NOT credit OR name IS NOT NULL", name: "research_contacts_credit_name")
+    t.check_constraint("NOT results OR email IS NOT NULL", name: "research_contacts_results_email")
+    t.check_constraint("credit OR results", name: "research_contacts_purpose")
+    t.check_constraint(
+      "edition::text = ANY (ARRAY['tw'::character varying, 'cn'::character varying]::text[])",
+      name: "research_contacts_edition"
+    )
+  end
+
+  create_table("research_participants", force: :cascade) do |t|
+    t.string("token", null: false)
+    t.string("edition", null: false)
+    t.jsonb("background", default: {}, null: false)
+    t.text("comment")
+    t.integer("batches_done", default: 0, null: false)
+    t.string("source_code", limit: 32)
+    t.datetime("consented_at")
+    t.boolean("contact_left", default: false, null: false)
+    t.datetime("created_at", null: false)
+    t.datetime("updated_at", null: false)
+    t.index(["token"], name: "index_research_participants_on_token", unique: true)
+    t.check_constraint(
+      "edition::text = ANY (ARRAY['tw'::character varying, 'cn'::character varying]::text[])",
+      name: "research_participants_edition"
+    )
+  end
+
+  create_table("research_ratings", force: :cascade) do |t|
+    t.bigint("research_participant_id", null: false)
+    t.string("item_key", null: false)
+    t.integer("verdict", limit: 2)
+    t.jsonb("marks", default: [], null: false)
+    t.text("note")
+    t.integer("elapsed_ms")
+    t.integer("batch")
+    t.datetime("created_at", null: false)
+    t.datetime("updated_at", null: false)
+    t.index(["item_key"], name: "index_research_ratings_on_item_key")
+    t.index(
+      ["research_participant_id", "item_key"],
+      name: "index_research_ratings_on_research_participant_id_and_item_key",
+      unique: true
+    )
+    t.check_constraint("verdict >= 1 AND verdict <= 4", name: "research_ratings_verdict_range")
+  end
+
   create_table("scan_credentials", force: :cascade) do |t|
     t.text("secret")
     t.string("hint")
@@ -889,6 +942,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_06_120000) do
   add_foreign_key("reading_texts", "users")
   add_foreign_key("register_samples", "content_sources", on_delete: :cascade)
   add_foreign_key("reminder_deliveries", "users", on_delete: :cascade)
+  add_foreign_key("research_ratings", "research_participants", on_delete: :cascade)
   add_foreign_key("scans", "users", on_delete: :cascade)
   add_foreign_key("sense_examples", "content_sources")
   add_foreign_key("sense_examples", "lexeme_senses")
