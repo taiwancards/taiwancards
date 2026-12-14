@@ -45,6 +45,13 @@ RSpec.describe "Research annotation", :no_auth do
           "data-research-edition-value=\"tw\""
         )
       )
+      expect(response.body).to(
+        match(/data-research-target="annotate".*?<h1[^>]*>這句話，像臺灣人寫的嗎？/m)
+      )
+      expect(
+        response.body.scan(/<button[^>]*data-verdict[^>]*><span[^>]*>[^<]+<\/span><span[^>]*>臺灣人寫的</).size
+      )
+        .to(eq(4))
       expect(response.body).not_to(include("csrf-token", "zh-Hans-CN", "大陆"))
       expect(response.body).to(
         include(
@@ -132,6 +139,11 @@ RSpec.describe "Research annotation", :no_auth do
           "zh-cn"
         )
       )
+      expect(response.body).to(match(/data-research-target="annotate".*?<h1[^>]*>这句话像大陆人写的吗？/m))
+      expect(
+        response.body.scan(/<button[^>]*data-verdict[^>]*><span[^>]*>[^<]+<\/span><span[^>]*>大陆人写的</).size
+      )
+        .to(eq(4))
       expect(response.body).not_to(include("zh-Hant-TW", "臺北市", "在中國住過多久", "小紅書"))
       expect(Locales.prefixable?("/research_cn")).to(be(false))
     end
@@ -142,7 +154,11 @@ RSpec.describe "Research annotation", :no_auth do
       json(
         :post,
         "/research_cn/participants",
-        {turnstile: "t", consent: true, background: {age: "18-24", grew_up: "广东省", outside_stay: "1-3", china_stay: "never"}}
+        {
+          turnstile: "t",
+          consent: true,
+          background: {age: "18-24", grew_up: "广东省", outside_stay: "1-3", china_stay: "never"}
+        }
       )
 
       expect(response).to(have_http_status(:created))
@@ -293,7 +309,9 @@ RSpec.describe "Research annotation", :no_auth do
     it "is rate limited" do
       allow(Research::ParticipantsController.cache_store).to(receive(:increment).and_return(1_000))
 
-      expect { json(:post, "/research_tw/participants", {turnstile: "x", consent: true}) }.not_to(change(ResearchParticipant, :count))
+      expect { json(:post, "/research_tw/participants", {turnstile: "x", consent: true}) }.not_to(
+        change(ResearchParticipant, :count)
+      )
       expect(response).to(have_http_status(:too_many_requests))
     end
   end

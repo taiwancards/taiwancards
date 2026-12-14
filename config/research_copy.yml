@@ -92,6 +92,7 @@ tw:
     TaiwanCards: 學臺灣華語的網站
   card:
     question: 這句話，像臺灣人寫的嗎？
+    object: 臺灣人寫的
     verdicts:
       4: 像
       3: 有點像
@@ -191,6 +192,7 @@ cn:
     TaiwanCards: 学台湾华语的网站
   card:
     question: 这句话像大陆人写的吗？
+    object: 大陆人写的
     verdicts:
       4: 像
       3: 有点像

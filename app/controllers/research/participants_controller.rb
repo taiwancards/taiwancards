@@ -16,12 +16,15 @@ module Research
       return head(:unprocessable_content) unless Turnstile.new.verify(params[:turnstile], host: request.host)
 
       joined = ResearchParticipant.transaction do
-        ResearchParticipant.create!(
-          edition:,
-          source_code: ResearchParticipant.source_code(params[:source]),
-          consented_at: Time.current
-        ).tap { |participant| participant.answer!(background) }
+        ResearchParticipant
+          .create!(
+            edition:,
+            source_code: ResearchParticipant.source_code(params[:source]),
+            consented_at: Time.current
+          )
+          .tap { |participant| participant.answer!(background) }
       end
+
       render(json: {token: joined.token}, status: :created)
     end
 
