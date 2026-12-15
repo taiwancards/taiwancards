@@ -1,10 +1,7 @@
 # frozen_string_literal: true
 
 class SentencesController < ApplicationController
-  allow_unauthenticated_access
-  publicly_cacheable
-  include Filtered
-  filtered_by :word
+  publicly_cacheable only: :show
 
   PER_PAGE = Sentences::Browse::PER_PAGE
 
@@ -26,6 +23,12 @@ class SentencesController < ApplicationController
   end
 
   private
+
+  def require_authentication
+    return if authenticated? || Offline.rendering?
+
+    redirect_to(login_examples_path(return_to: request.fullpath))
+  end
 
   def locate(reference)
     scope = Lexeme.where(kind: :sentence).visible_to(current_user)

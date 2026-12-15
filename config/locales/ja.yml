@@ -1840,6 +1840,8 @@ ja:
     interface_language: 表示言語
     login_title: ログイン
     login_subtitle: ログインして学習を続けましょう。
+    examples_title: "例文を見るにはログインしてください"
+    examples_reason: "ボットがこうしたページを何十万件もダウンロードし、サーバー代がかさむようになりました。ご利用はこれまでどおり無料です。ログインすると、開こうとしていたページがすぐに表示されます。"
     login_open_title: "ログインなしで"
     login_open: "辞書、言葉の解説、読み物、台湾のセクションは誰でも読めます。"
     login_account_title: "ログインすると"

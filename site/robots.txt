@@ -176,7 +176,7 @@ Disallow: /
 
 User-agent: *
 Disallow: /search
-Disallow: /*/sentences/
+Disallow: /*/sentences
 Disallow: /*word=
 Disallow: /*page=
 Disallow: /*mark=

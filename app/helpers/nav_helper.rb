@@ -226,7 +226,7 @@ module NavHelper
   end
 
   def default_mobile_tabs
-    return [characters_path, dict_path, sentences_path, everyday_path] if current_user.nil?
+    return [characters_path, dict_path, grammar_path, everyday_path] if current_user.nil?
 
     case current_user.goal
     when "tocfl"

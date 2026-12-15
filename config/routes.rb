@@ -124,6 +124,7 @@ Rails.application.routes.draw do
     root("landing#show")
 
     get("login", to: "sessions#new")
+    get("login/examples", to: "sessions#examples", as: :login_examples)
     delete("logout", to: "sessions#destroy")
 
     get("licenses", to: "pages#licenses")

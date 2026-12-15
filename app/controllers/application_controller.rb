@@ -21,7 +21,7 @@ class ApplicationController < ActionController::Base
 
   rescue_from ActiveRecord::RecordNotFound, with: :render_not_found
 
-  helper_method :lexeme_page_path
+  helper_method :lexeme_page_path, :address_to_translate
 
   def lexeme_page_path(lexeme)
     case lexeme.kind.to_s
@@ -43,6 +43,8 @@ class ApplicationController < ActionController::Base
   private
 
   def any_browser? = false
+
+  def address_to_translate = request.fullpath
 
   def numeric_id(value)
     value.to_s.match?(/\A\d+\z/) ? value : nil

@@ -1901,6 +1901,8 @@ en:
     interface_language: Interface language
     login_title: Sign in
     login_subtitle: Sign in to continue studying.
+    examples_title: "Sign in to see the example sentences"
+    examples_reason: "Bots downloaded hundreds of thousands of these pages, and the server got too expensive to run. It's all still free: sign in, and the page you came for opens right away."
     login_open_title: "Without an account"
     login_open: "The dictionary, the language guides, the texts and the Taiwan sections are open to everyone."
     login_account_title: "With an account"

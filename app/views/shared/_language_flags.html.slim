@@ -11,6 +11,6 @@ nav.flex.items-center class=local_assigns[:css] aria-label=t("nav.interface_lang
         class: flag_classes, lang: code, title: label, aria: {label:} do
         = language_flag(code)
     - else
-      = link_to Locales.swap(request.fullpath, code), class: flag_classes, lang: code, hreflang: code, title: label,
+      = link_to Locales.swap(address_to_translate, code), class: flag_classes, lang: code, hreflang: code, title: label,
         aria: {label:}, data: remember_language(code) do
         = language_flag(code)

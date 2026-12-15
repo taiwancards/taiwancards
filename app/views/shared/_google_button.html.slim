@@ -1,7 +1,7 @@
 - terms_link = "underline underline-offset-2 hover:text-foreground"
 
 .space-y-2
-  = button_to "/auth/google_oauth2?#{{intent: OmniauthCallbacksController::SIGN_IN, locale: I18n.locale}.to_query}", data: {turbo: false},
+  = button_to "/auth/google_oauth2?#{{intent: OmniauthCallbacksController::SIGN_IN, locale: I18n.locale}.to_query}", data: {turbo: false}, authenticity_token: (false if sessionless?),
     class: "flex w-full items-center justify-center gap-2 rounded-lg bg-primary px-4 py-3 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90" do
     span = t("auth.continue_google")
   p#sign-in-terms.text-center.text-xs.leading-relaxed.text-muted-foreground

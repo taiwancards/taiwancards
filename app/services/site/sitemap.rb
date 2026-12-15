@@ -10,7 +10,6 @@ module Site
     HUBS = %w[
       /dict
       /characters
-      /sentences
       /chengyu
       /liangci
       /liangci/game

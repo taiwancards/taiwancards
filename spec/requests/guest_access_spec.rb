@@ -6,7 +6,6 @@ RSpec.describe "Guest access", :no_auth do
   OPEN_PAGES = %w[
     /characters
     /dict
-    /sentences
     /chengyu
     /liangci
     /radicals
@@ -80,7 +79,6 @@ RSpec.describe "Guest access", :no_auth do
 
   it "reads a section without an account, but does not walk it word by word" do
     {
-      "/sentences" => {word: "水果"},
       "/dict" => {q: "水果"},
       "/characters" => {q: "水"},
       "/chengyu" => {q: "水果"}
@@ -145,6 +143,7 @@ RSpec.describe "Guest access", :no_auth do
       )
     sentence = create(:lexeme, kind: :sentence, text: "我去學校。", content_sources: [source])
 
+    sign_in(create(:user))
     get("/en/sentences/#{sentence.public_id}")
 
     expect(response).to(have_http_status(:ok))

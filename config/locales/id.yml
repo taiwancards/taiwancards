@@ -1840,6 +1840,8 @@ id:
     interface_language: Bahasa antarmuka
     login_title: Masuk
     login_subtitle: Masuk untuk lanjut belajar.
+    examples_title: "Masuk untuk melihat contoh kalimat"
+    examples_reason: "Bot sudah mengunduh ratusan ribu halaman seperti ini, sampai biaya server membengkak. Buatmu semuanya tetap gratis: cukup masuk, halaman yang kamu tuju langsung terbuka."
     login_open_title: "Tanpa akun"
     login_open: "Kamus, panduan bahasa, bacaan, dan bagian tentang Taiwan terbuka untuk semua orang."
     login_account_title: "Dengan akun"

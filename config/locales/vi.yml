@@ -1849,6 +1849,8 @@ vi:
     interface_language: Ngôn ngữ giao diện
     login_title: Đăng nhập
     login_subtitle: Đăng nhập để tiếp tục học.
+    examples_title: "Đăng nhập để xem các câu ví dụ"
+    examples_reason: "Bot đã tải về hàng trăm nghìn trang như thế này, khiến chi phí máy chủ tăng quá cao. Với bạn, mọi thứ vẫn miễn phí: chỉ cần đăng nhập là trang bạn muốn xem sẽ mở ra ngay."
     login_open_title: "Không cần đăng nhập"
     login_open: "Từ điển, các bài về ngôn ngữ, các bài đọc và các mục về Đài Loan đều mở cho mọi người."
     login_account_title: "Khi đăng nhập"

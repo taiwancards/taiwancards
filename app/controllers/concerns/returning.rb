@@ -23,6 +23,16 @@ module Returning
     nil
   end
 
+  def path_behind_gate(address)
+    uri = URI.parse(address.to_s)
+    return nil unless uri.host.nil? || uri.host == request.host
+    return nil unless Locales.strip(uri.path.to_s) == Locales.strip(login_examples_path)
+
+    Rack::Utils.parse_query(uri.query)["return_to"].to_s
+  rescue URI::InvalidURIError
+    nil
+  end
+
   def own_path?(path)
     return false if path.blank? || !path.start_with?("/") || path.start_with?("//")
 

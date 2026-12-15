@@ -42,13 +42,12 @@ RSpec.describe "Public caching" do
     collection = Collection.create!(kind: :tocfl, name: "TOCFL Band A · A1", level_tag: "A1", position: 2)
     create(:lexeme, text: "學校", readings: {"pinyin" => "xuéxiào", "zhuyin" => "ㄒㄩㄝˊ ㄒㄧㄠˋ"})
     create(:lexeme, :character, text: "學", readings: {"pinyin" => "xué", "zhuyin" => "ㄒㄩㄝˊ"})
-    sentence = create(:lexeme, :sentence, text: "我們學校很大。", segments: %w[我們 學校 很 大 。])
 
     {
       "/tocfl/:id" => "/tocfl/#{collection.id}",
       "/dict/:text" => "/dict/#{CGI.escape("學校")}",
       "/characters/:text" => "/characters/#{CGI.escape("學")}",
-      "/sentences/:id" => "/sentences/#{sentence.to_param}",
+      "/sentences/:id" => nil,
       "/kanji" => "/ja/kanji"
     }
   end

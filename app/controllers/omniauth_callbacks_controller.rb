@@ -15,6 +15,7 @@ class OmniauthCallbacksController < ApplicationController
 
       redirect_to(profile_path, notice: t("auth.google_linked"))
     else
+      remember_return_path(path_behind_gate(request.env["omniauth.origin"]))
       existing = User.exists?(google_uid: auth.uid) ||
         User.exists?(email: auth.info.email.to_s.downcase) ||
         User.exists?(google_email: auth.info.email.to_s.downcase)
@@ -42,6 +43,7 @@ class OmniauthCallbacksController < ApplicationController
   end
 
   def failure
+    remember_return_path(path_behind_gate(params[:origin])) unless authenticated?
     return redirect_to(login_path, alert: t("auth.oauth_failed")) unless authenticated?
     return redirect_to(origin_path, allow_other_host: false) unless params[:message] == "access_denied"
     return redirect_to(profile_backup_path, alert: t("auth.drive_declined")) if current_user.google_linked?

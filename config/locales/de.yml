@@ -1843,6 +1843,8 @@ de:
     interface_language: Sprache der Oberfläche
     login_title: Anmelden
     login_subtitle: Melde dich an, um weiterzulernen.
+    examples_title: "Melde dich an, um die Beispielsätze zu sehen"
+    examples_reason: "Bots haben Hunderttausende solcher Seiten heruntergeladen, und der Server wurde dadurch zu teuer. Für dich bleibt alles kostenlos: Nach der Anmeldung landest du direkt auf der Seite, die du öffnen wolltest."
     login_open_title: "Ohne Konto"
     login_open: "Wörterbuch, Sprachratgeber, Texte und die Taiwan-Bereiche sind für alle offen."
     login_account_title: "Mit Konto"

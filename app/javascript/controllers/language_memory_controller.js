@@ -7,5 +7,6 @@ export default class extends Controller {
 
   remember() {
     document.cookie = `locale=${this.codeValue}; path=/; max-age=${YEAR}; samesite=lax`;
+    if (!this.element.search) this.element.search = window.location.search;
   }
 }

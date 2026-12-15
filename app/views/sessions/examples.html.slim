@@ -1,0 +1,6 @@
+- content_for(:title, t("auth.login_title"))
+- content_for(:robots, "noindex, follow")
+
+= render "sessions/sign_in" do
+  h1.mt-4.text-lg.font-semibold.leading-snug.text-balance = t("auth.examples_title")
+  p.mt-2.text-sm.leading-relaxed.text-pretty.text-muted-foreground = t("auth.examples_reason")
