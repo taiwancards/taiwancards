@@ -469,12 +469,15 @@ module Deploy
       },
       "moe_senses" => -> {
         importer = Huayu::SenseImporter.new
-        next :skipped unless importer.drift?
+        update = Huayu::ConcisedUpdate.new
+        next :skipped unless importer.drift? || update.drift?
 
         importer.fill_missing
+        update.call if update.drift?
         Huayu::SenseMeaningFiller.new.call
         GLOSS_LOCALES.each { |locale| Huayu::LocaleGlossEnricher.new(locale:).call }
         Huayu::ExampleLinker.new.call
+        Huayu::SentenceMeaningFiller.new.call
         :ran
       },
       "sense_order" => -> {
