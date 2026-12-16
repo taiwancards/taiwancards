@@ -10,18 +10,19 @@ gem "anthropic", require: false
 gem "aws-sdk-s3", require: false
 gem "bcrypt"
 gem "bootsnap", require: false
-gem "dsprb", "~> 2.1", ">= 2.1.1"
-gem "dtwrb", "~> 1.2"
+gem "csv"
+gem "dsprb"
+gem "dtwrb"
 gem "fastimage", require: false
 gem "importmap-rails"
-gem "json", ">= 3.0"
+gem "json"
 gem "nokolexbor", require: false
 gem "omniauth-google-oauth2"
 gem "omniauth-rails_csrf_protection"
 gem "pg"
 gem "propshaft"
 gem "puma"
-gem "rack-brotli", "~> 2.0"
+gem "rack-brotli"
 gem "rails-i18n"
 gem "rexml", require: false
 gem "roo", require: false
@@ -30,7 +31,7 @@ gem "solid_cache"
 gem "stimulus-rails"
 gem "tailwindcss-rails"
 gem "turbo-rails"
-gem "twfilter", "~> 0.2"
+gem "twfilter"
 gem "tzinfo-data", platforms: %i[ windows jruby ]
 
 group :development, :test do

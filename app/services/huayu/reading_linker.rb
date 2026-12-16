@@ -31,6 +31,8 @@ module Huayu
           stats[:cleared] += 1
         end
 
+        next if reading == row.stored
+
         pending[reading] << row.id
         queued += 1
         next if queued < BATCH

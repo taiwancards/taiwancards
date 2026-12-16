@@ -13,6 +13,7 @@ module Lexemes
 
     SCORE_MIN = 1.0
     SCORE_MAX = 999.0
+    SCORE_TOLERANCE = 0.5
 
     def call
       char_scores = character_scores
@@ -157,8 +158,16 @@ module Lexemes
       span = [ordered.length - 1, 1].max
       step = (SCORE_MAX - SCORE_MIN) / span
 
-      rows = ordered.each_with_index.map { |(id, _raw), position| [id, SCORE_MIN + (position * step)] }
+      rows = ordered.each_with_index.filter_map do |(id, _raw), position|
+        score = SCORE_MIN + (position * step)
+        [id, score] if moved?(stored_scores[id], score)
+      end
+
       Bulk.patch(target: "lexemes", columns: {"score" => "float8"}, rows: rows)
     end
+
+    def moved?(stored, score) = stored.nil? || (stored - score).abs > SCORE_TOLERANCE
+
+    def stored_scores = @stored_scores ||= Lexeme.where.not(score: nil).pluck(:id, :score).to_h
   end
 end

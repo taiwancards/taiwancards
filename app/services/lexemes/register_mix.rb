@@ -7,6 +7,8 @@ module Lexemes
     SENTENCE_PRIOR = 1.0
     MIN_TOKENS = 50_000
     KINDS = %i[word collocation].freeze
+    SHARE_TOLERANCE = 0.002
+    EFFECTIVE_TOLERANCE = 0.02
 
     def initialize(io: $stdout, min_tokens: MIN_TOKENS, prior: PRIOR)
       @io = io
@@ -71,8 +73,28 @@ module Lexemes
       merged = "(#{stripped("lexemes.data")}) || register_patch.patch"
       execute(
         "UPDATE lexemes SET data = #{merged} FROM register_patch " \
-          "WHERE lexemes.id = register_patch.id AND lexemes.data IS DISTINCT FROM #{merged}"
+          "WHERE lexemes.id = register_patch.id AND (#{moved})"
       )
+    end
+
+    def moved
+      <<~SQL
+        lexemes.data -> 'register_n' IS DISTINCT FROM register_patch.patch -> 'register_n'
+        OR coalesce(
+          abs((lexemes.data ->> 'register_eff')::numeric - (register_patch.patch ->> 'register_eff')::numeric)
+            > #{EFFECTIVE_TOLERANCE} * (register_patch.patch ->> 'register_eff')::numeric,
+          TRUE
+        )
+        OR EXISTS (
+          SELECT 1
+          FROM generate_series(0, #{STYLE_COUNT - 1}) AS slot(position)
+          CROSS JOIN LATERAL (
+            SELECT (lexemes.data -> 'register_mix' ->> slot.position)::numeric AS stored,
+                   (register_patch.patch -> 'register_mix' ->> slot.position)::numeric AS fresh
+          ) AS share
+          WHERE coalesce(abs(share.stored - share.fresh) > #{SHARE_TOLERANCE}, share.stored IS DISTINCT FROM share.fresh)
+        )
+      SQL
     end
 
     def drop_scratch

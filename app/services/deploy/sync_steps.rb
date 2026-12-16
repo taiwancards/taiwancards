@@ -439,6 +439,13 @@ module Deploy
         merge.call
         :ran
       },
+      "missing_readings" => -> {
+        missing = Huayu::MissingReadings.new
+        next :skipped unless missing.drift?
+
+        missing.call
+        :ran
+      },
       "component_links" => -> {
         linker = Huayu::ComponentLinker.new
         next :skipped unless linker.drift?
@@ -465,13 +472,6 @@ module Deploy
         next :skipped unless overrides.drift?
 
         overrides.call
-        :ran
-      },
-      "missing_readings" => -> {
-        missing = Huayu::MissingReadings.new
-        next :skipped unless missing.drift?
-
-        missing.call
         :ran
       },
       "moe_senses" => -> {
