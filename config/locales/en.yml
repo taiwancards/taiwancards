@@ -23,7 +23,7 @@ en:
       heading: "What is stored, and why"
       items:
         - "Account. Your email address, your name and your Google account ID, received from Google when you sign in; your interface language and settings; your time zone, sent by your browser; the country your connection comes from, as our network provider reports it. This is what an account consists of."
-        - "Study. Your decks and the texts you paste in; every review with its date and timing; the days you studied; your answers and results in the course, the graded texts, the exam papers and the level test; your study plan. This is what schedules your reviews and shows your progress."
+        - "Study. Your decks and the texts you paste in; every review with its date and timing; the days you studied; your answers and results in the course, the graded texts, the mock tests and the level test; your study plan. This is what schedules your reviews and shows your progress."
         - "Voice. When you use the pronunciation check, your recording is sent to our own server, measured there and discarded. What stays is the scores and a voice profile, that is your pitch range and vowel measurements, so that later attempts are judged against your own voice. The app measures them itself: no outside speech service is involved. They are used only to score pronunciation, never to identify you. On the few test accounts that the author sets up to check the scoring, recordings are kept for the author to listen to; they are removed when the progress is reset or the account is deleted."
         - "Activity. Which pages a signed-in account opened, kept for 30 days; and, for as long as the account exists, the date of your last visit, the number of visits and the page you signed up from. This shows the author which parts of the app are used."
         - "Server logs. Our hosting and network providers log every request with its IP address and the address requested, search words included, for reliability and against abuse."
@@ -74,7 +74,7 @@ en:
     choices:
       heading: "Your rights and how to use them"
       items:
-        - "Use it without an account: the dictionary, the grammar, the reference sections, the course, the graded reading, the exam papers and the level test are open. Giving us your data is your choice, but without an account your progress cannot be saved."
+        - "Use it without an account: the dictionary, the grammar, the reference sections, the course, the graded reading, the mock tests and the level test are open. Giving us your data is your choice, but without an account your progress cannot be saved."
         - "Get a copy: Profile → Backups gives you a file with your profile, settings, voice profile, study history, decks, texts and plans. Scan texts, course and exam answers, the activity record and the record of letters are not in that file: ask for them by email."
         - "Correct: your name and settings in the profile, anything else on request."
         - "Delete: Profile → Backups → Delete account removes the account and everything in it at once. Or write to us and it will be done for you."
@@ -483,7 +483,7 @@ en:
       textbook: 'Lesson summaries from the book, with a breakdown and a "lesson known" mark.'
       textbook-phrases: "Phrase drills from the book — pattern substitutions, aloud and against the clock."
       stories: "The reading room: whole texts with the same breakdown the reader gives."
-      exams: "The official TOCFL mock papers with their audio, marked on your device."
+      exams: "The official TOCFL mock tests with their audio, scored on your device."
       radicals: "The 214 Kangxi radicals — stroke count, meaning, and the words they turn up in."
       characters: "Characters in full: readings, strokes, writing animation, etymology, words by reading."
       dict: "Words and collocations: numbered senses, thesaurus, measure words, corpus examples."
@@ -705,11 +705,11 @@ en:
     level_exam_hint: "%{count} tasks over the whole level"
     exam_lede: "%{count} mixed tasks drawn from all %{lessons} lessons of this level — words, fill-in-the-blank, word order and matching."
     exam_tasks: Test
-    exam_disclaimer: "This is a check on the course material, not a TOCFL paper. To practice in the real exam format, sit an official paper in"
+    exam_disclaimer: "This is a check on the course material, not a TOCFL test. To practice in the real exam format, take an official test in"
     exam_disclaimer_link: "the TOCFL exam hall"
     more: "More about this"
     glosses: "Words to know"
-    ticked: "ticked"
+    ticked: "checked"
     blocks:
       message: "Messages"
     sources:
@@ -767,9 +767,9 @@ en:
 
   exams:
     title: "TOCFL exam hall"
-    lede: "The official TOCFL mock papers in full: the same questions, the original recordings, the same time limits and score tables the TOCFL committee publishes. Practice at your own pace, or sit a paper in exam mode. Everything runs on your device and is marked against the official key. In Taiwan the test is now also given in a computer-adaptive form, which picks fewer questions to match your answers and does not let you go back."
-    credit: "The papers are official TOCFL mock tests © 國家華語測驗推動工作委員會 (Steering Committee for the Test of Proficiency – Huayu), offered here free for study."
-    empty: "No paper is ready yet. They are being prepared one by one."
+    lede: "The official TOCFL mock tests in full: the same questions, the original recordings, the same time limits and score tables the TOCFL committee publishes. Practice at your own pace, or take a test in exam mode. Everything runs on your device and is scored against the official key. In Taiwan the test is now also given in a computer-adaptive form, which picks fewer questions to match your answers and does not let you go back."
+    credit: "These are the official TOCFL mock tests © 國家華語測驗推動工作委員會 (Steering Committee for the Test of Proficiency – Huayu), offered here free for study."
+    empty: "No test is ready yet. They are being prepared one by one."
     band: "Band %{band}"
     set: "Set %{number}"
     skills:
@@ -785,7 +785,7 @@ en:
       A: "Levels 1–2 (入門級 and 基礎級), roughly A1–A2: everyday situations and short texts."
       B: "Levels 3–4 (進階級 and 高階級), roughly B1–B2: longer dialogues, notices and articles."
       C: "Levels 5–6 (流利級 and 精通級), roughly C1–C2: talks, reports and demanding prose."
-    format_title: "How the paper is built"
+    format_title: "How the test is built"
     format_line: "%{skill}: %{questions}, %{minutes} min"
     plays_once: "heard once"
     plays_twice: "heard twice"
@@ -793,16 +793,16 @@ en:
     setup_title: "How do you want to sit it?"
     practice_hint: "Move freely between questions, replay the audio as often as you like and check any answer as you go."
     exam_hint_listening: "The official recording runs by itself in the official order, with the official number of plays and pauses. No pausing, skipping or replaying, but you can still mark answers while it moves on."
-    exam_hint_reading: "The whole paper under its official %{minutes}-minute countdown. Move around the paper freely; it is handed in automatically when time runs out."
-    exam_time_missing: "Exam mode is not available for this paper: its time limit is missing from our copy. Practice works as usual."
+    exam_hint_reading: "The whole test under its official %{minutes}-minute countdown. Move around the test freely; it is handed in automatically when time runs out."
+    exam_time_missing: "Exam mode is not available for this test: its time limit is missing from our copy. Practice works as usual."
     adaptive_label: "No going back (exam mode only)"
-    adaptive_hint: "The computer-based test taken in Taiwan never lets you return to a question. With this switch each question closes when the pause after its recording ends, timed as on this paper, and you cannot go back to it. The questions are still this paper's, and the score stays on this paper's scale."
+    adaptive_hint: "The computer-based test taken in Taiwan never lets you return to a question. With this switch each question closes when the pause after its recording ends, timed as on this test, and you cannot go back to it. The questions are still this test's, and the score stays on this test's scale."
     start: "Start"
     start_hint: "In exam mode the audio starts as soon as you tap."
     resume: "Resume"
     discard: "Start over"
-    loading: "Loading the paper…"
-    load_failed: "The paper could not be loaded. Check your connection and try again."
+    loading: "Loading the test…"
+    load_failed: "The test could not be loaded. Check your connection and try again."
     retry: "Try again"
     close: "Close"
     player:
@@ -844,8 +844,8 @@ en:
       scale: "Scale score: %{score} of %{max}"
       scale_only: "Scale score: %{score}"
       level: "Level reached: %{level}"
-      no_level: "Below the first level this paper certifies."
-      no_scale: "There is no official conversion table for this paper, so only the raw score is shown."
+      no_level: "Below the first level this test certifies."
+      no_scale: "There is no official conversion table for this test, so only the raw score is shown."
       by_part: "By part"
       review: "Review"
       your_answer: "your answer"
@@ -854,20 +854,20 @@ en:
       revealed: "Checked during practice."
       transcript: "Transcript"
       again: "Take it again"
-      all_papers: "All papers"
+      all_papers: "All tests"
       saved: "Saved to your account. Your best: %{best}/%{total}."
       save_failed: "The result has not reached your account yet. It is kept on this device and will be sent as soon as the connection returns."
       save_retry: "Try again"
-      saved_later: "An earlier result of this paper has now been saved to your account. Your best: %{best}/%{total}."
+      saved_later: "An earlier result of this test has now been saved to your account. Your best: %{best}/%{total}."
       outbox_saved: "Results kept on this device have now been saved to your account."
       outbox_waiting: "Some results have not reached your account yet. They are kept on this device and will be sent as soon as the connection returns."
-      save_rejected: "Your account could not accept a result kept on this device, because the paper is no longer available in this form. It stays in the history on this device."
+      save_rejected: "Your account could not accept a result kept on this device, because the test is no longer available in this form. It stays in the history on this device."
       device_note: "This result is kept on this device. Sign in to keep your best scores in your account."
       history: "On this device"
       level_n: "Level %{n}"
       novice_n: "Novice %{n}"
-      level_source: "Pass marks from the official TOCFL website; the mock-test tables do not print them."
-    paper_link: "Open the original paper (PDF)"
+      level_source: "Passing scores from the official TOCFL website; the mock-test tables do not print them."
+    paper_link: "Open the original test (PDF)"
 
   common:
     search: Search…
@@ -907,8 +907,8 @@ en:
       set_plan: Set level and date
       readiness: "%{level} vocabulary"
       edit_plan: Change the plan
-      papers: Real TOCFL papers
-      papers_body: "The official mock papers with their recordings and time limits, marked against the official key."
+      papers: Real TOCFL tests
+      papers_body: "The official mock tests with their recordings and time limits, scored against the official key."
       papers_open: "Open the exam hall"
       grammar_title: "%{level} grammar"
       grammar_body:
@@ -1191,7 +1191,7 @@ en:
         home:
           - Countdown to the exam and the day's quota
           - Readiness by level, Novice 1 to B1
-          - Official TOCFL papers and grammar for your level
+          - Official TOCFL tests and grammar for your level
       classes:
         title: Bring your own words
         short: Your words
@@ -1440,7 +1440,7 @@ en:
     facets_label: What to drill
     facets_hint: Recognition and Recall drill the meaning both ways. Tones and Handwriting add Speak and Write buttons.
     facets_create_hint: >-
-      Recognition and Recall are ticked: the meaning both ways. You can change this later on the deck page,
+      Recognition and Recall are checked: the meaning both ways. You can change this later on the deck page,
       and add the characters of the words there too.
     scope_label: Cards
     scopes:
@@ -1792,7 +1792,7 @@ en:
     more_pairs: More pairs
     more_pairs_hint: "Each part keeps its own meaning, so these need no card of their own: the link leads to the use they belong to."
     speech_making: Pairs for speeches and debates
-    speech_making_hint: Heard when someone explains or argues a point — in debates, meetings and family arguments. Rare in everyday writing; recognise them, but don't model your speech on them.
+    speech_making_hint: Heard when someone explains or argues a point — in debates, meetings and family arguments. Rare in everyday writing; recognize them, but don't model your speech on them.
     chat_columns:
       particle: Particle
       zhuyin: Zhuyin letter
@@ -2551,7 +2551,7 @@ en:
         placement: Find your level
         lists: Word lists for each level
         grammar: Grammar by level
-        official: Free past papers from SC-TOP
+        official: Free mock tests from SC-TOP
       source: "Format, passing scores, dates and scholarship rules as published by SC-TOP at tocfl.edu.tw."
   pronunciation:
     sections:
@@ -3599,16 +3599,16 @@ en:
       signal: Speech signal processing
       datasets: Datasets
     works:
-      taiwancards: "The whole application: dictionary, spaced repetition, textbook, pronunciation scoring, TOCFL mock exams."
+      taiwancards: "The whole application: dictionary, spaced repetition, textbook, pronunciation scoring, TOCFL mock tests."
       corpora: "The offline pipeline behind the application: collecting sources, extracting sentences, word segmentation, frequencies, and statistical checks of all of it."
       taiwan_strokes: "Stroke order for 6,063 characters: data from Taiwan's Ministry of Education, unchanged, in Hanzi Writer format. The rights to the data stay with the Ministry: non-commercial use only, no derivatives."
-      taiwan_phonetics: "Zhuyin, Hanyu Pinyin, Tongyong Pinyin, Wade–Giles and MPS II: conversion in both directions, syllable validation and Taiwan's tone-change rules. For Ruby and JavaScript, with no dependencies."
-      twfilter: "Checks that a text really is Taiwanese: character inventory, orthography, vocabulary. It filters out texts from China, Hong Kong and Singapore and written Cantonese, and explains every rejection."
+      taiwan_phonetics: "Zhuyin, Hanyu Pinyin, Tongyong Pinyin, Wade–Giles and MPS II: conversion in both directions, syllable validation and Taiwan's tone-change rules. For Ruby, JavaScript and Python, with no dependencies."
+      twfilter: "Checks whether a text is written the way people write in Taiwan: character inventory, orthography, vocabulary. It rejects simplified characters, wording from China, Hong Kong and Singapore, and written Cantonese, and explains every rejection. For Ruby and Python."
       twpipeline: "Builds a Taiwanese Mandarin corpus from a web crawl: selecting Taiwanese sites, cleaning, provenance checks, word segmentation, all the way to n-gram tables."
       dsprb: "Acoustic speech analysis in pure Ruby: spectra, MFCC, YIN pitch tracking, formants. It is what listens to your pronunciation."
       dtwrb: "Dynamic time warping (DTW) and averaging of references (DBA). It compares your recording against the reference contour."
-      twsyllables: "Acoustic reference data for Taiwanese Mandarin syllables: measurements and templates for 1,388 syllable-and-tone keys, aspiration norms and calibration for pronunciation scoring. Everything is computed from studio recordings; the recordings themselves are not in the dataset."
-      twngrams: "Words and sequences of up to four words from the Taiwanese web: for each one, the number of websites it occurs on. Counts only, no text. Released into the public domain."
+      twsyllables: "Acoustic reference data for Taiwanese Mandarin syllables: measurements and templates for 1,388 syllable-and-tone keys, aspiration norms and calibration for pronunciation scoring. The templates are computed from studio recordings, the normal spread between speakers from Common Voice recordings of people born in Taiwan; the recordings themselves are not in the dataset."
+      twngrams: "Words and sequences of up to four words from the Taiwanese web: for each one, how many independent sites and blogs use it. Counts only, no text. Any use is allowed, commercial included, as long as the author is credited."
       twfilter_tables: "The tables twfilter works from: character inventories, orthographic pairs, lexical markers. Each file has its own license; all of them allow commercial use."
     open_source_title: Third-party open source we use
     fonts_title: Fonts
@@ -3621,7 +3621,9 @@ en:
     statistics_note: "Sources we took only numbers from: frequencies, the word segmentation model, calibration of pronunciation scoring. Not a single sentence or recording from them is in the app."
     outro: "All Mandarin content is in Taiwan's traditional characters, cross-checked against the Ministry of Education dictionaries. No source is here by default: where the license did not allow us to store the text itself, we took only statistics from it, and no sentence from it remains in the database. Names, brands and lesson texts remain the property of their respective owners."
     items:
-      moe_audio: Audio for characters and words. Recordings by Taiwan's Ministry of Education, data version 20260626. Files are served unmodified; the app only limits playback to the headword.
+      counted_corpora: "News articles, essays, forum posts, comments, and the subtitles of talks and films. We only counted the words in them: how often a word occurs and which words stand next to it. The licenses of these collections do not allow commercial use, or the rights stay with the authors, so not one of their sentences is in the app."
+      moe_dictionaries: "The definitions, readings and example sentences in our dictionary come from the Ministry's dictionaries. We quote them word for word, but as excerpts: not every sense and not every example. The translations are ours, and where 一 and 不 change their tone, the readings use our own notation. The linked page has the official usage notice (使用說明) for each dictionary."
+      moe_audio: Audio for characters and words. Recordings by Taiwan's Ministry of Education, data version 20260626. We convert the files from WAV to Opus and cut nothing out; the app only limits playback to the headword.
       cc_cedict: "Community Chinese–English dictionary. It fills in a reading or an English meaning where the Ministry of Education dictionaries have none, and it is one of the sources for which measure word goes with which noun."
       makemeahanzi: "Character decomposition and etymology, plus fallback English definitions and pinyin where no other source has them. Only the dictionary.txt file is used."
       hanzi_writer: The stroke-by-stroke writing and animation engine used in writing practice.
@@ -3632,26 +3634,26 @@ en:
       fsrs: "The FSRS spaced repetition algorithm. Our scheduler is a Ruby port of py-fsrs with its default parameters."
       g2pw: "A model for reading characters that have more than one pronunciation. It ran offline on our side: it suggested readings for terms the Ministry of Education dictionaries have no entry for, and the order of readings in dictionary entries. It is not part of the app."
       ckip: "Named-entity recognition from Academia Sinica. It ran offline on our side: we used it to build the list of names that helps split text into words. It is not part of the app."
-      interface: "The interface runs on these: navigation without page reloads, tooltips and styling."
+      interface: "The interface runs on these: navigation without page reloads, tooltips, icons and styling."
       roboto: The interface face, used for Latin text and for pinyin. Self-hosted rather than loaded from Google, so no request leaves for a third party when you open a page.
       noto_sans_tc: The fallback face for traditional characters the kaishu face does not cover. Also self-hosted.
       tw_kai: "Taiwan's own kaishu brush face from the CNS11643 全字庫, published by 數位發展部. The site sets its characters in this face, and its 臺 outline is what the site logo is drawn from. We ship a subset of it: the file is reduced to the characters this app actually uses, and the logo embeds outlines taken from it, so the copy here is modified rather than original."
       moe: Ministry of Education standard character forms and the set of 4,808 common characters.
       bopomofo_audio: Zhuyin symbol recordings from the MOE 國語注音符號手冊 open-components bundle, released separately under CC BY 4.0. 2017 © 教育部,國語注音符號手冊-開放部件.
-      tocfl: The official TOCFL graded vocabulary lists, level by level.
-      naer: "National Academy for Educational Research: the TBCL standard with its character and word frequency tables and grammar points, the COCT corpus, and the bilingual terms of 樂詞網."
+      tocfl: The official TOCFL word lists, level by level, in the edition of September 23, 2024.
+      naer: "National Academy for Educational Research: the TBCL character and word lists with their frequencies and the TBCL grammar points (CC BY 4.0), and the bilingual terms of 樂詞網 (under the Academy's open-data declaration)."
       moe_strokes: The normative list of stroke names behind the basic and compound stroke inventory.
       moe_stroke_order: "Stroke order and stroke shapes for the animations, the writing trainer and the stroke counts: the standard taught in Taiwan. The data belongs to the Ministry; we change only the file format, and the order and shape of the strokes stay as in the source."
       cns11643: "Taiwan's official character tables: stroke counts and stroke types, the syllable recordings, and the readings of rare characters the Ministry dictionaries do not include."
-      moe_idioms: "The official dictionary of 成語: definition, classical source, origin story and examples for every idiom. The dictionary's own texts are shown verbatim, since the license forbids adaptation; the translations and notes are written by us."
+      moe_idioms: "The official dictionary of 成語: definition, classical source, origin story and up to six examples for every idiom. The dictionary's own texts are shown verbatim, since the license forbids adaptation; the translations and notes are written by us."
       cwa: Rainfall scales, typhoon categories and the UV index bands.
       tbrs: Tea classification, processing stages and oxidation levels for Taiwanese cultivars.
       hko: The lunar calendar and solar term tables the festival dates are computed from.
       xiaoxuetang: "The 廣韻 rhyme tables the phonetic series of characters are built from. Public domain."
       ancient_scripts: "Traced ancient character forms: oracle bone, bronze, seal and clerical script. Public domain."
-      dgpa: "The calendar of government offices: days off, public holidays and working Saturdays."
+      dgpa: "The calendar of government offices: public holidays and the days off that make up for them."
       tourism: "The list of Taiwan's holidays and festivals."
-      g0v: "A mirror of the Ministry of Education dictionary that we download it from. The dictionary's content belongs to the Ministry."
+      g0v: A machine-readable copy of the Ministry's 《重編國語辭典修訂本》, edition 2015_20260625, from which we take the readings of headwords. The dictionary's content belongs to the Ministry.
       moe_taigi: "The spelling and romanization of Taiwanese Hokkien words were checked against this Ministry of Education dictionary."
       metro_map: "Station coordinates for the metro line map."
       lrclib: "Song lyrics lookup when you build a deck from a song. The lyrics belong to their authors."
@@ -3667,7 +3669,7 @@ en:
       search:
         title: Search
         body: >-
-          The box at the top searches everything at once — type in Russian, English, pinyin (with or without
+          The box at the top searches everything at once — type in English, pinyin (with or without
           tones, or tone numbers like xiao3), zhuyin, or even a mistyped character. Results are ranked;
           the closest match comes first.
       study:
@@ -3789,6 +3791,7 @@ en:
       freq: by frequency
       difficulty: easiest first
     tags:
+      三鶯線: "Light Blue Line (Sanying)"
       大樓: The building and deliveries
       設備: Utilities and appliances
       房屋問題: What can go wrong
@@ -4038,7 +4041,7 @@ en:
     station_count:
       one: 1 station
       other: "%{count} stations"
-    attribution: Map drawn from open station coordinates — OpenStreetMap contributors, and station data published by Taipei Rapid Transit Corporation under Taiwan's Open Government Data License. Positions are real; hollow circles are transfer stations. Branch lines are drawn as separate segments, so a gap in a color is a branch, not missing track.
+    attribution: "Map drawn from open station coordinates: OpenStreetMap contributors; station data published by Taipei Rapid Transit Corporation under Taiwan's Open Government Data License; and station data from 交通部運輸資料流通服務平臺 (Transport Data eXchange, TDX), the transport data platform of Taiwan's Ministry of Transportation and Communications. Positions are real; hollow circles are transfer stations."
   culture:
     title: Taiwan culture notes
     lede: "Short notes about how everyday life in Taiwan actually works. Most of them come with a lesson of the course, from first words to B1."
@@ -4142,7 +4145,7 @@ en:
       days_html: "<p>Days of a lunar month are not written as bare numbers. The first ten take the prefix <strong>初</strong>: 初一, 初二, 初三 … up to 初十. Days 11 to 19 use 十 — 十一, 十二 … 十九 — and 二十 is the twentieth. From 21 the prefix is <strong>廿</strong>: 廿一, 廿二 … 廿九, and a 30-day month ends on 三十.</p><p>So <strong>初五</strong> simply means the fifth day of the month. When someone says 正月初五 they mean the fifth day of the first lunar month — no year attached, and no Gregorian date implied.</p>"
       drift_html: "<p>This is why 春節 never falls on the same Gregorian date twice in a row. The lunar year is about eleven days shorter than the solar one, so the new year slides earlier each time — and when it slides too far, a whole extra month is inserted and it jumps back late again. Over the 1950–2050 range it moves between January 21 and February 20.</p>"
       leap_html: "<p>The correction is a <strong>leap month</strong>, 閏月. Roughly seven times in every nineteen years an extra month is inserted, giving that year thirteen months and about 384 days. It is not appended at the end — it is slotted in after an existing month and takes its number: a leap month after the sixth is 閏六月, and that year has both 六月 and 閏六月.</p><p>Which month gets doubled is decided by the sun, not by a fixed rule you can recite: it depends on where the 24 solar terms fall. 2025 had 閏六月; 2033 has the rare 閏十一月.</p>"
-      terms_html: "<p>Two of the festivals here are not lunar at all. <strong>清明</strong> and <strong>冬至</strong> are <em>solar terms</em> — points on the sun's annual path — which is why they sit almost still in the Gregorian calendar while everything lunar wanders.</p>"
+      terms_html: <p>Two of the traditional festivals here are not lunar at all. <strong>清明</strong> and <strong>冬至</strong> are <em>solar terms</em> — points on the sun's annual path — which is why they sit almost still in the Gregorian calendar while everything lunar wanders.</p>
     minguo:
       title: 民國 year converter
       gregorian: Gregorian year
@@ -4178,7 +4181,7 @@ en:
       left unmarked.</p>
     desk_html: >-
       <p>The home screen follows the mode you picked. <strong>TOCFL</strong> shows the countdown to the exam,
-      readiness by level, the official TOCFL papers and the level's grammar. <strong>Your words</strong> shows
+      readiness by level, the official TOCFL tests and the level's grammar. <strong>Your words</strong> shows
       reviews of your own decks and a quick way to add words from class. <strong>Our method</strong> shows your next
       lesson (the first steps with sounds and zhuyin, then the course), plus the day's cards. Switch modes in your
       profile or with the “change” link next to the heading.</p><p>Counters: <strong>due</strong> is how many cards
@@ -4307,13 +4310,8 @@ en:
       character is written, or in the word chosen outright.</p><p>These are the differences that mark you
       as having learned your Mandarin somewhere else. Anything contested or recently changed is flagged
       in the text rather than presented as settled.</p>
-    calendar_html: >-
-      <p>The twelve festivals that actually structure a year in Taiwan, each with the rule that fixes its
-      date rather than a date you would have to look up again next year.</p><p>The lunar section explains
-      the counting itself — why 初五 means what it means, and why 春節 moves. Both converters run in the browser:
-      the 民國 one is pure arithmetic, and the lunar one uses a table checked against the Hong Kong Observatory.</p><p>Words
-      tied to each festival can be added to your study straight from the list, where the dictionary already
-      has them.</p>
+    calendar_html: |-
+      <p>The festivals and public holidays that shape a year in Taiwan, each with the rule that fixes its date rather than a date you would have to look up again next year.</p><p>The lunar section explains the counting itself — why 初五 means what it means, and why 春節 moves. Both converters run in the browser: the 民國 one is pure arithmetic, and the lunar one uses a table checked against the Hong Kong Observatory.</p><p>Words tied to each festival can be added to your study straight from the list, where the dictionary already has them.</p>
     metro_html: >-
       <p>Every line of the Taipei and New Taipei network, with its stations in official order. Tap a station
       and the card at the top shows its zhuyin, pinyin and meaning; from there you can open the full dictionary
@@ -4851,7 +4849,7 @@ en:
     limits:
       heading: What to expect, and what not to
       body: The app will explain how to read and how to write, show you zhuyin and pinyin, and decide what you study next. You can load any words and any texts into it, drill them, watch your progress, and sharpen your pronunciation, tones and vocabulary.
-      gap: "But pronunciation is best built with a native teacher, and none of this replaces real classes. What you get here is tone and pronunciation checking, listening practice and the official TOCFL mock papers with their audio — but no live conversation and no speaking with another person: the app does not set out to do those. Treat it as a teacher's right hand rather than a substitute for one."
+      gap: "But pronunciation is best built with a native teacher, and none of this replaces real classes. What you get here is tone and pronunciation checking, listening practice and the official TOCFL mock tests with their audio — but no live conversation and no speaking with another person: the app does not set out to do those. Treat it as a teacher's right hand rather than a substitute for one."
   notices:
     title: Taiwan on paper
     subject: "Subject:"

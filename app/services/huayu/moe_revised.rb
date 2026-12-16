@@ -4,7 +4,7 @@ module Huayu
   class MoeRevised
     PATH = AppData.path("huayu/moe_revised.jsonl")
     TITLE = /\A\{"t":"(.+?)"/
-    ATTRIBUTION = "教育部《重編國語辭典修訂本》"
+    ATTRIBUTION = "教育部《重編國語辭典修訂本》（版本編號：2015_20260929）"
     LIMIT = 3
     STRIDE = 256
     BLOCK = 128 * 1024

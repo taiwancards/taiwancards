@@ -25,11 +25,14 @@ module Huayu
     end
 
     def reading_label
-      readings.map { |reading| reading["zhuyin"].presence || reading["pinyin"] }.compact_blank.join(" · ")
+      readings
+        .map { |reading| reading["zhuyin"].presence || lexeme.spelled_pinyin(reading) }
+        .compact_blank
+        .join(" · ")
     end
 
     def pinyin_label
-      readings.map { |reading| reading["pinyin"] }.compact_blank.join(" · ")
+      readings.map { |reading| lexeme.spelled_pinyin(reading) }.compact_blank.join(" · ")
     end
 
     def components
@@ -86,7 +89,7 @@ module Huayu
       return nil if sense.reading.blank? || lexeme.reading_set.size < 2
 
       found = lexeme.reading_set.find { |reading| reading["pinyin"] == sense.reading }
-      found&.dig("zhuyin").presence || sense.reading
+      found&.dig("zhuyin").presence || lexeme.spelled_pinyin({"pinyin" => sense.reading})
     end
 
     def show_flat_meaning?

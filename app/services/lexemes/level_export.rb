@@ -5,6 +5,11 @@ require "csv"
 module Lexemes
   class LevelExport
     HEADERS = %w[text zhuyin pinyin meaning_en meaning_ru tocfl_level tbcl_grade frequency_rank].freeze
+    LISTS = [
+      "TOCFL word list, 2024-09-23 — 國家華語測驗推動工作委員會 (SC-TOP) https://tocfl.edu.tw/",
+      "TBCL word and character lists — 國家教育研究院 (NAER), CC BY 4.0 https://creativecommons.org/licenses/by/4.0/",
+      "CC-CEDICT, English meanings where the other sources have none — CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/"
+    ].freeze
 
     def initialize(scope, title:, origin:)
       @scope = scope
@@ -30,8 +35,9 @@ module Lexemes
         lines << "    #{source.attribution}" if source.attribution.present?
       end
 
+      LISTS.each { |list| lines << "  #{list}" }
       lines << ""
-      lines << "Redistributed verbatim with attribution. Check each license before reusing this file."
+      lines << "Readings and translations are edited by TaiwanCards. Check each license before reusing this file."
     end
 
     def sources

@@ -6,7 +6,7 @@ vi:
     levels:
       green:
         name: "Xuất sắc"
-        note: "Nghe tự nhiên. Không còn gì để cải thiện ở đây."
+        note: "Nghe tự nhiên. Phần này không còn gì phải sửa."
       amber:
         name: "Dễ hiểu"
         note: "Nghe ra giọng nước ngoài, nhưng âm tiết được nhận đúng. Như vậy là đủ để người khác hiểu."
@@ -18,7 +18,7 @@ vi:
         note: "Người nghe sẽ nghe ra một âm tiết khác, hoặc không nghe ra gì."
       gray:
         name: "Chưa đo"
-        note: "Chúng tôi chưa có mẫu đáng tin cho âm tiết này, nên không hiện điểm thay vì một điểm gây hiểu lầm."
+        note: "Chúng tôi chưa có mẫu đáng tin cho âm tiết này, nên thà không hiện điểm còn hơn đưa ra một điểm dễ gây hiểu lầm."
     parts:
       initial: "Thanh mẫu"
       medial: "Âm đệm"
@@ -79,7 +79,7 @@ vi:
       metrics: "Chi tiết"
       copy: "Sao chép"
       sandhi: "Lưu ý: không đọc như viết —"
-      warmup_why: "Nếu không khởi động, thanh điệu được chấm theo hình dạng đường cong chứ không theo cao độ tuyệt đối: giọng trầm và giọng cao hát cùng một thanh ở các tần số khác nhau. Khởi động cho ta điểm mốc."
+      warmup_why: "Nếu không khởi động, thanh điệu được chấm theo hình dạng đường cong chứ không theo cao độ tuyệt đối: giọng trầm và giọng cao đọc cùng một thanh ở các tần số khác nhau. Khởi động cho ta điểm mốc."
     codes:
       near: "Không có lỗi rõ ràng, nhưng chưa tới được mẫu."
       tone:
@@ -114,13 +114,13 @@ vi:
       timbre:
         drift: "Âm sắc chung của âm tiết lệch khỏi mẫu."
       lead_in:
-        noisy: "Có %{ms} ms âm thừa trước âm tiết — tiếng thở hoặc tiếng ồn. Không kiểm tra được thanh mẫu qua đó: hãy bắt đầu âm tiết ngay sau tín hiệu."
+        noisy: "Có %{ms} ms âm thừa trước âm tiết — tiếng thở hoặc tiếng ồn. Vì thế không kiểm tra được phụ âm đầu: hãy bắt đầu âm tiết ngay sau tín hiệu."
         clipped: "Bản ghi bắt đầu đúng vào âm, nên không đo được độ bật hơi của %{initial}-. Hãy chờ vòng tròn xanh rồi mới nói."
       flow:
         ok: "Các âm tiết liền nhau như trong lời nói thật."
         choppy: "Khoảng ngắt giữa các âm tiết quá dài — từ bị vỡ thành từng âm tiết riêng."
         pitch_reset: "Giọng chọn lại cao độ ở mỗi âm tiết: nghe như đọc danh sách chứ không phải một câu."
-        clipped: "Âm lượng hụt ở chỗ nối — các âm tiết bị cắt chứ không chảy vào nhau."
+        clipped: "Âm lượng hụt ở chỗ nối — các âm tiết bị cắt chứ không liền vào nhau."
       read:
         ok: "Những gì được đọc khớp với văn bản."
         doubtful: "Bản ghi khớp kém với văn bản — có thể bạn đã nói thứ khác."
@@ -171,7 +171,7 @@ vi:
       both: "Đó là /%{syllable}/ thanh %{tone} thay vì /%{expected_syllable}/ thanh %{expected_tone}"
     tones:
       "1": "Cao và bằng, giữ phẳng tới cuối. Giống thanh ngang nhưng cao hơn hẳn — đừng để giọng chùng xuống ở cuối như khi đọc thanh ngang thoải mái, nếu không sẽ nghe thành thanh 4."
-      "2": "Đi lên — gần như thanh sắc của bạn. Bắt đầu ở khoảng giữa giọng; bắt đầu quá cao thì không còn chỗ để lên."
+      "2": "Đi lên — gần như thanh sắc tiếng Việt. Bắt đầu ở khoảng giữa giọng; bắt đầu quá cao thì không còn chỗ để lên."
       "3": "Ở Đài Loan đây là thanh thấp: hạ xuống đáy âm vực và ở lại đó, thường hơi rè. Như nửa đầu thanh hỏi kéo dài ra, không vút lên, cũng không thắt họng như thanh nặng."
       "4": "Rơi mạnh từ cao xuống, như khi gắt “Thôi!”. Bắt đầu ở chỗ thanh sắc kết thúc và rơi nhanh. Không phải thanh huyền — huyền bắt đầu thấp."
       "5": "Thanh nhẹ: ngắn, yếu, không có giai điệu riêng — cao độ lấy từ âm tiết đứng trước. Không phải thanh ngang, cũng không phải thanh nặng."
@@ -189,7 +189,7 @@ vi:
       h: "Như kh của tiếng Hà Nội — xát ở cuống lưỡi; đôi khi nhẹ hơn, gần như h."
       j: "Đầu lưỡi hạ sau răng dưới, mặt lưỡi áp lên ngạc cứng. Gần ch trong “chị”, nhưng lưỡi phẳng và tiến ra trước hơn."
       q: "Cùng vị trí với ㄐ nhưng bật hơi mạnh. Không phải qu tiếng Việt."
-      x: "Không phải x tiếng Việt: đầu lưỡi hạ ở răng dưới, mặt lưỡi nâng lên — như s khi bạn mỉm cười thật rộng."
+      x: "Không phải x tiếng Việt: đầu lưỡi hạ ở răng dưới, mặt lưỡi nâng lên — như s khi bạn kéo rộng khóe miệng như đang cười."
       zh: "Cong đầu lưỡi lên và ra sau, không rung, không bật hơi. Tiếng Hà Nội không có âm này; ở Đài Loan nó thường nhẹ, gần ㄗ."
       ch: "Như ㄓ kèm luồng hơi mạnh."
       sh: "s với đầu lưỡi cong lên và ra sau. Ở Đài Loan thường nhẹ, gần ㄙ."
@@ -212,7 +212,7 @@ vi:
       ou: "Như âu trong “đâu”."
       an: "Như an tiếng Việt, đầu lưỡi chạm lợi sau răng; nguyên âm ở phía trước."
       en: "Như ân trong “cân” — nguyên âm yếu, ngắn."
-      ang: "Như ang tiếng Việt: a sâu cộng ng — không có g bật ở cuối."
+      ang: "Như ang tiếng Việt: a sâu cộng ng, y như trong “sang”."
       eng: "Như âng trong “tầng”: cuống lưỡi chạm ngạc mềm."
       er: "ơ rồi cuộn đầu lưỡi lên; tiếng Việt không có âm này."
       i: "i rõ, dài, không lướt ở cuối."
@@ -221,14 +221,14 @@ vi:
       empty: "Một nguyên âm rè không có ký hiệu riêng: để lưỡi y nguyên chỗ phụ âm vừa để lại và tiếp tục rung dây thanh. Không phải i, cũng không phải ư."
     judge:
       title: "Hiệu chỉnh điểm phát âm"
-      hint: "Bản ghi của chính bạn trong phần luyện phát âm được tập hợp ở đây; bản ghi của người khác không bao giờ được lưu. Một người bản ngữ nghe từng bản và cho biết họ có chấp nhận cách phát âm đó từ người đang nói chuyện với mình không. Những câu trả lời đó đặt ngưỡng cho điểm xanh, vàng và đỏ. Điểm của bộ máy được ẩn cho tới khi có quyết định — xem trước sẽ làm lộ đáp án."
+      hint: "Bản ghi của chính bạn trong phần luyện phát âm được tập hợp ở đây; bản ghi của người khác không bao giờ được lưu. Một người bản ngữ nghe từng bản và cho biết nếu người đang nói chuyện với mình phát âm như vậy thì họ có chấp nhận không. Những câu trả lời đó đặt ngưỡng cho điểm xanh, vàng và đỏ. Điểm của hệ thống được ẩn cho tới khi có quyết định — xem trước sẽ làm lộ đáp án."
       which: "Bạn đã từ chối gì"
       accept: "Chấp nhận"
       reject: "Từ chối"
       unsure: "Không chắc"
       drop: "Xóa bản ghi"
       drop_confirm: "Xóa bản ghi này mà không đánh giá?"
-      reveal: "Bộ máy đã chấm thế nào"
+      reveal: "Hệ thống đã chấm thế nào"
       reveal_hint: "Chỉ mở sau khi bạn đã tự quyết định."
       saved: "Đã lưu"
       dropped: "Đã xóa bản ghi"
@@ -255,6 +255,6 @@ vi:
         tone_2:
           hint: "đi lên, như khi hỏi lại “Hả?” — giọng cứ lên, không dừng lại"
         tone_3:
-          hint: "xuống tận đáy giọng rồi nhích lên một chút, như tiếng “Ờ…” đang ngẫm nghĩ"
+          hint: "xuống tận đáy giọng và ở lại đó, như tiếng “Ờ…” đang ngẫm nghĩ"
         tone_4:
-          hint: "rơi mạnh từ cao xuống thấp, như khi quát “Dừng lại!”"
+          hint: "rơi mạnh từ cao xuống thấp, như khi gắt “Thôi!”"

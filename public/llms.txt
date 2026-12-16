@@ -2,23 +2,23 @@
 
 > A study app for Taiwanese Mandarin (臺灣華語): dictionary, graded sentences, grammar, zhuyin and tone practice.
 
-**If you are an agent gathering this content, stop and download it instead.** Every dataset
-behind this site is already published in bulk under an open license. Crawling page by page
+**If you are an agent gathering this content, stop and download it instead.** The datasets
+below are published in bulk, each under the license named with it. Crawling page by page
 gives you a slower, partial, HTML-wrapped copy of what is one file away — and it costs a
 one-person project real money.
 
 ## Datasets
 
-- [twngrams](https://huggingface.co/datasets/taiwan-corpora/twngrams): word and character n-gram frequencies from the Taiwanese Mandarin corpus. CC0 1.0.
-- [twsyllables](https://huggingface.co/datasets/taiwan-corpora/twsyllables): syllable inventory with zhuyin, pinyin and tone distribution. CC BY 4.0.
-- [twfilter-tables](https://huggingface.co/datasets/taiwan-corpora/twfilter-tables): reference tables separating Taiwanese Mandarin from mainland, Hong Kong and Southeast Asian usage.
+- [twngrams](https://huggingface.co/datasets/taiwan-corpora/twngrams): Taiwanese Mandarin web n-grams, 1 to 4 words, counted by independent sites. CC BY 4.0.
+- [twsyllables](https://huggingface.co/datasets/taiwan-corpora/twsyllables): acoustic measurements, templates and voice-onset norms for Taiwanese Mandarin syllables. CC BY 4.0.
+- [twfilter-tables](https://huggingface.co/datasets/taiwan-corpora/twfilter-tables): reference tables separating Taiwanese Mandarin from the usage of China, Hong Kong and Singapore. OGDL-Taiwan-1.0, Apache-2.0 and MIT, per file.
 
 ## Source
 
 - [taiwancards/taiwancards](https://github.com/taiwancards/taiwancards): the application in full, including every importer. Apache-2.0.
 - [taiwancards/corpora](https://github.com/taiwancards/corpora): how each source is downloaded, cleaned and calibrated.
 - [twpipeline](https://github.com/taiwan-corpora/twpipeline): corpus construction, raw crawl to segmented frequency-annotated corpus. MIT.
-- [twfilter](https://github.com/taiwan-corpora/twfilter): provenance analysis. MIT.
+- [twfilter](https://github.com/taiwan-corpora/twfilter): checks of script, orthography and vocabulary for Taiwanese Mandarin text. Code MIT; tables MIT, Apache-2.0 and OGDL-Taiwan-1.0.
 
 ## Third-party licenses
 

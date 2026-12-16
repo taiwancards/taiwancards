@@ -125,7 +125,7 @@ id:
       body: "Dek, teks, dan progres yang kamu buat tetap milikmu. Kamu mengizinkan kami menyimpan dan memprosesnya untuk menjalankan layanan bagimu. Ada tiga hal yang lebih jauh dari itu. Dek yang kamu bagikan lewat tautan bisa dilihat oleh siapa pun yang memegang tautannya. Teks yang terbaca dari foto yang kamu pindai juga dipakai oleh pembuat aplikasi untuk menemukan kata yang belum ada di kamus. Dan fotonya sendiri dibaca oleh penyedia dari luar, seperti dijelaskan dalam Kebijakan Privasi. Unggah hanya materi yang berhak kamu pakai. Untuk melaporkan dek yang dibagikan dan melanggar hukum atau ketentuan ini, kirim email ke alamat di bawah."
     ours:
       heading: "Yang kami pakai"
-      body: "Kode aplikasi ini terbuka di bawah lisensi Apache 2.0. Kamus, korpus, audio, dan fon berasal dari pihak ketiga dan dipakai berdasarkan lisensinya masing-masing, yang semuanya disebutkan di halaman lisensi. Lirik lagu yang ditemukan lewat pencarian lirik adalah milik para penciptanya."
+      body: "Kode aplikasi ini terbuka di bawah lisensi Apache 2.0. Kamus, korpus, audio, dan font berasal dari pihak ketiga dan dipakai berdasarkan lisensinya masing-masing, yang semuanya disebutkan di halaman lisensi. Lirik lagu yang ditemukan lewat pencarian lirik adalah milik para penciptanya."
     suspension:
       heading: "Penangguhan"
       body: "Akun yang melanggar ketentuan ini atau membahayakan layanan bisa ditangguhkan atau dihapus. Jika memungkinkan, kamu akan diberi tahu alasannya."
@@ -2235,7 +2235,7 @@ id:
     title: Nada
     lede: Bagian keempat fonetik, yang tanpanya tiga bagian lain tidak jalan. Apa itu nada, bagaimana nada berperilaku di Taiwan, dan mengapa kamu tidak bisa melewatkannya begitu saja.
     what_title: "Apa itu nada"
-    what_body: "Nada adalah lagu satu suku kata: seberapa tinggi suara berada dan ke mana suara itu bergerak selama suku kata diucapkan. Bahasa Indonesia juga memakai lagu, tetapi pada kalimat utuh: “Sudah?” dan “Sudah.” adalah kata yang sama dengan dua lagu, dan lagunya memberi tahu apakah orang bertanya atau menyatakan. Dalam bahasa Mandarin lagu itu milik kata itu sendiri: 買 mǎi, yang diucapkan rendah, berarti ‘membeli’; 賣 mài, yang diucapkan turun, berarti ‘menjual’. Tinggi nada diukur di dalam suaramu sendiri, bukan terhadap not musik, jadi suara yang berat atau perasaan “tidak berbakat musik” bukan halangan: telinga untuk nada bisa dilatih, dan latihan mendengar yang singkat pun sudah memberi kemajuan yang bertahan lama. Yang benar-benar menuntut usaha adalah mengingat nada setiap kata — jadi pelajari nadanya bersama katanya, jangan belakangan."
+    what_body: "Nada adalah lagu satu suku kata: seberapa tinggi suara berada dan ke mana suara itu bergerak selama suku kata diucapkan. Bahasa Indonesia juga memakai lagu, tetapi pada kalimat utuh: “Sudah?” dan “Sudah.” adalah kata yang sama dengan dua lagu, dan lagunya memberi tahu apakah orang bertanya atau menyatakan. Dalam bahasa Mandarin lagu itu milik kata itu sendiri: 買 mǎi, yang diucapkan rendah, berarti “membeli”; 賣 mài, yang diucapkan turun, berarti “menjual”. Tinggi nada diukur di dalam suaramu sendiri, bukan terhadap not musik, jadi suara yang berat atau perasaan “tidak berbakat musik” bukan halangan: telinga untuk nada bisa dilatih, dan latihan mendengar yang singkat pun sudah memberi kemajuan yang bertahan lama. Yang benar-benar menuntut usaha adalah mengingat nada setiap kata — jadi pelajari nadanya bersama katanya, jangan belakangan."
     why_title: Nada bukan hiasan
     why_body: Dalam bahasa Mandarin, nada adalah bagian dari suku kata, sama seperti konsonan dan vokalnya. Tanpa nada, bahasa ini hanya punya sekitar empat ratus suku kata yang bisa dibedakan; dengan nada, jumlahnya sekitar seribu tiga ratus. Kalau nada dibuang, dua pertiga pembeda yang tersedia bagimu hilang, dan kata yang terdengar sama dari mulutmu jadi berlipat ganda.
     myth_title: Tentang mitos “nanti juga paham dari konteks”
@@ -2277,7 +2277,7 @@ id:
     sandhi_title: Dua aturan yang mengubah nada
     sandhi_lede: "Yang ditulis satu nada, yang diucapkan nada lain. Untuk nada ketiga, bentuk tertulisnya tidak berubah: kamus, zhuyin, dan pinyin tetap memakai nada asalnya. Untuk 一 dan 不 penulisannya tidak seragam: kamus mempertahankan nada asal, sedangkan buku pelajaran sering menuliskan nada yang sudah berubah, seperti pada contoh di bawah."
     third_title: Nada ketiga sebelum nada ketiga
-    third_body: Kalau dua nada ketiga berurutan, yang pertama diucapkan sebagai nada kedua. 你好 ditulis ㄋㄧˇ ㄏㄠˇ, tetapi terdengar ní hǎo. Aturan ini berlaku pada apa yang diucapkan, bukan pada bentuk kamus, jadi juga berlaku melintasi batas kata.
+    third_body: Kalau dua nada ketiga berurutan, yang pertama diucapkan sebagai nada kedua. 你好 ditulis ㄋㄧˇ ㄏㄠˇ, tetapi terdengar ní hǎo. Aturan ini berlaku pada apa yang diucapkan, bukan pada bentuk kamus, jadi berlaku juga antara kata yang satu dan kata berikutnya.
     third_three: "Kalau ada tiga nada ketiga berturut-turut, hasilnya bergantung pada pengelompokan maknanya. Dalam 我很好, 很好 lebih erat menyatu, jadi hanya 很 yang berubah dan 我 tetap rendah di depannya: wǒ hén hǎo; dalam ucapan cepat 我 sering ikut naik, menjadi wó hén hǎo. Kalau dua suku kata pertama yang menyatu, seperti dalam 展覽館, keduanya berubah: zhán lán guǎn. Tidak ada yang perlu dihafal: aturannya berlaku pada suku kata mana pun yang memang kamu kelompokkan."
     yi_title: 一 dan 不
     yi_body: Nada dua suku kata ini bergantung pada suku kata yang mengikutinya.
@@ -2470,7 +2470,7 @@ id:
         placement: Cari tahu levelmu
         lists: Daftar kata setiap level
         grammar: Tata bahasa per level
-        official: Soal-soal lama gratis dari SC-TOP
+        official: Soal latihan gratis dari SC-TOP
       source: Format, batas lulus, jadwal, dan aturan beasiswa sesuai yang dipublikasikan SC-TOP di tocfl.edu.tw.
   pronunciation:
     sections:
@@ -3020,7 +3020,7 @@ id:
     known_hint: tidak akan kami tanyakan untuk waktu yang lama
     normal: Belum yakin
     normal_hint: tetap di antrean biasa
-    keys: Panah kanan untuk yang sudah tahu, panah kiri untuk menyimpannya. Bisa juga dengan menggeser.
+    keys: Panah kanan kalau sudah tahu, panah kiri untuk menyimpannya. Bisa juga dengan menggeser.
     done_title: Kelompok ini sudah disortir
     next_batch: Kelompok berikutnya
     empty: Semua sudah disortir. Kembali lagi saat kamusnya bertambah.
@@ -3499,13 +3499,13 @@ id:
       taiwancards: "Seluruh aplikasinya: kamus, pengulangan berjarak, kursus, penilaian pelafalan, simulasi ujian TOCFL."
       corpora: "Alur pengolahan data offline di balik aplikasi: pengumpulan sumber, ekstraksi kalimat, segmentasi, frekuensi — dan pengujian statistik atas semua itu."
       taiwan_strokes: "Urutan goresan untuk 6.063 hanzi: data Kementerian Pendidikan Taiwan tanpa perubahan, dalam format Hanzi Writer. Hak atas datanya tetap milik Kementerian: hanya untuk pemakaian nonkomersial, tanpa karya turunan."
-      taiwan_phonetics: "Zhuyin, Hanyu Pinyin, Tongyong Pinyin, Wade–Giles, dan MPS II: konversi dua arah, validasi suku kata, dan aturan perubahan nada yang berlaku di Taiwan. Untuk Ruby dan JavaScript, tanpa dependensi."
-      twfilter: "Memeriksa apakah sebuah teks benar-benar dari Taiwan: inventaris hanzi, ortografi, kosakata. Menyaring teks dari Tiongkok, Hong Kong, dan Singapura serta bahasa Kanton tulis — dan menjelaskan setiap penolakan."
+      taiwan_phonetics: "Zhuyin, Hanyu Pinyin, Tongyong Pinyin, Wade–Giles, dan MPS II: konversi dua arah, validasi suku kata, dan aturan perubahan nada yang berlaku di Taiwan. Untuk Ruby, JavaScript, dan Python, tanpa dependensi."
+      twfilter: "Memeriksa apakah sebuah teks ditulis dengan cara yang lazim di Taiwan: inventaris hanzi, ortografi, kosakata. Menyaring hanzi sederhana, kata-kata khas Tiongkok, Hong Kong, dan Singapura, serta bahasa Kanton tulis — dan menjelaskan setiap penolakan. Untuk Ruby dan Python."
       twpipeline: "Membangun korpus bahasa Mandarin Taiwan dari hasil penjelajahan web: memilih situs Taiwan, membersihkan, memeriksa asal-usul, memisahkan teks menjadi kata — sampai ke tabel n-gram."
       dsprb: "Analisis akustik ucapan dalam Ruby murni: spektrum, MFCC, frekuensi dasar (pitch) dengan YIN, forman. Pustaka inilah yang mendengarkan pelafalanmu."
       dtwrb: "Penyelarasan deret waktu (DTW) dan perataan rujukan (DBA). Pustaka ini membandingkan rekamanmu dengan kontur rujukan."
-      twsyllables: "Data akustik rujukan untuk suku kata bahasa Mandarin Taiwan: pengukuran dan templat untuk 1.388 kombinasi suku kata dan nada, norma aspirasi, serta kalibrasi untuk penilaian pelafalan. Semuanya dihitung dari rekaman studio; rekamannya sendiri tidak ada di dataset."
-      twngrams: "Kata dan rangkaian hingga empat kata dari web Taiwan: untuk masing-masing, di berapa banyak situs ia muncul. Hanya hitungan, tanpa teks. Dilepas ke domain publik."
+      twsyllables: "Data akustik rujukan untuk suku kata bahasa Mandarin Taiwan: pengukuran dan templat untuk 1.388 kombinasi suku kata dan nada, norma aspirasi, serta kalibrasi untuk penilaian pelafalan. Templatnya dihitung dari rekaman studio, sedangkan variasi wajar antarpenutur dihitung dari rekaman Common Voice milik orang-orang kelahiran Taiwan; rekamannya sendiri tidak ada di dataset."
+      twngrams: "Kata dan rangkaian hingga empat kata dari web Taiwan: untuk masing-masing, berapa banyak situs dan blog independen yang memakainya. Hanya hitungan, tanpa teks. Boleh dipakai untuk apa saja, termasuk komersial, asalkan nama pembuatnya dicantumkan."
       twfilter_tables: "Tabel yang menjadi dasar kerja twfilter: inventaris hanzi, pasangan ortografi, penanda leksikal. Setiap berkas punya lisensinya sendiri; semuanya mengizinkan pemakaian komersial."
     open_source_title: Kode terbuka pihak lain yang kami pakai
     fonts_title: Fon
@@ -3518,7 +3518,9 @@ id:
     statistics_note: "Sumber yang hanya kami ambil angkanya: frekuensi, model pemisahan teks menjadi kata, dan kalibrasi penilaian pelafalan. Tidak ada satu kalimat atau rekaman pun dari sumber-sumber ini di dalam aplikasi."
     outro: "Semua konten Mandarin memakai hanzi tradisional Taiwan dan dicek silang dengan kamus Kementerian Pendidikan Taiwan. Tidak ada sumber yang masuk ke sini begitu saja: kalau lisensinya tidak mengizinkan teksnya disimpan, yang kami ambil hanya statistiknya, dan tidak ada satu kalimat pun darinya yang tersisa di database. Nama, merek, dan teks pelajaran tetap menjadi milik pemiliknya masing-masing."
     items:
-      moe_audio: Audio untuk hanzi dan kata. Rekaman Kementerian Pendidikan Taiwan, versi data 20260626. Berkas disajikan tanpa diubah; aplikasi hanya membatasi pemutaran pada kata entri.
+      counted_corpora: "Artikel berita, esai, kiriman forum, komentar, serta takarir ceramah dan film. Kami hanya menghitung kata di dalamnya: seberapa sering sebuah kata muncul dan kata apa yang berdampingan dengannya. Lisensi kumpulan ini tidak mengizinkan pemakaian komersial, atau haknya tetap dipegang penulisnya, jadi tidak ada satu kalimat pun darinya di aplikasi."
+      moe_dictionaries: "Definisi, bacaan, dan contoh kalimat di kamus kami berasal dari kamus-kamus Kementerian Pendidikan. Kami mengutipnya kata demi kata, tetapi hanya sebagian: tidak semua arti dan tidak semua contoh. Terjemahannya buatan kami, dan saat 一 dan 不 berubah nada, bacaannya kami tulis dengan notasi kami sendiri. Di halaman yang ditautkan ada pemberitahuan penggunaan resmi (使用說明) untuk setiap kamus."
+      moe_audio: Audio untuk hanzi dan kata. Rekaman Kementerian Pendidikan Taiwan, versi data 20260626. Berkasnya kami konversi dari WAV ke Opus tanpa memotong apa pun; aplikasi hanya membatasi pemutaran pada kata entri.
       cc_cedict: "Kamus komunitas Mandarin–Inggris. Kamus ini melengkapi bacaan atau arti bahasa Inggris jika kamus Kementerian Pendidikan tidak memuatnya, dan menjadi salah satu sumber untuk menentukan kata penggolong yang dipakai bersama suatu kata benda."
       makemeahanzi: "Penguraian hanzi menjadi komponen beserta etimologinya, ditambah arti bahasa Inggris dan pinyin cadangan bila tidak ada sumber lain. Kami hanya memakai berkas dictionary.txt."
       hanzi_writer: Mesin penulisan dan animasi goresan demi goresan yang dipakai dalam latihan menulis.
@@ -3529,26 +3531,26 @@ id:
       fsrs: "Algoritme pengulangan berjarak FSRS. Penjadwal kami adalah porting py-fsrs ke Ruby dengan parameter bawaannya."
       g2pw: "Model bacaan untuk hanzi yang punya lebih dari satu bacaan. Kami jalankan secara offline: model ini mengusulkan bacaan istilah yang tidak tercatat di kamus Kementerian Pendidikan, serta urutan bacaan dalam entri kamus. Tidak termasuk dalam aplikasi."
       ckip: "Pengenalan nama diri dari Academia Sinica. Kami jalankan secara offline: dari situ disusun daftar nama yang membantu memisahkan teks menjadi kata. Tidak termasuk dalam aplikasi."
-      interface: "Pustaka-pustaka inilah penopang antarmuka: navigasi tanpa memuat ulang halaman, tooltip, dan gaya tampilan."
+      interface: "Pustaka-pustaka inilah penopang antarmuka: navigasi tanpa memuat ulang halaman, tooltip, ikon, dan gaya tampilan."
       roboto: Fon utama antarmuka, dipakai untuk huruf Latin dan pinyin. Ada di server kami sendiri, tidak dimuat dari Google, jadi tidak ada permintaan yang terkirim keluar saat kamu membuka halaman.
       noto_sans_tc: Fon cadangan untuk hanzi tradisional yang tidak ada di fon kaishu. Juga kami hosting sendiri.
       tw_kai: "Fon kuas kaishu milik Taiwan dari CNS11643 全字庫, diterbitkan oleh 數位發展部. Fon inilah yang dipakai untuk hanzi di seluruh situs, dan garis 臺 darinya menjadi dasar logo situs. Kami hanya menyertakan sebagiannya: berkasnya dikurangi menjadi hanzi yang benar-benar dipakai aplikasi ini, dan logonya memuat garis yang diambil dari fon itu, jadi salinan di sini sudah diubah, bukan asli."
       moe: Bentuk hanzi standar Kementerian Pendidikan dan himpunan 4808 hanzi umum.
       bopomofo_audio: Rekaman simbol zhuyin dari paket komponen terbuka MOE 國語注音符號手冊, dirilis terpisah dengan lisensi CC BY 4.0. 2017 © 教育部,國語注音符號手冊-開放部件.
-      tocfl: Daftar kosakata bertingkat resmi TOCFL, level demi level.
-      naer: "National Academy for Educational Research: standar TBCL beserta tabel frekuensi hanzi dan kata serta butir tata bahasanya, korpus COCT, dan istilah dwibahasa 樂詞網."
+      tocfl: Daftar kosakata resmi TOCFL, level demi level, edisi 23 September 2024.
+      naer: "National Academy for Educational Research: daftar hanzi dan kata TBCL beserta frekuensinya serta butir tata bahasa TBCL (CC BY 4.0), dan istilah dwibahasa 樂詞網 (menurut pernyataan data terbuka lembaga tersebut)."
       moe_strokes: Daftar baku nama goresan yang menjadi dasar inventaris goresan dasar dan goresan gabungan.
       moe_stroke_order: "Urutan dan bentuk goresan untuk animasi, latihan menulis, dan jumlah goresan: standar yang diajarkan di Taiwan. Datanya milik Kementerian; kami hanya mengubah format berkasnya — urutan dan bentuk goresan tetap seperti di sumbernya."
       cns11643: "Tabel aksara resmi Taiwan: jumlah dan jenis goresan, rekaman suku kata, serta bacaan aksara langka yang tidak ada di kamus Kementerian Pendidikan."
-      moe_idioms: "Kamus resmi 成語: definisi, sumber klasik, kisah asal-usul, dan contoh untuk setiap idiom. Teks kamusnya ditampilkan apa adanya — lisensinya melarang adaptasi; terjemahan dan penjelasannya kami tulis sendiri."
+      moe_idioms: "Kamus resmi 成語: definisi, sumber klasik, kisah asal-usul, dan paling banyak enam contoh untuk setiap idiom. Teks kamusnya ditampilkan apa adanya — lisensinya melarang adaptasi; terjemahan dan penjelasannya kami tulis sendiri."
       cwa: Skala curah hujan, kategori topan, dan rentang indeks UV.
       tbrs: Klasifikasi teh, tahap pengolahan, dan tingkat oksidasi kultivar Taiwan.
       hko: Tabel kalender lunar dan musim matahari (jieqi) yang menjadi dasar perhitungan tanggal hari raya.
       xiaoxuetang: "Tabel rima 廣韻 yang menjadi dasar deret fonetis hanzi. Domain publik."
       ancient_scripts: "Gambar bentuk kuno hanzi: aksara tulang ramalan, aksara perunggu, aksara segel, dan aksara lishu. Domain publik."
-      dgpa: "Kalender instansi pemerintah: hari libur, hari raya, dan hari Sabtu yang menjadi hari kerja."
+      dgpa: "Kalender instansi pemerintah: hari libur nasional dan hari penggantinya."
       tourism: "Daftar hari raya dan festival Taiwan."
-      g0v: "Salinan cermin (mirror) kamus Kementerian Pendidikan, tempat kami mengunduh kamus itu. Isi kamusnya milik Kementerian."
+      g0v: Salinan kamus Kementerian Pendidikan 《重編國語辭典修訂本》 yang bisa dibaca mesin, edisi 2015_20260625; dari sini kami mengambil bacaan kata entri. Isi kamusnya milik Kementerian.
       moe_taigi: "Ejaan dan romanisasi kata-kata bahasa Hokkien Taiwan dicek dengan kamus Kementerian Pendidikan ini."
       metro_map: "Koordinat stasiun untuk peta jalur MRT."
       lrclib: "Pencarian lirik lagu saat kamu menyusun dek dari sebuah lagu. Lirik lagu milik penciptanya."
@@ -3667,6 +3669,7 @@ id:
       freq: menurut frekuensi
       difficulty: termudah dulu
     tags:
+      三鶯線: "Jalur Biru Muda (Sanying)"
       大樓: Gedung dan paket kiriman
       設備: Utilitas dan peralatan rumah
       房屋問題: Kalau ada yang rusak
@@ -3916,7 +3919,7 @@ id:
     station_count:
       one: 1 stasiun
       other: "%{count} stasiun"
-    attribution: Peta digambar dari koordinat stasiun yang terbuka — kontributor OpenStreetMap, serta data stasiun yang diterbitkan Taipei Rapid Transit Corporation di bawah Open Government Data License Taiwan. Posisinya nyata; lingkaran kosong adalah stasiun transit. Jalur cabang digambar sebagai segmen terpisah, jadi celah pada satu warna berarti cabang, bukan rel yang hilang.
+    attribution: "Peta digambar dari koordinat stasiun yang terbuka: kontributor OpenStreetMap; data stasiun yang diterbitkan Taipei Rapid Transit Corporation di bawah Open Government Data License Taiwan; serta data stasiun dari 交通部運輸資料流通服務平臺 (Transport Data eXchange, TDX), platform data transportasi milik Kementerian Transportasi dan Komunikasi Taiwan. Posisinya nyata; lingkaran kosong adalah stasiun transit."
   culture:
     title: Catatan budaya Taiwan
     lede: "Catatan singkat tentang bagaimana kehidupan sehari-hari di Taiwan sebenarnya berjalan. Sebagian besar terkait dengan satu pelajaran kursus, dari kata-kata pertama sampai B1."
@@ -4020,7 +4023,7 @@ id:
       days_html: "<p>Tanggal dalam bulan lunar tidak ditulis sebagai angka saja. Sepuluh hari pertama memakai awalan <strong>初</strong>: 初一, 初二, 初三 … sampai 初十. Tanggal 11 sampai 19 memakai 十 — 十一, 十二 … 十九 — dan 二十 adalah tanggal dua puluh. Mulai tanggal 21 awalannya <strong>廿</strong>: 廿一, 廿二 … 廿九, dan bulan yang 30 hari berakhir pada 三十.</p><p>Jadi <strong>初五</strong> hanya berarti tanggal lima. Kalau seseorang bilang 正月初五, maksudnya tanggal lima bulan pertama kalender lunar — tanpa tahun, dan tanpa tanggal Masehi tertentu.</p>"
       drift_html: "<p>Inilah sebabnya 春節 tidak pernah jatuh di tanggal Masehi yang sama dua tahun berturut-turut. Tahun lunar sekitar sebelas hari lebih pendek daripada tahun matahari, jadi tahun baru makin maju setiap tahun — dan kalau sudah maju terlalu jauh, satu bulan tambahan disisipkan sehingga tahun baru kembali jatuh lebih lambat. Dalam rentang 1950–2050, tanggalnya berpindah-pindah antara 21 Januari dan 20 Februari.</p>"
       leap_html: "<p>Koreksinya berupa <strong>bulan kabisat</strong>, 閏月. Kira-kira tujuh kali dalam setiap sembilan belas tahun, satu bulan tambahan disisipkan, sehingga tahun itu punya tiga belas bulan dan sekitar 384 hari. Bulan itu tidak ditaruh di akhir tahun — ia disisipkan setelah salah satu bulan dan memakai nomor bulan tersebut: bulan kabisat setelah bulan keenam disebut 閏六月, dan tahun itu punya 六月 sekaligus 閏六月.</p><p>Bulan mana yang digandakan ditentukan oleh matahari, bukan oleh aturan tetap yang bisa dihafal: semuanya bergantung pada letak 24 terma matahari. Tahun 2025 punya 閏六月; tahun 2033 punya 閏十一月 yang langka.</p>"
-      terms_html: "<p>Dua hari raya di sini sama sekali bukan hari raya lunar. <strong>清明</strong> dan <strong>冬至</strong> adalah <em>terma matahari</em> — titik-titik pada lintasan tahunan matahari — karena itu tanggal Masehinya hampir tidak bergeser, sementara semua yang lunar berpindah-pindah.</p>"
+      terms_html: <p>Dua hari raya tradisional di sini sama sekali bukan hari raya lunar. <strong>清明</strong> dan <strong>冬至</strong> adalah <em>terma matahari</em> — titik-titik pada lintasan tahunan matahari — karena itu tanggal Masehinya hampir tidak bergeser, sementara semua yang lunar berpindah-pindah.</p>
     minguo:
       title: Konverter tahun 民國
       gregorian: Tahun Masehi
@@ -4061,7 +4064,7 @@ id:
     phrases_html: "<p>Ujaran utuh, bukan kosakata. Tiap kartu adalah pola dengan slot yang kamu isi dari kamus, jadi satu baris bisa dipakai untuk seratus pesanan di kedai teh.</p><p>Kartu bertanda <strong>Kata mereka</strong> adalah separuh yang selalu dilewatkan buku percakapan: pertanyaan yang dilontarkan pegawai kepadamu di kasir. Memahami pertanyaan itu lebih penting daripada menyusun kalimat yang sempurna.</p><p>Kalau bentuk dari Tiongkok tetap dimengerti tetapi terdengar seperti bawaan dari luar, bentuk Taiwan yang ditampilkan dan bentuk lainnya dicoret.</p>"
     everyday_html: "<p>Kosakata yang benar-benar khas Taiwan dan tidak ada di daftar ujian mana pun — singkatan untuk memesan minuman, slang dari bahasa Hokkien Taiwan, kata yang dipakai Taiwan ketika Tiongkok memakai kata lain.</p><p>Saring menurut bidang kehidupan atau asal katanya. Kata yang ditandai sebagai kasar memang kasar. Kalau Tiongkok punya padanannya, padanan itu ditampilkan, jadi kamu bisa melihat perbedaannya, bukan sekadar menghafal satu bentuk.</p>"
     variants_html: "<p>Tempat Taiwan berbeda dari Tiongkok, Hong Kong, dan Singapura — dalam cara membaca kata, hanzi yang ditulis, atau pilihan katanya sama sekali.</p><p>Inilah perbedaan yang menandakan bahwa kamu belajar bahasa Mandarin di tempat lain. Apa pun yang masih diperdebatkan atau baru berubah ditandai di teksnya, tidak disajikan sebagai hal yang sudah pasti.</p>"
-    calendar_html: "<p>Dua belas hari raya yang benar-benar membentuk setahun di Taiwan, masing-masing dengan aturan yang menentukan tanggalnya, bukan sekadar tanggal yang harus kamu cari lagi tahun depan.</p><p>Bagian kalender lunar menjelaskan cara hitungnya — kenapa 初五 berarti seperti itu, dan kenapa 春節 berpindah-pindah. Kedua konverter berjalan di browser: konverter 民國 hanya hitungan sederhana, dan konverter lunar memakai tabel yang sudah dicek dengan Hong Kong Observatory.</p><p>Kata-kata yang terkait dengan tiap hari raya bisa langsung ditambahkan ke bahan belajarmu dari daftar, kalau kamusnya sudah memuatnya.</p>"
+    calendar_html: "<p>Hari raya dan hari libur yang memberi irama pada setahun di Taiwan, masing-masing dengan aturan yang menentukan tanggalnya, bukan sekadar tanggal yang harus kamu cari lagi tahun depan.</p><p>Bagian kalender lunar menjelaskan cara hitungnya — kenapa 初五 berarti seperti itu, dan kenapa 春節 berpindah-pindah. Kedua konverter berjalan di browser: konverter 民國 hanya hitungan sederhana, dan konverter lunar memakai tabel yang sudah dicek dengan Hong Kong Observatory.</p><p>Kata-kata yang terkait dengan tiap hari raya bisa langsung ditambahkan ke bahan belajarmu dari daftar, kalau kamusnya sudah memuatnya.</p>"
     metro_html: "<p>Semua jalur jaringan MRT Taipei dan New Taipei, dengan stasiun-stasiunnya dalam urutan resmi. Ketuk sebuah stasiun, dan kartu di atas menampilkan zhuyin, pinyin, dan artinya; dari situ kamu bisa membuka entri kamus lengkap atau menambahkannya ke dek.</p><p>Titik kosong adalah stasiun transit — kartunya mencantumkan semua jalur yang melewati stasiun itu. Petanya digambar dari koordinat asli tiap stasiun, jadi letak setiap stasiun sesuai dengan letak sebenarnya.</p>"
     games_html: "<p>Kosakata mahjong Taiwan, mahjong resmi Tiongkok, xiangqi, go, dan permainan papan, tiap kata dijelaskan lewat fungsinya di dalam permainan. Ini bukan buku aturan: tujuannya supaya kamu bisa mengikuti obrolan di meja serta membaca papan petunjuk, aplikasi, dan siaran langsung.</p><p>Tab membagi kosakata menurut permainan, dan di dalam tiap permainan menurut perannya: ubin dan bidak, jalannya permainan, seruan, pola, strategi, ucapan para pemain. Titik hijau menandai kata yang diucapkan berbeda di luar Taiwan, dan kalau Tiongkok memakai kata lain, kata itu ditampilkan di samping entrinya. Arti dicek dengan kamus Kementerian Pendidikan, aturan enam belas ubin Taiwan, dan aturan resmi Tiongkok tahun 1998.</p>"
     notices_html: "<p>Dokumen yang harus dibaca pendatang baru di Taiwan, dikelompokkan menurut tempat kamu menemuinya: di klinik, di tempat kerja, di bank dan kantor pos, di rumah, di sekolah. Setiap dokumen digambar sebagai contoh dengan data karangan, tetapi nama kolom dan kalimat bakunya asli, jadi yang kamu pelajari di sini sama dengan yang akan kamu lihat di kertas sungguhan.</p><p>Di bawah setiap kolom ada artinya dan apa yang perlu kamu lakukan; baris yang paling penting — dosis obat, gaji yang kamu terima, batas waktu pembayaran — diberi tanda. Ketuk kata mana pun untuk melihat cara baca dan artinya, atau nyalakan zhuyin di bagian atas untuk melihat cara baca di atas setiap karakter.</p>"

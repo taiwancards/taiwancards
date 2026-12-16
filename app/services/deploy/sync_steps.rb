@@ -467,6 +467,13 @@ module Deploy
         overrides.call
         :ran
       },
+      "missing_readings" => -> {
+        missing = Huayu::MissingReadings.new
+        next :skipped unless missing.drift?
+
+        missing.call
+        :ran
+      },
       "moe_senses" => -> {
         importer = Huayu::SenseImporter.new
         update = Huayu::ConcisedUpdate.new

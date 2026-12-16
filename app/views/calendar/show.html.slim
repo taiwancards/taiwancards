@@ -47,9 +47,10 @@
 
             p.text-sm.leading-relaxed = entry.summary
 
-            div
-              p.text-xs.font-semibold.uppercase.tracking-wide.text-muted-foreground = t("calendar.food")
-              p.text-sm.leading-relaxed = entry.food
+            - if entry.food.present?
+              div
+                p.text-xs.font-semibold.uppercase.tracking-wide.text-muted-foreground = t("calendar.food")
+                p.text-sm.leading-relaxed = entry.food
 
             .space-y-2
               p.text-xs.font-semibold.uppercase.tracking-wide.text-muted-foreground = t("calendar.words_heading")

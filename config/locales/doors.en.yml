@@ -11,7 +11,7 @@ en:
       account: "Already have an account?"
     exam:
       door: "Preparing for TOCFL"
-      pitch: "The official mock papers, marked right in your browser."
+      pitch: "The official mock tests, scored right in your browser."
       lists: "Word lists by level"
       player:
         door_save_body: "This result is kept in this browser only. Sign in and it is saved to your account."

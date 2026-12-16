@@ -33,7 +33,7 @@ module Huayu
       def date_for(year)
         case rule["type"]
         when "lunar"
-          LunarCalendar.to_gregorian(year, rule["month"], rule["day"])
+          lunar_date(year)
         when "gregorian"
           Date.new(year, rule["month"], rule["day"])
         when "solar_term"
@@ -45,6 +45,13 @@ module Huayu
       end
 
       private
+
+      def lunar_date(year)
+        [year - 1, year]
+          .filter_map { |lunar_year| LunarCalendar.to_gregorian(lunar_year, rule["month"], rule["day"]) }
+          .map { |date| date + rule.fetch("offset", 0) }
+          .find { |date| date.year == year }
+      end
 
       def solar_term_date(year)
         first = LunarCalendar.first_year

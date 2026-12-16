@@ -35,6 +35,13 @@ RSpec.describe Huayu::ReadingOverrides do
     expect(flat.data["readings"]).to(eq([ping]))
   end
 
+  it "makes the new reading findable" do
+    overrides.call
+
+    expect(flat.reload.search_text.split).to(include("=ping2"))
+    expect(overrides).not_to(be_drift)
+  end
+
   it "sets the headline and the list of a character" do
     overrides.call
 

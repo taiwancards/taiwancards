@@ -11,8 +11,16 @@ class MetroController < ApplicationController
     ["板南線", "#0a59ae"],
     ["環狀線", "#ffdb00"],
     ["淡海輕軌", "#8a2be2"],
-    ["安坑輕軌", "#00a0a0"]
+    ["安坑輕軌", "#00a0a0"],
+    ["三鶯線", "#50bad4"]
   ].freeze
+
+  BRANCHES = {
+    "淡水信義線" => ["北投", %w[新北投]],
+    "松山新店線" => ["七張", %w[小碧潭]],
+    "中和新蘆線" => ["大橋頭", %w[三重國小 三和國中 徐匯中學 三民高中 蘆洲]],
+    "淡海輕軌" => ["濱海沙崙", %w[臺北海洋大學 沙崙 淡水漁人碼頭]]
+  }.freeze
 
   WIDTH = 900
   HEIGHT = 900
@@ -25,22 +33,14 @@ class MetroController < ApplicationController
     @placed = @stations.values.flatten.uniq.select { |lexeme| lexeme.data["lat"].present? }
     @points = project(@placed)
     @cards = @placed.index_by(&:text).transform_values { |lexeme| card_for(lexeme) }
-    @segments = @stations.transform_values { |stations| segments_for(stations) }
+    @segments = @stations.to_h { |name, stations| [name, segments_for(name, stations)] }
   end
 
-  def segments_for(stations)
-    points = stations.filter_map { |lexeme| @points[lexeme.text] }
-    return [] if points.size < 2
-
-    hops = points.each_cons(2).map { |a, b| Math.hypot(b[0] - a[0], b[1] - a[1]) }
-    typical = hops.sort[hops.size / 2]
-    limit = [typical * 3, 40].max
-
-    points
-      .each_with_index
-      .slice_when { |(_, index), _| hops[index] && hops[index] > limit }
-      .map { |group| group.map(&:first) }
-      .select { |segment| segment.size > 1 }
+  def segments_for(name, stations)
+    junction, branch = BRANCHES.fetch(name, [nil, []])
+    [stations.map(&:text) - branch, [junction, *branch]]
+      .map { |run| run.filter_map { |text| @points[text] } }
+      .select { |run| run.size > 1 }
   end
 
   def project(stations)
@@ -87,7 +87,7 @@ class MetroController < ApplicationController
     {
       text: lexeme.text,
       zhuyin: lexeme.page_readings["zhuyin"],
-      pinyin: lexeme.page_readings["pinyin"],
+      pinyin: lexeme.spelled_pinyin(lexeme.page_readings),
       meaning: lexeme.page_meaning(I18n.locale),
       lines: line_names(lexeme),
       abbr: lexeme.page_value("abbr")&.dig("text"),

@@ -36,7 +36,7 @@ namespace(:pronunciation) do
       .new(
         archive: ENV["ARCHIVE"].presence,
         repo: ENV["REPO"].presence || Pronunciation::Corpus::CommonVoiceBuilder::REPO,
-        release: ENV["RELEASE"].presence || Pronunciation::Corpus::CommonVoiceBuilder::RELEASE,
+        release: ENV["RELEASE"].presence,
         io: $stdout
       )
       .build!
@@ -65,7 +65,9 @@ namespace(:pronunciation) do
     end
   end
 
-  desc("Split the Common Voice speakers: half are never heard, so VOICES=held_out reports on a stranger; half lend context cells")
+  desc(
+    "Split the Common Voice speakers: half are never heard, so VOICES=held_out reports on a stranger; half lend context cells"
+  )
   task(speaker_split: :environment) do
     Pronunciation::Corpus::SpeakerSplit.new(io: $stdout).write!
   end
@@ -188,10 +190,12 @@ namespace(:pronunciation) do
 
   desc("Rebuild the color thresholds from the corpus recordings (local, uses every core)")
   task(thresholds_build: :environment) do
-    payload = Pronunciation::Corpus::ThresholdsBuilder.new(
-      part: ENV["SPLIT"].presence || "dev",
-      speakers: ENV["VOICES"].presence&.to_sym || :fitting
-    ).write!
+    payload = Pronunciation::Corpus::ThresholdsBuilder
+      .new(
+        part: ENV["SPLIT"].presence || "dev",
+        speakers: ENV["VOICES"].presence&.to_sym || :fitting
+      )
+      .write!
     payload["thresholds"].each do |cell, t|
       puts(
         format(
@@ -352,7 +356,14 @@ namespace(:pronunciation) do
     end
 
     report["bands"].sort.each do |level, band|
-      puts(format("  band %-6s n %3d, accepted by the native %.1f%%", level, band["n"], 100.0 * band["accepted"] / band["n"]))
+      puts(
+        format(
+          "  band %-6s n %3d, accepted by the native %.1f%%",
+          level,
+          band["n"],
+          100.0 * band["accepted"] / band["n"]
+        )
+      )
     end
 
     report["disagreements"].each do |kind, keys|

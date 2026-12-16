@@ -18,37 +18,40 @@
     ["Stimulus", "https://stimulus.hotwired.dev/"], \
     ["Floating UI", "https://floating-ui.com/"], \
     ["Tailwind CSS", "https://tailwindcss.com/"], \
-    ["tw-animate-css", "https://github.com/Wombosvideo/tw-animate-css"] \
+    ["tw-animate-css", "https://github.com/Wombosvideo/tw-animate-css"], \
+    ["Heroicons", "https://heroicons.com/"] \
   ]
 - fonts = [ \
     ["Roboto", "https://fonts.google.com/specimen/Roboto", "SIL OFL 1.1", "https://openfontlicense.org/", :roboto], \
     ["Noto Sans TC", "https://fonts.google.com/noto/specimen/Noto+Sans+TC", "SIL OFL 1.1", "https://openfontlicense.org/", :noto_sans_tc], \
-    ["全字庫正楷體 · TW-Kai", "https://www.cns11643.gov.tw/", "SIL OFL 1.1 · 政府資料開放授權條款 v1", "https://data.gov.tw/license", :tw_kai] \
+    ["全字庫正楷體 · TW-Kai", "https://www.cns11643.gov.tw/", "SIL OFL 1.1 / 政府資料開放授權條款 v1", "https://www.cns11643.gov.tw/pageView.jsp?ID=59", :tw_kai] \
   ]
 - sources = [ \
     ["教育部 · Taiwan MOE", "https://language.moe.gov.tw/", :moe], \
+    ["教育部國語辭典公眾授權網 (CC BY-ND 3.0 TW)", "https://language.moe.gov.tw/001/Upload/Files/site_content/M0001/respub/index.html", :moe_dictionaries], \
     ["SC-TOP · TOCFL", "https://tocfl.edu.tw/", :tocfl], \
-    ["國家教育研究院 · NAER / COCT / TBCL", "https://coct.naer.edu.tw/", :naer], \
+    ["國家教育研究院 · TBCL (CC BY 4.0) · 樂詞網 (政府網站資料開放宣告)", "https://coct.naer.edu.tw/page.jsp?ID=41", :naer], \
     ["國語注音符號手冊 · 開放部件 (CC BY 4.0)", "https://language.moe.gov.tw/001/Upload/files/site_content/M0001/juyin/index.html", :bopomofo_audio], \
     ["教育部異體字字典 · 國字筆畫併類表", "https://dict.variants.moe.edu.tw/page.jsp?ID=298", :moe_strokes], \
     ["#{Huayu::StrokeData::ATTRIBUTION} (CC BY-NC-ND 3.0 TW)", Huayu::StrokeData::SOURCE_URL, :moe_stroke_order], \
     ["全字庫 CNS11643 · 數位發展部 (政府資料開放授權條款 v1)", "https://www.cns11643.gov.tw/", :cns11643], \
     ["教育部《成語典》 (CC BY-ND 3.0 TW)", "https://dict.idioms.moe.edu.tw/", :moe_idioms], \
     ["中央氣象署 · Central Weather Administration", "https://www.cwa.gov.tw/", :cwa], \
-    ["茶及飲料作物改良場 · TBRS", "https://www.tbrs.gov.tw/", :tbrs], \
+    ["茶及飲料作物改良場 · TBRS (政府網站資料開放宣告)", "https://www.tbrs.gov.tw/", :tbrs], \
     ["香港天文台 · Hong Kong Observatory", "https://www.hko.gov.hk/", :hko], \
-    ["小學堂 漢字古今音資料庫 · Academia Sinica", "https://xiaoxue.iis.sinica.edu.tw/", :xiaoxuetang], \
+    ["小學堂 漢字古今音資料庫 · Academia Sinica (Public Domain Mark 1.0)", "https://xiaoxue.iis.sinica.edu.tw/ccrdata/", :xiaoxuetang], \
     ["Wikimedia Commons · Ancient Chinese Characters Project (Public domain)", "https://commons.wikimedia.org/wiki/Commons:Ancient_Chinese_characters_project", :ancient_scripts], \
-    ["行政院人事行政總處 · DGPA", "https://www.dgpa.gov.tw/", :dgpa], \
+    ["行政院人事行政總處 · DGPA (政府網站資料開放宣告)", "https://www.dgpa.gov.tw/", :dgpa], \
     ["交通部觀光署 · Tourism Administration", "https://www.taiwan.net.tw/", :tourism], \
-    ["g0v · moedict-data", "https://github.com/g0v/moedict-data", :g0v], \
+    ["g0v · moedict-data (CC BY-ND 3.0 TW)", "https://github.com/g0v/moedict-data", :g0v], \
     ["教育部《臺灣台語常用詞辭典》 (CC BY-ND 3.0 TW)", "https://sutian.moe.edu.tw/", :moe_taigi], \
-    ["OpenStreetMap (ODbL 1.0) · 臺北大眾捷運股份有限公司 (政府資料開放授權條款 v1)", "https://www.openstreetmap.org/copyright", :metro_map], \
+    ["OpenStreetMap (ODbL 1.0) · 臺北大眾捷運股份有限公司 (政府資料開放授權條款 v1) · 交通部運輸資料流通服務平臺 (資料授權利用條款)", "https://www.openstreetmap.org/copyright", :metro_map], \
     ["LRCLIB", "https://lrclib.net/", :lrclib] \
   ]
 - statistics = [ \
     ["法務部 全國法規資料庫 (政府資料開放授權條款 v1)", "https://law.moj.gov.tw/", :moj_law], \
     ["HPLT 3.0 · cmn_Hant (CC0 1.0)", "https://hplt-project.org/", :hplt], \
+    ["Taiwan Text Excellence (CC BY-NC-SA 4.0) · TED (CC BY-NC-ND 4.0) · PTT 八卦板 · 方格子 vocus · OpenSubtitles · YouTube", "https://github.com/taiwancards/corpora#non-commercial-or-unresolved-licenses", :counted_corpora], \
     ["Shtooka Project (CC BY 2.0) · Lingua Libre (CC BY-SA 4.0)", "https://lingualibre.org/", :contrast_voices] \
   ]
 
@@ -119,6 +122,8 @@
               = link_to source.license_name, source.license_url, link_opts
             - else
               span.text-muted-foreground = source.license_name
+          - if source.attribution.present?
+            p.mt-1.break-words.text-sm.text-muted-foreground lang="zh-TW" = source.attribution
 
   section.space-y-3
     h2.text-lg.font-semibold = t("licenses.data_title")

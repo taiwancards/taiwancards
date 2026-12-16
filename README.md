@@ -31,7 +31,7 @@ Cache.
 
 - Viterbi decoding over a Kneser–Ney bigram model with a token penalty
 - EM re-segmentation; relative-entropy pruning (Stolcke 1998)
-- Gold set of 510 cases; bigram over unigram at p < 1e-6 (McNemar), confirmed by a 10,000-round paired bootstrap over F1
+- Gold set of 530 cases; bigram over unigram at p < 1e-6 (McNemar), confirmed by a 10,000-round paired bootstrap over F1
 - Frequency dispersion-corrected by deviation of proportions, per register
 
 **Lexical relations, measured rather than inferred.**

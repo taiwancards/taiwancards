@@ -10,7 +10,7 @@ RSpec.describe Huayu::CedictEnricher do
     file.write(
       {
         "嘴唇" => {"pinyin" => "zuǐ chún", "glosses" => %w[lip]},
-        "學生" => {"pinyin" => "xué shēng", "glosses" => ["student", "pupil"]}
+        "學生" => {"pinyin" => "xué shēng", "glosses" => ["student", "Taiwan pr. [xue2 sheng5]", "pupil"]}
       }.to_json
     )
     file
@@ -19,6 +19,14 @@ RSpec.describe Huayu::CedictEnricher do
   after { dir.rmtree }
 
   def run = described_class.new(path: path).call
+
+  it "keeps reading notes out of the gloss" do
+    lexeme = create(:lexeme, kind: :word, text: "學生", meanings: {})
+
+    run
+
+    expect(lexeme.reload.meanings["en"]).to(eq("student; pupil"))
+  end
 
   it "fills a reading that is missing altogether" do
     lexeme = create(:lexeme, kind: :word, text: "學生", readings: {})

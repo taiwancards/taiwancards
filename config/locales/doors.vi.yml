@@ -16,7 +16,7 @@ vi:
       player:
         door_save_body: "Kết quả này chỉ được giữ trong trình duyệt này. Đăng nhập để lưu nó vào tài khoản của bạn."
         door_save_cta: "Lưu kết quả này"
-        door_saved: "Kết quả trên thiết bị này đã được lưu vào tài khoản: %{score}/%{total}. Cao nhất của bạn: %{best}."
+        door_saved: "Kết quả trên thiết bị này đã được lưu vào tài khoản: %{score}/%{total}. Điểm cao nhất của bạn: %{best}."
         door_save_failed: "Chưa lưu được kết quả trên thiết bị này. Hãy tải lại trang để thử lại."
     words:
       door: "Tôi học theo giáo trình hoặc ở lớp"
@@ -55,8 +55,8 @@ vi:
       note: "Gõ bằng chữ Hán để mở ngay trang từ điển. Tìm theo bính âm hoặc theo nghĩa thì cần đăng nhập."
     sign_in:
       exam: "Đăng nhập để lưu kết quả bạn vừa làm vào tài khoản."
-      words: "Đăng nhập là bộ thẻ được tạo từ những từ bạn đã dán."
-      text: "Đăng nhập là văn bản của bạn mở ra, đã phân tích từng dòng."
+      words: "Đăng nhập xong là có ngay bộ thẻ tạo từ những từ bạn đã dán."
+      text: "Đăng nhập xong là văn bản của bạn mở ra ngay, đã phân tích từng dòng."
       lookup: "Tìm theo bính âm hoặc theo nghĩa cần đăng nhập. Đăng nhập xong, kết quả tìm kiếm hiện ra ngay."
     language_then:
       exam: "Sau đó kết quả của bạn sẽ được lưu."
@@ -67,7 +67,7 @@ vi:
       empty: "Chưa có nội dung. Hãy dán hoặc gõ vào trước."
       too_long: "Dài quá: mỗi lần tối đa %{limit} ký tự."
       no_hanzi: "Trong đó không có chữ Hán nào. Hãy dán từ hoặc văn bản viết bằng chữ Hán."
-      no_words: "Chưa có từ nào trong số này trong từ điển. Hãy kiểm tra xem chúng có được viết bằng chữ Hán không."
+      no_words: "Từ điển chưa có từ nào trong số này. Hãy kiểm tra xem chúng có được viết bằng chữ Hán không."
       blocked: "Trình duyệt này không cho trang giữ văn bản trong lúc bạn đăng nhập. Hãy sao chép nó, đăng nhập rồi dán vào công cụ."
     more:
       title: "Sau khi đăng nhập còn có"

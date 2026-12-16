@@ -2,7 +2,7 @@
 
 module Huayu
   class MoeAudio
-    ATTRIBUTION = "中華民國教育部（Ministry of Education, R.O.C.）《國語辭典簡編本》"
+    ATTRIBUTION = "中華民國教育部（Ministry of Education, R.O.C.）。《國語辭典簡編本》（版本編號：2014_20260626）"
     SOURCE_URL = "http://dict.concised.moe.edu.tw/"
 
     Clip = Data.define(:scope, :id, :head_ms, :zhuyin, :pinyin, :floor_db) do

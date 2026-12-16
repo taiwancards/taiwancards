@@ -116,7 +116,7 @@ end
 
 RSpec.describe Huayu::Holidays do
   it "gives every festival a year-independent rule and words in both languages" do
-    expect(described_class.all.size).to(eq(12))
+    expect(described_class.all.size).to(eq(17))
 
     described_class.all.each do |entry|
       expect(entry.rule["type"]).to(be_in(%w[lunar gregorian solar_term]))
@@ -134,5 +134,13 @@ RSpec.describe Huayu::Holidays do
     expect(rows["qingming"]).to(eq(Date.new(2026, 4, 5)))
     expect(rows["dongzhi"]).to(eq(Date.new(2026, 12, 22)))
     expect(rows["double_ten"]).to(eq(Date.new(2026, 10, 10)))
+  end
+
+  it "keeps the festivals around the lunar new year inside the year shown" do
+    rows = described_class.for_year(2027).to_h { |row| [row[:entry].key, row[:date]] }
+
+    expect(rows["weiya"]).to(eq(Date.new(2027, 1, 23)))
+    expect(rows["xiaonianye"]).to(eq(Date.new(2027, 2, 4)))
+    expect(rows["chunjie"]).to(eq(Date.new(2027, 2, 6)))
   end
 end

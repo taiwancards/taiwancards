@@ -3,6 +3,7 @@
 module Huayu
   class CedictEnricher
     PATH = AppData.path("dictionaries/cedict.json")
+    READING_NOTE = /\A(?:Taiwan|also) pr\./
 
     def initialize(path: PATH)
       @dict = File.exist?(path) ? JSON.parse(File.read(path)) : {}
@@ -36,8 +37,9 @@ module Huayu
           end
         end
 
-        if lexeme.meanings["en"].blank? && entry["glosses"].present?
-          lexeme.meanings = lexeme.meanings.merge("en" => entry["glosses"].first(4).join("; "))
+        glosses = Array(entry["glosses"]).grep_v(READING_NOTE)
+        if lexeme.meanings["en"].blank? && glosses.any?
+          lexeme.meanings = lexeme.meanings.merge("en" => glosses.first(4).join("; "))
           filled[:en] += 1
           changed = true
         end

@@ -55,7 +55,9 @@ RSpec.describe "Notices", :no_auth do
     get("/ru/notices/building")
 
     expect(response.body).to(
-      include("Дымовые окна в лестничных холлах давно в эксплуатации")
+      include(
+        "Окна дымоудаления в лестничных холлах давно в эксплуатации"
+      )
     )
   end
 

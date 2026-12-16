@@ -12,7 +12,7 @@ module PhraseDrillsHelper
       .filter_map do |token|
         next if token.kind == :literal
 
-        token.lexeme&.reading_set&.first&.dig("pinyin").presence ||
+        token.lexeme&.spelled_pinyin(token.lexeme.reading_set.first).presence ||
           token.chars.filter_map { |char| char.reading_set.first&.dig("pinyin").presence }.join.presence
       end
       .join(" ")

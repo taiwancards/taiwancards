@@ -54,7 +54,7 @@
     section class=card data-starter-lesson-target="step" hidden=true
       p class=kicker = t("starter.new_word")
       .text-6xl.font-semibold = zhuyin_ruby(lexeme.text, lexeme.headline_zhuyin)
-      - if crutch && (pinyin = lexeme.reading_set.first&.dig("pinyin"))
+      - if crutch && (pinyin = lexeme.spelled_pinyin(lexeme.reading_set.first))
         p.text-base.text-muted-foreground lang="zh-Latn" = pinyin
       p.text-lg = word.gloss(I18n.locale)
       - if (note = starter_tone_note(lexeme))

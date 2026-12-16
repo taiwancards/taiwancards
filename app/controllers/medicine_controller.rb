@@ -37,12 +37,12 @@ class MedicineController < ApplicationController
     {
       text: lexeme.text,
       zhuyin: lexeme.page_readings["zhuyin"],
-      pinyin: lexeme.page_readings["pinyin"],
+      pinyin: lexeme.spelled_pinyin(lexeme.page_readings),
       meaning: lexeme.page_meaning(I18n.locale),
       note: lexeme.page_note,
       pairLabel: (t("medicine.#{med["folk"] ? "folk_label" : "formal_label"}") if pair_text),
       pairText: pair_text,
-      pairReading: pair && (pair.page_readings["zhuyin"] || pair.page_readings["pinyin"]),
+      pairReading: pair && (pair.page_readings["zhuyin"] || pair.spelled_pinyin(pair.page_readings)),
       href: dict_entry_path(lexeme.text)
     }.compact
   end

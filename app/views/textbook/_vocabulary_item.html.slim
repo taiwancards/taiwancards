@@ -14,7 +14,7 @@ li.flex.min-w-0.items-start.gap-3.border-b.border-border.px-3.py-3 class="-mb-px
       - if lexeme
         - if (zhuyin = lexeme.headline_zhuyin).present?
           span.zhuyin.text-sm.text-brand lang="zh-TW" = zhuyin
-        - if (pinyin = lexeme.reading_set.first&.dig("pinyin")).present?
+        - if (pinyin = lexeme.spelled_pinyin(lexeme.reading_set.first)).present?
           span.pinyin.text-xs.text-muted-foreground = pinyin
       - unless item.name? || item.phrase?
         span.rounded.bg-muted.px-1.text-xs.font-medium.text-muted-foreground = item.category

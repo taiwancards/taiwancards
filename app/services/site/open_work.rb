@@ -10,6 +10,7 @@ module Site
       github: ["GitHub", "https://github.com"],
       rubygems: ["RubyGems", "https://rubygems.org/gems"],
       npm: ["npm", "https://www.npmjs.com/package"],
+      pypi: ["PyPI", "https://pypi.org/project"],
       hugging_face: ["Hugging Face", "https://huggingface.co/datasets"]
     }.freeze
 
@@ -52,14 +53,16 @@ module Site
             "MIT",
             github: "taiwancards/taiwan-phonetics",
             rubygems: "taiwan-phonetics",
-            npm: "taiwan-phonetics"
+            npm: "taiwan-phonetics",
+            pypi: "taiwan-phonetics"
           ),
           entry(
             :twfilter,
             "twfilter",
             "MIT · Apache-2.0 · OGDL-Taiwan-1.0",
             github: "taiwan-corpora/twfilter",
-            rubygems: "twfilter"
+            rubygems: "twfilter",
+            pypi: "twfilter"
           ),
           entry(:twpipeline, "twpipeline", "MIT", github: "taiwan-corpora/twpipeline", rubygems: "twpipeline")
         ]
@@ -75,7 +78,7 @@ module Site
         key: :datasets,
         entries: [
           entry(:twsyllables, "twsyllables", "CC BY 4.0", hugging_face: "taiwan-corpora/twsyllables"),
-          entry(:twngrams, "twngrams", "CC0 1.0", hugging_face: "taiwan-corpora/twngrams"),
+          entry(:twngrams, "twngrams", "CC BY 4.0", hugging_face: "taiwan-corpora/twngrams"),
           entry(
             :twfilter_tables,
             "twfilter-tables",

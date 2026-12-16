@@ -39,7 +39,7 @@ module ReaderHelper
   def reader_reading(lexeme)
     return nil if lexeme.nil?
 
-    lexeme.reading_set.first&.dig("zhuyin").presence || lexeme.reading_set.first&.dig("pinyin")
+    lexeme.reading_set.first&.dig("zhuyin").presence || lexeme.spelled_pinyin(lexeme.reading_set.first)
   end
 
   def reader_zhuyin(lexeme)

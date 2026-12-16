@@ -3,7 +3,7 @@ vi:
     title: Quét ảnh
     lede: >-
       Chụp một trang giáo trình, một tờ thông báo, thực đơn hay túi thuốc, hoặc dán ảnh chụp màn hình đoạn chat. Chữ
-      trong ảnh sẽ trở về thành văn bản để bạn sửa, kiểm tra từng từ rồi tạo bộ thẻ.
+      trong ảnh sẽ được chuyển thành văn bản để bạn sửa, kiểm tra từng từ rồi tạo bộ thẻ.
     from_reader: Hoặc quét ảnh chụp hay ảnh chụp màn hình
     remaining:
       other: "Hôm nay còn %{count}/%{daily} lượt quét"
@@ -23,7 +23,7 @@ vi:
     open_reader: hoặc mở trong công cụ đọc
     again: Quét ảnh khác
     privacy_note: >-
-      Chúng tôi không lưu ảnh. Văn bản nhận dạng được không được chuyển cho bất kỳ ai: chúng tôi chỉ lưu lại để làm
+      Chúng tôi không lưu ảnh. Chúng tôi không chuyển văn bản nhận dạng được cho bất kỳ ai: chúng tôi chỉ lưu lại để làm
       thống kê ngôn ngữ, và nhờ những văn bản như vậy mà tìm ra các từ và cụm từ từ điển chưa có.
     words:
       unread_hint: >-
@@ -82,11 +82,11 @@ vi:
         - "Khi bạn quét ảnh chụp hoặc ảnh chụp màn hình, thiết bị của bạn thu nhỏ ảnh trước, rồi ứng dụng gửi ảnh tới Anthropic để mô hình của họ đọc chữ trong đó. Anthropic xử lý ảnh với vai trò nhà cung cấp dịch vụ cho ứng dụng này, theo điều khoản thương mại của mình. Không có dữ liệu nào khác từ tài khoản của bạn được gửi kèm."
         - "Bản thân ứng dụng không bao giờ lưu hình ảnh."
         - "Văn bản đọc được từ ảnh và những chỗ bạn sửa trong đó được lưu cùng tài khoản của bạn. Tác giả cũng dùng các văn bản này để tìm những từ và cách diễn đạt mà từ điển chưa có. Chúng không được chuyển cho bất kỳ ai và bị xóa cùng tài khoản của bạn."
-        - "Để tính giới hạn hằng ngày, ứng dụng giữ ngày của mỗi lượt quét, kết quả và kích thước của nó, và trong khoảng 24 giờ, một mã băm một chiều của địa chỉ mạng mà lượt quét được gửi từ đó, không bao giờ giữ chính địa chỉ đó."
+        - "Để tính giới hạn hằng ngày, ứng dụng lưu ngày, kết quả và kích thước của mỗi lượt quét; ngoài ra, trong khoảng 24 giờ, ứng dụng giữ mã băm một chiều của địa chỉ mạng đã gửi lượt quét, chứ không bao giờ giữ chính địa chỉ đó."
     admin:
       title: Lượt quét
       lede: >-
-        Quét ảnh: %{daily} lượt mỗi người học mỗi ngày. Văn bản nhận dạng được lưu cùng tài khoản, mã băm địa chỉ mạng
+        Quét ảnh: mỗi người học được %{daily} lượt mỗi ngày. Văn bản nhận dạng được lưu cùng tài khoản, mã băm địa chỉ mạng
         được giữ %{kept} giờ. Chi phí được ước tính từ số token mỗi lượt quét đã dùng và giá niêm yết của mô hình.
       texts:
         title: Văn bản đã quét
@@ -246,7 +246,7 @@ vi:
           Lúc %{at}, Anthropic trả lời rằng khóa API dùng để quét không hợp lệ, đã hết hạn hoặc đã bị thu hồi. Tính năng
           quét dừng ngay.
         learners: >-
-          Trang quét báo rằng tính năng này hiện không dùng được và gợi ý dán văn bản thay thế. Ảnh tải lên bị từ chối và
+          Trang quét báo rằng tính năng này hiện không dùng được và gợi ý dán văn bản vào thay cho ảnh. Ảnh tải lên bị từ chối và
           không bị tính vào giới hạn trong ngày của ai.
         action: >-
           Tạo khóa mới trong Anthropic Console và lưu nó trên trang quét. Khóa được kiểm tra trước, và tính năng quét mở
@@ -266,10 +266,10 @@ vi:
           giờ Đài Loan.
         learners: Người học thấy tính năng quét đang nghỉ và sẽ quay lại. Hôm nay không lượt nào bị tính thêm.
         action: >-
-          Không cần làm gì. Nếu nhu cầu là thật, hãy nâng SCAN_GLOBAL_DAILY. Giới hạn được đặt lại lúc nửa đêm.
+          Không cần làm gì. Nếu người học thật sự cần nhiều hơn, hãy nâng SCAN_GLOBAL_DAILY. Giới hạn được đặt lại lúc nửa đêm.
       expiring:
         subject: Khóa API dùng để quét hết hạn vào ngày mai
-        happened: "Tính đến %{at}, khóa API đã lưu chỉ còn một ngày hoặc ít hơn là đến ngày hết hạn bạn đã nhập."
+        happened: "Tính đến %{at}, khóa API đã lưu chỉ còn không quá một ngày nữa là đến ngày hết hạn bạn đã nhập."
         learners: >-
           Người học chưa thấy gì thay đổi. Khi khóa hết hạn, tính năng quét sẽ dừng và họ thấy rằng nó không dùng được.
         action: Tạo khóa mới trong Anthropic Console và lưu nó trên trang quét trước khi khóa cũ hết hạn.

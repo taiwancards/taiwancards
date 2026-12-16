@@ -33,4 +33,9 @@ vendor/licenses/.
   Turbo and Stimulus, by 37signals — MIT License.
   Tailwind CSS, by Tailwind Labs — MIT License.
   tw-animate-css — MIT License.
+  Heroicons, by Tailwind Labs — MIT License.
   Trix, by 37signals — MIT License.
+
+The fonts that the application serves keep their own license as well: Roboto,
+Noto Sans TC and 全字庫正楷體 TW-Kai (reduced to the characters in use) — SIL
+Open Font License 1.1.

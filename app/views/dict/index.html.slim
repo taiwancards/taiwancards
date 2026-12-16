@@ -82,7 +82,7 @@
                 span.text-lg.font-semibold lang="zh-TW" = entry.text
                 - entry_zhuyin = entry.reading_set.first&.dig("zhuyin").presence
                 span.text-xs.text-muted-foreground lang=(entry_zhuyin ? "zh-TW" : nil) class=(entry_zhuyin ? nil : "pinyin")
-                  = entry_zhuyin || entry.reading_set.first&.dig("pinyin")
+                  = entry_zhuyin || entry.spelled_pinyin(entry.reading_set.first)
               - if entry.meaning.present?
                 .truncate.text-sm.text-muted-foreground = entry.meaning
             span.size-2.shrink-0.rounded-full class=word_state_dot(state)

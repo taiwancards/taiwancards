@@ -39,7 +39,7 @@ RSpec.describe Pronunciation::Calibration do
 
     expect(prompts.first[:text]).to(eq("i — a — u"))
     expect(prompts[1][:text]).to(eq("Thật à?!"))
-    expect(prompts.last[:hint]).to(eq("rơi mạnh từ cao xuống thấp, như khi quát “Dừng lại!”"))
+    expect(prompts.last[:hint]).to(eq("rơi mạnh từ cao xuống thấp, như khi gắt “Thôi!”"))
   end
 
   it "falls back to English for a language it does not speak" do

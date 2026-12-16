@@ -25,7 +25,7 @@ RSpec.describe Graded::Readings do
 
     line = readings_for("人人都會有", %w[人人 都會 有])
 
-    expect(line.pinyin).to(eq("rén rén dōu huì yǒu"))
+    expect(line.pinyin).to(eq("rénrén dōu huì yǒu"))
     expect(line.zhuyin).to(eq("ㄖㄣˊ ㄖㄣˊ ㄉㄡ ㄏㄨㄟˋ ㄧㄡˇ"))
   end
 
@@ -33,7 +33,7 @@ RSpec.describe Graded::Readings do
     entry(:word, "都會", "ㄉㄨ ㄏㄨㄟˋ", "dū huì")
     entry(:character, "區", "ㄑㄩ", "qū")
 
-    expect(readings_for("都會區", %w[都會 區]).pinyin).to(eq("dū huì qū"))
+    expect(readings_for("都會區", %w[都會 區]).pinyin).to(eq("dūhuì qū"))
   end
 
   it "prefers the character reading for a standalone character" do

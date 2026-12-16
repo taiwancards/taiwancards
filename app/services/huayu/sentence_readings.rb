@@ -66,11 +66,16 @@ module Huayu
     end
 
     def compose(tokens)
-      pairs = tokens.map { |token| token.is_a?(Pin) ? read(token.readings) : reading_for(token) }
+      pairs = tokens.map { |token| token.is_a?(Pin) ? read(token.readings) : spelled(token) }
       Line.new(
         zhuyin: pairs.map(&:first).join(" ").squeeze(" ").strip,
         pinyin: pairs.map(&:last).join(" ").squeeze(" ").strip
       )
+    end
+
+    def spelled(token)
+      zhuyin, pinyin = reading_for(token)
+      [zhuyin, PinyinSpelling.call(token, pinyin)]
     end
 
     def reading_for(token)

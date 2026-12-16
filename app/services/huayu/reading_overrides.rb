@@ -29,7 +29,7 @@ module Huayu
     end
 
     def call
-      stale.each { |lexeme, readings| rewrite(lexeme, readings) }
+      stale.each { |lexeme, _readings| rewrite(lexeme) }
       result = Result.new(examined: matching.size, rewritten: stale.size)
       @io.puts(result.to_s)
       result
@@ -48,13 +48,15 @@ module Huayu
     end
 
     def stale
-      @stale ||= matching.reject do |lexeme, readings|
-        lexeme.readings == readings.first && lexeme.data["readings"] == readings
+      @stale ||= matching.select do |lexeme, readings|
+        lexeme.assign_attributes(readings: readings.first, data: lexeme.data.merge("readings" => readings))
+        lexeme.rebuild_search_text
+        lexeme.changed?
       end
     end
 
-    def rewrite(lexeme, readings)
-      lexeme.update_columns(readings: readings.first, data: lexeme.data.merge("readings" => readings))
+    def rewrite(lexeme)
+      lexeme.update_columns(lexeme.attributes.slice("readings", "data", "search_text"))
     end
   end
 end

@@ -98,10 +98,10 @@ en:
         lede: "So exam day holds no surprises: same format, same audio, same scoring."
         items:
           papers:
-            term: "Real exam papers"
+            term: "Real exams"
             body:
-              one: "%{number} paper with the original audio, a timer and the official passing scores, just like on exam day."
-              other: "%{number} papers with the original audio, a timer and the official passing scores, just like on exam day."
+              one: "%{number} test with the original audio, a timer and the official passing scores, just like on exam day."
+              other: "%{number} tests with the original audio, a timer and the official passing scores, just like on exam day."
           plan:
             term: "A plan for your exam date, plus the lists"
             body: "Pick your level and your exam date, and you get a daily target and see how ready you are for each level. The TOCFL and TBCL lists show your progress level by level."

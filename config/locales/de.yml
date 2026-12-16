@@ -1737,7 +1737,7 @@ de:
     speech_making_hint: Man hört sie, wenn jemand etwas erklärt oder durchsetzen will – in Debatten, Sitzungen und beim Familienstreit. Im alltäglichen Schreiben sind sie selten; erkenne sie, aber nimm sie dir nicht zum Vorbild.
     chat_columns:
       particle: Partikel
-      zhuyin: Zhuyin-Buchstabe
+      zhuyin: Zhuyin-Zeichen
       characters: Entlehntes Zeichen
       latin: Lateinisch
     write_yes: Darfst du schreiben
@@ -2473,7 +2473,7 @@ de:
         placement: Deine Stufe ermitteln
         lists: Wortlisten für jede Stufe
         grammar: Grammatik nach Stufen
-        official: Kostenlose frühere Prüfungen vom SC-TOP
+        official: Kostenlose Probeprüfungen vom SC-TOP
       source: Format, Bestehensgrenzen, Termine und Stipendienregeln nach den Angaben des SC-TOP auf tocfl.edu.tw.
   pronunciation:
     sections:
@@ -2655,7 +2655,7 @@ de:
       origin: Die Zeichen gehen auf Zhang Binglin zurück. Er nahm vereinheitlichte Formen alter chinesischer Schriftzeichen, deren Lesung den jeweiligen Laut enthält. Deshalb sehen ㄅ, ㄆ und ㄇ wie Schriftzeichen aus – sie waren einmal welche.
       adopted: Taiwan hat das System 1945 übernommen, und bis heute lernen Kinder in der Grundschule die Mandarin-Aussprache vor allem damit.
       size: "Mit 37 Zeichen und fünf Tonzeichen lässt sich jeder Laut des Mandarin schreiben. Der 1. Ton bleibt meist unmarkiert, ein Punkt vor der Silbe – in senkrechter Schrift über ihr – steht für den neutralen Ton."
-      today: Heute ist Zhuyin in Taiwan die gängigste Art, Schriftzeichen am Computer oder Handy einzugeben und im Wörterbuch nachzuschlagen. Lehrbücher drucken es als kleine Lesehilfe direkt an die Zeichen.
+      today: Heute ist Zhuyin in Taiwan die gängigste Art, Schriftzeichen am Computer oder Handy einzugeben und im Wörterbuch nachzuschlagen. Lehrbücher drucken es rechts neben jedes Zeichen (in waagerechtem Text erlaubt das offizielle Handbuch es auch darüber).
       hokkien: Für taiwanisches Hokkien kamen 23 weitere Zeichen hinzu – dasselbe System, erweitert für eine andere Sprache Taiwans.
     practice_now:
       title: Gleich üben
@@ -3502,13 +3502,13 @@ de:
       taiwancards: "Die ganze App: Wörterbuch, verteilte Wiederholung, Kurs, Aussprachebewertung, TOCFL-Probeprüfungen."
       corpora: "Die Offline-Pipeline hinter der App: Quellen sammeln, Sätze extrahieren, Texte in Wörter zerlegen, Häufigkeiten zählen – und all das statistisch überprüfen."
       taiwan_strokes: "Die Strichfolge für 6063 Zeichen: Daten des taiwanischen Bildungsministeriums, unverändert, im Format von Hanzi Writer. Die Rechte an den Daten bleiben beim Ministerium: nur nichtkommerzielle Nutzung, keine Bearbeitungen."
-      taiwan_phonetics: "Zhuyin, Hanyu Pinyin, Tongyong Pinyin, Wade-Giles und MPS II: Umwandlung in beide Richtungen, Prüfung von Silben und die taiwanischen Regeln des Tonsandhi. Für Ruby und JavaScript, ohne Abhängigkeiten."
-      twfilter: "Prüft, ob ein Text wirklich taiwanisch ist: Zeicheninventar, Orthografie, Wortschatz. Sortiert Texte aus China, Hongkong und Singapur sowie geschriebenes Kantonesisch aus – und begründet jede Ablehnung."
+      taiwan_phonetics: "Zhuyin, Hanyu Pinyin, Tongyong Pinyin, Wade-Giles und MPS II: Umwandlung in beide Richtungen, Prüfung von Silben und die taiwanischen Regeln des Tonsandhi. Für Ruby, JavaScript und Python, ohne Abhängigkeiten."
+      twfilter: "Prüft, ob ein Text so geschrieben ist, wie man in Taiwan schreibt: Zeicheninventar, Orthografie, Wortschatz. Sortiert Kurzzeichen, Ausdrücke aus China, Hongkong und Singapur sowie geschriebenes Kantonesisch aus – und begründet jede Ablehnung. Für Ruby und Python."
       twpipeline: "Baut aus einem Web-Crawl ein Korpus des taiwanischen Mandarin: Auswahl taiwanischer Websites, Bereinigung, Herkunftsprüfung, Zerlegung in Wörter – bis hin zu den N-Gramm-Tabellen."
       dsprb: "Akustische Sprachanalyse in reinem Ruby: Spektren, MFCC, Tonhöhe mit YIN, Formanten. Genau damit wird deine Aussprache ausgewertet."
       dtwrb: Abgleich von Zeitreihen (DTW) und Mittelung von Referenzen (DBA). Damit wird deine Aufnahme mit der Referenzkontur verglichen.
-      twsyllables: "Akustische Referenzdaten für die Silben des taiwanischen Mandarin: Messwerte und Vorlagen für 1388 Kombinationen aus Silbe und Ton, Normwerte der Behauchung, Kalibrierung für die Aussprachebewertung. Alles aus Studioaufnahmen berechnet; die Aufnahmen selbst sind nicht im Datensatz."
-      twngrams: "Wörter und Folgen von bis zu vier Wörtern aus dem taiwanischen Web: zu jedem die Zahl der Websites, auf denen es vorkommt. Nur Zählwerte, keine Texte. Gemeinfrei veröffentlicht."
+      twsyllables: "Akustische Referenzdaten für die Silben des taiwanischen Mandarin: Messwerte und Vorlagen für 1388 Kombinationen aus Silbe und Ton, Normwerte der Behauchung, Kalibrierung für die Aussprachebewertung. Die Vorlagen sind aus Studioaufnahmen berechnet, die übliche Streuung von Stimme zu Stimme aus Common-Voice-Aufnahmen von Menschen, die in Taiwan geboren sind; die Aufnahmen selbst sind nicht im Datensatz."
+      twngrams: "Wörter und Folgen von bis zu vier Wörtern aus dem taiwanischen Web: zu jedem Eintrag die Zahl der voneinander unabhängigen Websites und Blogs, auf denen er vorkommt. Nur Zählwerte, keine Texte. Jede Nutzung ist erlaubt, auch kommerziell, solange der Autor genannt wird."
       twfilter_tables: "Die Tabellen, mit denen twfilter arbeitet: Zeicheninventare, orthografische Paare, lexikalische Marker. Jede Datei hat ihre eigene Lizenz; alle erlauben die kommerzielle Nutzung."
     open_source_title: Offener Code anderer Projekte, den wir nutzen
     fonts_title: Schriften
@@ -3521,7 +3521,9 @@ de:
     statistics_note: "Quellen, aus denen wir nur Zahlen übernommen haben: Häufigkeiten, das Modell zum Zerlegen von Texten in Wörter, die Kalibrierung der Aussprachebewertung. Kein einziger Satz und keine einzige Aufnahme daraus ist in der App."
     outro: "Alle Mandarin-Inhalte stehen in Taiwans Langzeichen und sind mit den Wörterbüchern des Bildungsministeriums abgeglichen. Keine Quelle ist ungeprüft hier gelandet: Wo die Lizenz nicht erlaubte, den Text selbst zu speichern, haben wir nur Statistik daraus gewonnen, und kein einziger Satz davon ist in der Datenbank geblieben. Namen, Marken und Lektionstexte bleiben Eigentum ihrer jeweiligen Inhaber."
     items:
-      moe_audio: Audio zu Zeichen und Wörtern. Aufnahmen des taiwanischen Bildungsministeriums, Datenversion 20260626. Die Dateien werden unverändert ausgeliefert; die App beschränkt die Wiedergabe lediglich auf das Stichwort.
+      counted_corpora: "Presseartikel, Essays, Forenbeiträge, Kommentare und die Untertitel von Vorträgen und Filmen. Wir haben darin nur Wörter gezählt: wie oft ein Wort vorkommt und welche Wörter neben ihm stehen. Die Lizenzen dieser Sammlungen erlauben keine kommerzielle Nutzung, oder die Rechte liegen weiter bei den Urhebern; deshalb ist kein einziger Satz daraus in der App."
+      moe_dictionaries: "Die Bedeutungserklärungen, Lesungen und Beispielsätze in unserem Wörterbuch stammen aus den Wörterbüchern des Bildungsministeriums. Wir zitieren sie wörtlich, aber in Auszügen: nicht jede Bedeutung und nicht jedes Beispiel. Die Übersetzungen sind von uns, und wo 一 und 不 ihren Ton wechseln, stehen die Lesungen in unserer eigenen Schreibweise. Auf der verlinkten Seite findest du zu jedem Wörterbuch die offiziellen Nutzungshinweise (使用說明)."
+      moe_audio: Audio zu Zeichen und Wörtern. Aufnahmen des taiwanischen Bildungsministeriums, Datenversion 20260626. Wir wandeln die Dateien von WAV in Opus um und schneiden nichts heraus; die App beschränkt die Wiedergabe lediglich auf das Stichwort.
       cc_cedict: "Von der Community gepflegtes Chinesisch-Englisch-Wörterbuch. Es ergänzt eine Lesung oder eine englische Bedeutung, wo die Wörterbücher des Bildungsministeriums keine haben, und ist eine der Quellen dafür, welches Zählwort zu welchem Substantiv gehört."
       makemeahanzi: "Zerlegung der Zeichen in ihre Bestandteile und Etymologie, dazu englische Ersatzbedeutungen und Pinyin, wo es keine andere Quelle gibt. Wir verwenden nur die Datei dictionary.txt."
       hanzi_writer: Die Engine für das Schreiben Strich für Strich und die Animationen im Schreibtraining.
@@ -3532,26 +3534,26 @@ de:
       fsrs: "FSRS, der Algorithmus für die verteilte Wiederholung. Unser Planer ist eine Portierung von py-fsrs nach Ruby, mit dessen Standardparametern."
       g2pw: "Ein Modell für die Lesung von Zeichen mit mehreren Aussprachen. Lief bei uns offline: Es hat Lesungen für Begriffe vorgeschlagen, die in den Wörterbüchern des Bildungsministeriums keinen Eintrag haben, sowie die Reihenfolge der Lesungen in den Wörterbucheinträgen. Nicht Teil der App."
       ckip: "Erkennung von Eigennamen der Academia Sinica. Lief bei uns offline: Daraus ist die Namensliste entstanden, die beim Zerlegen von Texten in Wörter hilft. Nicht Teil der App."
-      interface: "Darauf beruht die Oberfläche: Navigation ohne Neuladen der Seite, eingeblendete Hinweise und die Gestaltung."
+      interface: "Darauf beruht die Oberfläche: Navigation ohne Neuladen der Seite, eingeblendete Hinweise, Symbole und die Gestaltung."
       roboto: Die Hauptschrift der Oberfläche, für lateinischen Text und Pinyin. Sie liegt auf unserem Server statt bei Google, deshalb geht beim Öffnen einer Seite keine Anfrage an Dritte.
       noto_sans_tc: Die Ersatzschrift für Langzeichen, die die Kaishu-Schrift nicht enthält. Ebenfalls auf unserem Server.
       tw_kai: "Taiwans eigene Kaishu-Pinselschrift aus der Zeichendatenbank CNS11643 全字庫, herausgegeben vom Digitalministerium (數位發展部). In ihr setzt die Seite ihre Zeichen, und das Logo ist nach ihrem 臺 gezeichnet. Wir liefern eine Teilmenge aus: Die Datei ist auf die Zeichen reduziert, die diese App tatsächlich verwendet, und das Logo enthält daraus entnommene Umrisse. Unsere Kopie ist also verändert, nicht original."
       moe: Die Standardzeichenformen des Bildungsministeriums und die Liste der 4808 gebräuchlichen Zeichen.
       bopomofo_audio: Aufnahmen der Zhuyin-Zeichen aus dem offenen Komponentenpaket zum Zhuyin-Handbuch 國語注音符號手冊 des Bildungsministeriums, separat unter CC BY 4.0 veröffentlicht. 2017 © 教育部,國語注音符號手冊-開放部件.
-      tocfl: Die offiziellen TOCFL-Wortschatzlisten, Stufe für Stufe.
-      naer: "National Academy for Educational Research: der TBCL-Standard mit Häufigkeitstabellen für Zeichen und Wörter und den Grammatikpunkten, das COCT-Korpus und die zweisprachigen Fachbegriffe aus 樂詞網."
+      tocfl: Die offiziellen TOCFL-Wortschatzlisten, Stufe für Stufe, in der Fassung vom 23. September 2024.
+      naer: "National Academy for Educational Research: die TBCL-Listen der Zeichen und Wörter mit ihren Häufigkeiten und die TBCL-Grammatikpunkte (CC BY 4.0) sowie die zweisprachigen Fachbegriffe aus 樂詞網 (nach der Open-Data-Erklärung der Akademie)."
       moe_strokes: Die amtliche Liste der Strichnamen, auf der das Inventar der Grund- und zusammengesetzten Striche beruht.
       moe_stroke_order: "Strichfolge und Strichformen für die Animationen, das Schreibtraining und die Strichzahlen: der Standard, der in Taiwan gelehrt wird. Die Daten gehören dem Ministerium; wir ändern nur das Dateiformat – Reihenfolge und Form der Striche bleiben wie in der Quelle."
       cns11643: "Taiwans amtliche Zeichentabellen: Strichzahlen und Stricharten, die Silbenaufnahmen und die Lesungen seltener Zeichen, die in den Wörterbüchern des Bildungsministeriums fehlen."
-      moe_idioms: "Das offizielle Wörterbuch der 成語: Erklärung, klassische Quelle, Entstehungsgeschichte und Beispiele zu jeder Redewendung. Die Texte des Wörterbuchs erscheinen wortgetreu – die Lizenz verbietet Bearbeitungen; Übersetzungen und Erläuterungen haben wir selbst geschrieben."
+      moe_idioms: "Das offizielle Wörterbuch der 成語: Erklärung, klassische Quelle, Entstehungsgeschichte und bis zu sechs Beispiele zu jeder Redewendung. Die Texte des Wörterbuchs erscheinen wortgetreu – die Lizenz verbietet Bearbeitungen; Übersetzungen und Erläuterungen haben wir selbst geschrieben."
       cwa: Niederschlagsskalen, Taifun-Kategorien und die Stufen des UV-Index.
       tbrs: Teeklassifikation, Verarbeitungsschritte und Oxidationsgrade taiwanischer Sorten.
       hko: Die Tabellen zum Mondkalender und zu den Sonnenperioden, aus denen die Festtage berechnet werden.
       xiaoxuetang: Die Reimtabellen des 廣韻, auf denen die phonetischen Reihen der Zeichen beruhen. Gemeinfrei.
       ancient_scripts: Nachzeichnungen alter Zeichenformen – Orakelknochen-, Bronze-, Siegel- und Kanzleischrift. Gemeinfrei.
-      dgpa: "Der Arbeitskalender der Behörden: freie Tage, Feiertage und Arbeitssamstage."
+      dgpa: "Der Arbeitskalender der Behörden: Feiertage und die Ersatztage dafür."
       tourism: Das Verzeichnis der taiwanischen Feiertage und Feste.
-      g0v: Ein Spiegel des Wörterbuchs des Bildungsministeriums, über den wir es laden. Der Inhalt des Wörterbuchs gehört dem Ministerium.
+      g0v: Eine maschinenlesbare Kopie des Wörterbuchs 《重編國語辭典修訂本》 des Bildungsministeriums, Ausgabe 2015_20260625, aus der wir die Lesungen der Stichwörter übernehmen. Der Inhalt des Wörterbuchs gehört dem Ministerium.
       moe_taigi: Schreibung und Umschrift der Wörter aus dem taiwanischen Hokkien sind mit diesem Wörterbuch des Bildungsministeriums abgeglichen.
       metro_map: Die Koordinaten der Stationen für den Linienplan der MRT.
       lrclib: Die Suche nach Liedtexten, wenn du aus einem Lied einen Stapel erstellst. Die Liedtexte gehören ihren Urhebern.
@@ -3670,6 +3672,7 @@ de:
       freq: nach Häufigkeit
       difficulty: leichteste zuerst
     tags:
+      三鶯線: "Hellblaue Linie (Sanying)"
       大樓: Wohnhaus und Pakete
       設備: Strom, Wasser, Geräte
       房屋問題: Was kaputtgehen kann
@@ -3919,7 +3922,7 @@ de:
     station_count:
       one: 1 Station
       other: "%{count} Stationen"
-    attribution: Die Karte beruht auf offenen Stationskoordinaten – von den Mitwirkenden bei OpenStreetMap und aus Stationsdaten der Taipei Rapid Transit Corporation unter Taiwans Open Government Data License. Die Stationen sind lagegetreu eingezeichnet; leere Kreise sind Umsteigestationen. Zweiglinien sind als eigene Abschnitte gezeichnet – eine Lücke in einer Farbe ist also ein Abzweig, keine fehlende Strecke.
+    attribution: "Die Karte beruht auf offenen Stationskoordinaten: von den Mitwirkenden bei OpenStreetMap, aus Stationsdaten der Taipei Rapid Transit Corporation unter Taiwans Open Government Data License und aus Stationsdaten von 交通部運輸資料流通服務平臺 (Transport Data eXchange, TDX), der Verkehrsdatenplattform des taiwanischen Verkehrsministeriums. Die Stationen sind lagegetreu eingezeichnet; leere Kreise sind Umsteigestationen."
   culture:
     title: Kulturnotizen zu Taiwan
     lede: "Kurze Notizen darüber, wie der Alltag in Taiwan tatsächlich funktioniert. Die meisten gehören zu einer Lektion des Kurses, von den ersten Wörtern bis B1."
@@ -4023,7 +4026,7 @@ de:
       days_html: "<p>Die Tage eines Mondmonats schreibt man nicht als bloße Zahlen. Die ersten zehn bekommen das Präfix <strong>初</strong>: 初一, 初二, 初三 … bis 初十. Die Tage 11 bis 19 werden mit 十 gebildet – 十一, 十二 … 十九 –, und 二十 ist der zwanzigste. Ab dem 21. lautet das Präfix <strong>廿</strong>: 廿一, 廿二 … 廿九, und ein Monat mit 30 Tagen endet mit 三十.</p><p><strong>初五</strong> heißt also einfach der fünfte Tag des Monats. Wer 正月初五 sagt, meint den fünften Tag des ersten Mondmonats – ohne Jahr und ohne jeden Bezug zu einem gregorianischen Datum.</p>"
       drift_html: "<p>Deshalb fällt 春節 nie zweimal hintereinander auf dasselbe gregorianische Datum. Das Mondjahr ist etwa elf Tage kürzer als das Sonnenjahr, also fällt das Neujahr jedes Mal früher – und rutscht es zu weit nach vorn, wird ein ganzer Monat eingeschoben, und es springt wieder auf einen späten Termin. Im Zeitraum 1950–2050 fällt es auf einen Tag zwischen dem 21. Januar und dem 20. Februar.</p>"
       leap_html: "<p>Der Ausgleich ist ein <strong>Schaltmonat</strong>, 閏月. Ungefähr siebenmal in neunzehn Jahren wird ein zusätzlicher Monat eingefügt; das betreffende Jahr hat dann dreizehn Monate und etwa 384 Tage. Er wird nicht ans Ende gehängt, sondern hinter einen bestehenden Monat gesetzt und übernimmt dessen Nummer: Ein Schaltmonat nach dem sechsten heißt 閏六月, und das Jahr hat dann sowohl 六月 als auch 閏六月.</p><p>Welcher Monat doppelt vorkommt, entscheidet die Sonne und keine feste Regel, die man aufsagen könnte: Es hängt davon ab, wo die 24 Sonnenperioden liegen. 2025 gab es einen 閏六月, 2033 kommt der seltene 閏十一月.</p>"
-      terms_html: "<p>Zwei der Feste hier richten sich gar nicht nach dem Mond. <strong>清明</strong> und <strong>冬至</strong> sind <em>Sonnenperioden</em> – Punkte auf der jährlichen Bahn der Sonne. Deshalb stehen sie im gregorianischen Kalender fast still, während alles, was nach dem Mond geht, wandert.</p>"
+      terms_html: <p>Zwei der traditionellen Feste hier richten sich gar nicht nach dem Mond. <strong>清明</strong> und <strong>冬至</strong> sind <em>Sonnenperioden</em> – Punkte auf der jährlichen Bahn der Sonne. Deshalb stehen sie im gregorianischen Kalender fast still, während alles, was nach dem Mond geht, wandert.</p>
     minguo:
       title: Umrechner für 民國-Jahre
       gregorian: Gregorianisches Jahr
@@ -4064,7 +4067,7 @@ de:
     phrases_html: "<p>Ganze Äußerungen statt einzelner Vokabeln. Jede Karte ist ein Muster mit Lücken, die du aus dem Wörterbuch füllst – so deckt eine Zeile hundert Bestellungen im Teeladen ab.</p><p>Karten mit <strong>Du hörst</strong> sind die Hälfte, die jeder Sprachführer weglässt: die Fragen, die das Personal an der Theke auf dich abfeuert. Sie zu verstehen, ist wichtiger, als perfekte Sätze zu bilden.</p><p>Wo eine Form aus China zwar verstanden wird, aber importiert klingt, steht die taiwanische Form da und die andere ist durchgestrichen.</p>"
     everyday_html: "<p>Wortschatz, der wirklich taiwanisch ist und auf keiner Prüfungsliste steht – Kürzel zum Bestellen von Getränken, Slang aus dem taiwanischen Hokkien, die Wörter, die man in Taiwan benutzt, wo man in China etwas anderes sagt.</p><p>Filtere nach Lebensbereich oder nach der Herkunft des Worts. Was als derb markiert ist, ist auch derb. Wo China eine Entsprechung hat, wird sie gezeigt, damit du den Unterschied siehst, statt nur eine Form auswendig zu lernen.</p>"
     variants_html: "<p>Wo Taiwan von China, Hongkong und Singapur abweicht – darin, wie ein Wort gelesen wird, welches Zeichen man schreibt oder welches Wort man überhaupt wählt.</p><p>Genau diese Unterschiede verraten, dass jemand sein Mandarin anderswo gelernt hat. Was umstritten ist oder sich kürzlich geändert hat, ist im Text gekennzeichnet und wird nicht als entschieden hingestellt.</p>"
-    calendar_html: "<p>Die zwölf Feste, die in Taiwan wirklich den Rhythmus des Jahres bestimmen – jedes mit der Regel, die sein Datum festlegt, statt eines Datums, das du nächstes Jahr wieder nachschlagen müsstest.</p><p>Der Abschnitt zum Mondkalender erklärt die Zählung selbst – warum 初五 bedeutet, was es bedeutet, und warum 春節 wandert. Beide Umrechner laufen im Browser: Der für 民國 ist reine Arithmetik, der für den Mondkalender nutzt eine mit dem Hong Kong Observatory abgeglichene Tabelle.</p><p>Wörter zu jedem Fest kannst du direkt aus der Liste zum Lernen hinzufügen, sofern das Wörterbuch sie schon hat.</p>"
+    calendar_html: "<p>Die Feste und Feiertage, die in Taiwan den Rhythmus des Jahres bestimmen – jeder Tag mit der Regel, die sein Datum festlegt, statt eines Datums, das du nächstes Jahr wieder nachschlagen müsstest.</p><p>Der Abschnitt zum Mondkalender erklärt die Zählung selbst – warum 初五 bedeutet, was es bedeutet, und warum 春節 wandert. Beide Umrechner laufen im Browser: Der für 民國 ist reine Arithmetik, der für den Mondkalender nutzt eine mit dem Hong Kong Observatory abgeglichene Tabelle.</p><p>Wörter zu jedem Fest kannst du direkt aus der Liste zum Lernen hinzufügen, sofern das Wörterbuch sie schon hat.</p>"
     metro_html: "<p>Alle Linien des Netzes von Taipeh und Neu-Taipeh mit ihren Stationen in offizieller Reihenfolge. Tippe auf eine Station, und die Infokarte oben zeigt Zhuyin, Pinyin und Bedeutung; von dort aus kannst du den ganzen Wörterbucheintrag öffnen oder die Station zu einem Stapel hinzufügen.</p><p>Leere Punkte sind Umsteigestationen – die Infokarte nennt jede Linie, zu der die Station gehört. Der Plan ist nicht schematisch, sondern lagegetreu: Jede Station steht dort, wo sie wirklich liegt.</p>"
     games_html: "<p>Der Wortschatz zu taiwanischem Mahjong, Mahjong nach den offiziellen chinesischen Regeln, Xiangqi, Go und Brettspielen – jedes Wort erklärt durch das, was es im Spiel bewirkt. Ein Regelbuch ist das nicht: Ziel ist, dem Gespräch am Tisch zu folgen und Schilder, Apps und Streams zu verstehen.</p><p>Die Tabs teilen den Wortschatz nach Spiel und innerhalb jedes Spiels nach Funktion: Steine und Figuren, Spielablauf, Ansagen, Kombinationen, Strategie, was am Tisch gesagt wird. Ein grüner Punkt markiert, was man außerhalb Taiwans anders sagt, und wo China ein anderes Wort verwendet, steht es neben dem Eintrag. Die Bedeutungen sind mit dem Wörterbuch des Bildungsministeriums, den taiwanischen Regeln für das Spiel mit sechzehn Steinen und den offiziellen chinesischen Regeln von 1998 abgeglichen.</p>"
     notices_html: "<p>Die Papiere, die man als Neuankömmling in Taiwan lesen muss, sortiert danach, wo sie dir begegnen: in der Praxis, bei der Arbeit, auf der Bank und der Post, zu Hause, in der Schule. Jedes ist als Muster mit erfundenen Angaben gezeichnet, aber die Feldbezeichnungen und Standardformulierungen sind echt – was du hier lernst, steht so auch auf dem echten Formular.</p><p>Unter jedem Feld steht, was es bedeutet und was du damit tun musst; die wichtigste Zeile – die Dosis, der Auszahlungsbetrag, die Zahlungsfrist – ist markiert. Tippe auf ein Wort, um Lesung und Bedeutung zu sehen, oder schalte oben Zhuyin ein, dann steht die Lesung über jedem Zeichen.</p>"
@@ -4482,7 +4485,7 @@ de:
     contents: Auf dieser Seite
     key_line: Die wichtige Zeile
     subtitle: Die Papiere, die du in Taiwan lesen musst – Medikamententüte, Lohnzettel, Rechnungen, Mietvertrag, Mitteilungsheft, Kassenbon und die Aushänge in deinem Haus –, Feld für Feld gezeichnet, mit dem, was jede Zeile bedeutet und was du tun musst. Tippe auf ein Wort, um es nachzuschlagen.
-    disclaimer: Alle Muster sind im Stil dieser App nach den echten Feldbezeichnungen und Standardformulierungen gezeichnet. Namen, Nummern, Daten und Adressen sind erfunden; ○○ steht dort, wo ein echtes Krankenhaus, eine Bank, eine Firma oder eine Wohnanlage ihren Namen drucken würde.
+    disclaimer: Alle Muster sind im Stil dieser App nach den echten Feldbezeichnungen und Standardformulierungen gezeichnet. Namen, Nummern, Datumsangaben und Adressen sind erfunden; ○○ steht dort, wo ein echtes Krankenhaus, eine Bank, eine Firma oder eine Wohnanlage ihren Namen drucken würde.
     situations:
       health:
         name: Gesundheit
@@ -4507,7 +4510,7 @@ de:
         lede: Zugfahrkarten und der Parkzettel unter dem Scheibenwischer.
       residence:
         name: Aufenthaltspapiere
-        lede: Der Aufenthaltstitel und die Daten darauf, die entscheiden, wie lange du bleiben darfst.
+        lede: Der Aufenthaltstitel und die Datumsangaben darauf, die entscheiden, wie lange du bleiben darfst.
       shops:
         name: Einkaufen und Essen
         lede: Der Kassenbon mit der Lotterienummer, der Bestellzettel im Frühstücksladen und Zucker und Eis am Getränkestand.

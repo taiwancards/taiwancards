@@ -254,6 +254,8 @@ class Lexeme < ApplicationRecord
     value.is_a?(Array) ? value.join("; ") : value
   end
 
+  def spelled_pinyin(reading = readings) = Huayu::PinyinSpelling.call(text, reading.to_h["pinyin"])
+
   def page_readings = page_side? ? data[PAGE_KEY].fetch("readings", {}) : readings
 
   def page_value(key) = page_side? ? data[PAGE_KEY][key.to_s] : data[key.to_s]

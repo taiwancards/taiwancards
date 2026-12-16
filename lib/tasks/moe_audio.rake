@@ -258,9 +258,8 @@ namespace(:moe) do
         [
           Huayu::MoeAudio::ATTRIBUTION,
           Huayu::MoeAudio::SOURCE_URL,
-          "版本編號: #{VERSION}",
           "CC BY-ND 3.0 TW  https://creativecommons.org/licenses/by-nd/3.0/tw/legalcode",
-          "Files are redistributed unmodified. Playback is bounded to the headword by the application.",
+          "The recordings are converted from WAV to Opus and not cut. Playback is bounded to the headword by the application.",
           "使用說明: notice.pdf (retained in full as the license requires)"
         ].join("\n") +
           "\n"
@@ -341,14 +340,28 @@ namespace(:moe) do
     def floor_db(clip, head_ms)
       limit = head_ms ? ["-t", format("%.3f", (head_ms + FLOOR_TAIL_MS) / 1000.0)] : []
       raw, = Open3.capture2(
-        "ffmpeg", "-hide_banner", "-loglevel", "error", "-i", clip.to_s, *limit, "-ac", "1", "-ar", "22050", "-f", "s16le", "-"
+        "ffmpeg",
+        "-hide_banner",
+        "-loglevel",
+        "error",
+        "-i",
+        clip.to_s,
+        *limit,
+        "-ac",
+        "1",
+        "-ar",
+        "22050",
+        "-f",
+        "s16le",
+        "-"
       )
       levels = raw.unpack("s<*").each_slice(FLOOR_FRAME).filter_map do |frame|
         next if frame.size < FLOOR_FRAME
 
         power = frame.sum { |sample| sample * sample } / frame.size.to_f
-        10 * Math.log10([power, 1.0].max / (32_768.0**2))
+        10 * Math.log10([power, 1.0].max / (32_768.0 ** 2))
       end
+
       return nil if levels.length < FLOOR_FRAMES
 
       (levels.min(FLOOR_FRAMES).sum / FLOOR_FRAMES).round.clamp(FLOOR_MIN_DB, 0)

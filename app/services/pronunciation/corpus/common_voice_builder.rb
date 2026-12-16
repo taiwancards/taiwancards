@@ -25,7 +25,7 @@ module Pronunciation
       ROLE = "tolerance and per-speaker normalization only, never the center of a reference template " \
         "(sentences, not citation forms)"
 
-      def initialize(repo: REPO, release: RELEASE, archive: nil, io: nil, base: nil)
+      def initialize(repo: REPO, release: nil, archive: nil, io: nil, base: nil)
         @repo = repo
         @release = release
         @archive = archive
@@ -41,7 +41,7 @@ module Pronunciation
         link!
 
         wanted = rows
-        @io&.puts("  #{@release}: #{wanted.length} clips from #{speakers(wanted)} speakers with a birthplace")
+        @io&.puts("  #{release_name}: #{wanted.length} clips from #{speakers(wanted)} speakers with a birthplace")
         converted = harvest(wanted)
         clips = wanted.select { |row| File.exist?(wav_path(row["path"])) }
         write(clips)
@@ -76,6 +76,14 @@ module Pronunciation
       def remote_table(bucket)
         parse(download("#{base_url}/transcript/#{LOCALE}/#{bucket}.tsv", "#{bucket}.tsv"))
           .each { |row| row["_bucket"] = bucket }
+      end
+
+      def release_name
+        return @release if @release
+        return RELEASE if @archive.nil?
+
+        number = archive_tsv[/cv-corpus-(\d+\.\d+)/, 1] || raise("name the release of #{@archive} with RELEASE=")
+        "Common Voice #{number} #{LOCALE}"
       end
 
       def archive_tsv
@@ -172,7 +180,7 @@ module Pronunciation
 
       def write(clips)
         payload = {
-          "source" => "#{@release} (#{@archive ? "official release" : @repo})",
+          "source" => "#{release_name} (#{@archive ? "official release" : @repo})",
           "license" => LICENSE,
           "filter" => FILTER,
           "role" => ROLE,

@@ -36,7 +36,7 @@ module AnalyzeHelper
       text: token.text,
       pos: lexeme&.data&.dig("pos"),
       zhuyin: lexeme&.reading_set&.first&.dig("zhuyin"),
-      pinyin: lexeme&.reading_set&.first&.dig("pinyin"),
+      pinyin: lexeme&.spelled_pinyin(lexeme.reading_set.first),
       meaning: lexeme&.meaning(I18n.locale),
       audio: audio_url_for(lexeme),
       href: character_or_word_path(token),

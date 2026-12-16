@@ -31,7 +31,7 @@ RSpec.describe "Pages" do
     get("/licenses")
     expect(response).to(have_http_status(:ok))
     expect(response.body).to(include("CC-CEDICT", "Make Me a Hanzi"))
-    expect(response.body).to(include("NAER"))
+    expect(response.body).to(include("國家教育研究院"))
   end
 
   it "renders a public privacy policy page", :no_auth do
@@ -108,7 +108,7 @@ RSpec.describe "Pages" do
     expect(response.body).to(include("creativecommons.org/licenses/by-nd/3.0/tw"))
   end
 
-  it "states the audio version and that files are served unmodified", :no_auth do
+  it "states the audio version", :no_auth do
     get(licenses_path)
 
     expect(response.body).to(include("20260626"))
