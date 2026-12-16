@@ -10,9 +10,22 @@ module Huayu
     SEGMENTABLE = "NOT (data ? 'no_segment')"
     KIND_PREFERENCE = %i[word collocation measure_word character].freeze
     TWIN_SHAPE = /\A[\p{Han}A-Za-z0-9]+\z/
+    TITLE = "長"
+    OFFICES = %w[局 處 署 區 縣 市 鄉 鎮 里].to_set.freeze
     TWIN_REJECTS = %w[臺電 臺聯 台兩].to_set.freeze
 
-    Token = Data.define(:kind, :text, :lexeme, :chars)
+    Token = Data.define(:kind, :text, :lexeme, :chars, :tones) do
+      def initialize(kind:, text:, lexeme:, chars:, tones: nil) = super
+
+      def reading
+        stored = lexeme&.reading_set&.first
+        tones ? SpokenTones.respell(text, stored, tones) : SpokenTones.call(text, stored)
+      end
+
+      def zhuyin = reading.to_h["zhuyin"].presence
+
+      def pinyin = PinyinSpelling.call(text, reading.to_h["pinyin"]).presence
+    end
 
     class << self
       def vocabulary
@@ -61,12 +74,13 @@ module Huayu
 
       def merge_words(words)
         bigrams = BigramFrequency.instance
-        Lexeme
+        cards = Lexeme
           .where(kind: TOKEN_KINDS)
           .where("length(text) >= 2")
           .where(SEGMENTABLE)
           .pluck(:text)
-          .reject { |text| words.include?(text) && (!bigrams.available? || bigrams.knows?(text)) }
+        (cards | (SegmentationVocabulary.names & words).to_a)
+          .reject { |text| words.include?(text) && (!bigrams.available? || bigrams.trained?(text)) }
           .to_set
       end
 
@@ -100,7 +114,7 @@ module Huayu
 
       batches = merge_longest(batches)
       index = index_for(batches)
-      batches.map { |tokens| build(tokens, index) }
+      batches.map { |tokens| said(build(tokens, index)) }
     end
 
     def analyze_map(lines)
@@ -111,7 +125,7 @@ module Huayu
     def analyze_cuts(cuts)
       batches = Array(cuts).map { |pieces| pieces.map { |text| [text.length > 1 ? :word : :char, text] } }
       index = index_for(batches)
-      batches.map { |tokens| build(tokens, index) }
+      batches.map { |tokens| said(build(tokens, index)) }
     end
 
     def segment(text, excluding: nil)
@@ -364,10 +378,23 @@ module Huayu
         text += tokens[stop].last
         break if text.length > MAX_WORD
 
-        best = stop if stop > start && text != excluding && known.include?(text)
+        next if stop == start || text == excluding
+        next if text.length > 2 && title?(tokens, stop + 1, known)
+
+        best = stop if known.include?(text) || (text.length == 2 && title?(tokens, stop, known))
       end
 
       best
+    end
+
+    def title?(tokens, index, known)
+      return false unless tokens[index]&.last == TITLE && OFFICES.include?(tokens[index - 1].last[-1])
+
+      following = tokens[index + 1]
+      return true if following.nil? || following.first == :literal
+
+      longer = "#{TITLE}#{following.last}"
+      !known_words.include?(longer) && !known.include?(longer)
     end
 
     def contested?(tokens, start, stop, rivals)
@@ -391,6 +418,16 @@ module Huayu
       chars = lexemes.select { |text, lexeme| text.length == 1 && lexeme.character? }
       chars = chars.merge(Lexeme.where(kind: :character, text: char_texts).index_by(&:text))
       {lexemes:, chars:}
+    end
+
+    def said(tokens)
+      text = tokens.map(&:text).join
+      return tokens unless SpokenTones.changing?(text)
+
+      units = tokens.map { |token| [token.text, token.lexeme&.reading_set&.first] }
+      tokens.zip(SpokenTones.across(text, units)).map do |token, tones|
+        token.text.match?(SpokenTones::CHANGING) ? token.with(tones:) : token
+      end
     end
 
     def build(tokens, index)

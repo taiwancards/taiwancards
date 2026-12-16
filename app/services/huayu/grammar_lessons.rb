@@ -39,7 +39,7 @@ module Huayu
 
       def supplementary? = supplementary.present?
 
-      def reading(run) = glossary[run]
+      def reading(run) = SpokenTones.call(run, glossary[run])
 
       def exclusion_reason(locale)
         return nil if excluded.blank?

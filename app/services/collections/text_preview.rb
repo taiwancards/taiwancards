@@ -100,7 +100,7 @@ module Collections
     end
 
     def reading_for(lexeme)
-      first = lexeme.reading_set.first
+      first = lexeme.spoken_set.first
       (first&.dig("zhuyin").presence || first&.dig("pinyin")).to_s
     end
 

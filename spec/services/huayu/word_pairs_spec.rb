@@ -53,4 +53,41 @@ RSpec.describe Huayu::WordPairs do
 
     lines.each { |line| expect(Huayu::SimpToTrad.convert(line).first).to(eq(line)) }
   end
+
+  it "names only grammar lessons that exist" do
+    pairs.each { |pair| expect(pair.grammar_lessons.map(&:slug)).to(eq(pair.grammar), pair.slug) }
+  end
+
+  it "finds the sets of a grammar lesson, of a page and of a search" do
+    pair = described_class.find("hui-neng-keyi")
+
+    expect(described_class.for_grammar("hui-neng-keyi")).to(include(pair))
+    expect(described_class.for_link("phrases", "drinks").map(&:slug)).to(include("qubing-weibing-shaobing"))
+    expect(described_class.search("可以").first).to(eq(pair))
+    expect(described_class.search(" ")).to(be_empty)
+  end
+
+  it "relates sets that share a word and never a set to itself" do
+    pair = described_class.find("bu-mei")
+
+    expect(described_class.related(pair)).not_to(include(pair))
+    pairs.each do |row|
+      described_class.related(row).each { |other| expect(other.texts & row.texts).to(be_present) }
+    end
+  end
+
+  it "gives every set a text in every language" do
+    pairs.each do |pair|
+      fields = [
+        pair.gists,
+        pair.rules,
+        *pair.uses.map(&:notes),
+        *pair.words.map(&:glosses),
+        *pair.mistakes.map(&:notes)
+      ]
+      fields += pair.uses.flat_map(&:examples).map(&:translations)
+      fields += pair.reasons.flat_map { |exercise, reason| [exercise.gloss, reason] }
+      fields.each { |texts| expect(texts.values_at(*Locales::STORED)).to(all(be_present), pair.slug) }
+    end
+  end
 end

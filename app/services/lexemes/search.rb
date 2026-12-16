@@ -149,7 +149,7 @@ module Lexemes
     def forms_for(lexeme)
       @forms ||= {}
       @forms[lexeme.id] ||= lexeme
-        .reading_set
+        .heard_readings
         .flat_map { |reading| Huayu::ReadingForms.reading_terms(reading["pinyin"], reading["zhuyin"]) }
         .compact_blank
         .to_set
@@ -158,7 +158,7 @@ module Lexemes
     def numbered_forms(lexeme)
       @numbered ||= {}
       @numbered[lexeme.id] ||= lexeme
-        .reading_set
+        .heard_readings
         .filter_map { |reading| Huayu::ReadingForms.numbered_pinyin(reading["pinyin"]).presence }
     end
 

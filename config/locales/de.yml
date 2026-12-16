@@ -2345,6 +2345,7 @@ de:
       a1: die ersten Monate
       a2: sobald du mit einfachen Sätzen zurechtkommst
       b1: wenn du es genau sagen willst
+      b2: "wenn es auf Nuancen ankommt: Beruf, Nachrichten, Texte"
     rule: Worum es geht
     uses: Wann welches
     mistakes: Typische Fehler
@@ -2352,6 +2353,9 @@ de:
     right: Richtig
     exercises: Übungen
     as_pair: leicht zu verwechseln
+    do_not_confuse: Nicht verwechseln
+    more: Wo dir diese Wörter begegnen
+    related: Weitere Gruppen mit diesen Wörtern
   typing:
     modes:
       pinyin: Nach Pinyin
@@ -4047,7 +4051,7 @@ de:
       out_of_range: Außerhalb des abgedeckten Zeitraums.
       bounds: Abgedeckt ist der Zeitraum von %{from} bis %{to}. Die Tabelle stammt aus der Umrechnungstabelle zwischen gregorianischem und Mondkalender des Hong Kong Observatory, und jedes Datum darin wurde mit dieser Quelle abgeglichen.
   page_help:
-    word_pairs_html: "<p>Wortpaare und -trios, die man leicht verwechselt, weil im Deutschen für alle ein einziges Wort steht: „können“ für 會, 能 und 可以, „nicht“ für 不 und 沒, „wieder“ für 再 und 又. Zuerst die Regel, dann Beispiele für jedes Wort, dann die häufigsten Fehler.</p><p>Die Übungen unten speichern nichts: Antworte, und du siehst sofort, warum genau dieses Wort richtig ist. Die Wörterbuchseiten dieser Wörter verlinken auf ihre Gruppe.</p>"
+    word_pairs_html: "<p>Wortpaare und -trios, die man leicht verwechselt, weil im Deutschen für alle ein einziges Wort steht: „können“ für 會, 能 und 可以, „nicht“ für 不 und 沒, „wieder“ für 再 und 又. Zuerst die Regel, dann Beispiele für jedes Wort, dann die häufigsten Fehler.</p><p>Die Übungen unten speichern nichts: Antworte, und du siehst sofort, warum genau dieses Wort richtig ist. Auf die Gruppen stößt du auch dort, wo ihre Wörter vorkommen: in den Lektionen des Kurses, in der Grammatik, im Wörterbuch und auf deinen Karten.</p>"
     dictation_html: "<p>Hör dir eine echte Aufnahme an und schreib auf, was du hörst. Es sprechen Muttersprachler aus Taiwan, und die Sätze sind nach Wortstufe sortiert: 1 ist am leichtesten.</p><p>Hör so oft zu, wie du willst. Ist es zu schnell, verlangsame es mit dem Button daneben. „Übersetzung“ verrät die Bedeutung, wenn du gar nichts verstehst.</p><p>Zhuyin kannst du direkt hier tippen: Schalte ㄅㄆㄇ ein und drück die Tasten der taiwanischen Belegung oder die Buttons auf dem Bildschirm. Die Tonzeichen liegen auf den Tasten 6, 3, 4 und 7; der erste Ton bleibt unmarkiert.</p>"
     desk_html: "<p>Die Startseite richtet sich nach dem Modus, den du gewählt hast. <strong>TOCFL</strong> zeigt den Countdown bis zur Prüfung, deinen Stand pro Stufe, die offiziellen TOCFL-Prüfungen und die Grammatik der Stufe. <strong>Eigene Wörter</strong> zeigt die Wiederholungen deiner eigenen Stapel und einen schnellen Weg, Wörter aus dem Unterricht hinzuzufügen. <strong>Unsere Methode</strong> zeigt deine nächste Lektion (zuerst die ersten Schritte mit Lauten und Zhuyin, dann den Kurs) und dazu die Karten des Tages. Den Modus wechselst du im Profil oder über den Link „ändern“ neben der Überschrift.</p><p>Die Zähler: <strong>fällig</strong> heißt, wie viele Karten heute laut FSRS-Plan dran sind, <strong>neu</strong>, wie viele neue Wörter du heute noch dazunehmen kannst (das Tagespensum kommt aus deinem Prüfungsplan, ohne Plan aus den Einstellungen), und <strong>im Stapel</strong>, wie viele Wörter überhaupt im Spiel sind. Der große Button startet immer eine Runde mit deinen Karten: erst die Wiederholungen, dann neue Wörter.</p>"
     progress_html: "<p>Die <strong>Serie</strong> zählt, an wie vielen Tagen in Folge du wiederholt hast. Ein Tag geht von Mitternacht bis Mitternacht in der Zeitzone deines Geräts; wenn du verreist, bleiben die schon gezählten Tage, wie sie sind. Nach 30 Tagen in Folge beendet eine Pause von bis zu 2 Tagen die Serie nicht mehr, nach 90 Tagen in Folge ohne Ruhetag eine Pause von bis zu 4 Tagen. Ruhetage werden nicht mitgezählt, und nach einem Ruhetag beginnt die Zählung bis zum nächsten von vorn. Die <strong>Behaltensrate</strong> ist der Anteil von „Gut“ oder besser unter den Karten, die laut FSRS fällig waren: Liegt sie deutlich unter dem Zielwert in den Einstellungen, sind die Abstände zu lang.</p><p>Zustände: <strong>ungesehen</strong> wurde noch nie gezeigt, <strong>in Lernphase</strong> steckt noch in den Lernschritten, <strong>jung</strong> hat einen Abstand unter drei Wochen, <strong>ausgereift</strong> darüber. <strong>Problemkarten</strong> sind die, die du immer wieder vergisst; sie gezielt neu zu lernen ist günstiger, als sie weiter durch den Plan laufen zu lassen.</p>"

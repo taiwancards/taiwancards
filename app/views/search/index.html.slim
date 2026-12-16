@@ -13,6 +13,8 @@
             span.text-base.font-semibold lang="zh-TW" = lesson.head
             span.text-sm = lesson.title(I18n.locale)
 
+  = render("word_pairs/links", pairs: @pair_hits) if @pair_hits.present?
+
   - if !@corpus.any_query?
     p.rounded-xl.border.border-dashed.border-border.px-4.py-10.text-center.text-sm.text-muted-foreground
       = t("search.prompt")

@@ -119,7 +119,7 @@ module Collections
         text.each_char.none? { |char| NOT_TAIWAN.include?(char) || Huayu::SimpToTrad::TAIWAN_VARIANTS.key?(char) }
       end
 
-      def readings(lexeme) = lexeme.reading_set.filter_map { |reading| reading["pinyin"].presence }
+      def readings(lexeme) = lexeme.heard_readings.filter_map { |reading| reading["pinyin"].presence }
 
       def sound(pinyin)
         text = pinyin.to_s.downcase.gsub("u:", "ü").tr("v", "ü")

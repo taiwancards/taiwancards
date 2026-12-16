@@ -79,7 +79,7 @@
             .min-w-0.flex-1
               .flex.min-w-0.items-baseline.gap-2
                 span.shrink-0.text-lg.font-semibold lang="zh-TW" = lexeme.text
-                span.min-w-0.truncate.text-xs.text-muted-foreground = lexeme.reading_set.first&.dig("zhuyin").presence || lexeme.reading_set.first&.dig("pinyin")
+                span.min-w-0.truncate.text-xs.text-muted-foreground = lexeme.spoken_set.first&.dig("zhuyin").presence || lexeme.spoken_set.first&.dig("pinyin")
               - if lexeme.meaning.present?
                 .truncate.text-sm.text-muted-foreground = lexeme.meaning
       .flex.flex-wrap.items-center.gap-3

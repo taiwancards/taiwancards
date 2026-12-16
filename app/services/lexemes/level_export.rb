@@ -58,8 +58,8 @@ module Lexemes
       lexemes.map do |lexeme|
         [
           lexeme.text,
-          lexeme.readings["zhuyin"],
-          lexeme.readings["pinyin"],
+          lexeme.spoken["zhuyin"],
+          lexeme.spoken["pinyin"],
           lexeme.meaning(:en),
           lexeme.meaning(:ru),
           lexeme.data["tocfl_level"],

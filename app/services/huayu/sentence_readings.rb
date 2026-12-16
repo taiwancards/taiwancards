@@ -17,7 +17,7 @@ module Huayu
       chunks = texts.map { |text| SpokenReading.resplit(@analyzer.segment(text)) }
       cuts = texts.zip(chunks).map { |text, tokens| cut(text, tokens, Array(pins[text])) }
       preload(chunks.flatten + cuts.flatten.grep(String))
-      texts.zip(cuts).to_h { |text, parts| [text, compose(settle(parts))] }
+      texts.zip(cuts).to_h { |text, parts| [text, compose(text, settle(parts))] }
     end
 
     private
@@ -65,23 +65,45 @@ module Huayu
       end
     end
 
-    def compose(tokens)
-      pairs = tokens.map { |token| token.is_a?(Pin) ? read(token.readings) : spelled(token) }
+    def compose(text, tokens)
+      pairs = tokens.each_with_index.map do |token, index|
+        token.is_a?(Pin) ? read(token.readings) : spelled(token, SpokenReading.in_context(tokens, index))
+      end
+
+      pairs = said(text, tokens, pairs)
+
       Line.new(
         zhuyin: pairs.map(&:first).join(" ").squeeze(" ").strip,
         pinyin: pairs.map(&:last).join(" ").squeeze(" ").strip
       )
     end
 
-    def spelled(token)
-      zhuyin, pinyin = reading_for(token)
+    def said(text, tokens, pairs)
+      return pairs unless SpokenTones.changing?(text)
+
+      units = tokens.zip(pairs).map do |token, (zhuyin, pinyin)|
+        [token.is_a?(Pin) ? text[token.range] : token, {"zhuyin" => zhuyin, "pinyin" => pinyin}]
+      end
+
+      units.zip(SpokenTones.across(text, units)).map do |(unit, reading), tones|
+        SpokenTones.respell(unit, reading, tones).values_at("zhuyin", "pinyin")
+      end
+    end
+
+    def spelled(token, readings = nil)
+      name = named(token)
+      return read(name) if name
+
+      zhuyin, pinyin = read(readings) || reading_for(token)
       [zhuyin, PinyinSpelling.call(token, pinyin)]
     end
+
+    def named(token) = (SegmentationVocabulary.reading(token) if spoken(token).nil?)
 
     def reading_for(token)
       return [token, token] unless token.match?(HAN)
 
-      read(spoken(token)) || spell(token)
+      read(spoken(token)) || read(named(token)) || spell(token)
     end
 
     def spoken(text, standalone: true) = SpokenReading.pick(@lexemes.fetch(text, []), standalone:)

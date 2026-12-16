@@ -21,7 +21,7 @@ module Huayu
     end
 
     def readings
-      @readings ||= lexeme.reading_set
+      @readings ||= lexeme.spoken_set
     end
 
     def reading_label
@@ -89,7 +89,7 @@ module Huayu
       return nil if sense.reading.blank? || lexeme.reading_set.size < 2
 
       found = lexeme.reading_set.find { |reading| reading["pinyin"] == sense.reading }
-      found&.dig("zhuyin").presence || lexeme.spelled_pinyin({"pinyin" => sense.reading})
+      lexeme.spoken(found).to_h["zhuyin"].presence || lexeme.spelled_pinyin({"pinyin" => sense.reading})
     end
 
     def show_flat_meaning?

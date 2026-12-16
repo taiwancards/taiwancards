@@ -27,10 +27,7 @@
           = link_to target, class: "inline-flex items-center gap-1.5 rounded-full bg-primary/10 px-2.5 py-1 font-medium text-primary hover:bg-primary/20" do
             span lang="zh-TW" 語法
             span = t("grammar.as_grammar_point")
-        - Huayu::WordPairs.for_word(lexeme.text).each do |pair|
-          = link_to word_pair_path(pair), class: "inline-flex items-center gap-1.5 rounded-full bg-primary/10 px-2.5 py-1 font-medium text-primary hover:bg-primary/20" do
-            span lang="zh-TW" = pair.title
-            span = t("word_pairs.as_pair")
+        = render("word_pairs/chips", pairs: Huayu::WordPairs.for_word(lexeme.text))
         - if lexeme.data["chengyu"]
           = link_to chengyu_path, class: "inline-flex items-center gap-1.5 rounded-full bg-primary/10 px-2.5 py-1 font-medium text-primary hover:bg-primary/20" do
             span lang="zh-TW" 成語
@@ -63,7 +60,7 @@
             = render("shared/pronounce", lexeme:)
     .min-w-0 class="space-y-1.5"
       .flex.items-center.gap-3
-        - zhuyin = lexeme.reading_set.first&.dig("zhuyin")
+        - zhuyin = lexeme.spoken_set.first&.dig("zhuyin")
         - if zhuyin.present?
           h1.text-4xl.font-bold = zhuyin_ruby(lexeme.text, zhuyin)
         - else
@@ -142,6 +139,8 @@
               p.text-sm.text-muted-foreground = example_gloss
 
   = render("shared/thesaurus", thesaurus: @thesaurus)
+
+  = render("word_pairs/links", pairs: Huayu::WordPairs.for_word(lexeme.text))
 
   = render("shared/word_sketch", sketch: @sketch, lexemes: @sketch_lexemes)
 
@@ -243,7 +242,7 @@
           = link_to character_path(char.text), class: "flex items-center gap-2 rounded-xl border border-border bg-card px-3 py-2 transition-colors hover:border-primary/50 hover:bg-muted" do
             span.text-2xl lang="zh-TW" = char.text
             .min-w-0
-              - char_reading, char_reading_css = headline_reading(char.reading_set.first)
+              - char_reading, char_reading_css = headline_reading(char.spoken_set.first)
               .text-xs.font-medium class=char_reading_css = char_reading
               - if char.meaning.present?
                 .truncate.text-xs.text-muted-foreground style="max-width: 9rem" = char.meaning

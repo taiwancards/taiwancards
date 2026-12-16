@@ -39,7 +39,7 @@ module Huayu
           next unless char.match?(HAN)
           next if met.include?(char) || found.key?(char)
 
-          found[char] = {word: word.zh, zhuyin: syllable_at(word, index)}
+          found[char] = {word: word.zh, zhuyin: (syllable_at(word, index) unless SpokenTones::CITATION.key?(char))}
         end
       end
     end

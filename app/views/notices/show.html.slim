@@ -30,4 +30,6 @@
     .fixed.z-50.hidden.w-72.rounded-xl.border.border-border.bg-card.p-3.text-base.shadow-xl[
       data-analyzer-target="popover" class="max-w-[85vw]" ]
 
+  = render("word_pairs/links", pairs: @notices.flat_map { |notice| Huayu::WordPairs.for_link("notices", notice.id) }.uniq)
+
   p.text-xs.text-muted-foreground = t("notices.disclaimer")

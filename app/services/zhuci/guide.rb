@@ -32,10 +32,11 @@ module Zhuci
 
     def pointers(family = nil)
       @pointers ||= Array(data["pointers"]).map { |row|
+        zhuyin, pinyin = Huayu::SpokenTones.pair(row["text"], row["zhuyin"], row["pinyin"])
         Pointer.new(
           text: row["text"],
-          pinyin: row["pinyin"],
-          zhuyin: row["zhuyin"],
+          pinyin:,
+          zhuyin:,
           family: row["family"],
           lessons: Array(row["lessons"]).filter_map { |slug| Huayu::GrammarLessons.find(slug) },
           summary: self.class.localized(row, "summary"),

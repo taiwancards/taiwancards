@@ -1,11 +1,12 @@
 # frozen_string_literal: true
 
 module Lexemes
-  class HokkienIndex
+  class SearchIndex
     KEY = "hokkien"
+    CHANGING = "char_length(text) > 1 AND text ~ '#{Huayu::SpokenTones::CHANGING.source}'"
 
     Result = Data.define(:reindexed) do
-      def to_s = "hokkien search index rebuilt: #{reindexed}"
+      def to_s = "search index rebuilt: #{reindexed}"
     end
 
     def call
@@ -26,7 +27,8 @@ module Lexemes
     end
 
     def scope
-      Lexeme.where.not(kind: :sentence).where("data ? :key", key: KEY)
+      entries = Lexeme.where.not(kind: :sentence)
+      entries.where("data ? :key", key: KEY).or(entries.where(CHANGING))
     end
   end
 end

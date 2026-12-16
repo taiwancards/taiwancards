@@ -19,7 +19,16 @@ module Huayu
         @name_prior ||= payload(NAMES_PATH)["prior"]&.to_f || NAME_PRIOR
       end
 
+      def reading(text)
+        @readings ||= payload(NAMES_PATH)["readings"] || {}
+        pinyin = @readings[text]
+        return nil if pinyin.nil?
+
+        {"pinyin" => pinyin, "zhuyin" => Zhuyin.from_pinyin(pinyin)}
+      end
+
       def reset!
+        @readings = nil
         @words = nil
         @names = nil
         @name_prior = nil

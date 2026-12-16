@@ -66,6 +66,8 @@
     h2.text-sm.font-semibold.uppercase.tracking-wide.text-muted-foreground = t("grammar.examples")
     = render("grammar/examples", examples: @lesson.examples, entries: @entries)
 
+  = render("word_pairs/links", pairs: Huayu::WordPairs.for_grammar(@lesson.slug))
+
   - practice = grammar_practice_path(@lesson)
   - if practice
     = link_to practice, class: "flex items-center justify-between gap-3 rounded-xl border border-border bg-card px-4 py-3 text-sm hover:bg-muted" do

@@ -35,14 +35,4 @@ module ReaderHelper
 
     lexeme.data["tbcl_grade"].presence&.to_i
   end
-
-  def reader_reading(lexeme)
-    return nil if lexeme.nil?
-
-    lexeme.reading_set.first&.dig("zhuyin").presence || lexeme.spelled_pinyin(lexeme.reading_set.first)
-  end
-
-  def reader_zhuyin(lexeme)
-    lexeme&.reading_set&.first&.dig("zhuyin").presence
-  end
 end

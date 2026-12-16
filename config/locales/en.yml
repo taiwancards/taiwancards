@@ -2415,6 +2415,7 @@ en:
       a1: the first months
       a2: once you get by in simple sentences
       b1: when you want to say it precisely
+      b2: for shades of meaning in work, news and writing
     rule: The point
     uses: Which one when
     mistakes: Common mistakes
@@ -2422,6 +2423,9 @@ en:
     right: Right
     exercises: Exercises
     as_pair: easily confused
+    do_not_confuse: Don’t mix these up
+    more: Where you meet these words
+    related: Sets with the same words
   typing:
     modes:
       pinyin: From pinyin
@@ -4170,8 +4174,8 @@ en:
       <p>Pairs and trios of words that are easy to confuse because English uses one word for both: “can”
       for 會, 能 and 可以, “not” for 不 and 沒, “again” for 再 and 又. First the rule, then examples for
       each word, then the mistakes people make most.</p><p>The exercises at the bottom save nothing: answer,
-      and you see right away why that is the right word. The dictionary pages for these words link to their
-      set.</p>
+      and you see right away why that is the right word. You will also find the sets where you meet
+      their words: in the course lessons, in the grammar, in the dictionary and on your cards.</p>
     dictation_html: >-
       <p>Listen to a real recording and write down what you hear. The voices are native speakers from
       Taiwan, and the sentences are sorted by word level: 1 is the easiest.</p><p>Listen as often as you

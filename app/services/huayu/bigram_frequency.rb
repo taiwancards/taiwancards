@@ -14,7 +14,7 @@ module Huayu
         @instance ||= new
       end
 
-      delegate :cost, :available?, :knows?, :size, :cached_entries, to: :instance
+      delegate :cost, :available?, :knows?, :trained?, :size, :cached_entries, to: :instance
 
       def reset!
         @instance = nil
@@ -34,6 +34,7 @@ module Huayu
         @continuation = @continuation.transform_values { |value| value / 1_000_000.0 }
       end
 
+      @counted = @continuation.keys.to_set
       @continuation = priors.merge(@continuation)
 
       @unigram = Huayu::WordFrequency.instance
@@ -51,6 +52,10 @@ module Huayu
 
     def knows?(token)
       @table.key?(token) || @continuation.key?(token)
+    end
+
+    def trained?(token)
+      @table.key?(token) || @counted.include?(token)
     end
 
     def cached_entries

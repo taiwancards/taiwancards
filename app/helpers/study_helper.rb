@@ -8,6 +8,7 @@ module StudyHelper
   SENSE_SEPARATOR = /;\s*/
   PROMPT_MEANING = "text-3xl font-medium"
   PROMPT_SENSES = "text-base text-muted-foreground"
+  CONFUSABLE_SETS = 2
   ANSWER_MEANING = "text-xl"
   ANSWER_SENSES = "text-sm text-muted-foreground"
 

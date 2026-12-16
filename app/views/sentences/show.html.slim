@@ -65,7 +65,7 @@
                   span.text-2xs.rounded.bg-muted.px-1.text-muted-foreground = t("sentences.grade", n: char.grade)
                 - if char.rank&.positive?
                   span.text-2xs.text-muted-foreground = "##{char.rank}"
-              - char_reading = char.lexeme.reading_set.first
+              - char_reading = char.lexeme.spoken_set.first
               - if char_reading
                 - char_headline, char_headline_css = headline_reading(char_reading)
                 span.text-2xs.text-muted-foreground lang="zh-TW" class=char_headline_css = char_headline

@@ -1,5 +1,5 @@
 - content_for(:title) { t("triage.title") }
-- payload = @items.map { |lexeme| {id: lexeme.id, text: lexeme.text, zhuyin: lexeme.reading_set.first&.dig("zhuyin")} }
+- payload = @items.map { |lexeme| {id: lexeme.id, text: lexeme.text, zhuyin: lexeme.spoken_set.first&.dig("zhuyin")} }
 
 .py-6.space-y-6[
   data-controller="triage"

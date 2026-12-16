@@ -572,8 +572,8 @@ module Deploy
         $stdout.puts(repair.call.to_s)
         :ran
       },
-      "hokkien_search" => -> {
-        index = Lexemes::HokkienIndex.new
+      "search_index" => -> {
+        index = Lexemes::SearchIndex.new
         next :skipped unless index.drift?
 
         $stdout.puts(index.call.to_s)

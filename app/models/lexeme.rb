@@ -216,7 +216,7 @@ class Lexeme < ApplicationRecord
 
     self.search_text = Huayu::ReadingForms.search_bag(
       text: text,
-      readings: reading_set,
+      readings: heard_readings,
       meanings: meanings.values + (page_side? ? page_meanings.values : []),
       hokkien: data["hokkien"]
     )
@@ -254,9 +254,15 @@ class Lexeme < ApplicationRecord
     value.is_a?(Array) ? value.join("; ") : value
   end
 
-  def spelled_pinyin(reading = readings) = Huayu::PinyinSpelling.call(text, reading.to_h["pinyin"])
+  def spelled_pinyin(reading = readings) = Huayu::PinyinSpelling.call(text, spoken(reading).to_h["pinyin"])
 
-  def page_readings = page_side? ? data[PAGE_KEY].fetch("readings", {}) : readings
+  def spoken(reading = readings) = Huayu::SpokenTones.call(text, reading)
+
+  def heard_readings = (reading_set + spoken_set).uniq
+
+  def spoken_set = reading_set.map { |reading| spoken(reading) }
+
+  def page_readings = spoken(page_side? ? data[PAGE_KEY].fetch("readings", {}) : readings)
 
   def page_value(key) = page_side? ? data[PAGE_KEY][key.to_s] : data[key.to_s]
 
@@ -271,7 +277,7 @@ class Lexeme < ApplicationRecord
   def reading(system = nil)
     return readings if system.nil?
 
-    readings[system.to_s]
+    spoken[system.to_s]
   end
 
   def note(locale = I18n.locale) = Locales.pick(data["note"], locale)
@@ -291,7 +297,7 @@ class Lexeme < ApplicationRecord
     data["readings"].presence || [readings.presence].compact
   end
 
-  def headline_zhuyin = reading_set.filter_map { |reading| reading["zhuyin"].presence }.first
+  def headline_zhuyin = spoken_set.filter_map { |reading| reading["zhuyin"].presence }.first
 
   def senses_for_main_reading
     main = readings["pinyin"].presence

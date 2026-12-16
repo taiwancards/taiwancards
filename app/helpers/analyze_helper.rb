@@ -35,8 +35,8 @@ module AnalyzeHelper
     {
       text: token.text,
       pos: lexeme&.data&.dig("pos"),
-      zhuyin: lexeme&.reading_set&.first&.dig("zhuyin"),
-      pinyin: lexeme&.spelled_pinyin(lexeme.reading_set.first),
+      zhuyin: token.zhuyin,
+      pinyin: token.pinyin,
       meaning: lexeme&.meaning(I18n.locale),
       audio: audio_url_for(lexeme),
       href: character_or_word_path(token),
@@ -44,7 +44,7 @@ module AnalyzeHelper
       chars: token.chars.map do |char|
         {
           text: char.text,
-          zhuyin: char.reading_set.first&.dig("zhuyin"),
+          zhuyin: char.spoken_set.first&.dig("zhuyin"),
           meaning: char.meaning(I18n.locale)
         }
       end

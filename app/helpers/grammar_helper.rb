@@ -116,7 +116,9 @@ module GrammarHelper
   end
 
   def grammar_example_reading(example)
-    grammar_reading_lines(example.zhuyin, example.pinyin)
+    grammar_reading_lines(
+      *Huayu::SpokenTones.pair(example.zh, example.zhuyin, example.pinyin, words: example.segments)
+    )
   end
 
   def grammar_reading_lines(zhuyin, pinyin)

@@ -7,7 +7,7 @@
 - else
   - known = token.lexeme && known_ids.include?(token.lexeme.id)
   - unknown = ruby && token.lexeme && !known
-  - zhuyin = (reader_zhuyin(token.lexeme) if unknown)
+  - zhuyin = (token.zhuyin if unknown)
   span.cursor-pointer.rounded.transition-colors[class=("mx-0.5" unless compact)
     class=reader_token_classes(token, known_ids, mark_unread:) class="hover:bg-primary/10"
     data-analyzer-target="word" data-token=analyze_token_payload(token).to_json
@@ -15,7 +15,7 @@
     data-action="click->analyzer#open" ]
     - if zhuyin.present?
       = zhuyin_ruby(token.text, zhuyin, context: :text)
-    - elsif unknown && (reading = reader_reading(token.lexeme))
+    - elsif unknown && (reading = token.pinyin)
       ruby
         = token.text
         rt.text-xs.font-normal.text-muted-foreground = reading

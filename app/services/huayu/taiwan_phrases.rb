@@ -149,7 +149,7 @@ module Huayu
           names: row.slice(*Locales::STORED).freeze,
           options: Array(row["options"])
             .map { |option|
-              Option.new(text: option["text"], pinyin: option["pinyin"], names: option.slice(*Locales::STORED).freeze)
+              Option.new(text: option["text"], pinyin: said(option), names: option.slice(*Locales::STORED).freeze)
             }
             .freeze
         )
@@ -162,8 +162,8 @@ module Huayu
           role: ROLES.include?(row["role"]) ? row["role"] : ROLES.first,
           level: row["level"].to_i,
           text: row["text"],
-          pinyin: row["pinyin"],
-          zhuyin: reading(row["pinyin"]),
+          pinyin: said(row),
+          zhuyin: reading(said(row)),
           links: Array(row["links"]).freeze,
           replies: Array(row["replies"]).freeze,
           avoid: row["avoid"]&.freeze,
@@ -201,6 +201,8 @@ module Huayu
       end
 
       def line_from(row) = Line.new(zh: row["zh"], names: row.slice(*Locales::STORED).freeze)
+
+      def said(row) = SpokenTones.pair(row["text"], nil, row["pinyin"]).last
 
       SPOKEN = /[^\p{Latin}\p{Mn}' ]+/
 

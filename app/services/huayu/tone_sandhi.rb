@@ -11,15 +11,20 @@ module Huayu
     NEUTRAL = 5
     UNDERLYING = {"個" => 4}.freeze
 
-    def self.surface_tones(chars:, base_tones:, phrase_starts: [], word_ends: [])
-      new(chars, base_tones, phrase_starts:, word_ends:).surface
+    def self.surface_tones(chars:, base_tones:, phrase_starts: [], word_ends: [], fixed: {})
+      new(chars, base_tones, phrase_starts:, word_ends:, fixed:).surface
     end
 
-    def initialize(chars, base_tones, phrase_starts: [], word_ends: [])
+    def self.yi_bu_tones(chars:, base_tones:, phrase_starts: [], word_ends: [], fixed: {})
+      new(chars, base_tones, phrase_starts:, word_ends:, fixed:).yi_bu
+    end
+
+    def initialize(chars, base_tones, phrase_starts: [], word_ends: [], fixed: {})
       @chars = chars
       @base = base_tones.map(&:to_i)
       @phrase_starts = phrase_starts.to_set
       @word_ends = word_ends.to_set
+      @fixed = fixed
     end
 
     def surface
@@ -29,10 +34,14 @@ module Huayu
       tones
     end
 
+    def yi_bu = @base.dup.tap { |tones| apply_yi_bu(tones) }
+
     private
 
     def apply_yi_bu(tones)
       @chars.each_index do |i|
+        next tones[i] = @fixed[i] if @fixed.key?(i)
+
         following = following_tone(i)
         case @chars[i]
         when YI

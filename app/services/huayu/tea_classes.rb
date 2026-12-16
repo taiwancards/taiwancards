@@ -48,7 +48,7 @@ module Huayu
         Array(rows).map do |row|
           Row.new(
             text: row["text"],
-            pinyin: row["pinyin"],
+            pinyin: SpokenTones.pair(row["text"], nil, row["pinyin"]).last,
             oxidation: row["oxidation"],
             roast: row["roast"],
             names: Locales::STORED.to_h { |key| [key, row["#{key}_name"]] },

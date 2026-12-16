@@ -504,7 +504,9 @@ module Huayu
     def pair?(entry) = entry["street"].present? && entry["standard"].present?
 
     def words_of(lesson)
-      Array(lesson["vocabulary"]).map { |word| word.merge("lesson" => lesson["number"]) }
+      Array(lesson["vocabulary"]).map do |word|
+        SpokenTones.call(word["zh"], word).merge("lesson" => lesson["number"])
+      end
     end
 
     def pool_for(lesson) = @words.select { |word| word["lesson"] <= lesson["number"] }

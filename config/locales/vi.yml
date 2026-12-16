@@ -2355,6 +2355,7 @@ vi:
       a1: những tháng đầu
       a2: khi bạn đã xoay xở được bằng câu đơn giản
       b1: khi bạn muốn nói thật chính xác
+      b2: "khi cần nói đúng sắc thái: công việc, tin tức, viết lách"
     rule: Điểm mấu chốt
     uses: Khi nào dùng từ nào
     mistakes: Lỗi thường gặp
@@ -2362,6 +2363,9 @@ vi:
     right: Đúng
     exercises: Bài tập
     as_pair: dễ nhầm
+    do_not_confuse: Dễ nhầm
+    more: Gặp những từ này ở đâu
+    related: Các nhóm khác có những từ này
   typing:
     modes:
       pinyin: Từ bính âm
@@ -4091,7 +4095,7 @@ vi:
       bounds: Hỗ trợ từ %{from} tới %{to}. Bảng được lấy từ Bảng đổi lịch Dương – Âm của Đài Thiên văn Hồng Kông và mọi ngày trong đó đều được đối chiếu lại với nguồn này.
   page_help:
     word_pairs_html: >-
-      <p>Những cặp và bộ ba từ dễ nhầm vì tiếng Việt dùng ít từ hơn cho cùng một vùng nghĩa: “có thể” cho 會, 能 và 可以, “lại” cho 再 và 又. Với 不 và 沒 thì người Việt có lợi thế, vì đã quen phân biệt “không” và “chưa” — nhưng ranh giới không trùng khít hoàn toàn. Trước hết là quy tắc, rồi ví dụ cho từng từ, rồi những lỗi người học hay mắc nhất.</p><p>Bài tập ở cuối không lưu gì: trả lời xong là bạn thấy ngay vì sao đó là từ đúng. Trang từ điển của các từ này đều dẫn tới nhóm của chúng.</p>
+      <p>Những cặp và bộ ba từ dễ nhầm vì tiếng Việt dùng ít từ hơn cho cùng một vùng nghĩa: “có thể” cho 會, 能 và 可以, “lại” cho 再 và 又. Với 不 và 沒 thì người Việt có lợi thế, vì đã quen phân biệt “không” và “chưa” — nhưng ranh giới không trùng khít hoàn toàn. Trước hết là quy tắc, rồi ví dụ cho từng từ, rồi những lỗi người học hay mắc nhất.</p><p>Bài tập ở cuối không lưu gì: trả lời xong là bạn thấy ngay vì sao đó là từ đúng. Bạn cũng sẽ gặp đường dẫn tới các nhóm này ở những nơi có từ của nhóm: trong bài học, trong phần ngữ pháp, trong từ điển và trên thẻ ôn tập.</p>
     dictation_html: >-
       <p>Nghe một bản ghi thật và viết lại những gì bạn nghe. Giọng đọc là người bản ngữ Đài Loan, và câu được
       xếp theo cấp độ từ vựng: 1 là dễ nhất.</p><p>Nghe bao nhiêu lần tùy ý. Nếu quá nhanh, hãy giảm tốc độ

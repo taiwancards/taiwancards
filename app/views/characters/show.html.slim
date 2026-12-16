@@ -63,6 +63,7 @@
         = link_to target, class: "inline-flex items-center gap-1.5 rounded-full bg-primary/10 px-2.5 py-1 font-medium text-primary hover:bg-primary/20" do
           span lang="zh-TW" 語法
           span = t("grammar.as_grammar_point")
+      = render("word_pairs/chips", pairs: Huayu::WordPairs.for_word(lexeme.text))
       - if @word
         = link_to t("liangci.as_word"), dict_entry_path(lexeme.text),
           class: "rounded-full border border-border px-2.5 py-1 text-muted-foreground hover:bg-muted"

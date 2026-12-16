@@ -1,6 +1,8 @@
 - abbr = lexeme.data["abbr"]
 - full = lexeme.data["full"]
 - capital = lexeme.data["capital"]
+- said = ->(form) { form.present? ? form.merge(Huayu::SpokenTones.call(form["text"], form.slice("zhuyin", "pinyin"))) : form }
+- abbr, full, capital = [abbr, full, capital].map(&said)
 
 - if capital.present?
   .flex.flex-wrap.items-baseline.gap-x-2.text-xs

@@ -2342,6 +2342,7 @@ id:
       a1: bulan-bulan pertama
       a2: saat kamu sudah bisa berbicara dengan kalimat sederhana
       b1: saat kamu ingin berbicara dengan tepat
+      b2: "saat nuansa mulai penting: pekerjaan, berita, tulisan"
     rule: Intinya
     uses: Kapan pakai yang mana
     mistakes: Kesalahan umum
@@ -2349,6 +2350,9 @@ id:
     right: Benar
     exercises: Latihan
     as_pair: mudah tertukar
+    do_not_confuse: Jangan tertukar
+    more: Di mana kata-kata ini muncul
+    related: Kelompok lain dengan kata yang sama
   typing:
     modes:
       pinyin: Dari pinyin
@@ -4044,7 +4048,7 @@ id:
       out_of_range: Di luar rentang yang tersedia.
       bounds: Mencakup %{from} sampai %{to}. Tabelnya diambil dari Gregorian-Lunar Calendar Conversion Table milik Hong Kong Observatory, dan setiap tanggal di dalamnya sudah dicek ulang dengan sumber itu.
   page_help:
-    word_pairs_html: "<p>Pasangan dan trio kata yang mudah tertukar karena bahasa Indonesia memakai satu kata untuk semuanya: “bisa” untuk 會, 能 dan sering juga 可以, “tidak” untuk 不 dan 沒, “lagi” untuk 再 dan 又. Pertama aturannya, lalu contoh untuk tiap kata, lalu kesalahan yang paling sering dibuat orang.</p><p>Latihan di bagian bawah tidak menyimpan apa pun: jawab, dan kamu langsung melihat kenapa kata itulah yang benar. Halaman kamus untuk kata-kata ini menautkan ke set masing-masing.</p>"
+    word_pairs_html: "<p>Pasangan dan trio kata yang mudah tertukar karena bahasa Indonesia memakai satu kata untuk semuanya: “bisa” untuk 會, 能 dan sering juga 可以, “tidak” untuk 不 dan 沒, “lagi” untuk 再 dan 又. Pertama aturannya, lalu contoh untuk tiap kata, lalu kesalahan yang paling sering dibuat orang.</p><p>Latihan di bagian bawah tidak menyimpan apa pun: jawab, dan kamu langsung melihat kenapa kata itulah yang benar. Tautan ke set ini juga muncul di tempat kata-katanya dipakai: di pelajaran kursus, di tata bahasa, di kamus, dan di kartumu.</p>"
     dictation_html: "<p>Dengarkan rekaman asli dan tulis apa yang kamu dengar. Suaranya dari penutur asli Taiwan, dan kalimatnya diurutkan menurut level kata: 1 yang paling mudah.</p><p>Dengarkan sesering yang kamu perlukan. Kalau terlalu cepat, perlambat dengan tombol di sebelahnya. Terjemahan membuka artinya kalau kamu benar-benar tidak bisa menangkapnya.</p><p>Kamu bisa mengetik zhuyin langsung di sini: nyalakan ㄅㄆㄇ lalu tekan tombol tata letak Taiwan atau tombol di layar. Nada ditulis dengan 6, 3, 4, dan 7; nada 1 tidak diberi tanda.</p>"
     desk_html: "<p>Layar beranda mengikuti mode yang kamu pilih. <strong>TOCFL</strong> menampilkan hitung mundur ke ujian, kesiapan per level, soal TOCFL resmi, dan tata bahasa level itu. <strong>Kata-katamu</strong> menampilkan pengulangan dek milikmu sendiri dan cara cepat menambahkan kata dari kelas. <strong>Metode kami</strong> menampilkan pelajaranmu berikutnya (mula-mula langkah pertama tentang bunyi dan zhuyin, lalu kursus), ditambah kartu hari ini. Ganti mode di profilmu atau lewat tautan “ubah” di sebelah judul.</p><p>Penghitung: <strong>perlu diulang</strong> adalah jumlah kartu yang jatuh tempo hari ini menurut jadwal FSRS, <strong>baru</strong> adalah berapa kata baru yang masih bisa kamu ambil hari ini (jatah hariannya dari rencanamu, atau dari pengaturan kalau tidak punya rencana), dan <strong>antrean</strong> adalah jumlah semua kata yang sedang berjalan. Tombol besar selalu membuka sesi kartumu: pengulangan dulu, lalu kata baru.</p>"
     progress_html: "<p><strong>Runtunan</strong> adalah jumlah hari berturut-turut yang ada pengulangannya. Satu hari dihitung dari tengah malam ke tengah malam menurut zona waktu perangkatmu; kalau kamu bepergian, hari yang sudah terhitung tidak berubah. Setelah 30 hari berturut-turut, jeda sampai 2 hari tidak lagi memutus runtunan, dan setelah 90 hari berturut-turut tanpa istirahat, jeda sampai 4 hari. Hari istirahat tidak ditambahkan ke hitungan, dan setelah istirahat, hitungan menuju hari istirahat berikutnya mulai dari awal. <strong>Retensi</strong> adalah persentase jawaban “Tahu” atau lebih di antara kartu yang menurut FSRS sudah waktunya: kalau angkanya jauh di bawah target di pengaturan, intervalnya terlalu panjang.</p><p>Status: <strong>belum dilihat</strong> berarti belum pernah muncul, <strong>sedang dipelajari</strong> masih dalam langkah belajar, <strong>muda</strong> punya interval di bawah tiga minggu, <strong>matang</strong> di atasnya. <strong>Kartu bandel</strong> adalah kartu yang kamu lupakan berulang kali; mempelajarinya ulang secara manual lebih hemat daripada terus memutarnya lewat jadwal.</p>"

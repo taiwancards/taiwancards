@@ -13,12 +13,15 @@ module Huayu
         chars = text.to_s.scan(HAN)
         return [] if parts.empty? || parts.length != chars.length
 
-        base = parts.map { |part| Huayu::Zhuyin.tone(part["pinyin"]) }
+        base = parts.zip(chars).map { |part, char|
+          SpokenTones::CITATION[char] || Huayu::Zhuyin.tone(part["pinyin"])
+        }
         surface = Huayu::ToneSandhi.surface_tones(
           chars:,
           base_tones: base,
           phrase_starts: phrase_starts(text),
-          word_ends: word_ends(words, chars.length)
+          word_ends: word_ends(words, chars.length),
+          fixed: SpokenTones.fixed(chars, spoken_words(words, chars))
         )
 
         parts.each_with_index.map { |part, index| row(part, chars[index], base[index], surface[index]) }
@@ -34,6 +37,11 @@ module Huayu
           gap = false
           count += 1
         end
+      end
+
+      def spoken_words(words, chars)
+        found = Array(words).map { |word| word.to_s.scan(HAN) }
+        found.sum(&:size) == chars.size ? found : [chars]
       end
 
       def word_ends(words, total)
@@ -81,7 +89,10 @@ module Huayu
       units = SpokenReading.resplit(Array(segments))
       return nil if units.empty?
 
-      spelled = units.map { |unit| unit_reading(unit) }
+      spelled = units.each_with_index.map do |unit, index|
+        SpokenReading.in_context(units, index)&.fetch("pinyin") || unit_reading(unit)
+      end
+
       spelled.any?(&:nil?) ? nil : spelled.join(" ")
     end
 
@@ -91,7 +102,7 @@ module Huayu
       text = unit.to_s.scan(HAN).join
       return nil if text.empty?
 
-      direct = reading_of(text, standalone: true)
+      direct = reading_of(text, standalone: true) || SegmentationVocabulary.reading(text)&.fetch("pinyin")
       return direct if direct
 
       load(SpokenReading.substrings(text) + text.chars)

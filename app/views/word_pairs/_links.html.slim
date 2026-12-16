@@ -1,0 +1,10 @@
+- pairs = local_assigns.fetch(:pairs)
+
+- if pairs.any?
+  section.space-y-2
+    h3.text-sm.font-semibold.uppercase.tracking-wide.text-muted-foreground = local_assigns.fetch(:title) { t("word_pairs.do_not_confuse") }
+    .grid.gap-2 class="sm:grid-cols-2"
+      - pairs.each do |pair|
+        = link_to word_pair_path(pair), class: "block min-w-0 space-y-0.5 rounded-xl border border-border bg-card px-4 py-3 transition-colors hover:bg-muted" do
+          span.block.break-words.text-lg.font-semibold lang="zh-TW" = pair.title
+          span.block.text-sm.text-muted-foreground = pair.gist(I18n.locale)

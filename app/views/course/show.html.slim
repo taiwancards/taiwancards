@@ -53,6 +53,7 @@
                 p.text-sm.tabular-nums.text-muted-foreground = t("reading.my_words_html", saved:, total:)
                 = button_to t("course.make_deck"), course_lesson_deck_path(@lesson), class: "rounded-lg border border-border px-3 py-1.5 text-xs font-medium hover:bg-muted"
             = render("course/vocabulary", tiers: @lesson.tiers, entries: @entries)
+            = render("word_pairs/links", pairs: Huayu::WordPairCourse.for_lesson(@lesson))
         - when "grammar"
           .space-y-3
             - @lesson.taught_grammar.each_with_index do |ref, index|

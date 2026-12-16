@@ -25,7 +25,7 @@ module SearchHelper
   end
 
   def search_reading(lexeme, query = nil)
-    reading = lexeme.reading_set.first || {}
+    reading = lexeme.spoken_set.first || {}
     pinyin = lexeme.spelled_pinyin(reading)
     return pinyin.presence || reading["zhuyin"] if search_source(query) == :pinyin
 

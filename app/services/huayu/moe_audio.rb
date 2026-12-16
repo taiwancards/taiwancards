@@ -26,7 +26,7 @@ module Huayu
           readings = index(scope)[text]
           next if readings.blank?
 
-          pick = choose(readings, zhuyin)
+          pick = choose(text, readings, zhuyin)
           next if pick.nil?
 
           return Clip.new(
@@ -134,11 +134,15 @@ module Huayu
         manifest(scope)["entries"] || {}
       end
 
-      def choose(readings, zhuyin)
+      def choose(text, readings, zhuyin)
         return readings.one? ? readings.first : nil if zhuyin.blank?
 
-        wanted = normalize(zhuyin)
-        readings.find { |reading| normalize(reading["zhuyin"]) == wanted }
+        wanted = spoken(text, zhuyin)
+        readings.find { |reading| spoken(text, reading["zhuyin"]) == wanted }
+      end
+
+      def spoken(text, zhuyin)
+        normalize(SpokenTones.call(text, {"zhuyin" => zhuyin.to_s.strip.gsub(/[[:space:]]+/, " ")})["zhuyin"])
       end
 
       def normalize(value)

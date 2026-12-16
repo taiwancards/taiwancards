@@ -29,4 +29,27 @@ RSpec.describe "Confusable words" do
 
     expect(response).to(have_http_status(:not_found))
   end
+
+  it "leads from a set to the course and the grammar, and back", :no_auth do
+    home = Huayu::WordPairCourse.entries_for(pair).map(&:lesson)
+    shown_in = home.find { |lesson| Huayu::WordPairCourse.for_lesson(lesson).include?(pair) }
+
+    get("/en/pairs/#{pair.slug}")
+    expect(response.body).to(include("/en/course/#{home.first.slug}", "/en/grammar/hui-neng-keyi"))
+
+    get("/en/course/#{shown_in.slug}")
+    expect(response.body).to(include("/en/pairs/#{pair.slug}"))
+
+    get("/en/grammar/hui-neng-keyi")
+    expect(response.body).to(include("/en/pairs/#{pair.slug}"))
+  end
+
+  it "links a word of the set to the dictionary only when it has an entry", :no_auth do
+    create(:lexeme, kind: :word, text: "可以", meanings: {"en" => "can"})
+
+    get("/en/pairs/#{pair.slug}")
+
+    expect(response.body).to(include("/en/dict/#{CGI.escape("可以")}"))
+    expect(response.body).not_to(include("/en/dict/#{CGI.escape("能")}"))
+  end
 end

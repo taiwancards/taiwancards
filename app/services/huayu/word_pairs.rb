@@ -5,7 +5,7 @@ module Huayu
     extend LessonData
 
     DATA = JsonData.new("huayu/word_pairs.json", default: {"pairs" => []}, watch: true)
-    LEVELS = %w[A1 A2 B1].freeze
+    LEVELS = %w[A1 A2 B1 B2].freeze
 
     Word = Data.define(:zh, :pinyin, :zhuyin, :glosses) do
       include LessonData::Localized
@@ -31,7 +31,19 @@ module Huayu
       def note(locale) = pick(notes, locale)
     end
 
-    Pair = Data.define(:slug, :level, :words, :gists, :rules, :uses, :mistakes, :exercises, :reasons) do
+    Pair = Data.define(
+      :slug,
+      :level,
+      :words,
+      :gists,
+      :rules,
+      :uses,
+      :mistakes,
+      :exercises,
+      :reasons,
+      :grammar,
+      :links
+    ) do
       include LessonData::Localized
 
       def to_param = slug
@@ -43,6 +55,10 @@ module Huayu
       def rule(locale) = pick(rules, locale)
 
       def texts = words.map(&:zh)
+
+      def grammar_lessons = grammar.filter_map { |slug| GrammarLessons.find(slug) }
+
+      def matches?(needle) = texts.any? { |text| text.include?(needle) }
 
       def explain(exercise, locale)
         reason = reasons[exercise]
@@ -66,6 +82,22 @@ module Huayu
 
       def for_word(text) = payload[:by_word].fetch(text.to_s, [])
 
+      def for_words(texts) = Array(texts).flat_map { |text| for_word(text) }.uniq
+
+      def for_grammar(slug) = payload[:by_grammar].fetch(slug.to_s, [])
+
+      def for_link(type, ref) = payload[:by_link].fetch([type.to_s, ref.to_s], [])
+
+      def related(pair) = for_words(pair.texts) - [pair]
+
+      def search(query, limit: 6)
+        needle = query.to_s.strip
+        return [] if needle.empty?
+
+        exact = for_word(needle)
+        (exact + lessons.select { |pair| pair.matches?(needle) }).uniq.first(limit)
+      end
+
       private
 
       def build(raw)
@@ -74,13 +106,18 @@ module Huayu
           lessons: pairs.freeze,
           by_slug: slug_index(pairs).freeze,
           levels: pairs.group_by(&:level).slice(*LEVELS).freeze,
-          by_word: pairs
-            .each_with_object(Hash.new { |hash, key| hash[key] = [] }) { |pair, index|
-              pair.texts.each { |text| index[text] << pair }
-            }
-            .tap { |index| index.default_proc = nil }
-            .freeze
+          by_word: index_by_each(pairs, &:texts),
+          by_grammar: index_by_each(pairs, &:grammar),
+          by_link: index_by_each(pairs) { |pair| pair.links.map { |link| [link.type, link.ref] } }
         }
+      end
+
+      def index_by_each(pairs)
+        pairs
+          .flat_map { |pair| yield(pair).uniq.map { |key| [key, pair] } }
+          .group_by(&:first)
+          .transform_values { |rows| rows.map(&:last).freeze }
+          .freeze
       end
 
       def pair_from(row)
@@ -94,15 +131,20 @@ module Huayu
           uses: Array(row["uses"]).map { |use| use_from(use) }.freeze,
           mistakes: Array(row["mistakes"]).map { |mistake| mistake_from(mistake) }.freeze,
           exercises: exercises.map(&:first).freeze,
-          reasons: exercises.to_h.freeze
+          reasons: exercises.to_h.freeze,
+          grammar: Array(row["grammar"]).freeze,
+          links: Array(row["links"])
+            .map { |link| CourseLessons::Link.new(type: link["type"].to_s, ref: link["ref"].to_s) }
+            .freeze
         )
       end
 
       def word_from(row)
+        zhuyin, pinyin = SpokenTones.pair(row["zh"], Zhuyin.from_pinyin(row["pinyin"]), row["pinyin"])
         Word.new(
           zh: row["zh"],
-          pinyin: row["pinyin"],
-          zhuyin: Zhuyin.from_pinyin(row["pinyin"]),
+          pinyin:,
+          zhuyin:,
           glosses: row.slice(*Locales::STORED).freeze
         )
       end

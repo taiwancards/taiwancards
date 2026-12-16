@@ -260,7 +260,7 @@ module Offline
     end
 
     def lexeme_entry(lexeme)
-      reading = lexeme.readings.is_a?(Hash) ? lexeme.readings : {}
+      reading = lexeme.readings.is_a?(Hash) ? lexeme.spoken : {}
 
       Entry.new(
         text: lexeme.text,

@@ -40,6 +40,6 @@ RSpec.describe Huayu::TextReading do
   end
 
   it "ignores word boundaries that do not cover the text" do
-    expect(keys("唯一的", "wéi yī de", words: %w[唯一])).to(eq(%w[wei2 yi4 de5]))
+    expect(keys("萬一的", "wàn yī de", words: %w[萬一])).to(eq(%w[wan4 yi4 de5]))
   end
 end

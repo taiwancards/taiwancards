@@ -2,6 +2,7 @@
 - locale = I18n.locale
 - examples = @pair.uses.flat_map(&:examples).map(&:zh)
 - sentence_readings(examples)
+- preload_lexeme_links(@pair.texts)
 
 .py-6.space-y-8
   nav.text-sm
@@ -15,11 +16,13 @@
 
   .grid.gap-3 class=pair_columns(@pair.words.size)
     - @pair.words.each do |word|
-      = link_to dict_entry_path(text: word.zh), class: "flex min-w-0 items-start gap-3 rounded-xl border border-border bg-card p-4 transition-colors hover:bg-muted" do
-        span.shrink-0.text-3xl.font-semibold = zhuyin_ruby(word.zh, word.zhuyin, context: :entry)
-        span.min-w-0.space-y-0.5
-          span.block.text-xs.text-muted-foreground.py-line lang="zh-Latn" = word.pinyin
-          span.block.text-sm.leading-snug = word.gloss(locale)
+      - tile = "flex min-w-0 items-start gap-3 rounded-xl border border-border bg-card p-4"
+      - if lexeme_link_path(word.zh)
+        = link_to dict_entry_path(text: word.zh), class: "#{tile} transition-colors hover:bg-muted" do
+          = render("word_pairs/word", word:)
+      - else
+        div class=tile
+          = render("word_pairs/word", word:)
 
   section.max-w-3xl.space-y-2
     h2.text-sm.font-semibold.uppercase.tracking-wide.text-muted-foreground = t("word_pairs.rule")
@@ -57,6 +60,32 @@
 
   = render("course/exercises", exercises: @pair.exercises, heading: t("word_pairs.exercises"),
     explainer: ->(exercise, at) { @pair.explain(exercise, at) })
+
+  - taught = Huayu::WordPairCourse.entries_for(@pair)
+  - lessons = @pair.grammar_lessons
+  - links = @pair.links.filter_map { |link| course_link(link) }
+  - if taught.any? || lessons.any? || links.any?
+    section.space-y-3
+      h2.text-sm.font-semibold.uppercase.tracking-wide.text-muted-foreground = t("word_pairs.more")
+      ul.divide-y.divide-border.rounded-xl.border.border-border.bg-card
+        - taught.each do |entry|
+          li
+            = link_to course_lesson_path(entry.lesson), class: "flex min-h-11 flex-wrap items-baseline gap-x-2 px-4 py-2 text-sm hover:bg-muted" do
+              span.font-semibold lang="zh-TW" = entry.word
+              span.tabular-nums.text-muted-foreground = t("course.taught_in", number: entry.lesson.number)
+              span.min-w-0.break-words lang="zh-TW" = entry.lesson.zh_title
+        - lessons.each do |lesson|
+          li
+            = link_to grammar_lesson_path(lesson.slug), class: "flex min-h-11 flex-wrap items-baseline gap-x-2 px-4 py-2 text-sm hover:bg-muted" do
+              span.text-xs.text-muted-foreground = t("nav.grammar")
+              span.min-w-0.break-words.font-medium = lesson.title(locale)
+        - links.each do |section, label, path|
+          li
+            = link_to path, class: "flex min-h-11 flex-wrap items-baseline gap-x-2 px-4 py-2 text-sm hover:bg-muted" do
+              span.text-xs.text-muted-foreground = section
+              span.min-w-0.break-words.font-medium = label
+
+  = render("word_pairs/links", pairs: Huayu::WordPairs.related(@pair), title: t("word_pairs.related"))
 
   nav.flex.flex-wrap.items-center.justify-between.gap-3.border-t.border-border.pt-4.text-sm
     - if @previous

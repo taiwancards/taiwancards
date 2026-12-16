@@ -28,6 +28,6 @@
           class: class_names("group flex aspect-square flex-col items-center justify-center rounded-lg border transition-colors",
             @studied_ids.include?(character.id) ? "border-primary/60 bg-primary/10" : "border-border hover:bg-muted") do
           span.text-2xl.leading-none lang="zh-TW" = character.text
-          - reading = character.reading_set.first
+          - reading = character.spoken_set.first
           - if reading
             span.text-muted-foreground class="text-[9px] leading-none mt-0.5" = reading["zhuyin"].presence || reading["pinyin"]

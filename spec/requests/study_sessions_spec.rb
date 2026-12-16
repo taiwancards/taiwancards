@@ -23,6 +23,16 @@ RSpec.describe "Study sessions" do
     expect(response.body).to(include("name=\"lexeme_id\""))
   end
 
+  it "warns on the back of a card about words that are easily confused with it" do
+    Lexeme.delete_all
+    create(:lexeme, kind: :word, text: "可以", readings: {"pinyin" => "kěyǐ"}, meanings: {"en" => "can"})
+
+    get("/study", params: {mode: "cram", size: 1})
+
+    links = Nokogiri::HTML5(response.body).css("[data-swipe-card-target='back'] a[data-no-swipe]").pluck("href")
+    expect(links).to(include(a_string_ending_with("/pairs/hui-neng-keyi")))
+  end
+
   it "leaves the bottom tab bar off the study screen so the answer buttons stay free on a phone" do
     get("/study", params: {mode: "cram", size: 3})
 

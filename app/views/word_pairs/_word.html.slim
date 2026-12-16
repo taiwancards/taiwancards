@@ -1,0 +1,6 @@
+- word = local_assigns.fetch(:word)
+
+span.shrink-0.text-3xl.font-semibold = zhuyin_ruby(word.zh, word.zhuyin, context: :entry)
+span.min-w-0.space-y-0.5
+  span.block.text-xs.text-muted-foreground.py-line lang="zh-Latn" = word.pinyin
+  span.block.text-sm.leading-snug = word.gloss(I18n.locale)

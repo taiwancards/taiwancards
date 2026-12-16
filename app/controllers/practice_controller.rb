@@ -96,8 +96,8 @@ class PracticeController < ApplicationController
       .map { |lexeme|
         {
           text: lexeme.text,
-          prompt: mode == "hanzi" ? lexeme.text : lexeme.readings["pinyin"],
-          zhuyin: lexeme.readings["zhuyin"],
+          prompt: mode == "hanzi" ? lexeme.text : lexeme.spoken["pinyin"],
+          zhuyin: lexeme.spoken["zhuyin"],
           meaning: lexeme.meaning(I18n.locale)
         }
       }

@@ -24,12 +24,13 @@ module Huayu
       english = name_of(row[Locales::DEFAULT])
       local = row[key]
       forms = local.is_a?(Hash) ? local.slice(*FORMS) : {}
+      zhuyin, pinyin = SpokenTones.pair(row["zh"], row["zhuyin"], row["pinyin"])
       {
         "code" => row["code"],
         "group" => GROUPS.include?(row["group"]) ? row["group"] : GROUPS.last,
         "zh" => row["zh"],
-        "zhuyin" => row["zhuyin"].presence,
-        "pinyin" => row["pinyin"].presence,
+        "zhuyin" => zhuyin.presence,
+        "pinyin" => pinyin.presence,
         "en" => english,
         "name" => name_of(local) || english,
         **forms

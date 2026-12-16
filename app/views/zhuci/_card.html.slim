@@ -3,7 +3,7 @@
 = link_to zhuci_entry_path(entry.text), class: "block rounded-xl border border-border bg-card px-4 py-3 transition-colors hover:border-primary/50 hover:bg-muted" do
   .flex.flex-wrap.items-baseline.gap-2
     span.text-3xl.font-semibold lang="zh-TW" = entry.text
-    - reading, reading_css = headline_reading(entry.readings)
+    - reading, reading_css = headline_reading(entry.spoken)
     span.text-sm.text-muted-foreground class=reading_css = reading
     - if variants.any?
       span.text-xs.text-muted-foreground lang="zh-TW" = "· #{variants.join("、")}"

@@ -72,7 +72,7 @@
           = link_to dict_entry_path(entry.text), class: "flex min-w-0 flex-1 flex-col gap-1 rounded-xl border border-border bg-card px-3 py-2.5 transition-colors hover:border-primary/50 hover:bg-muted" do
             .flex.flex-wrap.items-baseline.gap-x-3.gap-y-1
               span.text-xl.font-semibold lang="zh-TW" = entry.text
-              - reading = entry.reading_set.first
+              - reading = entry.spoken_set.first
               - if reading
                 - chengyu_reading, chengyu_reading_css = headline_reading(reading)
                 span.text-xs.text-muted-foreground class=chengyu_reading_css = chengyu_reading

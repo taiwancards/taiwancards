@@ -38,6 +38,11 @@
                   span.text-xs.text-muted-foreground = t("culture.also_in")
                   - others.each do |lesson|
                     = link_to lesson.number, course_lesson_path(lesson), class: "#{link_classes} tabular-nums", title: lesson.heading(I18n.locale)
+              - if (pairs = Huayu::WordPairs.for_link("culture", note.slug)).any?
+                .flex.flex-wrap.items-center.gap-x-3
+                  span.text-xs.text-muted-foreground = t("word_pairs.do_not_confuse")
+                  - pairs.each do |pair|
+                    = link_to pair.title, word_pair_path(pair), class: link_classes, lang: "zh-TW"
 
     - if @unlinked.any?
       section.space-y-3.scroll-mt-28#more

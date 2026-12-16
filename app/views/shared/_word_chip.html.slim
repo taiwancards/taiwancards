@@ -1,7 +1,7 @@
 - entry = local_assigns.fetch(:entry)
 - note = local_assigns[:note]
 - accent = local_assigns.fetch(:accent, false)
-- reading = entry.reading_set.first || {}
+- reading = entry.spoken_set.first || {}
 - zhuyin = reading["zhuyin"].to_s.strip
 - pinyin = entry.spelled_pinyin(reading).to_s.strip
 - border = accent ? "border-primary/60 bg-primary/10" : "border-border bg-card"

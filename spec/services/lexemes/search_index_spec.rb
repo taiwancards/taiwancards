@@ -2,7 +2,7 @@
 
 require "rails_helper"
 
-RSpec.describe Lexemes::HokkienIndex do
+RSpec.describe Lexemes::SearchIndex do
   def loanword
     create(
       :lexeme,

@@ -8,7 +8,7 @@
     .flex.items-center.gap-3
       span.text-5xl.font-bold lang="zh-TW" = @entry.text
       div
-        - entry_reading, entry_reading_css = headline_reading(@entry.readings)
+        - entry_reading, entry_reading_css = headline_reading(@entry.spoken)
         .text-lg.font-medium class=entry_reading_css = entry_reading
         .text-sm.text-muted-foreground = @entry.spelled_pinyin
     .flex.flex-wrap.gap-2.text-xs

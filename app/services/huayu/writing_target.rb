@@ -37,7 +37,7 @@ module Huayu
     private
 
     def pinyin
-      @lexeme.readings["pinyin"].presence || @lexeme.reading_set.first&.dig("pinyin")
+      @lexeme.spoken["pinyin"].presence || @lexeme.spoken_set.first&.dig("pinyin")
     end
   end
 end

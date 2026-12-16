@@ -1,4 +1,4 @@
-- readings_label = lexeme.reading_set.map { |r| r["zhuyin"].presence || r["pinyin"] }.compact_blank.join(" · ")
+- readings_label = lexeme.spoken_set.map { |r| r["zhuyin"].presence || r["pinyin"] }.compact_blank.join(" · ")
 - front_hanzi = %w[recognition reading tone].include?(facet)
 - listening = facet == "listening"
 - clip = listening ? audio_for(lexeme) : nil
@@ -84,6 +84,12 @@
               = render("shared/page_use", lexeme:, css: "justify-center")
               - if lexeme.word? && Locales.kanji_bridge?
                 = render("kanji/word_badge", text: lexeme.text, note: true, css: "justify-center")
+              - if (confusable = Huayu::WordPairs.for_word(lexeme.text).first(StudyHelper::CONFUSABLE_SETS)).any?
+                p.flex.flex-wrap.items-baseline.justify-center.gap-x-3.gap-y-1.text-sm.text-muted-foreground
+                  span = t("word_pairs.do_not_confuse")
+                  - confusable.each do |pair|
+                    = link_to pair.title, word_pair_path(pair), data: { no_swipe: "" }, lang: "zh-TW",
+                      class: "font-medium underline underline-offset-2 hover:text-foreground"
               - if example
                 = render("study_sessions/example", sentence: example, highlight: lexeme.text)
               - if (audio = audio_for(lexeme))

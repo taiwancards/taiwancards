@@ -598,11 +598,12 @@ module Huayu
 
       def build_vocabulary(row)
         Array(row["vocabulary"]).map do |word|
+          zhuyin, pinyin = SpokenTones.pair(word["zh"], word["zhuyin"], word["pinyin"])
           Word.new(
             **translations(word),
             zh: word["zh"],
-            zhuyin: word["zhuyin"],
-            pinyin: word["pinyin"],
+            zhuyin:,
+            pinyin:,
             pos: word["pos"],
             register: word["register"] || "standard",
             tier: TIERS.include?(word["tier"]) ? word["tier"] : TIERS.first,
@@ -624,11 +625,18 @@ module Huayu
 
       def translations(row) = Locales::STORED.to_h { |key| [key.to_sym, row[key]] }
 
+      def prompt(exercise)
+        return exercise["zh"] unless exercise["kind"] == "reading"
+
+        word = Array(exercise["options"])[exercise["answer"].to_i]
+        SpokenTones.pair(word, exercise["zh"], nil).first
+      end
+
       def build_exercises(row, key = "exercises")
         Array(row[key]).map do |exercise|
           Exercise.new(
             kind: exercise["kind"],
-            zh: exercise["zh"],
+            zh: prompt(exercise),
             gloss: exercise["gloss"] || {},
             options: exercise["options"] || [],
             answer: exercise["answer"],

@@ -11,6 +11,7 @@ class SearchController < ApplicationController
     end
 
     @grammar_hits = Huayu::GrammarLessons.search(@query)
+    @pair_hits = Huayu::WordPairs.search(@query)
     @corpus = Search::Corpus.new(user: current_user, params: params.merge(q: @query))
     if @corpus.sentences?
       @concordance = @corpus.concordance
