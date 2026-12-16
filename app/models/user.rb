@@ -58,10 +58,14 @@ class User < ApplicationRecord
     email
   end
 
+  def self.known_to_google(auth)
+    address = auth.info.email.to_s.strip.downcase
+    user = find_by(google_uid: auth.uid) || find_by(google_email: address) || find_by(email: address)
+    user || (find_by(email: owner_email) if owner_google_emails.include?(address))
+  end
+
   def self.for_google(auth, locale: nil)
-    user = find_by(google_uid: auth.uid)
-    user ||= find_by(google_email: auth.info.email.to_s.downcase)
-    user ||= find_by(email: auth.info.email.to_s.downcase)
+    user = known_to_google(auth)
     user ||= new(
       email: auth.info.email,
       name: auth.info.name,
@@ -144,7 +148,9 @@ class User < ApplicationRecord
     name.presence || email
   end
 
-  def self.owner_google_email = ENV["ADMIN_GOOGLE_EMAIL"].to_s.strip.downcase.presence
+  def self.owner_google_emails = ENV["ADMIN_GOOGLE_EMAIL"].to_s.downcase.split(",").map(&:strip).compact_blank
+
+  def self.owner_google_email = owner_google_emails.first
 
   def self.owner_email = ENV["ADMIN_EMAIL"].to_s.strip.downcase.presence
 
@@ -170,8 +176,7 @@ class User < ApplicationRecord
   def admin?
     return true if default_owner?
 
-    owner = self.class.owner_google_email
-    return false if owner.nil? || google_email.blank? || google_email != owner
+    return false unless self.class.owner_google_emails.include?(google_email)
 
     self.class.owner_email.nil? || email == self.class.owner_email
   end

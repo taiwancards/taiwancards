@@ -34,6 +34,8 @@ module Deploy
     private
 
     def run_step(step)
+      return @skipped << "#{step.name} (account)" if content_only? && SyncSteps::USER_TABLE_STEPS.include?(step.name)
+
       sources = step.sources
       return @skipped << "#{step.name} (absent)" if sources.none?(&:exist?)
 

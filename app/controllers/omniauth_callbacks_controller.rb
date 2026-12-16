@@ -16,9 +16,7 @@ class OmniauthCallbacksController < ApplicationController
       redirect_to(profile_path, notice: t("auth.google_linked"))
     else
       remember_return_path(path_behind_gate(request.env["omniauth.origin"]))
-      existing = User.exists?(google_uid: auth.uid) ||
-        User.exists?(email: auth.info.email.to_s.downcase) ||
-        User.exists?(google_email: auth.info.email.to_s.downcase)
+      existing = User.known_to_google(auth).present?
       user = User.for_google(auth, locale: interface_locale)
       user.update!(signup_from: signup_source) unless existing
       return_path = take_return_path

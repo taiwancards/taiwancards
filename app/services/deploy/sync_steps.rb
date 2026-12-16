@@ -616,6 +616,7 @@ module Deploy
 
     WARMING = %w[landing_counts syllable_index prune_activity google_scopes].freeze
     ACCOUNT = (WARMING + %w[admin_rights]).freeze
+    USER_TABLE_STEPS = %w[stories].freeze
 
     FILLERS = %w[
       Huayu::GlossOverrideEnricher

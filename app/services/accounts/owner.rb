@@ -30,7 +30,7 @@ module Accounts
 
     def locate
       by_email = User.owner_email && User.find_by(email: User.owner_email)
-      by_email || User.find_by(google_email: User.owner_google_email) || build
+      by_email || User.find_by(google_email: User.owner_google_emails) || build
     end
 
     def build
@@ -42,14 +42,14 @@ module Accounts
     end
 
     def release(keeper)
-      scope = User.where(google_email: User.owner_google_email)
+      scope = User.where(google_email: User.owner_google_emails)
       scope = scope.where.not(id: keeper.id) if keeper.persisted?
       scope.update_all(google_email: nil, google_uid: nil, admin: false)
     end
 
     def assign(keeper)
       keeper.email = User.owner_email if User.owner_email
-      keeper.google_email = User.owner_google_email
+      keeper.google_email = User.owner_google_email unless User.owner_google_emails.include?(keeper.google_email)
       keeper.restricted_content = true
       keeper.email_verified_at ||= Time.current
     end

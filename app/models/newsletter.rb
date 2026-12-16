@@ -18,8 +18,7 @@ class Newsletter < ApplicationRecord
 
   def self.recipients
     subscribed = User.where.not(google_uid: nil).where(newsletter_unsubscribed_at: nil)
-    owner = User.owner_google_email
-    owner ? subscribed.or(User.where(google_email: owner)) : subscribed
+    subscribed.or(User.where(google_email: User.owner_google_emails))
   end
 
   def audience_mode = audience["mode"].presence_in(AUDIENCES) || "all"
