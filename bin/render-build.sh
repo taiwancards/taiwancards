@@ -2,6 +2,7 @@
 set -o errexit
 
 bundle install
+bundle clean
 
 printf '%s-%s\n' "${RENDER_GIT_COMMIT:-local}" "$(date -u +%Y%m%d%H%M%S)" > REVISION
 
