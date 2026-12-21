@@ -7,9 +7,9 @@
         tr.text-left
           th.px-3.py-2.font-semibold.text-foreground = t("practice.col_zhuyin")
           th.px-3.py-2.font-semibold.text-foreground = t("practice.col_ipa")
-          th.px-3.py-2.font-normal.text-muted-foreground class="text-[11px]" = t("practice.col_pinyin")
+          th.px-3.py-2.font-normal.text-muted-foreground class="text-xs" = t("practice.col_pinyin")
           - if show_palladius
-            th.px-3.py-2.font-normal class="text-[10px] text-muted-foreground/70" = t("practice.col_palladius")
+            th.px-3.py-2.font-normal class="text-xs text-muted-foreground/70" = t("practice.col_palladius")
           th.px-3.py-2.text-muted-foreground = t("practice.col_analogy")
           th.px-3.py-2.text-muted-foreground = t("practice.col_example")
       tbody
@@ -26,12 +26,12 @@
                     aria-label=t("practice.play_symbol", symbol: symbol) ]
                     = icon(:speaker, css: "size-4")
               - if clips.size > 1
-                .mt-1 class="text-[11px] text-muted-foreground" = t("practice.compound_audio")
+                .mt-1 class="text-xs text-muted-foreground" = t("practice.compound_audio")
             td.px-3.py-2
               code.rounded.bg-muted.px-2.py-1.font-mono.text-lg.font-medium.text-foreground = row["ipa"]
-            td.px-3.py-2.text-muted-foreground class="text-[11px]" = row["pinyin"]
+            td.px-3.py-2.text-muted-foreground class="text-xs" = row["pinyin"]
             - if show_palladius
-              td.px-3.py-2 class="text-[10px] text-muted-foreground/70" = row["palladius"].presence || "—"
+              td.px-3.py-2 class="text-xs text-muted-foreground/70" = row["palladius"].presence || "—"
             td.px-3.py-2 class="min-w-[20rem]"
               - if (anchor = phon_anchor(row)).present?
                 .font-medium.text-foreground = phon_markup(anchor)
@@ -44,5 +44,5 @@
               - example = row["example"]
               - if example.present?
                 span.text-lg lang="zh-TW" = example["hanzi"]
-                span.ml-1.text-muted-foreground class="text-[11px]" = example["pinyin"]
+                span.ml-1.text-muted-foreground class="text-xs" = example["pinyin"]
                 .text-xs.text-muted-foreground = phon_example_gloss(example)

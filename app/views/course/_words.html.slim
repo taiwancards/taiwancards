@@ -4,13 +4,13 @@
 ul.grid.overflow-hidden.rounded-xl.border.border-border.bg-card class="sm:grid-cols-2"
   - words.each do |word|
     li.flex.min-w-0.items-baseline.gap-3.border-b.border-border.px-3.py-2 class="-mb-px sm:odd:border-r"
-      .min-w-24.shrink-0
+      .min-w-24.max-w-1/2.shrink-0
         - path = course_word_path(word, entries)
         - if path
-          = link_to path, class: "whitespace-nowrap text-lg font-semibold hover:underline" do
+          = link_to path, class: "text-lg font-semibold hover:underline" do
             = zhuyin_ruby(word.zh, word.zhuyin, context: :entry)
         - else
-          span.whitespace-nowrap.text-lg.font-semibold = zhuyin_ruby(word.zh, word.zhuyin, context: :entry)
+          span.text-lg.font-semibold = zhuyin_ruby(word.zh, word.zhuyin, context: :entry)
         - if word.pinyin.present?
           .py-line.text-xs.text-muted-foreground lang="zh-Latn" = word.pinyin
       .min-w-0.flex-1.text-sm.leading-snug

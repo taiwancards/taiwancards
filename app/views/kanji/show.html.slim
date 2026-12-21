@@ -4,6 +4,6 @@
     h1.text-2xl.font-bold.tracking-tight = t("kanji_bridge.title")
     p.max-w-3xl.text-sm.leading-relaxed.text-muted-foreground = t("kanji_bridge.lede")
 
-  = render("shared/tabs", tabs: KanjiController::SECTIONS.map { |section| [t("kanji_bridge.sections.#{section}"), kanji_path(section:), @section == section] })
+  = render("shared/tabs", tabs: KanjiController::SECTIONS.map { |section| [t("kanji_bridge.sections.#{section}"), kanji_path(section:), @section == section] }, label: t("kanji_bridge.title"))
 
   = render("kanji/#{@section}")

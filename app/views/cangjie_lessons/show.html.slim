@@ -1,8 +1,8 @@
 - content_for(:title, @lesson.title_for(I18n.locale))
 
 .py-6.space-y-6.pinyin-locked.zhuyin-locked data-controller="cangjie-progress"
-  nav.flex.flex-wrap.items-center.justify-between.gap-3.text-sm
-    = link_to "← #{t("cangjie_lessons.title")}", cangjie_lessons_path, class: "text-muted-foreground hover:text-foreground"
+  nav.flex.flex-wrap.items-center.justify-between.gap-3.text-sm aria-label=t("nav.up")
+    = link_to "← #{t("cangjie_lessons.title")}", cangjie_lessons_path, class: "inline-flex min-h-11 items-center text-muted-foreground hover:text-foreground md:min-h-0"
     span.rounded-full.border.border-border.px-2.text-xs.text-muted-foreground class="py-0.5"
       = cangjie_stage_label(@lesson.stage)
 
@@ -12,7 +12,7 @@
         .flex.size-16.shrink-0.flex-col.items-center.justify-center.rounded-2xl[
           lang="zh-TW" class=cangjie_group_tint(cangjie_group_for(@lesson.key)&.id) ]
           span.text-3xl.font-semibold.leading-none = @lesson.letter
-          span.font-mono.uppercase.leading-none class="mt-1 text-[11px]" = @lesson.key
+          span.font-mono.uppercase.leading-none class="mt-1 text-xs" = @lesson.key
       h1.text-2xl.font-bold.tracking-tight = @lesson.title_for(I18n.locale)
     p.max-w-3xl.text-sm.leading-relaxed.text-muted-foreground = @lesson.lede_for(I18n.locale)
 
@@ -38,10 +38,10 @@
       = t("cangjie_lessons.trainer_cta")
     span.text-muted-foreground →
 
-  nav.flex.justify-between.gap-3.text-sm
+  nav.flex.justify-between.gap-3.text-sm aria-label=t("nav.neighbors")
     - if @previous
-      = link_to "← #{@previous.title_for(I18n.locale)}", cangjie_lesson_path(@previous), class: "text-muted-foreground hover:text-foreground"
+      = link_to "← #{@previous.title_for(I18n.locale)}", cangjie_lesson_path(@previous), class: "inline-flex min-h-11 items-center text-muted-foreground hover:text-foreground md:min-h-0"
     - else
       span
     - if @next
-      = link_to "#{@next.title_for(I18n.locale)} →", cangjie_lesson_path(@next), class: "text-right text-muted-foreground hover:text-foreground"
+      = link_to "#{@next.title_for(I18n.locale)} →", cangjie_lesson_path(@next), class: "inline-flex min-h-11 items-center text-right text-muted-foreground hover:text-foreground md:min-h-0"

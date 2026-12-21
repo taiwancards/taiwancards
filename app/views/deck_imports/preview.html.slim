@@ -75,7 +75,7 @@
                       span.inline-flex.min-h-9.items-center.rounded-lg.border.border-dashed.border-border.px-3.text-sm.text-muted-foreground title=t("imports.preview.no_taiwan_word")
                         span lang="zh-TW" = option
               - if known.empty?
-                p.text-2xs.text-muted-foreground = t("imports.preview.no_taiwan_word")
+                p.text-xs.text-muted-foreground = t("imports.preview.no_taiwan_word")
 
     .grid.gap-4 class="lg:grid-cols-3"
       - if result.converted.any?
@@ -111,7 +111,7 @@
             span.shrink-0.font-semibold lang="zh-TW" = entry.lexeme.text
             span.min-w-0.flex-1.truncate.text-xs.text-muted-foreground = entry.lexeme.meaning
             - if result.covered_ids.include?(entry.lexeme.id)
-              span.shrink-0.text-2xs.text-muted-foreground = t("imports.preview.covered")
+              span.shrink-0.text-xs.text-muted-foreground = t("imports.preview.covered")
 
     section.max-w-3xl.space-y-4
       .space-y-1

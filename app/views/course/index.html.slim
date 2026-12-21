@@ -53,7 +53,7 @@
               data-tabs-target="tab" data-tab-name=stage.slug data-action="tabs#select keydown->tabs#move" ]
               span.whitespace-nowrap.text-sm.font-bold.tabular-nums = stage.band.to_s.delete_prefix("TOCFL ")
               span.sr-only.truncate.whitespace-nowrap.text-sm.font-medium class="lg:not-sr-only lg:mt-0.5" = stage.title(I18n.locale)
-              span.mt-0.5.whitespace-nowrap.text-2xs.tabular-nums.opacity-75 = t("course.stage_lessons", count: lessons.size)
+              span.mt-0.5.whitespace-nowrap.text-xs.tabular-nums.opacity-75 = t("course.stage_lessons", count: lessons.size)
               - if slice
                 span.mt-1.block.h-1.w-full.overflow-hidden.rounded-full.bg-current/15 title="#{slice.done}/#{slice.lessons}"
                   span.block.h-full.rounded-full.bg-current.opacity-70 style="width: #{slice.percent}%"

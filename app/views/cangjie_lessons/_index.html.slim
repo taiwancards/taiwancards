@@ -12,9 +12,9 @@ section.space-y-3
       = link_to character_path(row["char"]), class: "flex w-14 shrink-0 flex-col items-center gap-0.5 rounded-lg border border-border bg-card px-1 py-1.5 transition-colors hover:border-brand hover:bg-muted",
         data: {turbo_frame: "_top", cangjie_progress_target: "chip", char: row["char"]} do
         span.text-xl.font-semibold.leading-none lang="zh-TW" = row["char"]
-        span.font-mono.uppercase.leading-none.text-muted-foreground class="text-[9px] tracking-wider" = row["code"]
+        span.font-mono.uppercase.leading-none.text-muted-foreground class="text-xs tracking-wider" = row["code"]
         - if row["level"]
-          span.rounded-full.leading-none class="px-1 py-px text-[9px] #{cangjie_level_tint(row["level"])}"
+          span.rounded-full.leading-none class="px-1 py-px text-xs #{cangjie_level_tint(row["level"])}"
             = cangjie_level_label(row["level"])
         - else
           span.leading-none class="h-[11px]"

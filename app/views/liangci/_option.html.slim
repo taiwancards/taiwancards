@@ -5,5 +5,5 @@ button.flex.min-w-0.aspect-square.flex-col.items-center.justify-center.rounded-2
   data-action="measure-game#choose" class="gap-0.5 hover:bg-muted" ]
   span.text-xs.text-muted-foreground = arrows[option[:direction]]
   span.text-2xl.font-bold lang="zh-TW" = option[:entry].text
-  span.text-3xs.text-muted-foreground class="text-[0.625rem] leading-tight" = option[:entry].spelled_pinyin
-  span.line-clamp-2.text-muted-foreground class="text-[0.625rem] leading-tight" = option[:entry].meaning
+  span.text-xs.leading-tight.text-muted-foreground = option[:entry].spelled_pinyin
+  span.line-clamp-2.text-xs.leading-tight.text-muted-foreground = option[:entry].meaning

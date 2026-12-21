@@ -11,7 +11,7 @@
           style=("grid-column: #{index + 1} / span 2" if position.zero?)
           class="col-span-2 h-11 sm:h-14 hover:bg-muted data-[hit=true]:bg-brand data-[hit=true]:text-white" ]
           span.font-semibold.text-base lang="zh-TW" class="sm:text-lg" = cell[:symbol] || cell[:tone]
-          span.text-muted-foreground class="text-[10px]" = cell[:key] == " " ? "␣" : cell[:key]
+          span.text-xs.text-muted-foreground = cell[:key] == " " ? "␣" : cell[:key]
   .flex.justify-center.pt-1 class="gap-0.5 sm:gap-1"
     button.flex.min-w-20.items-center.justify-center.rounded-lg.border.border-border.bg-card.text-lg.transition-colors[
       type="button" data-key="Backspace" aria-label=t("search.backspace")

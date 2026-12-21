@@ -11,7 +11,7 @@
           span.hidden.truncate.text-xs.text-muted-foreground class="sm:inline" = slice.stage.title(I18n.locale)
       .flex.shrink-0.items-baseline.gap-2
         span.text-sm.font-semibold.tabular-nums = "#{slice.percent}%"
-        = link_to t("course.details"), course_progress_path, class: "text-xs text-muted-foreground hover:text-foreground"
+        = link_to t("course.details"), course_progress_path, class: "hit-area text-xs text-muted-foreground hover:text-foreground"
     .mt-1.h-1.5.w-full.overflow-hidden.rounded-full.bg-muted[
       role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow=slice.percent
       aria-label=t("course.level_progress", level: slice.stage.band) ]

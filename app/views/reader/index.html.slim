@@ -7,7 +7,7 @@
     .flex.flex-wrap.gap-2
       = link_to t("reader.new_text"), new_reader_text_path, class: "rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground hover:opacity-90"
 
-  nav.flex.flex-wrap.gap-1.text-sm
+  nav.flex.flex-wrap.gap-1.text-sm aria-label=t("reader.kind_label")
     = link_to t("reader.tabs.all"), reader_path,
       class: class_names("inline-flex min-h-11 items-center rounded-full px-3 font-medium md:min-h-8", @kind.nil? ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:bg-muted")
     - ReadingText::LIBRARY_KINDS.each do |kind|

@@ -22,6 +22,8 @@ html lang=I18n.locale class=html_preference_classes
 
   body.min-h-dvh.bg-background.text-foreground.antialiased data-controller="offline-boot page-view" data-page-view-url-value=page_view_path(locale: nil)
     - if !turbo_native_app? && !content_for?(:full_bleed)
+      a.sr-only.focus:not-sr-only.focus:fixed.focus:left-4.focus:top-2.focus:z-50.focus:inline-flex.focus:min-h-11.focus:items-center.focus:rounded-lg.focus:bg-primary.focus:px-4.focus:text-sm.focus:font-semibold.focus:text-primary-foreground href="#main"
+        = t("nav.skip_to_content")
       = render "shared/header"
       = render "shared/impersonation_banner"
       - if setup_strip?
@@ -32,7 +34,7 @@ html lang=I18n.locale class=html_preference_classes
         = render "shared/lesson_return"
       = yield
     - else
-      main.mx-auto.w-full.px-4 class="#{page_width_class} pb-24 md:pb-16"
+      main#main.mx-auto.w-full.px-4.focus:outline-none class="#{page_width_class} pb-24 md:pb-16" tabindex="-1"
         = render "shared/flash"
         = render "shared/lesson_return"
         = yield

@@ -6,7 +6,7 @@ p.max-w-3xl.text-sm.leading-relaxed = t("kanji_bridge.meanings.lede")
   p.text-sm.text-muted-foreground
     = t("kanji_bridge.meanings.counts", **Huayu::KanjiBridge::WORD_KINDS.to_h { |kind| [kind.to_sym, number_with_delimiter(bridge.words_of(kind).size)] })
 
-  = render("shared/tabs", tabs: kanji_level_tabs("meanings"))
+  = render("shared/tabs", tabs: kanji_level_tabs("meanings"), label: t("kanji_bridge.levels.label"))
 
   - if @shifted.empty?
     p.text-sm.text-muted-foreground = t("kanji_bridge.meanings.empty")

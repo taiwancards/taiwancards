@@ -2,7 +2,7 @@
 - if sidecar&.classifiers&.any?
   section.space-y-2.rounded-2xl.border.p-3 class="border-primary/30 bg-primary/5"
     .flex.flex-wrap.items-center.gap-x-3.gap-y-2
-      h2.text-2xs.font-semibold.uppercase.tracking-wide.text-primary = t("liangci.for_noun")
+      h2.text-xs.font-semibold.uppercase.tracking-wide.text-primary = t("liangci.for_noun")
       .flex.flex-wrap.gap-1
         - sidecar.classifiers.each do |row|
           = render("shared/word_chip", entry: row[:entry], accent: row[:main], note: (row[:main] ? t("liangci.main_short") : nil))

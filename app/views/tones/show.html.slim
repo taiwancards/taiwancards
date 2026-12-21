@@ -44,12 +44,12 @@
     .rounded-xl.border.border-dashed.p-3.space-y-2 class="border-rose-500/40 bg-rose-500/[0.05]" data-tone-beijing=true
       .flex.flex-wrap.items-baseline.gap-2
         h3.text-xs.font-semibold class="text-rose-700/80" = t("tones.chart.beijing")
-        span class="text-[11px] text-rose-700/65" = t("tones.chart.beijing_note")
+        span class="text-xs text-rose-700/65" = t("tones.chart.beijing_note")
       .flex.flex-wrap.gap-2
         - ToneChartHelper::CONTOURS.fetch("beijing").each do |key, contour|
           .rounded-lg.border.text-center class="p-1.5 border-rose-500/30 text-rose-600/75"
             = tone_chart("beijing", key, size: :small)
-            code.inline-block.rounded.px-1.font-mono class="text-[10px] bg-rose-500/10" = contour[:label]
+            code.inline-block.rounded.px-1.font-mono class="text-xs bg-rose-500/10" = contour[:label]
 
     p.text-xs.text-muted-foreground = t("tones.chart.scale")
 

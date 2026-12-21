@@ -3,4 +3,4 @@
 
 = render(layout: "shared/word_tile", locals: {lexeme:, tier: lexeme.data.dig("game", "tier"), meaning_class: "text-[12px]", page: true}) do
   - if note.present?
-    p.leading-snug.text-muted-foreground class="text-[11px]" = note
+    p.leading-snug.text-muted-foreground class="text-xs" = note

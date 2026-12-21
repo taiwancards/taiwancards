@@ -4,14 +4,14 @@ module StandardContrastHelper
   STANDARD_CONTRAST_CLASS = "space-y-1"
   STANDARD_LINE_CLASS = {
     "taipei" => "leading-relaxed text-emerald-700",
-    "beijing" => "text-[11px] leading-snug text-rose-700/70"
+    "beijing" => "text-xs leading-snug text-rose-700/70"
   }.freeze
   STANDARD_BADGE_CLASS = {
-    "taipei" => "mr-1.5 inline-block rounded px-1.5 py-px align-baseline text-[10px] font-semibold uppercase tracking-wide bg-emerald-500/15 text-emerald-700",
-    "beijing" => "mr-1.5 inline-block rounded px-1 py-px align-baseline text-[9px] font-medium uppercase tracking-wide bg-rose-500/10 text-rose-700/70"
+    "taipei" => "mr-1.5 inline-block rounded px-1.5 py-px align-baseline text-sm font-semibold uppercase tracking-wide bg-emerald-500/15 text-emerald-700",
+    "beijing" => "mr-1.5 inline-block rounded px-1 py-px align-baseline text-xs font-medium uppercase tracking-wide bg-rose-500/10 text-rose-700/70"
   }.freeze
-  STANDARD_LEGEND_CLASS = "flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-muted-foreground"
-  STANDARD_LEGEND_ITEM_CLASS = {"taipei" => nil, "beijing" => "text-[11px] text-rose-700/70"}.freeze
+  STANDARD_LEGEND_CLASS = "flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-muted-foreground"
+  STANDARD_LEGEND_ITEM_CLASS = {"taipei" => nil, "beijing" => "text-xs text-rose-700/70"}.freeze
   TAIWAN_TONE_POINTS = %w[range merge erhua].freeze
 
   def standard_contrast(section, key, css: "mt-2")

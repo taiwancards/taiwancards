@@ -1,7 +1,7 @@
 - content_for(:title, @text.title)
 
 .py-6.space-y-5
-  = link_to stories_path, class: "inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground" do
+  = link_to stories_path, class: "inline-flex min-h-11 items-center gap-1 text-sm text-muted-foreground hover:text-foreground md:min-h-0" do
     span ←
     span = t("stories.title")
 
@@ -25,10 +25,10 @@
   - if @text.attribution.present?
     p.text-xs.text-muted-foreground lang="zh-TW" = @text.attribution
 
-  nav.flex.justify-between.gap-3.text-sm
+  nav.flex.justify-between.gap-3.text-sm aria-label=t("nav.neighbors")
     - if @neighbors[:previous]
-      = link_to "← #{t("stories.previous")}", story_path(@neighbors[:previous]), class: "text-muted-foreground hover:text-foreground"
+      = link_to "← #{t("stories.previous")}", story_path(@neighbors[:previous]), class: "inline-flex min-h-11 items-center text-muted-foreground hover:text-foreground md:min-h-0"
     - else
       span
     - if @neighbors[:next]
-      = link_to "#{t("stories.next")} →", story_path(@neighbors[:next]), class: "text-muted-foreground hover:text-foreground"
+      = link_to "#{t("stories.next")} →", story_path(@neighbors[:next]), class: "inline-flex min-h-11 items-center text-muted-foreground hover:text-foreground md:min-h-0"

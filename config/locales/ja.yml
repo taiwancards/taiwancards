@@ -251,6 +251,8 @@ ja:
         gender_neutral: 性別を感じさせない名前です。台湾ではこうした名前は男女どちらにも使われます。
         echo: 本名と響きが似ているので、自己紹介したときにつながりがすぐ伝わります。
         official: 書類にもきれいに印字できます。どちらの字も標準の字体セットに含まれています。
+    cohort_filter: "世代"
+    position_filter: "名前の中の位置と声調"
     cohorts:
       elder: 1960年より前の生まれ
       middle: 1960〜1979年生まれ
@@ -351,6 +353,12 @@ ja:
       progress: 学習状況
       settings-edit: 設定
     more: もっと見る
+    skip_to_content: "本文へスキップ"
+    sections: "メインメニュー"
+    quick: "タブバー"
+    pages: "ページ"
+    neighbors: "前後のページ"
+    up: "一覧に戻る"
     radicals: 部首
     today: 今日
     typing: 注音タイピング練習
@@ -1305,6 +1313,7 @@ ja:
       one: "%{count}語のデッキを作成しました。"
       other: "%{count}語のデッキを作成しました。"
   desks:
+    source_label: 単語の取り込み元
     panel_empty: テキスト中の単語をタップすると、ここに表示されます。
     panel_include: デッキに入れる
     panel_exclude: デッキから外す
@@ -1936,6 +1945,7 @@ ja:
     order_title: 書く順番
     limits_title: ここでは扱わないこと
   history:
+    range_label: 期間
     title: 学習履歴
     subtitle: 最近学んだことと、漢字や単語がどれだけ身についているか。
     ago: 前
@@ -3029,6 +3039,7 @@ ja:
     next_batch: 次のまとまりへ
     empty: すべて仕分けました。辞書が増えたら、また来てください。
   study:
+    mode_label: 学習モード
     tone_quiz:
       ask: 声調はどれ？
       correct: 正解
@@ -3590,6 +3601,7 @@ ja:
         title: プロフィールとバックアップ
         body: 名前を変えたり、学習状況をすべてファイルに書き出したりできます。データベースを作り直したあとにそのファイルを読み込めば、中断したところからそのまま再開できます。
   phrases:
+    scenes_label: 場面
     dialogue:
       kicker: 場面を演じる
       open: 場面を演じる

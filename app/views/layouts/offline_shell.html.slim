@@ -34,10 +34,11 @@ html lang=I18n.locale class=html_preference_classes
             placeholder=t("offline.browse.placeholder") aria-label=t("offline.browse.placeholder")
             data-action="input->offline-jump#jump" ]
 
-        = link_to offline_path, class: "inline-flex size-9 shrink-0 items-center justify-center rounded-full border border-border text-muted-foreground hover:bg-muted hover:text-foreground", title: t("offline.title"), aria: {label: t("offline.title")} do
-          = icon(:settings, css: "size-5")
+        = link_to offline_path, class: "group inline-flex size-11 shrink-0 items-center justify-center rounded-full", title: t("offline.title"), aria: {label: t("offline.title")} do
+          span.inline-flex.size-9.items-center.justify-center.rounded-full.border.border-border.text-muted-foreground.group-hover:bg-muted.group-hover:text-foreground
+            = icon(:settings, css: "size-5")
 
-    nav.hidden.border-b.border-border.md:block
+    nav.hidden.border-b.border-border.md:block aria-label=t("nav.sections")
       .mx-auto.flex.flex-wrap.items-stretch.justify-center.px-2 class=page_width_class
         - offline_nav.each do |key, label, path|
           = link_to path, class: "inline-flex min-h-11 items-center gap-1.5 px-3 text-sm font-medium text-muted-foreground hover:text-foreground" do
@@ -47,9 +48,9 @@ html lang=I18n.locale class=html_preference_classes
     main.mx-auto.w-full.px-4 class="#{page_width_class} pb-24 md:pb-10"
       = yield
 
-    nav.fixed.inset-x-0.bottom-0.z-40.border-t.border-border.md:hidden class="bg-background/95 backdrop-blur pb-[env(safe-area-inset-bottom)]"
+    nav.fixed.inset-x-0.bottom-0.z-40.border-t.border-border.md:hidden class="bg-background/95 backdrop-blur pb-[env(safe-area-inset-bottom)]" aria-label=t("nav.quick")
       .mx-auto.flex.max-w-3xl.items-stretch
         - offline_nav.first(4).each do |key, label, path|
-          = link_to path, class: "flex min-h-14 min-w-0 flex-1 flex-col items-center justify-center gap-0.5 px-1 text-[11px] font-medium leading-tight text-muted-foreground" do
+          = link_to path, class: "flex min-h-14 min-w-0 flex-1 flex-col items-center justify-center gap-0.5 px-1 text-xs font-medium leading-tight text-muted-foreground" do
             = icon(key, css: "size-6 shrink-0", stroke: 1.6)
             span.w-full.truncate.text-center = label

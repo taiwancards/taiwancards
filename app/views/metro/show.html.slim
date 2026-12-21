@@ -71,12 +71,12 @@
               .flex.flex-col.items-center
                 .flex.items-center
                   span.block.h-1 style=("width: #{index.zero? ? 12 : 34}px; background-color: #{index.zero? ? "transparent" : color}")
-                  button.relative.z-10.block.rounded-full.border-2.transition-transform[
+                  button.group.relative.z-10.-m-3.5.flex.size-11.shrink-0.items-center.justify-center.rounded-full[
                     type="button" data-station=station.text data-active="false"
-                    data-action="metro-map#open"
-                    class="size-4 hover:scale-125 data-[active=true]:scale-150 data-[active=true]:ring-2"
-                    style="border-color: #{color}; background-color: #{interchange ? "var(--color-background)" : color}"
-                    title=station.text ]
+                    data-action="metro-map#open" title=station.text aria-label=station.text lang="zh-TW" ]
+                    span.block.size-4.rounded-full.border-2.transition-transform[
+                      class="group-hover:scale-125 group-data-[active=true]:scale-150 group-data-[active=true]:ring-2"
+                      style="border-color: #{color}; background-color: #{interchange ? "var(--color-background)" : color}" ]
                   - if index == stations.size - 1
                     span.block.h-1 style="width: 12px"
                 .mt-2.w-16.text-center.text-xs.leading-tight lang="zh-TW" class=(interchange ? "font-semibold" : "text-muted-foreground")

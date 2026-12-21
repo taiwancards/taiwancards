@@ -3,7 +3,7 @@
 = render("course/progress_bar", slice: @slice, compact: true)
 
 .py-6.space-y-6 data=persona_attributes
-  = link_to course_path(anchor: @stage.slug), class: "inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground" do
+  = link_to course_path(anchor: @stage.slug), class: "inline-flex min-h-11 items-center gap-1 text-sm text-muted-foreground hover:text-foreground md:min-h-0" do
     span ←
     span = t("course.title")
 

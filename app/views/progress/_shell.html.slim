@@ -5,6 +5,6 @@
     = render("shared/page_help", key: "progress", title: t("progress.title"))
     = link_to t("settings.title"), edit_settings_path, class: "text-sm text-primary hover:underline"
 
-  = render "shared/tabs", tabs: progress_tabs
+  = render "shared/tabs", tabs: progress_tabs, label: t("progress.title")
 
   = yield

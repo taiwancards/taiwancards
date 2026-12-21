@@ -250,6 +250,8 @@ de:
         gender_neutral: Geschlechtsneutral – solche Namen tragen in Taiwan Männer wie Frauen.
         echo: Der Klang erinnert an deinen echten Namen – sobald du dich vorstellst, hört man die Verbindung.
         official: "Auf Formularen und Dokumenten macht er keine Probleme: Beide Zeichen gehören zum Standardzeichensatz."
+    cohort_filter: "Generation"
+    position_filter: "Position und Ton"
     cohorts:
       elder: Geboren vor 1960
       middle: Geboren 1960–1979
@@ -350,6 +352,12 @@ de:
       progress: Fortschritt
       settings-edit: Einstellungen
     more: Mehr
+    skip_to_content: "Zum Inhalt springen"
+    sections: "Hauptmenü"
+    quick: "Tableiste"
+    pages: "Seiten"
+    neighbors: "Zurück und weiter"
+    up: "Zurück zum Bereich"
     radicals: Radikale
     today: Heute
     typing: Zhuyin-Tipptrainer
@@ -1306,6 +1314,7 @@ de:
       one: Stapel mit %{count} Wort erstellt.
       other: Stapel mit %{count} Wörtern erstellt.
   desks:
+    source_label: Quelle der Wörter
     panel_empty: Tippe auf ein Wort im Text, um es hier zu sehen.
     panel_include: In den Stapel
     panel_exclude: Aus dem Stapel nehmen
@@ -1939,6 +1948,7 @@ de:
     order_title: Schreibreihenfolge
     limits_title: Was das nicht leistet
   history:
+    range_label: Zeitraum
     title: Verlauf
     subtitle: Was du zuletzt gelernt hast und wie sicher jedes Zeichen und jedes Wort sitzt.
     ago: her
@@ -3032,6 +3042,7 @@ de:
     next_batch: Nächste Runde
     empty: Alles gesichtet. Schau wieder vorbei, wenn das Wörterbuch wächst.
   study:
+    mode_label: Lernmodus
     tone_quiz:
       ask: Welche Töne hat es?
       correct: Richtig
@@ -3593,6 +3604,7 @@ de:
         title: Profil und Sicherung
         body: Ändere deinen Namen und exportiere deinen gesamten Fortschritt in eine Datei. Nach einem Neuaufbau der Datenbank importierst du sie wieder und machst genau dort weiter, wo du aufgehört hast.
   phrases:
+    scenes_label: Situationen
     dialogue:
       kicker: Szene durchspielen
       open: Szene durchspielen

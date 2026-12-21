@@ -11,22 +11,22 @@ footer.border-t.border-border.text-muted-foreground class="mt-10"
       = link_to "丹丹", "https://github.com/denpatin", rel: "noopener", target: "_blank", lang: "zh-TW", class: "font-medium text-foreground hover:underline"
       = " · #{launch_year_range}"
     span ·
-    = link_to t("footer.licenses"), licenses_path, class: "text-foreground hover:underline"
+    = link_to t("footer.licenses"), licenses_path, class: "inline-flex min-h-6 items-center text-foreground hover:underline"
     span ·
-    = link_to t("footer.privacy"), privacy_path, class: "text-foreground hover:underline"
+    = link_to t("footer.privacy"), privacy_path, class: "inline-flex min-h-6 items-center text-foreground hover:underline"
     span ·
-    = link_to t("footer.terms"), terms_path, class: "text-foreground hover:underline"
+    = link_to t("footer.terms"), terms_path, class: "inline-flex min-h-6 items-center text-foreground hover:underline"
     - if imprint_link?
       span ·
-      = link_to t("footer.imprint"), terms_path(anchor: "contact"), class: "text-foreground hover:underline"
+      = link_to t("footer.imprint"), terms_path(anchor: "contact"), class: "inline-flex min-h-6 items-center text-foreground hover:underline"
     span ·
-    = link_to t("offline.title"), offline_path, class: "text-foreground hover:underline"
+    = link_to t("offline.title"), offline_path, class: "inline-flex min-h-6 items-center text-foreground hover:underline"
     span ·
-    = link_to changelog_path, class: "inline-flex items-center gap-1 text-foreground hover:underline" do
+    = link_to changelog_path, class: "inline-flex min-h-6 items-center gap-1 text-foreground hover:underline" do
       = t("changelog.link")
       - if changelog_dot?
         span.size-2.rounded-full.bg-primary aria-hidden="true"
         span.sr-only = t("changelog.unseen")
     - if Donate.offered?
       span ·
-      = link_to t("footer.support"), support_path, class: "text-foreground hover:underline"
+      = link_to t("footer.support"), support_path, class: "inline-flex min-h-6 items-center text-foreground hover:underline"

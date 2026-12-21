@@ -9,7 +9,7 @@
       - @summary.rows.each do |row|
         .rounded-xl.border.border-border.bg-card.p-3
           dd.text-xl.font-bold.tabular-nums = number_with_delimiter(row[:count])
-          dt.text-2xs.leading-tight.text-muted-foreground class="mt-0.5" = t("auth.data_rows.#{row[:key]}")
+          dt.text-xs.leading-tight.text-muted-foreground class="mt-0.5" = t("auth.data_rows.#{row[:key]}")
 
     .grid.gap-3 class="sm:grid-cols-2"
       .space-y-1.rounded-xl.border.border-border.bg-card.p-4
@@ -17,7 +17,7 @@
         - voice = @summary.voice_summary
         - if voice && voice[:calibrated]
           p.text-sm = t("auth.data_voice_range", low: voice[:f0_low], median: voice[:f0_median], high: voice[:f0_high])
-          p.text-2xs.text-muted-foreground = t("auth.data_voice_frames", count: number_with_delimiter(voice[:n_frames]))
+          p.text-xs.text-muted-foreground = t("auth.data_voice_frames", count: number_with_delimiter(voice[:n_frames]))
           = link_to t("auth.data_voice_redo"), pronunciation_warmup_path, class: "inline-block text-xs font-medium text-primary hover:underline"
         - else
           p.text-sm.text-muted-foreground = t("auth.data_voice_none")
@@ -39,4 +39,4 @@
           class: "rounded-lg border border-primary/50 bg-primary/5 px-4 py-2 text-sm font-medium text-primary hover:bg-primary/10"
         = link_to t("auth.tabs.backup"), profile_backup_path,
           class: "text-sm font-medium text-primary hover:underline"
-      p.text-2xs.leading-relaxed.text-muted-foreground = t("auth.data_excluded")
+      p.text-xs.leading-relaxed.text-muted-foreground = t("auth.data_excluded")

@@ -18,7 +18,7 @@ section.space-y-3.rounded-2xl.border.p-4 class="border-primary/30 bg-primary/5"
         '
         = t("search.pair_together", count: pair.together)
     - if pair.capped
-      p.text-2xs.text-muted-foreground = t("search.pair_capped")
+      p.text-xs.text-muted-foreground = t("search.pair_capped")
     - if pair.examples.any?
       ul class="space-y-1"
         - pair.examples.each do |row|

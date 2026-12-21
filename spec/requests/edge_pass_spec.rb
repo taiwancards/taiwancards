@@ -21,7 +21,13 @@ RSpec.describe "Edge pass cookie", :no_auth do
     count
   end
 
-  def hit = post("/hit", params: {path: "/grammar"}.to_json, headers: {"CONTENT_TYPE" => "text/plain"})
+  def hit
+    post(
+      "/hit",
+      params: {path: "/grammar"}.to_json,
+      headers: {"CONTENT_TYPE" => "text/plain", "Sec-Fetch-Site" => "same-origin"}
+    )
+  end
 
   it "hands the secret to a learner who signs in" do
     sign_in

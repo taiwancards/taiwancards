@@ -6,7 +6,7 @@
 - voiced = examples.any? { |row| row["sentence"].present? && Huayu::ListeningClips.for_text(row["sentence"]) }
 
 .py-6.space-y-6
-  nav.flex.items-center.justify-between.gap-3.text-sm
+  nav.flex.items-center.justify-between.gap-3.text-sm aria-label=t("nav.up")
     = link_to zhuci_path, class: "inline-flex min-h-11 items-center gap-1 text-muted-foreground hover:text-foreground md:min-h-8" do
       span ←
       span = t("zhuci.back")
@@ -27,11 +27,11 @@
         span.rounded-full.border.border-border.text-muted-foreground class="px-2.5 py-1"
           = t("zhuci.corpus_count", count: @entry.data["corpus"].to_i)
       - if @character
-        = link_to t("zhuci.as_character"), character_path(@entry.text), class: "rounded-full border border-border px-2.5 py-1 text-muted-foreground hover:bg-muted"
+        = link_to t("zhuci.as_character"), character_path(@entry.text), class: "hit-area rounded-full border border-border px-2.5 py-1 text-muted-foreground hover:bg-muted"
       - if @word
-        = link_to t("zhuci.as_word"), dict_entry_path(@entry.text), class: "rounded-full border border-border px-2.5 py-1 text-muted-foreground hover:bg-muted"
+        = link_to t("zhuci.as_word"), dict_entry_path(@entry.text), class: "hit-area rounded-full border border-border px-2.5 py-1 text-muted-foreground hover:bg-muted"
       - if @lesson
-        = link_to t("zhuci.as_grammar"), grammar_lesson_path(@lesson.slug), class: "rounded-full border border-border px-2.5 py-1 text-muted-foreground hover:bg-muted"
+        = link_to t("zhuci.as_grammar"), grammar_lesson_path(@lesson.slug), class: "hit-area rounded-full border border-border px-2.5 py-1 text-muted-foreground hover:bg-muted"
     = render("shared/course_taught", lesson: @taught_in)
     p.text-base.leading-relaxed = @entry.meaning
 
@@ -104,7 +104,7 @@
     .rounded-xl.border.border-amber-400.px-4.py-3.text-sm.leading-relaxed class="bg-amber-500/10" = warning
 
   - previous, following = @neighbors
-  nav.flex.items-center.justify-between.gap-3.border-t.border-border.pt-4.text-sm
+  nav.flex.items-center.justify-between.gap-3.border-t.border-border.pt-4.text-sm aria-label=t("nav.neighbors")
     div
       - if previous
         = link_to zhuci_entry_path(previous.text), class: "inline-flex min-h-11 items-center text-muted-foreground hover:text-foreground md:min-h-8" do

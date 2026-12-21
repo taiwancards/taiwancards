@@ -8,6 +8,7 @@ ja:
       readings: 読み
       meanings: 意味
     levels:
+      label: レベル
       all: すべて
       level: "レベル%{level}"
     legend_html: "ペアは左が台湾の字、右が日本の字です（%{example}）。"

@@ -7,7 +7,7 @@
 - small = bridge.small_print(level: @level)
 - unused = bridge.unused(level: @level)
 
-= render("shared/tabs", tabs: kanji_level_tabs("shapes"))
+= render("shared/tabs", tabs: kanji_level_tabs("shapes"), label: t("kanji_bridge.levels.label"))
 
 p.max-w-3xl.text-sm.leading-relaxed
   = t(@level ? "kanji_bridge.shapes.summary_level" : "kanji_bridge.shapes.summary", level: @level, total: leveled.size, same: relations.fetch("same", 0), differs: relations.fetch("differs", 0), unused: relations.fetch("unused", 0))

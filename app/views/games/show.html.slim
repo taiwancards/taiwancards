@@ -10,9 +10,9 @@
       - @boards.each do |name|
         - active = name == @active
         = link_to games_path(game: name),
-          class: "rounded-md px-3 py-1 text-sm font-medium transition-colors #{active ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:bg-background"}" do
+          class: "hit-area rounded-md px-3 py-1 text-sm font-medium transition-colors #{active ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:bg-background"}" do
           = t("games.boards.#{name}")
-          span.ml-1 class="text-[11px] opacity-70" = @counts[name]
+          span.ml-1 class="text-xs opacity-70" = @counts[name]
 
     .rounded-xl.border.border-border.bg-card.p-4.space-y-2.text-sm.leading-relaxed
       h2.text-base.font-semibold = t("games.leads.#{@active}.title")
@@ -38,7 +38,7 @@
 
     - if current_user
       .relative.flex.justify-end data-controller="menu"
-        button.inline-flex.items-center.gap-1.rounded-lg.border.border-border.px-3.py-1.text-xs.font-medium.transition-colors[
+        button.hit-area.inline-flex.items-center.gap-1.rounded-lg.border.border-border.px-3.py-1.text-xs.font-medium.transition-colors[
           type="button" data-action="menu#toggle" class="hover:bg-muted"
           title=t("everyday.make_deck", count: @lexemes.size) aria-label=t("everyday.make_deck_button") ]
           span.text-sm.leading-none aria-hidden="true" +

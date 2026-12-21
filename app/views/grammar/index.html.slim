@@ -10,7 +10,7 @@
       span.ml-1.text-base.font-semibold lang="zh-TW" = @form
       = link_to t("grammar.all_levels"), grammar_path, class: "ml-3 underline underline-offset-2 hover:text-foreground"
   - else
-    = render("shared/tabs", tabs: grammar_level_tabs(@levels.keys, @level))
+    = render("shared/tabs", tabs: grammar_level_tabs(@levels.keys, @level), label: t("grammar.title"))
 
   - @shown.sort.each do |level, lessons|
     section.space-y-3

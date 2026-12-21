@@ -1,4 +1,5 @@
 import { Controller } from "@hotwired/stimulus";
+import { scrollBehavior } from "lib/motion";
 
 const ADVANCE_MS = 650;
 const RIGHT = ["border-emerald-500", "bg-emerald-50", "text-emerald-700"];
@@ -26,7 +27,7 @@ export default class extends Controller {
 
     const last = Math.max(this.stepTargets.length - 1, 1);
     this.barTarget.style.width = `${Math.round((this.index / last) * 100)}%`;
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    window.scrollTo({ top: 0, behavior: scrollBehavior() });
     this.listen();
   }
 

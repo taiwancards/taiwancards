@@ -3,8 +3,8 @@
 - seen = Set.new
 
 .py-6.space-y-6
-  nav.flex.items-center.justify-between.gap-3.text-sm
-    = link_to "← #{t("grammar.title")}", grammar_path, class: "text-muted-foreground hover:text-foreground"
+  nav.flex.items-center.justify-between.gap-3.text-sm aria-label=t("nav.up")
+    = link_to "← #{t("grammar.title")}", grammar_path, class: "inline-flex min-h-11 items-center text-muted-foreground hover:text-foreground md:min-h-0"
     = render("shared/audio_speed")
 
   header.space-y-3
@@ -74,10 +74,10 @@
       span = t("grammar.practice_more")
       span.text-muted-foreground →
 
-  nav.flex.justify-between.gap-3.text-sm
+  nav.flex.justify-between.gap-3.text-sm aria-label=t("nav.neighbors")
     - if @previous
-      = link_to "← #{@previous.title(I18n.locale)}", grammar_lesson_path(@previous.slug), class: "text-muted-foreground hover:text-foreground"
+      = link_to "← #{@previous.title(I18n.locale)}", grammar_lesson_path(@previous.slug), class: "inline-flex min-h-11 items-center text-muted-foreground hover:text-foreground md:min-h-0"
     - else
       span
     - if @next
-      = link_to "#{@next.title(I18n.locale)} →", grammar_lesson_path(@next.slug), class: "text-muted-foreground hover:text-foreground"
+      = link_to "#{@next.title(I18n.locale)} →", grammar_lesson_path(@next.slug), class: "inline-flex min-h-11 items-center text-muted-foreground hover:text-foreground md:min-h-0"

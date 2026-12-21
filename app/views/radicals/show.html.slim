@@ -1,7 +1,7 @@
 - content_for(:title, @radical.text)
 
 .py-6.space-y-6
-  = link_to radicals_path, class: "inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground" do
+  = link_to radicals_path, class: "inline-flex min-h-11 items-center gap-1 text-sm text-muted-foreground hover:text-foreground md:min-h-0" do
     span ←
     span = t("radicals.back")
 
@@ -30,4 +30,4 @@
           span.text-2xl.leading-none lang="zh-TW" = character.text
           - reading = character.spoken_set.first
           - if reading
-            span.text-muted-foreground class="text-[9px] leading-none mt-0.5" = reading["zhuyin"].presence || reading["pinyin"]
+            span.text-muted-foreground class="text-xs leading-none mt-0.5" = reading["zhuyin"].presence || reading["pinyin"]

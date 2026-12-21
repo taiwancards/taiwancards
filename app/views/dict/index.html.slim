@@ -52,14 +52,14 @@
         = link_to t("words.grade", n: grade), base.call(school: grade),
           class: class_names(chip, @school == grade.to_s ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:bg-muted")
 
-    nav.flex.flex-wrap.gap-1.text-sm
+    nav.flex.flex-wrap.gap-1.text-sm aria-label=t("words.filters")
       - [["", "all"], ["new", "new"], ["learning", "learning"], ["known", "known"]].each do |value, key|
         - active = (@progress.to_s == value) || (value == "" && @progress.nil?)
         = link_to t("words.progress.#{key}"), base.call(progress: value.presence),
           class: class_names(chip,
             active ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:bg-muted")
 
-    nav.flex.flex-wrap.items-center.gap-1.text-sm
+    nav.flex.flex-wrap.items-center.gap-1.text-sm aria-label=t("words.sort_label")
       span.mr-1.text-xs.font-medium.uppercase.tracking-wide.text-muted-foreground = t("words.sort_label")
       - [["level", "level"], ["freq", "freq"]].each do |value, key|
         = link_to t("words.sort.#{key}"), base.call(sort: value),
@@ -91,7 +91,7 @@
     - if @pages > 1
       .flex.items-center.justify-center.gap-3.pt-2
         - if @page > 1
-          = link_to "←", base.call(page: @page - 1), class: "rounded-md border border-border px-3 py-1.5 text-sm hover:bg-muted"
+          = link_to "←", base.call(page: @page - 1), class: "hit-area rounded-md border border-border px-3 py-1.5 text-sm hover:bg-muted"
         span.text-sm.text-muted-foreground = t("words.page", page: @page, pages: @pages)
         - if @page < @pages
-          = link_to "→", base.call(page: @page + 1), class: "rounded-md border border-border px-3 py-1.5 text-sm hover:bg-muted"
+          = link_to "→", base.call(page: @page + 1), class: "hit-area rounded-md border border-border px-3 py-1.5 text-sm hover:bg-muted"

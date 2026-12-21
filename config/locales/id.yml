@@ -249,6 +249,8 @@ id:
         gender_neutral: Netral gender — di Taiwan nama seperti ini dipakai laki-laki maupun perempuan.
         echo: Bunyinya menggemakan nama aslimu, jadi kaitannya langsung terdengar saat kamu memperkenalkan diri.
         official: "Aman untuk dokumen resmi: kedua hanzi termasuk dalam set standar."
+    cohort_filter: "Generasi"
+    position_filter: "Posisi dan nada"
     cohorts:
       elder: Lahir sebelum 1960
       middle: Lahir 1960–1979
@@ -349,6 +351,12 @@ id:
       progress: Progres
       settings-edit: Pengaturan
     more: Lainnya
+    skip_to_content: "Langsung ke konten"
+    sections: "Menu utama"
+    quick: "Bilah tab"
+    pages: "Halaman"
+    neighbors: "Sebelumnya dan berikutnya"
+    up: "Kembali ke bagian"
     radicals: Radikal
     today: Hari ini
     typing: Latihan mengetik zhuyin
@@ -1303,6 +1311,7 @@ id:
       one: Dek dibuat dengan %{count} kata.
       other: Dek dibuat dengan %{count} kata.
   desks:
+    source_label: Sumber kosakata
     panel_empty: Ketuk kata di teks untuk melihatnya di sini.
     panel_include: Masukkan ke dek
     panel_exclude: Keluarkan dari dek
@@ -1936,6 +1945,7 @@ id:
     order_title: Urutan menulis
     limits_title: Yang tidak kamu dapat dari sini
   history:
+    range_label: Periode
     title: Riwayat
     subtitle: Apa yang kamu pelajari akhir-akhir ini dan seberapa kuat setiap hanzi dan kata.
     ago: lalu
@@ -3029,6 +3039,7 @@ id:
     next_batch: Kelompok berikutnya
     empty: Semua sudah disortir. Kembali lagi saat kamusnya bertambah.
   study:
+    mode_label: Mode belajar
     tone_quiz:
       ask: Nadanya apa saja?
       correct: Benar
@@ -3590,6 +3601,7 @@ id:
         title: Profil dan cadangan
         body: Ubah namamu, dan ekspor seluruh progresmu ke sebuah berkas. Setelah database dibangun ulang, impor kembali berkas itu dan lanjutkan tepat dari titik terakhirmu.
   phrases:
+    scenes_label: Situasi
     dialogue:
       kicker: Mainkan adegan
       open: Mainkan adegan

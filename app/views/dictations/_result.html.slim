@@ -24,7 +24,7 @@
             = zhuyin_ruby(cell.char, cell.zhuyin, context: :text)
           - else
             span lang="zh-TW" = cell.char
-        span.min-h-4.text-2xs.leading-none.text-muted-foreground lang="zh-TW" = cell.typed unless cell.exact?
+        span.min-h-4.text-xs.leading-none.text-muted-foreground lang="zh-TW" = cell.typed unless cell.exact?
 
   - if result.answer.present?
     p.text-sm

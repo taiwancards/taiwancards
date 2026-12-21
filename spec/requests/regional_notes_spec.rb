@@ -32,7 +32,7 @@ RSpec.describe "Regional notes" do
     get("/vi/practice/zhuyin", params: {part: "initials"})
 
     expect(response.body).to(
-      match(/<p[^>]+data-regional-note[^>]+text-\[11px\]|<p[^>]+text-\[11px\][^>]+data-regional-note/)
+      match(/<p[^>]+data-regional-note[^>]+text-xs|<p[^>]+text-xs[^>]+data-regional-note/)
     )
   end
 

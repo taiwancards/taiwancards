@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 module RegionalNotesHelper
-  REGIONAL_NOTE_CLASS = "text-[11px] leading-snug text-muted-foreground"
+  REGIONAL_NOTE_CLASS = "text-xs leading-snug text-muted-foreground"
 
   def regional_note(section, key, css: "mt-1")
     text = Huayu::RegionalNotes.for(section, key)

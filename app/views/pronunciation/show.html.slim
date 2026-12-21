@@ -4,7 +4,7 @@
   header.flex.flex-wrap.items-center.justify-between.gap-2
     = render("shared/page_help", key: "pronunciation", title: t("pronunciation.title"))
     - if @collection
-      span.text-2xs.font-medium.text-primary = @collection.name
+      span.text-xs.font-medium.text-primary = @collection.name
 
   p.rounded-lg.border.border-amber-500.px-3.py-2.text-xs.leading-snug.text-amber-700 class="bg-amber-500/10"
     = t("pronunciation.alpha")
@@ -31,7 +31,7 @@
             = link_to @drills.short(sec["id"]), pronunciation_path(section: sec["id"]), lang: "zh-TW", title: Locales.pick(sec["title"]), class: "rounded-full border px-2.5 py-1 text-xs font-medium tabular-nums transition-colors #{on ? "border-primary bg-primary/10 text-primary" : "border-border hover:bg-muted"}"
 
     - if @section && !@tonal
-      p.text-3xs.text-muted-foreground = t("pronunciation.sections.no_tone")
+      p.text-xs.text-muted-foreground = t("pronunciation.sections.no_tone")
 
   - if @lexeme.nil? || @syllables.empty?
     p.rounded-lg.border.border-dashed.border-border.px-4.py-10.text-center.text-sm.text-muted-foreground
@@ -99,7 +99,7 @@
 
         - unless @voice&.calibrated?
           = link_to t("pron.ui.warmup_title"), pronunciation_warmup_path, title: t("pron.ui.warmup_hint"), class: "inline-flex items-center rounded-full border border-primary/40 bg-primary/5 px-2.5 py-1 text-xs font-medium text-primary transition-colors hover:bg-primary/10"
-          p.w-full.text-center.text-2xs.text-muted-foreground = t("pron.ui.warming")
+          p.w-full.text-center.text-xs.text-muted-foreground = t("pron.ui.warming")
 
       .rounded-2xl.border.border-border.bg-card.px-4.py-4.text-center.shadow-sm.transition-colors[
         class="sm:px-6 sm:py-6"
@@ -111,7 +111,7 @@
               circle cx="18" cy="18" r="15.5" fill="none" stroke-width="3" stroke-linecap="round" pathLength="100" stroke-dasharray="0 100" data-pronunciation-target="ring"
             span.absolute.inset-0.flex.flex-col.items-center.justify-center.leading-none
               span.text-xl.font-bold.tabular-nums data-pronunciation-target="overall"
-              span.text-3xs.text-muted-foreground = t("pron.ui.overall")
+              span.text-xs.text-muted-foreground = t("pron.ui.overall")
           .min-w-0.flex-1.space-y-2
             - meters = @tonal ? %w[sounds tone] : %w[sounds]
             - meters.each do |kind|
@@ -135,9 +135,9 @@
               .relative.flex.flex-col.items-center class="gap-0.5"
                 span.text-2xl.leading-none lang="zh-TW" = syllable["char"]
                 - if syllable["zhuyin"].present?
-                  span.text-2xs.font-medium.leading-none lang="zh-TW" = syllable["zhuyin"]
+                  span.text-xs.font-medium.leading-none lang="zh-TW" = syllable["zhuyin"]
                 - if syllable["pinyin"].present?
-                  span.pinyin.text-2xs.leading-none.text-muted-foreground = syllable["pinyin"]
+                  span.pinyin.text-xs.leading-none.text-muted-foreground = syllable["pinyin"]
                 span.min-h-4.text-sm.font-bold.leading-none.tabular-nums data-role="score"
                 .flex.h-3.items-end.gap-px data-role="parts"
                 .flex.flex-col.items-center.empty:hidden class="gap-0.5" data-role="slips"
@@ -153,7 +153,7 @@
               = syllable["surface_zhuyin"]
 
       - if @risky.any?
-        p.text-3xs.leading-snug.text-muted-foreground
+        p.text-xs.leading-snug.text-muted-foreground
           span.font-medium lang="zh-TW" = @risky.map { |s| s["zhuyin"].presence || s["pinyin"] }.join(" ")
           '
           = t("pron.ui.risky")
@@ -167,10 +167,10 @@
           = link_to @advance_url, class: "inline-flex items-center gap-1.5 rounded-full border border-border px-5 py-2.5 text-base font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground" do
             = t("pronunciation.another")
             span aria-hidden="true" →
-        .flex.items-center.justify-center.gap-1.5.text-2xs.text-muted-foreground data-pronunciation-target="cue"
-        p.text-center.text-2xs.text-muted-foreground data-pronunciation-target="hint" = t("pronunciation.record_hint")
+        .flex.items-center.justify-center.gap-1.5.text-xs.text-muted-foreground data-pronunciation-target="cue"
+        p.text-center.text-xs.text-muted-foreground data-pronunciation-target="hint" = t("pronunciation.record_hint")
         - if @keeping
-          p#keeping-recordings.max-w-sm.text-center.text-2xs.leading-snug.text-muted-foreground = t("pronunciation.keeping")
+          p#keeping-recordings.max-w-sm.text-center.text-xs.leading-snug.text-muted-foreground = t("pronunciation.keeping")
         .min-h-5.text-center.text-xs.text-muted-foreground data-pronunciation-target="status"
         .flex.flex-wrap.items-center.justify-center.gap-2
           button.inline-flex.min-h-11.items-center.gap-1.5.rounded-full.bg-foreground.px-4.text-sm.font-medium.text-background.transition-opacity[

@@ -3,6 +3,7 @@ import { computePosition, offset, flip, shift } from "@floating-ui/dom";
 import { applyAudioRate } from "lib/audio_rate";
 import { csrfToken } from "lib/csrf";
 import { escapeHtml } from "lib/html";
+import { scrollBehavior } from "lib/motion";
 
 const MARK = ["bg-amber-300/60", "dark:bg-amber-400/30"];
 const SHEET_GAP = 12;
@@ -99,7 +100,8 @@ export default class extends Controller {
       anchor.getBoundingClientRect().bottom +
       SHEET_GAP -
       this.popoverTarget.getBoundingClientRect().top;
-    if (overlap > 0) window.scrollBy({ top: overlap, behavior: "smooth" });
+    if (overlap > 0)
+      window.scrollBy({ top: overlap, behavior: scrollBehavior() });
   }
 
   close() {
@@ -182,7 +184,7 @@ export default class extends Controller {
       ? `<span class="zhuyin" lang="zh-TW">${escapeHtml(token.zhuyin)}</span>`
       : "";
     const pinyin = token.pinyin
-      ? `<span class="pinyin">${token.zhuyin ? " · " : ""}${escapeHtml(token.pinyin)}</span>`
+      ? `<span class="pinyin">${token.zhuyin ? "&nbsp;· " : ""}${escapeHtml(token.pinyin)}</span>`
       : "";
     const reading = `${zhuyin}${pinyin}`;
     const chars = (token.chars || [])
@@ -192,12 +194,12 @@ export default class extends Controller {
         ) => `<div class="grid grid-cols-[1.5rem_auto_1fr] items-baseline gap-x-2 gap-y-0.5 text-sm">
           <span lang="zh-TW" class="text-base">${escapeHtml(c.text)}</span>
           <span class="zhuyin whitespace-nowrap text-muted-foreground" lang="zh-TW">${escapeHtml(c.zhuyin)}</span>
-          <span class="text-muted-foreground">${escapeHtml(c.meaning)}</span>
+          <span class="min-w-0 break-words text-muted-foreground">${escapeHtml(c.meaning)}</span>
         </div>`,
       )
       .join("");
     const audio = token.audio
-      ? `<button type="button" data-action="analyzer#play" data-url="${escapeHtml(token.audio)}" class="shrink-0 rounded-full p-1 text-muted-foreground hover:text-foreground">♪</button>`
+      ? `<button type="button" data-action="analyzer#play" data-url="${escapeHtml(token.audio)}" class="-my-2 -mr-2 flex size-11 shrink-0 items-center justify-center rounded-full text-muted-foreground hover:text-foreground">♪</button>`
       : "";
     const add = this.saveControl(token, anchor);
     const link = token.href
@@ -205,8 +207,8 @@ export default class extends Controller {
       : `<span class="text-lg font-semibold" lang="zh-TW">${escapeHtml(token.text)}</span>`;
     return `
       <div class="flex items-center justify-between gap-2">${link}${audio}</div>
-      ${reading ? `<div class="mt-0.5 whitespace-nowrap text-sm font-medium">${reading}</div>` : ""}
-      ${token.pos ? `<div class="text-[10px] uppercase tracking-wide text-muted-foreground">${escapeHtml(token.pos)}</div>` : ""}
+      ${reading ? `<div class="mt-0.5 break-keep text-sm font-medium">${reading}</div>` : ""}
+      ${token.pos ? `<div class="text-xs uppercase tracking-wide text-muted-foreground">${escapeHtml(token.pos)}</div>` : ""}
       ${token.meaning ? `<div class="mt-1 text-sm">${escapeHtml(token.meaning)}</div>` : ""}
       ${chars ? `<div class="mt-2 space-y-1 border-t border-border pt-2">${chars}</div>` : ""}
       ${add}

@@ -6,11 +6,12 @@
   header.flex.flex-wrap.items-start.justify-between.gap-x-6.gap-y-3
     .flex.min-w-0.items-start.gap-4
       .flex.size-24.shrink-0.items-center.justify-center.rounded-2xl.border.border-border.bg-card.shadow-sm
-        span.text-5xl lang="zh-TW" = lexeme.text
+        h1.text-5xl lang="zh-TW" = lexeme.text
       .min-w-0.space-y-2
-        = link_to characters_path, class: "inline-flex items-center gap-1 text-xs text-muted-foreground hover:text-foreground" do
-          span ←
-          span = t("characters.back")
+        .flex
+          = link_to characters_path, class: "-my-3.5 inline-flex min-h-11 items-center gap-1 text-xs text-muted-foreground hover:text-foreground md:my-0 md:min-h-0" do
+            span ←
+            span = t("characters.back")
         .flex.flex-wrap.items-center.gap-2
           - @profile.readings.each do |reading|
             = render "shared/reading", lexeme: lexeme, reading: reading
@@ -21,7 +22,7 @@
         = render("shared/course_taught", lesson: @taught_in)
         = render("shared/erhua_note", text: lexeme.text)
         = render("shared/pronounce", lexeme:)
-    .flex.flex-wrap.items-center.text-xs class="gap-1.5 sm:max-w-sm sm:justify-end"
+    .flex.flex-wrap.items-center.text-xs class="gap-1.5 lg:max-w-sm lg:justify-end"
       = score_badge(lexeme)
       - if @profile.moe_index.present?
         span.rounded-full.bg-muted.font-medium class="px-2.5 py-1" title=t("characters.moe_index_hint")
@@ -34,7 +35,7 @@
           span.text-muted-foreground = t("characters.radical")
           span.font-semibold lang="zh-TW" = @profile.radical
         - if canonical
-          = link_to radical_path(canonical), class: "inline-flex items-center gap-1.5 rounded-full bg-primary/10 px-2.5 py-1 text-primary hover:bg-primary/20" do
+          = link_to radical_path(canonical), class: "inline-flex items-center gap-1.5 rounded-full bg-primary/10 px-2.5 py-1 text-primary hover:bg-primary/20 hit-area" do
             = radical_body
         - else
           span.inline-flex.items-center.rounded-full.bg-muted class="gap-1.5 px-2.5 py-1"
@@ -50,23 +51,23 @@
           span.font-semibold lang="zh-TW" = Huayu::Cangjie.radicals(cangjie)
           span.uppercase.text-muted-foreground = cangjie
       - if @liangci&.measure_word
-        = link_to liangci_entry_path(lexeme.text), class: "inline-flex items-center gap-1.5 rounded-full bg-primary/10 px-2.5 py-1 font-medium text-primary hover:bg-primary/20" do
+        = link_to liangci_entry_path(lexeme.text), class: "inline-flex items-center gap-1.5 rounded-full bg-primary/10 px-2.5 py-1 font-medium text-primary hover:bg-primary/20 hit-area" do
           span lang="zh-TW" 量詞
           span = t("liangci.as_measure_word")
       - if @particle
-        = link_to zhuci_entry_path(@particle.text), class: "inline-flex items-center gap-1.5 rounded-full bg-primary/10 px-2.5 py-1 font-medium text-primary hover:bg-primary/20" do
+        = link_to zhuci_entry_path(@particle.text), class: "inline-flex items-center gap-1.5 rounded-full bg-primary/10 px-2.5 py-1 font-medium text-primary hover:bg-primary/20 hit-area" do
           span lang="zh-TW" 語氣詞
           span = t("zhuci.as_particle")
       - points = Huayu::GrammarLessons.for_form(lexeme.text)
       - if points.any?
         - target = points.one? ? grammar_lesson_path(points.first.slug) : grammar_path(form: lexeme.text)
-        = link_to target, class: "inline-flex items-center gap-1.5 rounded-full bg-primary/10 px-2.5 py-1 font-medium text-primary hover:bg-primary/20" do
+        = link_to target, class: "inline-flex items-center gap-1.5 rounded-full bg-primary/10 px-2.5 py-1 font-medium text-primary hover:bg-primary/20 hit-area" do
           span lang="zh-TW" 語法
           span = t("grammar.as_grammar_point")
       = render("word_pairs/chips", pairs: Huayu::WordPairs.for_word(lexeme.text))
       - if @word
         = link_to t("liangci.as_word"), dict_entry_path(lexeme.text),
-          class: "rounded-full border border-border px-2.5 py-1 text-muted-foreground hover:bg-muted"
+          class: "hit-area rounded-full border border-border px-2.5 py-1 text-muted-foreground hover:bg-muted"
 
   - if Locales.kanji_bridge?
     = render("kanji/character", text: lexeme.text)

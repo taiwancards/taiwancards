@@ -4,7 +4,7 @@
 article.rounded-2xl.border.border-border.p-4.space-y-2 class=("bg-muted/30" if pattern.staff?)
   .flex.flex-wrap.items-baseline.gap-x-3.gap-y-1
     - if pattern.staff?
-      span.rounded-full.border.border-border.px-2.text-2xs.uppercase.tracking-wide.text-muted-foreground
+      span.rounded-full.border.border-border.px-2.text-xs.uppercase.tracking-wide.text-muted-foreground
         = t("phrases.roles.staff")
     p.text-lg.font-medium lang="zh-TW"
       - pattern.parts.each do |literal, name|
@@ -14,7 +14,7 @@ article.rounded-2xl.border.border-border.p-4.space-y-2 class=("bg-muted/30" if p
     span.pinyin.text-sm.text-muted-foreground = pattern.pinyin
 
   - if pattern.zhuyin.present?
-    p.zhuyin.text-2xs.text-muted-foreground lang="zh-TW" = pattern.zhuyin
+    p.zhuyin.text-xs.text-muted-foreground lang="zh-TW" = pattern.zhuyin
 
   p.text-sm = pattern.name(I18n.locale)
 
@@ -30,7 +30,7 @@ article.rounded-2xl.border.border-border.p-4.space-y-2 class=("bg-muted/30" if p
 
   - if pattern.replies.any?
     .flex.flex-wrap.items-baseline.gap-2
-      span.text-2xs.uppercase.tracking-wide.text-muted-foreground = t("phrases.replies")
+      span.text-xs.uppercase.tracking-wide.text-muted-foreground = t("phrases.replies")
       - pattern.replies.each do |reply|
         span.rounded-lg.border.border-border.px-2.py-0.5.text-sm lang="zh-TW" = reply
 

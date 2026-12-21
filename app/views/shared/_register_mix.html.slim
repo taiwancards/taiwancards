@@ -18,8 +18,8 @@
             - if percent
               .absolute.inset-x-0.border-t.border-dashed class="border-muted-foreground/40" style="bottom: #{neutral.round(1)}%"
               .relative.w-full.rounded-md style="height: #{[percent, fraction.to_f.positive? ? 3 : 0].max}%; background: #{colors[style]}"
-          span.text-2xs.text-muted-foreground = t("admin.sources.registers.#{style}")
-          span.text-2xs.font-medium class=(percent.nil? ? "text-muted-foreground" : nil)
+          span.text-xs.text-muted-foreground = t("admin.sources.registers.#{style}")
+          span.text-xs.font-medium class=(percent.nil? ? "text-muted-foreground" : nil)
             = percent.nil? ? "—" : "#{percent}%"
     - if lexeme.sentence?
       p.text-xs.text-muted-foreground = t("words.register_mix_sentence_note", count: sample, neutral: neutral.round)

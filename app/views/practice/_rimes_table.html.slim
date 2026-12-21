@@ -7,10 +7,10 @@
         tr.text-left
           th.px-3.py-2.font-semibold.text-foreground = t("practice.col_zhuyin")
           th.px-3.py-2.font-semibold.text-foreground = t("practice.col_real_sound")
-          th.px-3.py-2.font-normal.text-muted-foreground class="text-[11px]" = t("practice.col_pinyin")
+          th.px-3.py-2.font-normal.text-muted-foreground class="text-xs" = t("practice.col_pinyin")
           - if show_palladius
-            th.px-3.py-2.font-normal class="text-[10px] text-muted-foreground/70" = t("practice.col_palladius")
-          th.px-3.py-2.font-normal.text-muted-foreground class="text-[11px]" = t("practice.col_written")
+            th.px-3.py-2.font-normal class="text-xs text-muted-foreground/70" = t("practice.col_palladius")
+          th.px-3.py-2.font-normal.text-muted-foreground class="text-xs" = t("practice.col_written")
           th.px-3.py-2.text-muted-foreground = t("practice.col_explanation")
       tbody
         - rows.each do |row|
@@ -18,10 +18,10 @@
             td.px-3.py-2.text-xl.leading-snug.text-foreground lang="zh-TW" = row["zhuyin"]
             td.px-3.py-2
               code.rounded.bg-muted.px-2.py-1.font-mono.text-base.font-medium.text-foreground = row["ipa"]
-            td.px-3.py-2.text-muted-foreground class="text-[11px]" = phon_cell(row, "pinyin")
+            td.px-3.py-2.text-muted-foreground class="text-xs" = phon_cell(row, "pinyin")
             - if show_palladius
-              td.px-3.py-2 class="text-[10px] text-muted-foreground/70" = row["palladius"].presence || "—"
-            td.px-3.py-2.text-muted-foreground class="text-[11px]" = phon_cell(row, "written")
+              td.px-3.py-2 class="text-xs text-muted-foreground/70" = row["palladius"].presence || "—"
+            td.px-3.py-2.text-muted-foreground class="text-xs" = phon_cell(row, "written")
             td.px-3.py-2.leading-relaxed class="min-w-[20rem]"
               = phon_markup(phon_localized(row))
               = regional_note("rimes", row["pinyin"])

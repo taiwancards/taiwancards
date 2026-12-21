@@ -1,5 +1,6 @@
 import { Controller } from "@hotwired/stimulus";
 import { typingElsewhere } from "lib/hotkeys";
+import { scrollBehavior } from "lib/motion";
 
 const SIZES = { s: 0.85, m: 1, l: 1.25 };
 const ORDER = Object.keys(SIZES);
@@ -65,7 +66,7 @@ export default class extends Controller {
     this.index = index;
     this.paint();
     this.lineTargets[index].scrollIntoView({
-      behavior: "smooth",
+      behavior: scrollBehavior(),
       block: "center",
     });
   }

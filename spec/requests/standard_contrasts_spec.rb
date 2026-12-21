@@ -34,8 +34,8 @@ RSpec.describe "Standard contrasts" do
     read_in("en")
     get("/en/practice/zhuyin", params: {part: "initials"})
 
-    expect(line("beijing")).to(include("text-[11px]"))
-    expect(line("taipei")).not_to(include("text-[11px]"))
+    expect(line("beijing")).to(include("text-xs"))
+    expect(line("taipei")).not_to(include("text-xs"))
     expect(line("taipei")).to(include("text-emerald-700"))
   end
 

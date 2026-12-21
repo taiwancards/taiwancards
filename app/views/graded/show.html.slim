@@ -18,7 +18,7 @@
           - reading = @readings[line.zh]
           - tokens = @tokens[line.zh]
           - syllables = aligned_syllables(reading, tokens)
-          .reading-line.relative.space-y-1.pr-9 data-reading-target="line" data-action="click->reading#pick"
+          .reading-line.relative.space-y-1.pr-11.md:pr-9 data-reading-target="line" data-action="click->reading#pick"
             p.reading-text lang="zh-TW"
               - if tokens.present?
                 = render("graded/line", tokens:, syllables:, saved_ids: @words&.saved_ids || Set.new)

@@ -7,7 +7,7 @@
       = render("shared/page_help", key: "study", title: t("study.modes.#{@mode}"))
     .flex.items-center.gap-2
       = render("shared/audio_speed")
-    nav.flex.gap-1.text-sm
+    nav.flex.gap-1.text-sm aria-label=t("study.mode_label")
       - %w[daily cram].each do |mode|
         = link_to t("study.modes.#{mode}"), study_path(mode: mode),
           class: class_names("inline-flex min-h-11 items-center rounded-full px-3 font-medium md:min-h-8",

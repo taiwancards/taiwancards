@@ -11,7 +11,7 @@
           = link_to radical_path(radical.text),
             class: "group flex flex-col items-center gap-0.5 rounded-lg border border-border py-2 hover:bg-muted" do
             .flex.items-baseline.gap-1
-              span.text-muted-foreground class="text-[10px]" = radical.data["number"]
+              span.text-xs.text-muted-foreground = radical.data["number"]
               span.text-2xl.leading-none lang="zh-TW" = radical.text
-            span.text-muted-foreground class="text-[10px]" = radical.meaning
-            span.text-muted-foreground class="text-[10px] opacity-60" = t("radicals.chars_count", count: @counts[radical.data["number"]].to_i)
+            span.text-xs.text-muted-foreground = radical.meaning
+            span.text-xs.text-muted-foreground.opacity-60 = t("radicals.chars_count", count: @counts[radical.data["number"]].to_i)

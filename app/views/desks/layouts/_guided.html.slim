@@ -24,7 +24,7 @@
     section.rounded-2xl.border.border-border.bg-card.p-4.space-y-2
       h2.text-sm.font-semibold = t("desk.guided.practice_title")
       p.text-xs.leading-relaxed.text-muted-foreground = t("desk.guided.practice_body")
-      nav.-mx-2
+      nav.-mx-2 aria-label=t("desk.guided.practice_title")
         = link_to pronunciation_path, class: source do
           = icon(:microphone, css: "size-4 shrink-0 text-muted-foreground")
           = t("nav.pronunciation")
@@ -42,7 +42,7 @@
       section.rounded-2xl.border.border-border.bg-card.p-4.space-y-2
         .flex.items-baseline.justify-between.gap-3
           h2.text-sm.font-semibold = t("desk.guided.level_title")
-          = link_to t("desk.levels.all"), tocfl_levels_path, class: "text-xs text-primary underline-offset-2 hover:underline"
+          = link_to t("desk.levels.all"), tocfl_levels_path, class: "hit-area text-xs text-primary underline-offset-2 hover:underline"
         .flex.items-baseline.justify-between.gap-3.text-sm
           span = t("plan.levels.#{current.level_tag}")
           span.font-bold.tabular-nums = "#{current.readiness}%"

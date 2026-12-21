@@ -53,6 +53,23 @@ RSpec.describe "Sitemap", :no_auth do
     expect(sitemap_text).not_to(include("/characters/#{ERB::Util.url_encode("㐀")}"))
   end
 
+  it "builds a section once per release and serves it again without reading the lexemes" do
+    create(:lexeme, kind: :character, text: "水", readings: {"zhuyin" => "ㄕㄨㄟˇ"})
+
+    with_cache do
+      get("/sitemaps/characters.xml.gz")
+      first = response.body
+
+      queries = []
+      counter = -> (*, payload) { queries << payload[:sql] if payload[:sql].include?("lexemes") }
+      ActiveSupport::Notifications.subscribed(counter, "sql.active_record") { get("/sitemaps/characters.xml.gz") }
+
+      expect(response).to(have_http_status(:ok))
+      expect(response.body).to(eq(first))
+      expect(queries).to(be_empty)
+    end
+  end
+
   it "lists the course and every one of its lessons" do
     get("/sitemaps/pages.xml.gz")
 

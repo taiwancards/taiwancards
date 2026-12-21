@@ -5,7 +5,7 @@
 - preload_lexeme_links(@pair.texts)
 
 .py-6.space-y-8
-  nav.text-sm
+  nav.text-sm aria-label=t("nav.up")
     = link_to "← #{t("word_pairs.title")}", word_pairs_path, class: "inline-flex min-h-11 items-center text-muted-foreground hover:text-foreground md:min-h-0"
 
   header.space-y-3
@@ -87,7 +87,7 @@
 
   = render("word_pairs/links", pairs: Huayu::WordPairs.related(@pair), title: t("word_pairs.related"))
 
-  nav.flex.flex-wrap.items-center.justify-between.gap-3.border-t.border-border.pt-4.text-sm
+  nav.flex.flex-wrap.items-center.justify-between.gap-3.border-t.border-border.pt-4.text-sm aria-label=t("nav.neighbors")
     - if @previous
       = link_to word_pair_path(@previous), class: "inline-flex min-h-11 items-center gap-1 text-muted-foreground hover:text-foreground md:min-h-0" do
         span ←

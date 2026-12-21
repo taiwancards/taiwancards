@@ -6,7 +6,7 @@
   - if @scenes.empty?
     p.rounded-xl.border.border-border.p-4.text-sm.text-muted-foreground = t("phrases.empty")
   - else
-    nav.flex.flex-wrap.gap-2
+    nav.flex.flex-wrap.gap-2 aria-label=t("phrases.scenes_label")
       - @scenes.each do |scene|
         = link_to phrases_path(scene: scene.id, role: @role), class: phrase_chip_class(scene.id == @scene&.id) do
           span lang="zh-TW" = scene.zh

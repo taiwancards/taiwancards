@@ -8,7 +8,7 @@
     = button_to t("auth.logout"), logout_path, method: :delete,
       class: "rounded-md border border-border px-3 py-1.5 text-sm font-medium hover:bg-muted"
 
-  = render "shared/tabs", tabs: profile_tabs
+  = render "shared/tabs", tabs: profile_tabs, label: t("auth.profile")
 
   - if @user.errors.any?
     .rounded-lg.border.border-red-500.px-3.py-2.text-sm.text-red-600 class="bg-red-500/10"

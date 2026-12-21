@@ -1,5 +1,6 @@
 import { Controller } from "@hotwired/stimulus";
 import { csrfToken } from "lib/csrf";
+import { scrollBehavior } from "lib/motion";
 
 const SAVE_DELAY_MS = 300;
 const NEEDLE_LENGTH = 24;
@@ -142,7 +143,8 @@ export default class extends Controller {
     if (this.marked) this.marked.style.backgroundColor = "";
     this.marked = null;
     if (!this.needle) {
-      if (this.needle === "") win.scrollTo({ top: 0, behavior: "smooth" });
+      if (this.needle === "")
+        win.scrollTo({ top: 0, behavior: scrollBehavior() });
       return;
     }
     const element = this.locate(view, this.needle);
@@ -151,7 +153,7 @@ export default class extends Controller {
     this.marked = element;
     const box = element.getBoundingClientRect();
     const top = box.top + win.scrollY - win.innerHeight / 2 + box.height / 2;
-    win.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
+    win.scrollTo({ top: Math.max(0, top), behavior: scrollBehavior() });
   }
 
   locate(view, needle) {

@@ -2,6 +2,7 @@ import { Controller } from "@hotwired/stimulus";
 import { toWav } from "lib/speech_recorder";
 import { postGrade } from "lib/grade_request";
 import { csrfToken } from "lib/csrf";
+import { scrollBehavior } from "lib/motion";
 
 const PRELISTEN_KEY = "pron_prelisten";
 const SPEECH_RMS = 0.02;
@@ -726,7 +727,7 @@ export default class extends Controller {
     slips.forEach((slip) => {
       const zhuyin = this.span(
         slip.zhuyin,
-        "block whitespace-nowrap text-2xs font-semibold leading-none",
+        "block whitespace-nowrap text-xs font-semibold leading-none",
         { lang: "zh-TW" },
       );
       zhuyin.style.color = color;
@@ -735,7 +736,7 @@ export default class extends Controller {
         container.appendChild(
           this.span(
             slip.pinyin,
-            "pinyin block whitespace-nowrap text-3xs leading-none text-muted-foreground",
+            "pinyin block whitespace-nowrap text-xs leading-none text-muted-foreground",
           ),
         );
     });
@@ -838,7 +839,7 @@ export default class extends Controller {
     );
     if (!card) return;
     card.open = true;
-    card.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    card.scrollIntoView({ behavior: scrollBehavior(), block: "nearest" });
   }
 
   utteranceCard(result) {
@@ -921,7 +922,7 @@ export default class extends Controller {
 
   diagnosticsBlock(syllable) {
     const box = document.createElement("details");
-    box.className = "mt-1 text-2xs text-muted-foreground/70";
+    box.className = "mt-1 text-xs text-muted-foreground/70";
 
     const summary = document.createElement("summary");
     summary.className =
@@ -1079,7 +1080,7 @@ export default class extends Controller {
       : syllable.sounded_like;
     if (aside)
       right.appendChild(
-        this.span(aside, "block text-2xs text-muted-foreground"),
+        this.span(aside, "block text-xs text-muted-foreground"),
       );
     row.appendChild(right);
 
@@ -1092,7 +1093,7 @@ export default class extends Controller {
     wrap.appendChild(
       this.span(
         this.labelPartsTitleValue,
-        "block text-2xs uppercase tracking-wide text-muted-foreground",
+        "block text-xs uppercase tracking-wide text-muted-foreground",
       ),
     );
 
@@ -1131,7 +1132,7 @@ export default class extends Controller {
     inner.appendChild(
       this.span(
         this.partTitle(part),
-        "block text-3xs uppercase tracking-wide text-muted-foreground",
+        "block text-xs uppercase tracking-wide text-muted-foreground",
       ),
     );
     inner.appendChild(
@@ -1145,7 +1146,7 @@ export default class extends Controller {
         part.level === "none"
           ? this.labelNoPartValue
           : this.labelNotMeasuredValue;
-      inner.appendChild(this.span(why, "block text-3xs text-muted-foreground"));
+      inner.appendChild(this.span(why, "block text-xs text-muted-foreground"));
     } else {
       const line = this.span(
         String(part.score),
@@ -1156,7 +1157,7 @@ export default class extends Controller {
       inner.appendChild(
         this.span(
           this.labelWeightValue.replace("%{percent}", part.weight),
-          "block text-3xs text-muted-foreground",
+          "block text-xs text-muted-foreground",
         ),
       );
     }
@@ -1178,7 +1179,7 @@ export default class extends Controller {
     box.className = "space-y-1 rounded-lg bg-muted/60 px-3 py-2";
     const head = document.createElement("div");
     head.className =
-      "flex items-baseline gap-2 text-2xs uppercase tracking-wide text-muted-foreground";
+      "flex items-baseline gap-2 text-xs uppercase tracking-wide text-muted-foreground";
     head.appendChild(this.span(this.labelFixTitleValue, ""));
     head.appendChild(
       this.span(this.partTitle(part), "font-semibold text-foreground", {
@@ -1340,7 +1341,7 @@ export default class extends Controller {
     wrap.appendChild(
       this.span(
         register ? this.labelChartRangeValue : this.labelChartHintValue,
-        "block text-3xs",
+        "block text-xs",
       ),
     );
     return wrap;

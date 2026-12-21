@@ -37,7 +37,7 @@
                 span.font-hanzi.text-xl lang="zh-TW" = hanzi(entry["traditional"])
                 span.text-sm.italic.text-muted-foreground = Huayu::SpokenTones.pair(entry["traditional"], nil, entry["pinyin"]).last
                 - if entry["category"].present?
-                  span.rounded.bg-muted.text-muted-foreground class="px-1.5 py-0.5 text-[10px] font-semibold uppercase"
+                  span.rounded.bg-muted.text-muted-foreground class="px-1.5 py-0.5 text-xs font-semibold uppercase"
                     = entry["category"]
               .mt-1.text-sm class="text-foreground/70" = @textbook_lesson.meaning_for(entry)
             - if @textbook_lesson.audio_url(entry)

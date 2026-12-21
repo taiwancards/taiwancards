@@ -6,7 +6,7 @@
       - entries = thesaurus.groups[group]
       - next if entries.blank?
       .flex.flex-wrap.items-baseline.gap-x-3.gap-y-1
-        span.w-full.text-2xs.uppercase.tracking-wide.text-muted-foreground class="sm:w-36 sm:shrink-0"
+        span.w-full.text-xs.uppercase.tracking-wide.text-muted-foreground class="sm:w-36 sm:shrink-0"
           = t("thesaurus.#{group}")
         .flex.flex-wrap.gap-1
           - entries.each do |entry|

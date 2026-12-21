@@ -15,9 +15,9 @@
       .flex.items-baseline.gap-2
         span.text-4xl.font-bold.tabular-nums class=(streak.current.positive? ? "text-emerald-600" : nil) = number_with_delimiter(streak.current)
         h2 class=heading = t("stats.streak")
-      p.mt-1.text-2xs.text-muted-foreground = streak_status(streak)
+      p.mt-1.text-xs.text-muted-foreground = streak_status(streak)
       - [streak_rest_note(streak), streak_rests_note(streak)].compact.each do |note|
-        p.max-w-72.text-2xs.text-muted-foreground class="mt-0.5" = note
+        p.max-w-72.text-xs.text-muted-foreground class="mt-0.5" = note
     .flex.gap-6.text-sm
       div
         .text-xl.font-bold.tabular-nums = number_with_delimiter(streak.longest)
@@ -30,7 +30,7 @@
         .grid.grid-flow-col.grid-rows-7.auto-cols-fr.gap-1
           - activity.each do |date, count|
             .aspect-square.rounded-sm *activity_cell(date, count, peak, streak)
-        .mt-1.5.flex.items-center.justify-between.gap-2.text-2xs.tabular-nums.text-muted-foreground
+        .mt-1.5.flex.items-center.justify-between.gap-2.text-xs.tabular-nums.text-muted-foreground
           span = l(activity.first.first, format: :short)
           span.flex.items-center.gap-1
             = t("stats.activity_less")
@@ -38,7 +38,7 @@
               span.size-2.rounded-sm class=shade
             = t("stats.activity_more")
           span = l(activity.last.first, format: :short)
-        p.mt-1.text-2xs.text-muted-foreground = t("stats.streak_zone", zone: Time.zone.tzinfo.name.tr("_", " "))
+        p.mt-1.text-xs.text-muted-foreground = t("stats.streak_zone", zone: Time.zone.tzinfo.name.tr("_", " "))
 
   .grid.grid-cols-2.gap-3.lg:grid-cols-4
     = render "progress/tile", value: number_with_delimiter(@report.words_known), label: t("stats.known_words"), hint: t("stats.known_words_hint")
@@ -50,21 +50,21 @@
     section class=card
       div
         h2 class=heading = t("stats.coverage_tocfl")
-        p.text-2xs.text-muted-foreground = t("stats.coverage_hint")
+        p.text-xs.text-muted-foreground = t("stats.coverage_hint")
       div
         - @tocfl.each do |level|
           = render "progress/bar", label: level.collection.name.delete_prefix("TOCFL "), known: level.known, started: level.started, total: level.total, href: tocfl_level_path(level.collection)
     section class=card
       div
         h2 class=heading = t("stats.coverage_tbcl")
-        p.text-2xs.text-muted-foreground = t("stats.coverage_hint")
+        p.text-xs.text-muted-foreground = t("stats.coverage_hint")
       div
         - @tbcl.each do |level|
           = render "progress/bar", label: t("tbcl.grade", n: level.grade), known: level.known, started: level.started, total: level.total, href: tbcl_level_path(level.grade)
     section class=card
       div
         h2 class=heading = t("stats.skills")
-        p.text-2xs.text-muted-foreground = t("stats.skills_hint")
+        p.text-xs.text-muted-foreground = t("stats.skills_hint")
       - skills = @report.facet_strength
       - if skills.empty?
         p.text-sm.text-muted-foreground = t("stats.nothing_yet")
@@ -77,17 +77,17 @@
     section class=card
       div
         h2 class=heading = t("stats.learned_by_week")
-        p.text-2xs.text-muted-foreground = t("stats.learned_hint")
+        p.text-xs.text-muted-foreground = t("stats.learned_hint")
       = render "progress/columns", series: @report.learned_by_week, color: "bg-emerald-500"
     section class=card
       div
         h2 class=heading = t("stats.forecast")
-        p.text-2xs.text-muted-foreground = t("stats.forecast_hint")
+        p.text-xs.text-muted-foreground = t("stats.forecast_hint")
       = render "progress/columns", series: forecast, color: "bg-amber-500"
     section class=card
       div
         h2 class=heading = t("stats.reviews_by_day")
-        p.text-2xs.text-muted-foreground = t("stats.reviews_hint")
+        p.text-xs.text-muted-foreground = t("stats.reviews_hint")
       = render "progress/columns", series: @report.reviews_by_day
 
   .grid.gap-4.lg:grid-cols-2
@@ -102,7 +102,7 @@
       section class=card
         div
           h2.text-sm.font-semibold.uppercase.tracking-wide.text-destructive = t("stats.leeches")
-          p.text-2xs.text-muted-foreground = t("stats.leeches_hint")
+          p.text-xs.text-muted-foreground = t("stats.leeches_hint")
         .flex.flex-wrap.gap-2
           - @leeches.each do |lexeme|
             = link_to dict_entry_path(text: lexeme.text), class: "inline-flex items-baseline gap-2 rounded-lg border border-border px-3 py-1.5 hover:bg-muted", title: lexeme.meaning do
@@ -113,7 +113,7 @@
     .flex.flex-wrap.items-center.justify-between.gap-3
       div
         h2 class=heading = t("mistakes.title")
-        p.text-2xs.text-muted-foreground = @mistakes.any? ? t("mistakes.lede") : t("mistakes.empty")
+        p.text-xs.text-muted-foreground = @mistakes.any? ? t("mistakes.lede") : t("mistakes.empty")
       - if @mistakes.any?
         = link_to t("mistakes.study_button", count: @mistakes.count), study_path(mode: "mistakes"),
           class: "inline-flex min-h-11 items-center rounded-lg bg-primary px-4 text-sm font-semibold text-primary-foreground hover:opacity-90 md:min-h-9"

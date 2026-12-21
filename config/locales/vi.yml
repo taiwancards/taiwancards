@@ -266,6 +266,8 @@ vi:
         gender_neutral: Trung tính về giới — ở Đài Loan những tên như thế này dùng cho cả nam lẫn nữ.
         echo: Âm của tên gợi lại tên thật của bạn, nên ngay khi giới thiệu người nghe đã thấy mối liên hệ.
         official: "Tên sẽ in rõ ràng trên giấy tờ: cả hai chữ đều nằm trong bộ chữ chuẩn."
+    cohort_filter: "Thế hệ"
+    position_filter: "Vị trí và thanh điệu"
     cohorts:
       elder: Sinh trước năm 1960
       middle: Sinh năm 1960–1979
@@ -376,6 +378,12 @@ vi:
       progress: "Tiến độ"
       settings-edit: "Cài đặt"
     more: Thêm
+    skip_to_content: "Chuyển đến nội dung chính"
+    sections: "Menu chính"
+    quick: "Thanh tab"
+    pages: "Trang"
+    neighbors: "Trước và sau"
+    up: "Quay lại mục"
     radicals: Bộ thủ
     today: Hôm nay
     typing: Luyện gõ chú âm
@@ -1314,6 +1322,7 @@ vi:
     created:
       other: "Đã tạo bộ thẻ với %{count} từ."
   desks:
+    source_label: Nguồn từ vựng
     panel_empty: Chạm vào một từ trong văn bản để xem ở đây.
     panel_include: Cho vào bộ thẻ
     panel_exclude: Bỏ khỏi bộ thẻ
@@ -1942,6 +1951,7 @@ vi:
     order_title: Trình tự viết
     limits_title: Những gì phần này không mang lại
   history:
+    range_label: Khoảng thời gian
     title: Lịch sử
     subtitle: Những gì bạn học gần đây và mỗi chữ, mỗi từ đã vững đến đâu.
     ago: trước
@@ -3048,6 +3058,7 @@ vi:
     next_batch: Lượt tiếp theo
     empty: Đã phân loại hết. Hãy quay lại khi từ điển có thêm từ.
   study:
+    mode_label: Chế độ học
     tone_quiz:
       ask: Từ này mang những thanh nào?
       correct: Đúng
@@ -3639,6 +3650,7 @@ vi:
           Sửa tên và xuất toàn bộ tiến độ ra tệp. Sau khi dựng lại cơ sở dữ liệu, bạn nhập lại và tiếp tục đúng
           từ chỗ đã dừng.
   phrases:
+    scenes_label: Tình huống
     dialogue:
       kicker: Nhập vai tình huống
       open: Nhập vai tình huống

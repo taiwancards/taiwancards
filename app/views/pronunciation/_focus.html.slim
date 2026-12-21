@@ -31,7 +31,7 @@ section.space-y-3.rounded-2xl.border.border-border.p-5
             .shrink-0.text-right
               .text-xl.font-bold.tabular-nums style="color: #{colors[row["level"]]}" = row["score"]
               - if row["trend"].present? && row["trend"].abs >= 1
-                .text-3xs.text-muted-foreground
+                .text-xs.text-muted-foreground
                   = row["trend"].positive? ? t("pron.ui.trend_up") : t("pron.ui.trend_down")
 
           - if row["cue"].present?
@@ -41,4 +41,4 @@ section.space-y-3.rounded-2xl.border.border-border.p-5
             - if row["section"].present?
               = link_to t("pron.ui.focus_drill"), pronunciation_path(section: row["section"]), class: "rounded-full border border-primary/50 px-3 py-1 text-xs font-medium text-primary hover:bg-primary/10"
             - Array(row["keys"]).first(4).each do |key|
-              span.rounded-full.border.border-border.px-2.text-3xs.tabular-nums.text-muted-foreground class="py-0.5" = key
+              span.rounded-full.border.border-border.px-2.text-xs.tabular-nums.text-muted-foreground class="py-0.5" = key

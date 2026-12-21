@@ -23,7 +23,7 @@
   - unless MailSettings.ready?
     p.rounded-lg.border.px-3.py-2.text-sm class="border-amber-400/60 text-amber-700" = t("newsletters.admin.not_configured")
 
-  nav.flex.gap-1
+  nav.flex.gap-1 aria-label=t("changelog.admin.languages")
     - Newsletter::LOCALES.each do |code|
       = link_to code.upcase, edit_admin_newsletter_path(@newsletter, lang: code), class: class_names("inline-flex min-h-11 items-center rounded-full px-4 text-sm font-semibold md:min-h-8", code == locale ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:bg-muted")
 

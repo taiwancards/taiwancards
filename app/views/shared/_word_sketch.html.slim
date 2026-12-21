@@ -7,7 +7,7 @@ section.space-y-2
   .space-y-1.5
     - sketch.relations.each do |relation|
       .flex.flex-wrap.items-baseline.gap-x-3.gap-y-1
-        span.w-full.text-2xs.uppercase.tracking-wide.text-muted-foreground class="sm:w-36 sm:shrink-0"
+        span.w-full.text-xs.uppercase.tracking-wide.text-muted-foreground class="sm:w-36 sm:shrink-0"
           = t("sketch.relations.#{relation.name}", default: relation.name)
         .flex.flex-wrap.gap-1
           - relation.collocates.each do |collocate|

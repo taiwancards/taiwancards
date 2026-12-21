@@ -21,7 +21,7 @@
     p.text-sm.text-muted-foreground = t("pron.ui.warmup_hint")
 
   .rounded-2xl.border.border-border.bg-card.p-5.text-center.space-y-4
-    .text-2xs.uppercase.tracking-wide.text-muted-foreground data-warmup-target="step"
+    .text-xs.uppercase.tracking-wide.text-muted-foreground data-warmup-target="step"
     .text-2xl.font-semibold data-warmup-target="prompt"
     .text-sm.text-muted-foreground.tracking-wide.hidden data-warmup-target="reading"
     button.mx-auto.rounded-full.border.border-border.px-3.py-1.text-xs.font-medium.transition-colors.hidden[
@@ -48,7 +48,7 @@
           - value = @profile.summary[key]
           - next if value.nil?
           div
-            dt.text-3xs.uppercase.tracking-wide.text-muted-foreground = unit
+            dt.text-xs.uppercase.tracking-wide.text-muted-foreground = unit
             dd.text-lg.font-semibold.tabular-nums = value
       = button_to t("pron.ui.warmup_redo"), pronunciation_warmup_path, method: :delete, class: "w-full rounded-md border border-border px-3 py-1.5 text-xs font-medium hover:bg-muted"
 

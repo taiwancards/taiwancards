@@ -18,7 +18,7 @@ module SourceBadgesHelper
     link_to(
       t(key),
       public_send(path),
-      class: "rounded-full border border-border px-2.5 py-1 text-muted-foreground hover:bg-muted hover:text-foreground"
+      class: "hit-area rounded-full border border-border px-2.5 py-1 text-muted-foreground hover:bg-muted hover:text-foreground"
     )
   end
 end

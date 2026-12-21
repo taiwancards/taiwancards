@@ -30,7 +30,7 @@
               lang="zh-TW" title=partner.name(I18n.locale) aria-hidden="true" ]
               = partner.zh.first
             .min-w-0.space-y-1.rounded-2xl.rounded-tl-sm.bg-muted.px-4.py-2 class="max-w-[85%]"
-              p.text-2xs.text-muted-foreground
+              p.text-xs.text-muted-foreground
                 span lang="zh-TW" = partner.zh
                 span = " · #{partner.name(I18n.locale)}"
               = render("phrases/dialogue_line", zh: step.says.zh, reading: @readings[step.says.zh], gloss: step.says.name(I18n.locale), size: "text-xl")
@@ -59,7 +59,7 @@
             - right = step.choices.find(&:correct?)
             .flex.justify-end data-dialogue-target="reply" hidden=true
               .min-w-0.space-y-1.rounded-2xl.rounded-tr-sm.bg-primary.px-4.py-2.text-primary-foreground class="max-w-[85%]"
-                p.text-2xs.opacity-80 = t("phrases.dialogue.you")
+                p.text-xs.opacity-80 = t("phrases.dialogue.you")
                 p.text-xl lang="zh-TW" = right.zh
                 p.layer-translation.text-sm.opacity-90 = right.name(I18n.locale)
             .flex.justify-end data-dialogue-target="next" hidden=true

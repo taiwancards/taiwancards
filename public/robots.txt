@@ -13,8 +13,8 @@
 # costs us real money on a small budget, and gives you worse data. See
 # https://study.taiwancards.app/en/licenses
 #
-# Search engines: the reference pages listed in the sitemap are served from the
-# shared cache and cost us nothing, so crawl those freely. Everything under the
+# Search engines: the reference pages listed in the sitemap are the ones we want
+# indexed, so crawl those, at an unhurried pace please. Everything under the
 # Disallow lines below is either behind a login or built per request — it is not
 # cacheable, so please leave it alone. See https://www.robotstxt.org/robotstxt.html
 

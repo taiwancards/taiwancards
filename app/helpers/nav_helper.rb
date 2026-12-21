@@ -64,7 +64,7 @@ module NavHelper
 
   def learn_catalog
     {
-      course: nav_item(:book, t("nav.course"), course_path),
+      course: nav_item(:study, t("nav.course"), course_path),
       today: nav_item(:desk, t("nav.today"), desk_path),
       decks: nav_item(:decks, t("nav.my_desks"), desks_path),
       reader: nav_item(:book, t("nav.reader"), reader_path),
@@ -92,7 +92,7 @@ module NavHelper
 
   def dictionary_items
     [
-      nav_item(:words, t("nav.dict"), dict_path),
+      nav_item(:translate, t("nav.dict"), dict_path),
       nav_item(:characters, t("nav.characters"), characters_path),
       nav_item(:sentences, t("nav.sentences"), sentences_path),
       nav_item(:book, t("nav.grammar"), grammar_path),
@@ -279,7 +279,7 @@ module NavHelper
 
   def nav_top_classes(active)
     class_names(
-      "flex items-center gap-1.5 whitespace-nowrap border-b-2 px-3 py-2.5 text-sm font-medium transition-colors",
+      "flex items-center gap-1 whitespace-nowrap border-b-2 px-2 py-2.5 text-sm font-medium transition-colors lg:gap-1.5 lg:px-3",
       active ? "border-primary text-foreground" : "border-transparent text-muted-foreground hover:text-foreground"
     )
   end

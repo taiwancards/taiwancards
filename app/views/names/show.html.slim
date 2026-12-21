@@ -122,7 +122,7 @@
         h2.text-sm.font-semibold.uppercase.tracking-wide.text-muted-foreground = t("names.characters.heading")
         p.text-sm.leading-relaxed.text-muted-foreground = t("names.characters.body")
 
-        nav.flex.flex-wrap.gap-1
+        nav.flex.flex-wrap.gap-1 aria-label=t("names.characters.heading")
           = link_to t("names.filters.all"), names_path, class: names_chip_class(!filtered)
           - Huayu::TaiwanNames::FIELDS.each do |field|
             - next if @field_counts[field].to_i.zero?
@@ -130,7 +130,7 @@
               = t("names.fields.#{field}")
               span.ml-1.tabular-nums.opacity-60 = @field_counts[field]
 
-        nav.flex.flex-wrap.gap-1
+        nav.flex.flex-wrap.gap-1 aria-label=t("names.cohort_filter")
           - Huayu::TaiwanNames::COHORTS.each do |cohort|
             - next if @cohort_sizes[cohort].to_i.zero?
             = link_to names_path(field: @field, position: @position, tone: @tone, cohort: (@cohort == cohort ? nil : cohort)), class: names_chip_class(@cohort == cohort) do
@@ -140,7 +140,7 @@
         - if @cohort
           p.text-xs.leading-relaxed.text-muted-foreground = t("names.cohort_note")
 
-        nav.flex.flex-wrap.gap-1
+        nav.flex.flex-wrap.gap-1 aria-label=t("names.position_filter")
           - %w[first second].each do |position|
             = link_to t("names.positions.#{position}"), names_path(field: @field, position: (@position == position ? nil : position), tone: @tone, cohort: @cohort), class: names_chip_class(@position == position)
           - %w[1 2 3 4].each do |tone|

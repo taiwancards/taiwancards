@@ -1,6 +1,6 @@
 - lexeme = local_assigns.fetch(:lexeme)
 - tier = local_assigns.fetch(:tier)
-- meaning_class = local_assigns.fetch(:meaning_class, "text-muted-foreground line-clamp-2 text-[11px]")
+- meaning_class = local_assigns.fetch(:meaning_class, "text-muted-foreground line-clamp-2 text-xs")
 - page = local_assigns.fetch(:page, false)
 - audio = audio_for(lexeme)
 - readings = page ? lexeme.page_readings : lexeme.readings
@@ -13,8 +13,8 @@
   = link_to dict_entry_path(lexeme.text), class: "min-w-0 flex-1" do
     .flex.flex-wrap.items-baseline.gap-x-2
       span.font-semibold.leading-tight lang="zh-TW" class="text-[17px]" = lexeme.text
-      span.zhuyin.leading-tight.text-brand lang="zh-TW" class="text-[11px]" = readings["zhuyin"]
-      span.pinyin.leading-tight.text-muted-foreground class="text-[10px]" = lexeme.spelled_pinyin(readings)
+      span.zhuyin.text-xs.leading-tight.text-brand lang="zh-TW" = readings["zhuyin"]
+      span.pinyin.text-xs.leading-tight.text-muted-foreground = lexeme.spelled_pinyin(readings)
       - marks.each do |label, tone|
         span.inline-block.shrink-0.rounded-full class="size-[5px] #{tone}" title=label
     p.leading-snug class=meaning_class = page ? lexeme.page_meaning : lexeme.meaning

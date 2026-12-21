@@ -4,7 +4,7 @@
     h1.text-2xl.font-bold.tracking-tight = t("stories.title")
     p.text-sm.leading-relaxed.text-muted-foreground = t("stories.lede")
 
-  = render("shared/tabs", tabs: story_category_tabs(@category))
+  = render("shared/tabs", tabs: story_category_tabs(@category), label: t("stories.title"))
 
   - if @groups.empty?
     p.rounded-lg.border.border-dashed.border-border.px-4.py-10.text-center.text-sm.text-muted-foreground

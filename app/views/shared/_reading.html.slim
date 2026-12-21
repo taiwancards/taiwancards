@@ -12,8 +12,8 @@
     - if pinyin.present?
       .pinyin.leading-tight.text-muted-foreground class=(size == :large ? "text-sm" : "text-xs") = pinyin
   - if clip
-    button.inline-flex.shrink-0.items-center.justify-center.rounded-full.p-2.text-muted-foreground[
+    button.-m-1.5.inline-flex.shrink-0.items-center.justify-center.rounded-full.text-muted-foreground[
       type="button" data-controller="audio" data-audio-url-value=clip[:url]
       data-audio-stop-ms-value=clip[:stop_ms] data-action="click->audio#play"
-      class="hover:bg-muted hover:text-foreground" aria-label=t("characters.play_reading") ]
+      class="p-3.5 hover:bg-muted hover:text-foreground md:m-0 md:p-2" aria-label=t("characters.play_reading") ]
       = icon(:speaker, css: "size-4")

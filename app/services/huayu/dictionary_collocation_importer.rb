@@ -91,7 +91,7 @@ module Huayu
           WHERE e.lexeme_id IS NOT NULL
           ON CONFLICT DO NOTHING
         SQL
-              "attach_dictionary_sources"
+        "attach_dictionary_sources"
       )
     end
   end

@@ -13,8 +13,8 @@ section.space-y-3
               .flex.w-14.flex-col.items-center.gap-1.rounded-lg.border.border-dashed.border-border.px-1.py-1.5
                 span.text-2xl.leading-none lang="zh-TW" = piece
                 - if piece != row["parts"][index]
-                  span.leading-none.text-muted-foreground lang="zh-TW" class="text-[11px]" = "→ #{row["parts"][index]}"
-                span.font-mono.uppercase.leading-none.text-brand class="text-[10px]" = row["code"][index]
+                  span.leading-none.text-muted-foreground lang="zh-TW" class="text-xs" = "→ #{row["parts"][index]}"
+                span.font-mono.text-xs.uppercase.leading-none.text-brand = row["code"][index]
           .ml-auto.shrink-0.text-right
             = cangjie_code(row["code"])
             p.text-sm.leading-none.text-muted-foreground lang="zh-TW" = row["parts"].join

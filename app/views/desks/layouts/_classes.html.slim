@@ -48,7 +48,7 @@
     section.rounded-2xl.border.border-border.bg-card.p-4.space-y-2
       h2.text-sm.font-semibold = t("desk.classes.add_title")
       p.text-xs.leading-relaxed.text-muted-foreground = t("desk.classes.add_body")
-      nav.-mx-2
+      nav.-mx-2 aria-label=t("desk.classes.add_title")
         = link_to new_desk_path(tab: "text"), class: source do
           = icon(:sentences, css: "size-4 shrink-0 text-muted-foreground")
           = t("desk.classes.add_text")

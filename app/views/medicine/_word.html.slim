@@ -5,7 +5,7 @@
 
 = render(layout: "shared/word_tile", locals: {lexeme:, tier: med["tier"], page: true}) do
   - if pair_text.present?
-    span.leading-snug.text-muted-foreground class="text-[10px]"
+    span.text-xs.leading-snug.text-muted-foreground
       => t(med["folk"] ? "medicine.folk_label" : "medicine.formal_label")
       span lang="zh-TW" = pair_text
       - if pair

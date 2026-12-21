@@ -1,8 +1,8 @@
 - marks = local_assigns.fetch(:marks, false)
 - levels = local_assigns.fetch(:levels, true)
-.flex.flex-wrap.items-center.gap-1.text-muted-foreground class="text-[11px]"
+.flex.flex-wrap.items-center.gap-1.text-muted-foreground class="text-xs"
   - if levels
     = level_badges(lexeme, profile:, marks:, compact: true)
   = frequency_badge(profile)
   - sources.filter_map(&:register).uniq.each do |register|
-    = link_to t("admin.sources.registers.#{register}"), sentences_path(registers: [register]), class: "relative inline-flex min-h-6 items-center whitespace-nowrap rounded bg-muted px-1.5 hover:bg-muted-foreground/20"
+    = link_to t("admin.sources.registers.#{register}"), sentences_path(registers: [register]), class: "hit-area inline-flex min-h-6 items-center whitespace-nowrap rounded bg-muted px-1.5 hover:bg-muted-foreground/20"

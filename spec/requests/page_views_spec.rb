@@ -7,7 +7,12 @@ RSpec.describe "Page views", :no_auth do
     post(
       "/hit",
       params: {path:, referrer:, site:}.to_json,
-      headers: {"CONTENT_TYPE" => "text/plain", "User-Agent" => "Mozilla/5.0 (iPhone) Mobile", **headers}
+      headers: {
+        "CONTENT_TYPE" => "text/plain",
+        "User-Agent" => "Mozilla/5.0 (iPhone) Mobile",
+        "Sec-Fetch-Site" => "same-origin",
+        **headers
+      }
     )
   end
 
@@ -42,6 +47,21 @@ RSpec.describe "Page views", :no_auth do
     post("/hit", params: "[1]", headers: {"CONTENT_TYPE" => "text/plain"})
 
     expect(PageView.count).to(eq(0))
+  end
+
+  it "counts a browser on our pages and leaves out bots and requests from anywhere else" do
+    hit("/en/dict")
+    hit(
+      "/en/dict",
+      headers: {"User-Agent" => "Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)"}
+    )
+    hit("/en/dict", headers: {"User-Agent" => "Mozilla/5.0 (Macintosh) Version/17.4 Safari/605.1.15 (Applebot/0.1)"})
+    hit("/en/dict", headers: {"User-Agent" => ""})
+    hit("/en/dict", headers: {"Sec-Fetch-Site" => "cross-site"})
+    hit("/en/dict", headers: {"Sec-Fetch-Site" => nil})
+    hit("/en/", site: true, headers: {"Sec-Fetch-Site" => "same-site"})
+
+    expect(PageView.pluck(:path, :views)).to(contain_exactly(["/dict", 1], ["site:/", 1]))
   end
 
   it "keeps guests and signed-in visitors apart without loading the account" do

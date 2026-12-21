@@ -1,5 +1,6 @@
 import { Controller } from "@hotwired/stimulus";
 import { revealOptions } from "lib/aloud";
+import { scrollBehavior } from "lib/motion";
 
 const RIGHT = ["border-emerald-500", "bg-emerald-500/10"];
 const WRONG = ["border-amber-500", "bg-amber-500/10"];
@@ -101,7 +102,7 @@ export default class extends Controller {
 
   show(element) {
     element.hidden = false;
-    element.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    element.scrollIntoView({ behavior: scrollBehavior(), block: "nearest" });
   }
 
   within(step, targets) {

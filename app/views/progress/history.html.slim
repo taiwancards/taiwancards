@@ -5,7 +5,7 @@
         .text-xl.font-bold = value
         .text-xs.text-muted-foreground = t("history.overview.#{key}")
 
-  nav.flex.flex-wrap.gap-1
+  nav.flex.flex-wrap.gap-1 aria-label=t("history.range_label")
     - ProgressController::RANGES.each do |range|
       - bucket = @buckets.find { |item| item.key == range }
       = link_to progress_history_path(range: range),

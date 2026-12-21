@@ -60,16 +60,16 @@
             .flex.min-w-0.flex-col
               .flex.items-center.gap-1
                 - if char.level
-                  span.text-2xs.rounded.bg-primary/10.px-1.font-medium = char.level
+                  span.text-xs.rounded.bg-primary/10.px-1.font-medium = char.level
                 - elsif char.grade
-                  span.text-2xs.rounded.bg-muted.px-1.text-muted-foreground = t("sentences.grade", n: char.grade)
+                  span.text-xs.rounded.bg-muted.px-1.text-muted-foreground = t("sentences.grade", n: char.grade)
                 - if char.rank&.positive?
-                  span.text-2xs.text-muted-foreground = "##{char.rank}"
+                  span.text-xs.text-muted-foreground = "##{char.rank}"
               - char_reading = char.lexeme.spoken_set.first
               - if char_reading
                 - char_headline, char_headline_css = headline_reading(char_reading)
-                span.text-2xs.text-muted-foreground lang="zh-TW" class=char_headline_css = char_headline
+                span.text-xs.text-muted-foreground lang="zh-TW" class=char_headline_css = char_headline
               - if char.lexeme.meaning.present?
-                span.truncate.text-2xs.text-muted-foreground style="max-width: 9rem" = char.lexeme.meaning
+                span.truncate.text-xs.text-muted-foreground style="max-width: 9rem" = char.lexeme.meaning
         - else
           .rounded-lg.border.border-dashed.border-border.text-lg.text-muted-foreground lang="zh-TW" class="px-2.5 py-1.5" = char.text

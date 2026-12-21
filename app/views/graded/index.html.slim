@@ -31,7 +31,7 @@
           .flex.items-baseline.justify-between.gap-2
             .text-sm.font-semibold = t("graded.tiers.#{tier.id}")
             - if suggested
-              span.shrink-0.rounded-full.bg-primary/10.px-2.py-0.5.text-2xs.font-medium.text-primary = t("graded.your_level")
+              span.shrink-0.rounded-full.bg-primary/10.px-2.py-0.5.text-xs.font-medium.text-primary = t("graded.your_level")
           p.mt-1.text-xs.text-muted-foreground.tabular-nums
             - if progress&.started?
               = t("graded.tier_progress", read: progress.read, total: progress.total)
