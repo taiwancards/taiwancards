@@ -32,6 +32,18 @@ RSpec.describe Huayu::SentenceProfiler do
     expect(SentenceProfile.find_by(lexeme_id: lexeme.id).difficulty).to(eq(240))
   end
 
+  it "ranks a character by its own frequency, not by the word written the same way" do
+    create(:lexeme, kind: :character, text: "是", data: {"freq_rank" => 3})
+    create(:lexeme, kind: :word, text: "是", data: {"freq_rank" => 900})
+    create(:lexeme, kind: :word, text: "他", data: {"freq_rank" => 900})
+    create(:lexeme, kind: :character, text: "他", data: {"freq_rank" => 10})
+    lexeme = sentence!("他是。", difficulty: 100, segments: %w[他 是])
+
+    run
+
+    expect(SentenceProfile.find_by(lexeme_id: lexeme.id)).to(have_attributes(freq_index: 1, freq_exact: true))
+  end
+
   it "counts a sentence whose stored profile disagrees with its difficulty as stale" do
     lexeme = sentence!("老師說話。", difficulty: 100, segments: %w[老師 說話])
     run

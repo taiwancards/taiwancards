@@ -23,7 +23,11 @@ module Huayu
       "#{vocabulary_digest}:#{rule_digest}"
     end
 
-    RULE_FILES = %w[app/services/lexemes/level_scale.rb app/services/huayu/variant_forms.rb].freeze
+    RULE_FILES = %w[
+      app/services/huayu/sentence_profiler.rb
+      app/services/lexemes/level_scale.rb
+      app/services/huayu/variant_forms.rb
+    ].freeze
 
     def self.rule_digest
       RULE_FILES.map { |path| Digest::SHA256.file(Rails.root.join(path)).hexdigest }.join(":")
@@ -182,7 +186,7 @@ module Huayu
       @tbcl = scales.fetch("tbcl")
       @rank = {}
 
-      Lexeme.where(kind: %i[word character]).pluck(:text, :data).each do |text, data|
+      Lexeme.where(kind: %i[word character]).order(kind: :desc).pluck(:text, :data).each do |text, data|
         rank = data["freq_rank"]&.to_i
         @rank[text] = rank if rank&.positive?
       end
