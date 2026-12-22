@@ -52,4 +52,22 @@ RSpec.describe "Confusable words" do
     expect(response.body).to(include("/en/dict/#{CGI.escape("可以")}"))
     expect(response.body).not_to(include("/en/dict/#{CGI.escape("能")}"))
   end
+
+  it "colors the part that differs between the words, in the characters, the zhuyin and the pinyin", :no_auth do
+    get("/en/pairs/qubing-weibing-shaobing")
+
+    page = Nokogiri::HTML(response.body)
+    marked = page.css("ruby.text-brand .base").map(&:text)
+    expect(marked).to(eq(%w[去 微 少]))
+    expect(page.css(".py-line span.text-brand").map(&:text)).to(eq(%w[qù wéi shǎo]))
+  end
+
+  it "colors only the reading when the words differ by tone alone", :no_auth do
+    get("/en/pairs/mai-mai")
+
+    page = Nokogiri::HTML(response.body)
+    expect(page.css("ruby.text-brand")).to(be_empty)
+    expect(page.css("ruby[class*='--zy-color'] .base").map(&:text)).to(eq(%w[買 賣]))
+    expect(page.css(".py-line span.text-brand").map(&:text)).to(eq(%w[mǎi mài]))
+  end
 end

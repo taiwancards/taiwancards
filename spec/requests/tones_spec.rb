@@ -155,10 +155,11 @@ RSpec.describe "Tones" do
     end
   end
 
-  it "says tone production waits on speech recognition" do
+  it "points to the pronunciation check for saying the tones aloud" do
     get("/tones")
 
-    expect(response.body).to(include(escaped("tones.practice_pending")))
+    expect(response.body).to(include(escaped("tones.practice_aloud")))
+    expect(response.body).to(include(pronunciation_path))
   end
 
   it "reads the tone off a zhuyin reading" do

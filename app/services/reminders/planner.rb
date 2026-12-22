@@ -66,8 +66,8 @@ module Reminders
       return nil if LexemeReview.where(user:, reviewed_on: there.to_date).exists?
       return nil if ReminderDelivery.where(user:, trigger: Schedule::SCHEDULED, created_at: there.all_day).exists?
 
-      summary = Study::TodayDesk.new(user, now: @now).summary
-      waiting = summary[:due] + summary[:new]
+      desk = Study::TodayDesk.new(user, now: @now)
+      waiting = desk.own_due_count + desk.summary[:new]
       waiting.positive? ? Plan.new(user:, trigger: Schedule::SCHEDULED, count: Dose.new(user, now: @now).call(waiting)) : nil
     end
 
@@ -86,7 +86,7 @@ module Reminders
       sent = deliveries.count { |delivery| triggers.include?(delivery.trigger) && day_of(user, delivery) > last_day }
       return nil if sent > step
 
-      due = Study::TodayDesk.new(user, now: @now).summary[:due]
+      due = Study::TodayDesk.new(user, now: @now).own_due_count
       due.positive? ? Plan.new(user:, trigger: triggers[step], count: Dose.new(user, now: @now).call(due)) : nil
     end
 

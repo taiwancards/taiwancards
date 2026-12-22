@@ -12,6 +12,6 @@
   - if line.ru.present?
     = render("shared/line_translate")
   - if readings && (pinyin = readings[line.zh]&.pinyin).present?
-    .py-line lang="zh-Latn" = pinyin
+    .py-line lang="zh-Latn" = reading_text(pinyin)
   - if line.ru.present?
     p.layer-translation.text-sm.leading-relaxed.text-muted-foreground lang="ru" = textbook_prose(line.ru)

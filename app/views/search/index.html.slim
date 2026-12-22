@@ -41,7 +41,9 @@
                 .flex.items-center.gap-2
                   span.truncate.text-sm.font-medium = search_reading(lexeme, @corpus.pinyin.presence || @corpus.text)
                   span.shrink-0.rounded.bg-muted.text-xs.uppercase.tracking-wide.text-muted-foreground class="px-1.5 py-0.5" = lexeme_kind_label(lexeme)
-                - if lexeme.meaning.present?
+                - if lexeme.pointer?
+                  .truncate.text-sm.text-muted-foreground = pointer_summary(lexeme)
+                - elsif lexeme.meaning.present?
                   .truncate.text-sm.text-muted-foreground = lexeme.meaning
             - if lexeme.word? || lexeme.character?
               = render("shared/quick_add", lexeme:)

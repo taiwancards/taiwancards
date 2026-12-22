@@ -10,6 +10,7 @@
       href: @start_path,
       label: t("desk.start"),
       hint: t("desk.start_hint"),
+      secondary: home.lesson_block?,
       stats: [[today[:due], t("desk.due"), "text-amber-500"], [today[:new], t("desk.unseen"), "text-emerald-500"], [home.on_desk, t("desk.on_desk"), nil]])
 
     section.rounded-2xl.border.border-border.bg-card.p-4.space-y-1

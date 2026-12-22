@@ -5,7 +5,7 @@ require "rails_helper"
 RSpec.describe ReminderMailer do
   let(:user) { create(:user) }
 
-  %w[welcome first_cards due_cards still_due last_call scheduled].product(%w[en ru]).each do |trigger, locale|
+  %w[welcome first_cards due_cards still_due scheduled].product(%w[en ru]).each do |trigger, locale|
     it "writes the #{trigger} letter in #{locale} with a way out" do
       count = %w[welcome first_cards].include?(trigger) ? 0 : 21
       delivery = ReminderDelivery.create!(user:, trigger:, count:, path: "/#{locale}/desk", locale:)

@@ -15,7 +15,7 @@
               - reading = profile.sense_reading(sense)
               p.text-sm
                 - if reading
-                  span.mr-2.rounded.bg-muted.text-xs.text-muted-foreground class="px-1.5 py-0.5" lang="zh-TW" = reading
+                  span.mr-2.rounded.bg-muted.text-xs.text-muted-foreground class="px-1.5 py-0.5" lang="zh-TW" = reading_text(reading)
                 = sense.meaning(I18n.locale)
               - sentences = sense.examples.select(&:sentence?)
               - collocations = sense.examples.select(&:collocation?)

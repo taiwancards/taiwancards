@@ -16,5 +16,5 @@ shared:
     first_cards:
       days_after_signup: [1]
     due_cards:
-      days_away: [2, 7, 21]
-      names: [due_cards, still_due, last_call]
+      days_away: [2, 7]
+      names: [due_cards, still_due]

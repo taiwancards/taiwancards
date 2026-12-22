@@ -56,10 +56,11 @@ module Lexemes
 
     def rows
       lexemes.map do |lexeme|
+        said = Huayu::SpokenTones.yi_bu(lexeme.text, lexeme.readings)
         [
           lexeme.text,
-          lexeme.spoken["zhuyin"],
-          lexeme.spoken["pinyin"],
+          said["zhuyin"],
+          said["pinyin"],
           lexeme.meaning(:en),
           lexeme.meaning(:ru),
           lexeme.data["tocfl_level"],

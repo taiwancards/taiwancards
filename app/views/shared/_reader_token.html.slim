@@ -18,6 +18,6 @@
     - elsif unknown && (reading = token.pinyin)
       ruby
         = token.text
-        rt.text-xs.font-normal.text-muted-foreground = reading
+        rt.text-xs.font-normal.text-muted-foreground = reading_text(reading)
     - else
       = token.text

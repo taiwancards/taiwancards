@@ -1,21 +1,23 @@
 - locale = I18n.locale
 - content_for(:title, @lesson.heading(locale))
-- tabs = course_tab_titles(@lesson, characters: @characters.any?)
+- tabs = course_tab_titles(@lesson)
 - primary = "inline-flex min-h-11 items-center rounded-xl bg-primary px-5 text-sm font-semibold text-primary-foreground hover:opacity-90"
 = render("course/progress_bar", slice: @slice)
 
-.py-6.space-y-6 data=persona_attributes
-  = link_to course_path(anchor: @lesson.stage), class: "inline-flex min-h-11 items-center gap-1 text-sm text-muted-foreground hover:text-foreground md:min-h-0" do
-    span ←
-    span = t("course.title")
-
-  - if @starter_hint
-    p#starter-hint.-mt-3.text-sm.text-muted-foreground
-      = link_to t("starter.precourse.hint"), @starter_hint, class: "inline-flex min-h-11 items-center underline underline-offset-2 hover:text-foreground md:min-h-8"
+.pb-6.space-y-6 class="pt-2 md:pt-6" data=persona_attributes
+  .flex.flex-wrap.items-center.gap-x-4.text-sm.text-muted-foreground class="mb-2 md:mb-4"
+    = link_to course_path(anchor: @lesson.stage), class: "inline-flex min-h-11 items-center gap-1 hover:text-foreground md:min-h-8" do
+      span ←
+      span = t("course.title")
+    - if @starter_hint
+      = link_to t("starter.precourse.hint"), @starter_hint, id: "starter-hint", class: "inline-flex min-h-11 items-center underline underline-offset-2 hover:text-foreground md:min-h-8"
 
   header.space-y-2
     .flex.flex-wrap.items-center.gap-2.text-xs.text-muted-foreground
-      span.tabular-nums = course_lesson_number(@lesson)
+      span.tabular-nums lang=own_text_lang
+        = course_lesson_number(@lesson)
+        - if @lesson.minutes.positive?
+          = t("course.next_minutes", count: @lesson.minutes)
       span.rounded-full.border.border-border.px-2.py-0.5 = Huayu::CourseLessons.stage(@lesson.stage)&.band
       span.text-emerald-600 hidden=@completion.nil? data-course-lesson-score=""
         = ("✓ #{@completion.score}/#{@completion.total}" if @completion)
@@ -27,12 +29,13 @@
 
   .group.space-y-4[
     data-controller="tabs course-lesson course-quiz" data-tabs-fragment-value="true"
-    data-course-quiz-total-value=@lesson.task_count
+    data-course-quiz-total-value=@lesson.counted_keys.size data-course-quiz-counted-value=@lesson.counted_keys.to_json
     data-lesson-store=("course-lesson:#{@lesson.slug}" unless @completion) data-lesson-answers=(@answers.to_json if @answers.present?)
     data-lesson-tab=@place_tab
     data-course-lesson-place-url-value=(course_lesson_place_path(@lesson) if authenticated? && @completion.nil?)
     data-course-lesson-label-value="#{course_lesson_number(@lesson)} · #{@lesson.heading(locale)}"
     data-course-lesson-done-text-value=t("course.lesson_done", score: "%{score}", total: "%{total}")
+    data-course-lesson-left-text-value=t("course.left", number: "%{number}")
     data-action="tabs:change->course-lesson#moved course-quiz:tally->course-lesson#tally" ]
     = render("shared/lesson_tabs", label: @lesson.heading(locale), tabs:)
 
@@ -45,23 +48,25 @@
         - case tab
         - when "text"
           = render("course/tab_text", previous: @previous)
+        - when "culture"
+          = render("course/tab_culture")
         - when "words"
           .space-y-4
             - if authenticated?
               - saved, total = reading_word_counts(course_rows(@lesson, @tokens, @labels), @known_ids)
               .flex.flex-wrap.items-center.justify-between.gap-3
                 p.text-sm.tabular-nums.text-muted-foreground = t("reading.my_words_html", saved:, total:)
-                = button_to t("course.make_deck"), course_lesson_deck_path(@lesson), class: "rounded-lg border border-border px-3 py-1.5 text-xs font-medium hover:bg-muted"
+                = button_to t("course.make_deck"), course_lesson_deck_path(@lesson), class: "inline-flex min-h-11 items-center rounded-lg border border-border px-3 text-xs font-medium hover:bg-muted md:min-h-8"
             = render("course/vocabulary", tiers: @lesson.tiers, entries: @entries)
             = render("word_pairs/links", pairs: Huayu::WordPairCourse.for_lesson(@lesson))
+            - if @characters.any?
+              = render("course/characters", entries: @characters)
         - when "grammar"
           .space-y-3
             - @lesson.taught_grammar.each_with_index do |ref, index|
               = render("course/grammar_point", ref:, index:, carrier: @lesson.carrier(ref.slug))
-        - when "characters"
-          = render("course/characters", entries: @characters)
         - when "exercises"
-          = render("course/tab_exercises", title:, primary:)
+          = render("course/tab_exercises", title:, primary:, tabs:)
         - if (following = tabs[at + 1])
           .hidden.justify-end class="group-data-[tabs-ready]:flex"
             button[

@@ -142,7 +142,8 @@ module Huayu
       end
 
       def spoken(text, zhuyin)
-        normalize(SpokenTones.call(text, {"zhuyin" => zhuyin.to_s.strip.gsub(/[[:space:]]+/, " ")})["zhuyin"])
+        written = SpokenTones.plain(zhuyin.to_s).strip.gsub(/[[:space:]]+/, " ")
+        normalize(SpokenTones.plain(SpokenTones.call(text, {"zhuyin" => written})["zhuyin"]))
       end
 
       def normalize(value)

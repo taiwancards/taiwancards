@@ -22,7 +22,12 @@ class PlacementTestsController < ApplicationController
 
     owned_tests.unfinished.destroy_all
     @test = PlacementTest.new(user: current_user, status: :in_progress, intake: {"answers" => answers})
-    @test.advance(bank_for(@test))
+    if @test.intake_result.from_zero? && params[:anyway].blank?
+      @test.start_from_zero
+    else
+      @test.advance(bank_for(@test))
+    end
+
     @test.save!
     remember_guest_test(@test) if current_user.nil?
     redirect_to(placement_path)

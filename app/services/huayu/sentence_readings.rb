@@ -66,8 +66,9 @@ module Huayu
     end
 
     def compose(text, tokens)
+      readings = SpokenReading.in_context(text, tokens.map { |token| token.is_a?(Pin) ? text[token.range] : token })
       pairs = tokens.each_with_index.map do |token, index|
-        token.is_a?(Pin) ? read(token.readings) : spelled(token, SpokenReading.in_context(tokens, index))
+        token.is_a?(Pin) ? read(token.readings) : spelled(token, readings[index])
       end
 
       pairs = said(text, tokens, pairs)
@@ -98,7 +99,7 @@ module Huayu
       [zhuyin, PinyinSpelling.call(token, pinyin)]
     end
 
-    def named(token) = (SegmentationVocabulary.reading(token) if spoken(token).nil?)
+    def named(token) = (SpokenReading.unlisted(token) if spoken(token).nil?)
 
     def reading_for(token)
       return [token, token] unless token.match?(HAN)

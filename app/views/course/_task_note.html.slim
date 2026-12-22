@@ -9,7 +9,7 @@
     p.flex.flex-wrap.items-baseline.gap-x-2
       span.text-base.font-semibold lang="zh-TW" = note.zh
       - if note.reading.present?
-        span.text-xs.text-muted-foreground = note.reading
+        span.text-xs.text-muted-foreground = reading_text(note.reading)
   - if note.body.present?
     p.leading-relaxed = note.body
   - if note.detail.present?

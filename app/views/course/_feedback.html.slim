@@ -1,0 +1,28 @@
+- feedback = @feedback
+- sent = local_assigns.fetch(:sent, false)
+- path = course_lesson_feedback_path(@lesson)
+
+= turbo_frame_tag "course-feedback" do
+  .space-y-2.border-t.border-border.pt-4
+    = form_with url: path, method: :post, class: "flex flex-wrap items-center gap-x-3 gap-y-2" do
+      span#course-feedback-question.text-sm.text-muted-foreground = t("course.feedback.question")
+      .inline-flex.flex-wrap.gap-1 role="group" aria-labelledby="course-feedback-question"
+        - CourseFeedback.ratings.each_key do |rating|
+          - chosen = feedback&.rating == rating
+          button.inline-flex.min-h-11.cursor-pointer.items-center.rounded-full.border.px-3.text-sm.md:min-h-8[
+            type="submit" name="rating" value=rating aria-pressed=chosen.to_s
+            class=(chosen ? "border-primary bg-primary/10 font-medium text-primary" : "border-border text-muted-foreground hover:bg-muted hover:text-foreground") ]
+            = t("course.feedback.#{rating}")
+
+    - if sent
+      p.text-sm.text-muted-foreground role="status" = t("course.feedback.thanks")
+    - else
+      details
+        summary.inline-flex.min-h-11.cursor-pointer.items-center.text-sm.text-muted-foreground.underline.underline-offset-2.hover:text-foreground.md:min-h-8
+          = t("course.feedback.report")
+        = form_with url: path, method: :post, class: "mt-2 max-w-xl space-y-2" do
+          = text_area_tag :report, feedback&.report, rows: 3, maxlength: CourseFeedback::REPORT_LIMIT,
+            placeholder: t("course.feedback.placeholder"), aria: {label: t("course.feedback.report")},
+            class: "block w-full rounded-lg border border-border bg-card px-3 py-2 text-sm"
+          button.inline-flex.min-h-11.cursor-pointer.items-center.rounded-lg.border.border-border.px-3.text-sm.font-medium.hover:bg-muted.md:min-h-8 type="submit"
+            = t("course.feedback.send")

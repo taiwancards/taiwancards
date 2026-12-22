@@ -5,7 +5,7 @@
 - link = "inline-flex min-h-11 items-center text-sm font-medium text-primary underline-offset-2 hover:underline md:min-h-8"
 
 section.rounded-2xl.border.border-brand.p-4.sm:p-5.space-y-3 class="bg-brand-soft"
-  - if starter.underway? && !resume&.current?
+  - if home.starter_first?
     - first = starter.next_lesson
     #precourse.space-y-3 data-precourse=starter.state
       div

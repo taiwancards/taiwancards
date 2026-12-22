@@ -79,6 +79,18 @@ namespace(:huayu) do
     pp(Huayu::SchoolLevelImporter.new.call)
   end
 
+  desc("Build school_levels.json from the NAER TBCL 2026 word list; REPORT names the row-by-row report (TSV)")
+  task(build_tbcl: :environment) do
+    builder = Huayu::TbclListBuilder.new
+    result = builder.call
+    builder.write(result)
+    report = Pathname(ENV.fetch("REPORT") { Rails.root.join("tmp/tbcl_2026/build_report.tsv").to_s })
+    report.write(
+      ([result.report.first.keys.join("\t")] + result.report.map { |row| row.values.join("\t") }).join("\n") + "\n"
+    )
+    pp(result.counts)
+  end
+
   desc("Rank characters & words by Taiwan MOE/TBCL frequency into data.freq_rank (idempotent, offline)")
   task(import_frequency: :environment) do
     pp(Huayu::FrequencyImporter.new.call)

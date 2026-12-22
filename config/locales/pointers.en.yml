@@ -1,0 +1,10 @@
+en:
+  pointers:
+    almost_unused_html: "%{spelling} is almost never used in Taiwan."
+    china_html: "%{spelling} is the word used in China."
+    rare_html: "%{spelling} is rarely used in Taiwan."
+    say_instead: "In Taiwan people say"
+    summary_html: "In Taiwan: %{words}"
+  search:
+    kind:
+      pointer: "Variant"

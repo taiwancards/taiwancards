@@ -43,6 +43,8 @@ header.sticky.top-0.z-40.border-b.border-border
           span.inline-flex.items-center.rounded-full.bg-primary.px-3.text-sm.font-semibold.text-primary-foreground.transition-opacity.group-hover:opacity-90 class="py-1.5"
             = t("auth.login")
 
+      = render "shared/prefs/han_font"
+
       .hidden.md:block
         = render "shared/script_prefs", compact: true
 

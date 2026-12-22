@@ -81,8 +81,8 @@ module Huayu
     def back_reference(lexeme)
       {
         "text" => lexeme.text,
-        "pinyin" => lexeme.page_readings["pinyin"],
-        "zhuyin" => lexeme.page_readings["zhuyin"]
+        "pinyin" => lexeme.page_readings(rule: :yi_bu)["pinyin"],
+        "zhuyin" => lexeme.page_readings(rule: :yi_bu)["zhuyin"]
       }.compact_blank
     end
 

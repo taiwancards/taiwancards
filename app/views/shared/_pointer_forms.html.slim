@@ -1,0 +1,3 @@
+- pointer_forms(text).each do |form, mark|
+  p.text-xs.text-muted-foreground
+    = pointer_mark(mark, link_to(form, dict_entry_path(form), lang: "zh-TW", class: "hover:underline"))

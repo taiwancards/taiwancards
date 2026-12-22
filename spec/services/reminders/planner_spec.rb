@@ -88,6 +88,31 @@ RSpec.describe Reminders::Planner do
     expect(plans.map(&:trigger)).to(contain_exactly("scheduled", "first_cards"))
   end
 
+  it "writes about the learner's own cards, never about words the placement test only marked as known" do
+    visit!(user, evening.to_date - 2)
+    review!(user, at: evening - 40.days, due_at: evening + 10.days)
+    3.times do |index|
+      word = create(:lexeme, kind: :word, text: "測#{index}")
+      LexemeMemory.create!(
+        user:,
+        lexeme: word,
+        facet: :recognition,
+        state: :review,
+        reps: 1,
+        lapses: 0,
+        difficulty: 5.0,
+        stability: 45,
+        due_at: evening - 5.days,
+        activated_at: evening - 60.days
+      )
+    end
+
+    expect(plans).to(be_empty)
+
+    review!(user, at: evening - 40.days, due_at: evening - 1.day)
+    expect(plans.map { |plan| [plan.trigger, plan.count] }).to(eq([["due_cards", 1]]))
+  end
+
   it "offers a starter dose instead of the whole backlog" do
     visit!(user, evening.to_date - 2)
     25.times { review!(user, at: evening - 40.days) }

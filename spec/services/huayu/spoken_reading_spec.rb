@@ -60,4 +60,65 @@ RSpec.describe Huayu::SpokenReading do
     expect(described_class.pieces("氣候溫和", known.method(:include?))).to(eq(%w[氣候 溫和]))
     expect(described_class.pieces("和局", known.method(:include?))).to(eq(%w[和 局]))
   end
+
+  describe ".in_context" do
+    def said(marked)
+      units = marked.split
+      at = units.index { |unit| unit.start_with?("*") }
+      units[at] = units[at].delete_prefix("*")
+      described_class.in_context(units.join, units.grep(/\p{Han}/))[at]&.fetch("pinyin")
+    end
+
+    {
+      "這 條 路 很 *長" => "cháng",
+      "排隊 的 人 好 *長" => "cháng",
+      "多 *長 時間" => "cháng",
+      "時間 不 *長" => "cháng",
+      "他 *長 得 很 高" => "zhǎng",
+      "我 *得 走 了" => "děi",
+      "寫 *得 十分 好" => "de",
+      "說 *得 對" => "de",
+      "慢慢 *地 走" => "de",
+      "這 塊 *地 很 大" => "dì",
+      "這 *匹 馬" => "pī",
+      "*倒 水" => "dào",
+      "我 *教 你" => "jiāo",
+      "好 *累 啊" => "lèi",
+      "請 *還 給 我" => "huán",
+      "我 *還 沒 吃" => "hái",
+      "研究所 *所長" => "suǒzhǎng",
+      "發揮 *所長" => "suǒcháng",
+      "塑膠袋 *盛裝 高溫 食品" => "chéngzhuāng",
+      "我 的 *曾 祖母" => "zēng",
+      "我 姓 *曾" => "zēng",
+      "發射 砲 *彈" => "dàn",
+      "三 *個人" => "gerén",
+      "我 *個人 的 意見" => "gèrén",
+      "*噍 吧 哖" => "jiāo",
+      "我 看 *得到" => "dedào",
+      "他 *得到 機會" => "dédào"
+    }.each do |sentence, pinyin|
+      it "reads #{sentence.delete(" ").sub("*", "·")} as #{pinyin}" do
+        expect(said(sentence)).to(eq(pinyin))
+      end
+    end
+
+    it "sees a pause and a number between two words" do
+      expect(described_class.in_context("不會很，長得快", %w[不會 很 長 得 快])[2]["pinyin"]).to(
+        eq("zhǎng")
+      )
+      expect(described_class.in_context("長5公里", %w[長 公里])[0]["pinyin"]).to(eq("cháng"))
+    end
+
+    it "leaves a character on its own and characters with one reading to the dictionary" do
+      expect(described_class.in_context("長", %w[長])).to(eq([]))
+      expect(described_class.in_context("你好嗎", %w[你好 嗎])).to(eq([]))
+    end
+  end
+
+  it "reads a word without a card the way the Ministry dictionary does" do
+    expect(described_class.unlisted("長頸鹿")).to(
+      eq("pinyin" => "chángjǐnglù", "zhuyin" => "ㄔㄤˊ ㄐㄧㄥˇ ㄌㄨˋ")
+    )
+  end
 end

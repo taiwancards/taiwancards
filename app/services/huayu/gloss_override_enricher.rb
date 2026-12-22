@@ -4,7 +4,7 @@ module Huayu
   class GlossOverrideEnricher
     PATH = AppData.path("huayu/gloss_overrides.json")
 
-    OWNED_ELSEWHERE = %i[measure_word radical particle grammar].freeze
+    OWNED_ELSEWHERE = %i[measure_word radical particle grammar pointer].freeze
 
     def initialize(path: PATH, curated: CuratedGlosses.new)
       @path = Pathname(path)

@@ -94,10 +94,11 @@ class PracticeController < ApplicationController
       .curriculum_order
       .limit(60)
       .map { |lexeme|
+        said = Huayu::SpokenTones.yi_bu(lexeme.text, lexeme.readings)
         {
           text: lexeme.text,
-          prompt: mode == "hanzi" ? lexeme.text : lexeme.spoken["pinyin"],
-          zhuyin: lexeme.spoken["zhuyin"],
+          prompt: mode == "hanzi" ? lexeme.text : said["pinyin"],
+          zhuyin: said["zhuyin"],
           meaning: lexeme.meaning(I18n.locale)
         }
       }

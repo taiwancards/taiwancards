@@ -21,9 +21,14 @@ RSpec.describe "Learner journeys across days" do
 
   def lexicon
     @words = Array.new(40) do |index|
-      parent = create(:lexeme, kind: :word, text: "詞#{index}", data: {"tbcl_grade" => 1, "freq_rank" => index + 1})
+      parent = create(
+        :lexeme,
+        kind: :word,
+        text: "詞#{index}",
+        data: {"tocfl_level" => "Novice1", "freq_rank" => index + 1}
+      )
       2.times do |position|
-        child = create(:lexeme, kind: :character, text: "字#{index}#{position}", data: {"tbcl_grade" => 1})
+        child = create(:lexeme, kind: :character, text: "字#{index}#{position}", data: {"tocfl_level" => "Novice1"})
         LexemeLink.create!(parent:, child:, position:)
       end
 
@@ -31,7 +36,7 @@ RSpec.describe "Learner journeys across days" do
     end
 
     @upper = Array.new(20) do |index|
-      create(:lexeme, kind: :word, text: "高#{index}", data: {"tbcl_grade" => 2, "freq_rank" => 100 + index})
+      create(:lexeme, kind: :word, text: "高#{index}", data: {"tocfl_level" => "Novice2", "freq_rank" => 100 + index})
     end
   end
 
@@ -104,7 +109,7 @@ RSpec.describe "Learner journeys across days" do
 
   it "serves a word the learner added from the dictionary" do
     user = learner(level: "1")
-    added = create(:lexeme, kind: :word, text: "經濟", data: {"tbcl_grade" => 5, "freq_rank" => 3_000})
+    added = create(:lexeme, kind: :word, text: "經濟", data: {"tocfl_level" => "B1", "freq_rank" => 3_000})
     sit(user, at: day(1))
     travel_to(day(1) + 1.hour)
     Lexemes::Activator.new(user:).call(added)
@@ -138,7 +143,7 @@ RSpec.describe "Learner journeys across days" do
 
   it "keeps giving a learner with a backlog some new material" do
     user = learner(level: "1")
-    LexemeMemory.owned_by(user).where.not(state: :unseen).update_all(due_at: start - 1.day)
+    LexemeMemory.owned_by(user).where.not(state: :unseen).update_all(due_at: start - 1.day, reps: 3)
     backlog = due_now(user)
 
     news = (1..5).map { |number| sit(user, at: day(number)).count { |card| card[:kind] == :new } }

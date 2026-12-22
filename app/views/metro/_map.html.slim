@@ -1,0 +1,55 @@
+- points = city.points
+- labels = city.labels
+- hub_x, hub_y = points[city.hub.key]
+.flex.flex-wrap.items-center.justify-between.gap-x-4.gap-y-2
+  .flex.flex-wrap.gap-x-4.gap-y-2
+    - city.lines.each do |line|
+      .flex.items-center.gap-2
+        span.size-3.rounded-full.border.border-foreground style="background-color: #{line.color}"
+        span.text-xs.font-medium lang="zh-TW" = line.name
+  .hidden.gap-2 data-metro-map-target="zoom"
+    button.flex.size-11.items-center.justify-center.rounded-lg.border.border-border.text-lg.font-semibold[
+      type="button" aria-label=t("metro.zoom_out") title=t("metro.zoom_out") data-metro-map-target="smaller"
+      data-action="metro-map#smaller" class="hover:bg-muted disabled:opacity-40 md:size-9" ]
+      | −
+    button.flex.size-11.items-center.justify-center.rounded-lg.border.border-border.text-lg.font-semibold[
+      type="button" aria-label=t("metro.zoom_in") title=t("metro.zoom_in") data-metro-map-target="larger"
+      data-action="metro-map#larger" class="hover:bg-muted disabled:opacity-40 md:size-9" ]
+      | +
+
+.overflow-auto.overscroll-x-contain.rounded-2xl.border.border-border.bg-card[
+  class="max-h-[70vh]" role="region" tabindex="0" data-metro-map-target="viewport"
+  aria-label=t("metro.map_label", city: t("metro.cities.#{city.key}")) ]
+  svg.mx-auto.block.h-auto.max-w-none.touch-manipulation[
+    viewBox="0 0 #{city.width} #{city.height}" style="width: #{city.width}px" lang="zh-TW" aria-hidden="true"
+    data-metro-map-target="map" data-width=city.width data-hub="#{hub_x},#{hub_y}" ]
+    - %w[casing track].each do |layer|
+      - city.lines.each do |line|
+        - line.runs.each do |run|
+          - course = city.path(run).map { |pair| pair.join(",") }.join(" ")
+          polyline[
+            fill="none" stroke-linecap="round" stroke-linejoin="round" points=course
+            stroke=(layer == "casing" ? "var(--muted-foreground)" : line.color) stroke-width=(layer == "casing" ? 6.5 : 4.5) ]
+
+    - city.stations.each do |station|
+      - x, y = points[station.key]
+      - label = labels[station.key]
+      - lines = Huayu::MetroMap.lines_at(station)
+      - transfer = lines.size > 1 || Huayu::MetroMap.transfers_from(station).any?
+      g.cursor-pointer[
+        data-station=station.key data-active="false" data-action="click->metro-map#open"
+        class="data-[active=true]:[&_circle]:stroke-[var(--brand)] data-[active=true]:[&_text]:fill-[var(--brand)] data-[active=true]:[&_text]:font-bold" ]
+        title = [*station.codes, station.printed].join(" ")
+        circle cx=x cy=y r="12" fill="transparent" stroke="none"
+        - if label.from
+          line[
+            x1=label.from[0].round(1) y1=label.from[1].round(1) x2=label.to[0].round(1) y2=label.to[1].round(1)
+            stroke="var(--muted-foreground)" stroke-width="1" ]
+        circle[
+          cx=x cy=y r=(transfer ? 6 : 4.5) fill=(transfer ? "var(--card)" : lines.first.first.color)
+          stroke="var(--foreground)" stroke-width=(transfer ? 2 : 1) ]
+        text[
+          x=label.x.round(1) y=label.y.round(1) text-anchor="middle" dominant-baseline="central"
+          font-size=Huayu::MetroLabels::FONT fill="var(--foreground)" stroke="var(--card)" stroke-width="3"
+          stroke-linejoin="round" paint-order="stroke" data-label=station.key ]
+          = station.name

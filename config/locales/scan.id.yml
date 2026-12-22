@@ -3,7 +3,7 @@ id:
     title: Pindai foto
     lede: >-
       Foto halaman buku pelajaran, pengumuman, menu, atau kantong obat, atau tempel tangkapan layar obrolan. Teks di
-      dalamnya kembali supaya bisa kamu perbaiki, periksa kata demi kata, lalu jadikan dek.
+      dalamnya ditampilkan supaya bisa kamu perbaiki, periksa kata demi kata, lalu jadikan dek.
     from_reader: Atau pindai foto maupun tangkapan layar
     remaining:
       one: "Sisa %{count} dari %{daily} pindaian hari ini"

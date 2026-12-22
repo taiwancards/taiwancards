@@ -4,7 +4,7 @@ module Lexemes
   class Search
     LIMIT = 10
     CANDIDATES = 80
-    KINDS = %w[character word collocation radical measure_word].freeze
+    KINDS = %w[character word collocation radical measure_word pointer].freeze
 
     EXACT = 0
     TONED = 1
@@ -117,7 +117,7 @@ module Lexemes
     end
 
     def exact_texts(parsed)
-      [*Huayu::ErhuaSpellings.spellings(parsed.raw), *Huayu::VariantForms.tai_twins(parsed.raw)]
+      [parsed.raw, *Huayu::VariantForms.tai_twins(parsed.raw)]
     end
 
     def bindings(parsed)

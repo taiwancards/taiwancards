@@ -1,0 +1,10 @@
+vi:
+  pointers:
+    almost_unused_html: "Ở Đài Loan hầu như không ai dùng %{spelling}."
+    china_html: "%{spelling} là cách nói ở Trung Quốc."
+    rare_html: "Ở Đài Loan ít người dùng %{spelling}."
+    say_instead: "Ở Đài Loan người ta nói"
+    summary_html: "Ở Đài Loan: %{words}"
+  search:
+    kind:
+      pointer: "Biến thể"

@@ -10,6 +10,7 @@ class DictController < ApplicationController
 
   PER_PAGE = 60
   KINDS = Lexeme::DICTIONARY_KINDS
+  ENTRY_KINDS = [*KINDS, :pointer].freeze
 
   def index
     @levels = Huayu::TocflReadiness.new(user: current_user).levels
@@ -44,13 +45,17 @@ class DictController < ApplicationController
     entry = find_entry(@text)
 
     if entry.nil?
-      spellings = Huayu::ErhuaSpellings.spellings(@text)
-      neighbor = Lexeme.visible_to(current_user).find_by(kind: %i[character radical], text: spellings)
+      variant = find_variant(@text)
+      return redirect_to(dict_entry_path(variant.text)) if variant
+
+      neighbor = Lexeme.visible_to(current_user).find_by(kind: %i[character radical], text: @text)
       neighbor ||= Lexeme.visible_to(current_user).find_by(id: @text) if @text.match?(/\A\d+\z/)
       return redirect_to(lexeme_page_path(neighbor)) if neighbor
 
       return render(:missing, status: :not_found)
     end
+
+    return show_pointer(entry) if entry.pointer?
 
     @variants = Huayu::VariantForms.new(user: current_user).call(entry)
     @spelling = entry.text
@@ -92,9 +97,21 @@ class DictController < ApplicationController
   end
 
   def find_entry(text)
-    spellings = Huayu::ErhuaSpellings.spellings(text)
-    found = Lexeme.visible_to(current_user).where(kind: KINDS).index_by_spelling(spellings, preference: KINDS)
-    found.values_at(*spellings).compact.first
+    Lexeme.visible_to(current_user).where(kind: ENTRY_KINDS).index_by_spelling(text, preference: ENTRY_KINDS)[text]
+  end
+
+  def find_variant(text)
+    spellings = Huayu::VariantForms.new(user: current_user).spellings(text) - [text]
+    return nil if spellings.empty?
+
+    Lexeme.visible_to(current_user).where(kind: KINDS, text: spellings).in_order_of(:text, spellings).first
+  end
+
+  def show_pointer(entry)
+    @entry = entry
+    found = Lexeme.visible_to(current_user).where(kind: Huayu::TextAnalyzer::TOKEN_KINDS)
+    @equivalents = found.index_by_spelling(entry.pointer_equivalents, preference: Huayu::TextAnalyzer::KIND_PREFERENCE)
+    render(:pointer)
   end
 
   def level_lexeme_ids(level)

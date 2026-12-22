@@ -7,6 +7,7 @@ const WANTED = 5;
 const COMMON_CONTOUR = 0.03;
 const STRONG_PAIR = 1;
 const RARE_RATE = 0.08;
+const REPEATED_TONE = -0.26;
 const MALE_LEAN = 0.7;
 const FEMALE_LEAN = 0.3;
 const STORAGE_KEYS = { id: "ind" };
@@ -67,9 +68,7 @@ export default class extends Controller {
   }
 
   syllables(text) {
-    const clean = String(text || "")
-      .toLowerCase()
-      .replace(/[^a-z]/g, "");
+    const clean = this.bare(text);
     if (!clean) return [];
     const parts = clean.match(
       /[^aeiouv]*[aeiouv]+[^aeiouv]*?(?=[^aeiouv]*[aeiouv]|$)/g,
@@ -81,8 +80,10 @@ export default class extends Controller {
     return String(pinyin || "")
       .normalize("NFD")
       .replace(/[̀-ͯ]/g, "")
-      .replace(/[^a-z]/gi, "")
-      .toLowerCase();
+      .toLowerCase()
+      .replaceAll("đ", "d")
+      .replaceAll("ß", "ss")
+      .replace(/[^a-z]/g, "");
   }
 
   similarity(a, b) {
@@ -228,7 +229,7 @@ export default class extends Controller {
       for (const b of seconds) {
         if (a.text === b.text) continue;
         const pmi = pmiMap.get(a.text + b.text);
-        const repeat = a.tone && a.tone === b.tone ? -0.9 : 0;
+        const repeat = a.tone && a.tone === b.tone ? REPEATED_TONE : 0;
         out.push({
           chars: [a, b],
           pmi,

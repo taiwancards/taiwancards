@@ -23,6 +23,33 @@ module StarterHelper
     starter_sequence(lexeme)
   end
 
+  def starter_phrase_audio(phrase)
+    Huayu::StarterTrack.phrase_lexemes(phrase).each do |lexeme|
+      audio = audio_for(lexeme)
+      return audio if audio
+    end
+
+    nil
+  end
+
+  def starter_text_size(text)
+    case text.scan(HAN).size
+    when ..2
+      "text-5xl"
+    when ..7
+      "text-3xl sm:text-5xl"
+    else
+      "text-2xl sm:text-4xl"
+    end
+  end
+
+  def starter_size(lesson)
+    [
+      (t("starter.intro_symbols", count: lesson.symbols.size) if lesson.symbols.any?),
+      (t("starter.intro_words", count: lesson.words.size) if lesson.words.any?)
+    ].compact.join(" · ")
+  end
+
   def starter_tone_note(lexeme)
     syllables = Huayu::PronunciationTarget.new(lexeme).syllables
     return nil if syllables.empty?
@@ -75,7 +102,7 @@ module StarterHelper
   def starter_zhuyin_tone(syllable) = syllable.start_with?(NEUTRAL) ? 5 : TONE_MARKS.fetch(syllable[-1], 1)
 
   def starter_sequence(lexeme)
-    syllables = lexeme.headline_zhuyin.to_s.split
+    syllables = Huayu::SpokenTones.plain(lexeme.headline_zhuyin).to_s.split
     return nil if syllables.empty? || syllables.size != lexeme.text.length
 
     tones = syllables.map { |syllable| starter_zhuyin_tone(syllable) }

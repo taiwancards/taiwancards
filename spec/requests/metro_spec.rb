@@ -3,86 +3,56 @@
 require "rails_helper"
 
 RSpec.describe "Metro map" do
-  let(:path) { Rails.root.join("tmp/metro_spec.json") }
-
-  before do
-    path.write(
-      [
-        {
-          "text" => "台北車站",
-          "pinyin" => "Táiběi Chēzhàn",
-          "en" => "Taipei Main Station",
-          "origin" => "taiwanese-mandarin",
-          "register" => "neutral",
-          "domain" => "transport",
-          "lines" => {"淡水信義線" => 8, "板南線" => 11},
-          "lat" => 25.046,
-          "lon" => 121.517
-        },
-        {
-          "text" => "西門",
-          "pinyin" => "Xīmén",
-          "en" => "Ximen",
-          "origin" => "taiwanese-mandarin",
-          "register" => "neutral",
-          "domain" => "transport",
-          "lines" => {"板南線" => 10},
-          "lat" => 25.042,
-          "lon" => 121.508
-        },
-        {
-          "text" => "珍奶",
-          "pinyin" => "zhēnnǎi",
-          "en" => "bubble tea",
-          "origin" => "abbreviation",
-          "register" => "casual",
-          "domain" => "food"
-        }
-      ].to_json
-    )
-    Huayu::TaiwanEverydayImporter.new(path:).call
-  end
-
-  after { path.delete if path.exist? }
-
-  it "draws every line that has stations" do
-    sign_in(create(:user))
-
+  def page
     get(metro_path)
-
     expect(response).to(have_http_status(:ok))
-    expect(response.body).to(include("台北車站", "西門", "板南線", "淡水信義線"))
+    Nokogiri::HTML(response.body)
   end
 
-  it "keeps non-station vocabulary off the map" do
-    sign_in(create(:user))
+  def cards(document, city) = JSON.parse(document.at("#lesson-#{city}")["data-metro-map-cards-value"])
 
-    get(metro_path)
+  it "has a tab for every city" do
+    document = page
 
-    node = Nokogiri::HTML(response.body).at("[data-metro-map-cards-value]")
-    expect(JSON.parse(node["data-metro-map-cards-value"]).keys).not_to(include("珍奶"))
-    expect(response.body).not_to(include("data-station=\"珍奶\""))
+    expect(document.css("[role=tab]").pluck("data-tab-name")).to(eq(%w[taipei taoyuan taichung kaohsiung]))
+    expect(document.css("[role=tabpanel]").pluck("id"))
+      .to(eq(%w[lesson-taipei lesson-taoyuan lesson-taichung lesson-kaohsiung]))
   end
 
-  it "ships the card data every station needs, interchanges included" do
-    sign_in(create(:user))
+  it "labels every station on the map and lists it below" do
+    document = page
 
-    get(metro_path)
+    Huayu::MetroMap.cities.each do |city|
+      panel = document.at("#lesson-#{city.key}")
+      keys = city.stations.map(&:key)
 
-    node = Nokogiri::HTML(response.body).at("[data-metro-map-cards-value]")
-    cards = JSON.parse(node["data-metro-map-cards-value"])
-
-    expect(cards.keys).to(contain_exactly("台北車站", "西門"))
-    expect(cards["台北車站"]).to(include("zhuyin" => "ㄊㄞˊ ㄅㄟˇ ㄔㄜ ㄓㄢˋ"))
-    expect(cards["台北車站"]["lines"]).to(eq(["淡水信義線", "板南線"]))
-    expect(cards["西門"]["href"]).to(eq(dict_entry_path(text: "西門")))
+      expect(panel.css("svg text").pluck("data-label")).to(match_array(keys))
+      expect(panel.css("ol button").pluck("data-station").uniq).to(match_array(keys))
+      expect(cards(document, city.key).keys).to(match_array(keys))
+    end
   end
 
-  it "puts an interchange on both of its lines" do
-    sign_in(create(:user))
+  it "ships the card data every station needs, transfers included" do
+    create(:lexeme, kind: :word, text: "臺北車站", meanings: {"en" => "Taipei Main Station (MRT station)"})
+    document = page
 
-    get(metro_path)
+    expect(cards(document, "taipei")["TRTC-R10"]).to(
+      include(
+        "text" => "台北車站",
+        "zhuyin" => a_string_including("ㄔㄜ ㄓㄢˋ"),
+        "official" => "Taipei Main Station",
+        "meaning" => "Taipei Main Station (MRT station)",
+        "lines" => ["淡水信義線 R10", "板南線 BL12", "桃園機場捷運 A1 台北車站"],
+        "href" => dict_entry_path(text: "臺北車站")
+      )
+    )
+    expect(cards(document, "kaohsiung")["KLRT-C5"]).not_to(include("href", "meaning"))
+  end
 
-    expect(response.body.scan("台北車站").size).to(be >= 2)
+  it "shows the Japanese name the operator gives" do
+    read_in("ja")
+    document = in_locale(:ja) { page }
+
+    expect(cards(document, "kaohsiung")["KRTC-R17"]).to(include("official" => "ワールドゲームズ"))
   end
 end

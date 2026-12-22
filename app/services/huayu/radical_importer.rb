@@ -3,6 +3,7 @@
 module Huayu
   class RadicalImporter
     PATH = AppData.path("huayu/kangxi_radicals.json")
+    MINISTRY_PATH = AppData.path("huayu/moe_radicals.json")
     SOURCE = "Kangxi 214"
 
     VARIANTS = {
@@ -57,8 +58,9 @@ module Huayu
       "辵" => "辶"
     }.freeze
 
-    def initialize(path: PATH)
+    def initialize(path: PATH, ministry_path: MINISTRY_PATH)
       @path = Pathname(path)
+      @ministry_path = Pathname(ministry_path)
     end
 
     def call
@@ -100,23 +102,32 @@ module Huayu
     def link_characters(index)
       linked = 0
       unmatched = Hash.new(0)
+      ministry = JSON.parse(@ministry_path.read)
       Lexeme.where(kind: :character).find_each do |char|
-        form = char.data["radical"]
+        form = ministry[char.text] || char.data["radical"]
         next if form.blank?
 
-        canonical = VARIANTS[form] || form
+        canonical = canonical_for(form, char.data["decomposition"])
         radical = index[canonical]
         if radical.nil?
           unmatched[form] += 1
           next
         end
 
-        char.data = char.data.merge("radical_number" => radical.data["number"], "radical_canonical" => canonical)
+        char.data = char
+          .data
+          .merge("radical" => form, "radical_number" => radical.data["number"], "radical_canonical" => canonical)
         char.save! if char.changed?
         linked += 1
       end
 
       [linked, unmatched.sort_by { |_, count| -count }.first(10).to_h]
+    end
+
+    def canonical_for(form, decomposition)
+      return "邑" if form == "阝" && decomposition.to_s.start_with?("⿰") && decomposition.to_s.end_with?("阝")
+
+      VARIANTS[form] || form
     end
   end
 end

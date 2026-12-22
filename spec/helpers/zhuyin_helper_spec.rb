@@ -48,4 +48,18 @@ RSpec.describe ZhuyinHelper do
       expect(helper.zhuyin_clips("ㄅㄚˋ")).to(eq([["ㄅ", "/zhuyin/ㄅ.opus"], ["ㄚ", "/zhuyin/ㄚ.opus"]]))
     end
   end
+
+  it "prints the dictionary tone of a changed syllable small beside the spoken one" do
+    html = Nokogiri::HTML.fragment(helper.reading_text("hén\u2063ˇhǎo"))
+
+    expect(html.text).to(eq("hénˇhǎo"))
+    expect(html.css(".tone-base").map(&:text)).to(eq(["ˇ"]))
+  end
+
+  it "puts the dictionary tone inside the ruby of a changed syllable" do
+    html = Nokogiri::HTML.fragment(helper.zhuyin_ruby("很好", "ㄏㄣˊ\u2063ˇ ㄏㄠˇ"))
+
+    expect(html.css("rt").first.css(".t, .tone-base").map(&:text)).to(eq(%w[ˊ ˇ]))
+    expect(html.text).not_to(include("\u2063"))
+  end
 end

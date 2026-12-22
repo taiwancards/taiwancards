@@ -13,6 +13,7 @@ html lang=I18n.locale class=html_preference_classes
     link rel="apple-touch-icon" href="/apple-touch-icon.png?v=6"
     link rel="manifest" href=pwa_manifest_path(locale: I18n.locale)
     = stylesheet_link_tag :app
+    = render "shared/han_font_boot"
     = javascript_importmap_tags
 
   body.min-h-dvh.bg-background.text-foreground.antialiased data-controller="offline-boot"

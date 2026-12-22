@@ -1,7 +1,7 @@
 - notes = local_assigns.fetch(:notes)
 
 section.space-y-3
-  h2.text-sm.font-semibold.uppercase.tracking-wide.text-muted-foreground = t("course.usage")
+  h3.text-sm.font-semibold.uppercase.tracking-wide.text-muted-foreground = t("course.usage")
   ul.space-y-2
     - notes.each do |note|
       li.min-w-0.space-y-1.rounded-xl.border.border-amber-400.px-4.py-3.text-sm.leading-relaxed class="bg-amber-500/10"

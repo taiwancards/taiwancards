@@ -14,6 +14,7 @@ module Admin
       @result = @log.load(days)
       @learners = Admin::ReviewLog.learners
       @deleted_reviews = Admin::ReviewLog.deleted_reviews?
+      @lesson_feedback = Admin::LessonFeedback.new
     end
 
     private

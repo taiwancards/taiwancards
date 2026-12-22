@@ -26,7 +26,7 @@ section.space-y-4 data-controller="choice-keys"
       p.mx-auto.break-words.font-bold lang=item["prompt_lang"] class=placement_prompt_class(item)
         = item["prompt"]
     - if item["hint"].present?
-      p.mx-auto.text-base.text-muted-foreground = item["hint"]
+      p.mx-auto.text-base.text-muted-foreground = reading_text(item["hint"])
 
   .grid.gap-2
     - item["choices"].each_with_index do |choice, index|

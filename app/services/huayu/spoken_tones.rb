@@ -9,22 +9,65 @@ module Huayu
     ALTERNATIVES = " / "
     ERHUA = "兒"
     ERHUA_TAIL = /(?<=[[:alpha:]])r(?![[:alpha:]])/
+    BASE = "\u2063"
+    BASE_MARKS = {1 => "ˉ", 2 => "ˊ", 3 => "ˇ", 4 => "ˋ"}.freeze
+    MARKED = /#{BASE}[#{BASE_MARKS.values.join}]/o
+    RULES = {surface: :surface_tones, yi_bu: :yi_bu_tones}.freeze
 
     module_function
 
-    def call(text, reading, words: nil)
-      return reading if reading.blank? || !changing?(text)
+    def call(text, reading, words: nil, rule: :surface)
+      return reading if reading.blank? || !changing?(text, rule:)
 
       chars = text.scan(HAN)
-      tones = spoken(text, chars, base_tones(text, reading), TextReading.spoken_words(words, chars).map(&:join))
-      respell(text, reading, tones)
+      units = TextReading.spoken_words(words, chars).map(&:join)
+      respell(text, reading, spoken(text, chars, base_tones(text, reading), units, rule:))
     end
+
+    def yi_bu(text, reading) = plain(call(text, reading, rule: :yi_bu))
 
     def pair(text, zhuyin, pinyin, words: nil)
       call(text, {"zhuyin" => zhuyin, "pinyin" => pinyin}, words:).values_at("zhuyin", "pinyin")
     end
 
-    def changing?(text) = text.to_s.length > 1 && text.match?(CHANGING)
+    def changing?(text, rule: :surface)
+      return text.to_s.length > 1 && text.match?(CHANGING) if rule == :yi_bu
+
+      text.to_s.scan(HAN).size > 1
+    end
+
+    def plain(value)
+      case value
+      when String
+        value.gsub(MARKED, "")
+      when Hash
+        value.transform_values { |item| plain(item) }
+      when Array
+        value.map { |item| plain(item) }
+      else
+        value
+      end
+    end
+
+    def base(value)
+      value.to_s.gsub(/([^[:space:]]+?)#{MARKED}/o) { |run| restored(run.sub(MARKED, ""), BASE_MARKS.key(run[-1])) }
+    end
+
+    def restored(run, tone)
+      return ReadingQuery.toned_zhuyin(ReadingForms.plain_zhuyin(run), tone) if run.match?(/\p{Bopomofo}/)
+
+      at = run.rindex(/[#{Zhuyin::TONED_VOWELS.keys.join}]/o)
+      return run if at.nil?
+
+      vowel = Zhuyin::TONED_VOWELS[run[at]].first
+      run.dup.tap { |out| out[at] = ReadingForms::MARKED_VOWELS.fetch([vowel, tone], vowel) }
+    end
+
+    def parts(value) = value.to_s.split(/(#{MARKED})/o).reject(&:empty?).map { |part| based(part) }
+
+    def based(part) = part.match?(/\A#{MARKED}\z/o) ? [part.delete(BASE), true] : [part, false]
+
+    def mark(tone) = "#{BASE}#{BASE_MARKS.fetch(tone)}"
 
     def across(text, units)
       return Array.new(units.size) unless changing?(text)
@@ -38,8 +81,9 @@ module Huayu
       sizes.map { |size| tones.shift(size) }
     end
 
-    def spoken(text, chars, base_tones, words)
-      ToneSandhi.yi_bu_tones(
+    def spoken(text, chars, base_tones, words, rule: :surface)
+      ToneSandhi.public_send(
+        RULES.fetch(rule),
         chars:,
         base_tones:,
         phrase_starts: TextReading.phrase_starts(text),
@@ -110,7 +154,9 @@ module Huayu
     def respell(text, reading, tones)
       return reading if reading.blank? || tones.nil?
 
-      targets = text.scan(HAN).zip(tones).map { |char, tone| [char, (tone if CITATION.key?(char))] }
+      targets = text.scan(HAN).zip(tones, base_tones(text, reading)).map { |char, tone, base|
+        [char, (tone if tone && (tone != base || CITATION.key?(char))), base]
+      }
       changed = {"zhuyin" => method(:zhuyin), "pinyin" => method(:pinyin)}.filter_map do |key, spell|
         value = reading[key]
         if value.present?
@@ -123,35 +169,40 @@ module Huayu
 
     def zhuyin(variant, targets)
       syllables = variant.split(/[[:space:]]+/).reject(&:empty?)
-      tones = aligned(targets, syllables.size)
-      return variant if tones.nil?
+      found = aligned(targets, syllables.size)
+      return variant if found.nil? || found.none?(&:first)
 
       syllables
-        .zip(tones)
-        .map { |syllable, tone|
-          tone ? ReadingQuery.toned_zhuyin(ReadingForms.plain_zhuyin(syllable), tone) : syllable
+        .zip(found)
+        .map { |syllable, (tone, base)|
+          next syllable unless tone
+
+          ReadingQuery.toned_zhuyin(ReadingForms.plain_zhuyin(syllable), tone) + noted(tone, base)
         }
         .join(" ")
     end
 
     def pinyin(variant, targets)
       syllables = syllables(variant)
-      tones = aligned(targets, syllables.size)
-      return variant if tones.nil?
+      found = aligned(targets, syllables.size)
+      return variant if found.nil?
 
       out = +""
       from = 0
-      syllables.zip(tones) do |syllable, tone|
+      syllables.zip(found) do |syllable, (tone, base)|
         at = variant.downcase.index(syllable.downcase, from)
         return variant if at.nil?
 
         stop = at + syllable.length
-        out << variant[from...at] << (tone ? toned(variant[at...stop], tone) : variant[at...stop])
+        out << variant[from...at]
+        out << (tone ? toned(variant[at...stop], tone) + noted(tone, base) : variant[at...stop])
         from = stop
       end
 
       out << variant[from..]
     end
+
+    def noted(tone, base) = (tone == base || !BASE_MARKS.key?(base)) ? "" : mark(base)
 
     def aligned(targets, size)
       chars = spelled_chars(targets.map(&:first), size)
@@ -161,7 +212,7 @@ module Huayu
         targets = targets.reject.with_index { |(char, _), index| char == ERHUA && index.positive? }
       end
 
-      targets.map(&:last)
+      targets.map { |_, tone, base| [tone, base] }
     end
 
     def toned(syllable, tone)

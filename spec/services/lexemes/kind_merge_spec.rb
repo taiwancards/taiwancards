@@ -103,6 +103,36 @@ RSpec.describe Lexemes::KindMerge do
     expect(LexemeLink.where(parent_id: keeper.id).pluck(:child_id)).to(eq([child.id]))
   end
 
+  it "folds a spelling Taiwan does not use into the usual one, cards, reviews and decks included" do
+    keeper = create(:lexeme, kind: :word, text: "接著", meanings: {"en" => "then"})
+    loser = create(:lexeme, kind: :word, text: "接着", meanings: {"en" => "next"})
+    both, only = Array.new(2) { create(:user) }
+    kept = LexemeMemory.create!(user: both, lexeme: keeper, facet: :recognition, activated_at: Time.current)
+    [both, only].each do |user|
+      LexemeMemory.create!(user:, lexeme: loser, facet: :recognition, activated_at: Time.current)
+    end
+
+    deck = Collection.create!(kind: :manual, name: "Mine", user: only)
+    deck.add_lexemes([loser.id])
+    shared = DeckShare.create!(
+      user: only,
+      kind: :deck,
+      name: "Mine",
+      cards_count: 1,
+      payload: {"v" => 1, "decks" => [{"name" => "Mine", "items" => [["word", "接着"]]}]}
+    )
+
+    expect(merge.merged).to(eq(1))
+
+    expect(Lexeme.exists?(loser.id)).to(be(false))
+    expect(keeper.reload.meanings["en"]).to(eq("then"))
+    expect(LexemeMemory.where(user: both).ids).to(eq([kept.id]))
+    expect(LexemeMemory.where(user: only).pluck(:lexeme_id)).to(eq([keeper.id]))
+    expect(deck.collection_items.pluck(:lexeme_id)).to(eq([keeper.id]))
+    expect(shared.reload.payload["decks"].first["items"]).to(eq([["word", "接著"]]))
+    expect(described_class.new(io: StringIO.new).drift?).to(be(false))
+  end
+
   it "keeps a learner's deck and recordings on the surviving copy, with the right card count" do
     user = create(:user)
     keeper = create(:lexeme, kind: :collocation, text: "超商")

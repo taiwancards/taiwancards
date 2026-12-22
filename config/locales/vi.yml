@@ -160,7 +160,7 @@ vi:
     zhuyin: Bảng chữ cái ghi âm của Đài Loan, ㄅㄆㄇㄈ. Trẻ em Đài Loan học chú âm thay cho bính âm, và người Đài Loan gõ chữ bằng chú âm.
     pinyin: "Cách ghi âm tiết tiếng Quan thoại bằng chữ Latinh. Ở Đài Loan đây chỉ là công cụ phụ trợ, gặp trên biển tên đường và ga tàu."
     putonghua: "Chuẩn tiếng Quan thoại được dùng ở Trung Quốc (Cộng hòa Nhân dân Trung Hoa)."
-    hokkien: Tiếng Mân Nam Đài Loan (tiếng Đài), một ngôn ngữ Mân Nam được phần lớn dân số Đài Loan sử dụng. Đây là một ngôn ngữ riêng, không phải phương ngữ của tiếng Quan thoại.
+    hokkien: Tiếng Mân Nam Đài Loan được phần lớn dân số Đài Loan sử dụng. Đây là một ngôn ngữ riêng, không phải phương ngữ của tiếng Quan thoại.
     hanzi: "Dạng chữ Hán đầy đủ, nét chữ truyền thống, được giữ ở Đài Loan, Hồng Kông và Ma Cao."
   locales:
     en: English
@@ -217,16 +217,17 @@ vi:
       complex: Cầu kỳ hơn
       common: Quen thuộc
       unique: Ít gặp hơn
-      closeness: Giống tên thật ⟷ điển hình
+      closeness: Giống tên của bạn ⟷ điển hình Đài Loan
       official: Tôi sẽ dùng tên này trên giấy tờ chính thức ở Đài Loan
       submit: Xem gợi ý
       badge_pair: PMI của cặp
       badge_contour: mẫu thanh điệu
-      badge_repeat: lặp thanh, thường được tránh
+      badge_repeat: lặp thanh, ít gặp hơn một chút
       badge_strokes: nét
       disclaimer: >-
         Đây không phải một cái tên hoàn chỉnh và cũng không phải lời khuyên dành riêng cho bạn. Đây là số liệu
-        hộ tịch — những chữ và cách kết hợp nào xuất hiện nhiều hơn những chữ khác. Bạn nên chọn tên cùng một người bản ngữ; hãy coi danh sách này là chất liệu cho cuộc trò chuyện đó.
+        thống kê: những chữ và cách kết hợp nào xuất hiện nhiều hơn những chữ khác. Bạn nên chọn tên cùng một
+        người bản ngữ; hãy coi danh sách này là chất liệu cho cuộc trò chuyện đó.
       results_note: Năm phương án, mỗi phương án kèm lý giải. Thay đổi câu trả lời thì danh sách sẽ được tạo lại.
       why_heading: Vì sao cách kết hợp này hợp lý
       vibes:
@@ -249,12 +250,13 @@ vi:
           Giai điệu %{tones} là một trong những dạng phổ biến nhất của tên người Đài Loan, đọc lên trôi chảy không vấp.
         sound_rare: >-
           Mẫu thanh %{tones} không phổ biến, nên cái tên nghe có nét riêng mà vẫn dễ đọc.
-        sound_repeat: Hai thanh giống nhau liền nhau là dạng người Đài Loan tránh — đọc liền nghe phẳng.
+        sound_repeat: Hai chữ của tên có cùng một thanh. Ở Đài Loan kiểu này ít hơn một chút, nhưng vẫn có nhiều người tên như vậy.
         pair_strong: >-
-          Hai chữ này thực sự hay đi cùng nhau: cặp chữ xuất hiện trong hộ tịch nhiều hơn hẳn mức ngẫu nhiên,
-          nên cái tên nghe như tên thật chứ không phải ghép tạm.
+          Hai chữ này thực sự hay đi cùng nhau: trong tên người thật, cặp chữ này xuất hiện nhiều hơn hẳn mức
+          ngẫu nhiên, nên cái tên nghe như tên thật chứ không phải ghép tạm.
         pair_fresh: >-
-          Hộ tịch không có sẵn cặp chữ này, nên cái tên nghe như của riêng bạn chứ không phải lấy từ danh sách.
+          Trong những cái tên chúng tôi đã đếm, cặp chữ này ít gặp, nên cái tên nghe như của riêng bạn chứ
+          không phải lấy từ danh sách.
         era_match: Cả hai chữ đều hợp với thế hệ của bạn — không phải tên của ông bà, cũng không phải tên em bé.
         era_older: >-
           Các chữ này thuộc thế hệ trước bạn: cái tên mang dấu ấn thời của bố mẹ, điều mà người Đài Loan
@@ -310,8 +312,8 @@ vi:
     characters:
       heading: Những chữ xuất hiện trong tên riêng
       body: >-
-        Xếp hạng theo tần suất xuất hiện trong tên riêng đã đăng ký, mỗi chữ đều dẫn tới mục từ điển để bạn
-        đọc nghĩa thật của nó.
+        Xếp hạng theo tần suất xuất hiện trong những tên riêng chúng tôi đã đếm, mỗi chữ đều dẫn tới mục từ
+        điển để bạn đọc nghĩa thật của nó.
       caution: >-
         Một chữ mang nghĩa trong từ điển, âm đọc và những chữ hay đi cùng nó. Chỉ riêng nghĩa không làm nên
         một cái tên hay — từ đồng âm, sắc thái và sự kết hợp với họ đều quan trọng, vì vậy trang này đưa ra
@@ -405,6 +407,9 @@ vi:
       Ngôn ngữ của giao diện và mọi nội dung bên trong. Không chỉ nút bấm và menu thay đổi: nghĩa của từ,
       ghi chú, giải thích ngữ pháp và phần phân tích cũng chuyển theo. Phần nào chưa có bản tiếng Việt sẽ
       hiện bằng tiếng Anh.
+    han_font:
+      kai: "Phông chữ Hán: chữ khải"
+      sans: "Phông chữ Hán: không chân"
     readings_toggle: Chú âm và bính âm
     audio_rate_toggle: Tốc độ âm thanh
     audio_rate_hint: >-
@@ -413,7 +418,8 @@ vi:
     script_setup_hint: "Cách hiển thị ngôn ngữ: chú âm và bính âm — và ngôn ngữ bạn dùng để đọc trang web."
     readings_hint: >-
       Cách đọc phía trên chữ Hán, ba mức: chỉ chú âm, chú âm kèm bính âm, và không hiện gì. Bính âm không bao giờ hiện một mình mà luôn kèm chú âm — người Đài Loan đọc bằng chú âm. Mặc định chỉ có chú âm, và lựa chọn của bạn giữ
-      nguyên trên mọi trang cho tới khi bạn đổi.
+      nguyên trên mọi trang cho tới khi bạn đổi. Khi thanh điệu đổi lúc nói, trang hiện thanh thực tế khi đọc, còn thanh gốc
+      trong từ điển ghi nhỏ bên cạnh.
     locale_switch: VI
     textbook: Bài trong giáo trình
     phrase_drills: Mẫu câu
@@ -450,7 +456,7 @@ vi:
     everyday: Đời sống hằng ngày
     variants: Khác biệt từ vựng
     names: Tên người Đài Loan
-    metro: Tàu điện Đài Bắc
+    metro: Tàu điện ở Đài Loan
     calendar: Lễ tết và lịch
     medicine: Thuốc men và bệnh viện
     culture: Ghi chú văn hóa Đài Loan
@@ -485,12 +491,12 @@ vi:
       characters: "Chữ Hán đầy đủ: cách đọc, nét, hoạt ảnh viết, nguồn gốc chữ, từ theo cách đọc."
       dict: "Từ và cụm từ: nghĩa được đánh số, từ đồng nghĩa, lượng từ, ví dụ từ kho ngữ liệu."
       sentences: "Kho câu, lọc theo cấp độ, ngữ vực và độ chính xác của cấp độ."
-      chengyu: "Thành ngữ 成語 phân loại theo thanh điệu, kiểu và độ khó."
+      chengyu: "Thành ngữ 成語 lọc theo sắc thái, loại và độ khó."
       liangci: "Lượng từ: đi với danh từ nào, ví dụ thực tế và một trò chơi để ghi nhớ."
       tbcl: "Danh sách từ TBCL theo bảy cấp, có đánh dấu tiến độ của bạn."
       tocfl: "Danh sách từ TOCFL theo cấp độ, có đánh dấu tiến độ của bạn."
       tocfl-exam: "Kỳ thi TOCFL diễn ra thế nào, chấm điểm ra sao và mỗi cấp mở ra điều gì."
-      practice-zhuyin: "Âm tiết gồm những gì — thanh mẫu, vận mẫu, thanh điệu và những chỗ người Việt hay nhầm."
+      practice-zhuyin: "Âm tiết gồm những gì — phụ âm đầu, vần, thanh điệu và những chỗ người Việt hay nhầm."
       syllables: "Bảng âm tiết tiếng Quan thoại đầy đủ: những tổ hợp nào thực sự tồn tại."
       tones: "Bốn thanh và thanh nhẹ, nhìn từ sáu thanh của tiếng Hà Nội, cùng quy tắc biến điệu."
       hanzi: "Cấu tạo chữ Hán: lục thư 六書, bộ phận, dãy chữ hình thanh, thứ tự nét."
@@ -510,10 +516,10 @@ vi:
       everyday: "Từ vựng theo tình huống: ăn uống, đồ uống, đi lại, giấy tờ, thời tiết, tiếng lóng."
       phrases: "186 mẫu câu trong 17 tình huống, kèm nửa còn lại bạn chỉ cần nghe hiểu."
       notices: "Túi thuốc, phiếu lương, hóa đơn, hợp đồng thuê nhà, sổ liên lạc và thông báo trong tòa nhà, đọc từng ô."
-      metro: "Bản đồ tàu điện Đài Bắc, mỗi ga kèm ý nghĩa và cách đọc."
+      metro: "Bản đồ tàu điện và đường sắt nhẹ ở Đài Bắc, Đào Viên, Đài Trung và Cao Hùng, ga nào cũng có cách đọc."
       calendar: "Âm lịch, lễ tết, từ vựng theo mùa và hai công cụ đổi ngày."
       medicine: "Cách diễn đạt cho người khác hiểu ở hiệu thuốc và bệnh viện."
-      culture: "Ghi chú ngắn về cách cuộc sống ở Đài Loan vận hành, từ ca trực đến hóa đơn và lễ hội."
+      culture: "Ghi chú ngắn về cuộc sống ở Đài Loan, từ bảng phân ca đến hóa đơn và lễ hội."
       games: "Board game bằng tiếng Quan thoại Đài Loan — thuật ngữ, luật chơi, câu nói khi chơi."
       profile: "Ngôn ngữ, vị trí chú âm, thanh tab di động, trình độ, xuất dữ liệu và sao lưu."
       progress: "Tổng quan, lịch sử ôn tập, độ bền trí nhớ theo kỹ năng và danh sách thẻ khó nhớ."
@@ -622,9 +628,19 @@ vi:
       other: "còn %{count} bài tập"
     next_tab: "Tiếp theo: %{tab} →"
     lesson_done: "Đã xong bài · %{score}/%{total}"
+    left: "Còn %{number} câu:"
     mistakes: "Làm lại: những câu bạn đã sai"
-    next_lesson: Bài tiếp theo
-    next_open: Mở bài học
+    next_go: "Tiếp: %{title}"
+    next_minutes: " · %{count} phút"
+    feedback:
+      question: Bạn thấy bài này thế nào?
+      clear: Dễ hiểu
+      partly: Có chỗ khó
+      unclear: Khó hiểu
+      report: Báo lỗi
+      placeholder: Sai ở đâu, sai thế nào?
+      send: Gửi
+      thanks: Cảm ơn bạn, bọn mình sẽ xem lại.
     previously: Ở bài trước
     grammar_in_lesson: Trong bài này
     grammar_full: "Bài ngữ pháp đầy đủ →"
@@ -662,7 +678,7 @@ vi:
     deck_prefix: "Khóa học %{number}"
     save_progress: Lưu tiến độ
     save_hint: Điểm được lưu sau khi bạn làm xong các bài tập.
-    lesson_save_hint: Bài học sẽ tự được tính là đã xong khi bạn làm hết các bài tập.
+    lesson_save_hint: Làm hết các bài tập ở tab này là bài học tự động được đánh dấu đã xong.
     you_will_say: Học xong bài này, bạn sẽ nói được
     sign_in: Đăng nhập
     sign_in_hint_html: "%{link} để lưu điểm và biến từ vựng của bài thành thẻ học."
@@ -826,7 +842,7 @@ vi:
       answered: "Đã trả lời %{count}/%{total}"
       audio_loading: "Đang tải bản ghi âm…"
       audio_paused: "Bản ghi âm đã dừng. Bấm Tiếp tục để nghe phần còn lại từ chỗ đã dừng."
-      audio_failed: "Không tải được bản ghi âm âm nên bài thi dừng ở đây. Chưa có gì được nộp. Hãy kiểm tra kết nối rồi thử lại."
+      audio_failed: "Không tải được bản ghi âm nên bài thi dừng ở đây. Chưa có gì được nộp. Hãy kiểm tra kết nối rồi thử lại."
       audio_continue: "Tiếp tục"
       audio_retry: "Thử lại"
       resume_note: "Trên thiết bị này còn một lượt làm dở (%{mode}): đã trả lời %{count}/%{total} câu."
@@ -868,6 +884,7 @@ vi:
     confirm: Bạn có chắc không?
     someone: Ai đó
   desk:
+    placement_resume: "Làm tiếp bài kiểm tra trình độ"
     start_hint: "Ngay bây giờ: thẻ của hôm nay"
     on_desk: Đang học
     due: Đến hạn
@@ -990,6 +1007,15 @@ vi:
     title: "Bài %{number} · %{title}"
     deck: Những từ đầu tiên
     leave: Rời bài học
+    intro_meta:
+      other: "Bài %{number}/%{total} · khoảng %{count} phút"
+    intro_goal: "Cuối bài, bạn sẽ đọc và nói được:"
+    intro_symbols:
+      other: "%{count} ký hiệu mới"
+    intro_words:
+      other: "%{count} từ"
+    start: "Bắt đầu"
+    intro_skip: "Đã đọc được chú âm? Vào thẳng khóa học"
     new_symbol: Ký hiệu mới
     which_symbol: Bạn nghe thấy ký hiệu nào?
     capsule: Tóm tắt hai dòng
@@ -1010,13 +1036,9 @@ vi:
     tone_shift: "Thanh điệu thay đổi bên trong từ này. Đọc liền một hơi: %{word}."
     say_it: Đọc to lên
     say_hint: "Không bắt buộc, nhưng đọc thành tiếng một lần giúp nhớ từ tốt hơn nhiều."
-    finish_kicker: Xong
-    finish_title:
-      other: Bạn đã biết %{count} từ mới
-    finish_body: "Các từ này được đưa vào bộ thẻ “Những từ đầu tiên”, và ứng dụng sẽ đưa chúng trở lại ngay trước khi bạn kịp quên."
-    finish: Kết thúc bài học
     done_kicker: "Bài %{done}/%{total}"
     done_title: Đã xong bài học
+    done_phrase: "Giờ bạn đã nói được:"
     done_body:
       other: "%{count} từ này đã có trong bộ thẻ của bạn"
     done_tomorrow: Ngày mai chúng quay lại dưới dạng thẻ, chỉ mất một hai phút.
@@ -1066,7 +1088,7 @@ vi:
       when: Khi nào nhắc tôi
       auto:
         title: Tự động
-        hint: "Vào giờ bạn thường học, và chỉ khi có thẻ đang chờ: sau khi bạn nghỉ 2, 7 và 21 ngày. Không bao giờ quá một email mỗi ngày, và sau ba thư mà bạn không mở, chúng tôi sẽ ngừng gửi."
+        hint: "Vào giờ bạn thường học, và chỉ khi có thẻ đang chờ: sau khi bạn nghỉ 2 và 7 ngày. Không bao giờ quá một email mỗi ngày, và sau ba thư mà bạn không mở, chúng tôi sẽ ngừng gửi."
       fixed:
         title: Vào ngày và giờ tôi chọn
         hint: "Vào mỗi ngày đã chọn, bạn nhận một email đúng giờ đó, kèm một lượng thẻ vừa sức. Không có lời nhắc nào khác. Nếu hôm đó bạn đã học hoặc không có thẻ nào đang chờ thì sẽ không có email."
@@ -1122,17 +1144,8 @@ vi:
         preheader: "Ôn nhanh — khoảng %{minutes} phút."
         title:
           other: thẻ để lấy lại nhịp học
-        body: "Nghỉ một tuần là chuyện bình thường, và tiến độ của bạn vẫn được giữ nguyên. Chúng tôi đã chọn một ít thẻ quan trọng nhất — khoảng %{minutes} phút. Phần còn lại sẽ đến dần."
+        body: "Nghỉ một tuần là chuyện bình thường, và tiến độ của bạn vẫn được giữ nguyên. Bắt đầu bằng một lượt ngắn thôi — khoảng %{minutes} phút. Phần còn lại sẽ quay lại từ từ, không dồn một lúc."
         button: Quay lại với từ vựng
-      last_call:
-        subject: Mọi thứ bạn đã học vẫn được lưu
-        preheader: Lời nhắc cuối cùng — sau thư này chúng tôi sẽ không làm phiền bạn nữa.
-        title:
-          other: thẻ để quay lại nhẹ nhàng
-        body:
-          - "Ba tuần là một quãng nghỉ dài, nhưng từ vựng của bạn vẫn còn nguyên đó. Hãy bắt đầu bằng một ít thẻ — khoảng %{minutes} phút."
-          - Đây là lời nhắc cuối cùng. Chúng tôi sẽ không gửi thư nữa cho tới khi bạn tự quay lại.
-        button: Quay lại
       scheduled:
         subject:
           other: "Giờ học của bạn: %{count} thẻ, khoảng %{minutes} phút"
@@ -1687,7 +1700,7 @@ vi:
       "n": danh từ
       v: động từ
       vi: nội động từ
-      vs: động từ trạng thái
+      vs: động từ trạng thái (như tính từ)
       vst: động từ trạng thái có tân ngữ
       vp: động từ quá trình
       vpt: động từ quá trình có tân ngữ
@@ -1804,7 +1817,7 @@ vi:
       collective: Đếm nhóm, bộ và bó — như đôi, bộ, bó.
       container: "Đếm theo vật chứa: một cốc, một hộp, một thìa."
       partition: Đếm phần, miếng và khẩu phần của một tổng thể.
-      temporary: "Tạm thời: một vật bình thường được dùng làm đơn vị — một ôm, một nắm, một mặt đầy thứ gì đó."
+      temporary: "Tạm thời: một vật bình thường được dùng làm đơn vị — một ôm, một nắm, một xe đầy hàng."
       verbal: "Đếm hành động chứ không đếm vật: bao nhiêu lần, bao nhiêu lượt."
       measurement: Đơn vị đo chiều dài, cân nặng, tiền và diện tích.
       time: Đơn vị thời gian.
@@ -1829,7 +1842,7 @@ vi:
     data_pron: Phát âm
     data_pron_none: Chưa ghi âm gì.
     data_pron_line: "%{syllables} âm tiết, %{attempts} lần thử, trung bình %{average}"
-    data_excluded: "Không được xuất: nhật ký truy cập trang và mã truy cập Google — đó là thông tin đăng nhập, không phải tiến độ."
+    data_excluded: "Không được xuất: nhật ký truy cập trang và mã truy cập Google — cả hai đều không phải tiến độ học."
     export_full: Tải xuống toàn bộ dữ liệu của tôi
     mobile_tabs: Thanh dưới cùng trên điện thoại
     google_backup_hint: Kết nối tài khoản Google để đăng nhập chỉ bằng một lần chạm. Sao lưu Drive là một bước riêng, bạn có thể làm sau ở tab sao lưu.
@@ -2158,6 +2171,36 @@ vi:
       easy: Dễ hơn
       medium: Trung bình
       hard: Khó hơn
+  character_sheet:
+    title: Chữ Hán cấp %{n}
+    link: Bảng chữ Hán
+    lede: "%{count} chữ: toàn bộ chữ trong các từ TBCL cấp %{n}, cộng thêm những chữ cần nhất cho cuộc sống ở Đài Loan. Xếp từ thường gặp đến ít gặp."
+    columns: Cột hiển thị
+    print: In
+    paper: Khổ giấy
+    character: Chữ
+    reading: Cách đọc
+    pinyin: Bính âm
+    meaning: Nghĩa
+    words: Từ
+    word3: Từ thứ ba
+    radical: Bộ thủ
+    structure: Thành phần
+    cangjie: Thương Hiệt
+    sentence: Câu ví dụ
+    source: Nguồn
+    frequency: Tần suất
+    semantic: nghĩa
+    phonetic: âm
+    source_tbcl: TBCL
+    source_life: đời sống
+    labels:
+      literary: "văn viết cổ"
+      surname: "họ"
+      name: "dùng trong tên người"
+      place: "địa danh"
+      northern: "khẩu ngữ phương Bắc"
+      same_as: "= %{char}"
   tbcl:
     title: Danh sách từ TBCL
     back: Quay lại các cấp
@@ -2252,7 +2295,7 @@ vi:
     title: Thanh điệu
     lede: Phần thứ tư của ngữ âm, thiếu nó thì ba phần kia cũng vô ích. Bạn đã có sẵn sáu thanh của tiếng Hà Nội — ở đây là cách dựng bốn thanh và thanh nhẹ của tiếng Quan thoại Đài Loan từ chính đôi tai ấy, và những chỗ tiếng Việt sẽ đánh lừa bạn.
     what_title: "Thanh điệu: giống và khác tiếng Việt"
-    what_body: "Phần khó nhất bạn đã có sẵn: tai bạn vốn nghe cao độ như một phần của từ, không cần ai giải thích. Cái khác nằm ở chi tiết. Tiếng Quan thoại có bốn thanh thay vì sáu, cộng thêm thanh nhẹ. Và thanh Quan thoại gần như chỉ là chuyển động của cao độ: không có chỗ tắc họng như thanh ngã, thanh nặng, cũng không có tiếng thở đôi khi đi kèm thanh huyền. 買 mǎi, đọc thấp, là “mua”; 賣 mài, đọc từ cao rơi xuống, là “bán” — hai từ chỉ khác nhau ở đường cao độ. Cái thực sự tốn công là nhớ mỗi từ mang thanh nào, nên hãy học thanh cùng lúc với từ, đừng bao giờ để sau."
+    what_body: "Phần khó nhất bạn đã có sẵn: tai bạn vốn nghe cao độ như một phần của từ, không cần ai giải thích. Cái khác nằm ở chi tiết. Tiếng Quan thoại có bốn thanh thay vì sáu, cộng thêm thanh nhẹ. Và thanh Quan thoại gần như chỉ là chuyển động của cao độ: không có chỗ tắc họng như thanh ngã, thanh nặng, cũng không có tiếng thở đôi khi đi kèm thanh huyền. 買 mǎi, đọc thấp, là “mua”; 賣 mài, đọc từ cao rơi xuống, là “bán” — hai từ chỉ khác nhau ở đường cao độ. Cái thực sự tốn công là nhớ mỗi từ mang thanh nào, nên hãy học thanh cùng lúc với từ, đừng bao giờ để sau. Âm Hán Việt giúp được bạn ở chỗ này: dấu hỏi, ngã thường là thanh 3 (買 mãi), dấu sắc, nặng thường là thanh 4 (賣 mại), dấu huyền thường là thanh 2 (茶 trà), thanh ngang thường là thanh 1 (山 sơn), nhưng nếu âm bắt đầu bằng m, n, nh, ng, l, d, v thì thường là thanh 2 (人 nhân). Các âm kết thúc bằng -p, -t, -c, -ch thì không theo quy tắc nào. Đây chỉ là xu hướng, không phải quy luật: 場 trường là thanh 3, 右 hữu là thanh 4, 媽 ma là thanh 1."
     why_title: "Bạn đã có sẵn đôi tai quen thanh điệu"
     why_body: "Bạn không cần ai thuyết phục rằng thanh điệu là một phần của âm tiết — “ma, mà, má, mả, mã, mạ” là sáu từ khác nhau, và bạn nghe ra điều đó mà không cần nghĩ. Tiếng Quan thoại cũng vậy, chỉ ít thanh hơn. Không tính thanh điệu, ngôn ngữ này có khoảng bốn trăm âm tiết phân biệt được; tính cả thanh điệu thì khoảng một nghìn ba trăm. Ưu thế của bạn là có thật: người Việt thường nhận ra thanh 2 và thanh 3 gần như người bản ngữ."
     myth_title: Cái bẫy “thanh nào cũng có sẵn trong tiếng Việt”
@@ -2278,7 +2321,7 @@ vi:
         name: Thanh 3 — thấp
         contour: 214 / 21
         zhuyin: ˇ
-        note: "Thấp. Tai người Việt nghe nó như thanh hỏi, và lần này sự gần gũi là có thật: trong lời nói liền mạch, thanh hỏi Hà Nội chủ yếu là một đường đi xuống thấp, khớp với thanh 3 thấp của Đài Loan. Chỗ khác là phần cuối: thanh hỏi ngắn, hay kết thúc bằng giọng thắt lại hoặc một chút vút lên; thanh 3 thì chỉ xuống thấp và ở yên đó — ở đáy giọng có thể hơi rè, nhưng không bị cắt ngắn và không quay lên. Hãy học nó như một thanh thấp, không phải một thanh lượn."
+        note: "Thấp. Tai người Việt nghe nó như thanh hỏi, và lần này sự gần gũi là có thật: trong lời nói liền mạch, thanh hỏi Hà Nội chủ yếu là một đường đi xuống thấp, khớp với thanh 3 thấp của Đài Loan. Chỗ khác là phần cuối: thanh hỏi hay kết thúc bằng giọng thắt lại hoặc một chút vút lên; thanh 3 thì chỉ xuống thấp và ở yên đó — ở đáy giọng có thể hơi rè, nhưng không bị cắt ngắn và không quay lên. Hãy học nó như một thanh thấp, không phải một thanh lượn."
       t4:
         name: Thanh 4 — đi xuống
         contour: "51"
@@ -2292,7 +2335,7 @@ vi:
     words_lede: Một số từ thông dụng có thanh từ điển khác nhau giữa hai chuẩn. Hãy học cách đọc của Đài Loan.
     words_word: Từ
     sandhi_title: Hai quy tắc làm thanh điệu thay đổi
-    sandhi_lede: "Viết một thanh mà đọc một thanh khác. Với thanh 3, cách viết không đổi: từ điển, chú âm và bính âm đều giữ thanh gốc. Với 一 và 不 thì mỗi nơi viết một kiểu: từ điển giữ thanh gốc, còn sách học thường viết luôn thanh đã đổi, như trong các ví dụ bên dưới. Tiếng Việt không có hiện tượng này, nên hãy coi đây là một kỹ năng mới."
+    sandhi_lede: "Viết một thanh mà đọc một thanh khác. Từ điển giữ thanh gốc — với thanh 3 thì luôn luôn, với 一 và 不 thì thường là vậy — còn sách học hay viết luôn thanh đã đổi. Trên trang này, mọi cách đọc đều hiện thanh khi nói, còn thanh gốc trong từ điển ghi nhỏ bên cạnh. Tiếng Việt không có hiện tượng này, nên hãy coi đây là một kỹ năng mới."
     third_title: Thanh 3 trước thanh 3
     third_body: Khi hai thanh 3 đứng liền nhau, thanh đầu đọc thành thanh 2. 你好 viết là ㄋㄧˇ ㄏㄠˇ nhưng đọc như ní hǎo — âm đầu gần như thanh sắc. Quy tắc dựa vào cách nói chứ không dựa vào dạng từ điển, nên áp dụng cả ở chỗ nối giữa các từ.
     third_three: "Khi ba thanh 3 đứng liền nhau, kết quả phụ thuộc vào cách cụm từ chia theo nghĩa. Trong 我很好, 很好 gắn với nhau chặt hơn, nên 很 đọc thành thanh 2 còn 我 giữ thanh 3 thấp trước nó: wǒ hén hǎo; khi nói nhanh, 我 thường cũng đi lên, thành wó hén hǎo. Còn khi hai âm tiết đầu gắn với nhau, như trong 展覽館, cả hai đều đổi: zhán lán guǎn. Không cần học thuộc gì: quy tắc áp dụng cho những âm tiết bạn thực sự nói liền thành một nhóm."
@@ -2306,7 +2349,7 @@ vi:
       bu_other: "不 ở mọi vị trí khác — thanh 4: 不好 bù hǎo, 不能 bù néng."
     practice_title: Luyện tập
     practice_body: "Bên dưới là bài luyện nghe: một âm tiết vang lên, bạn gọi tên thanh. Bài luyện không ghi tiến độ và không ảnh hưởng tới lượt ôn — chỉ đơn thuần luyện tai, bạn có thể rời đi bất cứ lúc nào. Hãy để ý nhất tới cặp thanh 1 và thanh 4."
-    practice_pending: "Luyện phát âm thanh điệu thành tiếng ở đây chưa có: tính năng này sẽ có khi kết nối xong phần nhận dạng giọng nói biết kiểm tra đường nét thanh điệu theo chuẩn Đài Loan. Hiện tại chỉ luyện nhận diện bằng tai."
+    practice_aloud: "Bài này chỉ luyện tai. Muốn đọc thanh điệu thành tiếng và xem mình đọc đúng chưa, hãy mở mục “Kiểm tra phát âm”."
     drill:
       title: Luyện nghe thanh điệu
       lede: "Một âm tiết vang lên, bạn gọi tên thanh. Không ghi tiến độ, không ảnh hưởng lượt ôn: chỉ là luyện tập thuần túy, rời đi lúc nào cũng được."
@@ -2336,7 +2379,7 @@ vi:
     keyboard_hint: Bàn phím chú âm trên màn hình. Bàn phím của bạn cũng gõ ra chú âm bằng đúng các phím đó.
     average: Điểm trung bình của lượt
     again: Thêm mười câu
-    empty: Cấp độ này chưa có bản ghi âm âm nào.
+    empty: Cấp độ này chưa có bản ghi âm nào.
     you_wrote: "Bạn đã viết:"
     open_sentence: Học câu này →
     extra: Thừa
@@ -2391,7 +2434,7 @@ vi:
     accuracy: Đúng
     done: Số từ đã gõ
     how_title: Vì sao nên học gõ theo cách này
-    how_body: "Đây là bố cục được in trên mọi bàn phím bán ở Đài Loan, và phần lớn người Đài Loan gõ chữ theo cách này. Bạn không cần cài gì để luyện: nhấn đúng các phím như trên bàn phím Đài Loan, chú âm sẽ hiện ra. Dấu thanh nằm ở hàng phím số: 6 là thanh 2, 3 là thanh 3, 4 là thanh 4 và 7 là thanh nhẹ; thanh 1 không cần phím nào. Giống như bạn gõ tiếng Việt bằng Telex mà không cần nghĩ, khi bố cục này đã vào tay, gõ tiếng Quan thoại không còn là việc tra cứu mà trở thành phản xạ — và vì bạn gõ theo âm, cách đọc cũng được luyện cùng lúc."
+    how_body: "Đây là bố cục được in trên mọi bàn phím bán ở Đài Loan, và phần lớn người Đài Loan gõ chữ theo cách này. Bạn không cần cài gì để luyện: nhấn đúng các phím như trên bàn phím Đài Loan, chú âm sẽ hiện ra. Dấu thanh nằm ở hàng phím số: 6 là thanh 2, 3 là thanh 3, 4 là thanh 4 và 7 là thanh nhẹ; thanh 1 không có phím số riêng: ở đây bạn không phải nhấn gì, còn khi gõ thật ở Đài Loan thì nhấn phím cách. Giống như bạn gõ tiếng Việt bằng Telex mà không cần nghĩ, khi bố cục này đã vào tay, gõ tiếng Quan thoại không còn là việc tra cứu mà trở thành phản xạ — và vì bạn gõ theo âm, cách đọc cũng được luyện cùng lúc."
   cangjie:
     title: Gõ Thương Hiệt
     subtitle: Thương Hiệt 5 (五代) — gõ các phím Latinh để ghép thành chữ phồn thể của Đài Loan. Thẻ của mỗi chữ cũng hiện mã Thương Hiệt của chữ đó.
@@ -2597,7 +2640,7 @@ vi:
             note: số hai ở hàng đơn vị cũng là 二
           - huayu: 兩百
             value: "200"
-            note: 兩 trước 百; người Đài Loan không nói 二百
+            note: "兩 trước 百: ở Đài Loan thường nói 兩百, dù 二百 cũng đúng"
           - huayu: 兩千三百二十二
             value: "2.322"
             note: 兩 ở hàng cao, 二 ở hàng thấp — trong cùng một số
@@ -2640,7 +2683,7 @@ vi:
       traps: Bẫy
       taiwan: 民國
     stage_hint:
-      glyphs: "Mọi chữ cần dùng cho số: mười chữ số, 十百千萬億兆 và 兩. Không nhiều, nhưng bạn cần tất cả. Âm Hán Việt giúp nhớ: nhất, nhị, tam, tứ, ngũ, lục, thất, bát, cửu, thập, bách, thiên, vạn, ức."
+      glyphs: "Mọi chữ cần dùng cho số: mười chữ số, 十百千萬億兆 và 兩. Cẩn thận với 兆: âm Hán Việt là “triệu”, nhưng ở Đài Loan 兆 là một nghìn tỷ. Âm Hán Việt giúp nhớ: nhất, nhị, tam, tứ, ngũ, lục, thất, bát, cửu, thập, bách, thiên, vạn, ức."
       myriads: Các hàng số làm mốc. Chữ số được chia nhóm bốn, đúng như cách tiếng Quan thoại đếm.
       reading: "Một số ngẫu nhiên viết bằng chữ Hán: hãy đọc lại bằng chữ số."
       traps: "Chỗ người ta hay sai nhất: 兩 với 二, thiếu 零, và 十 ở giữa số."
@@ -2715,7 +2758,7 @@ vi:
     part_previous: "← Quay lại: %{title}"
     to_drill: Đã đọc xong — sang phần luyện tập →
     back_to_chart: "← Quay lại bảng chú âm và bính âm"
-    initials_lede: "Hai mươi mốt ký hiệu — tất cả những âm có thể mở đầu một âm tiết. Nút bấm phát bản ghi âm âm của Bộ Giáo dục Đài Loan: hãy nghe trước khi đọc phần phân tích. Phần giải thích dựa trên cách phát âm của người Hà Nội; chỗ nào giọng miền Trung, miền Nam cho mốc khác thì có dòng chữ nhỏ ghi riêng."
+    initials_lede: "Hai mươi mốt ký hiệu — tất cả những âm có thể mở đầu một âm tiết. Nút bấm phát bản ghi âm của Bộ Giáo dục Đài Loan: hãy nghe trước khi đọc phần phân tích. Phần giải thích dựa trên cách phát âm của người Hà Nội; chỗ nào giọng miền Trung, miền Nam cho mốc khác thì có dòng chữ nhỏ ghi riêng."
     series:
       title: Ba hàng ai cũng nhầm
       body: "Chín thanh mẫu trông giống nhau trong bính âm nhưng được phát âm ở ba vị trí khác nhau trong miệng. Hãy luyện từng hàng trước — trong một hàng vị trí là như nhau, chỉ cách thoát hơi thay đổi: bật gọn, bật kèm luồng hơi, hay xát."
@@ -2747,7 +2790,7 @@ vi:
         body: "ㄐ gần với ch của “chị”, ㄑ là âm đó kèm luồng hơi mạnh, ㄒ là x đọc với mặt lưỡi áp lên ngạc cứng, môi kéo sang hai bên như khi mỉm cười. Chúng chỉ đi với ㄧ và ㄩ, nên nếu để ý âm đứng sau thì không bao giờ nhầm với ㄓㄔㄕ. Cẩn thận với bính âm — x ở đây không phải x tiếng Việt, q cũng không phải qu."
       retroflex:
         title: Uốn lưỡi
-        body: "Đầu lưỡi cong lên phía vòm miệng — giọng Hà Nội không có dãy âm này. Với ㄖ, cong lưỡi lên và để hơi lướt qua, có rung dây thanh nhưng không rung lưỡi."
+        body: "Đầu lưỡi hơi cong lên, như khi đọc tr và s thật chuẩn chính tả — giọng Hà Nội hằng ngày không có dãy âm này. Người Đài Loan cũng chỉ cong nhẹ. Với ㄖ, giữ lưỡi như thế và để hơi lướt qua, có rung dây thanh nhưng không rung lưỡi."
       sibilant:
         title: Âm xuýt
         body: "Lưỡi nằm phẳng, đầu lưỡi sát răng và lợi, hơi thoát ra thành dòng hẹp. ㄙ là s/x của bạn. ㄗ không có trong tiếng Việt — đó là t và s dính liền thành một âm, như “ts”. ㄘ là âm đó kèm luồng hơi mạnh. Ba âm này là dãy phẳng tương ứng với ba âm uốn lưỡi phía trên."
@@ -2771,7 +2814,7 @@ vi:
         body: Một âm đệm cộng một vận mẫu. Không cần luyện riêng — chúng được ghép từ những ký hiệu bạn đã luyện.
     finals_lede: "Mọi thứ còn lại trong âm tiết sau phụ âm đầu: một nguyên âm, một nguyên âm đôi, hoặc nguyên âm kèm âm mũi. Với vận ghép, bản ghi âm đọc riêng từng ký hiệu — còn khi đọc liền thì vần không nghe như hai phần nối tiếp. Cấu trúc này quen với bạn: tiếng Việt cũng có âm đầu, âm đệm và vần."
     why_title: Vì sao đây không phải chuyện nhỏ
-    why_body: "Bạn đọc được bính âm mà không cần chuẩn bị gì, và chính điều đó làm nó nguy hiểm: chữ cái kéo theo cách đọc chữ quốc ngữ. d bị đọc thành d “dờ” hoặc đ, x thành s, c thành k, ch thành ch tiếng Việt, q thành qu, r thành r kiểu Hà Nội — và lỗi cứ thế ngấm vào mà không ai hay. Đằng sau một ký hiệu chú âm không có gì ngoài âm mà bạn gắn cho nó. Chính vì vậy Đài Loan dùng chú âm để ghi cách đọc, và các nghiên cứu về người Việt học tiếng Quan thoại cũng chỉ ra đúng điều này."
+    why_body: "Bạn đọc được bính âm mà không cần chuẩn bị gì, và chính điều đó làm nó nguy hiểm: chữ cái kéo theo cách đọc chữ quốc ngữ. d bị đọc thành d “dờ” hoặc đ, x thành s, c thành k, ch thành ch tiếng Việt, q thành qu, r thành r kiểu Hà Nội — và lỗi cứ thế ngấm vào mà không ai hay. Đằng sau một ký hiệu chú âm không có gì ngoài âm mà bạn gắn cho nó. Trẻ em Đài Loan cũng học đọc bằng chú âm trước."
     compound_audio: "Vận ghép: bản ghi âm đọc riêng từng ký hiệu. Khi đọc liền, vần không nghe như hai phần nối tiếp — xem ghi chú bên phải."
     play_symbol: Phát %{symbol}
     phonetics_card: "Bảng âm đầy đủ: chú âm, bính âm, IPA, mốc so sánh với tiếng Việt và ví dụ."
@@ -2841,7 +2884,7 @@ vi:
         zhong:
           pinyin: zhong
           zhuyin: ㄓㄨㄥ
-          why: zh là ㄓ, nhưng o ở đây không phải ㄛ. Vần -ong thực ra là -ung, nên chú âm viết âm lướt ㄨ và vần ㄥ — gần “chung” hơn là “chong”.
+          why: zh là ㄓ, nhưng o ở đây không phải ㄛ. Vần -ong thực ra là -ung, nên chú âm viết âm lướt ㄨ và vần ㄥ — gần “chung” hơn là “chong”, nhưng cuối vần không ngậm môi.
         jiu:
           pinyin: jiu
           zhuyin: ㄐㄧㄡ
@@ -2857,7 +2900,7 @@ vi:
         zhi:
           pinyin: zhi
           zhuyin: ㄓ
-          why: Chữ i ở đây không ghi nguyên âm nào — đó là lưỡi giữ ở thế uốn. Sau ㄓ chú âm không viết gì, vì chẳng có gì ở đó. Đừng đọc “chi”.
+          why: "Chữ i ở đây không phải âm i: lưỡi cứ giữ ở thế uốn, nghe gần ư. Sau ㄓ chú âm không viết gì. Đừng đọc “chi”; “chư” gần hơn, nhưng lưỡi không rời chỗ uốn."
         weng:
           pinyin: weng / -ong
           zhuyin: ㄨㄥ
@@ -2867,7 +2910,7 @@ vi:
     tones_title: Thanh điệu và âm
     tones_card: Đọc to các âm tiết và nhận phản hồi cho từng thanh cho tới khi đúng.
     dictation_title: Nghe chép
-    dictation_card: Bản ghi âm âm của người bản ngữ — hãy viết lại bằng chữ Hán, bính âm hoặc chú âm.
+    dictation_card: Bản ghi âm của người bản ngữ — hãy viết lại bằng chữ Hán, bính âm hoặc chú âm.
     progress_title: Tiến độ luyện tập
     progress_card: Thanh điệu và âm của bạn tiến bộ thế nào.
     progress_intro: Tổng hợp từ các lần bạn luyện nói — thanh điệu và âm nào của bạn đã vững, và cần luyện gì thêm.
@@ -3019,8 +3062,8 @@ vi:
       recall: Viết theo trí nhớ
       replay: Xem lại
       to_trace: Giờ hãy tô theo
-      watch_note: Một chữ mới. Hãy xem thứ tự nét trước, rồi tô theo đường viền.
-      trace_note: Tô theo đường viền xám, từng nét một. Gợi ý xuất hiện sau một lần sai, và ở đây chưa có gì được tính điểm.
+      watch_note: Một chữ mới. Hãy xem thứ tự nét trước, rồi tô theo nét mờ.
+      trace_note: Tô theo nét mờ, từng nét một. Gợi ý xuất hiện sau một lần sai, và ở đây chưa có gì được tính điểm.
   handwriting:
     title: Viết tay
     subtitle: Viết một chữ phồn thể từng nét — chữ được nhận dạng ngay trên máy và dẫn tới từ điển.
@@ -3092,11 +3135,11 @@ vi:
       hint: Cho tôi xem
       skip: Bỏ qua
       correct: Viết theo trí nhớ
-      hinted: Viết khi có đường viền
+      hinted: Viết theo nét mờ
       skipped: Đã bỏ qua — thẻ sẽ quay lại sau
       hint_help: >-
-        Hiện đường viền được tính là nhớ chưa chắc; bỏ qua được tính là quên, và thẻ sẽ quay lại trong lượt
-        này. Viết đúng thì được tính là đã biết.
+        Xem nét mờ được tính là nhớ chưa chắc; bỏ qua được tính là quên, và thẻ sẽ quay lại trong lượt này.
+        Viết đúng thì được tính là đã biết.
     quota_title: "Đã xong phần hôm nay — gấp %{multiple} lần"
     quota_body: "Hôm nay %{count} từ mới so với mục tiêu %{quota}."
     quota_warning: Học ngắt quãng hiệu quả hơn khi chia thành những buổi ngắn mỗi ngày thay vì một buổi dài. Muốn tiếp tục thì cứ học — không có gì ngăn bạn.
@@ -3241,10 +3284,13 @@ vi:
         first_cards: Thẻ đầu tiên
         due_cards: Thẻ đang chờ (2 ngày)
         still_due: Thẻ đang chờ (7 ngày)
-        last_call: Lời nhắc cuối (21 ngày)
         scheduled: Theo lịch của người học
     reviews:
       title: Lượt ôn thẻ
+      lessons:
+        title: Đánh giá bài học
+        lesson: Bài
+        reports: Lỗi được báo
       lede: "Mỗi người học đã lướt những thẻ nào, theo ngày lịch của chính người học. Chỉ liệt kê những ngày có ít nhất một lượt ôn; mỗi thẻ cho biết hôm đó thẻ được trả lời ra sao."
       from: Từ
       to: Đến
@@ -3427,7 +3473,7 @@ vi:
     saved: Đã lưu %{email}
   footer:
     made: Làm tại Đài Bắc
-    by: bởi
+    by: —
     licenses: Giấy phép và ghi công
     privacy: Quyền riêng tư
     terms: Điều khoản
@@ -3557,7 +3603,7 @@ vi:
       twfilter_tables: "Các bảng mà twfilter dùng để làm việc: bộ chữ, cặp chính tả, dấu hiệu từ vựng. Mỗi tệp có giấy phép riêng; tất cả đều cho phép dùng thương mại."
     open_source_title: Mã nguồn mở của bên thứ ba mà chúng tôi sử dụng
     fonts_title: Phông chữ
-    fonts_note: "Cả ba đều nằm trên máy chủ của chúng tôi. Phông chữ khải được phát hành ở dạng đã chỉnh sửa, như ghi bên dưới."
+    fonts_note: "Cả bốn đều nằm trên máy chủ của chúng tôi. Phông chữ khải và Taipei Sans được phát hành ở dạng đã chỉnh sửa, như ghi bên dưới."
     corpora_title: Kho ngữ liệu và từ điển
     corpora_note: Mọi kho văn bản trong cơ sở dữ liệu, kèm giấy phép đi cùng. Chỉ những nguồn có giấy phép cho phép dùng cả miễn phí lẫn thương mại mới được công bố ở đây; phần còn lại chỉ dùng để thống kê và không câu nào của chúng được lưu.
     data_title: Dữ liệu tham chiếu
@@ -3583,6 +3629,7 @@ vi:
       roboto: Phông chữ giao diện, dùng cho chữ Latinh và bính âm, có đủ dấu tiếng Việt. Được tự lưu trữ thay vì tải từ Google, nên khi bạn mở trang không có yêu cầu nào gửi tới bên thứ ba.
       noto_sans_tc: Phông dự phòng cho những chữ phồn thể mà phông chữ khải không có. Cũng được tự lưu trữ.
       tw_kai: "Phông chữ khải nét bút lông của chính Đài Loan từ 全字庫 CNS11643, do 數位發展部 phát hành. Trang web hiển thị chữ Hán bằng phông này, và đường nét chữ 臺 của nó là nguồn gốc của logo trang web. Chúng tôi phát hành một tập con: tệp được rút gọn còn những chữ ứng dụng thực sự dùng, và logo lấy đường nét từ đó, nên bản ở đây đã được chỉnh sửa chứ không phải bản gốc."
+      taipei_sans: "Phông chữ không chân cho chữ Hán, bật bằng nút 楷｜黑 ở đầu trang. Do JT Foundry làm dựa trên Source Han Sans. Chúng tôi phát hành một tập con, gồm nét thường và nét đậm: tệp được rút gọn còn những chữ ứng dụng thực sự dùng, nên bản ở đây đã được chỉnh sửa chứ không phải bản gốc."
       moe: Tự dạng chuẩn của Bộ Giáo dục Đài Loan và bộ 4808 chữ thông dụng.
       bopomofo_audio: Bản ghi các ký hiệu chú âm từ bộ phần mở của 國語注音符號手冊 của Bộ Giáo dục, phát hành riêng theo CC BY 4.0. 2017 © 教育部,國語注音符號手冊-開放部件.
       tocfl: Danh sách từ vựng TOCFL chính thức theo từng cấp, bản ngày 23 tháng 9 năm 2024.
@@ -3795,7 +3842,7 @@ vi:
       心情: Tâm trạng và vận xui
       評價: Đánh giá người khác
       討厭鬼: Những người nên tránh
-      沒骨氣: Người nhu nhược và kẻ bám váy mẹ
+      沒骨氣: Người nhu nhược
       網路用語: Tiếng lóng trên mạng
       人生勝負: Người thắng và kẻ thua
       帳戶: Mở và dùng tài khoản
@@ -3853,7 +3900,7 @@ vi:
       政治: Chính trị
       同志: LGBT
       原住民族: Các dân tộc bản địa
-      兩岸: Quan hệ hai bờ eo biển
+      兩岸: Đài Loan và Trung Quốc
       醫院: Bệnh viện và phòng khám
       看病: Đi khám bệnh
       大學: Đại học
@@ -3971,17 +4018,29 @@ vi:
       glyph: Cùng từ, khác chữ
       word: Hoàn toàn khác từ
     intro:
-      reading: "Những từ này viết giống nhau ở Đài Loan và Trung Quốc nhưng đọc khác nhau. 垃圾 là từ ai cũng để ý — nói lājī ở Đài Bắc là bạn đã cho biết mình học tiếng Quan thoại ở đâu. Hai mục cần lưu ý: 和 đọc hàn thực sự có trong từ điển của Bộ Giáo dục, là cách đọc của liên từ này, nhưng đang lùi dần về phía người lớn tuổi và bản tin phát thanh, nên hãy học để nhận ra hơn là để dùng; còn 說服 ở đây thực sự đọc là shuìfú, nhưng không phải vì Trung Quốc thay đổi gì — câu chuyện lan truyền năm 2019 về việc sửa cách đọc đã bị chính thức bác bỏ."
+      reading: "Những từ này viết giống nhau ở Đài Loan và Trung Quốc nhưng đọc khác nhau. 垃圾 là từ ai cũng để ý — nói lājī ở Đài Bắc là bạn đã cho biết mình học tiếng Quan thoại ở đâu. Hai mục cần lưu ý: 和 với nghĩa “và” đọc là hàn, từ điển của Bộ Giáo dục ghi đây là âm khẩu ngữ và toàn bộ ứng dụng này cũng dùng âm đó, còn trong những từ như 和平 thì vẫn đọc hé; và 說服 ở đây thực sự đọc là shuìfú, nhưng không phải vì Trung Quốc thay đổi gì — câu chuyện lan truyền năm 2019 về việc sửa cách đọc đã bị chính thức bác bỏ."
       glyph: "Cả Đài Loan và Hồng Kông đều viết chữ phồn thể, nhưng không phải lúc nào cũng chọn cùng một chữ. Đây là những ký tự Unicode riêng biệt, không phải khác biệt phông chữ, nên trên trang chúng thực sự trông khác nhau. 著 là chữ bạn sẽ gặp liên tục: Đài Loan viết chữ này cho mọi cách đọc, còn Hồng Kông và Trung Quốc tách nó với 着. Có hai trường hợp mà ngay ở Đài Loan, chuẩn chính thức và chữ viết thường ngày cũng khác nhau — 汙 và 脣 là dạng chuẩn, nhưng bạn sẽ thấy 污 và 唇 ở khắp nơi."
       word: "Ở đây các vùng đơn giản là dùng những từ khác nhau. Lưu ý cột Hồng Kông phần lớn là từ vựng tiếng Quảng Đông viết bằng chữ Hán chứ không phải một biến thể tiếng Quan thoại — người nói tiếng Quan thoại đọc to 雪櫃 là đang đọc một từ tiếng Quảng Đông. Cái bẫy rõ nhất trong bảng là 土豆: lạc ở Đài Loan, khoai tây ở Trung Quốc. Đó là hai từ khác nhau tình cờ trùng nhau khi viết."
   metro:
-    title: Tàu điện Đài Bắc và Tân Bắc
+    title: Tàu điện ở Đài Loan
     hint: Chạm vào ga bất kỳ để xem cách đọc.
     open_entry: Mục từ đầy đủ
     close: Đóng
+    cities:
+      taipei: Đài Bắc và Tân Bắc
+      taoyuan: Đào Viên
+      taichung: Đài Trung
+      kaohsiung: Cao Hùng
+    kinds:
+      metro: tàu điện
+      light_rail: đường sắt nhẹ
+    official_name: "Tên chính thức bằng tiếng Anh:"
+    map_label: "Bản đồ: %{city}. Các ga này cũng có trong danh sách bên dưới."
+    zoom_in: Phóng to
+    zoom_out: Thu nhỏ
     station_count:
       other: "%{count} ga"
-    attribution: "Bản đồ vẽ từ dữ liệu mở về tọa độ các ga: những người đóng góp OpenStreetMap; dữ liệu ga do Công ty Tàu điện Đài Bắc (Taipei Rapid Transit Corporation) công bố theo Giấy phép Dữ liệu Mở của Chính phủ Đài Loan; và dữ liệu ga từ 交通部運輸資料流通服務平臺 (Transport Data eXchange, TDX), nền tảng dữ liệu giao thông của Bộ Giao thông Đài Loan. Vị trí là thật; vòng tròn rỗng là ga chuyển tuyến."
+    attribution: "Bản đồ vẽ từ dữ liệu mở về tọa độ các ga: những người đóng góp OpenStreetMap; dữ liệu ga do Công ty Tàu điện Đài Bắc (Taipei Rapid Transit Corporation) công bố theo Giấy phép Dữ liệu Mở của Chính phủ Đài Loan; và dữ liệu ga từ 交通部運輸資料流通服務平臺 (Transport Data eXchange, TDX), nền tảng dữ liệu giao thông của Bộ Giao thông Đài Loan. Các ga nằm đúng vị trí thực tế; vòng tròn rỗng là ga chuyển tuyến. Tên ga được viết đúng như cách đơn vị vận hành viết."
   culture:
     title: Ghi chú văn hóa Đài Loan
     lede: "Những ghi chú ngắn về đời sống hằng ngày ở Đài Loan thực tế ra sao. Phần lớn gắn với một bài trong khóa học, từ những từ đầu tiên tới B1."
@@ -4082,7 +4141,7 @@ vi:
     lunar:
       title: Âm lịch thực ra được tính thế nào
       months_html: "<p>Âm lịch của Đài Loan cũng là âm lịch người Việt dùng để ăn Tết — chỉ khác múi giờ, nên đôi khi một ngày lễ lệch nhau một ngày. Một tháng âm lịch bắt đầu vào ngày sóc và kéo dài tới ngày sóc tiếp theo. Khoảng đó dài chừng 29,53 ngày, nên một tháng có <strong>29</strong> hoặc <strong>30</strong> ngày — không bao giờ 31, và không có độ dài cố định để học thuộc. Mười hai tháng cộng lại khoảng 354 ngày, ngắn hơn năm dương lịch chừng mười một ngày.</p><p>Toàn bộ câu chuyện nằm ở khoảng thiếu hụt đó. Nếu không có gì điều chỉnh, năm mới sẽ trôi ngược qua các mùa và 春節 cuối cùng sẽ rơi vào mùa hè.</p>"
-      days_html: "<p>Ngày trong tháng âm lịch không viết bằng số trơn. Mười ngày đầu có tiền tố <strong>初</strong> — chính là “mồng” của tiếng Việt: 初一 (mồng một), 初二, 初三 … tới 初十. Ngày 11 tới 19 dùng 十 — 十一, 十二 … 十九 — và 二十 là ngày hai mươi. Từ ngày 21 tiền tố là <strong>廿</strong>: 廿一, 廿二 … 廿九, và tháng 30 ngày kết thúc ở 三十.</p><p>Vậy <strong>初五</strong> đơn giản là mồng năm. Khi ai đó nói 正月初五, họ muốn nói mồng năm tháng Giêng — không kèm năm, và không ngụ ý ngày dương lịch nào.</p>"
+      days_html: "<p>Ngày trong tháng âm lịch không viết bằng số trơn. Mười ngày đầu có tiền tố <strong>初</strong> — chính là “mồng” của tiếng Việt: 初一 (mồng một), 初二, 初三 … tới 初十. Ngày 11 tới 19 dùng 十 — 十一, 十二 … 十九 — và 二十 là ngày hai mươi. Từ ngày 21 tiền tố là <strong>廿</strong>, như “hăm” trong “hăm mốt”: 廿一, 廿二 … 廿九, và tháng 30 ngày kết thúc ở 三十.</p><p>Vậy <strong>初五</strong> đơn giản là mồng năm. Khi ai đó nói 正月初五, họ muốn nói mồng năm tháng Giêng — không kèm năm, và không ngụ ý ngày dương lịch nào.</p>"
       drift_html: "<p>Đây là lý do 春節 không bao giờ rơi vào cùng một ngày dương lịch hai năm liền. Năm âm lịch ngắn hơn năm dương lịch khoảng mười một ngày, nên năm mới trượt sớm dần mỗi lần — và khi trượt quá xa, cả một tháng được chèn thêm và nó lại nhảy về muộn. Trong khoảng 1950–2050, Tết dao động từ 21 tháng 1 tới 20 tháng 2.</p>"
       leap_html: "<p>Cách điều chỉnh là <strong>tháng nhuận</strong>, 閏月. Cứ mười chín năm lại có khoảng bảy lần chèn thêm một tháng, khiến năm đó có mười ba tháng và khoảng 384 ngày. Nó không được thêm vào cuối năm — mà chèn sau một tháng có sẵn và lấy số của tháng đó: tháng nhuận sau tháng sáu là 閏六月, và năm đó có cả 六月 lẫn 閏六月.</p><p>Tháng nào được nhân đôi do mặt trời quyết định, không theo một quy tắc cố định để học thuộc: nó phụ thuộc vào vị trí của 24 tiết khí. Năm 2025 có 閏六月; năm 2033 có tháng hiếm 閏十一月.</p>"
       terms_html: <p>Hai dịp lễ truyền thống ở đây hoàn toàn không theo âm lịch. <strong>清明</strong> và <strong>冬至</strong> là <em>tiết khí</em> — những điểm trên đường đi hằng năm của mặt trời — nên chúng gần như đứng yên trên lịch dương trong khi mọi thứ theo âm lịch thì xê dịch.</p>
@@ -4092,7 +4151,7 @@ vi:
       minguo: Năm 民國
       note: "%{gregorian} là 民國%{minguo}."
       before: Cách tính 民國 bắt đầu từ năm 1912, nên ở đây không có năm 民國.
-      explain_html: "<p>Đài Loan ghi ngày trên giấy tờ chính thức theo niên hiệu <strong>民國</strong> (Dân Quốc), tính từ khi Trung Hoa Dân Quốc thành lập năm <strong>1912</strong>. Năm đó là 民國1, nên phép tính đơn giản là <strong>民國 = năm dương lịch − 1911</strong>, và áp dụng được theo cả hai chiều. Bạn sẽ gặp nó trên thẻ căn cước, vé tàu, hóa đơn, hợp đồng và hạn sử dụng, thường viết là 114.09.28 thay vì 2025.</p>"
+      explain_html: "<p>Đài Loan ghi ngày trên giấy tờ chính thức theo niên hiệu <strong>民國</strong> (Dân Quốc), tính từ khi Trung Hoa Dân Quốc thành lập năm <strong>1912</strong>. Năm đó là 民國1, nên phép tính đơn giản là <strong>民國 = năm dương lịch − 1911</strong>, và áp dụng được theo cả hai chiều. Bạn sẽ gặp nó trên thẻ căn cước, vé tàu, hóa đơn, hợp đồng và hạn sử dụng, thường viết là 116.09.28 thay vì 2027.</p>"
     converter:
       title: Đổi ngày âm lịch ↔ dương lịch
       to_gregorian: Ngày âm lịch → dương lịch
@@ -4138,7 +4197,17 @@ vi:
       bài đều có phần luyện riêng: gọi tên phím từ một hình dạng, gọi tên phím đầu của một chữ, chọn cách tách
       đúng và gõ mã đầy đủ. Gõ tự do nằm riêng, trong <strong>Luyện gõ Thương Hiệt</strong> ở mục Luyện tập.</p>
     names_html: >-
-      <p>Mục này giải thích tên người Đài Loan được cấu tạo thế nào và cho thấy người Đài Loan thực sự dùng những gì, tính từ sổ hộ tịch. Nó không bịa tên cho bạn: chọn tên là chuyện riêng, người ta thường chọn cùng một người bạn hoặc thầy cô người Đài Loan.</p><p><strong>Họ</strong> là một chữ, truyền từ đời trước, viết trước tên; họ hai chữ có nhưng hiếm. <strong>Tên riêng</strong> gồm một hoặc hai chữ do gia đình chọn, phổ biến là hai chữ. Thứ tự không bao giờ đổi — giống tiếng Việt, họ đứng trước dù hộ chiếu in thế nào. Khác với người Việt gọi nhau bằng tên, người Đài Loan gọi họ kèm danh xưng cho tới khi được đề nghị gọi khác đi. Tên người Đài Loan đọc theo âm Hán Việt nghe rất tự nhiên với người Việt: 林安安 là Lâm An An.</p><p>Ở tab “Chọn tên”, các chữ được xếp hạng theo đúng những số liệu ở tab thứ hai: tần suất theo thế hệ, mẫu thanh điệu, độ gắn kết của cặp chữ và số nét. Kết quả là năm phương án kèm lý giải, để bạn có một danh sách ngắn thực sự đem ra bàn được.</p>
+      <p>Mục này giải thích tên người Đài Loan được cấu tạo thế nào và cho thấy người Đài Loan thực sự dùng
+      những gì, có số liệu kèm theo. Họ lấy từ sổ hộ tịch, còn tên riêng lấy từ một danh sách khác gồm khoảng
+      mười tám nghìn người có thật. Nó không bịa tên cho bạn: chọn tên là chuyện riêng, người ta thường chọn
+      cùng một người bạn hoặc thầy cô người Đài Loan.</p><p><strong>Họ</strong> là một chữ, truyền từ đời
+      trước, viết trước tên; họ hai chữ có nhưng hiếm. <strong>Tên riêng</strong> gồm một hoặc hai chữ do gia
+      đình chọn, phổ biến là hai chữ. Thứ tự không bao giờ đổi — giống tiếng Việt, họ đứng trước dù hộ chiếu
+      in thế nào. Khác với người Việt gọi nhau bằng tên, người Đài Loan gọi họ kèm danh xưng cho tới khi được
+      đề nghị gọi khác đi. Tên người Đài Loan đọc theo âm Hán Việt nghe rất tự nhiên với người Việt: 林安安 là
+      Lâm An An.</p><p>Ở tab “Chọn tên”, các chữ được xếp hạng theo đúng những số liệu ở tab thứ hai: tần suất
+      theo thế hệ, mẫu thanh điệu, độ gắn kết của cặp chữ và số nét. Kết quả là năm phương án kèm lý giải, để
+      bạn có một danh sách ngắn thực sự đem ra bàn được.</p>
     desks_html: >-
       <p>Bộ thẻ được tạo từ bất cứ thứ gì bạn dán vào: danh sách mỗi dòng một từ, cách nhau bằng dấu phẩy, hay
       một đoạn văn bình thường — hệ thống tự xử lý. Bạn có thể tải tệp lên, hoặc lấy từ vựng từ một bài hát.</p><p>Khác
@@ -4195,15 +4264,12 @@ vi:
       mười phút, làm nó chính xác. Bạn có thể điều chỉnh kết quả trước khi áp dụng.</p><p>Việc
       đánh dấu an toàn: những gì bạn đang học vẫn giữ tiến độ, và các mục được đánh dấu được rải ra trong những
       tuần tới để bạn không bao giờ bị dồn cả đống thẻ ôn một lúc.</p>
-    phrases_html: "<p>Cả câu nói trọn vẹn, không phải từ vựng rời. Mỗi thẻ là một mẫu câu có chỗ trống để điền từ trong từ điển, nên một dòng đủ cho cả trăm lần gọi đồ uống.</p><p>Các thẻ đánh dấu <strong>Họ nói</strong> là nửa mà sổ tay nào cũng bỏ qua: những câu nhân viên hỏi bạn ở quầy. Nghe hiểu những câu đó quan trọng hơn nói ra những câu hoàn hảo.</p><p>Khi một cách nói của Trung Quốc vẫn được hiểu nhưng nghe như “hàng nhập” ở Đài Loan, dạng của Đài Loan được đưa ra và dạng kia bị gạch đi.</p>"
+    phrases_html: "<p>Cả câu nói trọn vẹn, không phải từ vựng rời. Mỗi thẻ là một mẫu câu có chỗ trống để điền từ trong từ điển, nên một dòng đủ cho cả trăm lần gọi đồ uống.</p><p>Các thẻ đánh dấu <strong>Họ nói</strong> là nửa mà sổ tay nào cũng bỏ qua: những câu nhân viên hỏi bạn ở quầy. Nghe hiểu những câu đó quan trọng hơn nói ra những câu hoàn hảo.</p><p>Khi một cách nói của Trung Quốc vẫn được hiểu nhưng nghe lạc lõng ở Đài Loan, dạng của Đài Loan được đưa ra và dạng kia bị gạch đi.</p>"
     everyday_html: "<p>Từ vựng đậm chất Đài Loan và nằm ngoài mọi danh sách thi — cách gọi đồ uống ngắn gọn, tiếng lóng từ tiếng Mân Nam Đài Loan, từ mượn tiếng Nhật và những từ Đài Loan dùng ở chỗ Trung Quốc nói khác.</p><p>Lọc theo lĩnh vực đời sống hoặc theo nguồn gốc của từ. Những gì được đánh dấu là thô tục thì đúng là thô tục. Khi Trung Quốc có từ tương ứng, từ đó được ghi kèm để bạn thấy sự khác biệt thay vì chỉ học thuộc một dạng.</p>"
     variants_html: "<p>Chỗ Đài Loan khác Trung Quốc, Hồng Kông và Singapore — ở cách đọc một từ, ở chữ được viết, hay ở chính việc chọn từ.</p><p>Đây là những khác biệt khiến người ta biết ngay bạn đã học tiếng Quan thoại ở nơi khác. Những gì còn tranh cãi hoặc mới thay đổi đều được ghi chú trong bài thay vì trình bày như đã ngã ngũ.</p>"
     calendar_html: |-
       <p>Những dịp lễ tết và ngày nghỉ làm nên nhịp của một năm ở Đài Loan, mỗi dịp kèm quy tắc xác định ngày của nó thay vì một ngày cụ thể bạn phải tra lại vào năm sau. Nhiều dịp theo âm lịch trùng với lễ tết của người Việt.</p><p>Phần âm lịch giải thích chính cách đếm — vì sao 初五 có nghĩa như vậy và vì sao 春節 dịch chuyển. Cả hai công cụ đổi ngày chạy ngay trong trình duyệt: công cụ 民國 chỉ là phép tính số học, còn công cụ âm lịch dùng một bảng đã đối chiếu với Đài Thiên văn Hồng Kông.</p><p>Từ vựng gắn với mỗi dịp lễ có thể thêm thẳng vào danh sách học từ danh sách này, nếu từ điển đã có chúng.</p>
-    metro_html: >-
-      <p>Mọi tuyến của mạng lưới Đài Bắc và Tân Bắc, kèm các ga theo thứ tự chính thức. Chạm vào một ga, thẻ
-      ở trên cùng sẽ hiện chú âm, bính âm và nghĩa; từ đó bạn có thể mở mục từ điển đầy đủ hoặc thêm vào bộ
-      thẻ.</p><p>Chấm rỗng là ga chuyển tuyến — thẻ liệt kê mọi tuyến đi qua ga đó. Bản đồ được vẽ theo tọa độ thật của các ga, nên mỗi ga nằm đúng vị trí thực tế.</p>
+    metro_html: "<p>Mọi tuyến tàu điện và đường sắt nhẹ ở Đài Loan, chia theo thành phố, các ga xếp theo thứ tự chính thức. Chạm vào một ga, thẻ ở trên cùng sẽ hiện chú âm, bính âm và tên chính thức bằng tiếng Anh. Nếu tên ga có trong từ điển, bạn có thể mở mục từ đầy đủ ngay từ đó.</p><p>Tên ga được viết đúng như cách đơn vị vận hành viết, nên bạn sẽ gặp cả 台 lẫn 臺. Vòng tròn rỗng là ga chuyển tuyến; thẻ liệt kê các tuyến bạn có thể chuyển sang. Mỗi ga nằm đúng vị trí thực tế: cuộn bản đồ để di chuyển, dùng nút + và − để phóng to, thu nhỏ.</p>"
     games_html: "<p>Từ vựng của mạt chược Đài Loan, mạt chược thi đấu của Trung Quốc, cờ tướng, cờ vây và board game, mỗi từ được giải thích bằng vai trò của nó trong trò chơi. Đây không phải sách luật: mục đích là theo kịp câu chuyện bên bàn chơi và đọc được biển hiệu, ứng dụng, buổi phát trực tiếp.</p><p>Các tab chia từ vựng theo trò chơi, và trong mỗi trò chơi theo vai trò: quân bài và quân cờ, diễn biến ván chơi, hô bài, mẫu bài, chiến lược, người chơi nói gì. Chấm xanh lá đánh dấu những gì ngoài Đài Loan người ta nói khác, và chỗ nào Trung Quốc dùng từ khác thì từ đó được ghi bên cạnh. Nghĩa được đối chiếu với từ điển của Bộ Giáo dục Đài Loan, luật mười sáu quân của Đài Loan và luật thi đấu năm 1998 của Trung Quốc.</p>"
     notices_html: "<p>Những giấy tờ người mới đến Đài Loan phải đọc, xếp theo nơi bạn gặp chúng: phòng khám, chỗ làm, ngân hàng và bưu điện, nhà ở, trường học. Mỗi tờ được vẽ thành một mẫu với thông tin bịa ra, nhưng tên các ô và câu chữ in sẵn là thật, nên những gì bạn học ở đây cũng là những gì bạn sẽ thấy trên giấy thật.</p><p>Dưới mỗi ô là ý nghĩa của nó và việc bạn cần làm; dòng quan trọng nhất — liều thuốc, số tiền thực lĩnh, hạn nộp tiền — được đánh dấu. Chạm vào từ bất kỳ để xem cách đọc và nghĩa, hoặc bật chú âm ở thanh trên cùng để thấy cách đọc trên từng chữ.</p>"
     medicine_html: "<p>Y học hiện đại theo cách người Đài Loan thực sự nói: cơ thể và nội tạng, tên bệnh bác sĩ gọi và từ người nhà dùng, vắc-xin trong lịch tiêm của CDC, và các biển chỉ dẫn bạn đi theo trong bệnh viện — 掛號, 批價, 領藥. Chạm vào nhãn bất kỳ trên hình để xem cách đọc, rồi mở mục từ điển đầy đủ.</p><p>Khi thuật ngữ y học có từ tương ứng trong đời thường (闌尾炎 bên cạnh 盲腸炎), cặp từ được đặt cạnh nhau. Thuật ngữ khác với cách dùng ở Trung Quốc được đánh dấu, còn từ mượn tiếng Mân Nam Đài Loan kèm cách đọc Tâi-lô. Mọi thứ đều được đối chiếu với từ điển của Bộ Giáo dục và cơ quan y tế của Đài Loan.</p>"
@@ -4336,7 +4402,7 @@ vi:
         link: "Mở Bước đầu"
       ear:
         text: "Khả năng nghe của bạn đang kém hơn khả năng đọc: hãy nghe khi học và viết lại những gì bạn nghe được."
-        link: "Luyện chính tả"
+        link: "Luyện nghe chép"
       characters:
         text: "Bạn hiểu nhiều hơn những gì bạn đọc được: hãy bắt đầu từ chữ Hán."
         link: "Đến phần chữ Hán"
@@ -4395,6 +4461,8 @@ vi:
     result_title: Trình độ ước tính của bạn
     result_level: TBCL %{grade} · TOCFL %{band}
     result_zero: Mới học từ con số không
+    from_zero: "Bạn mới bắt đầu nên chưa có gì để kiểm tra. Hãy bắt đầu từ những âm và từ đầu tiên."
+    take_anyway: "Vẫn làm bài kiểm tra"
     adjust_label: Điều chỉnh nếu có vẻ chưa đúng
     apply: Đánh dấu mọi thứ bên dưới là đã biết
     apply_hint: Từ và chữ ở mức này trở xuống được coi là đã thuộc sơ sơ — thỉnh thoảng hiện lại để ôn chứ không dạy lại từ đầu. Những gì bạn đang học vẫn giữ nguyên.
@@ -4519,7 +4587,7 @@ vi:
           linh vật nào giận dỗi nhắc bạn mỗi khi bạn nghỉ một ngày
         ai: "Không phải chatbot hay trợ lý AI: không có gì tự “bịa” ra câu trả lời, bản dịch hay lời giải thích cho bạn. Bạn chỉ học từ tài liệu có sẵn, đã được thu thập và kiểm tra từ trước"
         china: "Không phải khóa học của Trung Quốc chỉ đổi chữ giản thể sang phồn thể: ở Đài Loan từ vựng, cách đọc và cả nửa đời sống thường ngày đều khác"
-        words: "Trong một khóa học của Trung Quốc, bạn khó mà gặp 自由 (tự do), 民主 (dân chủ) hay 人權 (nhân quyền). Ở đây những từ như vậy có rất nhiều, và không từ nào bị lặng lẽ gạch khỏi danh sách"
+        words: "Không phải danh sách từ thiếu mảng xã hội và chính trị: 自由 (tự do), 民主 (dân chủ) và 人權 (nhân quyền) có mặt ở đây như mọi từ khác"
         course: >-
           Không phải chương trình bắt bạn ngồi học từ bài đầu đến bài cuối: lúc này cần gì thì học nấy, phần
           còn lại cứ bỏ qua, khi nào cần thì quay lại

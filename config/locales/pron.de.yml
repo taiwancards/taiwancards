@@ -79,7 +79,6 @@ de:
       warmup_anchors: "Der 1. und der 3. Ton lagen fast auf derselben Höhe, deshalb wird die Tonbewertung ungenau. Sprich nur die vier Silben noch einmal: 媽 deutlich über deiner Sprechstimme, 馬 ganz unten, mit hörbarem Abstand dazwischen."
       metrics: Details
       copy: Kopieren
-      sandhi: "Achtung: Das wird nicht so gelesen, wie es dasteht –"
       warmup_why: "Ohne Aufwärmen wird der Ton nach der Form der Kurve beurteilt, aber nicht nach der absoluten Höhe: Ein Bass und ein Sopran sprechen denselben Ton in ganz verschiedener Stimmlage. Das Aufwärmen liefert den Bezugspunkt."
     codes:
       near: Kein klarer Fehler, aber die Referenz ist noch nicht erreicht.
@@ -91,7 +90,7 @@ de:
       initial:
         under_aspirated: "Zu wenig Hauch: %{initial} klang eher wie %{pair}."
         over_aspirated: "Zu viel Hauch: %{initial} klang eher wie %{pair}."
-        vot_off: Die Stimme setzt im Verhältnis zur Verschlusslösung zum falschen Zeitpunkt ein.
+        vot_off: Die Stimme setzt nach dem Konsonanten zu früh oder zu spät ein.
       sibilant:
         too_front: Die Reibung ist für /%{ipa}/ zu hell und zu weit vorn.
         too_back: Die Reibung ist für /%{ipa}/ zu dunkel und zu weit hinten.
@@ -134,8 +133,8 @@ de:
         falls: Setz tiefer an und führ die Stimme bis zum Silbenende nach oben – wie bei einem erstaunten „Was?“.
         rises: Setz höher an und lass die Stimme bis zum Silbenende fallen – wie bei einem festen „Nein!“.
       initial:
-        under_aspirated: Gib nach der Verschlusslösung mehr Luft – wie beim p, t, k am Anfang von „Pass“, „Tee“, „Kuh“. Der Hauch muss deutlich vor der Stimme kommen.
-        over_aspirated: Lass die Stimme sofort nach der Verschlusslösung einsetzen, ohne Hauch dazwischen – wie beim p, t, k in „Spiel“, „Stein“, „Skat“.
+        under_aspirated: Stoß nach dem Konsonanten mehr Luft aus – wie beim p, t, k am Anfang von „Pass“, „Tee“, „Kuh“. Der Hauch muss deutlich vor der Stimme kommen.
+        over_aspirated: Lass die Stimme sofort nach dem Konsonanten einsetzen, ohne Hauch dazwischen – wie beim p, t, k in „Spiel“, „Stein“, „Skat“.
         vot_off: Achte auf den Übergang zwischen Konsonant und Vokal.
       sibilant:
         too_front: Zieh die Zunge weiter zurück.
@@ -172,50 +171,50 @@ de:
       both: Das war /%{syllable}/ im %{tone}. Ton statt /%{expected_syllable}/ im %{expected_tone}. Ton
     tones:
       "1": Hoch und eben, bis zum Ende auf einer Höhe gehalten – wie ein gesungener Ton. Das Deutsche lässt die Stimme am Wortende gern absinken; hier fühlt es sich deshalb an, als hieltest du den Ton zu lange.
-      "2": Steigend, wie ein erstauntes „Was?“ oder „Echt?“. Setz tiefer an, als es sich natürlich anfühlt, sonst fehlt der Raum zum Steigen.
-      "3": "In Taiwan ist das ein tiefer Ton: Geh ans untere Ende deiner Stimme und bleib dort, oft mit einem Knarren – wie bei einem skeptischen „Hm …“. Den Wiederanstieg aus dem Lehrbuch (214) gibt es in normaler Rede nicht."
-      "4": Steil von oben nach unten, wie ein knappes „Halt!“ oder „Nein!“. Setz hoch an und lass die Stimme schnell fallen.
-      "5": "Neutral: kurz, schwach, ohne eigene Melodie – die Höhe kommt von der Silbe davor. So leicht wie das e in „bitte“."
+      "2": Setz in der Mitte an und steig sanft, ungefähr wie bei einem ruhigen „Echt?“. Steig auch am Satzende, wo die deutsche Stimme sonst absinkt.
+      "3": "In Taiwan ist das ein tiefer Ton: Geh ans untere Ende deiner Stimme und bleib dort, oft mit einem Knarren – wie bei einem skeptischen „Hm …“. Einen leichten Wiederanstieg hörst du nur hin und wieder vor einer Pause."
+      "4": Kurz und steil fallend, wie ein knappes „Halt!“ oder „Nein!“. Setz hoch an und lass die Stimme schnell fallen, aber nur bis etwa zur Mitte.
+      "5": "Neutral: kurz, schwach, ohne eigene Melodie – in Taiwan etwas unterhalb der Mitte, gleich welcher Ton davorsteht. So leicht wie die zweite Silbe von „bitte“, aber der Vokal bleibt klar: 嗎 behält sein a."
     initials:
-      b: Stimmlos und unbehaucht, wie das p in „Spiel“ – nicht das b in „Ball“.
+      b: Stimmlos und unbehaucht, wie das p in „Spiel“ – ein weiches b wie in „Ball“ liegt schon nah dran.
       p: "Kräftig behaucht, wie das p in „Pass“: ein Luftstoß, den du auf der Hand spürst."
       m: Wie im Deutschen.
       f: Wie im Deutschen.
-      d: Wie das t in „Stein“, nicht das d in „Dach“.
+      d: Wie das t in „Stein“ – ein weiches d wie in „Dach“ liegt schon nah dran.
       t: Wie das t in „Tee“, mit deutlichem Luftstoß.
       "n": Wie im Deutschen, Zungenspitze am Zahndamm hinter den Zähnen.
       l: Wie in „Liebe“ – das helle deutsche l passt genau.
-      g: Wie das k in „Skat“, nicht das g in „gut“.
+      g: Wie das k in „Skat“ – ein weiches g wie in „gut“ liegt schon nah dran.
       k: Wie das k in „Kuh“ – allein der Hauch trennt es von ㄍ.
-      h: "Rauer als das deutsche h: eine leichte Reibung hinten, wie ein sanfter ach-Laut („ach“, „Buch“)."
+      h: "Eine leichte Reibung hinten, wie ein sanfter ach-Laut („ach“, „Buch“). Ein einfaches h wie in „Haus“ ist in Taiwan genauso normal."
       j: "Zungenspitze unten hinter den unteren Schneidezähnen, Zungenblatt am harten Gaumen: „dj“ wie die Mitte von „Mädchen“, ohne Hauch. Nicht das deutsche j."
-      q: "Dieselbe Stelle wie ㄐ, aber mit kräftigem Hauch: das „tch“ in „Brötchen“. Nicht „tsch“ wie in „Deutsch“ – das liegt weiter hinten."
-      x: "Fast der ich-Laut, etwas schärfer. Nicht „sch“: Die Zungenspitze bleibt unten an den unteren Schneidezähnen, die Lippen bleiben breit."
-      zh: Bieg die Zungenspitze nach oben und hinten. Nahe am „dsch“ in „Dschungel“, aber stimmlos und weiter hinten.
-      ch: Wie ㄓ mit kräftigem Luftstoß – etwa „tsch“ mit zurückgebogener Zunge.
-      sh: Wie „sch“, aber mit nach oben und hinten gebogener Zungenspitze und ohne vorgestülpte Lippen.
+      q: "Derselbe Laut wie ㄐ, nur mit kräftigem Hauch: das „tch“ in „Brötchen“. Nicht „tsch“ wie in „Tschüss“ – das liegt weiter hinten."
+      x: "Fast der ich-Laut, etwas schärfer. Nicht „sch“: Die Zungenspitze bleibt unten an den unteren Schneidezähnen, die Lippen bleiben breit, außer vor ü."
+      zh: Bieg die Zungenspitze nach oben und hinten, in Taiwan nur leicht. Nahe am „dsch“ in „Dschungel“, aber stimmlos und mit lockeren Lippen.
+      ch: Wie ㄓ mit kräftigem Luftstoß – etwa das „tsch“ in „Tschüss“, die Zungenspitze leicht zurückgebogen und die Lippen nicht gerundet.
+      sh: Wie „sch“, aber mit leicht nach oben und hinten gebogener Zungenspitze und ohne vorgestülpte Lippen.
       r: Kein deutsches r. Stell die Zunge wie für ㄕ ein und gib Stimme dazu – es summt, ungefähr wie das j in „Journal“.
       z: Ein weiches „ds“ ohne Hauch am Silbenanfang – nicht das deutsche z.
       c: Das deutsche z in „Zeit“, mit kräftigem Hauch – dieser Hauch trennt es von ㄗ.
       s: Immer scharf wie ß in „Straße“ – nie stimmhaft wie das s in „Sonne“.
     medials:
-      i: Ein schnelles, gleitendes i wie das j in „ja“ – kurz, aber es muss zu hören sein.
-      u: Ein schnelles, gleitendes u; runde die Lippen, bevor der Vokal beginnt.
-      ü: Ein schnelles, gleitendes ü – wie in „über“, nur ganz kurz.
+      i: Vor einem anderen Vokal ein schnelles, gleitendes i wie das j in „ja“ – kurz, aber hörbar. In ㄧㄣ und ㄧㄥ ist das i selbst der Vokal, gespannt wie in „Wien“.
+      u: "Ein kurzes u: Runde die Lippen, bevor der Rest des Reims beginnt. Die Zähne berühren die Lippe nie, anders als beim deutschen w."
+      ü: Ein ü wie in „über“ – vor einem weiteren Vokal nur ganz kurz.
     rimes:
       a: Ein offenes a mit gesenktem Kiefer, wie in „Vater“.
-      o: Ein gerundetes o; nach ㄅㄆㄇㄈ klingt es fast wie „uo“.
+      o: Ein gerundetes o; nach ㄅㄆㄇㄈ steht höchstens ein ganz kurzes u davor.
       e: "Gibt es im Deutschen nicht: ein o wie in „Ofen“, aber mit breiten, ungerundeten Lippen. Kein e, kein ö."
       ê: Ein offenes ä, wie in „Bär“ oder „Bett“.
       ai: Wie „ei“ in „mein“, mit vollem, offenem ersten Teil.
-      ei: Wie „ey“ im englischen „hey“ – nicht das deutsche „ei“. Kürzer und geschlossener als ㄞ.
+      ei: "Wie der Ausruf „Ey!“: das e von „See“, das zum i gleitet – nicht das „ei“ in „mein“. Kürzer und geschlossener als ㄞ."
       ao: Wie „au“ in „Haus“; die Lippen runden sich zum Ende hin.
-      ou: "„o-u“ in einem Zug, wie das englische „oh“ – kein deutsches u."
-      an: Wie „an“ in „Bann“, Zungenspitze am Zahndamm; der Vokal bleibt vorn.
-      en: Wie „-en“ in „bitten“ – ein schwacher, kurzer Vokal, kein e wie in „denn“.
+      ou: "„o-u“ in einem Zug: das o von „so“, das zum u gleitet – nicht das bloße u von „Tour“."
+      an: Wie „an“ in „Bann“, die Zungenspitze liegt am Zahndamm an. Bei ㄧㄢ und ㄩㄢ wird aus dem a ein ä.
+      en: Endet auf n, die Zungenspitze liegt am Zahndamm an. Davor steht bei ㄣ und ㄨㄣ das schwache e von „bitte“, nicht das von „denn“; bei ㄧㄣ ein gespanntes i, bei ㄩㄣ ein ü.
       ang: Ein tiefes, hinteres a plus „ng“ wie in „lang“ – ohne hartes g am Ende.
-      eng: "Ein schwacher Vokal plus „ng“: Zungenrücken an den weichen Gaumen. Nicht das „eng“ aus „eng“."
-      er: Wie das „er“ im amerikanischen „her“ – mit hochgebogener Zungenspitze, nicht das deutsche „er“.
+      eng: "Endet auf das „ng“ von „lang“, ohne g dahinter. Schreibt das Pinyin davor ein e, ist es das schwache e von „bitte“, nicht das von „eng“; bei ㄧㄥ steht ein gespanntes i, bei -ong und -iong das u von „Zeitung“."
+      er: Das e von „bitte“ mit hochgebogener Zungenspitze – nicht das deutsche „er“.
       i: Ein klares, langes i wie in „sie“.
       u: Ein klares u wie in „Schuh“, mit kräftig gerundeten Lippen.
       ü: Das deutsche ü, wie in „über“.
@@ -256,6 +255,6 @@ de:
         tone_2:
           hint: steigend, wie ein fragendes „Hä?“ – die Stimme klettert immer weiter
         tone_3:
-          hint: ganz nach unten und wieder ein wenig hoch, wie ein zweifelndes „Naja …“
+          hint: ganz nach unten und dort bleiben, wie ein tiefes, gedehntes „Hm …“
         tone_4:
           hint: steil von oben nach unten, wie ein festes „Halt!“

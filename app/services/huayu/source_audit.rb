@@ -43,9 +43,11 @@ module Huayu
       huayu/course_countries.json
       huayu/course_order_extras.json
       huayu/course_segmentation.json
+      huayu/course_task_keys.json
       huayu/hanzi_structure.json
       huayu/holidays.json
       huayu/lunar_years.json
+      huayu/metro.json
       huayu/name_readings.json
       huayu/phonetics.json
       huayu/solar_terms.json

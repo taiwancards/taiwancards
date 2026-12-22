@@ -4,7 +4,9 @@ module Graded
   class Library
     DIR = "huayu/reader"
 
-    Note = Data.define(:zh, :names) do
+    Note = Data.define(:zh, :names, :quiz) do
+      def initialize(zh:, names:, quiz: true) = super
+
       def name(locale) = Locales.pick(names, locale)
     end
 
@@ -70,7 +72,7 @@ module Graded
           titles: raw.fetch("title", {}),
           lines: raw.fetch("lines", []).map { |line| build_line(line) },
           notes: raw.fetch("notes", []).map { |note|
-            Note.new(zh: note.fetch("zh"), names: note.slice(*Locales::STORED))
+            Note.new(zh: note.fetch("zh"), names: note.slice(*Locales::STORED), quiz: note.fetch("quiz", true))
           }
         )
       end

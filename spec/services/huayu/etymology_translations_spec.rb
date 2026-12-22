@@ -53,7 +53,7 @@ RSpec.describe Huayu::EtymologyTranslations do
     I18n.with_locale(:en) do
       expect(profile.etymology_hint).to(eq("mouth"))
       expect(profile.etymology_text).to(eq("Phono-semantic compound."))
-      expect(profile.etymology_type).to(eq("phono-semantic compound"))
+      expect(profile.etymology_type).to(eq("meaning + sound"))
       expect(profile).not_to(be_etymology_translated)
     end
   end

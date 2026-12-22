@@ -24,10 +24,10 @@ RSpec.describe Huayu::CourseProgress do
 
   it "offers the most recently touched started lesson with its tab and the tasks left" do
     travel_to(2.hours.ago) { open(where_from, tab: "words") }
-    open(hello, tab: "exercises", answers: hello.task_keys.first(2).index_with(false))
+    open(hello, tab: "exercises", answers: [hello.checks.first.key, hello.counted_keys.first].index_with(false))
 
     resume = progress.resume
-    expect([resume.lesson.slug, resume.current?, resume.tab, resume.left]).to(eq(["hello", true, "exercises", 4]))
+    expect([resume.lesson.slug, resume.current?, resume.tab, resume.left]).to(eq(["hello", true, "exercises", 2]))
 
     travel_to(1.minute.from_now) { open(where_from, tab: "text") }
     expect(progress.resume).to(have_attributes(lesson: where_from, tab: "text"))
@@ -42,8 +42,15 @@ RSpec.describe Huayu::CourseProgress do
     expect(progress.resume.lesson).to(eq(hello))
   end
 
+  it "opens a lesson saved on a tab that is gone on its first tab" do
+    open(hello)
+    CourseCompletion.find_by(user:, slug: "hello").update!(tab: "characters")
+
+    expect(progress.resume).to(have_attributes(lesson: hello, current: true, tab: nil))
+  end
+
   it "never counts a started lesson as passed" do
-    open(hello, answers: hello.task_keys.first(5).index_with(true))
+    open(hello, answers: hello.task_keys.excluding(hello.counted_keys.last).index_with(true))
     progress = described_class.new(user)
 
     expect(progress.completions).to(be_empty)

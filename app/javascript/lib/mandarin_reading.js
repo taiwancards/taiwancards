@@ -2,6 +2,7 @@ import { escapeHtml } from "lib/html";
 
 const TONES = ["ˊ", "ˇ", "ˋ", "˪", "˫"];
 const NEUTRAL = "˙";
+const BASE_TONE = /\u2063([ˉˊˇˋ])/g;
 const VOWEL_START = /^[aāáǎàoōóǒòeēéěè]/;
 const DIGITS = [
   ["零", "ㄌㄧㄥˊ", "líng"],
@@ -64,7 +65,16 @@ export function ageReading(number) {
   };
 }
 
-function rubyText(syllable) {
+export function readingHtml(value) {
+  return escapeHtml(value).replace(
+    BASE_TONE,
+    (_, mark) => `<span class="tone-base">${mark}</span>`,
+  );
+}
+
+function rubyText(marked) {
+  const base = [...marked.matchAll(BASE_TONE)].map((match) => match[1])[0];
+  const syllable = marked.replace(BASE_TONE, "");
   const neutral = syllable.startsWith(NEUTRAL);
   let letters = neutral ? syllable.slice(NEUTRAL.length) : syllable;
   const last = letters.slice(-1);
@@ -72,8 +82,9 @@ function rubyText(syllable) {
   if (tone) letters = letters.slice(0, -1);
   const mark = neutral ? `<span class="t0">${NEUTRAL}</span>` : "";
   const toneMark = tone ? `<span class="t">${tone}</span>` : "";
+  const baseMark = base ? `<span class="tone-base">${base}</span>` : "";
   const css = neutral ? ' class="neutral"' : "";
-  return `<rt${css}>${mark}${escapeHtml(letters)}${toneMark}</rt>`;
+  return `<rt${css}>${mark}${escapeHtml(letters)}${toneMark}${baseMark}</rt>`;
 }
 
 export function rubyHtml(text, syllables, runClass) {

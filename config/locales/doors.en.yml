@@ -11,7 +11,7 @@ en:
       account: "Already have an account?"
     exam:
       door: "Preparing for TOCFL"
-      pitch: "The official mock tests, scored right in your browser."
+      pitch: "Taiwan's official Mandarin exam: the official mock tests, scored in your browser."
       lists: "Word lists by level"
       player:
         door_save_body: "This result is kept in this browser only. Sign in and it is saved to your account."
@@ -54,7 +54,7 @@ en:
     lookup:
       door: "I am looking for a word or a character"
       go: "Look up"
-      note: "Type it in characters and its dictionary page opens. Search by pinyin or meaning works once you sign in."
+      note: "Type it in Chinese characters and its dictionary page opens. Search by pinyin or meaning works once you sign in."
     sign_in:
       exam: "Sign in and the result you just got is saved to your account."
       words: "Sign in and your deck is built from the words you pasted."
@@ -68,8 +68,8 @@ en:
     refused:
       empty: "There is no text yet. Paste or type something first."
       too_long: "That is too long: up to %{limit} characters at a time."
-      no_hanzi: "There are no characters in it. Paste the words or the text in hanzi."
-      no_words: "None of these words is in the dictionary. Check that they are written in characters."
+      no_hanzi: "There are no Chinese characters in it. Paste the words or the text as written in Mandarin."
+      no_words: "None of these words is in the dictionary. Check that they are written in Chinese characters."
       blocked: "This browser does not let the page keep your text while you sign in. Copy it, sign in, and paste it into the tool."
     more:
       title: "Also after sign-in"

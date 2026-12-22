@@ -71,18 +71,15 @@ RSpec.describe "Homonym entries on the curated pages" do
         entry(
           "幸福",
           "Xingfu (MRT station)",
-          "domain" => "transport",
-          "lines" => {"環狀線" => 12},
-          "lat" => 25.05,
-          "lon" => 121.46
+          "domain" => "transport"
         )
       ]
     )
 
     get(metro_path)
 
-    cards = JSON.parse(Nokogiri::HTML(response.body).at("[data-metro-map-cards-value]")["data-metro-map-cards-value"])
-    expect(cards["幸福"]).to(include("meaning" => "Xingfu (MRT station)", "pinyin" => "Cèshì"))
+    cards = JSON.parse(Nokogiri::HTML(response.body).at("#lesson-taipei")["data-metro-map-cards-value"])
+    expect(cards["NTMC-Y19"]).to(include("text" => "幸福", "meaning" => "Xingfu (MRT station)"))
     expect_dictionary_side("幸福", "happiness", "Xingfu (MRT station)")
   end
 

@@ -25,7 +25,7 @@ RSpec.describe Huayu::CourseBlocks do
       expect(invoice.values_at("kind", "style", "heading")).to(eq(%w[form slip 電子發票證明聯]))
       expect(invoice["title"]).to(include("zh" => "統一發票", "en" => be_present))
       expect(invoice["fields"].first).to(
-        include("label" => "年期別", "value" => "115年09-10月", "ru" => be_present)
+        include("label" => "年期別", "value" => "116年01-02月", "ru" => be_present)
       )
     end
 

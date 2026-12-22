@@ -8,16 +8,16 @@ import {
 
 export default class extends Controller {
   static targets = ["tally", "score"];
-  static values = { total: Number };
+  static values = { total: Number, counted: Array };
 
   connect() {
     this.correct = 0;
     this.answered = 0;
     const root = storeRoot(this.element);
     if (root) {
-      const ids = [...this.element.querySelectorAll("[data-task-id]")].map(
-        (task) => task.dataset.taskId,
-      );
+      const ids = [...this.element.querySelectorAll("[data-task-id]")]
+        .map((task) => task.dataset.taskId)
+        .filter((id) => this.counts(id));
       ({ correct: this.correct, answered: this.answered } = storedTally(
         lessonAnswers(root),
         ids,
@@ -28,14 +28,18 @@ export default class extends Controller {
   }
 
   record(event) {
-    this.answered += 1;
-    if (event.detail.correct) this.correct += 1;
+    const id = event.target.dataset.taskId;
+    if (this.counts(id)) {
+      this.answered += 1;
+      if (event.detail.correct) this.correct += 1;
+    }
     rememberTask(event.target, event.detail.correct);
     this.render();
-    this.announce(false, {
-      id: event.target.dataset.taskId,
-      correct: event.detail.correct,
-    });
+    this.announce(false, { id, correct: event.detail.correct });
+  }
+
+  counts(id) {
+    return !this.hasCountedValue || this.countedValue.includes(id);
   }
 
   announce(restored, answer = null) {
@@ -53,7 +57,7 @@ export default class extends Controller {
 
   render() {
     if (this.hasTallyTarget) {
-      this.tallyTarget.textContent = `${this.correct} / ${this.totalValue}`;
+      this.tallyTarget.textContent = `${this.answered} / ${this.totalValue}`;
     }
     if (this.hasScoreTarget)
       this.scoreTarget.value = this.answered ? this.correct : "";

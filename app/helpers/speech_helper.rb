@@ -6,12 +6,21 @@ module SpeechHelper
   def spoken_zhuyin(part)
     return part["zhuyin"] unless tone_shifted?(part)
 
-    Huayu::Zhuyin.apply_tone(part["zhuyin"].to_s.delete(Huayu::ReadingForms::ZHUYIN_TONES), part["tone"])
+    Huayu::Zhuyin.apply_tone(part["zhuyin"].to_s.delete(Huayu::ReadingForms::ZHUYIN_TONES), part["tone"]) +
+      base_tone_mark(part)
   end
 
   def spoken_pinyin(part)
-    tone_shifted?(part) ? Huayu::ReadingForms.marked_pinyin(part["pinyin"], part["tone"]) : part["pinyin"]
+    return part["pinyin"] unless tone_shifted?(part)
+
+    Huayu::ReadingForms.marked_pinyin(part["pinyin"], part["tone"]) + base_tone_mark(part)
   end
 
-  def spoken_word(syllables) = syllables.map { |part| spoken_zhuyin(part) }.join(" ")
+  def spoken_word(syllables) = syllables.map { |part| Huayu::SpokenTones.plain(spoken_zhuyin(part)) }.join(" ")
+
+  private
+
+  def base_tone_mark(part) = Huayu::SpokenTones::BASE_MARKS.key?(part["base_tone"]) ? Huayu::SpokenTones.mark(
+    part["base_tone"]
+  ) : ""
 end

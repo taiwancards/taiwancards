@@ -9,4 +9,4 @@
       => t(med["folk"] ? "medicine.folk_label" : "medicine.formal_label")
       span lang="zh-TW" = pair_text
       - if pair
-        span.ml-1 lang="zh-TW" = pair.page_readings["zhuyin"] || pair.spelled_pinyin(pair.page_readings)
+        span.ml-1 lang="zh-TW" = reading_text(pair.page_readings["zhuyin"] || pair.spelled_pinyin(pair.page_readings))

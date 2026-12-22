@@ -6,7 +6,12 @@ section.space-y-4
   .rounded-xl.border.border-border.bg-card.p-5.space-y-2
     p.text-sm.text-muted-foreground = t("placement.result_title")
     p.text-xl.font-bold = test.result_grade.to_i.zero? ? t("placement.result_zero") : placement_result_label(test)
-    p.text-sm.text-muted-foreground = t("placement.answered", count: test.answered_count)
+    - if test.answered_count.zero?
+      p.text-sm.leading-relaxed.text-muted-foreground = t("placement.from_zero")
+      = button_to t("placement.take_anyway"), placement_path, params: {intake: test.intake["answers"], anyway: 1}, form_class: "contents",
+        class: "inline-flex min-h-11 cursor-pointer items-center text-sm font-medium text-primary underline underline-offset-2 md:min-h-8"
+    - else
+      p.text-sm.text-muted-foreground = t("placement.answered", count: test.answered_count)
 
   - if test.skills.any?
     .rounded-xl.border.border-border.p-4.space-y-3
@@ -21,26 +26,6 @@ section.space-y-4
             .flex.gap-1 aria-hidden="true"
               - Placement::Ability::MAX_GRADE.times do |index|
                 span.h-1.5.flex-1.rounded-full class=(index < grade ? "bg-primary" : "bg-muted")
-
-  - if steps.any?
-    .rounded-xl.border.border-border.p-4.space-y-3
-      p.text-sm.font-medium = t("placement.next_title")
-      ul.space-y-3
-        - steps.each do |key, path|
-          li.space-y-1
-            p.text-sm.leading-relaxed = t("placement.next.#{key}.text")
-            = link_to t("placement.next.#{key}.link"), path, class: "inline-flex min-h-11 items-center text-sm font-medium text-primary underline underline-offset-2"
-
-  - if test.intake_result.simplified?
-    .rounded-xl.border.p-4.space-y-2 class="border-amber-500/40 bg-amber-500/5"
-      p.text-sm.font-medium = t("placement.china.title")
-      p.text-sm.text-muted-foreground = t("placement.china.body")
-      - if (score = test.diagnostics["traditional"])
-        p.text-sm = t("placement.china.traditional", percent: (score * 100).round)
-      p.text-sm.text-muted-foreground = t("placement.china.offer")
-      .flex.flex-wrap.gap-2
-        = link_to t("placement.china.variants"), variants_path, class: link_classes
-        = link_to t("placement.china.phrases"), phrases_path, class: link_classes
 
   - if authenticated?
     = form_with url: placement_apply_path, method: :post, id: "placement-apply", class: "space-y-3" do |form|
@@ -61,3 +46,23 @@ section.space-y-4
         = link_to t("placement.guest.sign_in"), login_path, class: "inline-flex min-h-11 items-center rounded-lg bg-primary px-4 text-sm font-semibold text-primary-foreground hover:opacity-90"
         = link_to t("placement.guest.course"), course_path, class: link_classes
     = link_to t("placement.retake"), placement_path(retake: 1), class: link_classes
+
+  - if steps.any?
+    .rounded-xl.border.border-border.p-4.space-y-3
+      p.text-sm.font-medium = t("placement.next_title")
+      ul.space-y-3
+        - steps.each do |key, path|
+          li.space-y-1
+            p.text-sm.leading-relaxed = t("placement.next.#{key}.text")
+            = link_to t("placement.next.#{key}.link"), path, class: "inline-flex min-h-11 items-center text-sm font-medium text-primary underline underline-offset-2"
+
+  - if test.intake_result.simplified?
+    .rounded-xl.border.p-4.space-y-2 class="border-amber-500/40 bg-amber-500/5"
+      p.text-sm.font-medium = t("placement.china.title")
+      p.text-sm.text-muted-foreground = t("placement.china.body")
+      - if (score = test.diagnostics["traditional"])
+        p.text-sm = t("placement.china.traditional", percent: (score * 100).round)
+      p.text-sm.text-muted-foreground = t("placement.china.offer")
+      .flex.flex-wrap.gap-2
+        = link_to t("placement.china.variants"), variants_path, class: link_classes
+        = link_to t("placement.china.phrases"), phrases_path, class: link_classes

@@ -2,14 +2,11 @@
 
 class StarterLessonsController < ApplicationController
   OPTIONS = 4
-  POOL = 12
-  REFRESH = 3
 
   before_action :set_lesson, except: %i[skip restore]
 
   def show
     @entries = entries
-    @pool = Huayu::StarterTrack.words_before(@lesson).last(POOL)
     @symbols = Huayu::StarterTrack.symbols_through(@lesson)
     @quiz = @lesson.symbols.presence || weakest_symbols
   end
@@ -30,7 +27,7 @@ class StarterLessonsController < ApplicationController
 
   def skip
     starter.skip!
-    redirect_back(fallback_location: course_path)
+    params[:to] == "course" ? redirect_to(course_path) : redirect_back(fallback_location: course_path)
   end
 
   def restore
@@ -51,7 +48,7 @@ class StarterLessonsController < ApplicationController
 
   def weakest_symbols
     mastery = current_user.zhuyin_mastery.to_h
-    @symbols.min_by(REFRESH) { |symbol|
+    @symbols.min_by(Huayu::StarterTrack::REFRESH) { |symbol|
       entry = mastery[symbol].to_h
       [entry["streak"].to_i, entry["correct"].to_f / [entry["seen"].to_i, 1].max]
     }

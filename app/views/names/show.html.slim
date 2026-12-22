@@ -113,7 +113,7 @@
           - @surnames.each do |entry|
             .rounded-xl.border.border-border.bg-card.p-2.text-center
               .text-xl.font-semibold lang="zh-TW" = entry.text
-              .text-xs.text-muted-foreground lang="zh-TW" = entry.zhuyin
+              .text-xs.text-muted-foreground lang="zh-TW" = said_text(entry.text, zhuyin: entry.zhuyin)
               .text-xs.text-muted-foreground.tabular-nums = t("names.percent", value: entry.percent)
               .text-xs.tabular-nums class=(entry.rising? ? "text-primary" : "text-muted-foreground/60")
                 = t("names.young", value: entry.young_percent)

@@ -22,7 +22,7 @@ section.space-y-3[
     - Huayu::StarterTrack.lessons.each do |lesson|
       = link_to starter_lesson_path(lesson), class: "block min-w-0 rounded-xl border border-border bg-card p-4 hover:bg-muted" do
         .flex.items-baseline.justify-between.gap-3
-          span.text-xs.tabular-nums.text-muted-foreground = course_lesson_number(lesson)
+          span.text-xs.tabular-nums.text-muted-foreground lang=own_text_lang = course_lesson_number(lesson)
           - if starter.lesson_done?(lesson)
             span.shrink-0.text-xs.text-emerald-600 ✓
         .mt-1.flex.min-w-0.flex-wrap.items-baseline.gap-x-2

@@ -99,6 +99,13 @@ RSpec.describe "Phrases" do
       )
     end
 
+    it "lets the learner come from a country of the edition", :no_auth do
+      get(phrase_dialogue_path(scene: "self", locale: "id"))
+
+      expect(response.body).to(include("我是印尼人。"))
+      expect(response.body).not_to(include("{country}"))
+    end
+
     it "sends an unknown scene back to the phrasebook" do
       get(phrase_dialogue_path(scene: "nowhere"))
 

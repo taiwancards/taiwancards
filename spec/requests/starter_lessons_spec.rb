@@ -43,7 +43,77 @@ RSpec.describe "Starter lessons" do
     expect(response.body).to(
       include("data-controller=\"starter-lesson\"", "/zhuyin/ㄋ.opus", "Third tone dips.", "Hello!")
     )
-    expect(response.body.scan("data-starter-lesson-target=\"step\"").size).to(eq(4 + 4 + 1 + 3 + 3 + 1 + 1))
+    steps = page.css("[data-starter-lesson-target='step']")
+    expect(steps.size).to(eq(4 + 4 + 1 + 3 + 3 + 1))
+    expect(steps.size).to(eq(Huayu::StarterTrack.find("hello").steps))
+    expect(steps).to(all(have_attribute("hidden")))
+    expect(steps.last.text).to(include("你", "Hello!"))
+    expect(page.at_css("form[data-starter-lesson-target='form']")["class"]).to(eq("hidden"))
+    expect(page.css("form[data-starter-lesson-target='form'] [type='submit']")).to(be_empty)
+  end
+
+  it "opens with what the lesson gives, its phrase and translation, its size and minutes, and one start button" do
+    user
+    get("/starter/hello")
+
+    intro = page.at_css("[data-starter-lesson-target='intro']")
+    expect(intro).not_to(have_attribute("hidden"))
+    expect(intro.css("p").map { |line| line.text.squish }).to(
+      eq(
+        [
+          "Lesson 1 of 3 · about 5 minutes",
+          "You will greet people.",
+          I18n.t("starter.intro_goal"),
+          "Hello!",
+          "4 new symbols · 3 words"
+        ]
+      )
+    )
+    expect(intro.css("rt").map(&:text).join).to(include("ㄏㄠˇ"))
+    expect(intro.css("button[data-action='starter-lesson#start']").map(&:text)).to(eq(["Start"]))
+  end
+
+  it "offers the way straight to the course on the first lesson only and takes it there" do
+    user
+    get("/starter/goodbye")
+    expect(page.css("form[action$='/starter/skip']")).to(be_empty)
+
+    get("/starter/hello")
+    form = page.at_css("[data-starter-lesson-target='intro'] form[action$='/starter/skip']")
+    expect(form.text).to(eq(I18n.t("starter.intro_skip")))
+
+    post(
+      "/starter/skip",
+      params: {to: form.at_css("input[name='to']")["value"]},
+      headers: {"HTTP_REFERER" => "/en/starter/hello"}
+    )
+    expect(response).to(redirect_to("/en/course"))
+    expect(Learn::Starter.new(user.reload)).to(be_skipped)
+  end
+
+  it "plays the phrase on the opening only when somebody recorded it" do
+    user
+    get("/starter/hello")
+    expect(page.css("[data-starter-lesson-target='intro'] [data-controller='audio']")).to(be_empty)
+
+    allow(Huayu::WordClips).to(receive(:for_text) { |text| "said.mp3" if text == "你好" })
+    allow(Huayu::WordClips).to(receive(:clip_url).with("said.mp3").and_return("/clip.mp3"))
+    get("/starter/hello")
+    button = page.at_css("[data-starter-lesson-target='intro'] [data-controller='audio']")
+    expect(button["data-audio-url-value"]).to(eq("/clip.mp3"))
+  end
+
+  it "keeps the next button of a word above the place to say it aloud" do
+    user
+    get("/starter/hello")
+
+    cards = page.css("[data-starter-lesson-target='step']").select { |step|
+      step.at_css("[data-controller='card-speech']")
+    }
+    expect(cards).not_to(be_empty)
+    cards.each do |card|
+      expect(card.to_html.index("starter-lesson#next")).to(be < card.to_html.index("card-speech"))
+    end
   end
 
   it "explains each tone on its own and says the word the way it is spoken" do
@@ -74,6 +144,15 @@ RSpec.describe "Starter lessons" do
 
     follow_redirect!
     expect(response.body).to(include("Lesson complete", "Next: Goodbye", "Lesson 1 of 3"))
+    expect(page.at_css("section.bg-brand-soft").text.squish).to(match(/You can now say:.*Hello!\s*These 2 words/))
+  end
+
+  it "closes with the number of the lesson just done, whatever was done before" do
+    finish_starter(user, "goodbye", "again")
+    post("/starter/hello", params: {symbols: "{}", words: {words["你"].id => true}.to_json})
+    follow_redirect!
+
+    expect(page.at_css("section.bg-brand-soft p").text).to(eq("Lesson 1 of 3"))
   end
 
   it "brings back the learner's weakest symbols once a lesson has no new ones" do
@@ -87,7 +166,7 @@ RSpec.describe "Starter lessons" do
 
     expect(response.body).to(include("data-subject=\"ㄏ\""))
     expect(response.body.scan(/data-group="symbols" data-subject="(\S+)"/).flatten.uniq.size).to(
-      eq(StarterLessonsController::REFRESH)
+      eq(Huayu::StarterTrack::REFRESH)
     )
   end
 
@@ -172,9 +251,9 @@ RSpec.describe "Starter lessons" do
 
     20.times do |seed|
       picked = Huayu::StarterTrack.distractors("超商", glosses, count: 3, random: Random.new(seed))
-      bases = picked.map { |key| Huayu::StarterTrack.base_gloss(glosses[key]) }
+      bases = picked.values.map { |gloss| Huayu::StarterTrack.base_gloss(gloss) }
 
-      expect(picked).not_to(include("便利商店"))
+      expect(picked.keys).not_to(include("便利商店"))
       expect(bases.uniq.size).to(eq(picked.size))
       expect(picked.size).to(eq(3))
     end

@@ -1,0 +1,10 @@
+id:
+  pointers:
+    almost_unused_html: "%{spelling} hampir tidak pernah dipakai di Taiwan."
+    china_html: "%{spelling} dipakai di Tiongkok."
+    rare_html: "%{spelling} jarang dipakai di Taiwan."
+    say_instead: "Di Taiwan orang bilang"
+    summary_html: "Di Taiwan: %{words}"
+  search:
+    kind:
+      pointer: "Varian"

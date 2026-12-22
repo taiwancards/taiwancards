@@ -1,0 +1,14 @@
+- locale = I18n.locale
+- note = @lesson.culture_note if @lesson.culture_note&.present_in?(locale)
+- links = course_links(@lesson)
+
+- if @lesson.usage.any?
+  = render("course/usage", notes: @lesson.usage)
+
+- if note
+  .rounded-xl.border.border-border.bg-card.px-4.py-3
+    h3.font-semibold = note.title(locale)
+    p.mt-1.text-sm.leading-relaxed = note.body(locale)
+
+- if links.any?
+  = render("course/links", links:)

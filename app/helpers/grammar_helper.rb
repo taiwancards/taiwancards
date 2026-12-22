@@ -100,8 +100,8 @@ module GrammarHelper
     tag.span(class: "reading") do
       safe_join(
         [
-          (tag.span(zhuyin, class: "zy-reading", lang: "zh-TW") if zhuyin),
-          (tag.span(pinyin, class: "py-reading", lang: "zh-Latn") if pinyin)
+          (tag.span(reading_text(zhuyin), class: "zy-reading", lang: "zh-TW") if zhuyin),
+          (tag.span(reading_text(pinyin), class: "py-reading", lang: "zh-Latn") if pinyin)
         ].compact
       )
     end
@@ -124,8 +124,8 @@ module GrammarHelper
   def grammar_reading_lines(zhuyin, pinyin)
     safe_join(
       [
-        (tag.div(zhuyin, class: "zy-line", lang: "zh-TW") if zhuyin.present?),
-        (tag.div(pinyin, class: "py-line", lang: "zh-Latn") if pinyin.present?)
+        (tag.div(reading_text(zhuyin), class: "zy-line", lang: "zh-TW") if zhuyin.present?),
+        (tag.div(reading_text(pinyin), class: "py-line", lang: "zh-Latn") if pinyin.present?)
       ].compact
     )
   end

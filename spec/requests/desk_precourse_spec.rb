@@ -39,6 +39,16 @@ RSpec.describe "Pre-course on the home screen" do
         expect(page.css("a[href='/en/course/hello']")).to(be_present)
       end
 
+      it "leads on to the next course lesson once a course lesson is done, as the course page does" do
+        user = learner(goal)
+        CourseCompletion.record(user:, slug: "hello", score: 1, total: 1)
+
+        get("/desk")
+
+        expect(row).to(be_nil)
+        expect(page.css("a[href='/en/course/where-from']")).to(be_present)
+      end
+
       it "shows how far the learner is" do
         user = learner(goal)
         finish_starter(user, "hello")
@@ -75,6 +85,7 @@ RSpec.describe "Pre-course on the home screen" do
     expect(hero.at_css("#precourse")).to(be_present)
     expect(hero.css("a").pluck("href")).to(eq(%w[/en/starter/hello]))
     expect(page.css("section.bg-brand-soft").size).to(eq(1))
+    expect(page.at_css("#desk-start")["class"]).not_to(include("bg-primary"))
   end
 
   it "keeps the pre-course a quiet row in the exam and class layouts" do

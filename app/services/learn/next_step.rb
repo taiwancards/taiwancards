@@ -12,7 +12,7 @@ module Learn
     end
 
     def call
-      case Learn::Home.new(user).layout
+      case home.layout
       when "classes"
         classes_step
       when "tocfl"
@@ -27,7 +27,7 @@ module Learn
     attr_reader :user
 
     def guided_step
-      return Step.new(kind: "starter", subject: starter.next_lesson.slug) if starter.underway?
+      return Step.new(kind: "starter", subject: home.starter.next_lesson.slug) if home.starter_first?
       return Step.new(kind: "review") if due?
 
       lesson = next_lesson
@@ -54,7 +54,7 @@ module Learn
       Step.new(kind: "add_words")
     end
 
-    def starter = @starter ||= Learn::Starter.new(user)
+    def home = @home ||= Learn::Home.new(user)
 
     def due?
       return @due if defined?(@due)

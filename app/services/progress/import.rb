@@ -13,6 +13,7 @@ module Progress
       reading_texts
       study_plans
       placement_tests
+      course_feedbacks
     ]
       .freeze
     TEXT_KINDS = %w[article graded].freeze
@@ -38,6 +39,7 @@ module Progress
         Array(json["reading_texts"]).each { |row| import_reading_text(row) }
         Array(json["study_plans"]).each { |row| import_study_plan(row) }
         Array(json["placement_tests"]).each { |row| import_placement_test(row) }
+        Array(json["course_feedbacks"]).each { |row| import_course_feedback(row) }
       end
 
       {memories: 0, reviews: 0, skipped: 0}.merge(@counts)
@@ -232,6 +234,17 @@ module Progress
       )
       test.save!
       @counts[:placement_tests] += 1
+    end
+
+    def import_course_feedback(row)
+      slug = row["slug"].presence or return @counts[:skipped] += 1
+
+      rating = row["rating"].presence_in(CourseFeedback.ratings.keys)
+      report = row["report"].to_s.first(CourseFeedback::REPORT_LIMIT)
+      return @counts[:skipped] += 1 if rating.nil? && report.blank?
+
+      CourseFeedback.keep(user: @user, slug: slug.to_s, rating:, report:)
+      @counts[:course_feedbacks] += 1
     end
 
     def find_lexeme(row)

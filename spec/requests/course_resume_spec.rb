@@ -15,12 +15,12 @@ RSpec.describe "Continuing the current lesson" do
       user: current_user,
       lesson: hello,
       tab: "grammar",
-      answers: {hello.task_keys.first => true}
+      answers: {hello.counted_keys.first => true}
     )
     get("/course")
 
     link = page.at_css("a[href$='/course/hello#grammar']")
-    expect(link.text).to(include("#{I18n.t("course.continue")}:", I18n.t("course.tasks_left", count: 5)))
+    expect(link.text).to(include("#{I18n.t("course.continue")}:", I18n.t("course.tasks_left", count: 2)))
   end
 
   it "keeps the old label and no count when nothing is current" do
@@ -28,7 +28,7 @@ RSpec.describe "Continuing the current lesson" do
 
     link = page.at_css("a[href$='/course/hello']")
     expect(link.text).to(include("#{I18n.t("course.resume")}:"))
-    expect(link.text).not_to(include(I18n.t("course.tasks_left", count: 6)))
+    expect(link.text).not_to(include(I18n.t("course.tasks_left", count: 3)))
   end
 
   it "puts the current lesson in the guided hero even while the pre-course is under way" do

@@ -2,7 +2,7 @@
 
 module Huayu
   class LocaleGlossEnricher
-    OWNED_ELSEWHERE = %i[sentence measure_word radical particle grammar].freeze
+    OWNED_ELSEWHERE = %i[sentence measure_word radical particle grammar pointer].freeze
 
     def self.path_for(locale) = AppData.path("huayu/#{Locales.key(locale)}_glosses.json")
 

@@ -50,7 +50,7 @@ RSpec.describe "Mail log" do
       path: "/en/study?mode=daily&size=20",
       locale: "en"
     )
-    broken = ReminderDelivery.create!(user:, trigger: "last_call", count: 20, path: "/en/study", locale: "en")
+    broken = ReminderDelivery.create!(user:, trigger: "due_cards", count: 20, path: "/en/study", locale: "en")
 
     ReminderDeliveryJob.perform_now(sent.id)
     allow(ReminderMailer).to(receive(:nudge).and_raise(Net::SMTPFatalError.new("550 mailbox unavailable")))
@@ -68,7 +68,7 @@ RSpec.describe "Mail log" do
 
     rows = MailEvent.where(user:).order(:id).pluck(:event, :letter, :detail)
     expect(rows.map(&:first)).to(eq(%w[sent failed clicked clicked]))
-    expect(rows.map(&:second)).to(eq(%w[still_due last_call still_due still_due]))
+    expect(rows.map(&:second)).to(eq(%w[still_due due_cards still_due still_due]))
     expect(rows.second.last).to(include("550 mailbox unavailable"))
   end
 
@@ -118,7 +118,7 @@ RSpec.describe "Mail log" do
         user,
         list: "reminders",
         event: "failed",
-        letter: "last_call",
+        letter: "due_cards",
         detail: "Net::SMTPFatalError: 550 5.1.1 <#{user.email}> unknown"
       )
       MailEvent.log(user, list: "newsletter", event: "clicked", letter: "News", detail: "/ru/desk")
@@ -146,7 +146,7 @@ RSpec.describe "Mail log" do
       expect(forgotten.pluck(:list, :event, :letter, :detail, :count)).to(
         include(
           ["reminders", "sent", "still_due", "", 20],
-          ["reminders", "failed", "last_call", "Net::SMTPFatalError", nil],
+          ["reminders", "failed", "due_cards", "Net::SMTPFatalError", nil],
           ["newsletter", "clicked", "News", "/ru/desk", nil],
           ["reminders", "scheduled", "", "1,5|8", nil]
         )

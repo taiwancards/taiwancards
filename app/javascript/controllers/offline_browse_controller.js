@@ -1,8 +1,9 @@
 import { Controller } from "@hotwired/stimulus";
 import { indexFor, installed, supported } from "lib/offline_store";
+import { readingHtml } from "lib/mandarin_reading";
 
 const LIMIT = 200;
-const TONES = /[̄́̌̀]/g;
+const TONES = /[̄́̌̀]|\u2063[ˉˊˇˋ]/g;
 
 export default class extends Controller {
   static targets = [
@@ -130,8 +131,9 @@ export default class extends Controller {
     const link = node.querySelector("a");
     link.href = `/${this.labelsValue.locale}${row[5]}`;
     link.querySelector('[data-field="text"]').textContent = row[0];
-    link.querySelector('[data-field="reading"]').textContent =
-      row[1] || row[2] || "";
+    link.querySelector('[data-field="reading"]').innerHTML = readingHtml(
+      row[1] || row[2] || "",
+    );
     const own = { ru: row[4], vi: row[7], de: row[8], id: row[9], ja: row[10] }[
       this.labelsValue.locale
     ];

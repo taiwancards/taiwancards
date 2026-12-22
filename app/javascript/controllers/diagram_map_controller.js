@@ -1,4 +1,5 @@
 import { Controller } from "@hotwired/stimulus";
+import { readingHtml } from "lib/mandarin_reading";
 
 export default class extends Controller {
   static targets = [
@@ -38,14 +39,14 @@ export default class extends Controller {
     });
 
     this.textTarget.textContent = card.text;
-    this.zhuyinTarget.textContent = card.zhuyin || "";
-    this.pinyinTarget.textContent = card.pinyin || "";
+    this.zhuyinTarget.innerHTML = readingHtml(card.zhuyin || "");
+    this.pinyinTarget.innerHTML = readingHtml(card.pinyin || "");
     this.meaningTarget.textContent = card.meaning || "";
     this.noteTarget.textContent = card.note || "";
     this.noteTarget.classList.toggle("hidden", !card.note);
     this.pairLabelTarget.textContent = card.pairLabel || "";
     this.pairTextTarget.textContent = card.pairText || "";
-    this.pairReadingTarget.textContent = card.pairReading || "";
+    this.pairReadingTarget.innerHTML = readingHtml(card.pairReading || "");
     this.pairTarget.classList.toggle("hidden", !card.pairText);
     this.pairTarget.classList.toggle("inline-flex", !!card.pairText);
     this.linkTarget.href = card.href;

@@ -35,7 +35,8 @@ module Pronunciation
         resolved = 0
 
         wanted.each do |clip|
-          rows = Huayu::TextReading.rows(clip[:text], reader.spell(clip[:segments]), words: clip[:segments])
+          pinyin = reader.spell(clip[:segments], text: clip[:text])
+          rows = Huayu::TextReading.rows(clip[:text], pinyin, words: clip[:segments])
           next if rows.empty?
 
           resolved += 1

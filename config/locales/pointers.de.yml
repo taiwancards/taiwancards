@@ -1,0 +1,10 @@
+de:
+  pointers:
+    almost_unused_html: "%{spelling} ist in Taiwan kaum gebräuchlich."
+    china_html: "%{spelling} sagt man in China."
+    rare_html: "%{spelling} hört man in Taiwan selten."
+    say_instead: "In Taiwan sagt man"
+    summary_html: "In Taiwan: %{words}"
+  search:
+    kind:
+      pointer: "Variante"

@@ -1,5 +1,6 @@
 import { Controller } from "@hotwired/stimulus";
 import { csrfToken } from "lib/csrf";
+import { readingHtml } from "lib/mandarin_reading";
 import { typingElsewhere } from "lib/hotkeys";
 
 export default class extends Controller {
@@ -42,7 +43,7 @@ export default class extends Controller {
 
     this.current = this.queue[0];
     this.glyphTarget.textContent = this.current.text;
-    this.readingTarget.textContent = this.current.zhuyin || "";
+    this.readingTarget.innerHTML = readingHtml(this.current.zhuyin || "");
     this.counterTarget.textContent = `${this.planned - this.queue.length} / ${this.planned}`;
     this.knownTarget.textContent = this.knownIds.length;
     this.normalTarget.textContent = this.normalIds.length;

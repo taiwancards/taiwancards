@@ -24,9 +24,10 @@ module Study
     end
 
     def refresh
-      return if grade < 1 || @user.prefs[PREF] == today.iso8601
+      return if @user.prefs[PREF] == today.iso8601
 
-      pull_forward if struggling?
+      Placement::Seeder.new(@user, now: @now).respread
+      pull_forward if grade.positive? && struggling?
       @user.update_columns(prefs: @user.prefs.merge(PREF => today.iso8601))
     end
 

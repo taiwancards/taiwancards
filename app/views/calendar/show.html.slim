@@ -28,7 +28,7 @@
             .min-w-0.flex-1
               .flex.flex-wrap.items-baseline.gap-x-2.gap-y-1
                 span.text-base.font-semibold lang="zh-TW" = entry.traditional
-                span.text-xs.text-muted-foreground.pinyin = entry.pinyin
+                span.text-xs.text-muted-foreground.pinyin = said_text(entry.traditional, pinyin: entry.pinyin)
             span.shrink-0.rounded-full.px-2.text-xs class="py-0.5 #{holiday_badge_class(entry.public_holiday)}"
               = entry.public_holiday ? t("calendar.day_off") : t("calendar.observed")
 
@@ -38,7 +38,9 @@
                 span.text-muted-foreground = "#{t("calendar.aka")}: "
                 - entry.aka.each_with_index do |name, index|
                   span lang="zh-TW" = name["traditional"]
-                  span.text-xs.text-muted-foreground.pinyin = " #{name["pinyin"]}"
+                  span.text-xs.text-muted-foreground.pinyin
+                    = " "
+                    = said_text(name["traditional"], pinyin: name["pinyin"])
                   = index < entry.aka.size - 1 ? " · " : ""
 
             div
@@ -64,7 +66,7 @@
                         .min-w-0
                           .flex.items-baseline.gap-2
                             span.font-semibold lang="zh-TW" = word.traditional
-                            span.text-xs.text-muted-foreground.pinyin = word.pinyin
+                            span.text-xs.text-muted-foreground.pinyin = said_text(word.traditional, pinyin: word.pinyin)
                           .truncate.text-xs.text-muted-foreground = word.gloss
                         span.size-2.shrink-0.rounded-full class=word_state_dot(state)
                       = render("shared/quick_add", lexeme: lexeme)
@@ -72,7 +74,7 @@
                       .min-w-0.flex-1.rounded-lg.border.border-dashed.border-border.py-2 class="px-2.5"
                         .flex.items-baseline.gap-2
                           span.font-semibold lang="zh-TW" = word.traditional
-                          span.text-xs.text-muted-foreground.pinyin = word.pinyin
+                          span.text-xs.text-muted-foreground.pinyin = said_text(word.traditional, pinyin: word.pinyin)
                         .truncate.text-xs.text-muted-foreground = word.gloss
 
   section.space-y-4

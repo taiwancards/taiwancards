@@ -8,7 +8,7 @@ section.space-y-4.rounded-2xl.border.border-border.p-4
       .rounded-xl.border.border-border.p-3
         .flex.flex-wrap.items-baseline.gap-x-2
           span.text-lg.font-semibold lang="zh-TW" = row.text
-          span.pinyin.text-xs.text-muted-foreground = row.pinyin
+          span.pinyin.text-xs.text-muted-foreground = reading_text(row.pinyin)
           span.text-sm.font-medium = row.name
           span.ml-auto.shrink-0.rounded-full.px-2.text-xs.text-brand class="py-0.5 bg-brand/10" = row.oxidation
         p.mt-1.text-sm.leading-relaxed.text-muted-foreground = row.body
@@ -19,7 +19,7 @@ section.space-y-4.rounded-2xl.border.border-border.p-4
       .rounded-lg.border.border-border.px-3.py-2
         .flex.flex-wrap.items-baseline.gap-x-2
           span.font-semibold lang="zh-TW" = row.text
-          span.pinyin.text-xs.text-muted-foreground = row.pinyin
+          span.pinyin.text-xs.text-muted-foreground = reading_text(row.pinyin)
           span.ml-auto.shrink-0.text-xs.text-muted-foreground
             = row.oxidation
             - if row.roast.present?

@@ -2,7 +2,7 @@
 
 p class=local_assigns.fetch(:size) lang="zh-TW" = local_assigns.fetch(:zh)
 - if reading&.zhuyin.present?
-  .zy-line lang="zh-TW" = reading.zhuyin
+  .zy-line lang="zh-TW" = reading_text(reading.zhuyin)
 - if reading&.pinyin.present?
-  .py-line lang="zh-Latn" = reading.pinyin
+  .py-line lang="zh-Latn" = reading_text(reading.pinyin)
 p.layer-translation.text-sm.text-muted-foreground = local_assigns.fetch(:gloss)

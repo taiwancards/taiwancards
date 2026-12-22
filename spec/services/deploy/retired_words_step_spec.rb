@@ -57,8 +57,9 @@ RSpec.describe "the retired_words sync step" do
     Deploy::Sync.new(scope: "content", io: StringIO.new).call
   end
 
-  it "depends on the word reject file alone" do
-    expect(step.paths).to(eq(%w[huayu/word_rejects.jsonl]))
+  it "runs again whenever a list that can recreate a rejected word changes" do
+    expect(step.paths).to(include("huayu/word_rejects.jsonl", "huayu/school_levels.json", "huayu/tocfl.csv"))
+    expect(step.paths).to(include(*Deploy::SyncSteps::DICTIONARY_SOURCES, *Deploy::SyncSteps::TWFILTER_OVERLAY))
   end
 
   it "removes a listed word when the word reject file changes, under the content scope" do

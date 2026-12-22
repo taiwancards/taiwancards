@@ -39,8 +39,8 @@ en:
           course:
             term: "An original course"
             body:
-              one: "%{number} lesson from zero to B1. One story, none of the usual textbook stiffness: you land in Taipei and start living there. You order a 大冰美, pick up a package at 萊爾富, rent an apartment, see a doctor. Things everyone who lives here runs into. Not just dialogues, either: notices, forms, app screens."
-              other: "%{number} lessons from zero to B1. One story, none of the usual textbook stiffness: you land in Taipei and start living there. You order a 大冰美, pick up a package at 萊爾富, rent an apartment, see a doctor. Things everyone who lives here runs into. Not just dialogues, either: notices, forms, app screens."
+              one: "%{number} lesson from zero to B1. One story, none of the usual textbook stiffness: you land in Taipei and start living there. You order a 大冰美 (large iced Americano), pick up a package at 萊爾富 (Hi-Life, a convenience store), rent an apartment, see a doctor. Things everyone who lives here runs into. Not just dialogues, either: notices, forms, app screens."
+              other: "%{number} lessons from zero to B1. One story, none of the usual textbook stiffness: you land in Taipei and start living there. You order a 大冰美 (large iced Americano), pick up a package at 萊爾富 (Hi-Life, a convenience store), rent an apartment, see a doctor. Things everyone who lives here runs into. Not just dialogues, either: notices, forms, app screens."
           grammar:
             term: "Grammar"
             body:
@@ -75,7 +75,7 @@ en:
             body: "Say a word or a phrase. Our own system takes more than 30 acoustic measurements from every syllable. Fifteen of them are for the tone alone: where it starts, where it turns, how it ends. The rest cover aspiration, the spectrum of hissing sounds like s, sh and x, the vowel's formants, the nasal ending of the syllable, and duration. All of it is compared with studio recordings of speakers from Taiwan, so instead of a bare “right” or “wrong” you see exactly what slipped: the consonant, the vowel or the tone. It's tuned to Taiwanese Mandarin, not to Putonghua."
           tones:
             term: "Zhuyin and tones"
-            body: "Zhuyin comes first here: it's the basis of reading and typing in Taiwan. Theory, listening drills, a syllable chart with recordings."
+            body: "Zhuyin, Taiwan's signs for sounds, comes first here: children learn to read with it, and people type with it. Theory, listening drills, a syllable chart with recordings."
           dictation:
             term: "Dictation and numbers"
             body: "Prices, phone numbers and dates at real-life speed."
@@ -91,8 +91,8 @@ en:
           cangjie:
             term: "Cangjie and zhuyin typing"
             body:
-              one: "Cangjie is a rare but useful input method. Here it comes with a %{number}-lesson textbook and a trainer. There's also a separate trainer for typing zhuyin on the Taiwanese keyboard layout."
-              other: "Cangjie is a rare but useful input method. Here it comes with a %{number}-lesson textbook and a trainer. There's also a separate trainer for typing zhuyin on the Taiwanese keyboard layout."
+              one: "Cangjie is a rare but useful way to type characters by their shape. Here it comes with a %{number}-lesson textbook and a trainer. There's also a separate trainer for typing zhuyin on the Taiwanese keyboard layout."
+              other: "Cangjie is a rare but useful way to type characters by their shape. Here it comes with a %{number}-lesson textbook and a trainer. There's also a separate trainer for typing zhuyin on the Taiwanese keyboard layout."
       exam:
         name: "TOCFL exam"
         lede: "So exam day holds no surprises: same format, same audio, same scoring."
@@ -111,10 +111,10 @@ en:
         items:
           everyday:
             term: "Everyday words and a phrasebook"
-            body: "What the exam skips but you'll need right away: 載具, 加購, 內用."
+            body: "What the exam skips but you'll need right away: 載具 (the receipt barcode on your phone), 加購 (add-on deal), 內用 (dine in)."
           notices:
             term: "Notices"
-            body: "Real ones, from your building's lobby, the store and the metro. Each one explained."
+            body: "What you see in your building's lobby, at the store and in the metro. Each one explained."
           city:
             term: "Medicine, metro, calendar, culture"
             body: "How to book a doctor's appointment, what the station announcements say, what gets celebrated and when, how things are done here. Written by someone who deals with all of it every day."

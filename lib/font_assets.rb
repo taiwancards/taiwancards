@@ -7,6 +7,7 @@ module FontAssets
   CACHE_CONTROL = "public, max-age=31536000, immutable"
   KAI_CORE = "tw-kai-core-*.woff2"
   KAI_SLICES = "tw-kai-[0-9]*.woff2"
+  SANS_FACES = "taipei-sans-*.woff2"
 
   module_function
 
@@ -24,6 +25,14 @@ module FontAssets
 
   def kai_faces
     [*directory.glob(KAI_CORE), *directory.glob(KAI_SLICES).sort]
+  end
+
+  def sans_installed?
+    sans_faces.size > 1 && sans_faces.all? { |file| file.exist? && file.size.positive? }
+  end
+
+  def sans_faces
+    directory.glob(SANS_FACES).sort
   end
 
   def kai_core

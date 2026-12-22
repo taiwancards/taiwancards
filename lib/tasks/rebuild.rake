@@ -135,6 +135,11 @@ namespace(:huayu) do
     pp(Huayu::RejectPurge.new(stores: [Huayu::WordRejectStore]).call(dry_run: ENV["DRY_RUN"].present?))
   end
 
+  desc("Write the pointer entries of word_pointers.jsonl: reading, Taiwanese equivalents, no senses or cards")
+  task(import_pointers: :environment) do
+    pp(Huayu::PointerImporter.new.call)
+  end
+
   desc("Remove the sentences and collocations listed as off_taiwan, keeping any someone studies. DRY_RUN=1 to only list them")
   task(retire_off_taiwan: :environment) do
     purge = Huayu::RejectPurge.new(

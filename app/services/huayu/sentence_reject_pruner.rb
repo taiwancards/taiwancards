@@ -77,7 +77,8 @@ module Huayu
     end
 
     def build_plan
-      protected_ids = protected_among(found.map(&:id))
+      protected_ids = protected_among(found.reject(&:unconditional), PROTECTING) |
+        protected_among(found.select(&:unconditional), PROTECTING.except(SenseExample))
       candidates = found
         .reject { |candidate| protected_ids.include?(candidate.id) }
         .sort_by { |candidate| [candidate.unconditional ? 0 : 1, candidate.languages.empty? ? 0 : 1, candidate.id] }
@@ -90,9 +91,9 @@ module Huayu
       )
     end
 
-    def protected_among(ids)
-      ids.each_slice(LOOKUP).each_with_object(Set.new) do |slice, protected_ids|
-        PROTECTING.each do |model, columns|
+    def protected_among(candidates, holders)
+      candidates.map(&:id).each_slice(LOOKUP).each_with_object(Set.new) do |slice, protected_ids|
+        holders.each do |model, columns|
           columns.each { |column| protected_ids.merge(model.where(column => slice).distinct.pluck(column)) }
         end
       end
@@ -161,6 +162,7 @@ module Huayu
       ids.each_slice(BATCH) do |slice|
         Lexeme.transaction do
           SentenceProfile.where(lexeme_id: slice).delete_all
+          SenseExample.where(lexeme_id: slice).delete_all
           LexemeContentSource.where(lexeme_id: slice).delete_all
           Lexeme.where(id: slice, kind: :sentence).delete_all
         end

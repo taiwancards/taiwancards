@@ -50,6 +50,7 @@ module Deploy
       collection_groups
       collection_group_items
       course_completions
+      course_feedbacks
       graded_completions
       deck_shares
       deck_share_acceptances

@@ -13,6 +13,9 @@
       span.mx-1 ·
       = t("tocfl.readiness", percent: @stat.readiness)
 
+  - if Huayu::CharacterSheet.level?(@grade)
+    = link_to t("character_sheet.link"), tbcl_characters_path(@grade), class: "inline-flex min-h-11 items-center rounded-lg border border-border px-4 text-sm font-medium hover:bg-muted md:min-h-9"
+
   - if @marked.any?
     section.space-y-2
       h2.text-sm.font-semibold.uppercase.tracking-wide.text-muted-foreground = t("levels.marked")

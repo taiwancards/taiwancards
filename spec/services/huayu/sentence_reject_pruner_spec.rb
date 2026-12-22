@@ -56,6 +56,18 @@ RSpec.describe Huayu::SentenceRejectPruner do
 
   def present?(lexeme) = Lexeme.exists?(lexeme.id)
 
+  it "lets a dictionary example hold a fragment, but not a sentence rejected without conditions" do
+    held, doomed = %w[fragment unfit].map { |reason| rejected(of: [], reason:) }
+    sense = LexemeSense.create!(lexeme: word, position: 0, gloss_zh: "心臟")
+    examples = [held, doomed].map do |lexeme|
+      SenseExample.create!(lexeme_sense: sense, lexeme:, kind: :sentence, text: lexeme.text, content_source: source)
+    end
+
+    expect(pruner.call).to(include(protected: 1, removed: 1))
+    expect([held, doomed].map { |lexeme| present?(lexeme) }).to(eq([true, false]))
+    expect(SenseExample.where(id: examples).pluck(:id)).to(eq([examples.first.id]))
+  end
+
   it "removes an untranslated reject when the word keeps another example" do
     other = examples(1).first
     doomed = rejected

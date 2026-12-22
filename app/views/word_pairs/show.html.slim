@@ -14,15 +14,16 @@
       span.rounded-full.border.border-border.px-2.py-0.5.text-xs.text-muted-foreground = @pair.level
     p.text-base.text-muted-foreground = @pair.gist(locale)
 
+  - contrast = Huayu::PairContrast.new(@pair.words)
   .grid.gap-3 class=pair_columns(@pair.words.size)
     - @pair.words.each do |word|
       - tile = "flex min-w-0 items-start gap-3 rounded-xl border border-border bg-card p-4"
       - if lexeme_link_path(word.zh)
         = link_to dict_entry_path(text: word.zh), class: "#{tile} transition-colors hover:bg-muted" do
-          = render("word_pairs/word", word:)
+          = render("word_pairs/word", word:, marks: contrast.marks_for(word))
       - else
         div class=tile
-          = render("word_pairs/word", word:)
+          = render("word_pairs/word", word:, marks: contrast.marks_for(word))
 
   section.max-w-3xl.space-y-2
     h2.text-sm.font-semibold.uppercase.tracking-wide.text-muted-foreground = t("word_pairs.rule")

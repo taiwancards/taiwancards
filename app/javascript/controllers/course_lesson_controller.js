@@ -11,11 +11,12 @@ import {
 } from "lib/lesson_store";
 
 export default class extends Controller {
-  static targets = ["done", "mistakes", "copies"];
+  static targets = ["done", "mistakes", "copies", "left", "leftCount"];
   static values = {
     placeUrl: String,
     label: String,
     doneText: String,
+    leftText: String,
   };
 
   connect() {
@@ -78,8 +79,17 @@ export default class extends Controller {
 
   openLinked(linked) {
     const target = linked && document.getElementById(linked);
-    if (!(target instanceof HTMLDetailsElement)) return;
-    target.open = true;
+    if (target && this.element.contains(target)) this.reveal(target);
+  }
+
+  reveal(target) {
+    for (
+      let details = target.closest("details");
+      details;
+      details = details.parentElement?.closest("details")
+    ) {
+      details.open = true;
+    }
     let frames = 30;
     const reveal = () => {
       if (target.offsetParent) {
@@ -112,8 +122,7 @@ export default class extends Controller {
     }
     if (!detail.restored) this.sendPlace();
     this.paintCounters();
-    if (detail.total > 0 && detail.answered >= detail.total)
-      this.finish(detail);
+    if (detail.total > 0 && detail.answered >= detail.total) this.finish();
   }
 
   async sendPlace() {
@@ -133,20 +142,26 @@ export default class extends Controller {
 
   completed({ score, total }) {
     this.placeUrlValue = "";
+    this.element.dataset.lessonAnswers = JSON.stringify(this.answers());
+    delete this.element.dataset.lessonStore;
     forgetStore(this.key);
+    this.key = undefined;
     const mark = document.querySelector("[data-course-lesson-score]");
     if (!mark) return;
     mark.textContent = `✓ ${score}/${total}`;
     mark.hidden = false;
   }
 
-  finish({ correct, total }) {
+  finish() {
     if (this.finished) return;
     this.finished = true;
+    this.paintCounters();
     if (this.hasDoneTarget) {
+      const answers = this.answers();
+      const known = [...this.tasks.keys()].filter((id) => id in answers);
       this.doneTarget.textContent = this.doneTextValue
-        .replace("%{score}", correct)
-        .replace("%{total}", total);
+        .replace("%{score}", known.filter((id) => answers[id]).length)
+        .replace("%{total}", known.length);
       this.doneTarget.hidden = false;
     }
     this.showMistakes();
@@ -166,6 +181,44 @@ export default class extends Controller {
       counter.textContent = done >= ids.length ? "✓" : `${done}/${ids.length}`;
       counter.hidden = false;
     });
+    this.paintLeft(answers);
+  }
+
+  panelOf(task) {
+    return task.closest("[role='tabpanel'][data-tab-name]")?.dataset.tabName;
+  }
+
+  unanswered(answers) {
+    return [...this.tasks]
+      .filter(([id]) => !(id in answers))
+      .map(([, task]) => task);
+  }
+
+  paintLeft(answers) {
+    if (!this.hasLeftTarget) return;
+    const quiz = this.controller("course-quiz");
+    const tabs = this.unanswered(answers)
+      .filter(
+        (task) => this.finished || !quiz || quiz.counts(task.dataset.taskId),
+      )
+      .map((task) => this.panelOf(task));
+    this.leftTarget.hidden = tabs.length === 0;
+    this.leftCountTarget.textContent = this.leftTextValue.replace(
+      "%{number}",
+      tabs.length,
+    );
+    this.leftTarget.querySelectorAll("[data-tab-name]").forEach((button) => {
+      button.hidden = !tabs.includes(button.dataset.tabName);
+    });
+  }
+
+  seek(event) {
+    const name = event.currentTarget.dataset.tabName;
+    const task = this.unanswered(this.answers()).find(
+      (candidate) => this.panelOf(candidate) === name,
+    );
+    this.controller("tabs")?.show(name);
+    if (task) this.reveal(task);
   }
 
   showMistakes() {

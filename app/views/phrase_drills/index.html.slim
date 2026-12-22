@@ -60,7 +60,7 @@
                     = zhuyin_ruby(token.text, zhuyin, context: :text)
                   - else
                     = token.text
-          p.py-line.text-sm.text-muted-foreground = drill_pinyin(tokens)
+          p.py-line.text-sm.text-muted-foreground = reading_text(drill_pinyin(tokens))
           .sentence-body
             .sentence-tags
               span.sentence-tag title=t("phrase_drills.book_hint") = drill_book(phrase)

@@ -21,6 +21,8 @@ module Placement
       def reads? = answers["characters"] != "none"
 
       def simplified? = answers["variety"] == "china"
+
+      def from_zero? = answers["experience"] == "none" && answers["characters"] == "none"
     end
 
     def self.call(...) = new.call(...)

@@ -26,9 +26,9 @@
                 = line.zh
             = render("shared/line_translate")
             - if syllables.nil? && reading&.zhuyin.present?
-              .zy-line lang="zh-TW" = reading.zhuyin
+              .zy-line lang="zh-TW" = reading_text(reading.zhuyin)
             - if reading&.pinyin.present?
-              .py-line lang="zh-Latn" = reading.pinyin
+              .py-line lang="zh-Latn" = reading_text(reading.pinyin)
             p.layer-translation.text-sm.leading-relaxed.text-muted-foreground = line.name(I18n.locale)
             = render("shared/grammar_chips", lessons: line.grammar_lessons)
       = render("shared/reading_focus_bar")

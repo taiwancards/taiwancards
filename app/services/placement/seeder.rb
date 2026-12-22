@@ -17,6 +17,12 @@ module Placement
     BATCH = 5_000
     UNIQUE_BY = %i[lexeme_id facet user_id].freeze
     FACET_OVERRIDE = Arel.sql("lexemes.data -> 'facets'")
+    UNTOUCHED_SQL = <<~SQL
+      lexeme_memories.reps = 1 AND lexeme_memories.lapses = 0 AND lexeme_memories.difficulty = #{DIFFICULTY}
+      AND NOT EXISTS (SELECT 1 FROM lexeme_reviews r WHERE r.lexeme_memory_id = lexeme_memories.id)
+    SQL
+      .squish
+    HARDEST_FIRST = Arel.sql("#{Lexeme::LEVEL_INDEX_SQL} DESC NULLS LAST, #{Lexeme::FREQ_RANK_SQL} DESC NULLS LAST")
     VOICE_DATA = Arel.sql(
       "jsonb_strip_nulls(jsonb_build_object('facets', lexemes.data -> 'facets', 'readings', lexemes.data -> 'readings')) AS data"
     )
@@ -45,7 +51,59 @@ module Placement
       call(grade, listening:)
     end
 
+    def respread
+      overdue = untouched.where(due_at: ..@now)
+      lexeme_ids = overdue
+        .joins(:lexeme)
+        .group(:lexeme_id, Lexeme::LEVEL_INDEX_SQL, Lexeme::FREQ_RANK_SQL)
+        .order(HARDEST_FIRST, :lexeme_id)
+        .pluck(:lexeme_id)
+      return 0 if lexeme_ids.size <= UPKEEP_PER_DAY
+
+      days = spread_days(lexeme_ids)
+      overdue.update_all(
+        [
+          "due_at = CAST(:now AS timestamp) + CAST(CAST(:days AS jsonb) ->> CAST(lexeme_id AS text) AS numeric) * INTERVAL '1 day', updated_at = :now",
+          now: @now,
+          days: days.to_json
+        ]
+      )
+    end
+
     private
+
+    def spread_days(lexeme_ids)
+      booked = booked_days
+      day = 0
+      spread = {}
+      lexeme_ids.each do |lexeme_id|
+        day += 1 while day < MAX_WINDOW_DAYS && booked[day] >= UPKEEP_PER_DAY
+        break if day >= MAX_WINDOW_DAYS
+
+        spread[lexeme_id] = day
+        booked[day] += 1
+      end
+
+      resting = lexeme_ids - spread.keys
+      resting.each_with_index do |lexeme_id, index|
+        spread[lexeme_id] = RESTING_FROM_DAY + (index.to_f / resting.size * RESTING_WINDOW_DAYS)
+      end
+
+      spread
+    end
+
+    def booked_days
+      day = LexemeMemory.sanitize_sql_array(
+        ["FLOOR(EXTRACT(EPOCH FROM (due_at - CAST(? AS timestamp))) / 86400)", @now]
+      )
+      untouched
+        .where(due_at: @now...(@now + MAX_WINDOW_DAYS.days))
+        .group(Arel.sql(day))
+        .distinct
+        .count(:lexeme_id)
+        .to_h { |offset, count| [offset.to_i, count] }
+        .tap { |booked| booked.default = 0 }
+    end
 
     def facets_for(listening) = listening.nil? ? FACETS : FACETS + HEARD
 
@@ -66,8 +124,7 @@ module Placement
       LexemeMemory
         .owned_by(@user)
         .state_review
-        .where(reps: 1, lapses: 0, difficulty: DIFFICULTY)
-        .where("NOT EXISTS (SELECT 1 FROM lexeme_reviews r WHERE r.lexeme_memory_id = lexeme_memories.id)")
+        .where(UNTOUCHED_SQL)
     end
 
     def scope(grade)
@@ -80,7 +137,7 @@ module Placement
           grade:,
           cutoff:
         )
-        .order(Arel.sql("#{Lexeme::LEVEL_INDEX_SQL} DESC NULLS LAST, #{Lexeme::FREQ_RANK_SQL} DESC NULLS LAST"), :id)
+        .order(HARDEST_FIRST, :id)
     end
 
     def split(candidates, grade)

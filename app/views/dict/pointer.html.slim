@@ -1,0 +1,32 @@
+- content_for(:title, @entry.text)
+- reading = @entry.spoken_set.first || {}
+
+.py-6.space-y-5
+  header.space-y-3
+    = link_to dict_path, class: "-my-2.5 inline-flex min-h-11 shrink-0 items-center gap-1 text-xs text-muted-foreground hover:text-foreground md:my-0 md:min-h-0 md:py-1" do
+      span ←
+      span = t("dict.back")
+    .space-y-3
+      h1.text-4xl.font-bold lang="zh-TW" = hanzi(@entry.text)
+      = render("shared/reading", lexeme: nil, reading: { "zhuyin" => reading["zhuyin"], "pinyin" => @entry.spelled_pinyin(reading) }, size: :small)
+      p.text-base = pointer_mark(@entry.pointer_mark, tag.span(@entry.text, lang: "zh-TW"))
+
+  section.space-y-2
+    h2.text-xs.font-semibold.uppercase.tracking-wide.text-muted-foreground = t("pointers.say_instead")
+    .grid.gap-2 class="sm:grid-cols-2"
+      - @entry.pointer_equivalents.each do |text|
+        - lexeme = @equivalents[text]
+        - if lexeme
+          - said = lexeme.spoken_set.first || {}
+          = link_to lexeme_page_path(lexeme), class: "flex min-h-11 min-w-0 items-center gap-3 rounded-xl border border-border bg-card px-3 py-2.5 transition-colors hover:border-primary/50 hover:bg-muted" do
+            span.shrink-0.text-2xl.font-semibold lang="zh-TW" = lexeme.text
+            .min-w-0.flex-1
+              .flex.flex-wrap.items-baseline.gap-x-2
+                - if said["zhuyin"].present?
+                  span.zhuyin.text-sm.font-medium lang="zh-TW" = reading_text(said["zhuyin"])
+                span.pinyin.text-sm.text-muted-foreground = reading_text(lexeme.spelled_pinyin(said))
+              - if lexeme.meaning.present?
+                .truncate.text-sm.text-muted-foreground = lexeme.meaning
+        - else
+          .flex.min-h-11.items-center.rounded-xl.border.border-border.bg-card.px-3.py-2.5
+            span.text-2xl.font-semibold lang="zh-TW" = text

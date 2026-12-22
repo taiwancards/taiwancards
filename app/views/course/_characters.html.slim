@@ -1,8 +1,8 @@
 - entries = local_assigns.fetch(:entries)
 
-section.space-y-3
+section#characters.scroll-mt-28.space-y-3 class="md:scroll-mt-40"
   .space-y-1
-    h2.text-sm.font-semibold.uppercase.tracking-wide.text-muted-foreground = t("course.characters")
+    h3.text-sm.font-semibold.uppercase.tracking-wide.text-muted-foreground = t("course.characters")
     p.text-sm.text-muted-foreground = t("course.characters_hint")
   ul.grid.gap-3 class="sm:grid-cols-2 lg:grid-cols-3"
     - entries.each do |entry|

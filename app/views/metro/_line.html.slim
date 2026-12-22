@@ -1,0 +1,28 @@
+section.space-y-2
+  .flex.flex-wrap.items-center.gap-2
+    span.size-3.rounded-full.border.border-foreground style="background-color: #{line.color}"
+    h3.text-sm.font-semibold lang="zh-TW" = line.name
+    span.text-xs.text-muted-foreground = t("metro.kinds.#{line.kind}")
+    span.text-xs.text-muted-foreground = t("metro.station_count", count: line.ids.size)
+
+  - line.runs.each do |run|
+    .overflow-x-auto.rounded-xl.border.border-border.p-4 class="bg-muted/30"
+      ol.flex.min-w-max.items-start
+        - run.uniq.each_with_index do |id, index|
+          - station = Huayu::MetroMap.station(id)
+          - code = Huayu::MetroMap.code(id)
+          - transfer = station.ids.size > 1 || Huayu::MetroMap.transfers_from(station).any?
+          - last = index == run.uniq.size - 1
+          li.w-16.shrink-0
+            .flex.items-center
+              span.block.h-1.flex-1 style="background-color: #{index.zero? ? "transparent" : line.color}"
+              button.group.relative.z-10.flex.size-11.shrink-0.items-center.justify-center.rounded-full[
+                type="button" class="-m-3.5" data-station=station.key data-active="false" aria-pressed="false" lang="zh-TW"
+                data-action="metro-map#open" title=station.printed aria-label="#{code} #{station.printed}" ]
+                span.block.size-4.rounded-full.border.border-foreground.transition-transform[
+                  class="group-hover:scale-125 group-data-[active=true]:scale-150 group-data-[active=true]:ring-2"
+                  style="background-color: #{transfer ? "var(--card)" : line.color}" ]
+              span.block.h-1.flex-1 style="background-color: #{last ? "transparent" : line.color}"
+            .mt-2.text-center.text-xs.leading-tight lang="zh-TW" class=(transfer ? "font-semibold" : "text-muted-foreground")
+              span.block.font-normal.tabular-nums.text-muted-foreground = code
+              = station.name

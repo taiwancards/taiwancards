@@ -118,4 +118,27 @@ RSpec.describe "Admin reviews" do
 
     expect(response).to(redirect_to(root_path))
   end
+
+  it "shows the lesson ratings by lesson and the mistakes learners reported, with who and where" do
+    sign_in(create(:user, :admin))
+    lesson = Huayu::CourseLessons.lessons.first
+    CourseFeedback.keep(user: learner, slug: lesson.slug, rating: "unclear", report: "The second line has a typo.")
+    CourseFeedback.keep(user: create(:user), slug: lesson.slug, rating: "unclear")
+    CourseFeedback.keep(user: create(:user), slug: lesson.slug, rating: "clear")
+
+    get(admin_reviews_path)
+
+    page = Nokogiri::HTML(response.body)
+    row = page.css("table tbody tr").find { |tr| tr.at_css("a")&.[]("href")&.end_with?("/course/#{lesson.slug}") }
+    expect(row.css("td.tabular-nums").map(&:text)).to(eq(%w[1 0 2]))
+    expect(page.text).to(include("The second line has a typo.", learner.display_name))
+  end
+
+  it "has no lesson section while nobody rated a lesson" do
+    sign_in(create(:user, :admin))
+
+    get(admin_reviews_path)
+
+    expect(response.body).not_to(include(I18n.t("admin.reviews.lessons.title")))
+  end
 end

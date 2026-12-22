@@ -10,7 +10,7 @@
       div
         - entry_reading, entry_reading_css = headline_reading(@entry.spoken)
         .text-lg.font-medium class=entry_reading_css = entry_reading
-        .text-sm.text-muted-foreground = @entry.spelled_pinyin
+        .text-sm.text-muted-foreground = reading_text(@entry.spelled_pinyin)
     .flex.flex-wrap.gap-2.text-xs
       span.rounded-full.font-medium.text-primary class="bg-primary/10 px-2.5 py-1"
         = t("liangci.categories.#{@entry.data["category"]}")
@@ -41,7 +41,7 @@
                 span.inline-flex.items-baseline.gap-1.text-lg.font-semibold lang="zh-TW"
                   span.text-base.font-normal.text-primary = @entry.text
                   span = noun.text
-                span.text-xs.text-muted-foreground = noun.spelled_pinyin
+                span.text-xs.text-muted-foreground = reading_text(noun.spelled_pinyin)
               .truncate.text-sm.text-muted-foreground = noun.meaning
             - if Array(noun.data["classifiers"]).any? { |row| row["text"] == @entry.text && row["main"] }
               span.shrink-0.text-xs.text-muted-foreground = t("liangci.main_short")

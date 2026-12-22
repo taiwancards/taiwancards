@@ -11,4 +11,7 @@
   - if current_user.setup_pending?
     = render("desks/setup_offer")
 
+  - if (placement = @home.placement)
+    = render("desks/placement_resume", test: placement)
+
   = render("desks/layouts/#{@home.layout}", home: @home)

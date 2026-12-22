@@ -23,8 +23,10 @@ module Graded
 
     private
 
+    def notes = @text.notes.select(&:quiz)
+
     def meanings
-      @text.notes.first(MEANINGS).filter_map do |note|
+      notes.first(MEANINGS).filter_map do |note|
         others = rival_notes(note).map(&:names)
         next if others.size < OPTIONS - 1
 
@@ -65,12 +67,17 @@ module Graded
     end
 
     def blank_for(line)
-      once = @text.notes.select { |note| line.zh.scan(note.zh).size == 1 }
+      once = notes.select { |note| line.zh.scan(note.zh).size == 1 }
       once.drop(MEANINGS).first || once.first
     end
 
     def rival_notes(note)
-      pool = Library.texts(@text.tier).reject { |other| other.id == @text.id }.flat_map(&:notes).uniq(&:zh)
+      pool = Library
+        .texts(@text.tier)
+        .reject { |other| other.id == @text.id }
+        .flat_map(&:notes)
+        .select(&:quiz)
+        .uniq(&:zh)
       pool
         .reject { |other| other.zh == note.zh || other.zh.include?(note.zh) || note.zh.include?(other.zh) }
         .sample(OPTIONS - 1, random: @random)

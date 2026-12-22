@@ -6,6 +6,7 @@ import {
   ZHUYIN_SYLLABLE,
   ageReading,
   parseReadings,
+  readingHtml,
   rubyHtml,
   suggestReading,
 } from "lib/mandarin_reading";
@@ -435,8 +436,9 @@ export default class extends Controller {
 
   mandarinText(slot, text, zhuyin, pinyin) {
     const layer = slot.dataset.personaLayer;
-    if (layer === "zhuyin") return escapeHtml(zhuyin ? zhuyin.join(" ") : text);
-    if (layer === "pinyin") return escapeHtml(pinyin || text);
+    if (layer === "zhuyin")
+      return readingHtml(zhuyin ? zhuyin.join(" ") : text);
+    if (layer === "pinyin") return readingHtml(pinyin || text);
     if (slot.dataset.personaRuby && zhuyin)
       return rubyHtml(text, zhuyin, this.rubyClassValue);
     return escapeHtml(text);

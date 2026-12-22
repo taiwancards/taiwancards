@@ -42,6 +42,8 @@ module HanziHelper
     "⿻" => "overlap"
   }.freeze
 
+  def own_text_lang = ("ja-JP" if Locales.writes_han?)
+
   def mark_script(text)
     return "" if text.blank?
 

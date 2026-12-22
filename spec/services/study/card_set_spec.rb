@@ -24,8 +24,8 @@ RSpec.describe Study::CardSet do
 
     it "offers the next level first and leaves the learner's own level for later" do
       user.update!(level: "2")
-      create(:lexeme, kind: :word, text: "早詞", data: {"tbcl_grade" => 1, "freq_rank" => 1})
-      upcoming = create(:lexeme, kind: :word, text: "新詞", data: {"tbcl_grade" => 3, "freq_rank" => 900})
+      create(:lexeme, kind: :word, text: "早詞", data: {"tocfl_level" => "Novice1", "freq_rank" => 1})
+      upcoming = create(:lexeme, kind: :word, text: "新詞", data: {"tocfl_level" => "A1", "freq_rank" => 900})
 
       tokens = described_class.new.sitting(mode: "daily", size: 1)
 

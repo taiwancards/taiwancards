@@ -61,9 +61,10 @@ RSpec.describe "Reading display" do
     expect(response.body).not_to(include("data-controller=\"audio-rate\""))
   end
 
-  it "sets every character in the kai face, with no switch and no cookie that undoes it" do
+  it "sets characters in the kai face by default and ignores the old font cookie" do
     stylesheet = Rails.root.join("app/assets/tailwind/application.css").read
-    expect(stylesheet).to(match(/--font-hanzi:\s*"TW Kai"/))
+    expect(stylesheet).to(match(/--font-han:\s*"TW Kai"/))
+    expect(stylesheet).to(match(/--font-hanzi:\s*var\(--font-han\)/))
 
     get(character_path(text: "和"))
     plain = Nokogiri::HTML5(response.body).at_css("html")["class"]
@@ -74,6 +75,21 @@ RSpec.describe "Reading display" do
     expect(Nokogiri::HTML5(response.body).at_css("html")["class"]).to(eq(plain))
     expect(response.body).not_to(include("hanzi_font"))
     expect(response.body).not_to(include("display-pref"))
+  end
+
+  it "offers the kai and sans switch in the header and applies the stored choice before paint" do
+    get(character_path(text: "和"))
+
+    page = Nokogiri::HTML5(response.body)
+    switch = page.at_css("header button[data-controller='han-font']")
+    boot = page.css("head script").find { |script| script.text.include?("han-font") }
+
+    expect(switch["aria-label"]).to(eq(I18n.t("nav.han_font.kai")))
+    expect(switch["data-han-font-sans-label-value"]).to(eq(I18n.t("nav.han_font.sans")))
+    expect(switch.css(".han-switch-kai, .han-switch-sans").map(&:text)).to(eq(%w[楷 黑]))
+    expect(boot["nonce"]).to(be_present)
+    expect(boot.text).to(include("han-sans", switch["data-han-font-faces-url-value"]))
+    expect(page.css("link[rel='stylesheet']").map { |link| link["href"] }).not_to(include(match(/sans_faces/)))
   end
 
   it "annotates a word whose syllables are separated by a full-width space" do

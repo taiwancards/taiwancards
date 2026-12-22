@@ -79,7 +79,6 @@ en:
       warmup_anchors: "Tone 1 and tone 3 came out at nearly the same pitch, so tone scoring will be imprecise. Just the four syllables again: 媽 clearly above your speaking voice, 馬 at the very bottom, with an audible gap between them."
       metrics: "Details"
       copy: "Copy"
-      sandhi: "Careful: this is not read as written —"
       warmup_why: "Without a warm-up the tone is judged by the shape of the curve but not by absolute pitch: a bass and a soprano sing the same tone at different frequencies. The warm-up provides the reference point."
     codes:
       near: "No clear error, but it falls short of the reference."
@@ -91,12 +90,12 @@ en:
       initial:
         under_aspirated: "Not enough aspiration: %{initial} came out closer to %{pair}."
         over_aspirated: "Too much aspiration: %{initial} came out closer to %{pair}."
-        vot_off: "Voicing starts at the wrong moment relative to the release."
+        vot_off: "Your voice starts at the wrong moment after the consonant opens."
       sibilant:
-        too_front: "The friction is too high and too far forward for /%{ipa}/."
-        too_back: "The friction is too low and too far back for /%{ipa}/."
+        too_front: "The hiss is too sharp and made too far forward for /%{ipa}/."
+        too_back: "The hiss is too dull and made too far back for /%{ipa}/."
       medial:
-        weak: "The medial almost disappeared."
+        weak: "The short ee, oo or ü sound before the main vowel almost disappeared."
       vowel:
         open: "The vowel is more open than the reference."
         close: "The vowel is more closed than the reference."
@@ -104,10 +103,10 @@ en:
         back: "The vowel is shifted back."
         apical: "There is no separate vowel after %{initial}: the sound continues where the consonant leaves the tongue."
       coda:
-        weak: "The nasal coda barely sounded."
-        heavy: "The nasal is too heavy — the vowel is nasalized too early."
-        ng_for_n: "The -n coda came out as -ng."
-        n_for_ng: "The -ng coda came out as -n."
+        weak: "The final n or ng barely sounded."
+        heavy: "The n or ng is too heavy: the vowel goes through the nose too early."
+        ng_for_n: "The final -n came out as -ng."
+        n_for_ng: "The final -ng came out as -n."
       duration:
         long: "The syllable runs longer than the reference."
         short: "The syllable is too short — the tone has no room to unfold."
@@ -134,14 +133,14 @@ en:
         falls: "Start lower and carry the voice up to the end of the syllable."
         rises: "Start higher and let the voice down to the end of the syllable."
       initial:
-        under_aspirated: "Push more air after the release — the puff must clearly precede the voice."
-        over_aspirated: "Start voicing immediately after the release, with no puff in between."
+        under_aspirated: "Push out more air as the consonant opens: the puff must clearly come before the voice."
+        over_aspirated: "Let the voice start as soon as the consonant opens, with no puff in between."
         vot_off: "Watch the transition between the consonant and the vowel."
       sibilant:
         too_front: "Pull the tongue further back."
         too_back: "Bring the tongue further forward."
       medial:
-        weak: "The medial is short, but it cannot be swallowed — make it audible."
+        weak: "This sound is short, but it cannot be swallowed — make it audible."
       vowel:
         open: "Close the jaw a little and raise the tongue."
         close: "Drop the jaw."
@@ -152,7 +151,7 @@ en:
         weak: "Hold the end of the syllable: let the air go through the nose instead of stopping on the vowel."
         heavy: "Keep the vowel clean and let the nose in only at the very end."
         ng_for_n: "Tongue tip to the ridge behind the teeth; keep the back of the tongue down."
-        n_for_ng: "Back of the tongue to the soft palate; leave the tip free."
+        n_for_ng: "Raise the back of the tongue, as at the end of 'sing'; leave the tip free."
       duration:
         long: "Take a natural pace."
         short: "Let the syllable finish."
@@ -172,28 +171,28 @@ en:
       both: "That was /%{syllable}/ in tone %{tone} instead of /%{expected_syllable}/ in tone %{expected_tone}"
     tones:
       "1": "Flat and high, held level to the end. English has no level tones, so it feels like you are holding it too long."
-      "2": "Rising, like the English question 'Huh?'. Start lower than feels natural, or there is nowhere to rise to."
-      "3": "In Taiwan this is a low tone: drop to the bottom of your range and stay there, often with a creak. The textbook final rise (214) is absent in ordinary speech."
-      "4": "A sharp fall from high, like a curt 'Stop!'. Start high and drop fast."
-      "5": "Neutral: short, weak, with no melody of its own — its pitch comes from the syllable before."
+      "2": "Start in the middle of your voice and rise only moderately, like 'What?' when you did not hear, but in statements too. The mark ´ shows pitch, not stress."
+      "3": "A low tone: drop to the bottom of your range and stay there, often with a creak. The mark ˇ looks like a dip and a climb, but a slight rise comes only now and then before a pause."
+      "4": "Start high and fall quickly, but only about halfway, like a firm 'No!' without the anger or the extra loudness."
+      "5": "Short and weak, with no melody of its own: it lands mid-low whatever tone comes before it. Keep the vowel clear: 嗎 is 'ma', not 'muh'."
     initials:
-      b: "Voiceless and unaspirated, like the p in 'spin' — not the b in 'bin'."
+      b: "No puff of air, like the p in 'spin'. An English b is close; no voice is needed."
       p: "Strongly aspirated, like the p in 'pin': a puff you can feel on your hand."
       m: "As in English."
       f: "As in English."
-      d: "Like the t in 'stop', not the d in 'dog'."
+      d: "No puff of air, like the t in 'stop'. An English d is close; no voice is needed."
       t: "Like the t in 'top', with a clear puff of air."
       n: "As in English, tongue tip at the ridge behind the teeth."
       l: "As in 'leaf' — keep it light, never the dark l of 'full'."
-      g: "Like the k in 'skip', not the g in 'go'."
+      g: "No puff of air, like the k in 'skip'. The g of 'go' is close; no voice is needed."
       k: "Like the k in 'kite' — the puff is the only thing separating it from ㄍ."
-      h: "Rougher than English h: friction at the back, like the ch in Scottish 'loch'."
-      j: "Tongue tip down behind the lower teeth, blade against the hard palate. Not the j in 'jam'."
+      h: "The h of 'hat' is fine in Taiwan; many speakers add a light scrape at the back, as in Scottish 'loch'."
+      j: "Like the ch in 'cheese' without the puff: lips spread, tongue tip down behind the lower teeth. Not the j in 'jam'."
       q: "Same place as ㄐ, but with a strong puff. Not the ch in 'chin' — that one is further back."
       x: "Not the sh in 'she': the tongue tip stays down at the lower teeth."
-      zh: "Curl the tongue tip up and back. Close to the j in 'jar', but voiceless and further back."
+      zh: "Close to the j in 'jar', but without voice: tongue tip curled back slightly, lips relaxed. Not the s of 'measure'."
       ch: "Like ㄓ with a strong puff of air."
-      sh: "Like 'sh', but with the tongue tip curled up and back."
+      sh: "Like 'sh', but with the tongue tip curled back slightly and the lips relaxed."
       r: "Not the English r. Set the tongue as for ㄕ and add voice — it buzzes."
       z: "The 'ds' in 'kids', but at the start of the syllable."
       c: "The 'ts' in 'cats' with a strong puff — that puff separates it from ㄗ."
@@ -204,18 +203,18 @@ en:
       ü: "Lips rounded as for 'oo', tongue placed as for 'ee' — hold both at once."
     rimes:
       a: "An open 'ah' with the jaw dropped."
-      o: "A rounded 'aw'; after ㄅㄆㄇㄈ it comes out almost as 'wo'."
+      o: "The vowel of 'more' without the r, steady and rounded; after ㄅㄆㄇㄈ a 'w' before it is brief or absent."
       e: "No English equivalent: like the u in 'duh', but further back and with unrounded lips."
       ê: "An open 'eh', as in 'bed'."
       ai: "'Eye', with a full open first element."
-      ei: "'Ay' as in 'day', shorter and closer than ㄞ."
+      ei: "'Ay' as in 'day', with the mouth less open than for ㄞ."
       ao: "'Ow' as in 'how', with the lips rounding toward the end."
-      ou: "'Oh' as in 'go'."
-      an: "'An' with the tongue tip at the ridge behind the teeth; the vowel stays front."
-      en: "'Un' as in 'sun' — a weak, short vowel."
+      ou: "The o of American 'go', rounded from the very start."
+      an: "'Ahn', ending with the tongue tip on the ridge behind the teeth. In ㄧㄢ and ㄩㄢ the vowel is the e of 'bed' instead."
+      en: "The '-en' of 'taken': a weak, short vowel. In ㄧㄣ and ㄩㄣ there is no such vowel: go straight from 'ee' or ü to n."
       ang: "A deep back 'ah' plus 'ng' as in 'song' — no hard g at the end."
-      eng: "A weak vowel plus 'ng' as in 'sung': back of the tongue to the soft palate."
-      er: "Like the 'er' of American 'her'."
+      eng: "End with the 'ng' of 'sing', back of the tongue up, no hard g. The vowel is the weak a of 'about'; in ㄧㄥ it is 'ee', and in -ong and -iong the oo of 'book'."
+      er: "Like the 'er' of American 'her', with the tongue tip curled back."
       i: "A clear, long 'ee' with no glide at the end."
       u: "A clear 'oo' with strong lip rounding."
       ü: "Lips rounded as for 'oo', tongue placed as for 'ee'."
@@ -250,12 +249,12 @@ en:
           hint: "with surprise"
         fall:
           text: "Yes, it is."
-          hint: "calmly, ending flat"
+          hint: "calmly, letting your voice fall at the end"
         tone_1:
           hint: "level and high: hold one steady note a little above your speaking voice"
         tone_2:
           hint: 'rising, like a questioning "Huh?" — the voice keeps climbing'
         tone_3:
-          hint: 'down to the bottom of your voice and a little back up, like a doubtful "Well…"'
+          hint: 'down to the very bottom of your voice, and stay there, like a tired "uh…"'
         tone_4:
           hint: 'falling sharply from high to low, like a firm "Stop!"'

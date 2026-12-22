@@ -68,4 +68,18 @@ RSpec.describe Huayu::SentenceReadings do
     expect(other.zhuyin).to(eq("ㄋㄨㄢˇ ㄏㄢˋ"))
     expect(other.pinyin).to(eq("nuǎn hàn"))
   end
+
+  it "reads a character by its neighbors whichever reading leads its row, and keeps the tone changes right" do
+    create(:lexeme, kind: :character, text: "很", readings: {"zhuyin" => "ㄏㄣˇ", "pinyin" => "hěn"})
+    create(:lexeme, kind: :character, text: "走", readings: {"zhuyin" => "ㄗㄡˇ", "pinyin" => "zǒu"})
+    long = create(:lexeme, kind: :character, text: "長", readings: {"zhuyin" => "ㄓㄤˇ", "pinyin" => "zhǎng"})
+    create(:lexeme, kind: :character, text: "得", readings: {"zhuyin" => "ㄉㄜˊ", "pinyin" => "dé"})
+    Huayu::TextAnalyzer.reset_vocabulary!
+    before = reading("很長")
+    long.update!(readings: {"zhuyin" => "ㄔㄤˊ", "pinyin" => "cháng"})
+
+    expect(before.pinyin).to(eq("hěn cháng"))
+    expect(reading("很長")).to(eq(before))
+    expect(Huayu::SpokenTones.plain(reading("我得走").pinyin)).to(eq("wó déi zǒu"))
+  end
 end

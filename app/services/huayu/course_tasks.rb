@@ -505,7 +505,7 @@ module Huayu
 
     def words_of(lesson)
       Array(lesson["vocabulary"]).map do |word|
-        SpokenTones.call(word["zh"], word).merge("lesson" => lesson["number"])
+        SpokenTones.yi_bu(word["zh"], word).merge("lesson" => lesson["number"])
       end
     end
 

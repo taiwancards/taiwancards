@@ -23,9 +23,9 @@
     - syllables.each do |part|
       div data-card-speech-target="syllable" data-base=chip class=chip
         span.text-xl.font-semibold = part["char"]
-        span.text-sm.font-semibold = spoken_zhuyin(part)
+        span.text-sm.font-semibold = reading_text(spoken_zhuyin(part))
         - if local_assigns[:crutch]
-          span.text-xs.text-muted-foreground lang="zh-Latn" = spoken_pinyin(part)
+          span.text-xs.text-muted-foreground lang="zh-Latn" = reading_text(spoken_pinyin(part))
         span.text-xs.font-semibold.text-current data-heard=""
   .flex.items-center.justify-center.gap-3
     button.inline-flex.min-h-11.items-center.gap-2.rounded-full.border.border-border.px-5.text-sm.font-medium[

@@ -14,10 +14,10 @@ RSpec.describe "A reminder that names the current lesson" do
     .first
 
   it "leads with the lesson, counts the tasks left and opens it on the saved tab" do
-    CourseCompletion.progress(user:, lesson: hello, tab: "grammar", answers: {hello.task_keys.first => true})
+    CourseCompletion.progress(user:, lesson: hello, tab: "grammar", answers: {hello.counted_keys.first => true})
     delivery = deliver
     mail = ReminderMailer.nudge(delivery)
-    lead = "You stopped at lesson 1 “Hello, Xiaohua” — 5 tasks left"
+    lead = "You stopped at lesson 1 “Hello, Xiaohua” — 2 tasks left"
 
     expect(delivery.path).to(eq("/en/course/hello#grammar"))
     expect(mail.subject).to(eq(lead))
@@ -32,7 +32,7 @@ RSpec.describe "A reminder that names the current lesson" do
     mail = ReminderMailer.nudge(deliver)
 
     expect(mail.subject).to(
-      eq("Вы остановились на уроке 1 «Привет» — осталось 6 заданий")
+      eq("Вы остановились на уроке 1 «Привет» — осталось 3 задания")
     )
   end
 

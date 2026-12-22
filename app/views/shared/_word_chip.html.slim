@@ -12,6 +12,6 @@
   - else
     span.text-base.font-medium lang="zh-TW" = entry.text
   - if pinyin.present?
-    span.pinyin.text-xs.text-muted-foreground = pinyin
+    span.pinyin.text-xs.text-muted-foreground = reading_text(pinyin)
   - if note.present?
     span.text-xs.text-primary = note

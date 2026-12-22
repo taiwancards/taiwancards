@@ -61,6 +61,8 @@ class PlacementTest < ApplicationRecord
     end
   end
 
+  def start_from_zero = conclude({"stage" => 1, "grade" => 0, "suggested" => 0})
+
   def refine(bank)
     return false unless status_estimated?
 

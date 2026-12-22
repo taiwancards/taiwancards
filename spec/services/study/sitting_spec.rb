@@ -295,6 +295,27 @@ RSpec.describe Study::CardSet do
 
       expect(picked).to(eq((1..4).map { |size| order.first(size).sort }))
     end
+
+    it "puts the learner's own forgotten cards before words the placement test marked as known" do
+      seeded = remember(
+        word("測"),
+        "recognition",
+        due_at: now - 1.day,
+        stability: 45.0,
+        last_reviewed_at: now - 46.days,
+        answered: false
+      )
+      forgotten = remember(
+        word("忘"),
+        "recognition",
+        due_at: now - 20.days,
+        stability: 2.0,
+        last_reviewed_at: now - 22.days
+      )
+      [seeded, forgotten].each { |memory| known(memory.lexeme, "production", "reading") }
+
+      expect(ids(sitting(size: 1))).to(eq([forgotten.lexeme_id]))
+    end
   end
 
   describe "a desk sitting" do
@@ -877,7 +898,12 @@ RSpec.describe Study::CardSet do
 
   describe "everyday Taiwan words" do
     def everyday(text, level = nil)
-      create(:lexeme, kind: :word, text:, data: {"taiwan_only" => true, "tier" => 1, "tbcl_grade" => level}.compact)
+      create(
+        :lexeme,
+        kind: :word,
+        text:,
+        data: {"taiwan_only" => true, "tier" => 1, "tocfl_level" => (SentenceProfile::TOCFL_LEVELS[level - 1] if level)}.compact
+      )
     end
 
     def picked = picker.send(:everyday_fresh_ids, 10, [])

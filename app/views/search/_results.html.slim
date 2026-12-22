@@ -18,7 +18,9 @@
                 - if taigi.present?
                   span.shrink-0.text-xs.font-medium.text-brand title=t("words.taigi_say") = taigi
                 span.shrink-0.rounded.bg-muted.text-xs.uppercase.tracking-wide.text-muted-foreground class="px-1.5 py-0.5" = lexeme_kind_label(lexeme)
-              - if lexeme.meaning.present?
+              - if lexeme.pointer?
+                .truncate.text-sm.text-muted-foreground = pointer_summary(lexeme)
+              - elsif lexeme.meaning.present?
                 .truncate.text-sm.text-muted-foreground = lexeme.meaning
         - if path
           = link_to inner, path, class: "block min-w-0 flex-1", data: {search_target: "row"}

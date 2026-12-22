@@ -18,7 +18,7 @@ RSpec.describe "Every course lesson", :no_auth do
       expect(lines.size).to(eq(lesson.parts.count { |part| part.zh.present? }), lesson.slug)
       expect(page.css("[data-task-id]").map { |task| task["data-task-id"] }).to(eq(lesson.task_keys), lesson.slug)
       expect(page.at_css("[data-lesson-store]")["data-course-quiz-total-value"]).to(
-        eq(lesson.task_count.to_s),
+        eq(lesson.counted_keys.size.to_s),
         lesson.slug
       )
     end

@@ -21,7 +21,7 @@
         = t("study.ask.writing")
       = render("study_sessions/meaning", lexeme:, lead: "text-xl font-semibold", rest: StudyHelper::ANSWER_SENSES)
       - if readings_label.present?
-        .text-sm.text-muted-foreground = readings_label
+        .text-sm.text-muted-foreground = reading_text(readings_label)
 
       .flex.flex-wrap.justify-center.gap-3.pt-1
         - chars.each do |char|

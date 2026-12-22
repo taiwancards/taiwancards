@@ -5,7 +5,7 @@ require "rails_helper"
 RSpec.describe Study::LevelClimb do
   let(:user) { create(:user) }
   let(:words) {
-    Array.new(10) { |index| create(:lexeme, kind: :word, text: "爬升#{index}", data: {"tbcl_grade" => 1}) }
+    Array.new(10) { |index| create(:lexeme, kind: :word, text: "爬升#{index}", data: {"tocfl_level" => "Novice1"}) }
   }
 
   before do
@@ -31,7 +31,7 @@ RSpec.describe Study::LevelClimb do
   end
 
   def leveled(kind, count, prefix) = Array.new(count) { |index|
-    create(:lexeme, kind:, text: "#{prefix}#{index}", data: {"tbcl_grade" => 1, "facets" => ["recognition"]})
+    create(:lexeme, kind:, text: "#{prefix}#{index}", data: {"tocfl_level" => "Novice1", "facets" => ["recognition"]})
   }
 
   it "moves a learner up one level once eight of the last ten new words were easy" do
@@ -44,7 +44,7 @@ RSpec.describe Study::LevelClimb do
 
   it "changes only the level and its timestamp, marking nothing as known" do
     answer(easy: 8)
-    untouched = create(:lexeme, kind: :word, text: "未學", data: {"tbcl_grade" => 1})
+    untouched = create(:lexeme, kind: :word, text: "未學", data: {"tocfl_level" => "Novice1"})
     rows = LexemeMemory.owned_by(user).order(:id).pluck(:id, :state, :due_at)
     prefs = user.reload.prefs
 
@@ -111,7 +111,9 @@ RSpec.describe Study::LevelClimb do
 
     expect(described_class.new(user).call).to(be_nil)
 
-    fresh = Array.new(10) { |index| create(:lexeme, kind: :word, text: "近來#{index}", data: {"tbcl_grade" => 1}) }
+    fresh = Array.new(10) { |index|
+      create(:lexeme, kind: :word, text: "近來#{index}", data: {"tocfl_level" => "Novice1"})
+    }
     fresh.each { |word| first_answer(word, :easy, at: 1.day.ago) }
 
     expect(described_class.new(user).call).to(eq(:raised))
@@ -140,7 +142,7 @@ RSpec.describe Study::LevelClimb do
     user.level = "2"
     user.save!
     user.update!(prefs: user.prefs.merge("level_set_at" => 1.day.ago.iso8601))
-    hard = Array.new(10) { |index| create(:lexeme, kind: :word, text: "難#{index}", data: {"tbcl_grade" => 3}) }
+    hard = Array.new(10) { |index| create(:lexeme, kind: :word, text: "難#{index}", data: {"tocfl_level" => "A1"}) }
     hard.each { |word| first_answer(word, :again) }
 
     expect(described_class.new(user).call).to(be_nil)

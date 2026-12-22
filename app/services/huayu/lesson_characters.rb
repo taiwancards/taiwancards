@@ -46,7 +46,7 @@ module Huayu
 
     def syllable_at(word, index)
       syllables = word.zhuyin.to_s.split(/[[:space:]]+/).reject(&:empty?)
-      syllables[index] if syllables.size == word.zh.length
+      SpokenTones.base(syllables[index]) if syllables.size == word.zh.length
     end
 
     def part_glosses(lexemes)

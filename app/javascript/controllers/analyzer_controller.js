@@ -3,6 +3,7 @@ import { computePosition, offset, flip, shift } from "@floating-ui/dom";
 import { applyAudioRate } from "lib/audio_rate";
 import { csrfToken } from "lib/csrf";
 import { escapeHtml } from "lib/html";
+import { readingHtml } from "lib/mandarin_reading";
 import { scrollBehavior } from "lib/motion";
 
 const MARK = ["bg-amber-300/60", "dark:bg-amber-400/30"];
@@ -181,10 +182,10 @@ export default class extends Controller {
 
   render(token, anchor) {
     const zhuyin = token.zhuyin
-      ? `<span class="zhuyin" lang="zh-TW">${escapeHtml(token.zhuyin)}</span>`
+      ? `<span class="zhuyin" lang="zh-TW">${readingHtml(token.zhuyin)}</span>`
       : "";
     const pinyin = token.pinyin
-      ? `<span class="pinyin">${token.zhuyin ? "&nbsp;· " : ""}${escapeHtml(token.pinyin)}</span>`
+      ? `<span class="pinyin">${token.zhuyin ? "&nbsp;· " : ""}${readingHtml(token.pinyin)}</span>`
       : "";
     const reading = `${zhuyin}${pinyin}`;
     const chars = (token.chars || [])
@@ -193,7 +194,7 @@ export default class extends Controller {
           c,
         ) => `<div class="grid grid-cols-[1.5rem_auto_1fr] items-baseline gap-x-2 gap-y-0.5 text-sm">
           <span lang="zh-TW" class="text-base">${escapeHtml(c.text)}</span>
-          <span class="zhuyin whitespace-nowrap text-muted-foreground" lang="zh-TW">${escapeHtml(c.zhuyin)}</span>
+          <span class="zhuyin whitespace-nowrap text-muted-foreground" lang="zh-TW">${readingHtml(c.zhuyin)}</span>
           <span class="min-w-0 break-words text-muted-foreground">${escapeHtml(c.meaning)}</span>
         </div>`,
       )

@@ -24,10 +24,10 @@
             data-action="card-tone-quiz#choose" ]
             span.flex.flex-wrap.justify-center.gap-x-2.text-lg.font-semibold lang="zh-TW"
               - option.parts.each do |part|
-                span.whitespace-nowrap = part[:zhuyin]
+                span.whitespace-nowrap = reading_text(part[:zhuyin])
             span.pinyin.flex.flex-wrap.justify-center.gap-x-1.text-xs.text-muted-foreground
               - option.parts.each do |part|
-                span.whitespace-nowrap = part[:pinyin]
+                span.whitespace-nowrap = reading_text(part[:pinyin])
 
       .relative class="col-start-2 row-start-2"
         .touch-none.cursor-grab.rounded-3xl.border.border-border.bg-card.px-6.py-8.text-center.shadow-xl[

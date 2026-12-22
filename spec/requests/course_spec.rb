@@ -166,16 +166,17 @@ RSpec.describe "Course" do
     end
   end
 
-  it "shows how people really say it right under the dialogue, with both forms for a pair" do
+  it "shows how people really say it on the tab about Taiwan, with both forms for a pair" do
     get("/course/hello")
 
-    notes = page.css("section").find { |section| section.at_css("h2")&.text == I18n.t("course.usage") }.css("li")
+    notes = page
+      .css("#lesson-culture section")
+      .find { |section| section.at_css("h3").text == I18n.t("course.usage") }
+      .css("li")
     plain, pair = notes.to_a
     expect(plain.text).to(include("你好", "A neutral greeting"))
     expect(plain.text).not_to(include(I18n.t("course.on_the_street")))
     expect(pair.text).to(include("不會", I18n.t("course.on_the_street"), "不客氣", I18n.t("course.in_the_exam")))
-    headings = page.css("h2").map(&:text)
-    expect(headings.index(I18n.t("course.usage"))).to(be < headings.index(I18n.t("course.vocabulary")))
   end
 
   it "lists the words tier under tier, each with its name, count and what it is, with no tabs inside" do
@@ -211,7 +212,7 @@ RSpec.describe "Course" do
     it "shows the note a lesson links to" do
       get("/course/hello")
 
-      expect(page.text).to(include("Everyone is on LINE", "Phone numbers are for banks."))
+      expect(page.at_css("#lesson-culture").text).to(include("Everyone is on LINE", "Phone numbers are for banks."))
     end
 
     it "shows none on a lesson without one" do
@@ -240,7 +241,46 @@ RSpec.describe "Course" do
     expect(Collection.last.name).to(include("Hello, Xiaohua"))
   end
 
-  it "completes a lesson on the server once every task is answered" do
+  describe "the rating at the end of a lesson" do
+    def frame = Nokogiri::HTML(response.body).at_css("turbo-frame#course-feedback")
+
+    it "keeps one tap of a rating per learner and lesson and marks the chosen one" do
+      post("/course/hello/feedback", params: {rating: "partly"})
+      post("/course/hello/feedback", params: {rating: "unclear"})
+
+      expect(CourseFeedback.where(user: current_user, slug: "hello").pluck(:rating)).to(eq(["unclear"]))
+      expect(frame.css("button[aria-pressed='true']").map { |button| button["value"] }).to(eq(["unclear"]))
+    end
+
+    it "keeps an optional note about a mistake next to the rating and thanks for it" do
+      post("/course/hello/feedback", params: {rating: "clear"})
+      post("/course/hello/feedback", params: {report: "  The second line has a typo.  "})
+
+      feedback = CourseFeedback.find_by(user: current_user, slug: "hello")
+      expect([feedback.rating, feedback.report]).to(eq(["clear", "The second line has a typo."]))
+      expect(frame.text).to(include(I18n.t("course.feedback.thanks")))
+    end
+
+    it "ignores a rating it does not know" do
+      post("/course/hello/feedback", params: {rating: "great"})
+
+      expect(CourseFeedback.find_by(user: current_user, slug: "hello").rating).to(be_nil)
+    end
+
+    it "shows the three ratings and the report link at the end of the exercises" do
+      get("/course/hello")
+
+      buttons = page.css("#lesson-exercises turbo-frame#course-feedback button[name=rating]")
+      expect(buttons.map(&:text).map(&:squish)).to(
+        eq(%w[clear partly unclear].map { |key| I18n.t("course.feedback.#{key}") })
+      )
+      expect(page.at_css("#lesson-exercises turbo-frame#course-feedback summary").text.squish).to(
+        eq(I18n.t("course.feedback.report"))
+      )
+    end
+  end
+
+  it "completes a lesson on the server once its exercises are answered" do
     post("/course/hello/place", params: {tab: "exercises", answers: lesson.task_keys.index_with(true)}, as: :json)
 
     completion = CourseCompletion.find_by(user: current_user, slug: "hello")
@@ -300,7 +340,7 @@ RSpec.describe "Course" do
       get("/course/hello")
 
       expect(page.css("[data-controller='course-task']")).not_to(be_empty)
-      expect(page.css("form[action$='/deck']")).to(be_empty)
+      expect(page.css("form[action$='/deck'], form[action$='/feedback']")).to(be_empty)
       expect(page.css("a[href$='/login']").map(&:text)).to(include(I18n.t("course.sign_in")))
     end
 
@@ -311,6 +351,10 @@ RSpec.describe "Course" do
       post("/course/hello/place", params: {tab: "text"})
       expect(response).to(redirect_to(login_path))
       expect(CourseCompletion.count).to(eq(0))
+
+      post("/course/hello/feedback", params: {rating: "clear"})
+      expect(response).to(redirect_to(login_path))
+      expect(CourseFeedback.count).to(eq(0))
     end
   end
 

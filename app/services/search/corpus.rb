@@ -145,7 +145,8 @@ module Search
     end
 
     def intersected
-      pages = fields.map { |field| searcher.call(field, limit: DEPTH, kinds: kinds).results }
+      searched = kind?(:word) ? [*kinds, "pointer"] : kinds
+      pages = fields.map { |field| searcher.call(field, limit: DEPTH, kinds: searched).results }
       return [] if pages.any?(&:empty?)
 
       shared = pages.map { |results| results.map { |result| result.lexeme.id }.to_set }.reduce(:&)

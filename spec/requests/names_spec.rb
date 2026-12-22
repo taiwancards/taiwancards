@@ -43,7 +43,7 @@ RSpec.describe "Naming section", :no_auth do
     get("/names")
 
     expect(response.body).to(include(I18n.t("names.pairs.heading")))
-    expect(response.body).to(include("PMI"))
+    expect(response.body).to(include(I18n.t("names.pairs.body")))
     expect(response.body).to(include(Huayu::TaiwanNames.source.attribution))
   end
 

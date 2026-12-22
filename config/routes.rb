@@ -306,6 +306,7 @@ Rails.application.routes.draw do
     get("tocfl/:id", to: "tocfl#show", as: :tocfl_level)
     get("tbcl", to: "tbcl#index", as: :tbcl_levels)
     get("tbcl/:id", to: "tbcl#show", as: :tbcl_level, constraints: {id: /[1-7]/})
+    get("tbcl/:id/characters", to: "character_sheets#show", as: :tbcl_characters, constraints: {id: /[1-7]/})
     get("desks", to: "collections#index", as: :desks)
     get("desks/new", to: "collections#new", as: :new_desk)
     post("desks/song", to: "collections#song", as: :desk_song)
@@ -399,6 +400,7 @@ Rails.application.routes.draw do
       get(":slug", to: "course#show", as: :course_lesson)
       post(":slug/place", to: "course#place", as: :course_lesson_place)
       post(":slug/deck", to: "course#deck", as: :course_lesson_deck)
+      post(":slug/feedback", to: "course#feedback", as: :course_lesson_feedback)
     end
 
     get("start", to: "onboarding#show", as: :onboarding_start)

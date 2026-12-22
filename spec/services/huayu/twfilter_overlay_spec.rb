@@ -35,7 +35,7 @@ RSpec.describe "The twfilter overlay" do
       "這兒" => "我在這兒等你。",
       "那兒" => "書在那兒。",
       "塊兒" => "我們一塊兒去吧。",
-      "會兒" => "等一會兒再說。",
+      "待會兒" => "我待會兒再打給你。",
       "花兒" => "花兒都開了。",
       "味兒" => "這個湯有味兒。",
       "頭兒" => "他是我們的頭兒。",
@@ -63,10 +63,12 @@ RSpec.describe "The twfilter overlay" do
       expect(TWFilter::Checks::Erhua.forms).to(include(*listed))
     end
 
-    it "rejects every erhua spelling the dictionary maps to a Taiwan form" do
-      Huayu::ErhuaSpellings::BASES.each do |form, base|
-        expect(Huayu::ChinaGuard.offender(form)).to(be_present, "expected #{form} to be flagged")
-        expect(Huayu::ChinaGuard.offender(base)).to(be_nil, "expected #{base} to pass")
+    it "rejects every pointer entry and passes the Taiwan forms it points to" do
+      Huayu::WordPointerStore.read.each do |entry|
+        expect(Huayu::ChinaGuard.offender(entry.text)).to(be_present, "expected #{entry.text} to be flagged")
+        entry.equivalents.each do |base|
+          expect(Huayu::ChinaGuard.offender(base)).to(be_nil, "expected #{base} to pass")
+        end
       end
     end
 

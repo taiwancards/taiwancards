@@ -10,6 +10,14 @@
 - if (situation = @lesson.situation_for(locale)).present?
   p.text-base.leading-relaxed = persona_text(situation, @lesson.situation_in(locale))
 
+- if (line = @lesson.key_line)
+  .space-y-1.rounded-xl.border.border-border.bg-card.px-4.py-3
+    p.text-xs.font-medium.uppercase.tracking-wide.text-muted-foreground = t("course.you_will_say")
+    p.break-words.text-xl.font-semibold lang="zh-TW" = persona_text(line.zh, Huayu::CoursePersona::MANDARIN)
+    = persona_reading_lines(line.zh)
+    - if (translation = line.translation(locale)).present?
+      p.text-sm.leading-relaxed.text-muted-foreground = persona_text(translation, line.translated_in(locale))
+
 section.space-y-3
   .flex.flex-wrap.items-center.justify-between.gap-x-3.gap-y-1
     h3.text-sm.font-semibold.uppercase.tracking-wide.text-muted-foreground
@@ -25,29 +33,6 @@ section.space-y-3
     data-persona-target="panel" data-action="close->persona#cancel" ]
     h2.mb-3.text-base.font-semibold = t("course.persona.heading")
     = render("course/persona_form")
-
-- if (line = @lesson.key_line)
-  .space-y-1.rounded-xl.border.border-border.bg-card.px-4.py-3
-    p.text-xs.font-medium.uppercase.tracking-wide.text-muted-foreground = t("course.you_will_say")
-    p.break-words.text-xl.font-semibold lang="zh-TW" = persona_text(line.zh, Huayu::CoursePersona::MANDARIN)
-    = persona_reading_lines(line.zh)
-    - if (translation = line.translation(locale)).present?
-      p.text-sm.leading-relaxed.text-muted-foreground = persona_text(translation, line.translated_in(locale))
-
-- if @lesson.usage.any?
-  = render("course/usage", notes: @lesson.usage)
-
-- note = @lesson.culture_note if @lesson.culture_note&.present_in?(locale)
-- links = course_links(@lesson)
-- if note || links.any?
-  section.space-y-3
-    h3.text-sm.font-semibold.uppercase.tracking-wide.text-muted-foreground = t("course.culture")
-    - if note
-      .rounded-xl.border.border-border.bg-card.px-4.py-3
-        h4.font-semibold = note.title(locale)
-        p.mt-1.text-sm.leading-relaxed = note.body(locale)
-    - if links.any?
-      = render("course/links", links:)
 
 - if @lesson.checks.any?
   section.space-y-3

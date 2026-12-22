@@ -22,13 +22,15 @@ RSpec.describe "The tabbed course lesson" do
     expect(root["data-controller"]).to(eq("tabs course-lesson course-quiz"))
     expect(root["data-tabs-fragment-value"]).to(eq("true"))
     expect(root["data-lesson-store"]).to(eq("course-lesson:hello"))
-    expect(tab_names.first(3)).to(eq(%w[text words grammar]))
-    expect(tab_names.last).to(eq("exercises"))
+    expect(tab_names).to(eq(%w[text culture words grammar exercises]))
     expect(page.css("[role='tabpanel'][id^='lesson-']").map { |panel| panel["id"] }).to(
       eq(tab_names.map { |name| "lesson-#{name}" })
     )
     expect(page.css("[data-controller~='course-quiz']").size).to(eq(1))
-    expect(root["data-course-quiz-total-value"]).to(eq("6"))
+    expect(root["data-course-quiz-total-value"]).to(eq("3"))
+    expect(JSON.parse(root["data-course-quiz-counted-value"])).to(
+      eq(page.css("#lesson-exercises [data-task-id]").map { |task| task["data-task-id"] })
+    )
     expect(page.css("[data-course-quiz-target='tally']").size).to(eq(1))
     expect(page.at_css("#lesson-exercises [data-course-quiz-target='tally']")).to(be_present)
   end
@@ -38,8 +40,8 @@ RSpec.describe "The tabbed course lesson" do
 
     tabs = root
     above = tabs.xpath("preceding-sibling::*")
-    expect(above.map(&:name) - %w[p]).to(eq(%w[a header]))
-    expect(above.select { |node| node.name == "p" }.map { |node| node["id"] }.uniq - ["starter-hint"]).to(be_empty)
+    expect(above.map(&:name)).to(eq(%w[div header]))
+    expect(above.first.css("a").map { |link| link["id"] } - ["starter-hint"]).to(eq([nil]))
     expect(above.last.text).not_to(include("Your first evening in the flat."))
     expect(page.at_css("#lesson-text").text).to(include("Your first evening in the flat.", "我要喝茶，謝謝。"))
   end
@@ -64,10 +66,39 @@ RSpec.describe "The tabbed course lesson" do
   it "drops the tabs a lesson has nothing for and still renders a lesson without the new tasks" do
     get("/course/where-from")
 
-    expect(tab_names).to(eq(%w[text exercises]))
+    expect(tab_names).to(eq(%w[text culture exercises]))
     expect(root["data-course-quiz-total-value"]).to(eq("0"))
     expect(page.css("[data-task-id]")).to(be_empty)
     expect(page.at_css("#lesson-text").text).to(include("A neighbour asks."))
+  end
+
+  it "has no tab about Taiwan where the lesson has no usage, note or link" do
+    get("/course/scooters")
+
+    expect(tab_names).not_to(include("culture"))
+    expect(page.at_css("#lesson-text button[data-action='tabs#jump']")["data-tab-name"]).not_to(eq("culture"))
+  end
+
+  it "keeps the characters as a section inside the words, under the anchor the old tab had" do
+    create(
+      :lexeme,
+      kind: :character,
+      text: "你",
+      readings: {"pinyin" => "nǐ", "zhuyin" => "ㄋㄧˇ"},
+      data: {"etymology" => {"type" => "ideographic", "hint" => "a person"}}
+    )
+    get("/course/hello")
+
+    expect(page.at_css("#lesson-words section#characters h3").text).to(eq(I18n.t("course.characters")))
+    expect(tab_names).not_to(include("characters"))
+  end
+
+  it "tells the minutes of the lesson next to its number" do
+    get("/course/hello")
+
+    expect(page.at_css("header:has([data-course-lesson-score])").text.squish).to(
+      include("Lesson 1 · #{lesson.minutes} min")
+    )
   end
 
   it "lists the grammar points as details: numbered summary with formula and drill counter, first one open" do
@@ -158,14 +189,44 @@ RSpec.describe "The tabbed course lesson" do
       expect(row).to(have_attributes(tab: "grammar", answers: {first => false, second => true}, score: 1, total: 6))
     end
 
-    it "marks the lesson completed on the server once every task is answered and forgets the answers" do
-      keys = lesson.task_keys
-      place(tab: "text", answers: keys.first(3).index_with(true))
-      place(tab: "exercises", answers: keys.drop(3).index_with(false))
+    it "completes the lesson once the exercises are answered, counts what was answered and forgets the answers" do
+      place(tab: "text", answers: {lesson.checks.first.key => true})
+      place(tab: "exercises", answers: lesson.counted_keys.drop(1).index_with(false))
+      expect(row.completed_at).to(be_nil)
 
-      expect(response.parsed_body).to(eq("score" => 3, "total" => 6, "completed" => true))
-      expect(row).to(have_attributes(score: 3, total: 6, answers: {}))
+      place(tab: "exercises", answers: {lesson.counted_keys.first => true})
+
+      expect(response.parsed_body).to(eq("score" => 2, "total" => 4, "completed" => true))
+      expect(row).to(have_attributes(score: 2, total: 4, answers: {}))
       expect(row.completed_at).to(be_present)
+
+      get("/course")
+      expect(page.text).to(include("✓ 2/4"))
+      get("/course/progress")
+      expect(page.text).to(include("2/4 · 50%"))
+    end
+
+    it "does not hold the lesson open for the grammar or complete it by the grammar" do
+      place(tab: "grammar", answers: (lesson.task_keys - lesson.counted_keys).index_with(true))
+      expect(response.parsed_body).to(eq("score" => 3, "total" => 6, "completed" => false))
+
+      place(tab: "exercises", answers: lesson.counted_keys.index_with(true))
+      expect(response.parsed_body).to(eq("score" => 6, "total" => 6, "completed" => true))
+    end
+
+    it "completes an old started row with every exercise answered on the next visit, whatever tab it names" do
+      CourseCompletion.create!(
+        user: current_user,
+        slug: "hello",
+        total: 6,
+        tab: "characters",
+        answers: lesson.counted_keys.index_with(true)
+      )
+      get("/course/hello")
+      expect(tab_names).not_to(include(root["data-lesson-tab"]))
+
+      place(tab: "text", answers: {})
+      expect(response.parsed_body).to(eq("score" => 3, "total" => 3, "completed" => true))
     end
 
     it "changes nothing on a completed lesson" do
@@ -212,7 +273,8 @@ RSpec.describe "The tabbed course lesson" do
     it "has no save button, only a line saying the lesson counts by itself" do
       get("/course/hello")
 
-      expect(page.css("#lesson-exercises form, #lesson-exercises input[type='submit']")).to(be_empty)
+      saving = page.css("#lesson-exercises form, #lesson-exercises input[type='submit']")
+      expect(saving.reject { |node| node.ancestors("turbo-frame#course-feedback").any? }).to(be_empty)
       expect(page.at_css("#lesson-exercises").text).to(include(I18n.t("course.lesson_save_hint")))
     end
   end
@@ -223,15 +285,24 @@ RSpec.describe "The tabbed course lesson" do
     expect(response.headers["Cache-Control"]).to(include("public"))
     expect(root["data-course-lesson-place-url-value"]).to(be_nil)
     expect(root["data-lesson-answers"]).to(be_nil)
+    expect(root["data-lesson-store"]).to(eq("course-lesson:hello"))
+    expect(page.css("[data-task-id]").map { |task| task["data-task-id"] }).to(eq(lesson.task_keys))
     expect(page.at_css("[data-course-lesson-target='done']")).to(be_present)
   end
 
   describe "the ends of the lesson" do
-    it "offers the next lesson as a card with its situation and no previous line on the first lesson" do
+    it "offers the next lesson as one button with its title and minutes, its situation, and no previous line" do
+      lessons = CourseTasksFixture::DATA["lessons"].map do |row|
+        row["slug"] == "where-from" ? row.merge("checks" => CourseTasksFixture::CHECKS) : row
+      end
+
+      use_course_fixture(CourseTasksFixture::DATA.merge("lessons" => lessons))
+
       get("/course/hello")
 
       card = page.at_css("#lesson-exercises .bg-brand-soft")
-      expect(card.text).to(include(I18n.t("course.next_lesson"), "2 · Where from", "A neighbour asks."))
+      expect(card.at_css("a").text.squish).to(eq("Next: 2 · Where from · 5 min"))
+      expect(card.text).to(include("A neighbour asks."))
       expect(card.css("a").map { |link| link["href"] }).to(
         all(end_with("/course/where-from")).and(have_attributes(size: 1))
       )

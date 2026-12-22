@@ -70,7 +70,7 @@ de:
         Ein Teil des Fotos ist unscharf, deshalb können einige Zeichen fehlen oder falsch sein. Vergleiche mit dem Foto
         oder mach ein schärferes.
       unreadable: Das Foto ist zu unscharf oder zu dunkel. Versuch es bei besserem Licht noch einmal und halte das Handy ruhig.
-      no_text: Auf diesem Bild wurde kein chinesischer Text gefunden.
+      no_text: Auf diesem Bild wurden keine Schriftzeichen gefunden.
       gaps: >-
         Mit □ markierte Stellen ließen sich nicht lesen, und ein □ kann für mehrere Zeichen stehen. Ergänze sie anhand
         des Fotos, bevor du weitermachst.
@@ -177,8 +177,8 @@ de:
           rejected: Von Anthropic abgelehnt
         rejected_since: "Abgelehnt seit %{at}. Lernende sehen, dass Scannen nicht verfügbar ist, und nichts wird gezählt."
         unreadable: >-
-          Der gespeicherte Schlüssel lässt sich mit den Verschlüsselungsschlüsseln dieses Servers nicht entschlüsseln.
-          Speichern Sie ihn erneut oder entfernen Sie ihn.
+          Der gespeicherte Schlüssel lässt sich mit den Verschlüsselungsschlüsseln dieses Servers nicht
+          entschlüsseln. Speichere ihn erneut oder entferne ihn.
         hint: Schlüssel
         source: Quelle
         sources:
@@ -208,17 +208,17 @@ de:
           Ein gespeicherter Schlüssel ersetzt die Umgebungsvariable, und Anthropic prüft ihn, bevor er gespeichert wird.
           „Jetzt wieder öffnen“ beendet jede Pause außer der Tagesobergrenze.
         no_encryption: >-
-          Dieser Server hat keine Active-Record-Verschlüsselungsschlüssel, daher kann hier kein API-Schlüssel gespeichert
-          werden. Setzen Sie die drei Variablen ACTIVE_RECORD_ENCRYPTION oder nutzen Sie ANTHROPIC_API_KEY.
-        too_fast: Zu viele Änderungen in kurzer Zeit. Warten Sie ein paar Minuten und versuchen Sie es erneut.
+          Dieser Server hat keine Active-Record-Verschlüsselungsschlüssel, daher kann hier kein API-Schlüssel
+          gespeichert werden. Setz die drei Variablen ACTIVE_RECORD_ENCRYPTION oder nutze ANTHROPIC_API_KEY.
+        too_fast: Zu viele Änderungen in kurzer Zeit. Warte ein paar Minuten und versuch es noch einmal.
         reopened: "Beendete Pausen: %{count}. Eine erreichte Tagesobergrenze gilt weiter."
         saved:
           ok: "Anthropic hat den Schlüssel …%{hint} angenommen. Er ist gespeichert, Scannen ist offen."
           rejected: Anthropic hat diesen Schlüssel abgelehnt. Nichts wurde gespeichert.
           no_model: Der Schlüssel funktioniert, hat aber keinen Zugriff auf das Scan-Modell. Nichts wurde gespeichert.
           unreachable: >-
-            Anthropic war für die Prüfung nicht erreichbar. Nichts wurde gespeichert. Versuchen Sie es in einer Minute
-            erneut.
+            Anthropic war für die Prüfung nicht erreichbar. Nichts wurde gespeichert. Versuch es in einer Minute noch
+            einmal.
           malformed: Das sieht nicht nach einem API-Schlüssel von Anthropic aus. Nichts wurde gespeichert.
           no_encryption: Dieser Server hat keine Verschlüsselungsschlüssel. Nichts wurde gespeichert.
         checked:
@@ -241,7 +241,7 @@ de:
         marker: Braucht Aufmerksamkeit
         missing: "Scannen ist aus: Es gibt keinen API-Schlüssel."
         rejected: "Scannen ist aus: Anthropic hat den API-Schlüssel abgelehnt."
-        expiring: Der API-Schlüssel für Scans läuft bald ab. Speichern Sie einen neuen.
+        expiring: Der API-Schlüssel für Scans läuft bald ab. Speichere einen neuen.
         credit: "Scannen ist pausiert: Das Guthaben bei Anthropic ist aufgebraucht."
       model_choice:
         label: Modell für Scans
@@ -252,7 +252,7 @@ de:
           rejected: Anthropic hat den Schlüssel abgelehnt. Das Modell wurde nicht geändert.
           no_model: "Dieser Schlüssel hat keinen Zugriff auf %{model}. Das Modell wurde nicht geändert."
           unreachable: >-
-            Anthropic war nicht erreichbar. Das Modell wurde nicht geändert. Versuchen Sie es in einer Minute erneut.
+            Anthropic war nicht erreichbar. Das Modell wurde nicht geändert. Versuch es in einer Minute noch einmal.
           missing: Es gibt keinen API-Schlüssel, um das Modell zu prüfen. Das Modell wurde nicht geändert.
           unknown: Dieses Modell steht nicht in der Preisliste. Das Modell wurde nicht geändert.
     alerts:
@@ -268,7 +268,7 @@ de:
           Die Scan-Seite sagt, dass Scannen gerade nicht verfügbar ist, und schlägt vor, den Text einzufügen. Uploads
           werden abgelehnt und zählen bei niemandem zum Tageslimit.
         action: >-
-          Erstellen Sie in der Anthropic Console einen neuen Schlüssel und speichern Sie ihn auf der Scan-Seite. Er wird
+          Erstelle in der Anthropic Console einen neuen Schlüssel und speichere ihn auf der Scan-Seite. Er wird
           zuerst geprüft, und Scannen öffnet wieder, sobald Anthropic ihn annimmt.
       credit:
         subject: "Scannen ist pausiert: Das Guthaben bei Anthropic ist aufgebraucht"
@@ -279,8 +279,8 @@ de:
           Scannen ruht sechs Stunden. Lernende sehen, dass es bald zurück ist, und die fehlgeschlagenen Scans werden
           nicht gezählt.
         action: >-
-          Laden Sie Guthaben auf oder erhöhen Sie das Ausgabenlimit in der Anthropic Console und drücken Sie dann auf der
-          Scan-Seite „Jetzt wieder öffnen“.
+          Lade Guthaben auf oder erhöhe das Ausgabenlimit in der Anthropic Console und drück dann auf der Scan-Seite
+          „Jetzt wieder öffnen“.
       ceiling:
         subject: Scannen ist für heute pausiert
         happened: >-
@@ -288,18 +288,18 @@ de:
           taiwanischer Zeit pausiert.
         learners: Lernende sehen, dass Scannen ruht und wiederkommt. Heute wird nichts mehr gezählt.
         action: >-
-          Es ist nichts zu tun. Wenn der Bedarf echt ist, erhöhen Sie SCAN_GLOBAL_DAILY. Die Obergrenze gilt ab Mitternacht
-          neu.
+          Es ist nichts zu tun. Wenn der Bedarf echt ist, erhöhe SCAN_GLOBAL_DAILY. Die Obergrenze gilt ab
+          Mitternacht neu.
       expiring:
         subject: Der API-Schlüssel für Scans läuft morgen ab
         happened: >-
-          Stand %{at} ist der gespeicherte API-Schlüssel höchstens einen Tag von dem Ablaufdatum entfernt, das Sie
-          eingetragen haben.
+          Stand %{at} ist der gespeicherte API-Schlüssel höchstens einen Tag von dem Ablaufdatum entfernt, das du
+          eingetragen hast.
         learners: >-
           Für Lernende ändert sich noch nichts. Wenn der Schlüssel abläuft, hält Scannen an und sie sehen, dass es nicht
           verfügbar ist.
         action: >-
-          Erstellen Sie in der Anthropic Console einen neuen Schlüssel und speichern Sie ihn auf der Scan-Seite, bevor der
+          Erstelle in der Anthropic Console einen neuen Schlüssel und speichere ihn auf der Scan-Seite, bevor der
           alte abläuft.
   admin:
     mail:

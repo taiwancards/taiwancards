@@ -60,7 +60,7 @@
             - elsif facet == "writing"
               = render("study_sessions/meaning", lexeme:)
               - if readings_label.present?
-                .text-xl.text-muted-foreground = readings_label
+                .text-xl.text-muted-foreground = reading_text(readings_label)
             - else
               = render("study_sessions/meaning", lexeme:)
               - if facet == "production" && example
@@ -71,16 +71,16 @@
               - if listening
                 .text-5xl.font-semibold lang="zh-TW" = lexeme.text
                 - if readings_label.present?
-                  .text-xl.font-medium lang="zh-TW" = readings_label
+                  .text-xl.font-medium lang="zh-TW" = reading_text(readings_label)
                 = render("study_sessions/meaning", lexeme:, lead: StudyHelper::ANSWER_MEANING, rest: StudyHelper::ANSWER_SENSES)
               - elsif front_hanzi
                 - if readings_label.present?
-                  .text-2xl.font-medium = readings_label
+                  .text-2xl.font-medium = reading_text(readings_label)
                 = render("study_sessions/meaning", lexeme:, lead: StudyHelper::ANSWER_MEANING, rest: StudyHelper::ANSWER_SENSES)
               - else
                 .text-5xl.font-semibold lang="zh-TW" = lexeme.text
                 - if readings_label.present?
-                  .text-xl.font-medium = readings_label
+                  .text-xl.font-medium = reading_text(readings_label)
               = render("shared/page_use", lexeme:, css: "justify-center")
               - if lexeme.word? && Locales.kanji_bridge?
                 = render("kanji/word_badge", text: lexeme.text, note: true, css: "justify-center")

@@ -14,8 +14,8 @@
   - if pinyin.present?
     .py-line lang="zh-Latn"
       - if speaker_pinyin.present?
-        span.mr-2.text-xs.font-medium.text-muted-foreground = speaker_pinyin
-      = pinyin
+        span.mr-2.text-xs.font-medium.text-muted-foreground = reading_text(speaker_pinyin)
+      = reading_text(pinyin)
   - if translation.present?
     p.layer-translation.text-sm.leading-relaxed.text-muted-foreground lang=I18n.locale = translation
   - if grammar.present?

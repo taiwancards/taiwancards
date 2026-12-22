@@ -29,8 +29,12 @@ module CourseHelper
     t("course.lesson_number", number: lesson.number)
   end
 
-  def course_tab_titles(lesson, characters:)
-    lesson.tabs(characters:).map { |tab| [tab, course_tab_title(lesson, tab)] }
+  def course_tab_titles(lesson)
+    lesson.tabs(culture: course_culture?(lesson)).map { |tab| [tab, course_tab_title(lesson, tab)] }
+  end
+
+  def course_culture?(lesson)
+    lesson.usage.any? || lesson.culture_note&.present_in?(I18n.locale) || course_links(lesson).any?
   end
 
   def course_tab_title(lesson, tab)
@@ -119,7 +123,7 @@ module CourseHelper
 
     reading = Huayu::CoursePersona.fallback_reading(slot)
     return fallback if reading.nil?
-    return reading[layer.to_s].to_s if layer
+    return reading_text(reading[layer.to_s].to_s) if layer
 
     ruby ? zhuyin_ruby(fallback, reading["zhuyin"], context: :text) : fallback
   end
@@ -139,15 +143,15 @@ module CourseHelper
       return persona_slot(learner_slot, Huayu::CoursePersona::MANDARIN, interactive: false, layer: "pinyin")
     end
 
-    Huayu::CourseCast.find(who)&.pinyin
+    reading_text(Huayu::CourseCast.find(who)&.said&.last)
   end
 
   def course_cast_label(zh, token = nil)
-    member = Huayu::CourseCast.find(zh)
-    label = member&.zhuyin ? zhuyin_ruby(zh, member.zhuyin, context: :text) : tag.span(zh, lang: "zh-TW")
+    zhuyin, pinyin = Huayu::CourseCast.find(zh)&.said
+    label = zhuyin ? zhuyin_ruby(zh, zhuyin, context: :text) : tag.span(zh, lang: "zh-TW")
     return label if token&.lexeme.nil?
 
-    payload = analyze_token_payload(token).merge({zhuyin: member&.zhuyin, pinyin: member&.pinyin}.compact)
+    payload = analyze_token_payload(token).merge({zhuyin:, pinyin:}.compact)
     tag.span(
       label,
       class: "cursor-pointer rounded transition-colors hover:bg-primary/10",
@@ -278,12 +282,12 @@ module CourseHelper
 
   def persona_reading(text, layer)
     pieces = course_pieces(text)
-    return sentence_readings([text])[text]&.public_send(layer) if pieces == [text]
+    return reading_text(sentence_readings([text])[text]&.public_send(layer)) if pieces == [text]
 
     parts = pieces.map do |piece|
       case piece
       when String
-        sentence_readings([piece])[piece]&.public_send(layer)
+        reading_text(sentence_readings([piece])[piece]&.public_send(layer))
       when Huayu::CourseCast::Name
         piece.reading(layer)
       else
@@ -301,7 +305,7 @@ module CourseHelper
   end
 
   def course_name(name)
-    tag.span(zhuyin_ruby(name.text, name.zhuyin, context: :text), class: "mx-0.5", data: {cast: name.who})
+    tag.span(zhuyin_ruby(name.text, name.said.first, context: :text), class: "mx-0.5", data: {cast: name.who})
   end
 
   def persona_reading_lines(text)

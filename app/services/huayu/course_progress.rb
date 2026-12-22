@@ -128,7 +128,7 @@ module Huayu
           lesson:,
           current: true,
           tab: row.tab.presence_in(CourseLessons::TABS),
-          left: lesson.task_count - row.lesson_answers(lesson).size
+          left: lesson.counted_keys.size - lesson.counted_answers(row.lesson_answers(lesson))
         )
       end
 
@@ -137,7 +137,7 @@ module Huayu
 
     def first_open
       lesson = CourseLessons.lessons.find { |entry| !completions.key?(entry.slug) }
-      lesson && Resume.new(lesson:, current: false, tab: nil, left: lesson.task_count)
+      lesson && Resume.new(lesson:, current: false, tab: nil, left: lesson.counted_keys.size)
     end
 
     def slice(stage)

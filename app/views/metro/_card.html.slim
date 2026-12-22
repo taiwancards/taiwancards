@@ -1,0 +1,25 @@
+.sticky.top-14.z-20.rounded-2xl.border.border-border.bg-card.p-4.shadow-sm class="md:top-[6.5rem]" aria-live="polite"
+  .hidden.space-y-2 data-metro-map-target="card"
+    .flex.flex-wrap.items-baseline.gap-x-3
+      span.text-2xl.font-bold lang="zh-TW" data-metro-map-target="text"
+      span.zhuyin.text-lg.text-brand lang="zh-TW" data-metro-map-target="zhuyin"
+      span.pinyin.text-sm.text-muted-foreground data-metro-map-target="pinyin"
+    p.text-sm data-metro-map-target="meaning"
+    p.text-sm
+      span.text-muted-foreground = t("metro.official_name")
+      =<> ""
+      span lang=(I18n.locale == :ja ? "ja" : "en") data-metro-map-target="official"
+    p.text-xs.text-muted-foreground lang="zh-TW" data-metro-map-target="lines"
+    .hidden.inline-flex.flex-wrap.items-baseline.gap-x-2.rounded-lg.border.px-2.py-1.text-xs[
+      data-metro-map-target="abbr" class="border-brand/40 bg-brand/5" ]
+      span.text-muted-foreground = t("everyday.abbr_label")
+      span.text-sm.font-semibold.text-brand lang="zh-TW" data-metro-map-target="abbrText"
+      span.zhuyin.text-muted-foreground lang="zh-TW" data-metro-map-target="abbrReading"
+    .flex.flex-wrap.gap-2.pt-1
+      a.inline-flex.min-h-11.items-center.rounded-lg.bg-primary.px-3.text-xs.font-semibold.text-primary-foreground[
+        class="md:min-h-8" data-metro-map-target="link" href="#" ]
+        = t("metro.open_entry")
+      button.min-h-11.rounded-lg.border.border-border.px-3.text-xs.font-medium[
+        type="button" data-action="metro-map#close" class="hover:bg-muted md:min-h-8" ]
+        = t("metro.close")
+  p.text-sm.text-muted-foreground data-metro-map-target="empty" = t("metro.hint")

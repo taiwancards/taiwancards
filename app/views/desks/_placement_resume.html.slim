@@ -1,0 +1,9 @@
+- test = local_assigns.fetch(:test)
+
+= link_to placement_path, id: "placement-resume", class: "flex min-h-11 flex-wrap items-center justify-between gap-x-4 gap-y-1 rounded-2xl border border-border bg-card px-4 py-3 hover:bg-muted sm:px-5" do
+  span.text-sm.font-semibold = t("desk.placement_resume")
+  span.flex.items-center.gap-2.text-sm.text-muted-foreground
+    - if test.asking?
+      - position, total = test.progress
+      span.tabular-nums = t("placement.progress", n: position, total:)
+    span.text-primary aria-hidden="true" = "→"

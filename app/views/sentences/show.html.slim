@@ -39,7 +39,7 @@
               span.text-lg lang="zh-TW" = word.text
               = render("shared/speak", lexeme: word.lexeme, size: :sm)
             - if word.lexeme.reading("zhuyin").present?
-              .zhuyin.text-xs.text-muted-foreground lang="zh-TW" = word.lexeme.reading("zhuyin")
+              .zhuyin.text-xs.text-muted-foreground lang="zh-TW" = reading_text(word.lexeme.reading("zhuyin"))
             - gloss = word.lexeme.meaning(I18n.locale).presence || word.senses.filter_map { |sense| sense.meaning(I18n.locale) }.first
             - if gloss.present?
               .mt-1.max-w-56.text-xs.text-muted-foreground = gloss

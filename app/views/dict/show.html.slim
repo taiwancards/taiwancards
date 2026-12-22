@@ -69,7 +69,7 @@
         = render("shared/audio_speed")
       - reading = zhuyin.present? ? @profile.pinyin_label : @profile.reading_label
       - if reading.present?
-        .text-base.font-medium.text-muted-foreground class=(zhuyin.present? ? "pinyin" : nil) = reading
+        .text-base.font-medium.text-muted-foreground class=(zhuyin.present? ? "pinyin" : nil) = reading_text(reading)
       - taigi_reading = lexeme.data.dig("hokkien", "say") if lexeme.data.dig("hokkien", "reading") == "native"
       - if taigi_reading.present?
         .flex.flex-wrap.items-baseline.gap-x-2.rounded-lg.border.px-2.py-1 class="border-brand/40 bg-brand/5"
@@ -84,7 +84,7 @@
         = render("kanji/word_badge", text: lexeme.text, note: true)
       - if @variants.present?
         = render("shared/variant_forms", variants: @variants, current: @spelling)
-      = render("shared/erhua_note", text: lexeme.text)
+      = render("shared/pointer_forms", text: lexeme.text)
       = render("shared/course_taught", lesson: @taught_in)
 
   - hokkien = lexeme.data["hokkien"]
@@ -102,9 +102,8 @@
       - when "phonetic"
         p.leading-relaxed.text-muted-foreground = t("words.taigi_phonetic")
 
-  - everyday_note = lexeme.note.presence
-  - if everyday_note
-    p.rounded-xl.border.border-border.p-3.text-sm.leading-relaxed = everyday_note
+  - [lexeme.note.presence, Huayu::UsageNotes.for(lexeme.text)].compact.each do |word_note|
+    p.rounded-xl.border.border-border.p-3.text-sm.leading-relaxed = mark_script(word_note)
 
   - everyday_examples = Array(lexeme.data["examples"]).select { |row| row.is_a?(Hash) && row["zh"].present? }
   - if everyday_examples.any?
@@ -152,7 +151,7 @@
           .rounded-xl.border.border-border.p-3.space-y-1
             p.text-sm lang="zh-TW" = sense.gloss
             - if sense.pos.present? || sense.reading.present?
-              p.text-xs.text-muted-foreground lang="zh-TW" = [sense.pos, sense.reading].compact_blank.join(" · ")
+              p.text-xs.text-muted-foreground lang="zh-TW" = safe_join([sense.pos, (Huayu::ReadingForms.bopomofo?(sense.reading) ? said_text(lexeme.text, zhuyin: sense.reading) : said_text(lexeme.text, pinyin: sense.reading))].compact_blank, " · ")
       p.text-xs.text-muted-foreground = t("dict.revised.note", source: Huayu::MoeRevised::ATTRIBUTION)
 
   - if @profile.collocations.any?
@@ -230,7 +229,7 @@
             .flex.items-baseline.gap-2
               span.text-lg lang="zh-TW" = word.text
             - if word.reading("zhuyin").present?
-              .text-xs.text-muted-foreground = word.reading("zhuyin")
+              .text-xs.text-muted-foreground = reading_text(word.reading("zhuyin"))
             - if word.meaning(I18n.locale).present?
               .mt-1.max-w-56.text-xs.text-muted-foreground = word.meaning(I18n.locale)
 

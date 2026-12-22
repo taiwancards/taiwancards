@@ -234,8 +234,23 @@ RSpec.describe "Placement test" do
       expect(current_test.reload).to(be_status_in_progress)
     end
 
-    it "sends a learner at chance on the easiest questions straight to a complete-beginner result" do
+    it "answers a newcomer with no experience and no characters at once, offering the test anyway" do
       start(NEWCOMER)
+
+      expect(current_test).to(be_status_finished)
+      expect(current_test.result_grade).to(eq(0))
+      expect(current_test.asked).to(be_blank)
+      get("/placement")
+      expect(Nokogiri::HTML(response.body).text).to(
+        include(I18n.t("placement.result_zero"), I18n.t("placement.from_zero"), I18n.t("placement.take_anyway"))
+      )
+
+      post("/placement", params: {intake: NEWCOMER, anyway: 1})
+      expect(current_test).to(be_asking)
+    end
+
+    it "sends a learner at chance on the easiest questions straight to a complete-beginner result" do
+      post("/placement", params: {intake: NEWCOMER, anyway: 1})
       Placement::Plan::STAGE_ONE.times { reply(choice: PlacementTest::UNKNOWN) }
 
       expect(current_test.reload).to(be_status_finished)

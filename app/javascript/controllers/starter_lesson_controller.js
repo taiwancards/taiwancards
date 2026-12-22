@@ -6,27 +6,34 @@ const RIGHT = ["border-emerald-500", "bg-emerald-50", "text-emerald-700"];
 const WRONG = ["border-red-500", "text-red-600"];
 
 export default class extends Controller {
-  static targets = ["step", "bar", "symbols", "words"];
+  static targets = ["intro", "step", "bar", "form", "symbols", "words"];
   static values = { right: String, wrong: String };
 
   connect() {
     this.results = { symbols: {}, words: {} };
     this.index = -1;
-    this.next();
   }
 
   disconnect() {
     if (this.timer) clearTimeout(this.timer);
   }
 
+  start() {
+    this.introTarget.hidden = true;
+    this.next();
+  }
+
   next() {
     if (this.timer) clearTimeout(this.timer);
-    this.current?.setAttribute("hidden", "");
-    this.index = Math.min(this.index + 1, this.stepTargets.length - 1);
-    this.current.hidden = false;
+    const reached = this.index + 1;
+    const share = reached / this.stepTargets.length;
+    this.barTarget.style.width = `${Math.round(share * 100)}%`;
+    if (reached >= this.stepTargets.length)
+      return this.formTarget.requestSubmit();
 
-    const last = Math.max(this.stepTargets.length - 1, 1);
-    this.barTarget.style.width = `${Math.round((this.index / last) * 100)}%`;
+    this.current?.setAttribute("hidden", "");
+    this.index = reached;
+    this.current.hidden = false;
     window.scrollTo({ top: 0, behavior: scrollBehavior() });
     this.listen();
   }

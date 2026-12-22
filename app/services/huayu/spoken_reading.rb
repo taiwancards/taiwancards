@@ -2,6 +2,7 @@
 
 module Huayu
   module SpokenReading
+    HAN = /\p{Han}/
     NEUTRAL = "˙"
     WORD_KINDS = %w[word collocation measure_word].freeze
     SPLITS = {"都會" => %w[都 會]}.freeze
@@ -15,103 +16,105 @@ module Huayu
       "處" => {"pinyin" => "chù", "zhuyin" => "ㄔㄨˋ"}.freeze
     }.freeze
 
-    CONTEXTS = {
-      "處" => {
-        usual: {"pinyin" => "chù", "zhuyin" => "ㄔㄨˋ"}.freeze,
-        other: {"pinyin" => "chǔ", "zhuyin" => "ㄔㄨˇ"}.freeze,
-        before: %w[
-          可
-          者
-          應
-          應該
-          須
-          需
-          條
-          規定
-          所
-          得
-          酌
-          論
-          依法
-          罰
-          併
-          並
-          將
-          仍
-          研
-          雖
-          正
-          泰然
-          求
-          核
-          妥
-          還是
-          只能
-          必須
-        ]
-          .to_set,
-        after: %w[
-          新臺幣
-          新台幣
-          臺幣
-          台幣
-          萬
-          元
-          罰
-          罰鍰
-          罰金
-          罰款
-          有期徒刑
-          無期徒刑
-          徒刑
-          拘役
-          拘留
-          死刑
-          最高
-          逆境
-          困境
-          順境
-          亂世
-        ]
-          .to_set
-      }.freeze,
-      "盛裝" => {
-        usual: {"pinyin" => "shèng zhuāng", "zhuyin" => "ㄕㄥˋ ㄓㄨㄤ"}.freeze,
-        other: {"pinyin" => "chéng zhuāng", "zhuyin" => "ㄔㄥˊ ㄓㄨㄤ"}.freeze,
-        before: %w[容器 瓶子 塑膠袋 袋子 杯子 碗 盒子 罐子].to_set,
-        after: %w[
-          飲品
-          飲料
-          飲用水
-          食品
-          食物
-          熱食
-          熱飲
-          冷飲
-          液體
-          高溫
-          熱
-          湯
-          水
-          酒
-          酒精
-          茶
-          油
-        ]
-          .to_set
-      }.freeze
-    }.freeze
+    TABLE = JsonData.new("huayu/spoken_readings.json")
+    SIDES = %w[
+      before
+      after
+      last_before
+      first_after
+      ending
+      starting
+      last_ending
+      first_starting
+      closing
+      closing_ending
+      ahead
+    ]
+      .freeze
+    PAUSE = ""
+    DIGIT = "0"
 
     module_function
 
-    def in_context(tokens, index)
-      choice = CONTEXTS[tokens[index]]
-      return nil if choice.nil? || tokens.one?
+    def in_context(text, units)
+      return [] if units.count { |unit| unit.match?(HAN) } < 2 || units.none? { |unit| contexts.key?(unit) }
 
-      other = (index.positive? && choice[:before].include?(tokens[index - 1])) ||
-        choice[:after].include?(tokens[index + 1])
-      other ? choice[:other] : choice[:usual]
+      starts = positions(text, units)
+      units.each_with_index.map do |unit, index|
+        choice = contexts[unit]
+        chosen(choice, clues(text, units, starts, index)) if choice
+      end
     end
+
+    def unlisted(text) = SegmentationVocabulary.reading(text) || listed_reading(text)
+
+    def reset!
+      TABLE.reset!
+      @contexts = nil
+    end
+
+    def contexts
+      @contexts ||= TABLE.value.fetch("contexts", {}).transform_values do |entry|
+        {usual: written(entry["usual"]), evidence: entry["evidence"].transform_values { |readings| weighed(readings) }}
+      end
+    end
+
+    def weighed(readings)
+      readings.each_with_object({}) do |(pinyin, shares), found|
+        reading = written(pinyin)
+        shares.each { |share, texts| texts.each { |text| found[text] = [share.to_i, reading] } }
+      end
+    end
+
+    def chosen(choice, clues)
+      found = SIDES.each_with_index.flat_map do |side, rank|
+        known = choice[:evidence][side]
+        known ? clues.fetch(side, []).filter_map { |text| known[text]&.then { |share, said| [share, -rank, said] } } : []
+      end
+
+      found.max_by { |share, rank, _| [share, rank] }&.last || choice[:usual]
+    end
+
+    def clues(text, units, starts, index)
+      earlier = clause(text, units, starts, index, -1)
+      later = clause(text, units, starts, index, 1)
+      before = earlier.first || edge(text, starts[index] - 1)
+      after = later.first || edge(text, starts[index] + units[index].length)
+      found = {"before" => [before], "after" => [after], "ending" => [before[-1]], "starting" => [after[0]]}
+      found.update("first_after" => [after], "first_starting" => [after[0]]) if before == PAUSE
+      found.update("last_before" => [before], "last_ending" => [before[-1]]) if after == PAUSE
+      return found if later.size < 2
+
+      found.update("ahead" => later.drop(1), "closing" => [later.last], "closing_ending" => [later.last[-1]])
+    end
+
+    def clause(text, units, starts, index, step)
+      found = []
+      while (following = index + step).between?(0, units.size - 1)
+        left, right = [index, following].minmax
+        break unless starts[left] + units[left].length == starts[right] && units[following].match?(HAN)
+
+        found << units[following]
+        index = following
+      end
+
+      found
+    end
+
+    def edge(text, at) = at >= 0 && text[at]&.match?(/\p{Nd}/) ? DIGIT : PAUSE
+
+    def positions(text, units)
+      from = 0
+      units.map do |unit|
+        start = text.index(unit, from) || from
+        from = start + unit.length
+        start
+      end
+    end
+
+    def listed_reading(text) = TABLE.value.dig("words", text)&.then { |pinyin| written(pinyin) }
+
+    def written(pinyin) = {"pinyin" => pinyin, "zhuyin" => Zhuyin.from_pinyin(pinyin)}.freeze
 
     def lexemes_for(texts)
       Lexeme.where(kind: TextAnalyzer::TOKEN_KINDS, text: texts.uniq).order(:id).group_by(&:text)

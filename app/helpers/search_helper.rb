@@ -7,7 +7,7 @@ module SearchHelper
     case lexeme.kind.to_sym
     when :character
       character_path(lexeme.text)
-    when :word, :collocation
+    when :word, :collocation, :pointer
       dict_entry_path(lexeme.text)
     when :radical
       radical_path(lexeme.text)
@@ -27,9 +27,9 @@ module SearchHelper
   def search_reading(lexeme, query = nil)
     reading = lexeme.spoken_set.first || {}
     pinyin = lexeme.spelled_pinyin(reading)
-    return pinyin.presence || reading["zhuyin"] if search_source(query) == :pinyin
+    return reading_text(pinyin.presence || reading["zhuyin"]) if search_source(query) == :pinyin
 
-    reading["zhuyin"].presence || pinyin
+    reading_text(reading["zhuyin"].presence || pinyin)
   end
 
   def search_taigi_reading(lexeme, query = nil)

@@ -26,8 +26,8 @@
             tr.border-b.border-border class="last:border-b-0"
               td.px-3.py-2.text-lg.font-semibold = lexeme_link(text)
               td.px-3.py-2
-                .text-brand lang="zh-TW" = tw_zhuyin
-                .text-xs.text-muted-foreground = tw_pinyin
+                .text-brand lang="zh-TW" = said_text(text, zhuyin: tw_zhuyin)
+                .text-xs.text-muted-foreground = said_text(text, pinyin: tw_pinyin)
               td.px-3.py-2.text-muted-foreground = cn_pinyin
 
   - elsif @section == "glyph"
@@ -63,7 +63,7 @@
               td.px-3.py-2.text-xs.text-muted-foreground = t("variants.meanings.#{meaning}")
               td.px-3.py-2
                 .font-semibold.text-brand = lexeme_link(tw)
-                .text-xs.text-muted-foreground = pinyin
+                .text-xs.text-muted-foreground = said_text(tw, pinyin:)
               td.px-3.py-2 lang="zh-TW" = cn
               td.px-3.py-2.text-muted-foreground lang="zh-TW" = hk || "—"
               td.px-3.py-2.text-muted-foreground lang="zh-TW" = sg || "—"

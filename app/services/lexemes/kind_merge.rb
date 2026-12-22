@@ -3,6 +3,7 @@
 module Lexemes
   class KindMerge
     KINDS = %i[word collocation].freeze
+    RESPELLED = {"接着" => "接著"}.freeze
     OWNED = {
       "collection_items" => %w[collection_id position],
       "sentence_words" => %w[sentence_id gdex],
@@ -25,12 +26,12 @@ module Lexemes
     end
 
     def call
-      merged = duplicated.sum { |text| merge(text) }
-      @io.puts("lexemes merged across word and collocation: #{merged}")
+      merged = respelled.sum { |loser, keeper| fold(keeper, loser) } + duplicated.sum { |text| merge(text) }
+      @io.puts("lexemes merged across word, collocation and spelling: #{merged}")
       Result.new(merged:)
     end
 
-    def drift? = duplicated.any?
+    def drift? = duplicated.any? || respelled.any?
 
     def absorb(keeper, loser)
       ActiveRecord::Base.transaction do
@@ -45,6 +46,45 @@ module Lexemes
     end
 
     private
+
+    def respelled
+      texts = RESPELLED.to_a.flatten
+      rows = Lexeme.where(kind: KINDS, text: texts).in_order_of(:kind, KINDS).group_by(&:text)
+      RESPELLED.filter_map { |from, to| [rows[from].first, rows[to].first] if rows[from] && rows[to] }
+    end
+
+    def fold(keeper, loser)
+      ActiveRecord::Base.transaction do
+        decks = Lexemes::Removal.decks_holding(raw, [loser.id])
+        join_memories(keeper, loser)
+        OWNED.each { |table, keys| repoint(table, keys, keeper, loser) }
+        %w[lexeme_memories lexeme_reviews pronunciation_attempts pronunciation_recordings].each do |table|
+          move(table, keeper, loser)
+        end
+
+        rename_in_shares(keeper, loser)
+        loser.reload.destroy!
+        Lexemes::Removal.tidy(raw, decks:, entries: [])
+      end
+
+      1
+    end
+
+    def join_memories(keeper, loser)
+      LexemeMemory.where(lexeme: loser).find_each do |memory|
+        kept = LexemeMemory.find_by(lexeme: keeper, user_id: memory.user_id, facet: memory.facet) or next
+        LexemeReview.where(lexeme_memory: memory).update_all(lexeme_memory_id: kept.id, lexeme_id: keeper.id)
+        memory.delete
+      end
+    end
+
+    def rename_in_shares(keeper, loser)
+      from, to = [loser, keeper].map { |lexeme| Lexeme.connection.quote(lexeme.text.to_json) }
+      execute(
+        "UPDATE deck_shares SET payload = replace(payload::text, #{from}, #{to})::jsonb " \
+          "WHERE strpos(payload::text, #{from}) > 0"
+      )
+    end
 
     def raw = ActiveRecord::Base.connection.raw_connection
 

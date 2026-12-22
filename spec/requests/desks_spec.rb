@@ -157,4 +157,52 @@ RSpec.describe "Desks" do
 
     expect(response.body).not_to(include("id=\"setup-offer\""))
   end
+
+  it "counts only a day's share of the placement checks the learner never answered" do
+    user = sign_in(create(:user, prefs: {"goal" => "guided", "start_level" => "experienced", "level" => "3"}))
+    12.times do |index|
+      word = create(:lexeme, kind: :word, text: "查#{index}", data: {"tbcl_grade" => 3})
+      LexemeMemory.create!(
+        user:,
+        lexeme: word,
+        facet: :recognition,
+        state: :review,
+        reps: 1,
+        lapses: 0,
+        difficulty: 5.0,
+        stability: 45,
+        activated_at: 60.days.ago,
+        due_at: 20.days.ago
+      )
+    end
+
+    get("/en/desk")
+
+    expect(tiles).to(include(I18n.t("desk.due") => Placement::Seeder::UPKEEP_PER_DAY.to_s))
+  end
+
+  it "offers to continue a placement test left halfway" do
+    user = sign_in(create(:user, prefs: {"goal" => "guided", "start_level" => "zero", "language_chosen" => true}))
+    PlacementTest.create!(
+      user:,
+      status: :in_progress,
+      intake: {
+        "answers" => {"experience" => "some", "script" => "pinyin", "characters" => "few", "variety" => "taiwan"}
+      },
+      asked: [{"id" => "a", "axis" => "lexis", "grade" => 1, "correct" => true}],
+      pending: {"id" => "b", "axis" => "lexis", "grade" => 1}
+    )
+
+    get("/en/desk")
+
+    row = Nokogiri::HTML(response.body).at_css("#placement-resume")
+    expect(row["href"]).to(eq("/en/placement"))
+    expect(row.text).to(
+      include(I18n.t("desk.placement_resume"), I18n.t("placement.progress", n: 2, total: Placement::Plan::STAGE_ONE))
+    )
+
+    PlacementTest.update_all(status: PlacementTest.statuses[:finished])
+    get("/en/desk")
+    expect(response.body).not_to(include("placement-resume"))
+  end
 end

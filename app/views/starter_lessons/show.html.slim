@@ -1,6 +1,5 @@
 - content_for(:title, t("starter.title", number: @lesson.number, title: @lesson.title_for(I18n.locale)))
 - random = Random.new(@lesson.number)
-- glosses = (@entries.map(&:first) + @pool).to_h { |word| [word.zh, word.gloss(I18n.locale)] }
 - crutch = @lesson.number <= StarterHelper::PINYIN_LESSONS
 - card = "space-y-5 rounded-3xl border border-border bg-card px-5 py-6 text-center shadow-sm sm:px-8 sm:py-8"
 - kicker = "text-xs font-medium uppercase tracking-wide text-brand"
@@ -22,6 +21,25 @@
           span.text-xl aria-hidden="true" = "×"
     .h-1.5.overflow-hidden.rounded-full.bg-muted
       .h-full.rounded-full.bg-primary.transition-all style="width: 0%" data-starter-lesson-target="bar"
+
+  section class="#{card} max-sm:space-y-4" data-starter-lesson-target="intro"
+    p class=kicker = t("starter.intro_meta", number: @lesson.number, total: Huayu::StarterTrack.total, count: @lesson.minutes)
+    - if (promise = @lesson.promise_for(I18n.locale)).present?
+      p.text-left.text-base.leading-relaxed = promise
+    - if (phrase = @lesson.phrase)
+      .space-y-2
+        p.text-sm.text-muted-foreground = t("starter.intro_goal")
+        .font-semibold.leading-relaxed class=starter_text_size(phrase.zh) = starter_phrase(phrase)
+        .flex.items-center.justify-center.gap-3
+          p.text-lg = phrase.translation(I18n.locale)
+          - if (audio = starter_phrase_audio(phrase))
+            .shrink-0
+              = render "starter_lessons/play", audio:
+    p.text-sm.tabular-nums.text-muted-foreground = starter_size(@lesson)
+    button type="button" class=primary data-action="starter-lesson#start" = t("starter.start")
+    - if @lesson.number == 1
+      = button_to t("starter.intro_skip"), starter_skip_path, params: {to: "course"}, form_class: "contents",
+        class: "mx-auto flex min-h-11 cursor-pointer items-center text-sm text-muted-foreground underline underline-offset-2 hover:text-foreground"
 
   - @lesson.symbols.each do |symbol|
     section class=card data-starter-lesson-target="step" hidden=true
@@ -55,28 +73,28 @@
       p class=kicker = t("starter.new_word")
       .text-6xl.font-semibold = zhuyin_ruby(lexeme.text, lexeme.headline_zhuyin)
       - if crutch && (pinyin = lexeme.spelled_pinyin(lexeme.spoken_set.first))
-        p.text-base.text-muted-foreground lang="zh-Latn" = pinyin
+        p.text-base.text-muted-foreground lang="zh-Latn" = reading_text(pinyin)
       p.text-lg = word.gloss(I18n.locale)
       - if (note = starter_tone_note(lexeme))
         p.mx-auto.max-w-sm.text-sm.leading-relaxed.text-muted-foreground = note
       - if audio
         = render "starter_lessons/play", audio:
+      button type="button" class=primary data-action="starter-lesson#next" = t("starter.next")
       - if audio&.dig(:speakable)
         = render "starter_lessons/speech", lexeme:, crutch:
-      button type="button" class=primary data-action="starter-lesson#next" = t("starter.next")
 
   - @entries.shuffle(random:).each do |word, lexeme|
-    - others = Huayu::StarterTrack.distractors(word.zh, glosses, count: StarterLessonsController::OPTIONS - 1, random:)
+    - choices = Huayu::StarterTrack.choices(@lesson, word, locale: I18n.locale, count: StarterLessonsController::OPTIONS, random:)
     - audio = starter_audio(lexeme)
     section class=card data-starter-lesson-target="step" hidden=true
       p class=kicker = t("starter.which_meaning")
-      .text-5xl.font-semibold = zhuyin_ruby(lexeme.text, lexeme.headline_zhuyin)
+      .font-semibold class=starter_text_size(lexeme.text) = zhuyin_ruby(lexeme.text, lexeme.headline_zhuyin)
       - if audio
         = render "starter_lessons/play", audio:
       .grid.gap-2
-        - ([word.zh] + others).shuffle(random:).each do |key|
+        - choices.each do |key, gloss|
           button.text-base type="button" class=option data-action="starter-lesson#answer" data-group="words" data-subject=lexeme.id data-correct=(key == word.zh).to_s
-            = glosses[key]
+            = gloss
       p.min-h-5.text-sm data-feedback=""
 
   - if (phrase = @lesson.phrase)
@@ -86,11 +104,6 @@
       p.text-base.text-muted-foreground = phrase.translation(I18n.locale)
       button type="button" class=primary data-action="starter-lesson#next" = t("starter.next")
 
-  section class=card data-starter-lesson-target="step" hidden=true
-    p class=kicker = t("starter.finish_kicker")
-    p.text-2xl.font-bold = t("starter.finish_title", count: @entries.size)
-    p.text-sm.text-muted-foreground = t("starter.finish_body")
-    = form_with url: starter_lesson_path(@lesson), method: :post, data: {turbo: false} do |form|
-      = hidden_field_tag :symbols, "{}", data: {starter_lesson_target: "symbols"}
-      = hidden_field_tag :words, "{}", data: {starter_lesson_target: "words"}
-      = form.submit t("starter.finish"), class: "#{primary} cursor-pointer"
+  = form_with url: starter_lesson_path(@lesson), method: :post, class: "hidden", data: {turbo: false, starter_lesson_target: "form"} do
+    = hidden_field_tag :symbols, "{}", data: {starter_lesson_target: "symbols"}
+    = hidden_field_tag :words, "{}", data: {starter_lesson_target: "words"}

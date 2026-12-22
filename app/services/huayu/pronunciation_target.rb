@@ -23,7 +23,7 @@ module Huayu
     def assembled_reading
       return nil unless @lexeme.sentence?
 
-      TextReading.new(lexemes: lexemes_of(segments)).spell(segments)
+      TextReading.new(lexemes: lexemes_of(segments)).spell(segments, text: @lexeme.text)
     end
 
     def segments

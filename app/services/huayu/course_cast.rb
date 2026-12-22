@@ -8,6 +8,8 @@ module Huayu
 
     Member = Data.define(:zh, :zhuyin, :pinyin, :intros) do
       def intro(locale) = Locales.pick(intros, locale)
+
+      def said = SpokenTones.pair(zh, zhuyin, pinyin)
     end
 
     Name = Data.define(:text, :who, :zhuyin, :pinyin) do
@@ -17,8 +19,10 @@ module Huayu
 
       def chars = []
 
+      def said = SpokenTones.pair(text, zhuyin, pinyin)
+
       def reading(layer)
-        syllables = public_send(layer).to_s.split
+        syllables = said[%w[zhuyin pinyin].index(layer.to_s)].to_s.split
         text
           .scan(/\p{Han}|\P{Han}+/)
           .map { |part| part.match?(HAN) ? syllables.shift : part.strip }

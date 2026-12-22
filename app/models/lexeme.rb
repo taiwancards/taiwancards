@@ -38,7 +38,8 @@ class Lexeme < ApplicationRecord
       collocation: 5,
       measure_word: 6,
       grammar: 7,
-      particle: 8
+      particle: 8,
+      pointer: 9
     }
   )
 
@@ -258,11 +259,14 @@ class Lexeme < ApplicationRecord
 
   def spoken(reading = readings) = Huayu::SpokenTones.call(text, reading)
 
-  def heard_readings = (reading_set + spoken_set).uniq
+  def heard_readings = (reading_set + reading_set.map { |reading| Huayu::SpokenTones.yi_bu(text, reading) }).uniq
 
   def spoken_set = reading_set.map { |reading| spoken(reading) }
 
-  def page_readings = spoken(page_side? ? data[PAGE_KEY].fetch("readings", {}) : readings)
+  def page_readings(rule: :surface)
+    reading = page_side? ? data[PAGE_KEY].fetch("readings", {}) : readings
+    (rule == :yi_bu) ? Huayu::SpokenTones.yi_bu(text, reading) : spoken(reading)
+  end
 
   def page_value(key) = page_side? ? data[PAGE_KEY][key.to_s] : data[key.to_s]
 
@@ -281,6 +285,16 @@ class Lexeme < ApplicationRecord
   end
 
   def note(locale = I18n.locale) = Locales.pick(data["note"], locale)
+
+  POINTER_RARE_SHARE = 5.0
+
+  def pointer_equivalents = Array(data["equivalents"])
+
+  def pointer_mark
+    return "china" if data["china"]
+
+    data["share"].to_f < POINTER_RARE_SHARE ? "almost_unused" : "rare"
+  end
 
   def meaning(locale = I18n.locale)
     return Locales.sentence(meanings, locale) if sentence?

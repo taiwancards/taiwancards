@@ -12,7 +12,7 @@ ul.grid.overflow-hidden.rounded-xl.border.border-border.bg-card class="sm:grid-c
         - else
           span.text-lg.font-semibold = zhuyin_ruby(word.zh, word.zhuyin, context: :entry)
         - if word.pinyin.present?
-          .py-line.text-xs.text-muted-foreground lang="zh-Latn" = word.pinyin
+          .py-line.text-xs.text-muted-foreground lang="zh-Latn" = reading_text(word.pinyin)
       .min-w-0.flex-1.text-sm.leading-snug
         .flex.flex-wrap.items-baseline.gap-x-2.gap-y-1
           - if word.form_of

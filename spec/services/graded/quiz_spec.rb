@@ -38,6 +38,17 @@ RSpec.describe Graded::Quiz do
     end
   end
 
+  it "never asks about or offers a note kept out of quizzes" do
+    texts = Graded::Library.all
+    kept_out = texts.flat_map(&:notes).reject(&:quiz)
+    expect(kept_out.map(&:zh)).to(include("三小"))
+
+    shown = texts.flat_map { |text| quiz_for(text).exercises }.flat_map { |task|
+      [task.kind == "meaning" ? task.zh : nil, *task.options]
+    }
+    expect(shown & [*kept_out.map(&:zh), *kept_out.map(&:names)]).to(be_empty)
+  end
+
   it "gives every text at least three tasks" do
     expect(Graded::Library.all.map { |text| quiz_for(text).size }.min).to(be >= 3)
   end

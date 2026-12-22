@@ -37,7 +37,7 @@
       hint: t("desk.start_hint"),
       stats: [[today[:due], t("desk.due"), "text-amber-500"], [today[:new], t("desk.unseen"), "text-emerald-500"], [home.on_desk, t("desk.on_desk"), nil]])
 
-    - if home.starter.underway?
+    - if home.starter_first?
       = render("starter_lessons/precourse", starter: home.starter)
     - else
       = render("desks/course_card", home:)

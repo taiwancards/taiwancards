@@ -73,6 +73,12 @@ RSpec.describe "Progress export and restore", :aggregate_failures do
 
     ReadingText.create!(user:, title: "Заметка", body: "我今天去學校。", kind: :article)
     StudyPlan.create!(user:, target_level: "B1", target_date: Date.current + 90)
+    CourseFeedback.keep(
+      user:,
+      slug: "hello",
+      rating: "partly",
+      report: "Опечатка во второй строке."
+    )
     PlacementTest.create!(
       user:,
       status: "finished",
@@ -105,6 +111,9 @@ RSpec.describe "Progress export and restore", :aggregate_failures do
     expect(Collection.where(user: fresh).first.collection_items.count).to(eq(2))
     expect(ReadingText.where(user: fresh).first.body).to(eq("我今天去學校。"))
     expect(StudyPlan.where(user: fresh).first.target_level).to(eq("B1"))
+    expect(CourseFeedback.where(user: fresh).pluck(:slug, :rating, :report)).to(
+      eq([["hello", "partly", "Опечатка во второй строке."]])
+    )
     expect(PlacementTest.where(user: fresh).first).to(
       have_attributes(
         result_grade: 4,

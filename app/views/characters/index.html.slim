@@ -50,7 +50,7 @@
           span.text-2xl.leading-none lang="zh-TW" = character.text
           - reading = character.spoken_set.first
           - if reading
-            span.text-muted-foreground class="text-xs leading-none mt-0.5" = reading["zhuyin"].presence || reading["pinyin"]
+            span.text-muted-foreground class="text-xs leading-none mt-0.5" = reading_text(reading["zhuyin"].presence || reading["pinyin"])
 
   - if @pages > 1
     nav.flex.items-center.justify-center.gap-2.pt-2 aria-label=t("nav.pages")

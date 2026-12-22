@@ -44,5 +44,5 @@
               - example = row["example"]
               - if example.present?
                 span.text-lg lang="zh-TW" = example["hanzi"]
-                span.ml-1.text-muted-foreground class="text-xs" = example["pinyin"]
+                span.ml-1.text-muted-foreground class="text-xs" = said_text(example["hanzi"], pinyin: example["pinyin"])
                 .text-xs.text-muted-foreground = phon_example_gloss(example)

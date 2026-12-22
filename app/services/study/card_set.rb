@@ -19,6 +19,7 @@ module Study
     RECOMMENDED_MODES = %w[daily today].freeze
     DECK_MODES = %w[desk collection redo cram].freeze
     LEAST_OVERDUE_FIRST = <<~SQL
+      CASE WHEN #{Placement::Seeder::UNTOUCHED_SQL} THEN 1 ELSE 0 END,
       CASE WHEN lexeme_memories.stability > 0 AND lexeme_memories.last_reviewed_at IS NOT NULL
       THEN EXTRACT(EPOCH FROM (CAST(:now AS timestamp) - lexeme_memories.last_reviewed_at)) / lexeme_memories.stability
       END ASC NULLS LAST, lexeme_memories.due_at, lexeme_memories.lexeme_id, lexeme_memories.facet

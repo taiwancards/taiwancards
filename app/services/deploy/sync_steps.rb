@@ -44,6 +44,15 @@ module Deploy
 
     GLOSS_LOCALES = %w[vi de id ja].freeze
 
+    TWFILTER_OVERLAY = %w[
+      huayu/twfilter/erhua.add.txt
+      huayu/twfilter/mainland_exceptions.remove.tsv
+      huayu/twfilter/mainland_hard.add.tsv
+      huayu/twfilter/mainland_soft.remove.tsv
+      huayu/twfilter/moe_rare.add.txt
+    ]
+      .freeze
+
     STEPS = [
       Step.new(
         name: "textbook",
@@ -172,14 +181,24 @@ module Deploy
       Step.new(
         name: "school_levels",
         task: "huayu:import_tbcl",
-        paths: %w[huayu/school_levels.json],
+        paths: %w[huayu/school_levels.json] + TWFILTER_OVERLAY,
         code: %w[app/services/huayu/school_level_importer.rb]
       ),
       Step.new(
         name: "tocfl",
         task: "huayu:import_tocfl",
-        paths: %w[huayu/tocfl.csv],
+        paths: %w[huayu/tocfl.csv] + TWFILTER_OVERLAY,
         code: %w[app/services/huayu/tocfl_importer.rb]
+      ),
+      Step.new(
+        name: "frequency",
+        task: "huayu:import_frequency",
+        paths: %w[
+          dictionaries/sources/moe/frequency_table_1141208.xlsx
+          dictionaries/sources/moe/hanzi_table_202209.xlsx
+          huayu/school_levels.json
+        ],
+        code: %w[app/services/huayu/frequency_importer.rb]
       ),
       Step.new(
         name: "difficulty",
@@ -190,7 +209,7 @@ module Deploy
       Step.new(
         name: "radicals",
         task: "huayu:import_radicals",
-        paths: %w[huayu/kangxi_radicals.json],
+        paths: %w[huayu/kangxi_radicals.json huayu/moe_radicals.json],
         code: %w[app/services/huayu/radical_importer.rb]
       ),
       Step.new(
@@ -312,13 +331,13 @@ module Deploy
       Step.new(
         name: "parts_of_speech",
         task: "huayu:import_pos",
-        paths: %w[huayu/parts_of_speech.json],
+        paths: %w[huayu/parts_of_speech.json] + DICTIONARY_SOURCES,
         code: %w[app/services/huayu/pos_importer.rb]
       ),
       Step.new(
         name: "thesaurus",
         task: "huayu:import_thesaurus",
-        paths: %w[huayu/thesaurus.json],
+        paths: %w[huayu/thesaurus.json] + DICTIONARY_SOURCES,
         code: %w[app/services/huayu/thesaurus_importer.rb]
       ),
       Step.new(
@@ -336,10 +355,22 @@ module Deploy
       Step.new(
         name: "retired_words",
         task: "huayu:retire_words",
-        paths: %w[huayu/word_rejects.jsonl],
+        paths: %w[huayu/word_rejects.jsonl huayu/school_levels.json huayu/tocfl.csv] +
+          DICTIONARY_SOURCES +
+          TWFILTER_OVERLAY,
         code: %w[
           app/services/huayu/reject_purge.rb
           app/services/huayu/reject_store.rb
+          app/services/huayu/word_reject_store.rb
+        ]
+      ),
+      Step.new(
+        name: "pointers",
+        task: "huayu:import_pointers",
+        paths: %w[huayu/word_pointers.jsonl huayu/word_rejects.jsonl],
+        code: %w[
+          app/services/huayu/pointer_importer.rb
+          app/services/huayu/word_pointer_store.rb
           app/services/huayu/word_reject_store.rb
         ]
       ),

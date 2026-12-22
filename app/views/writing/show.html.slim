@@ -30,7 +30,7 @@
       .rounded-3xl.border.border-border.bg-card.px-6.py-6.text-center.shadow-sm
         .text-xl.font-semibold = @lexeme.meaning
         - if @lexeme.reading("pinyin").present?
-          .mt-1.text-sm.text-muted-foreground = @lexeme.spelled_pinyin
+          .mt-1.text-sm.text-muted-foreground = reading_text(@lexeme.spelled_pinyin)
 
       - if @first_time
         ol.flex.items-center.justify-center.gap-1.text-xs.font-medium aria-label=t("writing.stages.label")

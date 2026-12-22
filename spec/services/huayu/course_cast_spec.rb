@@ -45,8 +45,9 @@ RSpec.describe Huayu::CourseCast do
     checked.each do |who|
       member = described_class.find(who)
       word = vocabulary[who].first
-      expect(member.zhuyin).to(eq(word.zhuyin), who)
-      expect(member.pinyin.delete(" ").downcase).to(eq(word.pinyin.delete(" ").downcase), who)
+      zhuyin, pinyin = member.said
+      expect(zhuyin).to(eq(word.zhuyin), who)
+      expect(pinyin.delete(" ").downcase).to(eq(word.pinyin.delete(" ").downcase), who)
     end
   end
 

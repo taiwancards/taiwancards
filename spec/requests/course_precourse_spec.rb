@@ -121,7 +121,11 @@ RSpec.describe "Course index: stage tabs and the pre-course" do
       expect(starter_tab.at_css("span[title]")).to(be_nil)
       expect(starter_panel.at_css("h2").text).to(eq("First steps"))
       expect(starter_panel.text).to(
-        include("before Novice 1", "Can't read zhuyin yet? Start here", "Sign in to use these: they save your words")
+        include(
+          "before Novice 1",
+          "New to zhuyin, Taiwan's signs for sounds? Start here",
+          "Sign in to use these: they save your words"
+        )
       )
       expect(starter_panel.css("a").map { |link| link["href"] }).to(
         eq(%w[/en/starter/hello /en/starter/goodbye /en/starter/again])
@@ -253,7 +257,7 @@ RSpec.describe "Course index: stage tabs and the pre-course" do
       get("/course/hello")
 
       expect(hint.text.squish).to(eq("Can't read zhuyin yet? Start with the sounds"))
-      expect(hint.at_css("a")["href"]).to(eq("/en/course#starter"))
+      expect(hint["href"]).to(eq("/en/course#starter"))
     end
 
     it "sits at the top of the lesson, before its title" do
@@ -267,7 +271,7 @@ RSpec.describe "Course index: stage tabs and the pre-course" do
       finish_starter(user, "hello")
       get("/course/hello")
 
-      expect(hint.at_css("a")["href"]).to(eq("/en/starter/goodbye"))
+      expect(hint["href"]).to(eq("/en/starter/goodbye"))
     end
 
     it "is gone for a learner who finished, skipped or reads zhuyin" do

@@ -71,7 +71,7 @@ module Dictation
     end
 
     def assembled
-      reading = Huayu::SentenceReadings.new.call([@text])[@text]&.pinyin
+      reading = Huayu::SpokenTones.base(Huayu::SentenceReadings.new.call([@text])[@text]&.pinyin)
       Huayu::TextReading.rows(@text, reading)
     end
 

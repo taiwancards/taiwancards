@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_14_000000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_22_120000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension("pg_catalog.plpgsql")
   enable_extension("pg_trgm")
@@ -42,7 +42,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_14_000000) do
       name: "changelog_releases_published_at"
     )
     t.check_constraint(
-      "status::text = ANY (ARRAY['draft'::character varying::text, 'published'::character varying::text])",
+      "status::text = ANY (ARRAY['draft'::character varying, 'published'::character varying]::text[])",
       name: "changelog_releases_status"
     )
   end
@@ -155,6 +155,17 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_14_000000) do
     t.jsonb("answers", default: {}, null: false)
     t.string("tab")
     t.index(["user_id", "slug"], name: "index_course_completions_on_user_and_slug", unique: true)
+  end
+
+  create_table("course_feedbacks", force: :cascade) do |t|
+    t.bigint("user_id", null: false)
+    t.string("slug", null: false)
+    t.integer("rating", limit: 2)
+    t.text("report")
+    t.datetime("created_at", null: false)
+    t.datetime("updated_at", null: false)
+    t.index(["updated_at"], name: "index_course_feedbacks_on_updated_at")
+    t.index(["user_id", "slug"], name: "index_course_feedbacks_on_user_id_and_slug", unique: true)
   end
 
   create_table("deck_share_acceptances", force: :cascade) do |t|
@@ -334,7 +345,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_14_000000) do
     t.virtual(
       "level_index",
       type: :integer,
-      as: "COALESCE(\nCASE (data ->> 'tocfl_level'::text)\n    WHEN 'Novice1'::text THEN 1\n    WHEN 'Novice2'::text THEN 2\n    WHEN 'A1'::text THEN 3\n    WHEN 'A2'::text THEN 4\n    WHEN 'B1'::text THEN 5\n    WHEN 'B2'::text THEN 6\n    WHEN 'C'::text THEN 7\n    ELSE NULL::integer\nEND,\nCASE\n    WHEN ((data ->> 'tbcl_grade'::text) ~ '^-?[0-9]+$'::text) THEN ((data ->> 'tbcl_grade'::text))::integer\n    ELSE NULL::integer\nEND)",
+      as: "COALESCE(\nCASE (data ->> 'tocfl_level'::text)\n    WHEN 'Novice1'::text THEN 1\n    WHEN 'Novice2'::text THEN 2\n    WHEN 'A1'::text THEN 3\n    WHEN 'A2'::text THEN 4\n    WHEN 'B1'::text THEN 5\n    WHEN 'B2'::text THEN 6\n    WHEN 'C'::text THEN 7\n    ELSE NULL::integer\nEND,\nCASE\n    WHEN (kind = 7) THEN\n    CASE\n        WHEN ((data ->> 'tbcl_grade'::text) ~ '^-?[0-9]+$'::text) THEN ((data ->> 'tbcl_grade'::text))::integer\n        ELSE NULL::integer\n    END\n    ELSE\n    CASE (data ->> 'tbcl_grade'::text)\n        WHEN '1'::text THEN 2\n        WHEN '2'::text THEN 3\n        WHEN '3'::text THEN 4\n        WHEN '4'::text THEN 5\n        WHEN '5'::text THEN 6\n        WHEN '6'::text THEN 7\n        WHEN '7'::text THEN 7\n        ELSE NULL::integer\n    END\nEND)",
       stored: true
     )
     t.jsonb("meanings", default: {}, null: false)
@@ -678,7 +689,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_14_000000) do
     t.datetime("updated_at", null: false)
     t.check_constraint("id = 1", name: "scan_credentials_single_row")
     t.check_constraint(
-      "state::text = ANY (ARRAY['unchecked'::character varying::text, 'ok'::character varying::text, 'rejected'::character varying::text])",
+      "state::text = ANY (ARRAY['unchecked'::character varying, 'ok'::character varying, 'rejected'::character varying]::text[])",
       name: "scan_credentials_state"
     )
   end
@@ -834,7 +845,6 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_14_000000) do
 
   create_table("textbook_lessons", force: :cascade) do |t|
     t.integer("book", null: false)
-    t.jsonb("content", default: {}, null: false)
     t.datetime("created_at", null: false)
     t.integer("lesson", null: false)
     t.text("summary_html")
@@ -844,6 +854,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_14_000000) do
     t.string("title_zh")
     t.datetime("updated_at", null: false)
     t.jsonb("vocabulary", default: [], null: false)
+    t.jsonb("content", default: {}, null: false)
     t.index(["book", "lesson"], name: "index_textbook_lessons_on_book_and_lesson", unique: true)
   end
 
@@ -907,6 +918,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_14_000000) do
   add_foreign_key("collection_items", "lexemes", on_delete: :cascade)
   add_foreign_key("collections", "users")
   add_foreign_key("course_completions", "users", on_delete: :cascade)
+  add_foreign_key("course_feedbacks", "users", on_delete: :cascade)
   add_foreign_key("deck_share_acceptances", "collection_groups", on_delete: :nullify)
   add_foreign_key("deck_share_acceptances", "collections", on_delete: :nullify)
   add_foreign_key("deck_share_acceptances", "deck_shares", on_delete: :cascade)

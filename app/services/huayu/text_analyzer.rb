@@ -14,11 +14,11 @@ module Huayu
     OFFICES = %w[局 處 署 區 縣 市 鄉 鎮 里].to_set.freeze
     TWIN_REJECTS = %w[臺電 臺聯 台兩].to_set.freeze
 
-    Token = Data.define(:kind, :text, :lexeme, :chars, :tones) do
-      def initialize(kind:, text:, lexeme:, chars:, tones: nil) = super
+    Token = Data.define(:kind, :text, :lexeme, :chars, :tones, :said) do
+      def initialize(kind:, text:, lexeme:, chars:, tones: nil, said: nil) = super
 
       def reading
-        stored = lexeme&.reading_set&.first
+        stored = said || lexeme&.reading_set&.first
         tones ? SpokenTones.respell(text, stored, tones) : SpokenTones.call(text, stored)
       end
 
@@ -424,9 +424,10 @@ module Huayu
       text = tokens.map(&:text).join
       return tokens unless SpokenTones.changing?(text)
 
-      units = tokens.map { |token| [token.text, token.lexeme&.reading_set&.first] }
+      tokens = tokens.zip(SpokenReading.in_context(text, tokens.map(&:text))).map { |token, said| token.with(said:) }
+      units = tokens.map { |token| [token.text, token.said || token.lexeme&.reading_set&.first] }
       tokens.zip(SpokenTones.across(text, units)).map do |token, tones|
-        token.text.match?(SpokenTones::CHANGING) ? token.with(tones:) : token
+        tones ? token.with(tones:) : token
       end
     end
 

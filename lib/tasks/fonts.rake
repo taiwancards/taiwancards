@@ -43,6 +43,31 @@ namespace(:fonts) do
   rescue => e
     puts("fonts:kai skipped — #{e.class}: #{e.message}")
   end
+
+  desc("Build the Taipei Sans TC face, regular and bold, as unicode-range slices over the same characters as TW-Kai")
+  task(sans: :environment) do
+    started = Time.current
+    directory = FontAssets.directory
+    next puts("fonts:sans already built in #{directory}") if FontAssets.sans_installed?
+
+    Dir.mktmpdir do |workspace|
+      builder = Fonts::SansBuilder.new(Pathname.new(workspace))
+      missing = builder.missing_sources
+      if missing.any?
+        next puts("fonts:sans skipped — #{missing.join(", ")} missing from #{Fonts::SansBuilder.source_directory}")
+      end
+
+      puts("fonts:sans preparing python")
+      python = builder.prepare_python
+      next puts("fonts:sans skipped — no usable python3 for subsetting") if python.nil?
+
+      builder.call(python:, directory:)
+    end
+
+    puts("fonts:sans finished in #{elapsed(started)}")
+  rescue => e
+    puts("fonts:sans skipped — #{e.class}: #{e.message}")
+  end
 end
 
 def complete?(path)

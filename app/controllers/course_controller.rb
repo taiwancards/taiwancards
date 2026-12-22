@@ -6,7 +6,7 @@ class CourseController < ApplicationController
   allow_unauthenticated_access only: %i[index show exam countries]
   publicly_cacheable only: %i[index show exam countries]
 
-  before_action :set_lesson, only: %i[show deck place]
+  before_action :set_lesson, only: %i[show deck place feedback]
   before_action :set_stage, only: %i[exam complete_exam]
 
   def index
@@ -35,6 +35,17 @@ class CourseController < ApplicationController
     @previous, @next = Huayu::CourseLessons.neighbors(@lesson)
     @explainer = Huayu::CourseExplainer.new([@lesson])
     @starter_hint = starter_hint
+    @feedback = CourseFeedback.find_by(user: current_user, slug: @lesson.slug) if current_user
+  end
+
+  def feedback
+    @feedback = CourseFeedback.keep(
+      user: current_user,
+      slug: @lesson.slug,
+      rating: CourseFeedback.ratings.key?(params[:rating]) ? params[:rating] : nil,
+      report: params[:report]&.to_s&.first(CourseFeedback::REPORT_LIMIT)
+    )
+    render(partial: "course/feedback", locals: {sent: params.key?(:report)})
   end
 
   def progress_report

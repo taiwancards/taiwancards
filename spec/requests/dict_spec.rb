@@ -188,6 +188,16 @@ RSpec.describe "Dictionary" do
     expect(response).to(redirect_to("/en/dict"))
   end
 
+  it "shows the usage note of a word in the reader's language" do
+    read_in("ru")
+    create(:lexeme, kind: :word, text: "一會兒", meanings: {"en" => "a moment", "ru" => "минутка"})
+
+    get("/ru/dict/#{CGI.escape("一會兒")}")
+
+    expect(response).to(have_http_status(:ok))
+    expect(response.body).to(include("«подождите минутку»"))
+  end
+
   it "returns not found for an unknown entry" do
     get("/dict/#{CGI.escape("不存在的詞")}")
     expect(response).to(have_http_status(:not_found))

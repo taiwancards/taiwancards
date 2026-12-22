@@ -51,6 +51,20 @@ module Learn
 
     def starter = @starter ||= Learn::Starter.new(user)
 
+    def starter_first?
+      starter.underway? &&
+        !resume&.current? &&
+        Huayu::CourseLessons.lessons.none? { |lesson| course.completions.key?(lesson.slug) }
+    end
+
+    def lesson_block? = starter_first? || resume_lesson.present?
+
+    def placement
+      return @placement if defined?(@placement)
+
+      @placement = PlacementTest.where(user:).unfinished.order(:created_at, :id).last
+    end
+
     def report = @report ||= StatsReport.new(user:)
 
     def streak = @streak ||= report.streak

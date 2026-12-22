@@ -13,6 +13,8 @@ module Study
       {due: due_count, new: Study::DailyLoad.new(@user, now: @now).remaining, overloaded: due_count > OVERLOAD}
     end
 
+    def own_due_count = due_scope.where.not(Arel.sql(Placement::Seeder::UNTOUCHED_SQL)).count
+
     private
 
     def facet_ints
@@ -20,14 +22,17 @@ module Study
     end
 
     def due_count
-      @due_count ||= LexemeMemory
+      @due_count ||= due_scope.count
+    end
+
+    def due_scope
+      LexemeMemory
         .active
         .owned_by(@user)
         .where(facet: facet_ints)
         .where
         .not(state: :unseen)
         .where(due_at: ..@now)
-        .count
     end
   end
 end

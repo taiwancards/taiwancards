@@ -23,7 +23,6 @@ class PronunciationController < ApplicationController
     @legend = Pronunciation::Legend.new.rows
     @voice = voice_profile
     @risky = risky_syllables
-    @sandhi = sandhi_syllables
     @keeping = current_user&.restricted_access?
   end
 
@@ -85,17 +84,6 @@ class PronunciationController < ApplicationController
   end
 
   def pronounceable = Pronunciation::Queue.pronounceable(@collection)
-
-  def sandhi_syllables
-    @syllables
-      .select { |syllable|
-        syllable["base_tone"].present? && syllable["tone"].to_i != syllable["base_tone"].to_i
-      }
-      .map { |syllable|
-        base = syllable["zhuyin"].to_s.delete(Pronunciation::Parts::TONE_CHARS)
-        syllable.merge("surface_zhuyin" => Huayu::Zhuyin.apply_tone(base, syllable["tone"].to_i))
-      }
-  end
 
   def risky_syllables
     return [] unless @drills.available?

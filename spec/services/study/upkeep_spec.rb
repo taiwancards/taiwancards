@@ -7,7 +7,12 @@ RSpec.describe Study::Upkeep do
   let(:now) { Time.zone.local(2026, 10, 20, 19) }
 
   def memory!(text, level:, due_at: now, state: :review)
-    lexeme = create(:lexeme, kind: :word, text:, data: {"tbcl_grade" => level, "freq_rank" => 100})
+    lexeme = create(
+      :lexeme,
+      kind: :word,
+      text:,
+      data: {"tocfl_level" => SentenceProfile::TOCFL_LEVELS[level - 1], "freq_rank" => 100}
+    )
     LexemeMemory.create!(user:, lexeme:, facet: :recognition, state:, due_at:, stability: 40, difficulty: 5, reps: 1)
   end
 
@@ -49,6 +54,18 @@ RSpec.describe Study::Upkeep do
     rested.each { |memory| memory.update!(due_at: now + 400.days) }
     described_class.new(user, now: now + 1.hour).refresh
     expect(rested.map(&:reload).count { |memory| memory.due_at <= now }).to(eq(0))
+  end
+
+  it "spreads a pile of unanswered placement checks once a day, even without a level" do
+    user.update!(prefs: {})
+    piled = 12.times.map { |i| memory!("堆#{i}", level: 2, due_at: now - 30.days) }
+
+    described_class.new(user, now:).refresh
+
+    expect(piled.map(&:reload).count { |memory| memory.due_at <= now }).to(eq(Placement::Seeder::UPKEEP_PER_DAY))
+    piled.each { |memory| memory.update!(due_at: now - 1.day) }
+    described_class.new(user, now: now + 1.hour).refresh
+    expect(piled.map(&:reload).count { |memory| memory.due_at <= now }).to(eq(12))
   end
 
   it "leaves the schedule alone while the known level holds up" do

@@ -28,6 +28,21 @@ RSpec.describe Huayu::CourseLessons do
       expect(described_class.lessons.map(&:stage).uniq).to(all(satisfy { |slug| known.include?(slug) }))
     end
 
+    it "estimates a lesson at fifty seconds a task, rounded up to five minutes" do
+      expect(described_class.lessons.map(&:minutes)).to(
+        all(be_between(5, 60).and(satisfy { |minutes| (minutes % 5).zero? }))
+      )
+      lesson = described_class.lessons.first
+      expect(lesson.minutes).to(eq((lesson.task_count * 50 / 300.0).ceil * 5))
+    end
+
+    it "counts every lesson by the tasks of its exercises tab" do
+      described_class.lessons.each do |lesson|
+        expect(lesson.counted_keys).to(eq([*lesson.retelling, *lesson.exercises].map(&:key).uniq), lesson.slug)
+        expect(lesson.counted_keys).to(be_present, lesson.slug)
+      end
+    end
+
     it "points every grammar reference at a real grammar lesson" do
       missing = described_class.lessons.flat_map { |lesson| lesson.grammar.reject(&:lesson).map(&:slug) }
 

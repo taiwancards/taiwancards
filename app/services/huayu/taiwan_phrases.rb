@@ -21,10 +21,14 @@ module Huayu
     end
 
     Line = Data.define(:zh, :names) do
+      def mandarin = CoursePersona.plain(zh, CoursePersona::MANDARIN)
+
       def name(locale) = Locales.pick(names, locale)
     end
 
     Choice = Data.define(:zh, :names, :correct, :why, :note) do
+      def mandarin = CoursePersona.plain(zh, CoursePersona::MANDARIN)
+
       def name(locale) = Locales.pick(names, locale)
 
       def correct? = correct
@@ -45,7 +49,7 @@ module Huayu
 
       def setting(locale) = Locales.pick(settings, locale)
 
-      def chinese = steps.flat_map { |step| [step.says&.zh, *step.choices.map(&:zh)] }.compact
+      def chinese = steps.flat_map { |step| [step.says&.mandarin, *step.choices.map(&:mandarin)] }.compact
 
       def questions = steps.count(&:choice?)
     end
@@ -163,7 +167,7 @@ module Huayu
           level: row["level"].to_i,
           text: row["text"],
           pinyin: said(row),
-          zhuyin: reading(said(row)),
+          zhuyin: SpokenTones.pair(row["text"], reading(row["pinyin"]), nil).first,
           links: Array(row["links"]).freeze,
           replies: Array(row["replies"]).freeze,
           avoid: row["avoid"]&.freeze,

@@ -6,7 +6,7 @@ module ZhuyinHelper
   NEUTRAL = "˙"
   HAN = /\p{Han}/
 
-  def zhuyin_ruby(text, zhuyin, css: nil, context: :entry)
+  def zhuyin_ruby(text, zhuyin, css: nil, context: :entry, marks: nil)
     chars = text.to_s.chars
     syllables = zhuyin.to_s.split(/[[:space:]]+/).reject(&:empty?)
     readable = chars.map { |char| syllables.size == chars.size || char.match?(HAN) }
@@ -16,17 +16,35 @@ module ZhuyinHelper
 
     queue = syllables.dup
     tag.span(lang: "zh-TW", class: class_names("zy-run", zhuyin_run_class(context), css)) do
-      safe_join(chars.zip(readable).map { |char, read| read ? zhuyin_ruby_pair(char, queue.shift) : char })
+      safe_join(
+        chars.zip(readable).each_with_index.map do |(char, read), at|
+          read ? zhuyin_ruby_pair(char, queue.shift, marks&.[](at)) : char
+        end
+      )
     end
   end
 
   def headline_reading(reading)
     zhuyin = reading.to_h["zhuyin"].to_s.strip
     pinyin = reading.to_h["pinyin"].to_s.strip
-    return [zhuyin, "zhuyin"] if zhuyin.present?
+    return [reading_text(zhuyin), "zhuyin"] if zhuyin.present?
 
-    [pinyin.presence, ("pinyin" if pinyin.present?)]
+    [(reading_text(pinyin) if pinyin.present?), ("pinyin" if pinyin.present?)]
   end
+
+  def reading_text(value)
+    parts = Huayu::SpokenTones.parts(value)
+    return value unless parts.any?(&:last)
+
+    safe_join(parts.map { |text, based| based ? base_tone_tag(text) : text })
+  end
+
+  def said_text(text, zhuyin: nil, pinyin: nil)
+    spoken = Huayu::SpokenTones.pair(text.to_s, zhuyin, pinyin)
+    reading_text(zhuyin ? spoken.first : spoken.last)
+  end
+
+  def base_tone_tag(mark) = tag.span(mark, class: "tone-base")
 
   def sentence_readings(sentences)
     @sentence_readings ||= {}
@@ -41,8 +59,8 @@ module ZhuyinHelper
 
     safe_join(
       [
-        (tag.div(line.zhuyin, class: "zy-line", lang: "zh-TW") if line.zhuyin.present?),
-        (tag.div(line.pinyin, class: "py-line", lang: "zh-Latn") if line.pinyin.present?)
+        (tag.div(reading_text(line.zhuyin), class: "zy-line", lang: "zh-TW") if line.zhuyin.present?),
+        (tag.div(reading_text(line.pinyin), class: "py-line", lang: "zh-Latn") if line.pinyin.present?)
       ].compact
     )
   end
@@ -108,31 +126,34 @@ module ZhuyinHelper
     zhuyin_position_for(context) == "over" ? "zy-over" : "zy-right"
   end
 
-  def zhuyin_ruby_pair(char, syllable)
+  def zhuyin_ruby_pair(char, syllable, mark = nil)
+    base = syllable[Huayu::SpokenTones::MARKED]&.delete(Huayu::SpokenTones::BASE)
+    syllable = Huayu::SpokenTones.plain(syllable)
     neutral = syllable.start_with?(NEUTRAL)
     letters = neutral ? syllable.delete_prefix(NEUTRAL) : syllable
     tone = letters[-1] if TONES.include?(letters[-1]) || CHECKED.include?(letters[-1])
     letters = letters[0..-2] if tone
 
-    tag.ruby(class: "zy") do
+    tag.ruby(class: class_names("zy", mark)) do
       safe_join(
         [
           tag.span(char, class: "base"),
           tag.rp("("),
-          zhuyin_ruby_text(letters, tone, neutral),
+          zhuyin_ruby_text(letters, tone, neutral, base),
           tag.rp(")")
         ]
       )
     end
   end
 
-  def zhuyin_ruby_text(letters, tone, neutral)
+  def zhuyin_ruby_text(letters, tone, neutral, base = nil)
     tag.rt(class: class_names("neutral" => neutral, "checked" => CHECKED.include?(tone))) do
       safe_join(
         [
           (tag.span(NEUTRAL, class: "t0") if neutral),
           letters,
-          (tag.span(tone, class: "t") if tone)
+          (tag.span(tone, class: "t") if tone),
+          (base_tone_tag(base) if base)
         ].compact
       )
     end

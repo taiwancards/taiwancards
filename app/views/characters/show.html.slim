@@ -20,7 +20,7 @@
         - if lexeme.meaning.present?
           p.text-base = lexeme.meaning
         = render("shared/course_taught", lesson: @taught_in)
-        = render("shared/erhua_note", text: lexeme.text)
+        = render("shared/pointer_forms", text: lexeme.text)
         = render("shared/pronounce", lexeme:)
     .flex.flex-wrap.items-center.text-xs class="gap-1.5 lg:max-w-sm lg:justify-end"
       = score_badge(lexeme)

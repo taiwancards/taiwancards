@@ -13,9 +13,9 @@ li.flex.min-w-0.items-start.gap-3.border-b.border-border.px-3.py-3 class="-mb-px
           = item.text
       - if lexeme
         - if (zhuyin = lexeme.headline_zhuyin).present?
-          span.zhuyin.text-sm.text-brand lang="zh-TW" = zhuyin
+          span.zhuyin.text-sm.text-brand lang="zh-TW" = reading_text(zhuyin)
         - if (pinyin = lexeme.spelled_pinyin(lexeme.spoken_set.first)).present?
-          span.pinyin.text-xs.text-muted-foreground = pinyin
+          span.pinyin.text-xs.text-muted-foreground = reading_text(pinyin)
       - unless item.name? || item.phrase?
         span.rounded.bg-muted.px-1.text-xs.font-medium.text-muted-foreground = item.category
     p.break-words.text-sm lang="ru" = @textbook_lesson.meaning_for(item.entry, :ru)

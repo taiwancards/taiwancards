@@ -23,7 +23,8 @@ module Progress
         "collections" => collections,
         "reading_texts" => reading_texts,
         "study_plans" => study_plans,
-        "placement_tests" => placement_tests
+        "placement_tests" => placement_tests,
+        "course_feedbacks" => course_feedbacks
       }
     end
 
@@ -201,6 +202,17 @@ module Progress
           "profile" => test.profile,
           "seeded_count" => test.seeded_count,
           "created_at" => test.created_at.iso8601
+        }
+      end
+    end
+
+    def course_feedbacks
+      CourseFeedback.where(user: @user).order(:slug).map do |feedback|
+        {
+          "slug" => feedback.slug,
+          "rating" => feedback.rating,
+          "report" => feedback.report,
+          "updated_at" => feedback.updated_at.iso8601
         }
       end
     end

@@ -3,6 +3,7 @@
 module Huayu
   class CourseLessons
     DATA = JsonData.new("huayu/course_lessons.json", default: {}, watch: true)
+    TASK_KEYS = JsonData.new("huayu/course_task_keys.json", default: {}, watch: true)
 
     extend LessonData
 
@@ -14,10 +15,15 @@ module Huayu
     WORD_PREFERENCE = %w[word collocation phrase character measure_word].freeze
     OWN_PAGES = %w[character measure_word].freeze
     HAN = /\p{Han}/
-    TABS = %w[text words grammar characters exercises].freeze
+    TABS = %w[text culture words grammar exercises].freeze
+    SECONDS_PER_TASK = 50
+    MINUTES_STEP = 5
     DRILL_KINDS = %w[cloze order].freeze
 
-    def self.task_key(prefix, *parts) = "#{prefix}#{Zlib.crc32(parts.to_json).to_s(36)}"
+    def self.task_key(prefix, *parts)
+      key = "#{prefix}#{Zlib.crc32(parts.to_json).to_s(36)}"
+      TASK_KEYS.value.fetch(key, key)
+    end
 
     Localized = LessonData::Localized
 
@@ -228,22 +234,32 @@ module Huayu
 
       def task_count = tasks.size
 
+      def minutes = (task_count * SECONDS_PER_TASK / 60.0 / MINUTES_STEP).ceil * MINUTES_STEP
+
       def task_keys = tasks.map(&:key)
+
+      def counted_tasks = [*retelling, *exercises].presence || tasks
+
+      def counted_keys = counted_tasks.map(&:key).uniq
 
       def answered(answers)
         keys = task_keys.to_set
         Hash(answers).count { |key, _| keys.include?(key) }
       end
 
-      def tabs(characters: true)
+      def counted_answers(answers) = counted_keys.count { |key| answers.key?(key) }
+
+      def counts?(answers) = counted_keys.any? && counted_keys.all? { |key| answers.key?(key) }
+
+      def tabs(culture: true)
         TABS.select do |tab|
           case tab
+          when "culture"
+            culture
           when "words"
             vocabulary.any?
           when "grammar"
             taught_grammar.any?
-          when "characters"
-            characters
           else
             true
           end

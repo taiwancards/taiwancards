@@ -20,17 +20,18 @@ RSpec.describe "The tools of the course lesson text", :no_auth do
     )
   end
 
-  it "puts the order of the text tab right: previously, situation, text, the line you will say, usage, culture, checks" do
+  it "puts the order of the text tab right: previously, situation, the line you will say, text, checks" do
     get("/course/where-from")
 
     html = page.at_css("#lesson-text").to_html
-    order = ["<details", "A neighbour asks.", "course-text", I18n.t("course.usage")].map { |marker|
+    order = ["<details", "A neighbour asks.", "course-text"].map { |marker|
       html.index(marker)
     }
     expect(order.compact).to(eq(order.compact.sort))
     get("/course/hello")
     html = page.at_css("#lesson-text").to_html
-    markers = ["course-text", I18n.t("course.you_will_say"), I18n.t("course.usage"), I18n.t("course.checks.title")]
+    markers = [I18n.t("course.you_will_say"), "course-text", I18n.t("course.checks.title")]
     expect(markers.map { |marker| html.index(marker) }).to(eq(markers.map { |marker| html.index(marker) }.sort))
+    expect(html).not_to(include(I18n.t("course.usage"), "Everyone is on LINE"))
   end
 end

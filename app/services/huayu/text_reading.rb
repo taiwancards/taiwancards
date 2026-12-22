@@ -85,12 +85,13 @@ module Huayu
       @lexemes = lexemes.dup
     end
 
-    def spell(segments)
+    def spell(segments, text: segments.join)
       units = SpokenReading.resplit(Array(segments))
       return nil if units.empty?
 
+      readings = SpokenReading.in_context(text, units)
       spelled = units.each_with_index.map do |unit, index|
-        SpokenReading.in_context(units, index)&.fetch("pinyin") || unit_reading(unit)
+        readings[index]&.fetch("pinyin") || unit_reading(unit)
       end
 
       spelled.any?(&:nil?) ? nil : spelled.join(" ")
@@ -102,7 +103,7 @@ module Huayu
       text = unit.to_s.scan(HAN).join
       return nil if text.empty?
 
-      direct = reading_of(text, standalone: true) || SegmentationVocabulary.reading(text)&.fetch("pinyin")
+      direct = reading_of(text, standalone: true) || SpokenReading.unlisted(text)&.fetch("pinyin")
       return direct if direct
 
       load(SpokenReading.substrings(text) + text.chars)

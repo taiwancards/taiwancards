@@ -18,6 +18,8 @@ li.space-y-3.rounded-xl.border.border-border.bg-card.p-4[
     .min-w-0.flex-1.space-y-1
       - if (block = course_task_block(exercise))
         .course-task-block = render("course/blocks", blocks: [block], ctx: {plain: true})
+      - elsif exercise.kind == "reading" && exercise.zh.present?
+        p.break-words.text-xl.font-semibold lang="zh-TW" = reading_text(exercise.zh)
       - elsif exercise.zh.present?
         p.break-words.text-xl.font-semibold lang="zh-TW" = persona_text(exercise.zh, Huayu::CoursePersona::MANDARIN)
       - if exercise.prompt(I18n.locale).present? && exercise.kind != "meaning"

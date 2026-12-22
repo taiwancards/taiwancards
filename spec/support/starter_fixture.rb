@@ -6,6 +6,7 @@ module StarterFixture
       {
         "slug" => "hello",
         "title" => {"en" => "Hello", "ru" => "Привет"},
+        "promise" => {"en" => "You will greet people.", "ru" => "Вы поздороваетесь."},
         "symbols" => %w[ㄋ ㄧ ㄏ ㄠ],
         "words" => [
           {"zh" => "你", "en" => "you"},

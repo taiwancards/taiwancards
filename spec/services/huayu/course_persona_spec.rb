@@ -65,7 +65,7 @@ RSpec.describe Huayu::CoursePersona do
       expect(plain).to(
         eq(
           "en" => "Xiaohua, 25, the United States",
-          "ru" => "Щао-хуа, 25, из России",
+          "ru" => "Сяо-хуа, 25, из России",
           "vi" => "Tiểu Hoa, 25, Việt Nam",
           "de" => "Xiaohua, 25, nach Deutschland",
           "ind" => "Xiaohua, 25, Indonesia",

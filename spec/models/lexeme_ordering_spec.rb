@@ -18,14 +18,14 @@ RSpec.describe Lexeme, "ordering scopes" do
       expect(ordered).to(eq([a2.text, a1.text, b1.text]))
     end
 
-    it "falls back to TBCL grade when TOCFL level is absent, nulls last" do
+    it "falls back to the TBCL grade on the TOCFL scale when TOCFL level is absent, nulls last" do
       graded = word("級", {"tbcl_grade" => 1, "freq_rank" => 100})
-      leveled = word("平", {"tocfl_level" => "Novice2", "freq_rank" => 100})
+      leveled = word("平", {"tocfl_level" => "Novice1", "freq_rank" => 100})
       bare = word("無", {"freq_rank" => 1})
 
       ordered = Lexeme.where(kind: :word).curriculum_order.pluck(:text)
 
-      expect(ordered).to(eq([graded.text, leveled.text, bare.text]))
+      expect(ordered).to(eq([leveled.text, graded.text, bare.text]))
     end
   end
 

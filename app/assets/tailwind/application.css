@@ -76,7 +76,7 @@
   --font-sans:
     "Roboto", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-hanzi:
-    "TW Kai", "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", serif;
+    var(--font-han), "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", serif;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -229,6 +229,49 @@
   .no-zhuyin .pref-mark-zhuyin,
   .no-pinyin .pref-mark-pinyin {
     opacity: 0.25;
+  }
+
+  .han-switch {
+    display: inline-flex;
+    gap: 0.125rem;
+    border: 1px solid var(--border);
+    border-radius: calc(var(--radius) - 2px);
+    padding: 0.125rem;
+  }
+
+  .han-switch-kai,
+  .han-switch-sans {
+    display: inline-flex;
+    width: 1.625rem;
+    height: 1.625rem;
+    align-items: center;
+    justify-content: center;
+    border-radius: calc(var(--radius) - 4px);
+    font-size: 1rem;
+    font-weight: 400;
+    line-height: 1;
+    color: var(--muted-foreground);
+    transition:
+      background-color 150ms ease,
+      color 150ms ease;
+  }
+
+  .han-switch-kai {
+    font-family: "TW Kai Mark", var(--font-hanzi);
+  }
+
+  .han-switch-sans {
+    font-family: "Taipei Sans TC Mark", "Han TC", sans-serif;
+  }
+
+  :root:not(.han-sans) .han-switch-kai,
+  :root.han-sans .han-switch-sans {
+    background: var(--primary);
+    color: var(--primary-foreground);
+  }
+
+  .group:hover .han-switch {
+    background: var(--muted);
   }
 
   .layer-translation,
@@ -584,8 +627,8 @@
 
   .form-value {
     --font-hanzi:
-      "Roboto", "TW Kai", "PingFang TC", "Microsoft JhengHei", "Noto Sans TC",
-      serif;
+      "Roboto", var(--font-han), "PingFang TC", "Microsoft JhengHei",
+      "Noto Sans TC", serif;
     font-size: 1.125rem;
     line-height: 1.95;
   }
@@ -1226,6 +1269,31 @@
     text-align: center;
   }
 
+  .tone-base {
+    font-size: 0.6em;
+    line-height: 0;
+    vertical-align: 0.75em;
+    margin-left: 0.05em;
+    opacity: 0.45;
+  }
+
+  .zy-right ruby.zy > rt > .tone-base {
+    position: absolute;
+    left: 100%;
+    top: 0;
+    margin-left: 0;
+    writing-mode: horizontal-tb;
+    line-height: 1;
+    vertical-align: baseline;
+  }
+
+  @media print {
+    .tone-base {
+      opacity: 1;
+      color: #000;
+    }
+  }
+
   .zh-term {
     font-size: 1.15em;
     font-weight: 500;
@@ -1422,9 +1490,14 @@
 
 @layer base {
   :root {
+    --font-han: "TW Kai";
     --font-prose:
       "Roboto", "Han TC", ui-sans-serif, system-ui, -apple-system, "Segoe UI",
       sans-serif;
+  }
+
+  :root.han-sans {
+    --font-han: "Taipei Sans TC";
   }
 
   :lang(ja) {
@@ -1622,4 +1695,290 @@ abbr.glossary {
   padding-block: 0;
   font-size: 0.75rem;
   opacity: 0.8;
+}
+
+@layer components {
+  .char-sheet .sheet-table {
+    font-family: "Taipei Sans TC", var(--font-prose);
+  }
+
+  .char-sheet .sheet-table:lang(ja) {
+    font-family: var(--font-prose);
+  }
+
+  .char-sheet .sheet-bridge [lang="zh-TW"] {
+    font-family: "Taipei Sans TC", "Han TC", var(--font-hanzi);
+  }
+
+  .char-sheet .sheet-zh {
+    font-family: "Taipei Sans TC", "Han TC", var(--font-hanzi);
+    font-size: 1.15em;
+  }
+
+  .char-sheet .sheet-char {
+    font-family: "TW Kai", var(--font-hanzi);
+    font-size: 3.25rem;
+    line-height: 1;
+  }
+
+  .char-sheet .sheet-char-small {
+    font-family: "TW Kai", var(--font-hanzi);
+    font-size: 1.6rem;
+    line-height: 1;
+    color: var(--muted-foreground);
+  }
+
+  .char-sheet .sheet-reading .zhuyin {
+    font-size: 0.85em;
+  }
+
+  .char-sheet .sheet-small {
+    font-size: 0.72em;
+    margin-left: 0.3em;
+  }
+
+  .char-sheet .sheet-cj {
+    white-space: nowrap;
+    line-height: 1.35;
+  }
+
+  .char-sheet .sheet-cj-key {
+    margin-left: 0.2em;
+    font-size: 0.72em;
+    color: var(--muted-foreground);
+  }
+
+  .char-sheet .sheet-word-text {
+    white-space: nowrap;
+  }
+
+  .char-sheet .sheet-gloss {
+    margin-left: 0.35em;
+    color: var(--muted-foreground);
+  }
+
+  .char-sheet .sheet-note-label {
+    margin-right: 0.5em;
+    font-style: italic;
+    color: var(--muted-foreground);
+  }
+
+  .char-sheet:not(.show-bridge) [data-column="bridge"],
+  .char-sheet:not(.show-radical) [data-column="radical"],
+  .char-sheet:not(.show-structure) [data-column="structure"],
+  .char-sheet:not(.show-cangjie) [data-column="cangjie"],
+  .char-sheet:not(.show-word3) [data-column="word3"],
+  .char-sheet:not(.show-sentence) [data-column="sentence"],
+  .char-sheet:not(.show-source) [data-column="source"],
+  .char-sheet:not(.show-frequency) [data-column="frequency"] {
+    display: none;
+  }
+
+  .sheet-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.875rem;
+    line-height: 1.45;
+  }
+
+  .sheet-table th {
+    padding: 0.5rem;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--muted-foreground);
+    white-space: nowrap;
+  }
+
+  .sheet-table td {
+    padding: 0.6rem 0.5rem;
+    vertical-align: top;
+  }
+
+  .sheet-table .sheet-group {
+    border-bottom: 1px solid var(--border);
+  }
+
+  .sheet-table .sheet-more td {
+    padding-top: 0;
+  }
+
+  .sheet-table .sheet-num {
+    width: 2.5rem;
+    color: var(--muted-foreground);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .sheet-table .sheet-char-cell {
+    width: 4.5rem;
+    text-align: center;
+  }
+
+  .sheet-table .sheet-reading {
+    white-space: nowrap;
+  }
+
+  .sheet-table .sheet-meaning {
+    max-width: 14rem;
+  }
+
+  .sheet-table .sheet-structure,
+  .sheet-table .sheet-bridge {
+    max-width: 11rem;
+  }
+
+  .sheet-table .sheet-radical {
+    white-space: nowrap;
+    text-align: center;
+  }
+
+  .sheet-word + .sheet-word {
+    margin-top: 0.15rem;
+  }
+
+  @media screen and (max-width: 767px) {
+    .sheet-table thead {
+      display: none;
+    }
+
+    .sheet-table,
+    .sheet-table tbody {
+      display: block;
+    }
+
+    .sheet-table .sheet-group {
+      padding-bottom: 0.5rem;
+    }
+
+    .sheet-table tr {
+      display: grid;
+      grid-template-columns: 4rem minmax(0, 1fr);
+      column-gap: 0.75rem;
+      row-gap: 0.2rem;
+      padding-top: 0.75rem;
+    }
+
+    .sheet-table td {
+      display: block;
+      grid-column: 2;
+      padding: 0;
+      border: 0;
+      max-width: none;
+    }
+
+    .sheet-table td.sheet-num {
+      grid-column: 1;
+      grid-row: 1;
+      width: auto;
+      font-size: 0.75rem;
+      text-align: center;
+    }
+
+    .sheet-table td.sheet-char-cell {
+      grid-column: 1;
+      grid-row: 2 / span 8;
+      width: auto;
+    }
+
+    .sheet-table td.sheet-reading {
+      grid-row: 1;
+    }
+
+    .sheet-table .sheet-cj {
+      display: inline-block;
+      margin-right: 0.5rem;
+    }
+
+    .sheet-table td[data-column] {
+      order: 3;
+    }
+
+    .sheet-table td.sheet-bridge,
+    .sheet-table td.sheet-meaning {
+      order: 1;
+    }
+
+    .sheet-table td.sheet-words {
+      order: 2;
+    }
+
+    .sheet-table td.sheet-radical {
+      text-align: left;
+    }
+
+    .sheet-table td[data-label]::before {
+      content: attr(data-label) ": ";
+      color: var(--muted-foreground);
+      font-size: 0.75rem;
+    }
+  }
+
+  @media print {
+    body:has(.char-sheet) > header,
+    body:has(.char-sheet) > footer,
+    body:has(.char-sheet) > nav {
+      display: none;
+    }
+
+    body:has(.char-sheet) > main {
+      max-width: none;
+      padding-bottom: 0 !important;
+    }
+
+    .char-sheet {
+      padding: 0 !important;
+      color: #000;
+    }
+
+    .sheet-table {
+      font-size: 8.5pt;
+      line-height: 1.35;
+    }
+
+    .sheet-table th,
+    .sheet-table td {
+      padding: 0.25rem 0.35rem;
+    }
+
+    .sheet-table th,
+    .sheet-table .sheet-group {
+      border-color: #bbb;
+    }
+
+    .sheet-table .sheet-more td {
+      padding-top: 0;
+    }
+
+    .sheet-table th {
+      color: #000;
+    }
+
+    .sheet-table .sheet-group {
+      break-inside: avoid;
+    }
+
+    .char-sheet .sheet-char {
+      font-size: 30pt;
+    }
+
+    .char-sheet .sheet-char-small {
+      font-size: 15pt;
+    }
+
+    .sheet-table .sheet-meaning {
+      max-width: 14rem;
+    }
+
+    .sheet-table .sheet-structure,
+    .sheet-table .sheet-bridge {
+      max-width: 9rem;
+    }
+
+    .char-sheet .text-muted-foreground,
+    .char-sheet .sheet-gloss,
+    .char-sheet .sheet-cj-key {
+      color: #444;
+    }
+  }
 }

@@ -33,7 +33,7 @@
               p.text-xs.text-muted-foreground
                 span lang="zh-TW" = partner.zh
                 span = " · #{partner.name(I18n.locale)}"
-              = render("phrases/dialogue_line", zh: step.says.zh, reading: @readings[step.says.zh], gloss: step.says.name(I18n.locale), size: "text-xl")
+              = render("phrases/dialogue_line", zh: step.says.mandarin, reading: @readings[step.says.mandarin], gloss: step.says.name(I18n.locale), size: "text-xl")
 
         - if (goal = step.goal_for(I18n.locale))
           p.rounded-xl.border.border-dashed.border-border.px-4.py-3.text-sm
@@ -48,7 +48,7 @@
               button.block.w-full.min-h-11.space-y-0.5.rounded-xl.border.border-border.bg-card.px-4.py-2.text-left.transition-colors[
                 type="button" data-dialogue-target="choice" data-slot=slot data-correct=choice.correct?.to_s
                 data-action="dialogue#choose" class="hover:bg-muted" ]
-                = render("phrases/dialogue_line", zh: choice.zh, reading: @readings[choice.zh], gloss: choice.name(I18n.locale), size: "text-lg")
+                = render("phrases/dialogue_line", zh: choice.mandarin, reading: @readings[choice.mandarin], gloss: choice.name(I18n.locale), size: "text-lg")
             - step.choices.each_with_index do |choice, slot|
               - explanation = choice.correct? ? choice.note_for(I18n.locale) : choice.why_for(I18n.locale)
               - if explanation.present?
@@ -60,7 +60,7 @@
             .flex.justify-end data-dialogue-target="reply" hidden=true
               .min-w-0.space-y-1.rounded-2xl.rounded-tr-sm.bg-primary.px-4.py-2.text-primary-foreground class="max-w-[85%]"
                 p.text-xs.opacity-80 = t("phrases.dialogue.you")
-                p.text-xl lang="zh-TW" = right.zh
+                p.text-xl lang="zh-TW" = right.mandarin
                 p.layer-translation.text-sm.opacity-90 = right.name(I18n.locale)
             .flex.justify-end data-dialogue-target="next" hidden=true
               button.inline-flex.min-h-11.items-center.rounded-lg.bg-primary.px-5.text-sm.font-semibold.text-primary-foreground[

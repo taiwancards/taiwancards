@@ -23,7 +23,7 @@
       = link_to course_resume_path(@resume), class: "flex min-h-11 flex-wrap items-center gap-x-2 gap-y-0.5 rounded-xl border border-primary bg-card px-3 py-2 text-sm hover:bg-muted sm:flex-nowrap sm:py-0" do
         span.shrink-0.text-xs.text-muted-foreground = "#{course_resume_label(@resume, t("course.resume"))}:"
         span.min-w-0.flex-1.font-semibold class="sm:truncate"
-          span.tabular-nums = course_lesson_number(resumed)
+          span.tabular-nums lang=own_text_lang = course_lesson_number(resumed)
           span.mx-1 ·
           = resumed.heading(I18n.locale)
         - if (left = course_resume_left(@resume))
@@ -47,13 +47,13 @@
           - @stages.each do |stage|
             - lessons = @by_stage[stage.slug].to_a
             - slice = @progress&.slice_for(stage.slug)
-            a.flex.min-h-11.min-w-0.flex-1.basis-0.flex-col.justify-start.rounded-xl.border-2.border-border.bg-card.px-1.5.py-2.text-left.transition-colors[
+            a.flex.min-h-11.min-w-0.flex-1.basis-0.flex-col.justify-start.rounded-xl.border-2.border-border.bg-card.px-1.py-2.text-left.transition-colors[
               class="sm:min-w-20 sm:px-3"
               href="#stage-#{stage.slug}" id="tab-#{stage.slug}" role="tab" aria-controls="stage-#{stage.slug}"
               data-tabs-target="tab" data-tab-name=stage.slug data-action="tabs#select keydown->tabs#move" ]
               span.whitespace-nowrap.text-sm.font-bold.tabular-nums = stage.band.to_s.delete_prefix("TOCFL ")
               span.sr-only.truncate.whitespace-nowrap.text-sm.font-medium class="lg:not-sr-only lg:mt-0.5" = stage.title(I18n.locale)
-              span.mt-0.5.whitespace-nowrap.text-xs.tabular-nums.opacity-75 = t("course.stage_lessons", count: lessons.size)
+              span.mt-0.5.text-xs.tabular-nums.opacity-75 class="sm:whitespace-nowrap" = t("course.stage_lessons", count: lessons.size)
               - if slice
                 span.mt-1.block.h-1.w-full.overflow-hidden.rounded-full.bg-current/15 title="#{slice.done}/#{slice.lessons}"
                   span.block.h-full.rounded-full.bg-current.opacity-70 style="width: #{slice.percent}%"
@@ -84,15 +84,15 @@
           .grid.gap-3 class="sm:grid-cols-2 xl:grid-cols-3"
             - lessons.each do |lesson|
               - completion = @completions[lesson.slug]
-              - answered = @started[lesson.slug]&.lesson_answers(lesson)&.size.to_i
+              - answers = @started[lesson.slug]&.lesson_answers(lesson)
               .relative.min-w-0.rounded-xl.border.border-border.bg-card.p-4.transition-colors[
                 class="hover:bg-muted focus-within:ring-2 focus-within:ring-ring" ]
                 .flex.items-baseline.justify-between.gap-3
-                  span.text-xs.tabular-nums.text-muted-foreground = course_lesson_number(lesson)
+                  span.text-xs.tabular-nums.text-muted-foreground lang=own_text_lang = course_lesson_number(lesson)
                   - if completion
                     span.shrink-0.text-xs.text-emerald-600 = "✓ #{completion.score}/#{completion.total}"
-                  - elsif answered.positive?
-                    span.shrink-0.text-xs.tabular-nums.text-muted-foreground = "#{answered}/#{lesson.task_count}"
+                  - elsif answers.present?
+                    span.shrink-0.text-xs.tabular-nums.text-muted-foreground = "#{lesson.counted_answers(answers)}/#{lesson.counted_keys.size}"
                 = link_to course_lesson_path(lesson), class: "mt-1 flex min-w-0 flex-wrap items-baseline gap-x-2 outline-none after:absolute after:inset-0 after:rounded-xl" do
                   - if (title = lesson.title_for(I18n.locale)).present?
                     span.min-w-0.break-words.text-base.font-semibold = persona_text(title, lesson.title_in(I18n.locale), interactive: false)

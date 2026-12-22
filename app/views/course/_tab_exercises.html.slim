@@ -29,17 +29,28 @@
     p.rounded-xl.border.border-emerald-500.px-4.py-3.text-sm.font-medium.text-emerald-700[
       class="bg-emerald-500/10" hidden=true aria-live="polite" data-course-lesson-target="done" ]
 
+    - unless @completion
+      p.flex.flex-wrap.items-center.gap-x-4.text-sm hidden=true aria-live="polite" data-course-lesson-target="left"
+        span.tabular-nums.text-muted-foreground data-course-lesson-target="leftCount"
+        - local_assigns.fetch(:tabs).each do |tab, tab_title|
+          button.inline-flex.min-h-11.cursor-pointer.items-center.font-medium.text-primary.underline.underline-offset-2.md:min-h-8[
+            type="button" hidden=true data-tab-name=tab data-action="course-lesson#seek" ] = tab_title
+
     section.space-y-3 hidden=true data-course-lesson-target="mistakes"
       h3.text-sm.font-semibold.uppercase.tracking-wide.text-muted-foreground = t("course.mistakes")
       ol.space-y-3 data-course-lesson-target="copies"
 
+  - if authenticated?
+    = render("course/feedback")
+
   .space-y-3
     - if @next
       .space-y-3.rounded-2xl.border.border-brand.p-4 class="bg-brand-soft"
-        p.text-xs.font-medium.uppercase.tracking-wide.text-brand = t("course.next_lesson")
-        p.break-words.text-lg.font-bold.leading-snug = "#{@next.number} · #{@next.heading(locale)}"
+        = link_to course_lesson_path(@next), class: "#{primary} max-w-full" do
+          span.truncate = t("course.next_go", title: "#{@next.number} · #{@next.heading(locale)}")
+          - if @next.minutes.positive?
+            span.shrink-0.whitespace-pre = t("course.next_minutes", count: @next.minutes)
         - if (situation = @next.situation_for(locale)).present?
           p.text-sm.leading-relaxed.text-muted-foreground = persona_text(situation, @next.situation_in(locale), interactive: false)
-        = link_to t("course.next_open"), course_lesson_path(@next), class: primary
     - if @previous
       = link_to "← #{@previous.heading(locale)}", course_lesson_path(@previous), class: "inline-flex min-h-11 min-w-0 items-center break-words text-sm text-muted-foreground hover:text-foreground md:min-h-8"

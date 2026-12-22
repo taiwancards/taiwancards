@@ -60,7 +60,7 @@ RSpec.describe "Kanji bridge for Japanese readers", :no_auth do
     it "lists the shifted words with their note, by level" do
       word!("勉強", grade: 2)
 
-      get("/ja/kanji", params: {section: "meanings", level: 2})
+      get("/ja/kanji", params: {section: "meanings", level: 3})
 
       expect(response.body).to(
         include("勉強", "無理に、しぶしぶ", "日本語の勉強の意味ではありません")

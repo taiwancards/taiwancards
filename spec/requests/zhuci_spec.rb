@@ -450,8 +450,8 @@ RSpec.describe "Mood particles" do
         eq(
           [
             [
-              "ㄊㄚ ㄌㄧㄝˇ ㄗㄨㄟˇ ㄒㄧㄠˋ ㄋㄚˋ ㄋㄧˇ ˙ㄌㄧㄝ",
-              "tā liězuǐ xiào nà nǐ lie"
+              "ㄊㄚ ㄌㄧㄝˊˇ ㄗㄨㄟˇ ㄒㄧㄠˋ ㄋㄚˋ ㄋㄧˇ ˙ㄌㄧㄝ",
+              "tā liéˇzuǐ xiào nà nǐ lie"
             ],
             ["ㄋㄚˋ ㄋㄧˇ ˙ㄌㄧ", "nà nǐ li"]
           ]

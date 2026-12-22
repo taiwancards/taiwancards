@@ -160,7 +160,7 @@ en:
     tocfl: Taiwan's national Mandarin proficiency exam and its level scale, from Novice up to Band C.
     tbcl: "The Taiwan Benchmarks for the Chinese Language: Taiwan's national seven-level standard for teaching Mandarin as a second language."
     zhuyin: Taiwan's phonetic alphabet, ㄅㄆㄇㄈ. Children learn it instead of pinyin, and it is how people type.
-    pinyin: Writing Mandarin syllables in Latin letters. Primary in China, a secondary aid in Taiwan.
+    pinyin: "Mandarin syllables in Latin letters, not read as in English: q is close to ch. Primary in China, a secondary aid in Taiwan."
     putonghua: The standard of Mandarin adopted in the People's Republic of China.
     hokkien: Taiwanese Hokkien, a Southern Min language spoken by a large share of Taiwan's population. It is a separate language, not a dialect of Mandarin.
     hanzi: The full character forms kept in Taiwan, Hong Kong and Macau, as opposed to the simplified set used in China.
@@ -192,7 +192,7 @@ en:
       to children this year.
     percent: "%{value}%"
     young: "0–14: %{value}%"
-    pmi: "PMI %{value}"
+    pmi: "strength %{value}"
     tone: "Tone %{n}"
     tabs:
       pick: Pick a name
@@ -212,7 +212,7 @@ en:
       two_characters: Two characters
       one_character: One character
       qualities: What it should say about you
-      qualities_note: One or two. Three already thins the pool badly.
+      qualities_note: One or two. With three, few characters are left.
       strokes: Writing
       rarity: How common
       any: No preference
@@ -223,14 +223,14 @@ en:
       closeness: Like your own ⟷ typical
       official: I will use this on official paperwork in Taiwan
       submit: Show options
-      badge_pair: pair PMI
+      badge_pair: pair strength
       badge_contour: tone pattern
-      badge_repeat: repeated tone, usually avoided
+      badge_repeat: repeated tone, a little less common
       badge_strokes: strokes
       disclaimer: >-
-        This is not a finished name and not a recommendation for you personally. It is register statistics
-        — which characters and combinations turn up more often than others. A name is chosen together with
-        someone who grew up with the language; treat this list as material for that conversation.
+        This is not a finished name and not a recommendation for you personally. It is statistics: which characters
+        and combinations turn up more often than others. A name is chosen together with someone who grew up with the
+        language; treat this list as material for that conversation.
       results_note: Five candidates, each with the reasoning. Change your answers and the list rebuilds.
       why_heading: Why this combination works
       vibes:
@@ -248,32 +248,31 @@ en:
         meaning_single: "The meaning rests on %{text} — %{first}; the other character is there for the sound."
         meaning_solo: "A single character, and it is about %{first}: short given names are rarer in Taiwan, so this one sticks."
         meaning_plain: >-
-          These characters were not picked out of a dictionary: a Taiwanese reader takes a name like this
-          as a mood rather than a sentence.
+          These characters carry no single clear message: a Taiwanese reader takes a name like this as a mood rather
+          than a sentence.
         sound_common: >-
-          The %{tones} melody is one of the most ordinary shapes a Taiwanese name takes, and the mouth
-          finds it without stumbling.
+          The %{tones} melody is one of the most ordinary shapes a Taiwanese name takes, and it is easy to say.
         sound_rare: >-
           The %{tones} tone pattern is uncommon, so the name sounds like its own thing while staying easy
           to say.
-        sound_repeat: Two identical tones in a row is a shape Taiwan avoids — together it sounds flat.
+        sound_repeat: Both given-name characters have the same tone. This is a little less common in Taiwan, though many names do it.
         pair_strong: >-
-          These two characters really do go together: the pair turns up in the register far more often
-          than chance would give, so the name lands as a real one rather than something assembled.
+          These two characters really do go together: the pair turns up in real names far more often than chance
+          would give, so the name lands as a real one rather than something assembled.
         pair_fresh: >-
-          The register has no ready-made pairing here, so the name reads as yours rather than as one
-          taken off a list.
+          This is not a common pairing in the names we counted, so the name reads as yours rather than as one taken
+          off a list.
         era_match: Both characters are current for your generation — neither a grandparent's name nor a baby's.
         era_older: >-
-          The characters run older than your generation: the name carries a parent's era, which Taiwan
-          tends to hear as solidity.
+          These characters were more common before your generation: the name sounds a little older than you, which in
+          Taiwan tends to come across as solid.
         era_recent: This is what children born recently are called — the name will sound pointedly young.
         rare_char: "The character %{text} is uncommon: people remember the name at once but will ask how to write it."
         gender_male: Clearly male to the ear.
         gender_female: Clearly female to the ear.
         gender_neutral: Neutral on gender — in Taiwan names like this belong to men and women alike.
         echo: The sound echoes your real name, so the connection is audible the moment you introduce yourself.
-        official: "It will print cleanly on paperwork: both characters are in the standard set."
+        official: "It will print cleanly on paperwork: every character is in the standard set."
     cohort_filter: "Generation"
     position_filter: "Position and tone"
     cohorts:
@@ -306,8 +305,8 @@ en:
     pairs:
       heading: Pairs that go together
       body: >-
-        Ranked by pointwise mutual information: how much more often these two characters appear together
-        than chance would give. A high score means the pair is a real convention, not a coincidence.
+        Ranked by how much more often these two characters appear together than chance would give. A high score means
+        the pair is a real convention, not a coincidence.
     shape:
       example_surname: surname
       example_given: given name
@@ -320,12 +319,12 @@ en:
     characters:
       heading: Characters that appear in given names
       body: >-
-        Ranked by how often they occur in registered given names, each linked to its dictionary entry
-        so you can read what it actually means.
+        Ranked by how often they occur in the given names we counted, each linked to its dictionary entry so you can
+        read what it actually means.
       caution: >-
-        A character carries its dictionary meaning, its sound, and the company it keeps. Meaning alone
-        does not make a name work — homophones, register and the pairing with a surname all matter,
-        which is why this page shows evidence rather than suggestions.
+        A character carries its dictionary meaning, its sound, and the company it keeps. Meaning alone does not make
+        a name work — homophones, style and the pairing with a surname all matter, which is why this page shows
+        evidence rather than suggestions.
       none: Nothing matches those filters together.
     given:
       heading: Given names in the record
@@ -415,6 +414,9 @@ en:
       The language of the interface and of everything in it. It switches more than buttons and menus: word
       meanings, notes, grammar explanations and breakdowns are all written in every language and move with
       it.
+    han_font:
+      kai: "Character font: brush-style (kaishu)"
+      sans: "Character font: sans-serif"
     readings_toggle: Zhuyin and pinyin
     audio_rate_toggle: Audio speed
     audio_rate_hint: >-
@@ -422,9 +424,10 @@ en:
       stay where they are. It applies to every listen button until you change it.
     script_setup_hint: "How the language is shown: zhuyin and pinyin — and the language you read the site in."
     readings_hint: >-
-      Readings above the characters, in three steps: zhuyin alone, zhuyin with pinyin, and nothing at all.
-      Pinyin never comes without zhuyin — Taiwan reads by zhuyin. Zhuyin alone by default, and whatever you
-      pick holds on every page until you change it.
+      Readings above the characters, in three steps: zhuyin alone, zhuyin with pinyin, and nothing at all. Zhuyin is
+      Taiwan's own set of signs for sounds. Pinyin, in Latin letters, is not read as in English, so it never comes
+      alone. Zhuyin alone by default, and whatever you pick holds on every page until you change it. Where a tone
+      changes in speech, you see the spoken tone, with the dictionary tone small beside it.
     locale_switch: EN
     textbook: Book lessons
     phrase_drills: Phrases
@@ -461,7 +464,7 @@ en:
     everyday: Everyday life
     variants: Vocabulary differences
     names: Taiwanese names
-    metro: Taipei metro
+    metro: Metro in Taiwan
     calendar: Festivals & calendar
     medicine: Medicine & hospitals
     culture: Taiwan culture notes
@@ -496,9 +499,9 @@ en:
       characters: "Characters in full: readings, strokes, writing animation, etymology, words by reading."
       dict: "Words and collocations: numbered senses, thesaurus, measure words, corpus examples."
       sentences: "The sentence corpus, filtered by level, register and how exact the level is."
-      chengyu: "成語 idioms faceted by tone, type and difficulty band."
+      chengyu: "成語 idioms filtered by connotation, type and difficulty."
       liangci: "Measure words: what they go with, live examples, and a game to make them stick."
-      tbcl: "TBCL word lists across seven bands, with your progress highlighted."
+      tbcl: "TBCL word lists across seven grades, with your progress highlighted."
       tocfl: "TOCFL word lists by level, with your progress highlighted."
       tocfl-exam: "How the TOCFL runs on test day, how it is scored, and what each level opens up."
       practice-zhuyin: "What a syllable is made of — initials, finals, tones, and the usual confusions."
@@ -521,7 +524,7 @@ en:
       everyday: "Vocabulary by scene: food, drinks, transport, paperwork, weather, slang."
       phrases: "186 patterns across 17 scenes, including the half you only need to understand."
       notices: "Medicine bags, payslips, bills, leases, contact books and building notices, read field by field."
-      metro: "The Taipei metro map, every station with its meaning and reading."
+      metro: "Metro and light rail maps for Taipei, Taoyuan, Taichung and Kaohsiung, with a reading for every station."
       calendar: "The lunar calendar, festivals, seasonal words and two date converters."
       medicine: "How to make yourself understood at the pharmacy and the hospital."
       culture: "Short notes on how life in Taiwan works, from shift rosters to receipts and festivals."
@@ -541,7 +544,7 @@ en:
     level_n: "Level %{n}"
     level_hint: "Difficulty score: %{score} of 1000"
     any_level: Any level
-    search_placeholder: Find a sentence by hanzi or translation
+    search_placeholder: Find a sentence by characters or translation
     curriculum: Curriculum
     any_grade: Any
     grade_hint: "%{scheme} level %{level}"
@@ -637,9 +640,19 @@ en:
       other: "%{count} tasks left"
     next_tab: "Next: %{tab} →"
     lesson_done: "Lesson done · %{score} of %{total}"
+    left: "%{number} left:"
     mistakes: "Once more: your mistakes"
-    next_lesson: Next lesson
-    next_open: Open the lesson
+    next_go: "Next: %{title}"
+    next_minutes: " · %{count} min"
+    feedback:
+      question: How was this lesson?
+      clear: Clear
+      partly: Hard in places
+      unclear: Not clear
+      report: Report a mistake
+      placeholder: "What's wrong, and where?"
+      send: Send
+      thanks: "Thanks, we'll take a look."
     previously: In the previous lesson
     grammar_in_lesson: In this lesson
     grammar_full: "Full grammar lesson →"
@@ -677,7 +690,7 @@ en:
     deck_prefix: "Course %{number}"
     save_progress: Save progress
     save_hint: The score is stored once you have worked through the tasks.
-    lesson_save_hint: The lesson counts by itself once every task is answered.
+    lesson_save_hint: The lesson is marked as done once you have answered every task on this tab.
     you_will_say: After this lesson you can say
     sign_in: Sign in
     sign_in_hint_html: "%{link} to keep your score and turn the words of the lesson into cards."
@@ -798,7 +811,7 @@ en:
     plays_once: "heard once"
     plays_twice: "heard twice"
     plays_many: "heard %{count} times"
-    setup_title: "How do you want to sit it?"
+    setup_title: "How do you want to take it?"
     practice_hint: "Move freely between questions, replay the audio as often as you like and check any answer as you go."
     exam_hint_listening: "The official recording runs by itself in the official order, with the official number of plays and pauses. No pausing, skipping or replaying, but you can still mark answers while it moves on."
     exam_hint_reading: "The whole test under its official %{minutes}-minute countdown. Move around the test freely; it is handed in automatically when time runs out."
@@ -886,6 +899,7 @@ en:
     confirm: Are you sure?
     someone: Someone
   desk:
+    placement_resume: "Continue the placement test"
     start_hint: "Right now: today's cards"
     on_desk: On deck
     due: Due
@@ -986,7 +1000,7 @@ en:
   next_step:
     starter:
       title: "First steps: sounds and zhuyin"
-      body: "Short lessons on the sounds and zhuyin; the words from them become your first cards."
+      body: "Short lessons on the sounds and on zhuyin, the signs Taiwan writes them with. Their words become your first cards."
     review:
       title: Review due cards
       body: You are about to forget these cards; a few minutes now saves relearning later.
@@ -1015,6 +1029,18 @@ en:
     title: "Lesson %{number} · %{title}"
     deck: First words
     leave: Leave the lesson
+    intro_meta:
+      one: "Lesson %{number} of %{total} · about %{count} minute"
+      other: "Lesson %{number} of %{total} · about %{count} minutes"
+    intro_goal: "By the end you will read and say:"
+    intro_symbols:
+      one: "%{count} new symbol"
+      other: "%{count} new symbols"
+    intro_words:
+      one: "%{count} word"
+      other: "%{count} words"
+    start: "Start"
+    intro_skip: "Can you already read zhuyin? Go straight to the course"
     new_symbol: New symbol
     which_symbol: Which symbol do you hear?
     capsule: In two lines
@@ -1035,14 +1061,9 @@ en:
     tone_shift: "The tone shifts inside this word. Say it in one breath: %{word}."
     say_it: Say it aloud
     say_hint: "Optional, but saying it once makes the word stick much better."
-    finish_kicker: Done
-    finish_title:
-      one: You know %{count} new word
-      other: You know %{count} new words
-    finish_body: "They go into your “First words” deck, and the app brings them back right before you would forget them."
-    finish: Finish the lesson
     done_kicker: "Lesson %{done} of %{total}"
     done_title: Lesson complete
+    done_phrase: "You can now say:"
     done_body:
       one: This word is now in your deck
       other: These %{count} words are now in your deck
@@ -1065,7 +1086,7 @@ en:
       title: "Sounds and zhuyin"
       heading: "First steps"
       chip: "before Novice 1"
-      lede: "Can't read zhuyin yet? Start here: short lessons with the sounds, the tones and your first words. Already read it? Go straight to Novice 1."
+      lede: "New to zhuyin, Taiwan's signs for sounds? Start here: short lessons with the sounds, the tones and your first words. Already read it? Go straight to Novice 1."
   mail_links:
     note: Links in this email open TaiwanCards already signed in to your account, so one click takes you to the right page. Please don't forward this email.
     opening:
@@ -1094,7 +1115,7 @@ en:
       when: When to remind me
       auto:
         title: Automatically
-        hint: "At your usual study time, and only when cards are waiting: after a break of 2, 7 and 21 days. Never more than one email a day, and we go quiet after three unanswered ones."
+        hint: "At your usual study time, and only when cards are waiting: after a break of 2 and 7 days. Never more than one email a day, and we go quiet after three unanswered ones."
       fixed:
         title: On the days and time I choose
         hint: "One email on each chosen day at that hour, with a set of cards worth doing. No other reminders. If you have already studied that day or nothing is waiting, there is no email."
@@ -1154,18 +1175,8 @@ en:
         title:
           one: card to get back into rhythm
           other: cards to get back into rhythm
-        body: "A week off happens, and your progress is saved. We picked a small batch of the cards that matter most — about %{minutes} min. The rest will follow gradually."
+        body: "A week off happens, and your progress is saved. Here's a short batch to start with — about %{minutes} min. The rest will come back a little at a time, not all at once."
         button: Back to my words
-      last_call:
-        subject: Everything you've learned is saved
-        preheader: Last reminder — after this we won't bother you.
-        title:
-          one: card for an easy comeback
-          other: cards for an easy comeback
-        body:
-          - "Three weeks is a real break, but your words haven't gone anywhere. Start with a small batch — about %{minutes} min."
-          - This is the last reminder. We won't write again until you come back on your own.
-        button: Come back
       scheduled:
         subject:
           one: "Your study time: %{count} card, about %{minutes} min"
@@ -1194,7 +1205,7 @@ en:
       tocfl:
         title: Preparing for TOCFL
         short: TOCFL
-        tagline: An exam and a date — we count the days and the daily load
+        tagline: Taiwan's official Mandarin exam — we count the days and the daily load
         body: You have an exam and a date. The home page counts the days, the daily quota and your readiness by level.
         home:
           - Countdown to the exam and the day's quota
@@ -1543,7 +1554,7 @@ en:
     of: "%{known} / %{total}"
     peak: "max %{count}"
     coverage_tocfl: TOCFL levels
-    coverage_tbcl: TBCL bands
+    coverage_tbcl: TBCL grades
     coverage_hint: dark is known, light is started
     skills: Skills
     skills_hint: known out of started, skill by skill
@@ -1668,7 +1679,7 @@ en:
     series:
       title: "Phonetic series"
       payoff: "%{count} characters share it; %{percent}%% of them still read %{rime} today."
-      diverged: "They rhymed together in Middle Chinese (%{group} group) and have drifted apart since — learn these one by one."
+      diverged: "They rhymed some 1,400 years ago (%{group} group) and have drifted apart since — learn these one by one."
     confusable:
       title: "Easy to confuse"
       note: "Same components, different character. Look twice."
@@ -1706,9 +1717,9 @@ en:
     etymology_translated: Our translation.
     etymology_types:
       pictographic: pictogram
-      ideographic: ideogrammic compound
-      pictophonetic: phono-semantic compound
-    decomposition: Decomposition
+      ideographic: combined meanings
+      pictophonetic: meaning + sound
+    decomposition: Components
     ids:
       left_right: left · right
       top_bottom: top · bottom
@@ -1722,8 +1733,8 @@ en:
       surround_tr: surround upper-right
       surround_bl: surround lower-left
       overlap: overlaid
-    semantic: Semantic
-    phonetic: Phonetic
+    semantic: Meaning part
+    phonetic: Sound part
     readings: Readings
     several_readings:
       one: "破音字: this character has %{count} reading, each with its own meaning and words"
@@ -1741,16 +1752,16 @@ en:
     tocfl:
       "n": noun
       v: verb
-      vi: intransitive verb
-      vs: state verb
-      vst: transitive state verb
-      vp: process verb
-      vpt: transitive process verb
+      vi: verb without an object
+      vs: adjective (works as a verb)
+      vst: state verb with an object
+      vp: change-of-state verb
+      vpt: change-of-state verb with an object
       v_sep: separable verb
-      vp_sep: separable process verb
+      vp_sep: separable change-of-state verb
       vs_sep: separable state verb
-      vs_attr: attributive-only state verb
-      vs_pred: predicative-only state verb
+      vs_attr: adjective, only before a noun
+      vs_pred: adjective, never before a noun
       vaux: auxiliary verb
       adv: adverb
       conj: conjunction
@@ -1821,21 +1832,21 @@ en:
       core: Core particles
       taiwan: Taiwan's everyday
       tails: Tails and set phrases
-      cluster: Clusters
+      cluster: Pairs
       chat: Chat spellings
   liangci:
     title: Measure words 量詞
-    subtitle: Taiwanese Mandarin classifiers — what each one counts, which nouns it goes with, and how it looks in real sentences.
+    subtitle: "The measure words of Taiwanese Mandarin: what each one counts, which nouns it goes with, and how it looks in real sentences."
     all: All
     play: Play
-    game_title: Classifier game
+    game_title: Measure word game
     game_hint: Swipe the noun toward the correct measure word (arrow keys work too).
     game_prompt: Which measure word?
     back: Measure words
     used_with: Nouns it counts
     used_with_hint: "%{count} nouns, easiest first."
     examples: In sentences
-    examples_hint: From our corpora, simplest sentences first. The number + classifier + noun is highlighted.
+    examples_hint: From our corpora, simplest sentences first. The number + measure word + noun is highlighted.
     as_character: As a character
     as_word: As a word
     as_measure_word: As a measure word
@@ -1851,7 +1862,7 @@ en:
       container: Containers
       partition: Portions
       temporary: Improvised
-      verbal: Verbal
+      verbal: Actions
       measurement: Units
       time: Time
     category_hints:
@@ -1884,7 +1895,7 @@ en:
     data_pron: Pronunciation
     data_pron_none: Nothing recorded yet.
     data_pron_line: "%{syllables} syllables, %{attempts} attempts, average %{average}"
-    data_excluded: "Not exported: the page-visit log and your Google tokens — those are credentials, not progress."
+    data_excluded: "Not exported: the page-visit log and your Google tokens — neither is study progress."
     export_full: Download all my data
     mobile_tabs: Bottom bar on your phone
     google_backup_hint: Connect your Google account to sign in with one tap. Drive backup is a separate step you can take later on the backup tab.
@@ -1993,7 +2004,7 @@ en:
     semantics_title: Meaning components
     semantics_lede: The component sets the field of meaning. The squeezed form next to the free one is how it actually appears inside a character.
     series_title: Phonetic series
-    series_lede: Characters sharing a phonetic component. Watch where the reading holds and where it drifts.
+    series_lede: Characters sharing a sound component. Watch where the reading holds and where it drifts.
     phonetic_label: phonetic
     walkthrough_title: Reading a character you have never seen
     misses: fails here
@@ -2025,11 +2036,11 @@ en:
       due: Due
     summary:
       reviews: Reviews
-      entities: Entities
+      entities: Items
       accuracy: Accuracy
       breakdown: again · hard · good · easy
     table:
-      entity: Entity
+      entity: Item
       meaning: Meaning
       facets: Skills
       reps: Reps
@@ -2042,13 +2053,13 @@ en:
       new: new
     facets:
       recognition: Recognition
-      production: Production
+      production: Recall
       reading: Reading
       tone: Tone
       writing: Writing
     facet_short:
       recognition: rec
-      production: prod
+      production: recall
       reading: read
       tone: tone
       writing: write
@@ -2056,30 +2067,30 @@ en:
     title: "How it combines"
     relations:
       modifier: "described as"
-      modified: "heads it takes"
+      modified: "words it describes"
       manner: "done how"
-      complement: "result of it"
+      complement: "how, or with what result"
       degree: "with degree"
-      resultative: "with a complement"
-      aspect: "with an aspect"
+      resultative: "with a result word"
+      aspect: "with 了, 過 or 著"
       negated: "negated by"
       preposition: "after a preposition"
       disposal: "in a 把 sentence"
-      passive: "agent in a passive"
+      passive: "done by whom (被)"
       classifier: "counted with"
       construction: "in a construction"
   search:
     title: Search
     grammar_title: Grammar
-    placeholder: Search anything — hanzi, pinyin, zhuyin, meaning…
-    prompt: Type hanzi, pinyin with or without tones, zhuyin, or a meaning.
+    placeholder: Search anything — characters, pinyin, zhuyin, meaning…
+    prompt: Type characters, pinyin with or without tones, zhuyin, or a meaning.
     empty: Nothing found for “%{query}”.
     show_all: Show everything
     showing_best: the %{count} closest are here
     found: "Found: %{count}"
     found_capped: More than %{count} — showing the first %{count}
     field_text: Writing or meaning
-    field_text_hint: Hanzi, or a word in any of the site's languages
+    field_text_hint: Characters, or a word in any of the site's languages
     field_pinyin: Pinyin
     field_pinyin_hint: "Tones as marks or as digits, spaced or not: nǐhǎo = ni3hao3 = ni hao"
     field_zhuyin: Zhuyin
@@ -2141,9 +2152,9 @@ en:
     reset: Reset
     found: "Found: %{count}"
     empty: Nothing matches those filters.
-    register: Register
+    register: Style
     top_n: top %{n}
-    approximate_hint: "units not covered: %{count}"
+    approximate_hint: "estimate; words not in the dictionary: %{count}"
     difficulty: difficulty %{value}
     source_link: source
     open: Open the sentence
@@ -2216,13 +2227,43 @@ en:
       easy: Easier
       medium: Medium
       hard: Harder
+  character_sheet:
+    title: Grade %{n} characters
+    link: Character table
+    lede: "%{count} characters: every character in TBCL grade %{n} words, plus the ones you need most for daily life in Taiwan. Ordered from most to least frequent."
+    columns: Columns
+    print: Print
+    paper: Paper
+    character: Character
+    reading: Reading
+    pinyin: Pinyin
+    meaning: Meaning
+    words: Words
+    word3: Third word
+    radical: Radical
+    structure: Components
+    cangjie: Cangjie
+    sentence: Sentence
+    source: Source
+    frequency: Frequency
+    semantic: meaning
+    phonetic: sound
+    source_tbcl: TBCL
+    source_life: daily life
+    labels:
+      literary: "literary"
+      surname: "surname"
+      name: "in personal names"
+      place: "place name"
+      northern: "northern colloquial"
+      same_as: "= %{char}"
   tbcl:
     title: TBCL word lists
     back: Back to grades
     grade: Grade %{n}
     badge: TBCL %{n}
     approximate: "≈TBCL %{n}"
-    approximate_hint: "Not on the TBCL list. Read from the characters it is written with: at grade %{n} you already know enough of them."
+    approximate_hint: "Not on the TBCL list. Estimated from the characters it is written with: at grade %{n} you already know enough of them."
     words_count: "%{count} in the dictionary"
   words:
     pronounce: Pronounce
@@ -2238,17 +2279,17 @@ en:
     senses: Senses
     senses_source: Sense order and examples follow 教育部《國語辭典簡編本》; translations are ours.
     etymology: Origin
-    taiwan_specific: Taiwanese
+    taiwan_specific: Taiwan usage
     taiwan_specific_hint: Marked as specifically used in Taiwan
     page_use: "On a topic page:"
     variant_forms: "Spellings:"
     variant_main: main
     score_hint: "Difficulty rank across the whole dictionary: 1 is the simplest and most frequent, 999 the rarest and hardest"
     register_mix: Speech styles
-    register_mix_note: "Shares are rescaled so that every register weighs the same as in a balanced corpus: a flat %{neutral}% means a stylistically neutral word. Measured on %{count} occurrences."
+    register_mix_note: "Counted as if every style had the same amount of text: about %{neutral}% in each means a neutral word. Based on %{count} uses."
     register_mix_thin: Few occurrences, so the profile is pulled toward neutral.
-    register_mix_missing: no corpus for this register — not estimated
-    register_mix_sentence_note: "Assembled from the styles of the words in it: the more a word is tied to one register, the heavier its vote, while words that live everywhere do not vote at all. Words that voted: %{count}; a flat %{neutral}% means a stylistically neutral sentence."
+    register_mix_missing: not enough texts in this style to estimate
+    register_mix_sentence_note: "Worked out from the words in it: words tied to one style count most, words at home in every style do not count. Words counted: %{count}; about %{neutral}% in each style means a neutral sentence."
     all_sentences: All sentences with this word →
     all_levels: All
     tocfl_levels: TOCFL level
@@ -2284,9 +2325,9 @@ en:
       "3": "Third tone"
       "4": "Fourth tone"
     segments_title: Not only the tones
-    segments_lede: Two differences in the segments themselves, audible constantly and worth knowing from the start.
+    segments_lede: Two differences in the consonants and vowels, audible constantly and worth knowing from the start.
     segments:
-      retroflex: The retroflexes ㄓ ㄔ ㄕ often merge with ㄗ ㄘ ㄙ in Taiwanese speech. In everyday talk 知 and 資 can sound alike.
+      retroflex: The curled-tongue sounds ㄓ ㄔ ㄕ often merge with ㄗ ㄘ ㄙ in Taiwanese speech. In everyday talk 知 and 資 can sound alike.
       nasal: The finals -ing and -eng have largely merged with -in and -en. This is a settled feature, not carelessness.
     practice_cta: Open the tone drill →
     chart:
@@ -2317,8 +2358,8 @@ en:
     myth_body: Context genuinely helps, and words never occur in a vacuum. But context corrects what the listener has already heard; it does not stand in for hearing. A native speaker parses tone automatically, before any interpretation, and a wrong tone is not received as an absent tone. It is received as a different tone — so it misleads actively rather than passively.
     cannot_title: Not producing a tone is not an option
     cannot_body: "This point is technical rather than motivational. Any syllable you utter has a pitch and a pitch movement, or it would not have sounded at all. The only question is whether that contour matches the one required. Skipping tone work does not give you neutral speech; it gives you English intonation laid over Mandarin syllables — a rise at the end of every question, a fall at the end of every statement, extra height on whatever you stress, and weak syllables swallowed the way English swallows them. Each of those is heard as a tone. The tone may not exist for your ear, but it always exists for the person listening."
-    cumulative_title: It is not really about minimal pairs
-    cumulative_body: "Tones are usually introduced through 媽 麻 馬 罵, which leaves the impression that the risk is limited to rare collisions. In practice the damage is cumulative rather than lexical: with systematically wrong tones each individual word may still be guessable, while a whole sentence is not, because the listener has to try alternatives faster than you are speaking."
+    cumulative_title: It is not really about mixing up two words
+    cumulative_body: "Tones are usually introduced through 媽 mā, 麻 má, 馬 mǎ, 罵 mà, which leaves the impression that the risk is limited to rare collisions. In practice the damage adds up: with systematically wrong tones each individual word may still be guessable, while a whole sentence is not, because the listener has to try alternatives faster than you are speaking."
     four_title: The four tones
     four_lede: "The numbers in brackets show the pitch, from 1 (low) to 5 (high)."
     tones:
@@ -2350,12 +2391,12 @@ en:
     words_lede: The two standards give some everyday words a different dictionary tone. Learn the Taiwanese one.
     words_word: Word
     sandhi_title: Two rules that change the tone
-    sandhi_lede: "One tone is written and another is spoken. For the third tone the written form does not change: the dictionary, the zhuyin and the pinyin all keep the original. For 一 and 不 practice varies: dictionaries keep the base tone, while textbooks often write the changed one, as the examples below do."
+    sandhi_lede: "One tone is written and another is spoken. Dictionaries keep the original tone, always for the third tone and usually for 一 and 不, while textbooks often write the changed one. On this site every reading shows the spoken tone, with the dictionary tone small beside it."
     third_title: A third tone before a third tone
     third_body: When two third tones follow each other, the first is pronounced as a second. 你好 is written ㄋㄧˇ ㄏㄠˇ but sounds like ní hǎo. The rule works on what is spoken rather than on the dictionary form, so it applies across word boundaries too.
     third_three: "With three third tones in a row the result depends on how the phrase divides in meaning. In 我很好 the pair 很好 holds together, so 很 changes and 我 stays low before it: wǒ hén hǎo; said quickly, 我 often rises too, giving wó hén hǎo. Where the first two syllables belong together, as in 展覽館, both change: zhán lán guǎn. There is nothing to memorize: the rule applies to whichever syllables you actually group together."
     yi_title: 一 and 不
-    yi_body: The tone of these two syllables depends on what follows.
+    yi_body: The tone of these two syllables depends on what follows, the way English "a" becomes "an" before a vowel.
     yi_rules:
       yi_alone: "一 on its own, at the end, and in ordinals — first tone: yī, 第一 dì yī."
       yi_before4: "一 before a fourth tone — second: 一定 yí dìng, 一樣 yí yàng."
@@ -2364,7 +2405,7 @@ en:
       bu_other: "不 everywhere else — fourth: 不好 bù hǎo, 不能 bù néng."
     practice_title: Practice
     practice_body: "Below is a listening drill: a syllable plays and you name the tone. It records no progress and feeds nothing into your reviews — it is pure drilling, and you can leave at any moment."
-    practice_pending: "Practicing tone production aloud is not available yet: it arrives once speech recognition with contour checking and Taiwanese norms is connected. For now only recognition by ear is trained."
+    practice_aloud: "This drill trains only your ear. To say the tones aloud and have them checked, open the pronunciation practice."
     drill:
       title: Tone drill by ear
       lede: "A syllable plays and you name the tone. Nothing is recorded and your reviews are untouched: this is pure practice, and you can leave whenever you like."
@@ -2522,7 +2563,7 @@ en:
     approximate_hint_tbcl: "Not on the TOCFL list. Carried over from TBCL grade %{grade}: its words usually turn up at %{n}."
     badge: TOCFL %{n}
     novice: Novice %{n}
-    approximate_hint: "Not on the TOCFL list. Read from the words it is built from: at %{n} you already know enough of them."
+    approximate_hint: "Not on the TOCFL list. Estimated from the words it is built from: at %{n} you already know enough of them."
     title: TOCFL readiness
     subtitle: Your progress toward each official level — counts every character and word you've learned anywhere.
     back: TOCFL
@@ -2580,7 +2621,7 @@ en:
     title: Pronunciation
     subtitle: Say the word — your tones and syllables are graded locally against the Taiwan reading.
     another: Another word
-    prelisten: Pre-listen
+    prelisten: Listen first
     prelisten_hint: Plays the word first, then records after half a second.
     drill: Say the whole word, but watch
     drill_skip: We'll come back to this one — moving on.
@@ -2658,7 +2699,7 @@ en:
             note: a two in the units is 二 as well
           - huayu: 兩百
             value: "200"
-            note: 兩 before 百; Taiwan does not say 二百
+            note: "兩 before 百: in Taiwan people usually say 兩百, though 二百 is also correct"
           - huayu: 兩千三百二十二
             value: "2322"
             note: 兩 before 千, 二 in the tens and ones — all in one number
@@ -2683,7 +2724,7 @@ en:
     done_title: Run complete
     restart: Again
     system_title: Digits group in fours, not threes
-    system_body: European languages cut a number every three digits; Mandarin cuts every four. That is why 'million' is not its own word but 一百萬 — a hundred 萬. The easiest way in is to mentally place a space every four digits from the right instead of every three.
+    system_body: English cuts a number every three digits; Mandarin cuts every four. That is why 'million' is not its own word but 一百萬 — a hundred 萬. The easiest way in is to mentally place a space every four digits from the right instead of every three.
     col_digits: In digits
     col_huayu: In characters
     col_western: What we would call it
@@ -2702,7 +2743,7 @@ en:
       taiwan: 民國
     stage_hint:
       glyphs: "Every character numbers need: the ten digits, 十百千萬億兆 and 兩. There are few of them, but you need all of them."
-      myriads: The anchor magnitudes. Digits are grouped in fours, the way Mandarin actually counts them.
+      myriads: The big round numbers. Digits are grouped in fours, the way Mandarin actually counts them.
       reading: "A random number in characters: say it back in digits."
       traps: "Where people slip most: 兩 versus 二, a dropped 零, and 十 in the middle of a number."
       taiwan: "Republic years: Taiwanese documents, ID cards and forms use 民國. Add 1911 to get the year you are used to."
@@ -2730,17 +2771,17 @@ en:
     leave: Go to words
     exit_hint: You can leave whenever you like — your progress is saved and the drill will be waiting here.
     blocks:
-      labial: "Labials: ㄅㄆㄇㄈ"
-      alveolar: "Alveolars: ㄉㄊㄋㄌ"
-      velar: "Velars: ㄍㄎㄏ"
-      palatal: "Palatals: ㄐㄑㄒ"
-      retroflex: "Retroflexes: ㄓㄔㄕㄖ"
-      sibilant: "Sibilants: ㄗㄘㄙ"
+      labial: "Lips: ㄅㄆㄇㄈ"
+      alveolar: "Tip of the tongue: ㄉㄊㄋㄌ"
+      velar: "Back of the tongue: ㄍㄎㄏ"
+      palatal: "Tongue tip down: ㄐㄑㄒ"
+      retroflex: "Curled tongue: ㄓㄔㄕㄖ"
+      sibilant: "Hissing: ㄗㄘㄙ"
       medial: "Medials: ㄧㄨㄩ"
       open: "Simple vowels: ㄚㄛㄜㄝ"
-      diphthong: "Diphthongs: ㄞㄟㄠㄡ"
-      nasal: "Nasal finals: ㄢㄣㄤㄥ"
-      rhotic: "Rhotic: ㄦ"
+      diphthong: "Gliding vowels: ㄞㄟㄠㄡ"
+      nasal: "Endings in n and ng: ㄢㄣㄤㄥ"
+      rhotic: "The r vowel: ㄦ"
   practice:
     about_title: Where zhuyin came from
     about:
@@ -2751,11 +2792,11 @@ en:
       hokkien: Twenty-three further symbols were created for Taiwanese Hokkien — the same system extended to another language of Taiwan.
     practice_now:
       title: Practice it right away
-      initials: Twenty-one initials, in blocks by place of articulation. Read on once these come back by ear without hesitation.
+      initials: Twenty-one initials, in blocks by where in the mouth they are made. Read on once these come back by ear without hesitation.
       finals: Sixteen finals. The same drill, with no Latin letters on screen.
       tricky: >-
-        Six spellings where pinyin hides the real rime. The drill mixes them with look-alikes, so you
-        find out whether you are reading the zhuyin or the Latin letters.
+        Six spellings where pinyin hides the real sound. The drill mixes them with look-alikes, so you find out
+        whether you are reading the zhuyin or the Latin letters.
       cta: To the listening drill →
     drill_progress_title: Sound practice
     drill_progress_hint: Fills up as you work through the sound-recognition cards and the zhuyin typing drill. Every completed run counts.
@@ -2783,7 +2824,7 @@ en:
       rows_hint: one row
       columns_hint: three rows at once
       hard_title: This one is genuinely hard
-      hard_body: "Take a column instead of a row and the sounds become almost indistinguishable: in pinyin they are written almost the same, with zhi, zi and ji a single letter apart. The only difference is the shape and place of the tongue — tip curled back toward the roof, tongue flat with its edge at the teeth, or tip down and the blade pressed to the hard palate. This is the one to listen to carefully, and getting it wrong at first is normal."
+      hard_body: "Take a column instead of a row and the sounds become almost indistinguishable: in pinyin they are written almost the same, with zhi, zi and ji a single letter apart. The only difference is the shape and place of the tongue — tip raised and slightly back, tongue flat with its edge at the teeth, or tip down and the blade pressed to the hard palate. This is the one to listen to carefully, and getting it wrong at first is normal."
       all_nine: All nine mixed together
       sets:
         zhi_chi_shi: zhi chi shi
@@ -2802,13 +2843,13 @@ en:
         body: The tongue presses behind the upper teeth. 的, 他, 你 and 了 all start here.
       velar:
         title: Back of the tongue
-        body: "The back of the tongue meets the soft palate, where English makes k and g. ㄏ is made there too, which gives it more friction than an English h — like a gentle ch in Scottish 'loch'."
+        body: "The back of the tongue meets the soft palate, where English makes k and g. ㄏ is made there too, sometimes with a light scrape, sometimes as plain as an English h."
       palatal:
         title: Only before ㄧ and ㄩ
         body: They appear only with ㄧ and ㄩ, so they can never be confused with ㄓㄔㄕ if you watch what follows.
       retroflex:
-        title: Curled tongue
-        body: "The tip curls up toward the roof of the mouth."
+        title: Tongue tip raised
+        body: "The tip rises and goes slightly back. In Taiwan the curl is light."
       sibilant:
         title: "Hissing"
         body: "The tongue lies flat with its front edge at the teeth, air in a narrow stream — a plain s-like hiss. The flat counterparts of the three above."
@@ -2832,10 +2873,10 @@ en:
         body: A medial plus a final. They need no drill of their own — they are built from symbols you have already practiced.
     finals_lede: "Everything left in the syllable after the initial consonant: a vowel, a diphthong, or a vowel with a nasal. For compound finals the recording plays the symbols one by one — run together they do not sound like the two parts in sequence."
     why_title: Why this is not a detail
-    why_body: "You can read pinyin without any preparation, and that is exactly what makes it dangerous: the letters drag your English reading along with them, and the error sets in silently. There is nothing behind a zhuyin symbol but the sound you teach it. That is precisely why Taiwan annotates readings with it."
+    why_body: "You can read pinyin without any preparation, and that is exactly what makes it dangerous: the letters drag your English reading along with them (q is not “kw”, x is not “ks”), and the error sets in silently. There is nothing behind a zhuyin symbol but the sound you teach it. That is precisely why Taiwan annotates readings with it."
     compound_audio: "A compound final: the recording plays the symbols one by one. Run together it does not sound like the two parts in sequence — see the notes on the right."
     play_symbol: Play %{symbol}
-    phonetics_card: "The full sound chart: zhuyin, pinyin, IPA, an anchor in English, and examples."
+    phonetics_card: "The full sound chart: zhuyin, pinyin, IPA, a hint in English, and examples."
     phonetics_title: Zhuyin and pinyin
     col_explanation: The catch
     col_written: Written as
@@ -2865,11 +2906,11 @@ en:
       direction_zhuyin: Zhuyin → pinyin
       direction_pinyin: Pinyin → zhuyin
       systems_html: "Zhuyin is 37 symbols that Taiwan uses to write sounds. Each one stands for one sound, with only a few shifts inside compound finals (ㄧㄢ is the main one), and you cannot invent a reading for it — you simply learn how it sounds. Pinyin writes those same sounds with Latin letters; it is there as a prop, nothing more. What to do: work through the charts below until you can recognize the symbols by ear."
-      stage_hint: "Work through it in order: consonants first, then the vowels and glides, then the full rimes, and only then whole syllables."
+      stage_hint: "Work through it in order: consonants first, then the vowels and glides, then the full finals, and only then whole syllables."
       stages:
         consonants: Consonants
         vowels: Vowels
-        finals: Rimes
+        finals: Finals
         syllables: Whole syllables
       prompt_zhuyin: Which pinyin is this?
       prompt_pinyin: Which zhuyin is this?
@@ -2880,7 +2921,7 @@ en:
       see_chart_pinyin: Pinyin chart
       card: Match zhuyin against pinyin in both directions, by swiping.
       syllable_title: How a Taiwanese Mandarin syllable is built
-      syllable_body: Every syllable is at most three slots. Only the last one is required — 一 is a bare final, 四 is an initial with no vowel written at all. Zhuyin spells the slots out; pinyin often merges or omits them.
+      syllable_body: Every syllable is at most three slots. None of them is always filled — 一 is just ㄧ, 四 is just its initial ㄙ, with no vowel written at all. Zhuyin spells the slots out; pinyin often merges or omits them.
       slots:
         initial_label: Initial 聲母
         initial_glyph: ㄓ
@@ -2890,9 +2931,9 @@ en:
         medial_body: One of three glides, ㄧ ㄨ ㄩ. This is the slot pinyin hides most often.
         final_label: Final 韻母
         final_glyph: ㄥ
-        final_body: The rime — a vowel, a diphthong, or a vowel with -n or -ng. The only required slot.
+        final_body: The end of the syllable — a vowel, a diphthong, or a vowel with -n or -ng. Most syllables have one.
       tones_title: Where the tone goes
-      tones_body: "Pinyin puts a diacritic over the main vowel: mā má mǎ mà. Zhuyin leaves the first tone unmarked and writes ˊ ˇ ˋ after the symbols — ㄇㄚ ㄇㄚˊ ㄇㄚˇ ㄇㄚˋ. The neutral tone is the exception in both: pinyin simply drops the mark, zhuyin puts a dot ˙ in front, as in ˙ㄉㄜ. Written down the page, zhuyin runs vertically to the right of the character it annotates, tone mark included."
+      tones_body: "Pinyin puts a mark over the main vowel, for pitch and not for stress: mā má mǎ mà. Zhuyin leaves the first tone unmarked and writes ˊ ˇ ˋ after the symbols — ㄇㄚ ㄇㄚˊ ㄇㄚˇ ㄇㄚˋ. The neutral tone is the exception in both: pinyin simply drops the mark, zhuyin puts a dot ˙ in front, as in ˙ㄉㄜ. Written down the page, zhuyin runs vertically to the right of the character it annotates, tone mark included."
       mismatch_title: Where pinyin misleads you
       mismatch_body: "These are not exceptions to learn by heart. They follow from one decision: to keep the spelling short, pinyin drops vowels from the middle of the syllable, reuses one letter for different sounds, and sometimes writes a letter where there is no sound at all. Zhuyin writes nothing that is not pronounced — so the zhuyin column shows what the syllable is actually made of."
       mismatch_pinyin: Pinyin
@@ -2902,29 +2943,29 @@ en:
         zhong:
           pinyin: zhong
           zhuyin: ㄓㄨㄥ
-          why: zh is ㄓ, but that o is not ㄛ. The rime -ong is really -ung, so zhuyin writes the glide ㄨ and the rime ㄥ.
+          why: zh is ㄓ, but that o is not ㄛ. It is the oo of “book” plus ng, so zhuyin writes ㄨ and ㄥ.
         jiu:
           pinyin: jiu
           zhuyin: ㄐㄧㄡ
-          why: The rime is -iou; pinyin drops the middle vowel to keep the spelling short. Zhuyin keeps ㄧ and ㄡ both.
+          why: It ends like “yo” (-iou); pinyin drops the middle vowel to keep the spelling short. Zhuyin keeps ㄧ and ㄡ both.
         hui:
           pinyin: hui
           zhuyin: ㄏㄨㄟ
-          why: The same trick — the rime is -uei, and pinyin swallows the e. Zhuyin writes ㄨ and ㄟ.
+          why: The same trick — it rhymes with “way” (-uei), and pinyin swallows the e. Zhuyin writes ㄨ and ㄟ.
         yu:
           pinyin: yu
           zhuyin: ㄩ
-          why: The y is not a consonant, it is there to carry the vowel, and the u is really ü. One sound, so zhuyin writes one symbol.
+          why: "The y is not a consonant, it is there to carry the vowel, and the u is really ü: “ee” said with rounded lips. One sound, so zhuyin writes one symbol."
         zhi:
           pinyin: zhi
           zhuyin: ㄓ
-          why: That i spells no vowel at all — it is the held retroflex tongue. Zhuyin writes nothing after ㄓ, because nothing is there.
+          why: That i spells no vowel at all — never “ee”. You just hold the zh and hum. Zhuyin writes nothing after ㄓ, because nothing is there.
         weng:
           pinyin: weng / -ong
           zhuyin: ㄨㄥ
-          why: "Two pinyin spellings for what zhuyin treats as one rime: -ong after a consonant, weng standing alone. They do not sound quite the same, but they never compete for the same position, so zhuyin writes ㄨㄥ either way."
+          why: "Two pinyin spellings for what zhuyin treats as one final: -ong after a consonant, weng standing alone. They do not sound quite the same, but they never compete for the same position, so zhuyin writes ㄨㄥ either way."
       mismatch_more_title: What to take away
-      mismatch_more_body: "A pinyin reader is constantly making silent corrections: here o is really u, here a vowel is missing, here i is not a vowel at all, here u is really ü. Every one of those corrections is a place where a wrong pronunciation can set in, and usually the learner never notices, because the spelling looks perfectly reasonable. Zhuyin asks for almost none of them: with rare exceptions such as ㄧㄢ, what is written is what is said."
+      mismatch_more_body: "A pinyin reader is constantly making silent corrections: here o is really the oo of “book”, here a vowel is missing, here i is not a vowel at all, here u is really ü. Every one of those corrections is a place where a wrong pronunciation can set in, and usually the learner never notices, because the spelling looks perfectly reasonable. Zhuyin asks for almost none of them: with rare exceptions such as ㄧㄢ, what is written is what is said."
     tones_title: Tones & sounds
     tones_card: Say syllables aloud and get tone-by-tone feedback until they're right.
     dictation_title: Dictation
@@ -2960,7 +3001,7 @@ en:
   graded:
     title: Graded reader
     lede: Short stories written for a fixed vocabulary ceiling. Everything above the ceiling is footnoted, so you can read a whole text without a dictionary.
-    method: Each tier is the N most frequent items of the TBCL standard inventory, ranked by everyday narrative use. A text stays above 90% inside its tier; every character or word above the ceiling is listed underneath with a gloss.
+    method: Each tier holds the most common characters or words of Taiwan's official TBCL list. More than 90% of a text stays inside its tier; everything above it is listed under the text with its meaning.
     empty: No texts yet.
     back: All tiers
     tier_hint: "%{count} texts"
@@ -3096,7 +3137,7 @@ en:
     data_missing: "Handwriting data isn't built yet. Run: bin/rails huayu:build_handwriting"
   radicals:
     title: Radicals
-    subtitle: The 214 Kangxi radicals — the building blocks every character is filed under.
+    subtitle: The 214 Kangxi radicals — the parts under which dictionaries file every character.
     back: Radicals
     number: Radical %{number}
     strokes_group:
@@ -3309,10 +3350,13 @@ en:
         first_cards: First cards
         due_cards: Cards waiting (2 days)
         still_due: Cards waiting (7 days)
-        last_call: Last reminder (21 days)
         scheduled: On the learner's schedule
     reviews:
       title: Card reviews
+      lessons:
+        title: Lesson ratings
+        lesson: Lesson
+        reports: Reported mistakes
       lede: "Which cards each learner swiped, by the learner's own calendar day. Only days with at least one review are listed; every card shows how it went that day."
       from: From
       to: To
@@ -3627,7 +3671,7 @@ en:
       twfilter_tables: "The tables twfilter works from: character inventories, orthographic pairs, lexical markers. Each file has its own license; all of them allow commercial use."
     open_source_title: Third-party open source we use
     fonts_title: Fonts
-    fonts_note: All three are served from our own server. We ship the kaishu face modified, as stated below.
+    fonts_note: All four are served from our own server. We ship the kaishu and Taipei Sans faces modified, as stated below.
     corpora_title: Corpora and dictionaries
     corpora_note: Every text corpus in the database, with the license it arrives under. Only sources whose license permits both free and commercial use are published here; the rest are used for statistics alone and no sentence from them is stored.
     data_title: Reference data
@@ -3653,6 +3697,7 @@ en:
       roboto: The interface face, used for Latin text and for pinyin. Self-hosted rather than loaded from Google, so no request leaves for a third party when you open a page.
       noto_sans_tc: The fallback face for traditional characters the kaishu face does not cover. Also self-hosted.
       tw_kai: "Taiwan's own kaishu brush face from the CNS11643 全字庫, published by 數位發展部. The site sets its characters in this face, and its 臺 outline is what the site logo is drawn from. We ship a subset of it: the file is reduced to the characters this app actually uses, and the logo embeds outlines taken from it, so the copy here is modified rather than original."
+      taipei_sans: "The sans-serif face for characters, switched on with the 楷｜黑 toggle in the header. Made by JT Foundry from Source Han Sans. We ship a subset in regular and bold: the files are reduced to the characters this app actually uses, so the copy here is modified rather than original."
       moe: Ministry of Education standard character forms and the set of 4,808 common characters.
       bopomofo_audio: Zhuyin symbol recordings from the MOE 國語注音符號手冊 open-components bundle, released separately under CC BY 4.0. 2017 © 教育部,國語注音符號手冊-開放部件.
       tocfl: The official TOCFL word lists, level by level, in the edition of September 23, 2024.
@@ -3755,7 +3800,7 @@ en:
     abbr_label: people say
     capital_label: capital
     full_label: full form
-    taiwan_marked: Taiwan-marked
+    taiwan_marked: Taiwan only
     pick_scenario: Pick a situation and get the words it actually calls for.
     all_scenarios: All situations
     by_origin: By origin
@@ -3793,7 +3838,7 @@ en:
       faith: Temples and festivals
     tea:
       title: "Tea: six classes and the Taiwanese scale"
-      hint: Classes differ by what was done to the leaf, not by the plant. Percentages are accepted ballparks, not constants.
+      hint: Classes differ by what was done to the leaf, not by the plant. The percentages are rough guides, not exact figures.
       scale: Taiwanese teas by rising oxidation
       notes:
         hongcha_black: Why 紅茶 is black tea and 黑茶 is not
@@ -3869,7 +3914,7 @@ en:
       心情: Moods and bad luck
       評價: Sizing people up
       討厭鬼: People you'd rather avoid
-      沒骨氣: Softies and mama's boys
+      沒骨氣: No backbone
       網路用語: Internet slang
       人生勝負: Winners and losers
       帳戶: Opening and using an account
@@ -3927,7 +3972,7 @@ en:
       政治: Politics
       同志: LGBT
       原住民族: Indigenous peoples
-      兩岸: Cross-strait politics
+      兩岸: Taiwan and China
       醫院: Hospitals and clinics
       看病: Seeing a doctor
       大學: Universities
@@ -4046,18 +4091,30 @@ en:
       glyph: Same word, different character
       word: Different word entirely
     intro:
-      reading: "These are written the same way in Taiwan and in China but said differently. 垃圾 is the one everybody notices — say lājī in Taipei and you have announced where you learned your Mandarin. Two entries need a caveat: 和 read hàn is genuinely in the Ministry of Education dictionary as the conjunction reading, but it is receding toward older speakers and broadcast news, so treat it as something to recognize rather than to produce; and 說服 really is shuìfú here, though not because China changed anything — the viral 2019 story about readings being revised was officially denied."
+      reading: "These are written the same way in Taiwan and in China but said differently. 垃圾 is the one everybody notices — say lājī in Taipei and you have announced where you learned your Mandarin. Two entries need a note: 和 as the word for “and” is read hàn. The Ministry of Education dictionary gives it as the spoken reading, and this app uses it throughout; words such as 和平 keep hé. And 說服 really is shuìfú here, though not because China changed anything — the viral 2019 story about readings being revised was officially denied."
       glyph: "Both Taiwan and Hong Kong write traditional characters, but they do not always pick the same one. These are separate Unicode characters, not font differences, so they genuinely look different on the page. 著 is the one you will meet constantly: Taiwan writes it for every reading, while Hong Kong and China split it against 着. Two of these are cases where the official standard and ordinary handwriting disagree even inside Taiwan — 汙 and 脣 are the standard forms, but you will see 污 and 唇 everywhere."
       word: "Here the regions simply use different words. Note that the Hong Kong column is mostly Cantonese vocabulary written in characters rather than a Mandarin variant — a Mandarin speaker reading 雪櫃 aloud is reading a Cantonese word. The sharpest trap in the table is 土豆: peanut in Taiwan, potato in China. They are two different words that collided in writing."
   metro:
-    title: Taipei and New Taipei metro
+    title: Metro in Taiwan
     hint: Tap any station to see how it is read.
     open_entry: Full entry
     close: Close
+    cities:
+      taipei: Taipei and New Taipei
+      taoyuan: Taoyuan
+      taichung: Taichung
+      kaohsiung: Kaohsiung
+    kinds:
+      metro: metro
+      light_rail: light rail
+    official_name: "Official English name:"
+    map_label: "Map: %{city}. The same stations are listed below."
+    zoom_in: Zoom in
+    zoom_out: Zoom out
     station_count:
       one: 1 station
       other: "%{count} stations"
-    attribution: "Map drawn from open station coordinates: OpenStreetMap contributors; station data published by Taipei Rapid Transit Corporation under Taiwan's Open Government Data License; and station data from 交通部運輸資料流通服務平臺 (Transport Data eXchange, TDX), the transport data platform of Taiwan's Ministry of Transportation and Communications. Positions are real; hollow circles are transfer stations."
+    attribution: "Map drawn from open station coordinates: OpenStreetMap contributors; station data published by Taipei Rapid Transit Corporation under Taiwan's Open Government Data License; and station data from 交通部運輸資料流通服務平臺 (Transport Data eXchange, TDX), the transport data platform of Taiwan's Ministry of Transportation and Communications. Positions are real; hollow circles are transfer stations. Station names are written the way each operator writes them."
   culture:
     title: Taiwan culture notes
     lede: "Short notes about how everyday life in Taiwan actually works. Most of them come with a lesson of the course, from first words to B1."
@@ -4114,7 +4171,7 @@ en:
         note: "Taiwan plays these rules at tournaments and its own at home."
       xiangqi:
         title: "Xiangqi, Chinese chess"
-        body: "The pieces stand on the intersections of the lines, not inside squares. The general and advisors never leave the palace, the elephant never crosses the river, the horse is blocked by an adjacent piece, and the cannon captures only across a mount. Stalemate loses, and perpetual check is forbidden."
+        body: "The pieces stand on the intersections of the lines, not inside squares. The general and advisors never leave the palace, the elephant never crosses the river, the horse is blocked by an adjacent piece, and the cannon captures only by jumping over exactly one piece. Stalemate loses, and perpetual check is forbidden."
         note: "Red and Black write the same pieces with different characters."
       go:
         title: "Go, also called weiqi"
@@ -4122,8 +4179,8 @@ en:
         note: "Many terms came from Japanese but are written with their own characters."
       tabletop:
         title: "Board games, cards and street games"
-        body: "Modern board games are called 桌遊 in Taiwan and are played in pay-by-the-hour game cafes. Beside them lives a local card canon: 大老二, 十三支, 心臟病, and the street game 暗棋, blind xiangqi on half a board."
-        note: "It also holds the words you need at any table: turns, scoring, chips, drawing for seats."
+        body: "Modern board games are called 桌遊 in Taiwan and are played in pay-by-the-hour game cafes. Beside them live the local card games 大老二, 十三支, 心臟病, and the street game 暗棋, blind xiangqi on half a board."
+        note: "This section also has the words you need at any table: turns, scoring, chips, drawing for seats."
     categories:
       game: "The games themselves"
       board: "The board"
@@ -4148,7 +4205,7 @@ en:
     year_label: Year
     today: Today is %{date} — %{lunar} in the lunar calendar.
     day_off: Public holiday
-    observed: Observed
+    observed: Not a day off
     aka: Also called
     rule: When
     food: What is eaten
@@ -4157,18 +4214,18 @@ en:
     sources: Sources
     lunar:
       title: How the lunar calendar actually works
-      months_html: "<p>A lunar month begins on the new moon and runs until the next one. That takes about 29.53 days, so a month is either <strong>29</strong> or <strong>30</strong> days — never 31, and never a fixed length you can memorize. Twelve of them come to roughly 354 days, about eleven days short of a solar year.</p><p>That shortfall is the whole story. If nothing corrected it, the new year would drift backward through the seasons and 春節 would eventually land in the summer.</p>"
+      months_html: "<p>A lunar month begins on the new moon and runs until the next one. That takes about 29.53 days, so a month is either <strong>29</strong> or <strong>30</strong> days — never 31, and never a fixed length you can memorize. Twelve of them come to roughly 354 days, about eleven days short of a solar year.</p><p>That shortfall is the whole story. If nothing corrected it, the new year would drift backward through the seasons and 春節 (Lunar New Year) would eventually land in the summer.</p>"
       days_html: "<p>Days of a lunar month are not written as bare numbers. The first ten take the prefix <strong>初</strong>: 初一, 初二, 初三 … up to 初十. Days 11 to 19 use 十 — 十一, 十二 … 十九 — and 二十 is the twentieth. From 21 the prefix is <strong>廿</strong>: 廿一, 廿二 … 廿九, and a 30-day month ends on 三十.</p><p>So <strong>初五</strong> simply means the fifth day of the month. When someone says 正月初五 they mean the fifth day of the first lunar month — no year attached, and no Gregorian date implied.</p>"
       drift_html: "<p>This is why 春節 never falls on the same Gregorian date twice in a row. The lunar year is about eleven days shorter than the solar one, so the new year slides earlier each time — and when it slides too far, a whole extra month is inserted and it jumps back late again. Over the 1950–2050 range it moves between January 21 and February 20.</p>"
       leap_html: "<p>The correction is a <strong>leap month</strong>, 閏月. Roughly seven times in every nineteen years an extra month is inserted, giving that year thirteen months and about 384 days. It is not appended at the end — it is slotted in after an existing month and takes its number: a leap month after the sixth is 閏六月, and that year has both 六月 and 閏六月.</p><p>Which month gets doubled is decided by the sun, not by a fixed rule you can recite: it depends on where the 24 solar terms fall. 2025 had 閏六月; 2033 has the rare 閏十一月.</p>"
-      terms_html: <p>Two of the traditional festivals here are not lunar at all. <strong>清明</strong> and <strong>冬至</strong> are <em>solar terms</em> — points on the sun's annual path — which is why they sit almost still in the Gregorian calendar while everything lunar wanders.</p>
+      terms_html: <p>Two of the traditional festivals here are not lunar at all. <strong>清明</strong> (Tomb Sweeping Day) and <strong>冬至</strong> (the winter solstice) are <em>solar terms</em> — points on the sun's annual path — which is why they sit almost still in the Gregorian calendar while everything lunar wanders.</p>
     minguo:
       title: 民國 year converter
       gregorian: Gregorian year
       minguo: 民國 year
       note: "%{gregorian} is 民國%{minguo}."
       before: The 民國 count starts at 1912, so there is no 民國 year here.
-      explain_html: "<p>Taiwan dates official documents by the <strong>民國</strong> era, counted from the founding of the Republic of China in <strong>1912</strong>. That year is 民國1, so the arithmetic is simply <strong>民國 = Gregorian − 1911</strong>, and it works in both directions. You will meet it on ID cards, train tickets, receipts, contracts and expiration dates, usually written as 114.09.28 rather than 2025.</p>"
+      explain_html: "<p>Taiwan dates official documents by the <strong>民國</strong> era, counted from the founding of the Republic of China in <strong>1912</strong>. That year is 民國1, so the arithmetic is simply <strong>民國 = Gregorian − 1911</strong>, and it works in both directions. You will meet it on ID cards, train tickets, receipts, contracts and expiration dates, usually written as 116.09.28 rather than 2027.</p>"
     converter:
       title: Lunar ↔ Gregorian date converter
       to_gregorian: Lunar date → Gregorian
@@ -4233,17 +4290,16 @@ en:
       the key from a shape, name a character's first key, pick the right split, and type a full code.
       Free typing lives separately, in the <strong>Cangjie trainer</strong> under Practice.</p>
     names_html: >-
-      <p>This section explains how a Taiwanese name is built and shows what Taiwan actually uses,
-      counted from the household registration record. It does not invent names for you: choosing one
-      is personal, and usually done with a Taiwanese friend or teacher.</p><p>The <strong>surname</strong>
-      is one character, inherited, written before the given name; two-character surnames exist but are
-      rare. The <strong>given name</strong> is one or two characters chosen by the family, and two is
-      the common case. The order never changes: in Mandarin the surname stays in front whatever a
-      passport prints, and you address someone by surname plus title until invited to do
-      otherwise.</p><p>On the “Pick a name” tab, characters are ranked against the same counts shown on
-      the second tab: frequency by generation, tone pattern, how firmly a pair holds together, and
-      stroke count. It hands back five candidates with the reasoning, so a shortlist is something you
-      can actually talk about.</p>
+      <p>This section explains how a Taiwanese name is built and shows what Taiwan actually uses, counted.
+      Surnames come from the household register; given names come from a separate list of about eighteen thousand real people. It does not invent names for you: choosing one is personal, and usually done with
+      a Taiwanese friend or teacher.</p><p>The <strong>surname</strong> is one character, inherited, written
+      before the given name; two-character surnames exist but are rare. The <strong>given name</strong> is one
+      or two characters chosen by the family, and two is the common case. The order never changes: in Mandarin
+      the surname stays in front whatever a passport prints, and you address someone by surname plus title
+      until invited to do otherwise.</p><p>On the “Pick a name” tab, characters are ranked against the same
+      counts shown on the second tab: frequency by generation, tone pattern, how firmly a pair holds together,
+      and stroke count. It hands back five candidates with the reasoning, so a shortlist is something you can
+      actually talk about.</p>
     desks_html: >-
       <p>A deck is built from whatever you paste: a list one per line, separated by commas, or plain running
       text — the system works it out. You can upload a file, or pull the words out of a song instead.</p><p>The
@@ -4253,25 +4309,25 @@ en:
       the dictionary. Entries run easiest first. If you already know the whole list, one button sends it
       into long-range review instead of the new-card queue.</p>
     hanzi_html: >-
-      This page takes a character apart and shows what to do with the pieces. The meaning component points
-      at a field of meaning, the phonetic one at a rough reading. In our own data the phonetic gets the
-      rime right about four times in five, so an unfamiliar character is often readable on the first try.
-      Open the sections one at a time.
+      This page takes a character apart and shows what to do with the pieces. The meaning component points at a field
+      of meaning, the phonetic one at a rough reading. In our own data the phonetic gives the right ending of the
+      syllable about four times in five, so you can often guess roughly how a new character sounds. Open the sections
+      one at a time.
     triage_html: >-
-      <p>A quick way to establish where you stand if you already know some of this. Swipe right if you know
-      the character, left if you are unsure.</p><p><strong>I know it</strong> pushes the entry into distant
-      reviews: roughly three weeks out and beyond, spread out so they never pile into one day. Nothing is
-      lost for good.</p><p><strong>Not sure</strong> leaves the entry in the ordinary queue, to come up
-      with everything else.</p><p>Anything you have genuinely studied is left out of the sweep and untouched.</p>
+      <p>A quick way to establish where you stand if you already know some of this. Swipe right if you know it, left
+      if you are unsure.</p><p><strong>I know it</strong> pushes the entry into distant reviews: roughly three weeks
+      out and beyond, spread out so they never pile into one day. Nothing is lost for good.</p><p><strong>Not
+      sure</strong> leaves the entry in the ordinary queue, to come up with everything else.</p><p>Anything you have
+      genuinely studied is left out of the sweep and untouched.</p>
     zhuyin_trainer_html: >-
-      <p>Here zhuyin is learned as a script in its own right, with no Latin crutch. You hear a sound and
-      pick the symbol — there is deliberately no pinyin on screen, otherwise what sets in is “ㄅ equals the
-      letter b” rather than “ㄅ equals this sound.”</p><p>Symbols come in blocks by place of articulation
-      rather than straight down the chart. A new block opens once the previous one is done. The options
-      are deliberately close: similar shapes and sounds from the same place of articulation — random options
-      would only create an illusion of progress.</p><p>A symbol counts as mastered after three correct answers
-      in a row, and quick ones: answering correctly but slowly means you are working it out rather than
-      recognizing it, and the counter does not move. You can leave at any time.</p>
+      <p>Here zhuyin is learned as a script in its own right, with no Latin letters to lean on. You hear a sound and
+      pick the symbol — there is deliberately no pinyin on screen, otherwise what sets in is “ㄅ equals the letter b”
+      rather than “ㄅ equals this sound.”</p><p>Symbols come in blocks by where in the mouth they are made rather than
+      straight down the chart. A new block opens once the previous one is done. The options are deliberately close:
+      similar shapes and sounds from the same place in the mouth — random options would only create an illusion of
+      progress.</p><p>A symbol counts as mastered after three correct answers in a row, and quick ones: answering
+      correctly but slowly means you are working it out rather than recognizing it, and the counter does not move.
+      You can leave at any time.</p>
     numbers_html: >-
       <p>Numbers need only a handful of characters and you do need all of them — but the real difficulty
       is not the characters, it is the magnitudes.</p><p>Mandarin groups digits in fours: 萬 is 10,000, and
@@ -4328,21 +4384,16 @@ en:
       in the text rather than presented as settled.</p>
     calendar_html: |-
       <p>The festivals and public holidays that shape a year in Taiwan, each with the rule that fixes its date rather than a date you would have to look up again next year.</p><p>The lunar section explains the counting itself — why 初五 means what it means, and why 春節 moves. Both converters run in the browser: the 民國 one is pure arithmetic, and the lunar one uses a table checked against the Hong Kong Observatory.</p><p>Words tied to each festival can be added to your study straight from the list, where the dictionary already has them.</p>
-    metro_html: >-
-      <p>Every line of the Taipei and New Taipei network, with its stations in official order. Tap a station
-      and the card at the top shows its zhuyin, pinyin and meaning; from there you can open the full dictionary
-      entry or add it to a deck.</p><p>Hollow dots are transfer stations — the card lists every line that station
-      belongs to. The map is drawn from the stations' real coordinates, so each one sits where it actually is.</p>
+    metro_html: "<p>Every metro and light rail line in Taiwan, city by city, with the stations in official order. Tap a station and the card at the top shows its zhuyin, pinyin and official English name. If the name is in the dictionary, you can open the full entry from there.</p><p>Names are written the way the operator writes them, so you will see both 台 and 臺. Hollow circles are transfer stations; the card lists the lines you can change to. Each station sits where it really is: scroll the map to move around, and use + and − to change its size.</p>"
     games_html: "<p>The vocabulary of Taiwanese mahjong, Chinese official mahjong, xiangqi, go and board games, each word explained by what it does inside the game. This is not a rulebook: the aim is to follow the talk at the table and to read signs, apps and streams.</p><p>The tabs split the vocabulary by game and, inside each, by role: tiles and pieces, how a game runs, calls, patterns, strategy, what players say. A green dot marks what is said differently outside Taiwan, and where China uses another word it is shown beside the entry. Meanings are checked against the Ministry of Education dictionary, the Taiwanese sixteen-tile rules and the 1998 Chinese official rules.</p>"
     notices_html: "<p>The documents a newcomer to Taiwan has to read, sorted by where you meet them: at the clinic, at work, at the bank and the post office, at home, at school. Each one is drawn as a sample with invented details, but the field labels and stock phrases are the real ones, so what you learn here is what you will see on the real paper.</p><p>Under every field is what it means and what to do with it; the line that matters most — the dose, the amount you take home, the payment deadline — is marked. Tap any word for its reading and meaning, or turn on zhuyin in the header to see the reading above every character.</p>"
     medicine_html: >-
-      <p>Western medicine as Taiwan actually speaks it: the body and the organs, the diseases a doctor
-      names and the words a family uses at home, the vaccines on the CDC schedule, and the signs you follow
-      through a hospital — 掛號, 批價, 領藥. Tap any label on the pictures for the reading, then open the full
-      dictionary entry.</p><p>Where a medical term has an everyday counterpart (闌尾炎 next to 盲腸炎), the
-      pair is shown side by side. Terms that differ from China's usage are marked, and Taiwanese Hokkien loans carry
-      their Tâi-lô readings. Everything is checked against the MOE dictionaries and Taiwan's own health
-      authorities.</p>
+      <p>Western medicine as Taiwan actually speaks it: the body and the organs, the diseases a doctor names and the
+      words a family uses at home, the vaccines on the Taiwan CDC schedule, and the signs you follow through a
+      hospital — 掛號, 批價, 領藥. Tap any label on the pictures for the reading, then open the full dictionary
+      entry.</p><p>Where a medical term has an everyday counterpart (闌尾炎 next to 盲腸炎), the pair is shown side by
+      side. Terms that differ from China's usage are marked, and Taiwanese Hokkien loans carry their Tâi-lô readings.
+      Everything is checked against the MOE dictionaries and Taiwan's own health authorities.</p>
     dict_html: >-
       <p>One dictionary: single words and set phrases are simply entries here, with no split between them.
       The line is arbitrary anyway — 便利商店 and 超商 mean the same thing, and hunting for them in two separate
@@ -4352,14 +4403,13 @@ en:
       sort to compare pure frequency. Tap any entry for its full article, or use the <strong>+</strong>
       button to drop it straight into a deck.</p>
     chengyu_html: >-
-      <p>成語 are four-syllable set expressions that come out of classical texts and parables. What they say
-      literally is often nowhere near what they mean: 雪中送炭 is literally “to send charcoal in the snow,”
-      but it means “to help at exactly the moment help is needed.” So every idiom here carries not just
-      a translation but a <strong>tone</strong> — approving, neutral or disapproving. Calling something
-      十拿九穩 and calling it 莫名其妙 are worlds apart.</p><p>The list is drawn from the dictionary: some idioms
-      are tagged from dictionary labels, others were checked by hand — those carry a note on when it is
-      actually said, plus a real example. Tap an idiom for the full entry with audio, a character breakdown
-      and sentences.</p>
+      <p>成語 are four-syllable set expressions that come out of classical texts and parables. What they say literally
+      is often nowhere near what they mean: 雪中送炭 is literally “to send charcoal in the snow,” but it means “to help
+      at exactly the moment help is needed.” So every idiom here carries not just a translation but a
+      <strong>tone</strong> — approving, neutral or disapproving. Calling something 十拿九穩 (“as good as certain”) and
+      calling it 莫名其妙 (“makes no sense”) are worlds apart.</p><p>The list is drawn from the dictionary: some idioms
+      are tagged from dictionary labels, others were checked by hand — those carry a note on when it is actually
+      said, plus a real example. Tap an idiom for the full entry with audio, a character breakdown and sentences.</p>
     tbcl_html: >-
       <p>TBCL (臺灣華語文能力基準) is the scale Mandarin is actually taught on in Taiwan: seven grades, from one
       up to seven. It is built differently from the TOCFL exam — it follows a teaching curriculum rather than a test format.</p><p>Within a grade, entries run from the most frequent to the rarest. The bar
@@ -4371,8 +4421,8 @@ en:
       and how strong your memory is.</p><p>Characters are ordered by frequency, so the ones you meet most
       often come first.</p>
     sentences_html: >-
-      <p>Full example sentences drawn from the lessons. Each word in a sentence is a link to its dictionary
-      entry, so you can tap anything unfamiliar. Use the source filter to focus on one book or lesson.</p>
+      <p>Full example sentences. Each word in a sentence is a link to its dictionary entry, so you can tap anything
+      unfamiliar. Filter them by level and style.</p>
     search_html: >-
       <p>Three fields that stack. <strong>Writing or meaning</strong> takes hanzi or a word in any of the site's languages: English, Russian, Vietnamese, German, Indonesian or Japanese. <strong>Pinyin</strong> and <strong>zhuyin</strong> take a reading; tones may be written
       as marks, as digits after each syllable, or left out — <code>nǐhǎo</code>, <code>ni3hao3</code> and
@@ -4390,10 +4440,10 @@ en:
       and set phrases, pairs — and end with the spellings you will meet in chat; open one for the full range of feeling it carries, with examples
       translated so the mood survives the crossing.</p>
     liangci_html: >-
-      <p>Taiwanese Mandarin classifiers (量詞) are the little words between a number and a noun: 一<b>本</b>書,
-      三<b>隻</b>貓. Each entry shows what it counts, which nouns actually take it and how it looks in real
-      sentences. The lists come from 教育部國語辭典簡編本, CC-CEDICT and our Taiwanese corpora. There is also a game
-      for matching the right classifier.</p>
+      <p>Measure words (量詞) stand between a number and a noun, like “sheet” in “a sheet of paper”, but Mandarin uses
+      them with nearly every noun: 一<b>本</b>書 “a book”, 三<b>隻</b>貓 “three cats”. Each entry shows what it counts,
+      which nouns actually take it and how it looks in real sentences. The lists come from 教育部國語辭典簡編本, CC-CEDICT and
+      our Taiwanese corpora. There is also a game for matching the right measure word.</p>
     tocfl_html: >-
       <p>Your progress toward each official TOCFL level. The counts include every character and word you
       have learned anywhere in the app, not just here. Open a level to study it directly or see exactly
@@ -4435,7 +4485,7 @@ en:
       cards.</p>
   placement:
     china:
-      title: "You learned Putonghua"
+      title: "You learned the Mandarin of China"
       body: "To be straight with you: there are no simplified characters here at all, and no vocabulary from China. Nothing in this app will walk you from 簡體 to 正體 — it only ever shows you the Taiwan side."
       traditional: "You read %{percent}%% of the traditional forms we showed you."
       offer: "The good news is that almost everything transfers. Spoken Mandarin is the same language; what changes is the script and a few hundred words. Start with those two and the rest of your vocabulary comes with you."
@@ -4530,7 +4580,7 @@ en:
         question: "Which variety did you learn?"
         options:
           taiwan: "Taiwanese Mandarin"
-          china: "Putonghua (the PRC standard)"
+          china: "Mandarin as taught in China (Putonghua)"
           unsure: "Not sure"
           none: "Neither, I am starting now"
       incomplete: "Please answer all four questions first."
@@ -4551,6 +4601,8 @@ en:
     result_title: Your estimated level
     result_level: TBCL %{grade} · TOCFL %{band}
     result_zero: Complete beginner
+    from_zero: "You're just starting out, so there's nothing to test yet: begin with the very first sounds and words."
+    take_anyway: "Take the test anyway"
     adjust_label: Adjust if this looks off
     apply: Mark everything below as known
     apply_hint: Words and characters at or below this level get a light memory — they come back occasionally instead of being taught as new. Anything you are already studying is left untouched.
@@ -4643,7 +4695,7 @@ en:
         - and life in Taiwan
       lede:
         variety:
-          - Not Putonghua rewritten in traditional characters.
+          - Not China's Putonghua rewritten in traditional characters.
           - No vocabulary from China, Hong Kong, Singapore or Malaysia.
           - Taiwanese readings, usage and standards. Zhuyin (bopomofo) everywhere.
           - Taiwan, and only Taiwan.
@@ -4679,7 +4731,7 @@ en:
         china: >-
           Not a course from China with traditional characters swapped in — the vocabulary, the readings and
           half of everyday life are different too
-        words: "In a course from China, you're unlikely to run into 自由 (freedom), 民主 (democracy) or 人權 (human rights). Here you'll find plenty of words like these, and none of them has been quietly cut from a list"
+        words: "Not a word list with society and politics left out: 自由 (freedom), 民主 (democracy) and 人權 (human rights) are here alongside all the other words"
         course: >-
           Not a syllabus you have to sit through from the first lesson to the last — start where you are,
           take what you need now, skip the rest and come back for it later

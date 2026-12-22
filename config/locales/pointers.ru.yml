@@ -1,0 +1,10 @@
+ru:
+  pointers:
+    almost_unused_html: "%{spelling} в Тайване почти не употребляется."
+    china_html: "%{spelling} — так говорят в Китае."
+    rare_html: "%{spelling} в Тайване употребляется редко."
+    say_instead: "В Тайване говорят"
+    summary_html: "В Тайване: %{words}"
+  search:
+    kind:
+      pointer: "Вариант"

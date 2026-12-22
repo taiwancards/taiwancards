@@ -14,7 +14,7 @@ id:
         name: Perlu diperbaiki
         note: Suku katanya sulit dikenali. Baca catatannya, lalu coba lagi.
       dark:
-        name: Tidak terpahami
+        name: Tidak bisa dipahami
         note: Pendengar akan menangkap suku kata lain, atau tidak menangkap apa pun.
       gray:
         name: Tidak diukur
@@ -79,7 +79,6 @@ id:
       warmup_anchors: "Nada 1 dan nada 3 keluar hampir sama tinggi, jadi penilaian nada akan kurang tepat. Ulangi empat suku kata itu saja: 媽 jelas di atas suara bicaramu, 馬 di paling bawah, dengan jarak yang terdengar di antara keduanya."
       metrics: Detail
       copy: Salin
-      sandhi: "Hati-hati: ini tidak dibaca seperti tulisannya —"
       warmup_why: "Tanpa pemanasan, nada dinilai dari bentuk kurvanya, tetapi tidak dari tinggi suara yang sebenarnya: penyanyi bas dan sopran menyanyikan nada yang sama pada frekuensi yang berbeda. Pemanasan memberi titik acuannya."
     codes:
       near: Tidak ada kesalahan yang jelas, tetapi belum sebaik acuannya.
@@ -172,10 +171,10 @@ id:
       both: Itu /%{syllable}/ dengan nada %{tone}, bukan /%{expected_syllable}/ dengan nada %{expected_tone}
     tones:
       "1": Datar dan tinggi, ditahan rata sampai akhir — seperti menahan satu nada saat bernyanyi. Bahasa Indonesia tidak memakai nada datar seperti ini, jadi rasanya seperti kamu menahannya terlalu lama.
-      "2": Naik, seperti “Hah?” atau “Masa?” yang heran. Mulailah lebih rendah daripada yang terasa wajar, supaya ada ruang untuk naik.
-      "3": "Di Taiwan ini nada rendah: turun ke dasar suaramu dan tetap di sana, sering disertai suara serak yang berderik. Kenaikan di akhir seperti di buku pelajaran (214) tidak ada dalam percakapan sehari-hari."
-      "4": Turun tajam dari atas, seperti “Stop!” atau “Awas!” yang tegas. Mulai tinggi, lalu jatuhkan dengan cepat.
-      "5": "Netral: pendek, lemah, tanpa melodi sendiri — mirip akhiran “-lah” atau “-nya” yang tidak diberi tekanan. Tingginya ditentukan oleh suku kata sebelumnya."
+      "2": Naik, seperti “Hah?” yang heran. Mulai dari tengah, boleh turun sedikit, lalu naik secukupnya, tidak sampai puncak suara.
+      "3": "Di Taiwan ini nada rendah: turun ke dasar suaramu dan tetap di sana, sering disertai suara serak yang berderik. Kenaikan di akhir seperti di buku pelajaran (214) jarang terdengar: paling-paling naik sedikit sebelum jeda."
+      "4": Turun tegas dari atas, seperti “Sah!”. Mulai tinggi, lalu turun cepat sampai kira-kira di tengah suara.
+      "5": "Netral: pendek, lemah, tanpa melodi sendiri — mirip akhiran “-lah” atau “-nya” di tengah kalimat. Di Taiwan tingginya di tengah-bawah suara, apa pun nada sebelumnya."
     initials:
       b: Tak bersuara dan tanpa embusan napas, persis p pada “pagi” — bukan b pada “baju”.
       p: "Dengan embusan napas kuat: p seperti pada “pagi”, ditambah embusan udara yang terasa di telapak tanganmu."
@@ -187,36 +186,36 @@ id:
       l: Seperti l pada “lima” — ringan dan jernih.
       g: Seperti k pada “kaki”, bukan g pada “gigi”.
       k: Seperti k pada “kaki”, tetapi dengan embusan napas kuat — hanya embusan itulah yang membedakannya dari ㄍ.
-      h: "Lebih kasar daripada h biasa: ada gesekan di bagian belakang mulut, seperti kh pada “khas”, tetapi ringan."
+      h: "Antara h biasa dan kh pada “khas”: gesekan ringan di bagian belakang mulut, bukan k. Di Taiwan h biasa pun wajar."
       j: "Mirip c pada “cinta”: ujung lidah turun di belakang gigi bawah, daun lidah naik ke langit-langit keras. Bukan j pada “jalan”."
       q: Posisinya sama dengan ㄐ, tetapi dengan embusan napas kuat — c pada “cari” yang diembuskan. Bukan k, meskipun ditulis q.
       x: Mirip sy pada “syukur”, tetapi ujung lidah tetap turun di gigi bawah dan bibir melebar, tidak dibulatkan.
-      zh: Lengkungkan ujung lidah ke atas dan ke belakang. Mirip c pada “cari”, tetapi lidahnya lebih ke belakang; tak bersuara, jadi bukan j pada “jalan”.
-      ch: Seperti ㄓ, tetapi dengan embusan napas kuat.
-      sh: Seperti sy pada “syarat”, tetapi ujung lidah dilengkungkan ke atas dan ke belakang.
+      zh: Mirip c pada “cari”, tetapi ujung lidah sedikit terangkat dan sedikit ke belakang. Tak bersuara, jadi bukan j pada “jalan”.
+      ch: Seperti ㄓ, tetapi dengan embusan napas kuat. Bukan c biasa pada “cari”.
+      sh: Seperti sy pada “syarat”, tetapi ujung lidah sedikit terangkat dan sedikit ke belakang. Bukan s pada “satu”.
       r: Bukan r Indonesia yang bergetar. Pasang lidah seperti untuk ㄕ, lalu nyalakan suara — bunyinya mendengung.
       z: "“ts” yang menyatu menjadi satu bunyi di awal suku kata, tanpa embusan napas. Bukan z Indonesia."
       c: "“ts” dengan embusan napas kuat — embusan itulah yang membedakannya dari ㄗ. Bukan c Indonesia."
       s: Sama seperti s pada “satu”.
     medials:
-      i: Luncuran “i” yang cepat, seperti y pada “ya” — singkat, tetapi harus terdengar.
-      u: Luncuran “u” yang cepat, seperti w pada “wangi”; bulatkan bibir sebelum vokalnya dimulai.
+      i: Luncuran “i” yang cepat, seperti y pada “ya” — singkat, tetapi harus terdengar. Dalam -in dan -ing, i inilah vokal utamanya.
+      u: Luncuran “u” yang cepat, seperti w pada “wangi”; bulatkan bibir sebelum vokalnya dimulai. Dalam -ong, u inilah vokal utamanya.
       ü: Bibir bulat seperti untuk “u”, lidah di posisi “i” — tahan keduanya sekaligus.
     rimes:
       a: "“a” terbuka seperti pada “apa”, rahang turun."
-      o: o bulat seperti pada “obat”; setelah ㄅㄆㄇㄈ terdengar hampir seperti “wo”.
+      o: o bulat seperti pada “obat”; setelah ㄅㄆㄇㄈ kadang didahului w yang sangat singkat.
       e: "Tidak ada dalam bahasa Indonesia: mulai dari e pepet pada “emas”, tarik lidah ke belakang dan sedikit ke atas, bibir tidak dibulatkan."
       ê: é taling yang terbuka, seperti pada “enak”.
       ai: "“ai” seperti “pantai” yang diucapkan jelas (bukan “pante”), dengan a yang penuh."
       ei: "“ei” seperti pada “survei”, lebih pendek dan lebih rapat daripada ㄞ."
       ao: "“au” seperti “pulau” yang diucapkan jelas (bukan “pulo”), bibir membulat di akhir."
       ou: "o yang meluncur ke u: “ou” dalam satu suku kata."
-      an: "“an” seperti pada “makan”: ujung lidah menyentuh gusi di belakang gigi atas, vokalnya tetap di depan."
-      en: e pepet + n, seperti “en” pada “entah” — vokalnya lemah dan pendek.
-      ang: a yang dalam, diucapkan di belakang mulut, + ng seperti pada “orang” — tanpa g keras di akhir.
-      eng: "e pepet + ng, seperti “leng” pada “lengkap”: pangkal lidah menutup ke langit-langit lunak."
+      an: "“an” seperti pada “makan”: ujung lidah menyentuh gusi di belakang gigi atas, vokalnya tetap di depan. Setelah ㄧ dan ㄩ, a berubah menjadi é taling, seperti dalam “yen”."
+      en: "e pepet + n, seperti “en” pada “entah” — vokalnya lemah dan pendek. Setelah ㄧ dan ㄩ pepetnya hilang: langsung “in” dan “ün”."
+      ang: a yang dalam, diucapkan di belakang mulut, + ng seperti pada “orang”.
+      eng: "e pepet + ng, seperti “leng” pada “lengkap”: pangkal lidah menutup ke langit-langit lunak. Dalam -ing pepetnya hilang; -ong dan -iong berbunyi “ung” seperti pada “gunung”."
       er: e pepet dengan ujung lidah melengkung ke atas — tanpa getaran r.
-      i: i yang jernih dan panjang seperti pada “ini”, tanpa luncuran di akhir.
+      i: i yang jernih seperti pada “ini”, juga sebelum -n dan -ng.
       u: u yang jernih seperti pada “itu”, dengan bibir benar-benar dibulatkan.
       ü: Bibir bulat seperti untuk “u”, lidah di posisi “i”.
       empty: "Vokal mendengung tanpa simbol sendiri: biarkan lidah tepat di tempat yang ditinggalkan konsonan dan teruskan suaranya. Bukan “i”, bukan juga e pepet."
@@ -256,6 +255,6 @@ id:
         tone_2:
           hint: naik, seperti “Hah?” yang bertanya — suaranya terus naik
         tone_3:
-          hint: turun ke dasar suaramu lalu sedikit naik lagi, seperti “Hmm…” yang ragu
+          hint: turun ke dasar suaramu dan bertahan di sana, seperti “Hmm…” yang ragu
         tone_4:
           hint: turun tajam dari tinggi ke rendah, seperti “Stop!” yang tegas

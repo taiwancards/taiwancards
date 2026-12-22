@@ -1,0 +1,10 @@
+ja:
+  pointers:
+    almost_unused_html: "%{spelling}は台湾ではほとんど使われません。"
+    china_html: "%{spelling}は中国での言い方です。"
+    rare_html: "%{spelling}は台湾ではあまり使われません。"
+    say_instead: "台湾での言い方"
+    summary_html: "台湾では%{words}"
+  search:
+    kind:
+      pointer: "別の形"
