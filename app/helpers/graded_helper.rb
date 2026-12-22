@@ -7,6 +7,10 @@ module GradedHelper
 
   def graded_finish_form = FINISH_FORM
 
+  def graded_group_name(text)
+    text.series ? t("graded.series.#{text.series}.title") : t("graded.tiers.#{text.tier}")
+  end
+
   def aligned_syllables(reading, tokens)
     return nil if reading&.zhuyin.blank? || tokens.blank?
 

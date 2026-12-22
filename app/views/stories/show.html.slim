@@ -6,7 +6,7 @@
     span = t("stories.title")
 
   header.space-y-2
-    h1.text-2xl.font-bold.tracking-tight lang="zh-TW" = @text.title
+    h1.text-balance.text-2xl.font-bold.tracking-tight lang="zh-TW" = @text.title
     p.text-sm.text-muted-foreground
       = t("stories.categories.#{@text.category}")
       - if @text.author.present?

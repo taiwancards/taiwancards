@@ -50,6 +50,83 @@ RSpec.describe "Graded reader" do
     expect(Nokogiri::HTML(response.body).css(".layer-grammar")).not_to(be_empty)
   end
 
+  describe "the Taiwan series" do
+    let(:series) { Graded::Library.texts("taiwan") }
+    let(:page) { Nokogiri::HTML(response.body) }
+
+    it "stands below the levels, in series order, every text with its level" do
+      get("/en/graded")
+
+      rows = page.css("#taiwan ol a")
+      expect(rows.map { |row| row["href"] }).to(eq(series.map { |text| "/en/graded/taiwan/#{text.id}" }))
+      expect(rows.zip(series)).to(
+        all(satisfy { |row, text| row.text.include?(I18n.t("graded.tiers.#{text.tier}", locale: :en)) })
+      )
+      expect(page.css("#taiwan").text).to(include("33 texts"))
+      expect(page.at_css("a[href='#taiwan']")).to(be_present)
+      expect(response.body.index("/en/graded/#{Graded::Library.tiers.last}"))
+        .to(be < response.body.index("id=\"taiwan\""))
+    end
+
+    it "names the group in every language", :no_auth do
+      {en: "Taiwan", ru: "Тайвань", de: "Taiwan", vi: "Đài Loan", id: "Taiwan", ja: "台湾"}.each do |
+          locale,
+          name
+        |
+        get("/#{locale}/graded")
+
+        shown = Nokogiri::HTML(response.body)
+        expect(shown.at_css("#taiwan h2").text).to(eq(name))
+        expect(shown.at_css("#taiwan ol a").text).to(include(series.first.title(locale)))
+
+        get("/#{locale}/graded/taiwan/#{series.first.id}")
+
+        expect(response).to(have_http_status(:ok))
+        expect(response.body).to(include(ERB::Util.html_escape(series.first.lines.second.name(locale))))
+      end
+    end
+
+    it "lists only the series beside an open text and leads to the next one", :no_auth do
+      get("/en/graded/taiwan/#{series.first.id}")
+
+      shelf = page.css("[data-controller='ribbon'] a[href*='/graded/']").map { |link| link["href"] }
+      expect(shelf).to(eq(series.map { |text| "/en/graded/taiwan/#{text.id}" }))
+      expect(page.css("a").find { |link| link.text.strip == "Next text" }["href"])
+        .to(eq("/en/graded/taiwan/#{series.second.id}"))
+      expect(response.headers["Cache-Control"]).to(include("public"))
+    end
+
+    it "ends with the last text of the group" do
+      get("/en/graded/taiwan/#{series.last.id}")
+
+      expect(response.body).to(include("last text in this group"))
+
+      post("/en/graded/taiwan/#{series.last.id}/done")
+
+      expect(response).to(redirect_to("/en/graded"))
+    end
+
+    it "records a finished text, moves on and counts it in the group" do
+      post("/en/graded/taiwan/#{series.first.id}/done", params: {score: 1})
+
+      expect(response).to(redirect_to("/en/graded/taiwan/#{series.second.id}"))
+      expect(GradedCompletion.find_by(user: current_user, text_id: series.first.id)).to(be_quizzed)
+
+      get("/en/graded")
+
+      expect(page.css("#taiwan").text).to(include("1 of 33 read"))
+      expect(page.css("#taiwan ol a svg").size).to(eq(1))
+    end
+
+    it "does not open a text of the series under its level" do
+      text = series.first
+
+      get("/en/graded/#{text.tier}/#{text.id}")
+
+      expect(response).to(redirect_to("/en/graded/#{text.tier}"))
+    end
+  end
+
   describe "reading tools" do
     let(:tier) { Graded::Library.tiers.first }
     let(:text) { Graded::Library.texts(tier).first }

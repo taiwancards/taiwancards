@@ -7,6 +7,20 @@ module PhrasesHelper
 
   def phrase_chip_class(active) = "#{CHIP} #{active ? CHIP_ON : CHIP_OFF}"
 
+  def phrase_pattern_line(pattern)
+    mandarin_line(
+      pattern.parts.flat_map { |literal, name|
+        next [literal] if name.nil?
+
+        label = phrase_slot_label(name)
+        [
+          literal,
+          mandarin_word(label, tag.span(label, class: "rounded px-1 text-primary bg-primary/10", lang: I18n.locale))
+        ]
+      }
+    )
+  end
+
   def phrase_slot_label(name)
     slot = Huayu::TaiwanPhrases.slot(name)
     slot ? slot.name(I18n.locale) : name

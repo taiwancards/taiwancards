@@ -84,10 +84,11 @@ module Admin
     def grammar_lessons(keys) = keys.index_with { |slug| Huayu::GrammarLessons.find(slug)&.pattern }
 
     def graded_texts(keys)
-      keys.index_with do |tier, id|
-        next I18n.t("graded.tiers.#{tier}", locale:, default: nil) if id.nil? && Graded::Levels.find(tier)
+      keys.index_with do |group, id|
+        next I18n.t("graded.tiers.#{group}", locale:, default: nil) if id.nil? && Graded::Levels.find(group)
+        next I18n.t("graded.series.#{group}.title", locale:) if id.nil? && Graded::Library.series.include?(group)
 
-        text = id && Graded::Library.find(tier, id)
+        text = id && Graded::Library.find(group, id)
         text && (text.titles["zh"].presence || text.title(locale))
       end
     end

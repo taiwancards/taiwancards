@@ -27,8 +27,8 @@ module Graded
 
     def completion(text) = completions[text.id]
 
-    def progress(tier_id)
-      texts = Library.texts(tier_id)
+    def progress(group)
+      texts = Library.texts(group)
       TierProgress.new(read: texts.count { |text| read?(text) }, total: texts.size)
     end
 

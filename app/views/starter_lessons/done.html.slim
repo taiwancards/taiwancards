@@ -8,7 +8,7 @@
     - if (phrase = @lesson.phrase)
       .space-y-2
         p.text-sm.text-muted-foreground = t("starter.done_phrase")
-        .font-semibold.leading-relaxed class=starter_text_size(phrase.zh) = starter_phrase(phrase)
+        .font-semibold.leading-relaxed = starter_phrase(phrase)
         p.text-lg = phrase.translation(I18n.locale)
     - if @learned.any?
       p.text-sm.text-muted-foreground = t("starter.done_body", count: @learned.size)

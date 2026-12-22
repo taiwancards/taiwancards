@@ -59,7 +59,8 @@ module HanziHelper
   def hanzi(text, skip: nil, css: "rounded transition-colors hover:bg-primary/15 hover:text-primary")
     return "" if text.blank?
 
-    safe_join(
+    mandarin_characters(
+      text,
       text.each_char.map do |char|
         if char == skip || !char.match?(HAN)
           char

@@ -10,27 +10,29 @@ RSpec.describe "Phrases" do
     expect(response.body).to(include("不會"))
   end
 
+  def shown = Nokogiri::HTML(response.body).text
+
   it "filters by scene" do
     get(phrases_path(scene: "drinks"))
 
     expect(response).to(have_http_status(:ok))
-    expect(response.body).to(include("甜度冰塊"))
-    expect(response.body).not_to(include("借過"))
+    expect(shown).to(include("甜度冰塊"))
+    expect(shown).not_to(include("借過"))
   end
 
   it "filters by role" do
     get(phrases_path(scene: "store", role: "staff"))
 
     expect(response).to(have_http_status(:ok))
-    expect(response.body).to(include("有載具嗎"))
+    expect(shown).to(include("有載具嗎"))
   end
 
   it "falls back to the first scene when the slug is unknown" do
     get(phrases_path(scene: "nope"))
 
     expect(response).to(have_http_status(:ok))
-    expect(response.body).to(include("不會"))
-    expect(response.body).not_to(include("甜度冰塊"))
+    expect(shown).to(include("不會"))
+    expect(shown).not_to(include("甜度冰塊"))
   end
 
   it "renders the fillers of a closed slot and the localized label of an open one" do
@@ -102,8 +104,8 @@ RSpec.describe "Phrases" do
     it "lets the learner come from a country of the edition", :no_auth do
       get(phrase_dialogue_path(scene: "self", locale: "id"))
 
-      expect(response.body).to(include("我是印尼人。"))
-      expect(response.body).not_to(include("{country}"))
+      expect(shown).to(include("我是印尼人。"))
+      expect(shown).not_to(include("{country}"))
     end
 
     it "sends an unknown scene back to the phrasebook" do

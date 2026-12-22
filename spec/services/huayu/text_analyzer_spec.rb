@@ -108,6 +108,16 @@ RSpec.describe Huayu::TextAnalyzer do
     end
   end
 
+  it "reads a token by its neighbors, not by the reading that leads its row" do
+    char!("很").update!(readings: {"pinyin" => "hěn", "zhuyin" => "ㄏㄣˇ"})
+    char!("長").update!(readings: {"pinyin" => "zhǎng", "zhuyin" => "ㄓㄤˇ"})
+    word!("得").update!(readings: {"pinyin" => "dé", "zhuyin" => "ㄉㄜˊ"})
+    read = -> (text) { described_class.new.analyze(text).reject { |token| token.kind == :literal }.map(&:zhuyin) }
+
+    expect(read.call("很長。")).to(eq(%w[ㄏㄣˇ ㄔㄤˊ]))
+    expect(read.call("長得很長")).to(eq(%w[ㄓㄤˇ ˙ㄉㄜ ㄏㄣˇ ㄔㄤˊ]))
+  end
+
   describe "a word written in the other spelling of 臺 and 台" do
     after { described_class.reset_vocabulary! }
 
@@ -302,6 +312,22 @@ RSpec.describe Huayu::TextAnalyzer do
 
       expect(segment("首都是姆巴巴內")).to(start_with("首都", "是"))
       expect(segment("希臘首都是雅典")).to(include("首都"))
+    end
+
+    it "keeps 在 and 一共 whole when 在地 and 共有 steal from them" do
+      %w[在地 地上 一共 共有].each { |text| word!(text) }
+      described_class.reset_vocabulary!
+
+      expect(segment("坐在地上")).to(end_with("在", "地上"))
+      expect(segment("一共有")).to(eq(%w[一共 有]))
+    end
+
+    it "counts people one by one but keeps a personal matter whole" do
+      word!("個人")
+      described_class.reset_vocabulary!
+
+      expect(segment("三個人")).to(eq(%w[三 個 人]))
+      expect(segment("他的個人資料")).to(include("個人"))
     end
 
     it "leaves 首 alone after a tally" do

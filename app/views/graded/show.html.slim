@@ -1,10 +1,10 @@
-- content_for(:title, "#{@text.title(I18n.locale)} · #{t("graded.tiers.#{@tier.id}")}")
+- content_for(:title, "#{@text.title(I18n.locale)} · #{graded_group_name(@text)}")
 
 .py-6.space-y-4 data-controller="layers reading" data-action="analyzer:saved->reading#countSaved"
   header.space-y-1
     = link_to graded_path, class: "inline-flex min-h-11 items-center gap-1 text-sm text-muted-foreground hover:text-foreground md:min-h-0" do
       = t("graded.back")
-    h1.text-2xl.font-bold.tracking-tight lang="zh-TW" = @text.zh
+    h1.text-balance.text-2xl.font-bold.tracking-tight lang="zh-TW" = @text.zh
     p.text-sm.text-muted-foreground = @text.title(I18n.locale)
 
   = render("shared/reading_tools", grammar: @text.lines.any? { |line| line.grammar.any? }, translated: true, saved: @words&.saved_count, total: @words&.total)
@@ -18,7 +18,7 @@
           - reading = @readings[line.zh]
           - tokens = @tokens[line.zh]
           - syllables = aligned_syllables(reading, tokens)
-          .reading-line.relative.space-y-1.pr-11.md:pr-9 data-reading-target="line" data-action="click->reading#pick"
+          .reading-line.line-room.relative.space-y-1 data-reading-target="line" data-action="click->reading#pick"
             p.reading-text lang="zh-TW"
               - if tokens.present?
                 = render("graded/line", tokens:, syllables:, saved_ids: @words&.saved_ids || Set.new)
@@ -60,14 +60,14 @@
       .min-w-0.space-y-0.5
         p.text-sm.font-medium = t("graded.new_words_title", count: @words.fresh.size)
         p.text-xs.text-muted-foreground = t("graded.new_words_hint")
-      = button_to t("graded.new_words_add"), graded_text_words_path(tier: @text.tier, id: @text.id), class: "inline-flex min-h-11 w-full shrink-0 items-center justify-center rounded-lg border border-border px-4 text-sm font-medium hover:bg-muted sm:w-auto"
+      = button_to t("graded.new_words_add"), graded_text_words_path(tier: @text.group, id: @text.id), class: "inline-flex min-h-11 w-full shrink-0 items-center justify-center rounded-lg border border-border px-4 text-sm font-medium hover:bg-muted sm:w-auto"
 
   = render("graded/finish", text: @text, following: @following, shelf: @shelf)
 
   nav.-mx-4.flex.items-center.gap-2.overflow-x-auto.px-4.pb-1[
-    data-controller="ribbon" aria-label=t("graded.texts_in_tier") class="[scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0" ]
+    data-controller="ribbon" aria-label=(@text.series ? graded_group_name(@text) : t("graded.texts_in_tier")) class="[scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0" ]
     - @texts.each do |text|
-      = link_to graded_text_path(tier: @tier.id, id: text.id), lang: "zh-TW",
+      = link_to graded_text_path(tier: text.group, id: text.id), lang: "zh-TW",
         aria: {current: (text.id == @text.id ? "page" : nil)},
         class: "inline-flex min-h-11 shrink-0 items-center gap-1 whitespace-nowrap rounded-lg border px-2.5 py-1 text-sm md:min-h-8 #{text.id == @text.id ? "border-primary bg-primary/10 text-primary" : "border-border text-muted-foreground hover:bg-muted"}" do
         - if @shelf&.read?(text)

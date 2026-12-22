@@ -23,9 +23,9 @@
         = ("✓ #{@completion.score}/#{@completion.total}" if @completion)
     - if (title = @lesson.title_for(locale)).present?
       h1.break-words.text-2xl.font-bold.tracking-tight = persona_text(title, @lesson.title_in(locale))
-      p.break-words.text-lg.font-semibold lang="zh-TW" = @lesson.zh_title
+      p.text-balance.break-words.text-lg.font-semibold lang="zh-TW" = @lesson.zh_title
     - else
-      h1.break-words.text-2xl.font-bold.tracking-tight lang="zh-TW" = @lesson.zh_title
+      h1.text-balance.break-words.text-2xl.font-bold.tracking-tight lang="zh-TW" = @lesson.zh_title
 
   .group.space-y-4[
     data-controller="tabs course-lesson course-quiz" data-tabs-fragment-value="true"

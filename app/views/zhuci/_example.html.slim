@@ -3,7 +3,7 @@
 li.rounded-xl.border.border-border.bg-card.px-4.py-3
   .flex.items-start.gap-2
     .min-w-0.flex-1.space-y-1
-      p.text-lg.leading-relaxed lang="zh-TW" = example["zh"]
+      p.text-lg.leading-relaxed lang="zh-TW" = mandarin_text(example["zh"])
       = reading_lines(example["zh"], line: lines[example["zh"]])
       p.text-sm = Locales.pick(example)
       - note = example["note_#{locale}"].presence || example["note_en"].presence

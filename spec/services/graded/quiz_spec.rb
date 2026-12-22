@@ -49,6 +49,18 @@ RSpec.describe Graded::Quiz do
     expect(shown & [*kept_out.map(&:zh), *kept_out.map(&:names)]).to(be_empty)
   end
 
+  it "draws the options of a level's quizzes from that level alone, never from the series" do
+    own = Graded::Library.texts("taiwan").flat_map(&:notes).map(&:names).to_set
+    levels = Graded::Library.tiers.flat_map { |tier| Graded::Library.texts(tier) }
+    ordinary = levels.flat_map(&:notes).map(&:names).to_set
+    offered = levels
+      .flat_map { |text| quiz_for(text).exercises }
+      .select { |task| task.kind == "meaning" }
+      .flat_map(&:options)
+
+    expect(offered.select { |names| own.include?(names) && ordinary.exclude?(names) }).to(be_empty)
+  end
+
   it "gives every text at least three tasks" do
     expect(Graded::Library.all.map { |text| quiz_for(text).size }.min).to(be >= 3)
   end

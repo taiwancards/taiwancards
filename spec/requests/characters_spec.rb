@@ -107,7 +107,7 @@ RSpec.describe "Characters" do
       end
     end
 
-    Huayu::ReadingRank.new.order(zhang.reload).then do |ordered|
+    Huayu::ReadingRank.new(overrides: {}).order(zhang.reload).then do |ordered|
       expect(ordered.first["zhuyin"]).to(eq("ㄓㄤˇ"))
     end
   end

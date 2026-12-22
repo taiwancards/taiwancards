@@ -161,6 +161,7 @@ module Huayu
     TALLY_TAILS = %w[一 二 三 四 五 六 七 八 九 十 兩 幾 每 這 那 哪 第 半 多 數 整 首 末]
       .to_set
       .freeze
+    COUNT_TAIL = /[\p{Nd}一二兩三四五六七八九十百千萬億幾每這那哪某整半多]\z/
 
     def tokenize(text, words)
       pattern = self.class.vocabulary[:mixed]
@@ -205,6 +206,15 @@ module Huayu
         elsif text == "首" && second && second[1] == "都是" && !TALLY_TAILS.include?(out.last&.last.to_s[-1])
           out << [:word, "首都"] << [:char, "是"]
           index += 2
+        elsif text == "在地" && second && second[1] == "上"
+          out << [:char, "在"] << [:word, "地上"]
+          index += 2
+        elsif text == "一" && second && second[1] == "共有"
+          out << [:word, "一共"] << [:char, "有"]
+          index += 2
+        elsif text == "個人" && counted?(out.last)
+          out << [:char, "個"] << [:char, "人"]
+          index += 1
         else
           out << tokens[index]
           index += 1
@@ -213,6 +223,8 @@ module Huayu
 
       out
     end
+
+    def counted?(token) = token && token.last.match?(COUNT_TAIL)
 
     def tokenize_plain(text, words)
       result = []

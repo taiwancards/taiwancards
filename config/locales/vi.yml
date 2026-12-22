@@ -2957,6 +2957,7 @@ vi:
     read_with_score: "Đọc · %{score}/%{total}"
     up_next: Bài tiếp theo
     shelf_done: Đó là bài cuối cùng trong bộ truyện.
+    series_done: Đó là bài cuối cùng trong nhóm này.
     sign_in: Đăng nhập
     sign_in_hint_html: "%{link} để theo dõi những bài bạn đã đọc."
     new_words_title: "Từ mới trong bài: %{count}"
@@ -2970,6 +2971,10 @@ vi:
     continue: Đọc tiếp
     your_level: Trình độ của bạn
     tier_progress: "Đã đọc %{read}/%{total}"
+    series:
+      taiwan:
+        title: Đài Loan
+        lede: Truyện ngắn về những người bình thường, mỗi truyện xoay quanh một sự kiện hoặc một điều có thật ở Đài Loan.
     tiers:
       chars150: 150 chữ đầu tiên
       chars300: 300 chữ đầu tiên

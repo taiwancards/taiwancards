@@ -1,6 +1,6 @@
 - reading = local_assigns[:reading]
 
-p class=local_assigns.fetch(:size) lang="zh-TW" = local_assigns.fetch(:zh)
+p class=local_assigns.fetch(:size) lang="zh-TW" = mandarin_text(local_assigns.fetch(:zh))
 - if reading&.zhuyin.present?
   .zy-line lang="zh-TW" = reading_text(reading.zhuyin)
 - if reading&.pinyin.present?

@@ -1180,6 +1180,26 @@
     --zy-part: 0.28;
   }
 
+  .zh-keep:not(.truncate *),
+  .zy-run:not(.truncate *) {
+    display: inline-block;
+    max-inline-size: 100%;
+  }
+
+  .zh-fit-box {
+    container-type: inline-size;
+  }
+
+  .zh-fit {
+    font-size: 1.5rem;
+    font-size: clamp(
+      1.5rem,
+      calc(100cqi / var(--zh-ems)),
+      var(--zh-largest, 3rem)
+    );
+    text-wrap: balance;
+  }
+
   ruby.zy {
     ruby-position: over;
     line-height: 1;
@@ -1221,6 +1241,10 @@
 
   .zy-right ruby.zy:last-child {
     margin-right: 0;
+  }
+
+  .zy-right .zh-keep:not(:last-child) > ruby.zy:last-child {
+    margin-right: calc(var(--zy-part) * 1em);
   }
 
   .zy-right ruby.zy > .base {
@@ -1334,6 +1358,7 @@
     font-weight: 500;
     line-height: 1.5;
     color: color-mix(in oklch, currentColor 78%, transparent);
+    word-break: keep-all;
     overflow-wrap: anywhere;
   }
 
@@ -1425,6 +1450,37 @@
     left: 0;
     width: 100%;
     margin-block-end: 0.15em;
+  }
+
+  .line-room {
+    padding-inline-end: 2.25rem;
+  }
+
+  @media (max-width: 767px) {
+    .line-room:not(.zh-vertical *) {
+      padding-inline-end: 0;
+    }
+
+    .line-room:not(.zh-vertical *) > .reading-text::before {
+      content: "";
+      float: right;
+      width: 2.75rem;
+      height: 1.5rem;
+    }
+
+    .reading-text .zy-run {
+      --zy-bind: 0.06;
+      --zy-part: 0.04;
+    }
+
+    .reading-text .zy-right ruby.zy > rt:not(:has(.t, .tone-base)) {
+      margin-right: calc(0.06 / var(--zy-size) * 1em);
+    }
+
+    .reading-text .zh-mark {
+      margin-inline-start: -0.18em;
+      letter-spacing: -0.25em;
+    }
   }
 
   .zh-vertical {

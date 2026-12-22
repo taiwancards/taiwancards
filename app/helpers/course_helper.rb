@@ -78,12 +78,24 @@ module CourseHelper
   def persona_text(text, lang, interactive: true)
     return nil if text.blank?
 
-    pieces = Huayu::CoursePersona.pieces(text)
+    return mandarin_line(persona_units(text, interactive:)) if lang == Huayu::CoursePersona::MANDARIN
+
     safe_join(
-      pieces.map { |piece|
+      Huayu::CoursePersona.pieces(text).map { |piece|
         piece.is_a?(String) ? course_unbroken_blanks(piece) : persona_slot(piece, lang, interactive:)
       }
     )
+  end
+
+  def persona_units(text, interactive: true)
+    lang = Huayu::CoursePersona::MANDARIN
+    Huayu::CoursePersona.pieces(text).flat_map do |piece|
+      if piece.is_a?(String)
+        Huayu::LineBreaks.units(piece).map { |unit| unit.with(content: course_unbroken_blanks(unit.text)) }
+      else
+        [mandarin_word(Huayu::CoursePersona.fallback(piece, lang), persona_slot(piece, lang, interactive:))]
+      end
+    end
   end
 
   def course_unbroken_blanks(text)

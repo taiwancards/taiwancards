@@ -2933,6 +2933,7 @@ id:
     read_with_score: Baca · %{score}/%{total}
     up_next: Berikutnya
     shelf_done: Itu teks terakhir di bacaan bertingkat ini.
+    series_done: Itu teks terakhir di kelompok ini.
     sign_in: Masuk
     sign_in_hint_html: "%{link} untuk mencatat teks yang sudah kamu baca."
     new_words_title: "Kata baru di teks ini: %{count}"
@@ -2946,6 +2947,10 @@ id:
     continue: Lanjut membaca
     your_level: Levelmu
     tier_progress: "%{read} dari %{total} sudah dibaca"
+    series:
+      taiwan:
+        title: Taiwan
+        lede: Cerita pendek tentang orang-orang biasa, masing-masing berangkat dari satu peristiwa atau fakta tentang Taiwan.
     tiers:
       chars150: 150 hanzi pertama
       chars300: 300 hanzi pertama

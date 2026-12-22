@@ -16,14 +16,9 @@ module Graded
       @guard = guard
     end
 
-    def call = Library.tiers.flat_map { |tier| audit(tier) }
+    def call = Library.groups.flat_map { |group| audit(group) }
 
-    def audit(tier)
-      level = Levels.find(tier)
-      return [] if level.nil?
-
-      Library.texts(tier).map { |text| inspect_text(level, text) }
-    end
+    def audit(group) = Library.texts(group).map { |text| inspect_text(Levels.find(text.tier), text) }
 
     private
 

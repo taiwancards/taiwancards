@@ -96,7 +96,7 @@
                 = link_to course_lesson_path(lesson), class: "mt-1 flex min-w-0 flex-wrap items-baseline gap-x-2 outline-none after:absolute after:inset-0 after:rounded-xl" do
                   - if (title = lesson.title_for(I18n.locale)).present?
                     span.min-w-0.break-words.text-base.font-semibold = persona_text(title, lesson.title_in(I18n.locale), interactive: false)
-                  span.break-all.text-sm.text-muted-foreground lang="zh-TW" = lesson.zh_title
+                  span.text-balance.break-all.text-sm.text-muted-foreground lang="zh-TW" = lesson.zh_title
                 - if (situation = lesson.situation_for(I18n.locale)).present?
                   .mt-1.line-clamp-2.text-sm.text-muted-foreground = persona_text(situation, lesson.situation_in(I18n.locale), interactive: false)
                 - if (chips = course_grammar_chips(lesson)).any?

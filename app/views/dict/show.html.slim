@@ -111,7 +111,7 @@
     .space-y-3.rounded-xl.border.border-border.p-3
       - everyday_examples.each do |example|
         .space-y-1
-          p.text-base.leading-relaxed lang="zh-TW" = example["zh"]
+          p.text-base.leading-relaxed lang="zh-TW" = mandarin_text(example["zh"])
           = reading_lines(example["zh"])
           - example_gloss = Locales.pick(example).presence
           - if example_gloss

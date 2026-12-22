@@ -10,7 +10,7 @@
 
   header.space-y-3
     .flex.flex-wrap.items-center.gap-3
-      h1.text-3xl.font-bold.tracking-tight lang="zh-TW" = @pair.title
+      h1.text-balance.text-3xl.font-bold.tracking-tight lang="zh-TW" = @pair.title
       span.rounded-full.border.border-border.px-2.py-0.5.text-xs.text-muted-foreground = @pair.level
     p.text-base.text-muted-foreground = @pair.gist(locale)
 
@@ -40,7 +40,7 @@
           ul.space-y-3
             - use.examples.each do |example|
               li.space-y-0.5
-                p.text-lg lang="zh-TW" = example.zh
+                p.text-lg lang="zh-TW" = mandarin_text(example.zh)
                 .text-xs.text-muted-foreground = reading_lines(example.zh)
                 p.text-sm = example.translation(locale)
 
@@ -56,7 +56,7 @@
                 span.text-lg.text-muted-foreground.line-through lang="zh-TW" = mistake.wrong
               p.flex.items-baseline.gap-2
                 span.shrink-0.text-sm.font-semibold.text-emerald-600 aria-label=t("word_pairs.right") ✓
-                span.text-lg lang="zh-TW" = mistake.right
+                span.text-lg lang="zh-TW" = mandarin_text(mistake.right)
             p.text-sm.leading-relaxed.text-muted-foreground = mistake.note(locale)
 
   = render("course/exercises", exercises: @pair.exercises, heading: t("word_pairs.exercises"),
@@ -74,7 +74,7 @@
             = link_to course_lesson_path(entry.lesson), class: "flex min-h-11 flex-wrap items-baseline gap-x-2 px-4 py-2 text-sm hover:bg-muted" do
               span.font-semibold lang="zh-TW" = entry.word
               span.tabular-nums.text-muted-foreground = t("course.taught_in", number: entry.lesson.number)
-              span.min-w-0.break-words lang="zh-TW" = entry.lesson.zh_title
+              span.min-w-0.text-balance.break-words lang="zh-TW" = entry.lesson.zh_title
         - lessons.each do |lesson|
           li
             = link_to grammar_lesson_path(lesson.slug), class: "flex min-h-11 flex-wrap items-baseline gap-x-2 px-4 py-2 text-sm hover:bg-muted" do

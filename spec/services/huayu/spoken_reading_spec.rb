@@ -95,8 +95,19 @@ RSpec.describe Huayu::SpokenReading do
       "三 *個人" => "gerén",
       "我 *個人 的 意見" => "gèrén",
       "*噍 吧 哖" => "jiāo",
+      "主計 *長 說" => "zhǎng",
+      "光明正大 *地 賣" => "de",
+      "最後 一 *哩 路" => "lǐ",
+      "你 還 真 有 辦法 *哩" => "li",
       "我 看 *得到" => "dedào",
-      "他 *得到 機會" => "dédào"
+      "他 *得到 機會" => "dédào",
+      "他 不 是 做 這 一 *行 的" => "háng",
+      "用 皮尺 *量 臀圍" => "liáng",
+      "老太太 *還 給 了 我 一個 紅包" => "hái",
+      "八月 *分 的 天氣" => "fèn",
+      "你 一定 要 買 *喔" => "o",
+      "*喔 ， 我 知道 了" => "ō",
+      "不 亦 *說 乎" => "yuè"
     }.each do |sentence, pinyin|
       it "reads #{sentence.delete(" ").sub("*", "·")} as #{pinyin}" do
         expect(said(sentence)).to(eq(pinyin))
@@ -108,6 +119,15 @@ RSpec.describe Huayu::SpokenReading do
         eq("zhǎng")
       )
       expect(described_class.in_context("長5公里", %w[長 公里])[0]["pinyin"]).to(eq("cháng"))
+      expect(described_class.in_context("58個人", %w[個人])[0]["pinyin"]).to(eq("gerén"))
+    end
+
+    it "looks back past a closing quote and stops at an opening one" do
+      expect(described_class.in_context("「福」倒了", %w[福 倒 了])[1]["pinyin"]).to(eq("dào"))
+      expect(
+        described_class.in_context("規定是「得」設置專區", %w[規定 是 得 設置 專區])[2]["pinyin"]
+      )
+        .to(eq("dé"))
     end
 
     it "leaves a character on its own and characters with one reading to the dictionary" do

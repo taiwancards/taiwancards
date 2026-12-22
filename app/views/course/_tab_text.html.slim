@@ -13,7 +13,7 @@
 - if (line = @lesson.key_line)
   .space-y-1.rounded-xl.border.border-border.bg-card.px-4.py-3
     p.text-xs.font-medium.uppercase.tracking-wide.text-muted-foreground = t("course.you_will_say")
-    p.break-words.text-xl.font-semibold lang="zh-TW" = persona_text(line.zh, Huayu::CoursePersona::MANDARIN)
+    p.text-balance.break-words.text-xl.font-semibold lang="zh-TW" = persona_text(line.zh, Huayu::CoursePersona::MANDARIN)
     = persona_reading_lines(line.zh)
     - if (translation = line.translation(locale)).present?
       p.text-sm.leading-relaxed.text-muted-foreground = persona_text(translation, line.translated_in(locale))

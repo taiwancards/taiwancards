@@ -76,6 +76,14 @@ RSpec.describe Offline::Pages do
     expect(sentences.size).to(eq([expected, described_class::SENTENCE_LIMIT].min))
   end
 
+  it "carries the Taiwan series with the other graded texts, each at its own address" do
+    result = described_class.new(Offline::Sections.find("graded")).call
+
+    expect(result.paths).to(include("/graded/taiwan", "/graded/taiwan/w1000-17"))
+    expect(result.paths.uniq.size).to(eq(result.paths.size))
+    expect(result.entries.map(&:path)).to(all(be_in(result.paths)))
+  end
+
   it "gives every search entry a page to open" do
     described_class.new(Offline::Sections.find("grammar")).call.then do |result|
       expect(result.entries.map(&:path)).to(all(be_in(result.paths)))

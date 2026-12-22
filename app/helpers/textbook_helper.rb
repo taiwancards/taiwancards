@@ -10,7 +10,7 @@ module TextbookHelper
   end
 
   def textbook_token_list(tokens, ruby: true, compact: false)
-    safe_join(tokens.map { |token| textbook_token(token, ruby:, compact:) })
+    mandarin_tokens(tokens.compact) { |token| textbook_token(token, ruby:, compact:) }
   end
 
   def textbook_token(token, ruby: true, compact: false)

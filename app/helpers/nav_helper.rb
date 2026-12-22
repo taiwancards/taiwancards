@@ -11,6 +11,7 @@ module NavHelper
 
   LESSON_RETURN = {
     "course#show" => "here",
+    "starter_lessons#show" => "here",
     "course#index" => "forget",
     "desks#show" => "forget",
     "landing#show" => "forget"

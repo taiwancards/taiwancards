@@ -108,10 +108,16 @@ module GrammarHelper
   end
 
   def grammar_example_text(example, entries)
-    chunks = example.segments.presence || example.zh.chars
+    chunks = example.segments.presence || Huayu::LineBreaks.units(example.zh).map(&:text)
 
     tag.div(class: "zh-line flex-1", lang: "zh-TW") do
-      safe_join(chunks.map { |chunk| entries[chunk] ? grammar_word_link(entries[chunk]) { chunk } : chunk })
+      mandarin_line(
+        chunks.flat_map { |chunk|
+          next Huayu::LineBreaks.literals(chunk) unless chunk.match?(HAN)
+
+          [mandarin_word(chunk, entries[chunk] ? grammar_word_link(entries[chunk]) { chunk } : chunk)]
+        }
+      )
     end
   end
 
@@ -235,7 +241,7 @@ module GrammarHelper
     tag.div(class: "grammar-example") do
       safe_join(
         [
-          tag.div(chinese, class: "zh-line", lang: "zh-TW"),
+          tag.div(mandarin_text(chinese), class: "zh-line", lang: "zh-TW"),
           grammar_reading_lines(reading["zhuyin"], reading["pinyin"]),
           (tag.div(grammar_quote(gloss), class: "gloss-line") if gloss.present?),
           (tag.div(grammar_run(note, lesson, seen, entries), class: "note-line") if note.present?)

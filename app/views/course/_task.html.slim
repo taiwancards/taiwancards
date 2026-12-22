@@ -46,7 +46,7 @@ li.space-y-3.rounded-xl.border.border-border.bg-card.p-4[
       .space-y-2
         - exercise.pairs.each_with_index do |pair, slot|
           button class=option_classes lang="zh-TW" type="button" data-course-task-target="left" data-slot=slot data-action="course-task#pickLeft"
-            = pair["zh"]
+            = mandarin_text(pair["zh"])
       .space-y-2
         - exercise.order.each do |slot|
           button class=option_classes type="button" data-course-task-target="right" data-slot=slot data-action="course-task#pickRight"

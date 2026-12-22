@@ -16,7 +16,7 @@ module DiscoveryHelper
     when "grammar"
       grammar_lesson_path(suggestion.subject)
     when "graded"
-      graded_text_path(tier: suggestion.subject.tier, id: suggestion.subject.id)
+      graded_text_path(tier: suggestion.subject.group, id: suggestion.subject.id)
     when "phrases"
       phrases_path(scene: suggestion.subject.id)
     when "culture"

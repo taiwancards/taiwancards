@@ -5,7 +5,7 @@
     p.text-sm.leading-relaxed.text-muted-foreground = t("graded.lede")
 
   - if (upcoming = @shelf&.next_text)
-    = link_to graded_text_path(tier: upcoming.tier, id: upcoming.id),
+    = link_to graded_text_path(tier: upcoming.group, id: upcoming.id),
       class: "flex min-h-11 items-center justify-between gap-3 rounded-xl border border-primary/40 bg-primary/5 p-4 transition-colors hover:bg-primary/10" do
       span.min-w-0
         span.block.text-xs.font-medium.uppercase.tracking-wide.text-primary = t("graded.continue")
@@ -17,6 +17,12 @@
 
   .rounded-xl.border.border-border.px-4.py-3.text-xs.leading-relaxed.text-muted-foreground class="bg-muted/30"
     = t("graded.method")
+
+  - @series.each do |series|
+    = link_to "##{series}", class: "inline-flex min-h-11 items-center gap-2 text-sm font-medium text-primary hover:underline md:min-h-8" do
+      span = t("graded.series.#{series}.title")
+      span.font-normal.text-muted-foreground.tabular-nums = t("graded.tier_hint", count: Graded::Library.texts(series).size)
+      span aria-hidden="true" ↓
 
   - if @tiers.empty?
     p.text-sm.text-muted-foreground = t("graded.empty")
@@ -48,3 +54,6 @@
                 span.min-w-0
                   span.font-medium lang="zh-TW" = text.zh
                   span.text-muted-foreground = " (#{text.title(I18n.locale)})"
+
+  - @series.each do |series|
+    = render("graded/series", series:, texts: Graded::Library.texts(series), shelf: @shelf)

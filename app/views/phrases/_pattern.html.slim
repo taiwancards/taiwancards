@@ -7,10 +7,7 @@ article.rounded-2xl.border.border-border.p-4.space-y-2 class=("bg-muted/30" if p
       span.rounded-full.border.border-border.px-2.text-xs.uppercase.tracking-wide.text-muted-foreground
         = t("phrases.roles.staff")
     p.text-lg.font-medium lang="zh-TW"
-      - pattern.parts.each do |literal, name|
-        = literal
-        - if name
-          span.rounded.px-1.text-primary class="bg-primary/10" lang=I18n.locale = phrase_slot_label(name)
+      = phrase_pattern_line(pattern)
     span.pinyin.text-sm.text-muted-foreground = reading_text(pattern.pinyin)
 
   - if pattern.zhuyin.present?
@@ -25,14 +22,14 @@ article.rounded-2xl.border.border-border.p-4.space-y-2 class=("bg-muted/30" if p
     p.text-xs.text-destructive
       span.line-through lang="zh-TW" = pattern.avoid["wrong"]
       span.mx-1 →
-      span.font-medium lang="zh-TW" = pattern.avoid["use"]
+      span.font-medium lang="zh-TW" = mandarin_text(pattern.avoid["use"])
       span.ml-2.text-muted-foreground = Locales.pick(pattern.avoid)
 
   - if pattern.replies.any?
     .flex.flex-wrap.items-baseline.gap-2
       span.text-xs.uppercase.tracking-wide.text-muted-foreground = t("phrases.replies")
       - pattern.replies.each do |reply|
-        span.rounded-lg.border.border-border.px-2.py-0.5.text-sm lang="zh-TW" = reply
+        span.rounded-lg.border.border-border.px-2.py-0.5.text-sm lang="zh-TW" = mandarin_text(reply)
 
   - if entries.any?
     .flex.flex-wrap.gap-1

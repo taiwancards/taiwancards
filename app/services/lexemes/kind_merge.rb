@@ -26,12 +26,20 @@ module Lexemes
     end
 
     def call
-      merged = respelled.sum { |loser, keeper| fold(keeper, loser) } + duplicated.sum { |text| merge(text) }
-      @io.puts("lexemes merged across word, collocation and spelling: #{merged}")
+      merged = duplicated.sum { |text| merge(text) }
+      @io.puts("lexemes merged across word and collocation: #{merged}")
       Result.new(merged:)
     end
 
-    def drift? = duplicated.any? || respelled.any?
+    def respell
+      merged = respelled.sum { |loser, keeper| fold(keeper, loser) }
+      @io.puts("lexemes merged across spelling: #{merged}")
+      Result.new(merged:)
+    end
+
+    def drift? = duplicated.any?
+
+    def misspelled? = respelled.any?
 
     def absorb(keeper, loser)
       ActiveRecord::Base.transaction do

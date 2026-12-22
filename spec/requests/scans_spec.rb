@@ -448,7 +448,8 @@ RSpec.describe "Scanning a photo" do
       expect(words.find { |node| node.text.include?("溫泉") }["data-lexeme-id"]).to(eq(word.id.to_s))
       unread = words.select { |node| node["class"].include?("decoration-amber-500") }
       expect(unread.map { |node| node.text.strip }).to(eq(["屋"]))
-      expect(response.body).to(include(I18n.t("scan.words.unread_hint"), "Tel 02-1234", "data-controller=\"analyzer"))
+      expect(page.text).to(include("Tel 02-1234"))
+      expect(response.body).to(include(I18n.t("scan.words.unread_hint"), "data-controller=\"analyzer"))
       expect(response.body).not_to(include("<html"))
     end
 

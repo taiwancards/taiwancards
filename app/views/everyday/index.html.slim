@@ -118,7 +118,7 @@
                 - else
                   = t("everyday.domains.#{group}", default: t("everyday.other"))
               - if @area && group.present?
-                span.text-xs.text-muted-foreground lang="zh-TW" = group
+                span.whitespace-nowrap.text-xs.text-muted-foreground lang="zh-TW" = group
               span.ml-auto.shrink-0.rounded-full.px-2.text-xs.text-muted-foreground class="py-0.5 bg-muted"
                 = lexemes.size
             .grid.border-t.border-border.p-2 class="gap-1.5 sm:grid-cols-2 lg:grid-cols-3"

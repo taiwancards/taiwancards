@@ -467,7 +467,7 @@ RSpec.describe "Course" do
       line = page.css(".reading-line").find { |row|
         row.css("[data-cast] .base").map(&:text).join.include?("林詩安")
       }
-      runs = line.css(".reading-text > [data-cast] > .zy-run")
+      runs = line.css(".reading-text [data-cast] > .zy-run")
       words = line.css(".reading-text [data-analyzer-target='word']").map { |word|
         JSON.parse(word["data-token"])["text"]
       }
@@ -478,7 +478,7 @@ RSpec.describe "Course" do
 
       get("/ru/course/what-for-lunch")
       line = page.css(".reading-line").find { |row| row.at_css(".reading-text").text.include?("Amy") }
-      expect(line.css(".reading-text > [data-cast] > .zy-run").map(&:text).first).to(start_with("Amy姐"))
+      expect(line.css(".reading-text [data-cast] > .zy-run").map(&:text).first).to(start_with("Amy姐"))
       expect(line.at_css(".py-line").text).to(include("Amy jiě"))
     end
 

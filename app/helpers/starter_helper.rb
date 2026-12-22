@@ -9,6 +9,7 @@ module StarterHelper
   MARK_FOR = {1 => "", 2 => "ˊ", 3 => "ˇ", 4 => "ˋ"}.freeze
   NEUTRAL = "˙"
   HAN = /\p{Han}/
+  RUBY_EMS = 1.95
   PINYIN_LESSONS = 6
   TONE_NAMES = %w[first second third fourth neutral].freeze
 
@@ -32,14 +33,11 @@ module StarterHelper
     nil
   end
 
-  def starter_text_size(text)
-    case text.scan(HAN).size
-    when ..2
-      "text-5xl"
-    when ..7
-      "text-3xl sm:text-5xl"
-    else
-      "text-2xl sm:text-4xl"
+  def starter_fit(text, content, largest: "3rem")
+    characters = text.scan(HAN).size
+    ems = (characters * RUBY_EMS) + text.length - characters
+    tag.div(class: "zh-fit-box") do
+      tag.div(content, class: "zh-fit", style: "--zh-ems: #{ems.round(2)}; --zh-largest: #{largest}")
     end
   end
 
@@ -67,18 +65,7 @@ module StarterHelper
   end
 
   def starter_phrase(phrase)
-    syllables = starter_phrase_syllables(phrase)
-    runs = phrase.zh.chars.chunk_while { |a, b| a.match?(HAN) == b.match?(HAN) }
-
-    tag.span(lang: "zh-TW") do
-      safe_join(
-        runs.map do |run|
-          next tag.span(run.join) unless run.first.match?(HAN)
-
-          zhuyin_ruby(run.join, syllables.shift(run.size).join(" "))
-        end
-      )
-    end
+    starter_fit(phrase.zh, zhuyin_ruby(phrase.zh, starter_phrase_syllables(phrase).join(" ")))
   end
 
   def starter_phrase_syllables(phrase)

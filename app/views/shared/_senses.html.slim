@@ -27,9 +27,9 @@
                         = render("shared/sentence_runs", runs: runs_map[example.lexeme], highlight: headword)
                         = link_to "→", sentence_path(example.lexeme), class: "ml-1 text-xs text-muted-foreground hover:text-foreground", title: t("sentences.open")
                       - elsif example.lexeme
-                        = link_to example.text, sentence_path(example.lexeme), class: "hover:text-foreground hover:underline"
+                        = link_to mandarin_text(example.text), sentence_path(example.lexeme), class: "hover:text-foreground hover:underline"
                       - else
-                        = example.text
+                        = mandarin_text(example.text)
                       = reading_lines(example.text)
                       - if example.lexeme && example.lexeme.meaning(I18n.locale).present?
                         .text-xs.text-muted-foreground lang=I18n.locale = example.lexeme.meaning(I18n.locale)

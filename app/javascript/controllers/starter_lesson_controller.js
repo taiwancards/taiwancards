@@ -28,14 +28,19 @@ export default class extends Controller {
     const reached = this.index + 1;
     const share = reached / this.stepTargets.length;
     this.barTarget.style.width = `${Math.round(share * 100)}%`;
-    if (reached >= this.stepTargets.length)
-      return this.formTarget.requestSubmit();
+    if (reached >= this.stepTargets.length) return this.finish();
 
     this.current?.setAttribute("hidden", "");
     this.index = reached;
     this.current.hidden = false;
     window.scrollTo({ top: 0, behavior: scrollBehavior() });
     this.listen();
+  }
+
+  finish() {
+    if (this.finished) return;
+    this.finished = true;
+    this.formTarget.requestSubmit();
   }
 
   answer(event) {

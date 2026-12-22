@@ -70,6 +70,13 @@ RSpec.describe Admin::VisitedPages do
     expect(page("/reader", "POST").href).to(eq("/reader"))
   end
 
+  it "labels the Taiwan series and a text in it" do
+    text = Graded::Library.texts("taiwan").first
+
+    expect(page("/graded/taiwan").label).to(eq("Taiwan"))
+    expect(page("/graded/taiwan/#{text.id}").label).to(eq(text.zh))
+  end
+
   it "names only the kind of page for a learner's own text and deck" do
     owner = create(:user)
     text = ReadingText.create!(user: owner, title: "My diary", body: "今天很累", kind: :article)

@@ -3016,6 +3016,7 @@ en:
     read_with_score: "Read · %{score}/%{total}"
     up_next: Up next
     shelf_done: That was the last text in the reader.
+    series_done: That was the last text in this group.
     sign_in: Sign in
     sign_in_hint_html: "%{link} to keep track of what you have read."
     new_words_title: "New words in this text: %{count}"
@@ -3029,6 +3030,10 @@ en:
     continue: Continue reading
     your_level: Your level
     tier_progress: "%{read} of %{total} read"
+    series:
+      taiwan:
+        title: Taiwan
+        lede: Short stories about ordinary people, each built around an event or a fact about Taiwan.
     tiers:
       chars150: First 150 characters
       chars300: First 300 characters

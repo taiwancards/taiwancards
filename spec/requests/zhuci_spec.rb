@@ -143,7 +143,7 @@ RSpec.describe "Mood particles" do
 
     get("/zhuci/#{CGI.escape("啦")}")
 
-    expect(response.body).to(include("好啦好啦"))
+    expect(Nokogiri::HTML(response.body).text).to(include("好啦好啦"))
     expect(response.body).to(include("half exasperated"))
     expect(response.body).to(include("body of 啦"))
   end
@@ -221,10 +221,10 @@ RSpec.describe "Mood particles" do
     get("/zhuci/#{CGI.escape("啦")}")
 
     body = response.body
-    news = body.index("id=\"la_news\"")
-    brush_off = body.index("id=\"la_brush_off\"")
-    expect(body.index("來啦！")).to(be_between(news, brush_off))
-    expect(body.index("不要擔心啦。")).to(be > brush_off)
+    page = Nokogiri::HTML(body)
+    expect(page.at_css("#la_news").text).to(include("來啦！"))
+    expect(page.at_css("#la_news").text).not_to(include("不要擔心啦。"))
+    expect(page.at_css("#la_brush_off").text).to(include("不要擔心啦。"))
     expect(body.scan("Waving it away").size).to(eq(2))
     expect(body).to(include("pushes the idea aside"))
     expect(body).to(include("common_voice_zh-TW_1"))
@@ -249,7 +249,7 @@ RSpec.describe "Mood particles" do
 
     get("/zhuci/#{CGI.escape("罷了")}")
 
-    expect(response.body).to(include("我只是說說罷了。"))
+    expect(Nokogiri::HTML(response.body).text).to(include("我只是說說罷了。"))
     expect(response.body).not_to(include("Merely"))
   end
 

@@ -122,7 +122,8 @@ RSpec.describe Lexemes::KindMerge do
       payload: {"v" => 1, "decks" => [{"name" => "Mine", "items" => [["word", "接着"]]}]}
     )
 
-    expect(merge.merged).to(eq(1))
+    expect(merge.merged).to(eq(0))
+    expect(described_class.new(io: StringIO.new).respell.merged).to(eq(1))
 
     expect(Lexeme.exists?(loser.id)).to(be(false))
     expect(keeper.reload.meanings["en"]).to(eq("then"))
@@ -130,7 +131,7 @@ RSpec.describe Lexemes::KindMerge do
     expect(LexemeMemory.where(user: only).pluck(:lexeme_id)).to(eq([keeper.id]))
     expect(deck.collection_items.pluck(:lexeme_id)).to(eq([keeper.id]))
     expect(shared.reload.payload["decks"].first["items"]).to(eq([["word", "接著"]]))
-    expect(described_class.new(io: StringIO.new).drift?).to(be(false))
+    expect(described_class.new(io: StringIO.new).misspelled?).to(be(false))
   end
 
   it "keeps a learner's deck and recordings on the surviving copy, with the right card count" do

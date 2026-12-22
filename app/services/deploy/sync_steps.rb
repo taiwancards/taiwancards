@@ -470,6 +470,13 @@ module Deploy
         merge.call
         :ran
       },
+      "respelled_words" => -> {
+        merge = Lexemes::KindMerge.new
+        next :skipped unless merge.misspelled?
+
+        merge.respell
+        :ran
+      },
       "missing_readings" => -> {
         missing = Huayu::MissingReadings.new
         next :skipped unless missing.drift?
@@ -646,7 +653,7 @@ module Deploy
     }.freeze
 
     WARMING = %w[landing_counts syllable_index prune_activity google_scopes].freeze
-    ACCOUNT = (WARMING + %w[admin_rights]).freeze
+    ACCOUNT = (WARMING + %w[admin_rights respelled_words]).freeze
     USER_TABLE_STEPS = %w[stories].freeze
 
     FILLERS = %w[

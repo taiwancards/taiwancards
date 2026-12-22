@@ -107,6 +107,7 @@ RSpec.describe Deploy::SyncSteps do
     names = described_class::ALWAYS.keys
     expect(names.index("taiwan_only")).to(eq(names.index("china_markers") + 1))
     expect(described_class::ACCOUNT).not_to(include("taiwan_only"))
+    expect(described_class::ACCOUNT).to(include("respelled_words"))
   end
 
   it "gives new words their dictionary senses before the senses are ordered" do

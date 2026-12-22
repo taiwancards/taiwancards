@@ -38,7 +38,7 @@ RSpec.describe Pronunciation::Calibration do
     prompts = described_class.prompts_for("vi")
 
     expect(prompts.first[:text]).to(eq("i — a — u"))
-    expect(prompts[1][:text]).to(eq("Thật à?!"))
+    expect(prompts[1][:text]).to(eq("Thật á?!"))
     expect(prompts.last[:hint]).to(eq("rơi mạnh từ cao xuống thấp, như khi gắt “Thôi!”"))
   end
 

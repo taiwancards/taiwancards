@@ -1,7 +1,7 @@
 - line, tokens, translation, speaker, grammar, speaker_pinyin = row
 - persona = local_assigns.fetch(:persona, false)
 - pinyin = local_assigns.key?(:pinyin) ? local_assigns[:pinyin] : (persona ? persona_reading(line, :pinyin) : local_assigns[:readings]&.dig(line)&.pinyin) if show_pinyin?
-.reading-line.relative.space-y-1 class=("pr-11 md:pr-9" if translation.present?) class=local_assigns[:css] data-reading-target="line" data-action="click->reading#pick"
+.reading-line.relative.space-y-1 class=("line-room" if translation.present?) class=local_assigns[:css] data-reading-target="line" data-action="click->reading#pick"
   p.reading-text lang="zh-TW"
     - if speaker.present?
       span.reading-speaker.mr-2.align-middle.text-xs.font-medium.text-muted-foreground = speaker

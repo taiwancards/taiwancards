@@ -9,11 +9,28 @@ module Huayu
     DISTRICT = "區"
     COMMON_NOUN = /\A\p{Ll}/
     INSIDE_WORDS = {
-      "和" => {"pinyin" => "hé", "zhuyin" => "ㄏㄜˊ"}.freeze,
-      "個" => {"pinyin" => "gè", "zhuyin" => "ㄍㄜˋ"}.freeze,
-      "應" => {"pinyin" => "yìng", "zhuyin" => "ㄧㄥˋ"}.freeze,
-      "給" => {"pinyin" => "jǐ", "zhuyin" => "ㄐㄧˇ"}.freeze,
-      "處" => {"pinyin" => "chù", "zhuyin" => "ㄔㄨˋ"}.freeze
+      "和" => "hé",
+      "個" => "gè",
+      "應" => "yìng",
+      "給" => "jǐ",
+      "處" => "chù",
+      "倒" => "dào",
+      "假" => "jià",
+      "冠" => "guàn",
+      "吐" => "tǔ",
+      "塞" => "sè",
+      "待" => "dài",
+      "悶" => "mèn",
+      "挑" => "tiǎo",
+      "擰" => "nìng",
+      "教" => "jiào",
+      "數" => "shù",
+      "晃" => "huǎng",
+      "炸" => "zhà",
+      "空" => "kōng",
+      "累" => "lěi",
+      "縫" => "fèng",
+      "長" => "zhǎng"
     }.freeze
 
     TABLE = JsonData.new("huayu/spoken_readings.json")
@@ -29,22 +46,41 @@ module Huayu
       closing
       closing_ending
       ahead
+      size
     ]
       .freeze
+    MARKUP = /\A[\[\]]*\z/
+    CLOSED = /\A[」』\[\]]*\z/
     PAUSE = ""
     DIGIT = "0"
 
     module_function
 
     def in_context(text, units)
-      return [] if units.count { |unit| unit.match?(HAN) } < 2 || units.none? { |unit| contexts.key?(unit) }
+      return [] if alone?(text, units)
+
+      set = phrased(text)
+      return [] if set.empty? && units.none? { |unit| contexts.key?(unit) }
 
       starts = positions(text, units)
       units.each_with_index.map do |unit, index|
         choice = contexts[unit]
-        chosen(choice, clues(text, units, starts, index)) if choice
+        set[[starts[index], unit]] || (chosen(choice, clues(text, units, starts, index)) if choice)
       end
     end
+
+    def phrased(text)
+      TABLE.value.fetch("phrases", {}).each_with_object({}) do |(phrase, readings), found|
+        text.to_enum(:scan, phrase).each do
+          from = Regexp.last_match.begin(0)
+          readings.each do |unit, pinyin|
+            phrase.to_enum(:scan, unit).each { found[[from + Regexp.last_match.begin(0), unit]] = written(pinyin) }
+          end
+        end
+      end
+    end
+
+    def alone?(text, units) = units.one? { |unit| unit.match?(HAN) } && !text.match?(/\p{Nd}/)
 
     def unlisted(text) = SegmentationVocabulary.reading(text) || listed_reading(text)
 
@@ -80,7 +116,13 @@ module Huayu
       later = clause(text, units, starts, index, 1)
       before = earlier.first || edge(text, starts[index] - 1)
       after = later.first || edge(text, starts[index] + units[index].length)
-      found = {"before" => [before], "after" => [after], "ending" => [before[-1]], "starting" => [after[0]]}
+      found = {
+        "before" => [before],
+        "after" => [after],
+        "ending" => [before[-1]],
+        "starting" => [after[0]],
+        "size" => [before.length.to_s]
+      }
       found.update("first_after" => [after], "first_starting" => [after[0]]) if before == PAUSE
       found.update("last_before" => [before], "last_ending" => [before[-1]]) if after == PAUSE
       return found if later.size < 2
@@ -92,7 +134,8 @@ module Huayu
       found = []
       while (following = index + step).between?(0, units.size - 1)
         left, right = [index, following].minmax
-        break unless starts[left] + units[left].length == starts[right] && units[following].match?(HAN)
+        gap = text[starts[left] + units[left].length...starts[right]]
+        break unless units[following].match?(HAN) && beside?(gap, step)
 
         found << units[following]
         index = following
@@ -100,6 +143,8 @@ module Huayu
 
       found
     end
+
+    def beside?(gap, step) = gap.to_s.match?(step.negative? ? CLOSED : MARKUP)
 
     def edge(text, at) = at >= 0 && text[at]&.match?(/\p{Nd}/) ? DIGIT : PAUSE
 
@@ -128,11 +173,13 @@ module Huayu
       return word&.readings if known.first.text.length > 1
 
       character = known.find(&:character?)
-      return INSIDE_WORDS[character&.text] || character&.readings || word&.readings unless standalone
+      return inside(character) || word&.readings unless standalone
       return word.readings if word&.readings&.dig("zhuyin").to_s.start_with?(NEUTRAL)
 
       (character || word)&.readings
     end
+
+    def inside(character) = INSIDE_WORDS[character&.text]&.then { |pinyin| written(pinyin) } || character&.readings
 
     def word?(lexemes)
       Array(lexemes).any? { |lexeme| lexeme.word? && lexeme.readings["pinyin"].to_s.match?(COMMON_NOUN) }

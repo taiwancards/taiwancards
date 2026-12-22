@@ -10,7 +10,7 @@
   - content.grammar.each do |point|
     article.scroll-mt-24.space-y-4 id=point.anchor class="lg:scroll-mt-40"
       header.space-y-1
-        h3.font-hanzi.text-2xl.font-semibold lang="zh-TW" = point.pattern
+        h3.text-balance.font-hanzi.text-2xl.font-semibold lang="zh-TW" = point.pattern
         - if point.title.present?
           p.text-base.text-muted-foreground lang="ru" = point.title
       - point.sections.each do |section|

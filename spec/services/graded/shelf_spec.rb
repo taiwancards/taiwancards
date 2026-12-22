@@ -44,6 +44,15 @@ RSpec.describe Graded::Shelf do
     expect(upcoming).to(eq(Graded::Library.texts(Graded::Library.tiers.second).first))
   end
 
+  it "counts a read text of the series there and not in its level" do
+    text = Graded::Library.texts("taiwan").first
+    GradedCompletion.record(user:, text_id: text.id)
+    shelf = described_class.new(user)
+
+    expect([shelf.progress("taiwan").read, shelf.progress("taiwan").total]).to(eq([1, 33]))
+    expect(shelf.progress(text.tier)).not_to(be_started)
+  end
+
   it "counts read texts per tier" do
     tier = Graded::Library.tiers.first
     GradedCompletion.record(user:, text_id: Graded::Library.texts(tier).first.id)

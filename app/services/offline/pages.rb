@@ -116,12 +116,11 @@ module Offline
 
     def graded
       texts = Graded::Library.all
-      tiers = Graded::Library.tiers
       Result.new(
         paths: [
           graded_path,
-          *tiers.map { |tier| graded_tier_path(tier: tier) },
-          *texts.map { |text| graded_text_path(tier: text.tier, id: text.id) }
+          *Graded::Library.groups.map { |group| graded_tier_path(tier: group) },
+          *texts.map { |text| graded_text_path(tier: text.group, id: text.id) }
         ],
         entries: texts.map { |text| graded_entry(text) }
       )
@@ -138,7 +137,7 @@ module Offline
         de: text.title(:de).to_s,
         ind: text.title(:id).to_s,
         ja: HanScript.plain(text.title(:ja)),
-        path: graded_text_path(tier: text.tier, id: text.id),
+        path: graded_text_path(tier: text.group, id: text.id),
         kind: "text"
       )
     end

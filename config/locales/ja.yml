@@ -2933,6 +2933,7 @@ ja:
     read_with_score: 読む · %{score}/%{total}
     up_next: 次の読み物
     shelf_done: これが最後の読み物でした。
+    series_done: これがこのグループの最後の読み物でした。
     sign_in: ログイン
     sign_in_hint_html: "%{link}すると、読んだ記録を残せます。"
     new_words_title: この文章の新しい単語：%{count}
@@ -2946,6 +2947,10 @@ ja:
     continue: 続きを読む
     your_level: 現在のレベル
     tier_progress: "%{total}編中%{read}編読了"
+    series:
+      taiwan:
+        title: 台湾
+        lede: 台湾での出来事や台湾についての事実を一つずつ題材にした、ふつうの人たちの短いお話です。
     tiers:
       chars150: 基本の150字
       chars300: 基本の300字

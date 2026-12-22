@@ -2936,6 +2936,7 @@ de:
     read_with_score: Gelesen · %{score}/%{total}
     up_next: Als Nächstes
     shelf_done: Das war der letzte Text der Stufenlektüre.
+    series_done: Das war der letzte Text dieser Gruppe.
     sign_in: Melde dich an
     sign_in_hint_html: "%{link}, um festzuhalten, was du schon gelesen hast."
     new_words_title: "Neue Wörter in diesem Text: %{count}"
@@ -2949,6 +2950,10 @@ de:
     continue: Weiterlesen
     your_level: Deine Stufe
     tier_progress: "%{read} von %{total} gelesen"
+    series:
+      taiwan:
+        title: Taiwan
+        lede: Kurze Geschichten über ganz normale Leute; jede dreht sich um ein Ereignis in Taiwan oder eine Tatsache über das Land.
     tiers:
       chars150: Die ersten 150 Zeichen
       chars300: Die ersten 300 Zeichen

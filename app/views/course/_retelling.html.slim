@@ -16,17 +16,14 @@ section.space-y-3
         - offset += Textbook::Cloze.answers(line.zh).size
         .space-y-1
           p.break-words.text-xl.leading-loose lang="zh-TW"
-            - pieces.each do |piece|
-              - if piece.kind == :gap
-                span.inline-block.rounded-md.align-baseline class="mx-0.5" data-cloze-target="gap"
-                  button.inline-flex.min-h-11.items-center.justify-center.rounded-md.border.border-dashed.bg-muted.px-2.align-baseline.transition-colors[
-                    type="button" data-action="cloze#tap" data-index=piece.gap.index data-blank=" "
-                    aria-label=t("course.retelling.gap", number: piece.gap.index + 1)
-                    class="min-w-[2.5em] border-muted-foreground/50 md:min-h-9" ]
-                    = " "
-                  template = piece.gap.answer
-              - else
-                = persona_text(piece.text, Huayu::CoursePersona::MANDARIN, interactive: false)
+            = mandarin_cloze(pieces) do |piece|
+              span.inline-block.rounded-md.align-baseline class="mx-0.5" data-cloze-target="gap"
+                button.inline-flex.min-h-11.items-center.justify-center.rounded-md.border.border-dashed.bg-muted.px-2.align-baseline.transition-colors[
+                  type="button" data-action="cloze#tap" data-index=piece.gap.index data-blank=" "
+                  aria-label=t("course.retelling.gap", number: piece.gap.index + 1)
+                  class="min-w-[2.5em] border-muted-foreground/50 md:min-h-9" ]
+                  = " "
+                template = piece.gap.answer
           - if (translation = line.translated(I18n.locale)).present?
             p.text-sm.leading-relaxed.text-muted-foreground hidden=true data-cloze-target="reveal"
               = persona_text(translation, line.translated_in(I18n.locale), interactive: false)

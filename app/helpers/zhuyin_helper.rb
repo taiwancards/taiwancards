@@ -15,13 +15,14 @@ module ZhuyinHelper
     return tag.span(text, lang: "zh-TW", class: css) unless aligned
 
     queue = syllables.dup
-    tag.span(lang: "zh-TW", class: class_names("zy-run", zhuyin_run_class(context), css)) do
-      safe_join(
-        chars.zip(readable).each_with_index.map do |(char, read), at|
-          read ? zhuyin_ruby_pair(char, queue.shift, marks&.[](at)) : char
-        end
-      )
-    end
+    pairs = chars.zip(readable).each_with_index.map { |(char, read), at|
+      read ? zhuyin_ruby_pair(char, queue.shift, marks&.[](at)) : char
+    }
+    tag.span(
+      mandarin_characters(text.to_s, pairs),
+      lang: "zh-TW",
+      class: class_names("zy-run", zhuyin_run_class(context), css)
+    )
   end
 
   def headline_reading(reading)

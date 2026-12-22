@@ -60,7 +60,7 @@
             .flex.justify-end data-dialogue-target="reply" hidden=true
               .min-w-0.space-y-1.rounded-2xl.rounded-tr-sm.bg-primary.px-4.py-2.text-primary-foreground class="max-w-[85%]"
                 p.text-xs.opacity-80 = t("phrases.dialogue.you")
-                p.text-xl lang="zh-TW" = right.mandarin
+                p.text-xl lang="zh-TW" = mandarin_text(right.mandarin)
                 p.layer-translation.text-sm.opacity-90 = right.name(I18n.locale)
             .flex.justify-end data-dialogue-target="next" hidden=true
               button.inline-flex.min-h-11.items-center.rounded-lg.bg-primary.px-5.text-sm.font-semibold.text-primary-foreground[
