@@ -1,0 +1,35 @@
+- order = Huayu::JapaneseStrokeOrder
+
+p.max-w-3xl.text-sm.leading-relaxed = t("kanji_bridge.strokes.lede")
+
+section.space-y-3
+  h2.text-lg.font-semibold = t("kanji_bridge.strokes.rules_title")
+  .grid.gap-3 class="sm:grid-cols-2"
+    - order.rules.each do |rule|
+      article.space-y-2.rounded-xl.border.border-border.bg-card.p-3 id="stroke-#{rule.id}"
+        h3.font-semibold = rule.title
+        dl.space-y-1.text-sm.leading-relaxed
+          .flex.gap-2
+            dt.shrink-0.font-medium = t("kanji_bridge.strokes.taiwan")
+            dd = rule.taiwan
+          .flex.gap-2.text-muted-foreground
+            dt.shrink-0 = t("kanji_bridge.strokes.japan")
+            dd = rule.japan
+        - if rule.note
+          p.text-xs.text-muted-foreground = rule.note
+        .flex.flex-wrap.gap-x-3.gap-y-1.text-lg
+          - rule.members.each do |member|
+            = link_to member, character_path(member), lang: "zh-TW", class: "hover:text-primary"
+
+section.space-y-3
+  h2.text-lg.font-semibold = t("kanji_bridge.strokes.single_title")
+  .divide-y.divide-border.rounded-xl.border.border-border.bg-card
+    - order.single.each do |entry|
+      .flex.items-baseline.gap-4.px-3.py-2
+        = link_to entry.text, character_path(entry.text), lang: "zh-TW", class: "text-lg font-medium hover:text-primary"
+        .text-sm.leading-relaxed
+          = entry.note
+          - if entry.strokes
+            span.ml-1.text-muted-foreground = t("kanji_bridge.strokes.counts", taiwan: entry.strokes.first, japan: entry.strokes.last)
+
+p.max-w-3xl.text-xs.leading-relaxed.text-muted-foreground = t("kanji_bridge.strokes.source")

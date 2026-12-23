@@ -70,8 +70,14 @@ RSpec.describe Huayu::RegionalNotes do
     end
   end
 
+  it "attaches every measure word note to a place the section renders" do
+    described_class.data.each_value do |sections|
+      expect(sections.fetch("measure_words", {}).keys - described_class::MEASURE_WORD_SLOTS).to(be_empty)
+    end
+  end
+
   it "opens each Vietnamese note with the region it speaks about" do
-    described_class.data.fetch("vi").each_value do |notes|
+    described_class.data.fetch("vi").except("measure_words", "words").each_value do |notes|
       notes.each do |key, text|
         expect(text).to(match(/\AMiền (Nam|Trung)\b/), key)
       end

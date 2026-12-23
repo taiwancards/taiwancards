@@ -118,4 +118,20 @@ RSpec.describe Huayu::TocflBundles do
       )
     )
   end
+
+  it "lists the speaking tasks' pictures and samples beside the bundles, once they are there" do
+    target = source.dirname.join("huayu/tocfl_bundles.json")
+    allow(Huayu::TocflSpeaking).to(receive(:clips).and_return(%w[bank-speaking/N_3_1_1.mp3]))
+    described_class.write!(source:, target:)
+    expect(JSON.parse(target.read)).not_to(have_key("speaking"))
+
+    source.join("speaking/img").mkpath
+    source.join("speaking/img/N1.webp").write("picture")
+    described_class.write!(source:, target:)
+
+    expect(JSON.parse(target.read)["speaking"]).to(
+      match("digest" => /\A\h{12}\z/, "clips" => %w[bank-speaking/N_3_1_1.mp3])
+    )
+    expect(described_class.missing_audio(source:, root: source)).to(include("speaking: bank-speaking/N_3_1_1.mp3"))
+  end
 end

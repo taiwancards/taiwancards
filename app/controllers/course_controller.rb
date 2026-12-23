@@ -105,7 +105,7 @@ class CourseController < ApplicationController
 
   def completions = learner_progress&.completions || {}
 
-  def starter_first? = @starter.underway? && Huayu::CourseLessons.lessons.none? { |lesson| @completions[lesson.slug] }
+  def starter_first? = @starter.underway? && !@progress.lesson_finished?
 
   def set_lesson
     @lesson = Huayu::CourseLessons.find(params[:slug])

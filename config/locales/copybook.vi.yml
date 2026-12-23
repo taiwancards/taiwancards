@@ -1,0 +1,10 @@
+vi:
+  copybook:
+    title: "Vở tập viết"
+    lede: "Trang in giống vở tập viết ở trường học Đài Loan: chữ kèm chú âm, thứ tự nét theo từng bước, ba chữ để tô và bảy ô trống. Các cột đi từ phải sang trái, đúng như vở ở Đài Loan."
+    source: "Lấy chữ từ"
+    typed: "Hoặc tự nhập chữ"
+    show: "Hiển thị"
+    missing: "Trang in sẽ không gồm những chữ này:"
+    parts: "Các phần"
+    empty: "Không có gì để in. Hãy chọn nguồn khác hoặc nhập chữ."

@@ -32,14 +32,18 @@ module DiscoveryHelper
     when "grammar"
       subject.title(I18n.locale)
     when "graded"
-      "#{subject.titles["zh"]} · #{Locales.pick(subject.titles)}"
+      mandarin_title(subject.titles["zh"], Locales.pick(subject.titles))
     when "phrases"
-      "#{subject.zh} · #{subject.name(I18n.locale)}"
+      mandarin_title(subject.zh, subject.name(I18n.locale))
     when "culture"
       subject.title(I18n.locale)
     else
       t("discovery.pronunciation.title")
     end
+  end
+
+  def mandarin_title(mandarin, translation)
+    safe_join([tag.span(mandarin, lang: "zh-TW"), " · ", translation])
   end
 
   def discovery_body(suggestion)

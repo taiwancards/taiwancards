@@ -68,3 +68,6 @@
           = t("writing.reveal")
 
       p.text-center.text-xs.leading-relaxed.text-muted-foreground data-writing-quiz-target="note" = t("writing.hint")
+
+      - @chars.map { |char| char["char"] }.uniq.each do |char|
+        = render("kanji/stroke_order", text: char)

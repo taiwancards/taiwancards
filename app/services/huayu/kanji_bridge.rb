@@ -23,8 +23,10 @@ module Huayu
       def small? = small == true
     end
 
-    Word = Data.define(:text, :kind, :jp, :note) do
+    Word = Data.define(:text, :kind, :jp, :note, :deck) do
       def shift? = kind == "shift"
+
+      def deck? = deck == true
     end
 
     class << self
@@ -43,6 +45,8 @@ module Huayu
       def word(text) = words[text.to_s]
 
       def words_of(kind) = words_by_kind.fetch(kind.to_s, [])
+
+      def deck_texts = words_of("shift").select(&:deck?).map(&:text)
 
       def word_texts(kind) = words_of(kind).map(&:text)
 
@@ -137,7 +141,10 @@ module Huayu
             kind = entry["kind"].to_s.presence_in(WORD_KINDS)
             next if kind.nil?
 
-            [text, Word.new(text:, kind:, jp: entry["jp"].presence, note: entry["note"].presence)]
+            [
+              text,
+              Word.new(text:, kind:, jp: entry["jp"].presence, note: entry["note"].presence, deck: entry["deck"])
+            ]
           }
           .to_h
           .freeze

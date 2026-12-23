@@ -13,7 +13,7 @@ RSpec.describe "The lesson store of the course page" do
 
   def evaluate(expression)
     skip("bun is not installed") unless bun
-    script = "import { storedTally, mergedAnswers, safeReturn } from #{module_path.to_json}; " \
+    script = "import { storedTally, mergedAnswers, safeReturn, starterPlace } from #{module_path.to_json}; " \
       "console.log(JSON.stringify(#{expression}));"
     output, status = Open3.capture2e(bun, "--eval", script)
     raise output unless status.success?
@@ -39,5 +39,19 @@ RSpec.describe "The lesson store of the course page" do
       .to(
         eq([nil, nil, nil])
       )
+  end
+
+  it "takes a starter lesson up again at the step and with the answers it was left with" do
+    saved = "{index: 2, steps: 5, results: {symbols: {a: true, b: \"x\"}, words: {1: false}}}"
+
+    expect(evaluate("starterPlace(#{saved}, 5)")).to(
+      eq("index" => 2, "results" => {"symbols" => {"a" => true}, "words" => {"1" => false}})
+    )
+  end
+
+  it "starts a starter lesson afresh when nothing fits what was saved" do
+    expect(evaluate("[{}, {index: 5, steps: 5}, {index: 1, steps: 4}].map((saved) => starterPlace(saved, 5))")).to(
+      eq([nil, nil, nil])
+    )
   end
 end

@@ -3,6 +3,7 @@
 - credits = [ \
     ["CC-CEDICT", "https://cc-cedict.org/", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0/", :cc_cedict], \
     ["Make Me a Hanzi", "https://github.com/skishore/makemeahanzi", "LGPL-3.0-or-later", "https://github.com/skishore/makemeahanzi/blob/master/COPYING", :makemeahanzi], \
+    ["KanjiVG", "https://kanjivg.tagaini.net/", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0/", :kanjivg], \
     ["Hanzi Writer", "https://hanziwriter.org/", "MIT", "https://github.com/chanind/hanzi-writer/blob/master/LICENSE", :hanzi_writer], \
     ["HanziLookupJS", "https://github.com/gugray/HanziLookupJS", "GPL-3.0", "https://github.com/gugray/HanziLookupJS/blob/master/LICENSE", :hanzilookup], \
     ["Unicode Unihan", "https://www.unicode.org/charts/unihan.html", "Unicode License V3", "https://www.unicode.org/license.txt", :unihan], \
@@ -135,7 +136,9 @@
           = link_to name, url, link_opts
           p.mt-1.text-sm.text-muted-foreground = t("licenses.items.#{key}")
           - if key == :tocfl
-            p.mt-2.text-sm = t("exams.credit")
+            .mt-2.space-y-1
+              - %w[mock real bank speaking].each do |kind|
+                = render("exams/credit", kind:)
 
   section.space-y-3
     h2.text-lg.font-semibold = t("licenses.statistics_title")

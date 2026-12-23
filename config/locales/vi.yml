@@ -14,10 +14,12 @@ vi:
     policy_html: "Việc TaiwanCards sử dụng thông tin nhận được từ Google API sẽ tuân thủ %{policy} (Chính sách dữ liệu người dùng của dịch vụ Google API), kể cả các yêu cầu về Sử dụng có giới hạn (Limited Use). Dữ liệu tài khoản Google không bao giờ được dùng cho quảng cáo, không bao giờ bị bán và không được chia sẻ ngoài phạm vi mô tả ở đây."
   privacy:
     title: "Chính sách quyền riêng tư"
-    effective: "Ngày có hiệu lực: 08/12/2026"
+    operator: "Den Patin 丁丹旭 (Đinh Đăng Hùng)"
+    place: "Đài Bắc, Đài Loan"
+    effective: "Ngày có hiệu lực: 01/01/2027"
     who:
       heading: "Ai chịu trách nhiệm"
-      body: "TaiwanCards là công cụ hỗ trợ học tiếng Quan thoại Đài Loan miễn phí. Ứng dụng do một cá nhân vận hành, không phải một công ty: Den Patin 丁丹旭, Đài Bắc, Đài Loan. Địa chỉ để gửi câu hỏi và yêu cầu có ở mục “Liên hệ” cuối trang này."
+      body: "TaiwanCards là công cụ hỗ trợ học tiếng Quan thoại Đài Loan miễn phí. Ứng dụng do một cá nhân vận hành, không phải một công ty: Den Patin 丁丹旭 (Đinh Đăng Hùng), 中華民國臺灣臺北市 (Đài Bắc, Đài Loan). Địa chỉ email để gửi câu hỏi và yêu cầu có ở mục “Liên hệ” cuối trang này."
     stored:
       heading: "Chúng tôi lưu gì và để làm gì"
       items:
@@ -85,15 +87,6 @@ vi:
     children:
       heading: "Trẻ em"
       body: "TaiwanCards không hướng tới trẻ em dưới 13 tuổi, và chúng tôi không chủ ý tạo tài khoản cho trẻ em dưới 13 tuổi. Nếu bạn chưa đủ 18 tuổi, hãy dùng ứng dụng khi được cha mẹ hoặc người giám hộ cho phép. Cha mẹ hoặc người giám hộ có thể viết thư cho chúng tôi để xem hoặc xóa dữ liệu của trẻ."
-    regional:
-      heading: "Dành cho người dùng tại Việt Nam"
-      items:
-        - "Bên kiểm soát dữ liệu cá nhân là cá nhân nêu tên ở trên, tại Đài Loan; tên và địa chỉ có ở mục “Liên hệ” cuối trang. Các loại dữ liệu cá nhân được xử lý, mục đích xử lý và quyền của bạn là những gì đã nêu ở các mục trên."
-        - "Chuyển dữ liệu cá nhân xuyên biên giới: dữ liệu của bạn được lưu trữ và xử lý tại Singapore và Hoa Kỳ bởi các nhà cung cấp nêu ở mục “Ai nhận dữ liệu và ở đâu”."
-        - "Là chủ thể dữ liệu cá nhân, bạn có quyền được biết, đồng ý và rút lại sự đồng ý, xem, chỉnh sửa và xóa dữ liệu, yêu cầu hạn chế xử lý, phản đối xử lý, khiếu nại, khởi kiện, yêu cầu bồi thường thiệt hại và yêu cầu cơ quan có thẩm quyền áp dụng biện pháp bảo vệ. Bạn thực hiện các quyền này như mục “Quyền của bạn và cách thực hiện” mô tả; chúng tôi trả lời yêu cầu trong vòng 10 ngày làm việc."
-        - "Không có quyết định tự động nào tạo ra hệ quả pháp lý đối với bạn. Bản ghi âm giọng nói chỉ được dùng để đo phát âm, không dùng để nhận dạng bất kỳ ai."
-        - "Với trẻ em, cha mẹ hoặc người đại diện theo pháp luật thực hiện các quyền này thay cho trẻ và có thể viết thư cho chúng tôi để xem hoặc xóa dữ liệu của trẻ."
-        - "Bạn có thể khiếu nại tới cơ quan chuyên trách bảo vệ dữ liệu cá nhân của Việt Nam."
     changes:
       heading: "Thay đổi"
       body: "Nếu chính sách này thay đổi, ngày có hiệu lực ở trên cũng thay đổi theo. Thay đổi quan trọng sẽ được thông báo trong ứng dụng hoặc qua email trước khi có hiệu lực."
@@ -104,10 +97,10 @@ vi:
       heading: "Liên kết liên quan"
   terms:
     title: "Điều khoản sử dụng"
-    effective: "Ngày có hiệu lực: 08/12/2026"
+    effective: "Ngày có hiệu lực: 01/01/2027"
     service:
       heading: "Dịch vụ"
-      body: "TaiwanCards là công cụ hỗ trợ học tiếng Quan thoại Đài Loan, do một cá nhân vận hành: Den Patin 丁丹旭, Đài Bắc, Đài Loan. Dịch vụ miễn phí, không có quảng cáo và không bán gì. Phần lớn dịch vụ dùng được mà không cần tài khoản. Đây là công cụ hỗ trợ học tập, không phải nguồn chuẩn mực về ngôn ngữ: dữ liệu có thể có lỗi, tính năng có thể thay đổi khi ứng dụng phát triển, và chúng tôi không cam kết dịch vụ hoạt động liên tục."
+      body: "TaiwanCards là công cụ hỗ trợ học tiếng Quan thoại Đài Loan, do một cá nhân vận hành: Den Patin 丁丹旭 (Đinh Đăng Hùng), 中華民國臺灣臺北市 (Đài Bắc, Đài Loan). Dịch vụ miễn phí, không có quảng cáo và không bán gì. Phần lớn dịch vụ dùng được mà không cần tài khoản. Đây là công cụ hỗ trợ học tập, không phải nguồn chuẩn mực về ngôn ngữ: dữ liệu có thể có lỗi, tính năng có thể thay đổi khi ứng dụng phát triển, và chúng tôi không cam kết dịch vụ hoạt động liên tục."
     account:
       heading: "Tài khoản của bạn"
       items:
@@ -171,7 +164,7 @@ vi:
     ja: 日本語
   language_step:
     heading: Chọn ngôn ngữ của bạn
-    lede: Giao diện, từ điển và toàn bộ học liệu đều đầy đủ ở cả sáu ngôn ngữ.
+    lede: Hãy chọn thứ tiếng bạn vẫn dùng để suy nghĩ. Mỗi phiên bản được viết riêng cho người bản ngữ, đi thẳng từ tiếng mẹ đẻ đến tiếng Quan thoại Đài Loan chứ không vòng qua tiếng Anh.
   app:
     name: TaiwanCards
   languages:
@@ -486,7 +479,7 @@ vi:
       textbook: "Tóm tắt từng bài trong giáo trình, có phân tích và dấu “đã thuộc bài”."
       textbook-phrases: "Luyện mẫu câu từ giáo trình — thay thế theo mẫu, đọc to và tính giờ."
       stories: "Phòng đọc: văn bản trọn vẹn với cùng kiểu phân tích như công cụ đọc."
-      exams: "Đề thi thử chính thức của TOCFL kèm âm thanh, chấm ngay trên thiết bị của bạn."
+      exams: "Đề thi thử TOCFL chính thức, câu hỏi từ đề thi thật và phần luyện nói."
       radicals: "214 bộ thủ Khang Hy — số nét, ý nghĩa và những từ có bộ đó."
       characters: "Chữ Hán đầy đủ: cách đọc, nét, hoạt ảnh viết, nguồn gốc chữ, từ theo cách đọc."
       dict: "Từ và cụm từ: nghĩa được đánh số, từ đồng nghĩa, lượng từ, ví dụ từ kho ngữ liệu."
@@ -675,7 +668,7 @@ vi:
     culture: Về Đài Loan
     exercises: Luyện tập
     make_deck: Tạo bộ thẻ
-    deck_prefix: "Khóa học %{number}"
+    deck_prefix: "Bài %{number}"
     save_progress: Lưu tiến độ
     save_hint: Điểm được lưu sau khi bạn làm xong các bài tập.
     lesson_save_hint: Làm hết các bài tập ở tab này là bài học tự động được đánh dấu đã xong.
@@ -704,7 +697,8 @@ vi:
     pace_speed: Nhịp học
     pace_per_week: "%{count} bài mỗi tuần"
     pace_window: Đo trong
-    pace_days: "%{days} ngày, %{lessons} bài"
+    pace_days:
+      other: "%{count} ngày, %{lessons} bài"
     pace_finish_course: Hoàn thành toàn khóa vào
     pace_unknown: Học xong hai bài thì nhịp học và ngày hoàn thành sẽ hiện ở đây.
     each_lesson_worth: "Mỗi bài chiếm %{share}% của cấp này."
@@ -775,9 +769,8 @@ vi:
       later_hint: "Chưa cần học những từ này: chúng sẽ quay lại ở cấp cao hơn."
   exams:
     title: "Phòng thi TOCFL"
-    lede: "Trọn bộ các đề thi thử chính thức của TOCFL: đúng những câu hỏi gốc, bản ghi âm gốc, đúng thời gian làm bài và bảng quy đổi điểm mà ủy ban TOCFL công bố. Luyện tập theo nhịp của bạn, hoặc làm một đề ở chế độ thi. Mọi thứ chạy trên thiết bị của bạn và được chấm theo đáp án chính thức. Ở Đài Loan, kỳ thi hiện cũng được tổ chức dưới dạng thích ứng trên máy tính: ít câu hơn, câu hỏi được chọn theo câu trả lời của bạn và không cho quay lại."
-    credit: "Các đề là đề thi thử chính thức của TOCFL © 國家華語測驗推動工作委員會 (Ủy ban Công tác Thúc đẩy Kỳ thi Năng lực Hoa ngữ Quốc gia), được cung cấp miễn phí tại đây để học tập."
-    empty: "Chưa có đề nào sẵn sàng. Các đề đang được chuẩn bị lần lượt."
+    lede: "Tài liệu luyện thi TOCFL chính thức cho mọi cấp độ: trọn bộ đề thi thử kèm bản ghi âm gốc, thời gian làm bài và bảng quy đổi điểm, cùng câu hỏi từ đề thi thật và ngân hàng câu hỏi chính thức xếp theo dạng. Luyện tập theo nhịp của bạn, hoặc làm một đề thi thử ở chế độ thi. Câu trả lời được chấm ngay trên thiết bị của bạn theo đáp án chính thức. Ở Đài Loan, kỳ thi hiện cũng được tổ chức dưới dạng thích ứng trên máy tính: ít câu hơn, câu hỏi được chọn theo câu trả lời của bạn và không cho quay lại."
+    credit: "Câu hỏi và bản ghi âm là tài liệu chính thức của TOCFL © 國家華語測驗推動工作委員會 (Ủy ban Công tác Thúc đẩy Kỳ thi Năng lực Hoa ngữ Quốc gia), được cung cấp miễn phí tại đây để học tập."
     band: "Band %{band}"
     set: "Bộ %{number}"
     skills:
@@ -801,7 +794,6 @@ vi:
     practice_hint: "Chuyển qua lại giữa các câu, nghe lại bao nhiêu lần tùy thích và kiểm tra đáp án bất cứ lúc nào."
     exam_hint_listening: "Bản ghi chính thức tự chạy theo thứ tự chính thức, với số lần nghe và khoảng dừng chính thức. Không thể dừng, tua hay nghe lại, nhưng bạn vẫn đánh dấu được đáp án trong khi bản ghi chạy tiếp."
     exam_hint_reading: "Cả đề với đồng hồ đếm ngược %{minutes} phút theo thời gian chính thức. Bạn di chuyển tự do trong đề; hết giờ, bài sẽ tự nộp."
-    exam_time_missing: "Đề này không dùng được chế độ thi: bản của chúng tôi thiếu thời gian làm bài của đề. Chế độ luyện tập vẫn dùng bình thường."
     adaptive_label: "Không quay lại (chỉ ở chế độ thi)"
     adaptive_hint: "Bài thi trên máy tính ở Đài Loan không cho quay lại câu đã qua. Khi bật công tắc này, mỗi câu sẽ đóng lại khi khoảng dừng sau bản ghi của câu đó kết thúc, đúng theo thời gian của đề này, và bạn không thể quay lại câu đó. Câu hỏi vẫn là của đề này, và điểm vẫn tính theo thang điểm của đề."
     start: "Bắt đầu"
@@ -852,7 +844,6 @@ vi:
       scale_only: "Điểm quy đổi: %{score}"
       level: "Đạt cấp: %{level}"
       no_level: "Dưới cấp thấp nhất mà đề này đánh giá."
-      no_scale: "Đề này không có bảng quy đổi chính thức, nên chỉ hiện số câu đúng."
       by_part: "Theo từng phần"
       review: "Xem lại"
       your_answer: "bạn chọn"
@@ -861,7 +852,7 @@ vi:
       revealed: "Đã kiểm tra khi luyện tập."
       transcript: "Lời thoại"
       again: "Làm lại"
-      all_papers: "Tất cả các đề"
+      all_papers: "Về phòng thi"
       saved: "Đã lưu vào tài khoản. Điểm cao nhất: %{best}/%{total}."
       save_failed: "Kết quả chưa được lưu vào tài khoản. Kết quả vẫn được giữ trên thiết bị này và sẽ được gửi ngay khi có kết nối trở lại."
       save_retry: "Thử lại"
@@ -886,6 +877,7 @@ vi:
   desk:
     placement_resume: "Làm tiếp bài kiểm tra trình độ"
     start_hint: "Ngay bây giờ: thẻ của hôm nay"
+    start_hint_more: "Lúc này chưa có thẻ nào đến hạn, nhưng bạn vẫn có thể luyện thêm"
     on_desk: Đang học
     due: Đến hạn
     unseen: Mới
@@ -912,7 +904,7 @@ vi:
       readiness: "Từ vựng %{level}"
       edit_plan: Đổi kế hoạch
       papers: Đề thi TOCFL thật
-      papers_body: "Đề thi thử chính thức kèm phần nghe và thời gian làm bài, chấm theo đáp án chính thức."
+      papers_body: "Đề thi thử chính thức kèm phần nghe và thời gian làm bài, cùng câu hỏi từ đề thi thật xếp theo dạng."
       papers_open: "Vào phòng thi"
       grammar_title: "Ngữ pháp %{level}"
       grammar_body:
@@ -1041,7 +1033,7 @@ vi:
     done_phrase: "Giờ bạn đã nói được:"
     done_body:
       other: "%{count} từ này đã có trong bộ thẻ của bạn"
-    done_tomorrow: Ngày mai chúng quay lại dưới dạng thẻ, chỉ mất một hai phút.
+    done_cards: "Các từ mới sẽ quay lại dưới dạng thẻ ngay trong hôm nay, chỉ mất một hai phút, rồi xuất hiện lại trong vài ngày tới."
     next_lesson: "Tiếp theo: %{title}"
     track_done: Đã xong mọi bài nhập môn. Khóa học tiếp tục từ đây.
     to_course: Mở khóa học
@@ -1956,8 +1948,6 @@ vi:
     walkthrough_title: Đọc một chữ bạn chưa từng gặp
     misses: không đúng ở đây
     strokes_title: Nét và thứ tự nét
-    strokes_basic: Nét cơ bản
-    strokes_compound: Nét phức
     yongzi_title: Tám phép viết trong chữ 永
     watch_title: Xem một chữ được ghép lại thế nào
     watch_lede: Thứ tự nét nhìn một lần dễ hiểu hơn đọc mô tả. 永 là chữ dùng để dạy tám phép viết cơ bản.
@@ -2174,7 +2164,8 @@ vi:
   character_sheet:
     title: Chữ Hán cấp %{n}
     link: Bảng chữ Hán
-    lede: "%{count} chữ: toàn bộ chữ trong các từ TBCL cấp %{n}, cộng thêm những chữ cần nhất cho cuộc sống ở Đài Loan. Xếp từ thường gặp đến ít gặp."
+    lede: "%{count} chữ: toàn bộ chữ trong các từ TBCL cấp %{n}. Xếp từ thường gặp đến ít gặp."
+    lede_extended: "%{count} chữ: toàn bộ chữ trong các từ TBCL cấp %{n}, cộng thêm những chữ cần nhất cho cuộc sống ở Đài Loan. Xếp từ thường gặp đến ít gặp."
     columns: Cột hiển thị
     print: In
     paper: Khổ giấy
@@ -2548,6 +2539,7 @@ vi:
         lists: Danh sách từ theo từng cấp
         grammar: Ngữ pháp theo cấp
         official: Đề thi thử miễn phí của SC-TOP
+        free_course: "Giáo trình miễn phí 來！學華語 của OCAC Đài Loan"
       source: "Dạng đề, ngưỡng đạt, lịch thi và điều kiện học bổng theo công bố của SC-TOP trên tocfl.edu.tw."
   pronunciation:
     sections:
@@ -2556,6 +2548,27 @@ vi:
       initials: Thanh mẫu
       finals: Vận mẫu
       no_tone: "— không chấm thanh điệu"
+      names:
+        tones: "Các thanh trên cùng một âm tiết"
+        tone_1: "Thanh 1"
+        tone_2: "Thanh 2"
+        tone_3: "Thanh 3"
+        tone_4: "Thanh 4"
+        tone_5: "Thanh nhẹ"
+        aspiration: "Bật hơi và không bật hơi"
+        sibilants: "Ba dãy ㄓㄔㄕ, ㄗㄘㄙ, ㄐㄑㄒ"
+        initials_plosive: "Âm tắc"
+        initials_affricate: "Âm tắc xát"
+        initials_fricative: "Âm xát"
+        initials_nasal_lateral: "Âm mũi và âm bên"
+        vowel_a: "Nguyên âm a"
+        vowel_o: "Nguyên âm o"
+        vowel_e: "Nguyên âm e"
+        vowel_i: "Nguyên âm i"
+        vowel_u: "Nguyên âm u"
+        vowel_v: "Nguyên âm ü"
+        coda_a: "-an và -ang"
+        coda_e: "-en và -eng"
     not_recognized: Không nhận ra
     sounded_like: Nghe như %{key}
     blocked: Cần đạt màu xanh lá để đi tiếp
@@ -2947,6 +2960,7 @@ vi:
     back: Tất cả các cấp
     tier_hint: "%{count} bài"
     coverage: "%{percent}% nằm trong cấp"
+    known_share: "Từ đã biết: %{percent}%"
     size: "%{lines} câu · %{chars} chữ"
     notes: Vượt cấp
     notes_hint: Những mục này nằm ngoài giới hạn của cấp. Chạm vào để mở từ điển.
@@ -3145,7 +3159,8 @@ vi:
       hint_help: >-
         Xem nét mờ được tính là nhớ chưa chắc; bỏ qua được tính là quên, và thẻ sẽ quay lại trong lượt này.
         Viết đúng thì được tính là đã biết.
-    quota_title: "Đã xong phần hôm nay — gấp %{multiple} lần"
+    quota_title: "Đã xong phần hôm nay"
+    quota_title_more: "Đã xong phần hôm nay — gấp %{multiple} lần"
     quota_body: "Hôm nay %{count} từ mới so với mục tiêu %{quota}."
     quota_warning: Học ngắt quãng hiệu quả hơn khi chia thành những buổi ngắn mỗi ngày thay vì một buổi dài. Muốn tiếp tục thì cứ học — không có gì ngăn bạn.
     continue: "Học tiếp %{count} thẻ"
@@ -3482,7 +3497,6 @@ vi:
     licenses: Giấy phép và ghi công
     privacy: Quyền riêng tư
     terms: Điều khoản
-    imprint: Thông tin pháp lý
     support: Ủng hộ trang web
   support:
     title: Ủng hộ trang web
@@ -3641,6 +3655,7 @@ vi:
       naer: "Viện Nghiên cứu Giáo dục Quốc gia: danh sách chữ và từ TBCL kèm tần suất cùng các điểm ngữ pháp TBCL (CC BY 4.0), và thuật ngữ song ngữ 樂詞網 (theo tuyên bố dữ liệu mở của Viện)."
       moe_strokes: Danh sách chuẩn tên các nét, cơ sở của danh mục nét cơ bản và nét phức.
       moe_stroke_order: "Thứ tự và hình dạng nét cho hoạt ảnh, bài luyện viết và số nét: chuẩn được dạy ở Đài Loan. Dữ liệu thuộc về Bộ Giáo dục; chúng tôi chỉ đổi định dạng tệp — thứ tự và hình dạng nét giữ nguyên như trong nguồn."
+      kanjivg: "Thứ tự nét thường dùng ở Nhật. Chúng tôi đối chiếu với thứ tự của Bộ Giáo dục để viết phần ghi chú cho người đọc tiếng Nhật; bản thân hình vẽ không được dùng."
       cns11643: "Bảng chữ chính thức của Đài Loan: số nét và loại nét, bản ghi âm các âm tiết, và cách đọc của những chữ hiếm không có trong từ điển của Bộ Giáo dục."
       moe_idioms: "Từ điển thành ngữ 成語 chính thức: định nghĩa, xuất xứ cổ điển, điển tích và tối đa sáu ví dụ cho mỗi thành ngữ. Văn bản của từ điển được hiển thị nguyên văn — giấy phép không cho phép cải biên; phần dịch và ghi chú do chúng tôi viết."
       cwa: Thang lượng mưa, cấp bão và các mức chỉ số tia UV.
@@ -4470,8 +4485,10 @@ vi:
     take_anyway: "Vẫn làm bài kiểm tra"
     adjust_label: Điều chỉnh nếu có vẻ chưa đúng
     apply: Đánh dấu mọi thứ bên dưới là đã biết
+    apply_level: Đặt trình độ này
     apply_hint: Từ và chữ ở mức này trở xuống được coi là đã thuộc sơ sơ — thỉnh thoảng hiện lại để ôn chứ không dạy lại từ đầu. Những gì bạn đang học vẫn giữ nguyên.
     applying: Đang đánh dấu…
+    applying_level: Đang đặt…
     apply_partial: "Đây là ước lượng nhanh, nên khi áp dụng, ứng dụng chỉ đặt trình độ chứ không đánh dấu từ nào là đã biết. Hãy làm vòng dài hơn để những từ bạn đã biết cũng được đánh dấu."
     apply_suggested: "Để chắc chắn, chúng tôi khuyên bạn bắt đầu thấp hơn ước lượng một bậc; bạn có thể chọn trình độ khác nếu muốn."
     applied_level: "Đã đặt trình độ. Không có từ nào được đánh dấu là đã biết."
@@ -4611,50 +4628,60 @@ vi:
       heading: Bên trong có gì và mọi thứ liên kết với nhau ra sao
       lede: >-
         Đây không phải một loạt mục rời rạc mà là một hệ thống. Một từ bạn gặp trong bài học, trong đề thi
-        hay trong văn bản của chính bạn sẽ vào thẳng bộ thẻ. Mục từ điển của từ đó dẫn tới chữ Hán, câu thật
+        hay trong văn bản của chính bạn sẽ vào thẳng bộ thẻ. Mục từ điển của từ đó dẫn tới chữ Hán, câu ví dụ
         và ngữ pháp. Ôn tập, tập viết, nghe chép và chấm phát âm đều cộng vào một tiến độ chung. Bạn không
         phải lắp ghép hay cài đặt gì: mở ra là học.
     versus:
       heading: Có gì hơn những ứng dụng bạn đang dùng
       lede: >-
-        Ứng dụng nào dưới đây cũng mạnh ở mảng của mình. Nhưng không cái nào dạy trọn vẹn tiếng Quan thoại Đài
-        Loan, và chúng cũng chẳng liên kết gì với nhau.
+        Ứng dụng nào dưới đây cũng mạnh ở mảng của mình. Nhưng không cái nào được làm riêng cho tiếng Quan thoại
+        Đài Loan, và tiến độ học ở mỗi nơi lại nằm riêng một chỗ.
       items:
         duolingo:
-          theirs: "Dạy tiếng Phổ thông: chữ giản thể, không có chú âm, cấp độ không theo TOCFL. Câu đặt ra chỉ để làm bài tập, chẳng dính gì tới đời thật. Giọng đọc là giọng tổng hợp, ngữ pháp không ai giải thích trong lúc học, thanh điệu không được chấm."
+          theirs: >-
+            Dạy tiếng Phổ thông, ngôn ngữ chính thức của Trung Quốc: chữ giản thể kèm bính âm, cấp độ theo CEFR
+            chứ không theo TOCFL. Có bài luyện nói, nhưng trong phần giới thiệu của ứng dụng, chúng tôi không
+            thấy nhắc đến việc chấm thanh điệu.
           ours: >-
-            Ở đây mọi thứ đều là của Đài Loan ngay từ chữ đầu tiên: câu thật, giọng người thật, ngữ pháp kèm
-            sắc thái ngay trong bài học, và thanh điệu được chấm bằng chính giọng của bạn.
+            Ở đây mọi thứ đều là của Đài Loan ngay từ chữ đầu tiên: câu đúng như người Đài Loan nói và viết,
+            giọng thu từ người thật, ngữ pháp kèm sắc thái ngay trong bài học, và thanh điệu được chấm bằng
+            chính giọng của bạn.
         anki:
           theirs: >-
-            Một cái vỏ rỗng: bộ thẻ phải đi tìm của người lạ hoặc tự làm, và không ai nói cho bạn biết cách đọc
-            trong đó có đúng chuẩn Đài Loan không. Học gì tiếp theo, bạn phải tự quyết.
+            Một ứng dụng thẻ ghi nhớ không có sẵn nội dung: bạn lấy bộ thẻ người khác chia sẻ hoặc tự làm, và
+            phải tự kiểm tra xem cách đọc trong đó có đúng chuẩn Đài Loan không. Học gì tiếp theo cũng do bạn tự
+            quyết.
           ours: >-
-            Ở đây mọi thứ đã được gom sẵn và soát kỹ: bản dịch đáng tin, sắc thái của từng từ được viết rõ. Bạn
+            Ở đây mọi thứ đã được gom sẵn và soát kỹ: cách đọc của Đài Loan, bản dịch, ghi chú về sắc thái. Bạn
             không phải tự nhập, cũng không phải soát lại đồ của người khác. Từ nào học trước, từ nào học sau đã
             được xếp theo cấp độ và tần suất.
         pleco:
-          theirs: "Từ điển tiếng Quan thoại nói chung, lấy tiếng Phổ thông làm trung tâm, còn cách dùng của Đài Loan nằm trong ghi chú. Không gợi ý học gì tiếp, không chấm thanh điệu qua giọng nói, các gói mở rộng có giá từ 29,99 USD."
+          theirs: >-
+            Từ điển tiếng Quan thoại nói chung. Có chữ phồn thể và chú âm, nhưng hình minh họa thứ tự nét theo
+            chuẩn Trung Quốc. Học gì là do bạn tự chọn, còn trong bài luyện thanh điệu thì bạn nhập thanh bằng
+            tay. Thẻ ghi nhớ và các tiện ích bổ sung khác phải mua riêng, từ 4,99 USD mỗi món.
           ours: >-
-            Ở đây Đài Loan luôn được đặt lên đầu: câu, từ, cách phát âm, văn bản và cách viết đều là của Đài
-            Loan thật. Chính mục từ điển bạn vừa tra cũng đi thẳng vào bài luyện và lịch ôn.
+            Ở đây Đài Loan luôn được đặt lên đầu: câu, từ, cách phát âm, văn bản và cách viết đều đúng như ở Đài
+            Loan. Chính mục từ điển bạn vừa tra cũng đi thẳng vào bài luyện và lịch ôn.
         skritter:
           theirs: >-
-            Chỉ luyện viết: một ứng dụng riêng với danh sách từ riêng. Thanh điệu thì vẽ ra chứ không đọc lên.
-            Giá từ 99,99 USD một năm.
+            Trọng tâm là viết chữ bằng tay, kèm thẻ riêng cho cách đọc, nghĩa và thanh điệu, có sẵn cả bộ thẻ
+            TOCFL. Thanh điệu thì vẽ hoặc chạm chọn trên màn hình. Đây là một ứng dụng riêng, tính phí riêng, từ
+            99,99 USD một năm.
           ours: >-
             Ở đây thứ tự nét là của Đài Loan thật, theo bản mới nhất của Bộ Giáo dục Đài Loan. Chữ Hán cũng
             không đứng một mình: phần viết đi cùng nguồn gốc chữ, cấu tạo và các từ chứa chữ đó. Bạn viết đúng
             những chữ mình đang học trong tuần, và tất cả đều cộng vào tiến độ chung.
     compare:
       honest: >-
-        Nói vậy không có nghĩa là các ứng dụng kia dở. Hệ sinh thái của Anki không gì sánh bằng, từ điển của
-        Pleco sâu hơn từ điển ở đây, Skritter chấm từng nét chữ tốt nhất, còn Duolingo giỏi nhất khoản kéo
-        bạn hôm sau quay lại. Nhưng không ứng dụng nào dạy trọn vẹn tiếng Quan thoại Đài Loan.
+        Nói vậy không có nghĩa là các ứng dụng kia dở. Anki có kho bộ thẻ và tiện ích bổ sung khổng lồ, từ điển
+        của Pleco sâu hơn từ điển ở đây, Skritter kiểm tra từng nét ngay khi bạn viết, còn Duolingo rất giỏi kéo
+        bạn hôm sau quay lại. Nhưng không ứng dụng nào được làm riêng cho tiếng Quan thoại Đài Loan.
       toggle: Bảng so sánh với các ứng dụng khác
       checked: >-
-        Đã kiểm tra vào tháng 8 năm 2026, dựa trên tài liệu chính thức và trang của từng ứng dụng trên cửa
-        hàng ứng dụng. Tính năng và giá có thể thay đổi, nên hãy tự kiểm tra lại những gì quan trọng với bạn.
+        Đã kiểm tra vào tháng 12 năm 2026, dựa trên trang web, tài liệu hướng dẫn và trang trên cửa hàng ứng
+        dụng của từng sản phẩm. Dấu gạch ngang nghĩa là không có tính năng đó hoặc chúng tôi không thấy nhắc
+        đến. Tính năng và giá có thể thay đổi, nên hãy tự kiểm tra lại những gì quan trọng với bạn.
       rows:
         target: Mục tiêu là tiếng Quan thoại Đài Loan
         traditional: Chữ phồn thể
@@ -4678,31 +4705,31 @@ vi:
         seven_bands: bảy cấp
         cefr: CEFR
         community_decks: bộ thẻ cộng đồng
-        some_decks: một số bộ thẻ
-        community_imports: nhập từ cộng đồng
         level_freq: theo cấp độ, rồi tần suất
         fixed_path: lộ trình cố định
         six: sáu
         four: bốn
-        one: một
         if_configured: nếu tự thiết lập
         configurable: tùy chỉnh được
         built_in: có sẵn
-        speech_no_tone: có bài nói, không chấm thanh điệu
-        addon_no_tone: tiện ích bổ sung, không chấm thanh điệu
-        drawn_not_spoken: vẽ ra, không đọc lên
         addons: tiện ích bổ sung
-        best_in_class: tốt nhất trong mảng này
-        lookup_only: chỉ để tra cứu
         fsrs6: FSRS-6
         fsrs_builtin: có sẵn FSRS
-        proprietary: thuật toán riêng
-        not_published: không công bố
         no_charge: miễn phí
         freemium: freemium
-        free_paid_ios: miễn phí, riêng iOS trả phí
+        free_paid_ios: miễn phí, trên iOS 24,99 USD
         per_year: từ 99,99 USD/năm
-        one_time: từ 29,99 USD, trả một lần
+        one_time: miễn phí, tiện ích từ 4,99 USD
+        pinyin_only: bính âm
+        tocfl_decks: có bộ thẻ TOCFL
+        imported_lists: nhập danh sách từ
+        speaking_exercises: có bài luyện nói
+        records_voice: ghi âm, bạn tự đánh giá
+        tones_by_hand: nhập bằng tay
+        hanzi_reading: có bài luyện đọc chữ
+        core_feature: tính năng chính
+        stroke_quiz: bài kiểm tra thứ tự nét
+        own_method: thuật toán riêng
     final:
       heading: Bắt đầu bằng một câu hỏi
       body: >-

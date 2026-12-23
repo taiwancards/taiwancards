@@ -205,4 +205,18 @@ RSpec.describe "Desks" do
     get("/en/desk")
     expect(response.body).not_to(include("placement-resume"))
   end
+
+  %w[guided tocfl].each do |goal|
+    it "says that nothing is due when both tiles are zero for the goal #{goal}" do
+      sign_in(create(:user, prefs: {"goal" => goal, "start_level" => "experienced", "level" => "3"}))
+      allow_any_instance_of(Study::DailyLoad).to(receive(:remaining).and_return(0))
+
+      get("/en/desk")
+
+      expect(tiles).to(include(I18n.t("desk.due") => "0", I18n.t("desk.unseen") => "0"))
+      expect(Nokogiri::HTML(response.body).css("#desk-start span").map(&:text)).to(
+        eq([I18n.t("desk.start"), I18n.t("desk.start_hint_more")])
+      )
+    end
+  end
 end

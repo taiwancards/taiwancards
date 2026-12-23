@@ -36,7 +36,7 @@ section.space-y-4
         p.text-xs.text-muted-foreground = t("placement.apply_suggested")
       p.text-xs.leading-relaxed.text-muted-foreground = test.refined? ? t("placement.apply_hint") : t("placement.apply_partial")
     .flex.flex-wrap.gap-2
-      = button_tag t("placement.apply"), type: "submit", form: "placement-apply", data: {turbo_submits_with: t("placement.applying")}, class: "min-h-11 cursor-pointer rounded-lg bg-primary px-4 text-sm font-semibold text-primary-foreground hover:opacity-90"
+      = button_tag t(test.refined? ? "placement.apply" : "placement.apply_level"), type: "submit", form: "placement-apply", data: {turbo_submits_with: t(test.refined? ? "placement.applying" : "placement.applying_level")}, class: "min-h-11 cursor-pointer rounded-lg bg-primary px-4 text-sm font-semibold text-primary-foreground hover:opacity-90"
       = link_to t("placement.retake"), placement_path(retake: 1), class: link_classes
   - else
     .space-y-3.rounded-xl.border.border-primary.bg-card.p-4

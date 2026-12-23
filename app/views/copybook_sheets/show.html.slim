@@ -1,0 +1,69 @@
+- content_for(:title, t("copybook.title"))
+- field = "min-h-11 w-full rounded-lg border border-border bg-background px-3 text-sm"
+- typed = @text.presence
+
+.copy-sheet.zhuyin-locked.py-6.space-y-5 data-controller="print"
+  style = "@page { size: A4 portrait; margin: 10mm; }"
+  .space-y-5.print:hidden
+    = render("shared/section_tabs")
+    header.space-y-1
+      h1.text-2xl.font-bold.tracking-tight = t("copybook.title")
+      p.max-w-2xl.text-sm.leading-relaxed.text-muted-foreground = t("copybook.lede")
+
+    = form_with url: copybook_sheet_path, method: :get, class: "grid items-end gap-3 rounded-xl border border-border bg-card px-4 py-3 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto]" do
+      label.block.space-y-1.text-sm
+        span.font-medium = t("copybook.source")
+        select name="from" class=field
+          optgroup label=t("tbcl.title")
+            - Huayu::CopybookSheet::LEVELS.each do |level|
+              option value="level-#{level}" selected=(level == @level) = t("tbcl.grade", n: level)
+          - if @decks.any?
+            optgroup label=t("nav.my_desks")
+              - @decks.each do |deck|
+                option value="deck-#{deck.id}" selected=(deck == @deck) = deck.name
+      label.block.space-y-1.text-sm
+        span.font-medium = t("copybook.typed")
+        input type="text" name="text" value=typed maxlength=Huayu::CopybookSheet::TEXT_LIMIT lang="zh-TW" autocomplete="off" placeholder="臺灣" class=field
+      button.min-h-11.rounded-lg.border.border-border.px-4.text-sm.font-medium.hover:bg-muted type="submit" = t("copybook.show")
+
+    - if @sheet.missing.any?
+      p.text-sm.text-muted-foreground
+        = t("copybook.missing")
+        =<> tag.span(@sheet.missing.join("、"), lang: "zh-TW")
+
+    - if @sheet.entries.any?
+      .flex.flex-wrap.items-center.gap-2
+        button.min-h-11.rounded-lg.bg-primary.px-5.text-sm.font-medium.text-primary-foreground.hover:opacity-90 type="button" data-action="print#print"
+          = t("character_sheet.print")
+        - if @sheet.parts.many?
+          nav.flex.max-w-full.gap-1.overflow-x-auto.md:flex-wrap aria-label=t("copybook.parts")
+            - @sheet.parts.each.with_index(1) do |range, number|
+              = link_to "#{range.first}–#{range.last}", copybook_sheet_path(from: params[:from].presence, text: typed, part: number),
+                class: class_names("inline-flex min-h-11 shrink-0 items-center rounded-lg border px-3 text-sm tabular-nums md:min-h-9", number == @sheet.part ? "border-primary font-medium" : "border-border text-muted-foreground hover:bg-muted"),
+                aria: { current: ("page" if number == @sheet.part) }
+    - else
+      p.rounded-lg.border.border-dashed.border-border.px-4.py-10.text-center.text-sm.text-muted-foreground = t("copybook.empty")
+
+  - if @sheet.entries.any?
+    svg.absolute.size-0 aria-hidden="true"
+      defs
+        - @sheet.entries.each do |entry|
+          - entry.strokes.each_with_index do |path, index|
+            path id=copybook_stroke_id(entry, index) d=path
+
+    .copy-pages
+      - pages = copybook_pages(@sheet.entries)
+      - pages.each.with_index(1) do |page, number|
+        section.copy-page
+          .copy-head lang="zh-TW"
+            span 姓名
+            span.copy-line
+            span 日期
+            span.copy-line
+          .copy-grid
+            - page.each do |entry|
+              = render("copybook_sheets/column", entry:)
+          .copy-foot
+            span lang="zh-TW" 筆順：#{Huayu::StrokeData::ATTRIBUTION}
+            - if pages.many?
+              span #{number} / #{pages.size}

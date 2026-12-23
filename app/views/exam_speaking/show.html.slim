@@ -1,0 +1,19 @@
+- content_for(:title, t("exams.speaking.title"))
+.py-6.space-y-6
+  = link_to exams_path, class: "inline-flex min-h-11 items-center gap-1 text-sm text-muted-foreground hover:text-foreground md:min-h-8" do
+    span ←
+    span = t("exams.title")
+
+  header.space-y-2
+    h1.text-2xl.font-bold.tracking-tight = t("exams.speaking.title")
+    p.text-sm.leading-relaxed.text-muted-foreground = t("exams.speaking.lede")
+    = render("exams/credit", kind: "speaking")
+
+  - Huayu::TocflPapers::BANDS.each do |band|
+    - tasks = @by_band[band].to_a
+    - next if tasks.empty?
+    section.space-y-3
+      h2.text-sm.font-semibold.uppercase.tracking-wide.text-muted-foreground = exam_band_name(band)
+      .grid.items-start.gap-4 class="lg:grid-cols-2"
+        - tasks.each do |task|
+          = render("task", task:)

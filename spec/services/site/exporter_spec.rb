@@ -116,6 +116,10 @@ RSpec.describe Site::Exporter do
     expect(html).not_to(include("rel=\"manifest\""))
   end
 
+  it "leaves no module script behind, since the static site has no import map" do
+    root.glob("**/*.html").each { |file| expect(file.read).not_to(include("type=\"module\"")) }
+  end
+
   it "sends app links to the app and keeps its own pages local" do
     html = page("en", "index.html")
 

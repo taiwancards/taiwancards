@@ -21,6 +21,7 @@ module Site
       /grammar
       /pairs
       /hanzi
+      /copybook
       /cangjie
       /cangjie/lessons
       /tones
@@ -28,10 +29,14 @@ module Site
       /practice/zhuyin
       /practice/numbers
       /practice/dictation
+      /practice/listening
       /handwriting
       /everyday
       /phrases
       /notices
+      /naturalization
+      /naturalization/written
+      /naturalization/oral
       /medicine
       /culture
       /games

@@ -35,6 +35,15 @@ RSpec.describe "Writing trainer" do
     expect(response.body).not_to(include("data-stage=\"trace\""))
   end
 
+  it "tells a Japanese reader where the usual order there would be marked wrong" do
+    lexeme = create(:lexeme, kind: :character, text: "有")
+    read_in("ja")
+
+    get("/ja/writing", params: {lexeme_id: lexeme.id})
+
+    expect(Nokogiri::HTML(response.body).at_css("[data-stroke-order]").text).to(include("横を先に書き"))
+  end
+
   it "says so when nothing in the queue can be written" do
     allow(Huayu::StrokeData).to(receive(:has?).and_return(false))
     create(:lexeme, kind: :character, text: "學")

@@ -10,6 +10,7 @@ class ExamsController < ApplicationController
   def index
     @papers = Huayu::TocflPapers.published
     @by_band = @papers.group_by(&:band)
+    @speaking = Huayu::TocflSpeaking.available?
     @scores = recorded_scores
   end
 

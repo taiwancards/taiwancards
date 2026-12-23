@@ -1,0 +1,29 @@
+.copy-column
+  .copy-row
+    .copy-cell.copy-model
+      - if entry
+        = copybook_glyph(label: entry.text) do
+          = copybook_strokes(entry)
+    .copy-side
+      - if entry
+        = copybook_zhuyin(entry.zhuyin)
+  div class=copybook_steps_class(entry)
+    - if entry
+      - entry.strokes.each_index do |index|
+        .copy-step
+          span.copy-number = index + 1
+          = copybook_glyph do
+            = copybook_strokes(entry, upto: index + 1, last: "copy-new")
+  - CopybookHelper::TRACED.times do
+    .copy-row
+      .copy-cell
+        - if entry
+          = copybook_glyph(css: "copy-trace") do
+            = copybook_strokes(entry)
+      .copy-side
+        - if entry
+          .copy-trace = copybook_zhuyin(entry.zhuyin)
+  - CopybookHelper::EMPTY.times do
+    .copy-row
+      .copy-cell
+      .copy-side

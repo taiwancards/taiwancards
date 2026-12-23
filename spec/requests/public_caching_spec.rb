@@ -7,6 +7,7 @@ RSpec.describe "Public caching" do
     /grammar
     /tones
     /hanzi
+    /copybook
     /variants
     /cangjie
     /cangjie/lessons
@@ -95,6 +96,15 @@ RSpec.describe "Public caching" do
       expect(response.headers["Cache-Control"]).to(include("public"))
       expect(response.headers["Cache-Control"]).to(include("s-maxage="))
       expect(response.headers["Cache-Control"]).to(include("max-age=0"))
+    end
+
+    it "draws every citizenship test anew instead of sharing one" do
+      get("/naturalization")
+      expect(response.headers["Cache-Control"]).to(include("public"))
+
+      get("/naturalization/test")
+      expect(response).to(have_http_status(:ok))
+      expect(response.headers["Cache-Control"].to_s).not_to(include("public"))
     end
 
     it "leaves out the request token, since a shared copy could not carry a private one" do
@@ -209,5 +219,15 @@ RSpec.describe "Public caching" do
 
       expect(response.body).to(include("csrf-token"))
     end
+  end
+
+  it "gives an app shell the very page a browser gets, since both share one cached copy", :no_auth do
+    pages = ["Mozilla/5.0", "TaiwanCards Turbo Native iOS"].map do |agent|
+      get("/grammar", headers: {"User-Agent" => agent})
+      expect(response.headers["Cache-Control"]).to(include("public"))
+      Nokogiri::HTML(response.body).at_css("body").to_html.gsub(/ nonce="[^"]*"/, "")
+    end
+
+    expect(pages.last).to(eq(pages.first))
   end
 end

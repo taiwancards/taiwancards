@@ -48,6 +48,14 @@ module Huayu
 
       def bundle_url(bundle) = "#{assets_base}/#{ASSET_MOUNT}/#{bundle.slug}/#{BUNDLE_FILE}?v=#{bundle.digest}"
 
+      def speaking_digest = MANIFEST.value.dig("speaking", "digest")
+
+      def speaking_image_url(path)
+        "#{assets_base}/#{ASSET_MOUNT}/#{TocflSpeaking::SLUG}/#{path}?v=#{speaking_digest}"
+      end
+
+      def clip_url(path) = "#{media_base}#{path}"
+
       def media_base = "#{media_root_url}/#{MEDIA_MOUNT}/"
 
       def paper_url(file) = file.present? ? "#{assets_base}/#{PAPER_MOUNT}/#{ERB::Util.url_encode(file)}" : nil
@@ -68,9 +76,14 @@ module Huayu
       def write!(source: source_root, target: AppData.target_path(MANIFEST_PATH))
         bundles = build(source:)
         target.dirname.mkpath
-        target.write("#{JSON.pretty_generate({"bundles" => bundles})}\n")
+        target.write("#{JSON.pretty_generate({"bundles" => bundles, "speaking" => speaking(source:)}.compact)}\n")
         reset!
         bundles
+      end
+
+      def speaking(source: source_root)
+        folder = source.join(TocflSpeaking::SLUG)
+        {"digest" => tree_digest(folder), "clips" => TocflSpeaking.clips} if folder.directory?
       end
 
       def key_conflicts(source: source_root)
@@ -87,10 +100,11 @@ module Huayu
       end
 
       def missing_audio(source: source_root, root: audio_root)
-        source.glob("*/#{BUNDLE_FILE}").sort.flat_map do |file|
-          bundle = JSON.parse(file.read)
-          clip_paths(bundle).reject { |path| root.join(path).file? }.map { |path| "#{bundle["slug"]}: #{path}" }
-        end
+        clips = build(source:).transform_values { |row| row["clips"] }
+        clips[TocflSpeaking::SLUG] = speaking(source:)&.fetch("clips")
+        clips.compact.flat_map { |slug, paths|
+          paths.reject { |path| root.join(path).file? }.map { |path| "#{slug}: #{path}" }
+        }
       end
 
       def missing_papers(source: source_root, root: papers_root)

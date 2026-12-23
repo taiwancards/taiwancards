@@ -7,11 +7,16 @@ module SourceBadgesHelper
     "Taiwan games" => %i[games_path games.title],
     "moe_idioms" => %i[chengyu_path chengyu.title]
   }.freeze
+  MINISTRY = "MOE "
 
   def source_badge(source)
     section = SECTIONS[source]
     if section.nil?
-      return tag.span(source, class: "rounded-full border border-border px-2.5 py-1 text-muted-foreground")
+      return unless source.start_with?(MINISTRY)
+
+      return tag.span(class: "rounded-full border border-border px-2.5 py-1 text-muted-foreground") do
+        safe_join([MINISTRY, tag.span(source.delete_prefix(MINISTRY), lang: "zh-TW")])
+      end
     end
 
     path, key = section

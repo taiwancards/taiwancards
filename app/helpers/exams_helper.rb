@@ -12,6 +12,16 @@ module ExamsHelper
     end
   end
 
+  def exam_band_name(band) = band == "Novice" ? band : t("exams.band", band:)
+
+  def exam_sets_by_type(papers)
+    papers
+      .group_by { |paper| [paper.skill, paper.type] }
+      .sort_by { |(skill, type), _| [Huayu::TocflPapers::SKILLS.index(skill), Huayu::TocflPapers::TYPES.index(type)] }
+      .group_by { |(skill, _), _| skill }
+      .transform_values { |rows| rows.map { |(_, _), sets| sets.sort_by(&:set) } }
+  end
+
   def exam_best_label(best, bundle)
     label = t("exams.best", score: best.score, total: best.total)
     scaled = bundle&.scaled(best.score)
@@ -27,6 +37,15 @@ module ExamsHelper
     else
       t("exams.plays_many", count: plays)
     end
+  end
+
+  def exam_speaking_type(type)
+    part = type[/\Apart(\d)\z/, 1]
+    part ? t("exams.player.part", n: part) : t("exams.speaking.types.#{type}")
+  end
+
+  def exam_speaking_strings
+    t("exams.speaking.room").merge(t("pronunciation").slice(:mic_denied, :mic_missing, :mic_insecure))
   end
 
   BARE_PART_TITLE = /\A第[一二三四五六七八九十]+部分(?:\s*Part\s+\w+)?\z/i

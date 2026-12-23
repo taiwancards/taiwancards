@@ -2,15 +2,13 @@
 
 module Site
   PUBLISHED = ["**/*", ".well-known/**/*"].freeze
-  OPERATOR = "Den Patin 丁丹旭"
+  PLACE = "中華民國臺灣臺北市"
 
   module_function
 
   def url = ENV["SITE_URL"].presence&.chomp("/")
 
   def support_email = ENV["SUPPORT_EMAIL"].presence
-
-  def postal_address = ENV["SITE_POSTAL_ADDRESS"].presence
 
   def published? = url.present? && !exporting?
 

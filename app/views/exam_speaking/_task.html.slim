@@ -1,0 +1,40 @@
+article.min-w-0.space-y-4.rounded-xl.border.border-border.bg-card.p-4[
+  id="task-#{task.id}"
+  data-controller="speaking-task"
+  data-speaking-task-prepare-value=task.prepare
+  data-speaking-task-answer-value=task.answer
+  data-speaking-task-strings-value=exam_speaking_strings.to_json ]
+  .space-y-1
+    h3.text-base.font-semibold
+      = exam_speaking_type(task.type)
+      - if (title = exam_part_title(task.title))
+        span.ml-2.text-sm.font-normal.text-muted-foreground lang="zh-TW" = title
+    p.text-xs.tabular-nums.text-muted-foreground
+      - timing = [task.prepare.positive? ? t("exams.speaking.prepare", seconds: task.prepare) : t("exams.speaking.straight_away"), t("exams.speaking.answer", seconds: task.answer)]
+      = timing.join(" · ")
+  - if task.pictured?
+    img.block.h-auto.max-w-full.rounded-md.border.border-border.bg-white src=Huayu::TocflBundles.speaking_image_url(task.image) width=task.size[0] height=task.size[1] alt=(task.text || task.title) lang="zh-TW" loading="lazy" decoding="async"
+  - else
+    .space-y-1.text-lg.leading-relaxed lang="zh-TW"
+      - task.text.split("\n").each do |line|
+        p = line
+
+  .space-y-3
+    .flex.flex-wrap.items-center.gap-3 role="status"
+      p.text-sm.font-medium data-speaking-task-target="status" hidden=true
+      span.text-2xl.font-bold.tabular-nums aria-live="off" data-speaking-task-target="clock" hidden=true
+    .flex.flex-wrap.gap-2
+      button.min-h-11.rounded-lg.bg-primary.px-5.text-sm.font-semibold.text-primary-foreground type="button" data-speaking-task-target="start" data-action="speaking-task#start" class="hover:opacity-90 md:min-h-9" = t("exams.speaking.room.start")
+      button.min-h-11.rounded-lg.border.border-border.px-5.text-sm.font-semibold type="button" data-speaking-task-target="stop" data-action="speaking-task#finish" class="hover:bg-muted md:min-h-9" hidden=true = t("exams.speaking.finish")
+    .space-y-1 data-speaking-task-target="take" hidden=true
+      p.text-sm.font-medium = t("exams.speaking.yours")
+      audio.w-full controls=true data-speaking-task-target="player"
+
+  details.rounded-lg.border.border-border.px-3
+    summary.cursor-pointer.py-3.text-sm.font-medium class="md:py-2" = t("exams.speaking.samples")
+    ul.space-y-4.pb-3
+      - task.samples.each do |sample|
+        li.space-y-1.5
+          p.text-sm.font-semibold = t("exams.speaking.score", score: sample.score)
+          audio.w-full controls=true preload="none" src=Huayu::TocflBundles.clip_url(sample.clip)
+          p.text-sm.leading-relaxed lang="zh-TW" = sample.comment

@@ -12,6 +12,7 @@ RSpec.describe "Guest access", :no_auth do
     /tocfl
     /tbcl
     /hanzi
+    /copybook
     /variants
     /tones
     /practice/zhuyin
@@ -24,6 +25,7 @@ RSpec.describe "Guest access", :no_auth do
     /metro
     /menu
     /notices
+    /naturalization
     /medicine
     /grammar
     /graded

@@ -31,7 +31,7 @@ export function readStore(key) {
   }
 }
 
-function writeStore(key, data) {
+export function writeStore(key, data) {
   try {
     window.localStorage.setItem(key, JSON.stringify(data));
   } catch {
@@ -86,6 +86,19 @@ export function forgetStore(key) {
   } catch {
     return;
   }
+}
+
+export function starterPlace(data, steps) {
+  const { index, results } = data;
+  if (data.steps !== steps || !Number.isInteger(index)) return null;
+  if (index < 0 || index >= steps) return null;
+  return {
+    index,
+    results: {
+      symbols: mergedAnswers(results?.symbols),
+      words: mergedAnswers(results?.words),
+    },
+  };
 }
 
 export function storedTally(answers, ids) {

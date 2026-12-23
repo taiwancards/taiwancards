@@ -13,10 +13,6 @@ module Huayu
 
       def walkthroughs = raw["walkthroughs"] || []
 
-      def strokes_basic = raw["strokes_basic"] || []
-
-      def strokes_compound = raw["strokes_compound"] || []
-
       def yongzi = raw["yongzi"] || []
 
       def order_rules = raw["order_rules"] || []

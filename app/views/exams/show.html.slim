@@ -1,4 +1,5 @@
 - content_for(:title, "#{@paper.label} · #{t("exams.skills.#{@paper.skill}")}")
+- mock = @paper.mock?
 - listening = @paper.listening?
 
 .py-6.space-y-5[
@@ -12,6 +13,7 @@
   data-exam-player-record-value=(exam_result_path(@paper) if current_user)
   data-exam-player-account-value=current_user&.id
   data-exam-player-save-value=(door_continue_path(door: "exam", paper: @paper.slug) unless current_user)
+  data-exam-player-mock-value=mock.to_s
   data-exam-player-strings-value=t("exams.player").merge(t("doors.exam.player")).to_json ]
   = link_to exams_path, class: "inline-flex min-h-11 items-center gap-1 text-sm text-muted-foreground hover:text-foreground md:min-h-8" do
     span ←
@@ -19,7 +21,7 @@
 
   header.space-y-2
     .flex.flex-wrap.items-center.gap-2.text-xs.text-muted-foreground
-      span.rounded-full.border.border-border.px-2.py-0.5 = @paper.label
+      span.rounded-full.border.border-border.px-2.py-0.5 = mock ? @paper.label : "#{exam_band_name(@paper.band)} · #{t("exams.kinds.#{@paper.kind}")}"
       span = @bundle.levels.map { |level| exam_level_name(level) }.join(" · ")
       span.tabular-nums = t("exams.questions", count: @bundle.count)
       - if @bundle.minutes.positive?
@@ -27,10 +29,15 @@
       - if @best
         span.font-medium.text-emerald-700 class="dark:text-emerald-400" = exam_best_label(@best, @bundle)
     .flex.items-center.justify-between.gap-3
-      h1.text-2xl.font-bold.tracking-tight = t("exams.skills.#{@paper.skill}")
+      - if mock
+        h1.text-2xl.font-bold.tracking-tight = t("exams.skills.#{@paper.skill}")
+      - else
+        .min-w-0
+          p.text-sm.text-muted-foreground = t("exams.skills.#{@paper.skill}")
+          h1.text-2xl.font-bold.tracking-tight = "#{@paper.type_name} · #{t("exams.set", number: @paper.set)}"
       - if @paper.skill == "listening"
         = render("shared/audio_speed")
-    p.text-xs.leading-relaxed.text-muted-foreground = t("exams.credit")
+    = render("credit", kind: @paper.kind)
     - if (paper_url = Huayu::TocflBundles.paper_url(@bundle.paper_for(I18n.locale)))
       = link_to t("exams.paper_link"), paper_url, target: "_blank", rel: "noopener", class: "inline-flex min-h-11 items-center text-sm font-medium text-primary underline underline-offset-2 md:min-h-8"
 
@@ -50,36 +57,16 @@
         button.min-h-11.rounded-lg.border.border-border.px-4.text-sm.font-medium type="button" data-action="exam-player#discard" class="md:min-h-9 hover:bg-muted"
           = t("exams.discard")
 
-    fieldset.space-y-2
-      legend.mb-2.text-sm.font-semibold = t("exams.setup_title")
-      label.flex.cursor-pointer.items-start.gap-3.rounded-xl.border.border-border.bg-card.p-4 class="has-[:checked]:border-primary has-[:checked]:bg-primary/5"
-        input.mt-1.shrink-0 type="radio" name="mode" value="practice" checked=true
-        span.min-w-0.space-y-1
-          span.block.font-semibold = t("exams.player.practice")
-          span.block.text-sm.leading-relaxed.text-muted-foreground = t("exams.practice_hint")
-      - timed = listening || @bundle.minutes.positive?
-      label.flex.items-start.gap-3.rounded-xl.border.border-border.bg-card.p-4 class=(timed ? "cursor-pointer has-[:checked]:border-primary has-[:checked]:bg-primary/5" : "cursor-not-allowed") data-exam-time-missing=(timed ? nil : "")
-        input.mt-1.shrink-0 type="radio" name="mode" value="exam" disabled=!timed
-        span.min-w-0.space-y-1
-          span.block.font-semibold class=("text-muted-foreground" unless timed) = t("exams.player.exam")
-          - if listening
-            span.block.text-sm.leading-relaxed.text-muted-foreground = t("exams.exam_hint_listening")
-          - elsif timed
-            span.block.text-sm.leading-relaxed.text-muted-foreground = t("exams.exam_hint_reading", minutes: @bundle.minutes)
-          - else
-            span.block.text-sm.font-medium.leading-relaxed.text-amber-700 class="dark:text-amber-400" role="alert" = t("exams.exam_time_missing")
-      - if listening
-        label.ml-7.flex.cursor-pointer.items-start.gap-3.rounded-xl.border.border-dashed.border-border.p-4
-          input.mt-1.shrink-0 type="checkbox" data-exam-player-target="adaptive"
-          span.min-w-0.space-y-1
-            span.block.text-sm.font-semibold = t("exams.adaptive_label")
-            span.block.text-xs.leading-relaxed.text-muted-foreground = t("exams.adaptive_hint")
+    - if mock
+      = render("modes", bundle: @bundle, listening:)
+    - else
+      p.text-sm.leading-relaxed.text-muted-foreground = t(listening ? "exams.practice_hint" : "exams.practice_hint_reading")
 
     .space-y-2
       button.min-h-11.rounded-lg.bg-primary.px-6.text-sm.font-semibold.text-primary-foreground type="submit" data-exam-start="" disabled=true class="hover:opacity-90 disabled:cursor-wait disabled:opacity-70"
         span data-exam-player-target="loading" = t("exams.loading")
         span data-exam-player-target="ready" hidden=true = t("exams.start")
-      - if listening
+      - if listening && mock
         p.text-xs.text-muted-foreground = t("exams.start_hint")
 
     .space-y-2 data-exam-player-target="history" hidden=true

@@ -1,0 +1,3 @@
+p.text-xs.leading-relaxed.text-muted-foreground data-exam-credit=kind
+  = kind == "mock" ? t("exams.credit") : t("exams.credits.#{kind}")
+  =< link_to t("exams.source_link"), Huayu::TocflExam::OFFICIAL.fetch(kind.to_sym), target: "_blank", rel: "noopener", class: "underline underline-offset-2 hover:text-foreground"

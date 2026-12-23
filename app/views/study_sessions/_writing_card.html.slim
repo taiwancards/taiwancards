@@ -1,4 +1,4 @@
-- readings_label = lexeme.spoken_set.map { |r| r["zhuyin"].presence || r["pinyin"] }.compact_blank.join(" · ")
+- readings_label = main_reading(lexeme)
 - action_button = "rounded-full border border-border px-5 py-2 text-sm font-medium transition-colors hover:bg-muted disabled:opacity-40 disabled:hover:bg-transparent"
 
 .select-none.pinyin-locked.zhuyin-locked[
@@ -41,6 +41,9 @@
         = t("study.writing.skip")
 
     p.text-center.text-xs.text-muted-foreground = t("study.writing.hint_help")
+
+    - chars.map { |char| char["char"] }.uniq.each do |char|
+      = render("kanji/stroke_order", text: char)
 
     p.text-center
       = link_to t("study.drill_writing"), writing_path(lexeme_id: lexeme.id),

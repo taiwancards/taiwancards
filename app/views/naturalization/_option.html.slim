@@ -1,0 +1,4 @@
+- if question.images.any?
+  = image_tag(question.images[number - 1], alt: question.option(number), class: "inline-block h-16 w-auto rounded bg-white p-1")
+- else
+  = naturalization_reading(@tokens[question.option(number)])

@@ -1,0 +1,5 @@
+header.space-y-3
+  .space-y-1
+    h1.text-2xl.font-bold.tracking-tight = t("naturalization.title")
+    p.max-w-2xl.text-sm.leading-relaxed.text-muted-foreground = lede
+  = render("shared/tabs", tabs: naturalization_tabs, label: t("naturalization.title"), wrap: true)

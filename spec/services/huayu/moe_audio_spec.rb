@@ -39,6 +39,15 @@ RSpec.describe Huayu::MoeAudio do
               "head_ms" => 900,
               "floor_db" => -90
             }
+          ],
+          "守歲" => [
+            {
+              "id" => "500500021",
+              "zhuyin" => "ㄕㄡˇ　ㄙㄨㄟˋ",
+              "pinyin" => "shǒu suì",
+              "head_ms" => 622,
+              "floor_db" => -90
+            }
           ]
         }
       }.to_json
@@ -55,6 +64,11 @@ RSpec.describe Huayu::MoeAudio do
 
   it "stays silent on a polyphone when no reading is given, rather than guessing one" do
     expect(described_class.for("把")).to(be_nil)
+  end
+
+  it "keeps the reading of a faulty recording but never plays it" do
+    expect(described_class.for("守歲", zhuyin: "ㄕㄡˇ ㄙㄨㄟˋ")).to(be_nil)
+    expect(described_class.readings("守歲").first["zhuyin"]).to(eq("ㄕㄡˇ　ㄙㄨㄟˋ"))
   end
 
   it "finds a character and reports where the headword ends" do

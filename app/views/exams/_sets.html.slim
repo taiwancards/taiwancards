@@ -1,0 +1,24 @@
+details.rounded-xl.border.border-border.bg-card.px-4 data-exam-sets=kind
+  summary.cursor-pointer.py-3
+    span.font-semibold = t("exams.kinds.#{kind}")
+    span.ml-2.whitespace-nowrap.text-xs.tabular-nums.text-muted-foreground = t("exams.questions", count: papers.sum(&:count))
+  .space-y-4.pb-4
+    p.text-sm.leading-relaxed.text-muted-foreground = t("exams.kind_hints.#{kind}")
+    .grid.gap-x-8.gap-y-4 class="lg:grid-cols-2"
+      - exam_sets_by_type(papers).each do |skill, types|
+        .min-w-0.space-y-3
+          h3.text-sm.font-semibold = t("exams.skills.#{skill}")
+          - types.each do |sets|
+            .space-y-1.5
+              p.text-sm
+                = sets.first.type_name
+                - if (title = exam_part_title(sets.first.title))
+                  span.ml-2.text-xs.text-muted-foreground lang="zh-TW" = title[/\A\p{Han}+/]
+              ul.flex.flex-wrap.gap-2
+                - sets.each do |set|
+                  - best = scores["#{ExamsController::SLUG_PREFIX}#{set.slug}"]
+                  li
+                    = link_to exam_path(set), class: "inline-flex min-h-11 min-w-11 items-center justify-center gap-1.5 rounded-lg border border-border px-3 text-sm font-medium tabular-nums hover:bg-muted md:min-h-9 md:min-w-9", "aria-label": "#{sets.first.type_name}, #{t("exams.set", number: set.set)}, #{t("exams.questions", count: set.count)}" do
+                      = set.set
+                      span.text-xs.text-emerald-700 class="dark:text-emerald-400" data-exam-history-target="best" data-slug=set.slug data-template="%{score}/%{total}" hidden=best.nil?
+                        = "#{best.score}/#{best.total}" if best

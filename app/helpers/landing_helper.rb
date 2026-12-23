@@ -41,41 +41,55 @@ module LandingHelper
       [:partial, "chinese_wide"]
     ],
     ["traditional", [:yes, "only"], [:no, nil], [:partial, "deck"], [:yes, nil], [:yes, nil]],
-    ["zhuyin", [:yes, "with_pinyin"], [:no, nil], [:partial, "deck"], [:yes, "instead_of_pinyin"], [:yes, nil]],
+    [
+      "zhuyin",
+      [:yes, "with_pinyin"],
+      [:no, "pinyin_only"],
+      [:partial, "deck"],
+      [:yes, "instead_of_pinyin"],
+      [:yes, nil]
+    ],
     [
       "tocfl",
       [:yes, "seven_bands"],
       [:no, "cefr"],
       [:partial, "community_decks"],
-      [:partial, "some_decks"],
-      [:partial, "community_imports"]
+      [:partial, "tocfl_decks"],
+      [:partial, "imported_lists"]
     ],
-    ["order", [:yes, "level_freq"], [:yes, "fixed_path"], [:no, nil], [:no, nil], [:no, nil]],
-    ["facets", [:yes, "six"], [:no, "one"], [:partial, "if_configured"], [:yes, "four"], [:partial, "configurable"]],
+    ["order", [:yes, "level_freq"], [:yes, "fixed_path"], [:partial, "deck"], [:partial, "deck"], [:no, nil]],
+    ["facets", [:yes, "six"], [:no, nil], [:partial, "if_configured"], [:yes, "four"], [:partial, "configurable"]],
     [
       "tone",
       [:yes, "built_in"],
-      [:no, "speech_no_tone"],
-      [:no, "addon_no_tone"],
-      [:no, "drawn_not_spoken"],
-      [:no, nil]
+      [:no, "speaking_exercises"],
+      [:no, "records_voice"],
+      [:no, "tones_by_hand"],
+      [:no, "tones_by_hand"]
     ],
-    ["handwriting", [:yes, nil], [:no, nil], [:partial, "addons"], [:yes, "best_in_class"], [:partial, "lookup_only"]],
+    [
+      "handwriting",
+      [:yes, nil],
+      [:partial, "hanzi_reading"],
+      [:partial, "addons"],
+      [:yes, "core_feature"],
+      [:partial, "stroke_quiz"]
+    ],
     ["placement", [:yes, nil], [:yes, nil], [:no, nil], [:no, nil], [:no, nil]],
     [
       "scheduler",
       [:yes, "fsrs6"],
-      [:partial, "proprietary"],
+      [:yes, "own_method"],
       [:yes, "fsrs_builtin"],
-      [:partial, "proprietary"],
-      [:partial, "not_published"]
+      [:yes, "own_method"],
+      [:yes, "own_method"]
     ],
     [
       "price",
       [:yes, "no_charge"],
       [:partial, "freemium"],
       [:yes, "free_paid_ios"],
-      [:no, "per_year"],
+      [:partial, "per_year"],
       [:partial, "one_time"]
     ]
   ].freeze

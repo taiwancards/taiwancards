@@ -56,6 +56,19 @@ RSpec.describe "Dictionary pages" do
 
   before { LexemeLink.create!(parent: word, child: xue, position: 0, reading: "xué") }
 
+  it "leads from the label of a separable verb to its grammar topic, and from no other label" do
+    create(:lexeme, kind: :word, text: "見面", meanings: {"en" => "to meet"}, data: {"pos" => "V-sep/N"})
+
+    get("/dict/#{CGI.escape("見面")}")
+    page = Nokogiri::HTML(response.body)
+    expect(page.css("header a[href='/en/grammar/separable-verbs']").map(&:text)).to(include("separable verb"))
+    expect(page.css("header a").map(&:text)).not_to(include("noun"))
+    expect(page.at_css("main header").text).to(include("noun"))
+
+    get("/dict/#{CGI.escape("學校")}")
+    expect(response.body).not_to(include("/grammar/separable-verbs"))
+  end
+
   it "shows every page in full, with no switch to trim it" do
     get("/dict/#{CGI.escape("學校")}")
 

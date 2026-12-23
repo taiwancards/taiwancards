@@ -1,0 +1,3 @@
+p.text-lg.leading-loose lang="zh-TW" = render("notices/line", text: item["zh"], tokens: @tokens[item["zh"]])
+= notice_text(:p, item, class: "text-sm leading-relaxed")
+= naturalization_sources(item["sources"])

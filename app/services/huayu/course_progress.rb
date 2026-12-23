@@ -89,6 +89,8 @@ module Huayu
       @completions ||= rows.select(&:finished?).index_by(&:slug)
     end
 
+    def lesson_finished? = CourseLessons.lessons.any? { |lesson| completions.key?(lesson.slug) }
+
     def started
       @started ||= rows.reject(&:finished?).index_by(&:slug)
     end

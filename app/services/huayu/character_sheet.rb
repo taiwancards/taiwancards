@@ -45,6 +45,7 @@ module Huayu
     CHINA_CONTEXT = /中國|大陸|內地|北京|上海|廣州|深圳|人民幣|共產黨|解放軍/
     GLOSS_BREAK = /\s*[;；]\s*/
     GLOSS_PARTS = 2
+    READING_MARK = /\A[(（]([^)）]+)[)）]/
     PART_BREAK = /[;；,，]/
     CANGJIE = %w[
       日
@@ -106,6 +107,11 @@ module Huayu
       def levels = DATA.value.fetch("levels", {}).keys.map(&:to_i).sort
 
       def level?(level) = levels.include?(level.to_i)
+
+      def bridge(char, locale = I18n.locale)
+        entry = DATA.value.dig("bridges", char.to_s, Locales.key(locale))
+        entry && Bridge.new(form: entry["form"], note: entry["note"])
+      end
     end
 
     def initialize(level:, locale: I18n.locale, list: nil)
@@ -561,10 +567,7 @@ module Huayu
         lexeme&.meanings&.dig(@key).to_s.split(PART_BREAK).first&.strip.presence
     end
 
-    def bridge_for(char)
-      entry = DATA.value.dig("bridges", char, @key)
-      entry && Bridge.new(form: entry["form"], note: entry["note"])
-    end
+    def bridge_for(char) = self.class.bridge(char, @locale)
 
     def shown_readings(lexeme, groups, sentence)
       groups.each_with_index.map do |(reading, words, rest), index|
@@ -637,7 +640,12 @@ module Huayu
 
       reading = DATA.value.dig("word_readings", word.text) || reading_of(word.readings)
       spoken = SpokenTones.call(word.text, reading)
-      Word.new(text: word.text, zhuyin: spoken["zhuyin"], pinyin: spoken["pinyin"], meaning: short(word.meanings[@key]))
+      Word.new(
+        text: word.text,
+        zhuyin: spoken["zhuyin"],
+        pinyin: spoken["pinyin"],
+        meaning: short_for(word.text, reading["zhuyin"], word.meanings[@key])
+      )
     end
 
     def ministry_example(word)
@@ -652,7 +660,7 @@ module Huayu
         text: word["text"],
         zhuyin: spoken["zhuyin"],
         pinyin: spoken["pinyin"],
-        meaning: short(word.dig("meanings", @key) || known&.meanings&.dig(@key))
+        meaning: short_for(word["text"], word["zhuyin"], word.dig("meanings", @key) || known&.meanings&.dig(@key))
       )
     end
 
@@ -660,9 +668,30 @@ module Huayu
 
     def first(value) = value.to_s.split(ALTERNATIVES).first.to_s.strip
 
-    def short(value)
-      text = value.is_a?(Array) ? value.join("; ") : value.to_s
-      text.split(GLOSS_BREAK).first(GLOSS_PARTS).join(Locales.writes_han?(@locale) ? "；" : "; ").presence
+    def short(value) = joined(gloss_parts(value))
+
+    def short_for(text, zhuyin, value)
+      joined(gloss_parts(value).reject { |part| other_reading?(text, zhuyin, part) })
+    end
+
+    def gloss_parts(value) = (value.is_a?(Array) ? value.join("; ") : value.to_s).split(GLOSS_BREAK)
+
+    def joined(parts) = parts.first(GLOSS_PARTS).join(Locales.writes_han?(@locale) ? "；" : "; ").presence
+
+    def other_reading?(text, zhuyin, part)
+      marked = Zhuyin.from_pinyin(part[READING_MARK, 1]).to_s.split
+      return false if marked.empty? || marked == zhuyin.to_s.split
+
+      chars = text.scan(HAN)
+      chars.size == marked.size && chars.zip(marked).all? { |char, syllable| known_reading?(char, syllable) }
+    end
+
+    def known_reading?(char, syllable)
+      @known_readings ||= {}
+      @known_readings[char] ||= Lexeme
+        .where(kind: :character, text: char)
+        .flat_map { |lexeme| lexeme.reading_set.flat_map { |reading| reading["zhuyin"].to_s.split(ALTERNATIVES) } }
+      @known_readings[char].include?(syllable)
     end
   end
 end

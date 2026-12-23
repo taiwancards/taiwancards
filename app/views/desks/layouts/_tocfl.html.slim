@@ -34,7 +34,7 @@
     = render("desks/action",
       href: @start_path,
       label: t("desk.start"),
-      hint: t("desk.start_hint"),
+      hint: t(home.nothing_due? ? "desk.start_hint_more" : "desk.start_hint"),
       stats: [[today[:due], t("desk.due"), "text-amber-500"], [today[:new], t("desk.unseen"), "text-emerald-500"], [home.on_desk, t("desk.on_desk"), nil]])
 
     - if home.starter_first?

@@ -1,0 +1,56 @@
+id:
+  exams:
+    jump: "Langsung ke levelmu"
+    kinds:
+      real: "Soal ujian sungguhan"
+      bank: "Bank soal resmi"
+    kind_hints:
+      real: "Soal dari ujian TOCFL yang sudah lewat, dirilis oleh panitia ujian. Pilih jenis soal, lalu pilih setnya."
+      bank: "Soal latihan resmi yang tidak ada di paket latihan di atas. Pilih jenis soal, lalu pilih setnya."
+    credits:
+      real: "Soal dari ujian TOCFL yang sudah lewat karya 國家華語測驗推動工作委員會 (Steering Committee for the Test of Proficiency – Huayu), di sini untuk belajar gratis."
+      bank: "Soal latihan karya 國家華語測驗推動工作委員會 (Steering Committee for the Test of Proficiency – Huayu), di sini untuk belajar gratis."
+      speaking: "Soal, rekaman, dan komentar karya 國家華語測驗推動工作委員會 (Steering Committee for the Test of Proficiency – Huayu), di sini untuk belajar gratis."
+    source_link: "Lihat di situs resmi TOCFL"
+    practice_hint_reading: "Pindah antarsoal dengan bebas dan cek jawaban kapan saja."
+    types:
+      picture: "Soal bergambar"
+      exchange: "Percakapan singkat"
+      conversation: "Dialog bergambar"
+      dialogue: "Dialog"
+      talk: "Monolog dan pengumuman"
+      sentence: "Memahami kalimat"
+      gaps: "Mengisi bagian kosong"
+      paragraph: "Melengkapi paragraf"
+      text: "Memahami bacaan"
+    guides:
+      title: "Panduan belajar resmi untuk Band B"
+      body: "Sepuluh unit gratis tentang topik sehari-hari, berisi dialog, artikel, kosakata, dan latihan. Ketuk angkanya untuk membuka tiap bagian dalam bentuk PDF di situs resmi TOCFL."
+    speaking:
+      title: "Latihan berbicara TOCFL"
+      teaser: "Soal resmi dengan waktu resmi. Rekam jawabanmu, lalu dengarkan contoh jawaban beserta skornya."
+      lede: "Soal resmi dengan waktu resmi: siapkan jawabanmu, lalu bicaralah sampai waktunya habis. Rekamanmu hanya ada di perangkat ini dan terhapus saat halaman ditutup. Putar ulang dan bandingkan dengan contoh jawaban yang sudah dinilai panitia ujian."
+      prepare: "Persiapan %{seconds} detik"
+      straight_away: "Langsung bicara"
+      answer: "Jawaban %{seconds} detik"
+      finish: "Selesai"
+      yours: "Rekamanmu"
+      samples: "Contoh jawaban beserta skornya"
+      score: "Skor: %{score}"
+      types:
+        answer: "Menjawab pertanyaan"
+        experience: "Menceritakan pengalaman"
+        picture: "Mendeskripsikan gambar"
+        opinion: "Menyampaikan pendapat"
+      room:
+        start: "Mulai"
+        again: "Rekam lagi"
+        asking: "Izinkan akses mikrofon di browser"
+        preparing: "Bersiap"
+        recording: "Silakan bicara"
+        broken: "Rekaman gagal. Coba lagi."
+    player:
+      explanation: "Penjelasan resmi"
+      misprint: "Ada salah cetak di teks resminya: tertulis (%{printed}). Jawaban yang benar adalah (%{key})."
+      review_all: "Semua soal"
+      review_missed: "Hanya yang salah (%{count})"

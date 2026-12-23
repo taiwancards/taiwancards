@@ -1,0 +1,12 @@
+- question.notes.each do |note|
+  .notice-note.space-y-1
+    p.font-medium = t("naturalization.note")
+    p.text-base.leading-loose lang="zh-TW" = note["zh"]
+    p = naturalization_note(note)
+    p.flex.flex-wrap.gap-x-3.text-xs.text-muted-foreground lang="zh-TW"
+      - note["sources"].each do |source|
+        = link_to source["title"], source["url"], target: "_blank", rel: "noopener", class: "inline-flex min-h-11 items-center underline underline-offset-2 md:min-h-0"
+- if (differences = naturalization_print_note(question))
+  p.zhuyin.text-xs.leading-relaxed.text-muted-foreground
+    = t("naturalization.print")
+    =< differences

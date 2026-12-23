@@ -15,7 +15,7 @@ module HanScript
   HAN = /\p{Han}/
   BOPOMOFO = /[\p{Bopomofo}#{TONES}]/
   KANA = /[\p{Hiragana}\p{Katakana}]/
-  FOREIGN = /[\p{Latin}\p{Cyrillic}]/
+  FOREIGN = /\p{Cyrillic}|[āáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜ]|[a-z]{2,}[\s,;]+[a-z]{2,}/
   GLUE = /\A[，、；：？！。…]+\z/
   CLOSING = /\A[。？！…]+/
   SENTENCE = 4

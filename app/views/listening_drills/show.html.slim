@@ -1,0 +1,67 @@
+- content_for(:title) { t("listening_drill.title") }
+
+.py-6.space-y-5.pinyin-locked.zhuyin-locked
+  div
+    h1.text-2xl.font-bold.tracking-tight = t("listening_drill.title")
+    p.mt-1.max-w-3xl.text-sm.text-muted-foreground = t("listening_drill.lede")
+
+  nav.-mx-4.flex.gap-1.overflow-x-auto.px-4 class="md:mx-0 md:flex-wrap md:px-0" aria-label=t("listening_drill.sets_label")
+    - @sets.each_with_index do |set, index|
+      - active = set == @set
+      = link_to practice_listening_path(set:), aria: {current: (active ? "page" : nil)},
+        class: class_names("inline-flex min-h-11 md:min-h-8 shrink-0 whitespace-nowrap items-center gap-1.5 rounded-full border px-3 text-sm font-medium transition-colors",
+          active ? "border-primary bg-primary/10 text-primary" : "border-border hover:bg-muted") do
+        = t("listening_drill.sets.#{set}")
+        - if index.zero?
+          span.text-xs.font-normal.text-muted-foreground = t("listening_drill.suggested")
+
+  - if @items.empty?
+    p.rounded-lg.border.border-dashed.border-border.px-4.py-8.text-center.text-sm.text-muted-foreground
+      = t("tones.drill.empty")
+  - else
+    .mx-auto.max-w-2xl.space-y-4[
+      data-controller="listening-drill"
+      data-action="keydown@document->listening-drill#key pagehide@window->listening-drill#send"
+      data-listening-drill-items-value=@items.to_json
+      data-listening-drill-set-value=@set
+      data-listening-drill-url-value=practice_listening_path ]
+
+      .space-y-4 data-listening-drill-target="round"
+        .flex.flex-col.items-center.gap-3.rounded-3xl.border.border-border.bg-card.px-4.py-6.text-center.shadow-sm
+          p.text-xs.text-muted-foreground.tabular-nums data-listening-drill-target="progress"
+          button.inline-flex.items-center.justify-center.rounded-full.border.border-border.p-4.text-muted-foreground[
+            type="button" data-action="listening-drill#play"
+            class="hover:bg-muted hover:text-foreground" aria-label=t("tones.drill.replay") ]
+            = icon(:speaker, css: "size-8")
+          .min-h-16
+            p.text-xl.font-semibold lang="zh-TW" data-listening-drill-target="word"
+            p.text-sm.text-muted-foreground data-listening-drill-target="meaning"
+
+        .grid.grid-cols-2.gap-3
+          - Huayu::ListeningDrill::OPTIONS.times do |index|
+            button.flex.min-h-20.min-w-0.flex-col.items-center.justify-center.gap-1.rounded-2xl.border.border-border.bg-background.px-2.py-3.text-center.transition-colors[
+              type="button" data-listening-drill-target="option" data-index=index
+              data-action="listening-drill#choose"
+              class="data-[state=right]:border-emerald-500 data-[state=right]:bg-emerald-500/10 data-[state=wrong]:border-red-500 data-[state=wrong]:bg-red-500/10" ]
+              span.text-2xl.font-semibold lang="zh-TW" data-part="main"
+              span.text-sm.text-muted-foreground lang="zh-TW" data-part="sub"
+
+        .min-h-24.space-y-3.text-center aria-live="polite"
+          p.text-sm data-listening-drill-target="why"
+          button.min-h-11.rounded-lg.bg-primary.px-5.text-sm.font-medium.text-primary-foreground[
+            type="button" hidden=true data-listening-drill-target="next" data-action="listening-drill#next" ]
+            = t("listening_drill.next")
+
+      .space-y-4.rounded-3xl.border.border-border.bg-card.px-4.py-8.text-center hidden=true data-listening-drill-target="done"
+        p.text-lg.font-semibold data-listening-drill-target="score" data-template=t("tones.drill.score", correct: "%{correct}", total: "%{total}")
+        = link_to t("listening_drill.again"), practice_listening_path(set: @set), data: {turbo_action: "replace"},
+          class: "inline-flex min-h-11 items-center rounded-lg bg-primary px-5 text-sm font-medium text-primary-foreground"
+
+  - if @results.any?
+    section.space-y-2
+      h2.text-lg.font-semibold = t("listening_drill.results")
+      .flex.flex-wrap.gap-2
+        - @results.each do |contrast, (right, total)|
+          span.rounded-full.border.border-border.px-3.py-1.text-sm.tabular-nums
+            span.font-medium lang="zh-TW" = contrast.tr("-", "–")
+            span.ml-1.5.text-muted-foreground = "#{right}/#{total}"

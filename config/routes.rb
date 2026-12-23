@@ -238,6 +238,15 @@ Rails.application.routes.draw do
     get("phrases/:scene/dialogue", to: "phrases#dialogue", as: :phrase_dialogue, constraints: {scene: /[a-z_]+/})
     get("notices", to: "notices#index", as: :notices)
     get("notices/:situation", to: "notices#show", as: :notices_situation, constraints: {situation: /[a-z]+/})
+    get("naturalization", to: "naturalization#show", as: :naturalization)
+    get("naturalization/test", to: "naturalization#test", as: :naturalization_test)
+    get("naturalization/test/result", to: "naturalization#result", as: :naturalization_test_result)
+    get(
+      "naturalization/:bank(/:topic)",
+      to: "naturalization#bank",
+      as: :naturalization_bank,
+      constraints: {bank: /written|oral/, topic: /[a-z]+/}
+    )
     get("calendar", to: "calendar#show", as: :calendar)
     get("medicine", to: "medicine#show", as: :medicine)
     get("culture", to: "culture#index", as: :culture)
@@ -250,6 +259,8 @@ Rails.application.routes.draw do
     get("handwriting", to: "handwriting#show", as: :handwriting)
     get("writing", to: "writing#show", as: :writing)
     post("writing/grade", to: "writing#grade", as: :writing_grade)
+    get("copybook", to: "copybook#show", as: :copybook)
+    get("copybook/sheet", to: "copybook_sheets#show", as: :copybook_sheet)
     get("plan", to: "study_plans#show", as: :study_plan)
     get("plan/new", to: "study_plans#new", as: :new_study_plan)
     post("plan", to: "study_plans#create")
@@ -267,6 +278,8 @@ Rails.application.routes.draw do
     post("practice/typing", to: "practice#typing_result", as: :practice_typing_result)
     get("practice/dictation", to: "dictations#show", as: :practice_dictation)
     post("practice/dictation", to: "dictations#create")
+    get("practice/listening", to: "listening_drills#show", as: :practice_listening)
+    post("practice/listening", to: "listening_drills#create")
     get("syllables", to: "syllables#show", as: :syllables)
     get("names", to: "names#show", as: :names)
     get("names/data", to: "names#data", as: :names_data, defaults: {format: :json})
@@ -380,6 +393,7 @@ Rails.application.routes.draw do
 
     scope("exams", constraints: {slug: /[a-z0-9-]+/}) do
       get("", to: "exams#index", as: :exams)
+      get("speaking", to: "exam_speaking#show", as: :exam_speaking)
       get(":slug", to: "exams#show", as: :exam)
       post(":slug/result", to: "exams#record", as: :exam_result, defaults: {format: :json})
     end

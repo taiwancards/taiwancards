@@ -147,6 +147,28 @@ RSpec.describe "Starter lessons" do
     expect(page.at_css("section.bg-brand-soft").text.squish).to(match(/You can now say:.*Hello!\s*These 2 words/))
   end
 
+  it "promises the new cards for the day they fall due" do
+    user
+    post("/starter/hello", params: {words: {words["你"].id => true}.to_json})
+    follow_redirect!
+
+    expect(LexemeMemory.find_by(user:, lexeme: words["你"], facet: :recognition).due_at).to(be < 1.hour.from_now)
+    expect(response.body).to(include(I18n.t("starter.done_cards")))
+  end
+
+  it "keeps the place in the lesson on the device and forgets it once the lesson is done" do
+    user
+    get("/starter/hello")
+    root = page.at_css("[data-controller='starter-lesson']")
+    expect(root["data-starter-lesson-slug-value"]).to(eq("hello"))
+    expect(root["data-starter-lesson-finished-value"]).to(be_nil)
+
+    get("/starter/hello/done")
+    root = page.at_css("[data-controller='starter-lesson']")
+    expect(root["data-starter-lesson-slug-value"]).to(eq("hello"))
+    expect(root["data-starter-lesson-finished-value"]).to(eq("true"))
+  end
+
   it "closes with the number of the lesson just done, whatever was done before" do
     finish_starter(user, "goodbye", "again")
     post("/starter/hello", params: {symbols: "{}", words: {words["你"].id => true}.to_json})

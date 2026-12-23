@@ -67,6 +67,24 @@ RSpec.describe "Regional notes" do
     expect(response.body).to(include(note("particles", "吧")))
   end
 
+  it "puts the note on classifiers on the measure word page, in Vietnamese and Indonesian" do
+    {"vi" => "vi", "id" => "id"}.each do |locale, path|
+      read_in(locale)
+      get("/#{path}/liangci")
+
+      text = Huayu::RegionalNotes.for("measure_words", "overview", locale)
+      expect(Nokogiri::HTML(response.body).at_css("[data-regional-note=measure_words]").text).to(eq(text))
+    end
+  end
+
+  it "warns of a false friend on the page of the word" do
+    create(:lexeme, kind: :word, text: "博士", readings: {"pinyin" => "bóshì", "zhuyin" => "ㄅㄛˊ ㄕˋ"})
+    read_in("vi")
+    get("/vi/dict/#{CGI.escape("博士")}")
+
+    expect(response.body).to(include(note("words", "博士")))
+  end
+
   it "shows nothing of the kind to a reader of another language" do
     get("/en/practice/zhuyin", params: {part: "initials"})
     expect(response.body).not_to(include("data-regional-note"))

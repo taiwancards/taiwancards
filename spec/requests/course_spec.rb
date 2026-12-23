@@ -493,4 +493,14 @@ RSpec.describe "Course" do
       end
     end
   end
+
+  it "counts one day of lessons as one day" do
+    Huayu::CourseLessons.lessons.first(2).each do |lesson|
+      CourseCompletion.record(user: @authenticated_user, slug: lesson.slug, score: 1, total: 1)
+    end
+
+    get("/course/progress")
+
+    expect(response.body).to(include("1 day, 2 lessons"))
+  end
 end

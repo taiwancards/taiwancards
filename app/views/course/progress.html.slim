@@ -22,7 +22,7 @@
           dd.text-sm.font-medium.tabular-nums = t("course.pace_per_week", count: @pace.per_week)
         .space-y-0.5
           dt.text-xs.text-muted-foreground = t("course.pace_window")
-          dd.text-sm.font-medium.tabular-nums = t("course.pace_days", days: @pace.days, lessons: @pace.lessons)
+          dd.text-sm.font-medium.tabular-nums = t("course.pace_days", count: @pace.days, lessons: @pace.lessons)
         - if @finish_all
           .space-y-0.5
             dt.text-xs.text-muted-foreground = t("course.pace_finish_course")

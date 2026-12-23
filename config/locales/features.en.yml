@@ -8,13 +8,13 @@ en:
           body: "The dictionaries and the way characters are written follow data from Taiwan's Ministry of Education. Words and grammar follow its TOCFL and TBCL lists. Not some stranger's anonymous deck."
         real:
           title: "Only real voices and real texts"
-          body: "Not a single synthetic voice: words are read by the speakers of the Ministry of Education's official dictionary, and sentences and exam tasks sound exactly as real people recorded them. No recording, no audio button. Examples are selected from official datasets and large corpora of everyday Taiwanese speech and writing. No generated content, no AI slop, no random AI translations."
+          body: "Not a single synthetic voice: words are read by the speakers of the Ministry of Education's official dictionary, and sentences and exam tasks sound exactly as real people recorded them. No recording, no audio button. Nearly all examples are selected from official datasets and large corpora of everyday Taiwanese speech and writing. No generated content, no AI slop, no random AI translations."
         measured:
           title: "Measured, not guessed"
           body: "Levels, difficulty and the order you learn words in all come from a Taiwanese corpus we built and measured ourselves: frequency, dispersion, collocation strength, register. Your pronunciation is scored by acoustic measurements against real Taiwanese speakers, not by a neural network's guess."
         written:
           title: "Written for native English speakers"
-          body: "Written and curated from start to finish for native English speakers. Phonetics, grammar and everything else are explained through the lens of English. So if English is your native language, go ahead: set the interface to English and enjoy everything the site has to offer."
+          body: "Not a mindless Google translation, and not one text turned into every language. Phonetics, grammar and everything else are explained through the lens of English, and the translations and notes have been reread more than once and checked against Taiwanese sources. So if English is your native language, go ahead: set the interface to English and enjoy everything the site has to offer."
         open:
           title: "Not another vibe-coded flashcard app"
           body: "Solid, well-tested code and real care for your data: no trackers, no ads, and your data is never sold. Everything is open and made by a human. Also published, as separate libraries and datasets: taiwan-strokes for stroke order, twsyllables for the syllables of Taiwanese Mandarin, twngrams for frequencies from a Taiwanese corpus, twfilter for picking out Taiwanese texts, dsprb and dtwrb for analyzing and comparing sound. Use them, check them, build on them."
@@ -100,8 +100,8 @@ en:
           papers:
             term: "Real exams"
             body:
-              one: "%{number} test with the original audio, a timer and the official passing scores, just like on exam day."
-              other: "%{number} tests with the original audio, a timer and the official passing scores, just like on exam day."
+              one: "%{number} test with the original audio, a timer and the official passing scores, just like on exam day. Plus real exam questions and the official question bank by type, and speaking tasks."
+              other: "%{number} tests with the original audio, a timer and the official passing scores, just like on exam day. Plus real exam questions and the official question bank by type, and speaking tasks."
           plan:
             term: "A plan for your exam date, plus the lists"
             body: "Pick your level and your exam date, and you get a daily target and see how ready you are for each level. The TOCFL and TBCL lists show your progress level by level."

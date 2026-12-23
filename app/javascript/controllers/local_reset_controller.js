@@ -16,7 +16,12 @@ const KEYS = [
   "exams.outbox",
 ];
 
-const PREFIXES = ["layers.", "exams.attempt.", "course-lesson:"];
+const PREFIXES = [
+  "layers.",
+  "exams.attempt.",
+  "course-lesson:",
+  "starter-lesson:",
+];
 
 const STORES = ["localStorage", "sessionStorage"];
 

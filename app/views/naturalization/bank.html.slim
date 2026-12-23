@@ -1,0 +1,34 @@
+- content_for(:title, "#{@topic.name} · #{t("naturalization.tabs.#{@bank}")}")
+- chip = "inline-flex min-h-11 shrink-0 items-center gap-1 rounded-md border border-border px-2 text-xs text-muted-foreground hover:bg-muted md:min-h-7"
+
+.py-6.space-y-5
+  = render("naturalization/head", lede: t("naturalization.#{@bank}_lede"))
+
+  nav.flex.flex-wrap.gap-1 aria-label=t("naturalization.topics")
+    - @topics.each do |topic|
+      - current = topic.id == @topic.id
+      = link_to naturalization_bank_path(bank: @bank, topic: topic.id), class: class_names(chip, "border-primary bg-primary/10 font-medium text-foreground" => current), "aria-current": ("page" if current) do
+        span = topic.name
+        span.tabular-nums = topic.questions.size
+
+  section.space-y-3[
+    data-controller="analyzer course-quiz" data-course-quiz-total-value=@topic.questions.size *analyzer_attributes ]
+    .flex.flex-wrap.items-baseline.justify-between.gap-3
+      h2.text-lg.font-semibold
+        span lang="zh-TW" = @topic.zh
+        span.ml-2.text-sm.font-medium.text-muted-foreground = @topic.name
+      - if @bank == "written"
+        span.text-sm.tabular-nums.text-muted-foreground data-course-quiz-target="tally"
+
+    ol.space-y-3
+      - @topic.questions.each do |question|
+        = @bank == "written" ? render("naturalization/written", question:) : render("naturalization/oral", question:)
+    = render("shared/analyzer_popover")
+
+  p.text-xs.text-muted-foreground
+    = t("naturalization.source", edition: Huayu::Naturalization.edition)
+    =< link_to(t("naturalization.official_pdf"), Huayu::Naturalization.bank_sources[@bank], target: "_blank", rel: "noopener", class: "underline underline-offset-2")
+    = " · "
+    = link_to(t("naturalization.official_zhuyin_pdf"), Huayu::Naturalization.bank_sources["#{@bank}_zhuyin"], target: "_blank", rel: "noopener", class: "underline underline-offset-2")
+  p.text-xs.text-muted-foreground = t("naturalization.zhuyin_note")
+  = render("naturalization/foot")

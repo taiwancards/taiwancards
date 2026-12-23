@@ -55,29 +55,29 @@ RSpec.describe "Pages" do
     expect(response.body).not_to(include("support@example.test"))
   end
 
-  it "shows a postal address on both legal pages only when one is configured", :no_auth do
-    get("/privacy")
-    expect(response.body).not_to(include("1 Example Road"))
+  it "names the author and the city in the way each edition writes them", :no_auth do
+    contacts = {
+      en: ["Den Patin 丁丹旭", "Taipei, Taiwan"],
+      id: ["Den Patin 丁丹旭", "Taipei, Taiwan"],
+      de: ["Den Patin 丁丹旭", "Taipeh, Taiwan"],
+      ru: ["Den Patin 丁丹旭 (Дэн Патин)", "Тайбэй, Тайвань"],
+      vi: ["Den Patin 丁丹旭 (Đinh Đăng Hùng)", "Đài Bắc, Đài Loan"],
+      ja: ["Den Patin 丁丹旭 (丹羽 暖)", "台湾・台北"]
+    }
 
-    allow(Site).to(receive(:postal_address).and_return("1 Example Road, Taipei"))
-    %w[/privacy /terms].each do |path|
-      get(path)
-      expect(shown).to(include("#{Site::OPERATOR}1 Example Road, Taipei"))
-      expect(response.body).not_to(include("Example Road"))
+    contacts.each do |locale, (name, place)|
+      [privacy_path(locale:), terms_path(locale:)].each do |path|
+        get(path)
+        paragraphs = Nokogiri::HTML5(response.body).css("#contact p")
+        expect(paragraphs.size).to(eq(2))
+        expect(paragraphs.last.text.strip).to(eq("#{name}中華民國臺灣臺北市 (#{place})"))
+        expect(
+          response.body.scan("中華民國臺灣臺北市 (").size +
+            response.body.scan("中華民國臺灣臺北市</span> (").size
+        )
+          .to(eq(2))
+      end
     end
-  end
-
-  it "links an Impressum from every German page once an address is configured", :no_auth do
-    allow(Site).to(receive(:postal_address).and_return(nil))
-    get(licenses_path(locale: :de))
-    expect(Nokogiri::HTML5(response.body).at_css("footer a[href$=\"#contact\"]")).to(be_nil)
-
-    allow(Site).to(receive(:postal_address).and_return("1 Example Road, Taipei"))
-    get(licenses_path(locale: :de))
-    expect(Nokogiri::HTML5(response.body).at_css("footer a[href$=\"/de/terms#contact\"]").text).to(eq("Impressum"))
-
-    get(licenses_path(locale: :en))
-    expect(Nokogiri::HTML5(response.body).at_css("footer a[href$=\"#contact\"]")).to(be_nil)
   end
 
   it "leaves the mail link for the browser to build", :no_auth do

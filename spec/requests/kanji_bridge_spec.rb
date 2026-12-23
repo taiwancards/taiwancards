@@ -11,7 +11,8 @@ RSpec.describe "Kanji bridge for Japanese readers", :no_auth do
         "勉強" => {
           "kind" => "shift",
           "jp" => "無理に、しぶしぶ",
-          "note" => "日本語の勉強の意味ではありません"
+          "note" => "日本語の勉強の意味ではありません",
+          "deck" => true
         },
         "電話" => {"kind" => "same", "jp" => "電話"},
         "捷運" => {"kind" => "new", "jp" => "MRT"},
@@ -49,6 +50,24 @@ RSpec.describe "Kanji bridge for Japanese readers", :no_auth do
       expect(response.body).to(match(%r{<a[^>]*lang="zh-TW"[^>]*>們</a>}))
     end
 
+    it "sets out the stroke order rules with their characters" do
+      get("/ja/kanji", params: {section: "strokes"})
+
+      page = Nokogiri::HTML(response.body)
+      expect(page.css("article[id^=stroke-]").size).to(eq(Huayu::JapaneseStrokeOrder.rules.size))
+      expect(page.at_css("#stroke-ma").text).to(include("馬", "騎"))
+    end
+
+    it "marks a character whose order differs on its own page, for Japanese readers alone" do
+      character!("有", "ㄧㄡˇ")
+
+      get("/ja/characters/#{CGI.escape("有")}")
+      expect(response.body).to(include("data-stroke-order"))
+
+      get("/en/characters/#{CGI.escape("有")}")
+      expect(response.body).not_to(include("data-stroke-order"))
+    end
+
     it "gives the measured share of the -n rule" do
       get("/ja/kanji", params: {section: "readings"})
 
@@ -65,6 +84,21 @@ RSpec.describe "Kanji bridge for Japanese readers", :no_auth do
       expect(response.body).to(
         include("勉強", "無理に、しぶしぶ", "日本語の勉強の意味ではありません")
       )
+    end
+
+    it "offers a signed-in reader the shifted words as a deck" do
+      word = word!("勉強", grade: 2)
+      label = I18n.t("kanji_bridge.meanings.deck", count: 1, locale: :ja)
+      get("/ja/kanji", params: {section: "meanings"})
+      expect(response.body).not_to(include(label))
+
+      user = sign_in
+      read_in("ja")
+      get("/ja/kanji", params: {section: "meanings"})
+      form = Nokogiri::HTML(response.body).css("form").find { |node| node.text.include?(label) }
+      post(form["action"], params: {lexeme_ids: form.css("[name='lexeme_ids[]']").pluck("value")})
+
+      expect(Collection.desks_for(user).sole.ordered_lexeme_ids(limit: 5, offset: 0)).to(eq([word.id]))
     end
 
     it "says the meaning list is coming while there is no word file" do

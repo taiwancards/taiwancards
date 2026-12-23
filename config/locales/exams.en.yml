@@ -1,0 +1,56 @@
+en:
+  exams:
+    jump: "Go to your level"
+    kinds:
+      real: "Real exam questions"
+      bank: "Official question bank"
+    kind_hints:
+      real: "Questions from past TOCFL exams, released by the exam committee. Pick a question type and a set."
+      bank: "Official practice questions that don't appear in the mock tests above. Pick a question type and a set."
+    credits:
+      real: "Questions from past TOCFL exams by 國家華語測驗推動工作委員會 (Steering Committee for the Test of Proficiency – Huayu), here for free study."
+      bank: "Practice questions by 國家華語測驗推動工作委員會 (Steering Committee for the Test of Proficiency – Huayu), here for free study."
+      speaking: "Speaking tasks, recordings and comments by 國家華語測驗推動工作委員會 (Steering Committee for the Test of Proficiency – Huayu), here for free study."
+    source_link: "See it on the official TOCFL site"
+    practice_hint_reading: "Move freely between questions and check any answer as you go."
+    types:
+      picture: "Picture questions"
+      exchange: "Short exchanges"
+      conversation: "Dialogues with pictures"
+      dialogue: "Dialogues"
+      talk: "Talks and announcements"
+      sentence: "Single sentences"
+      gaps: "Fill in the gaps"
+      paragraph: "Complete the paragraph"
+      text: "Reading passages"
+    guides:
+      title: "Official study guides for Band B"
+      body: "Ten free units on everyday topics, with dialogues, articles, vocabulary and exercises. The numbers open the parts of each unit as PDF files on the official TOCFL site."
+    speaking:
+      title: "TOCFL speaking tasks"
+      teaser: "Official tasks with the official timing. Record yourself, then listen to sample answers with their scores."
+      lede: "Official tasks with the official timing: prepare, then speak until the time is up. Your recording stays on this device, and closing the page deletes it. Play it back and compare it with sample answers scored by the exam committee."
+      prepare: "%{seconds} s to prepare"
+      straight_away: "Speak right away"
+      answer: "%{seconds} s to answer"
+      finish: "Finish"
+      yours: "Your recording"
+      samples: "Sample answers with scores"
+      score: "Score: %{score}"
+      types:
+        answer: "Answer the question"
+        experience: "Talk about an experience"
+        picture: "Describe the picture"
+        opinion: "Give your opinion"
+      room:
+        start: "Start"
+        again: "Record again"
+        asking: "Allow the microphone in your browser"
+        preparing: "Prepare"
+        recording: "Speak now"
+        broken: "The recording didn't work. Try again."
+    player:
+      explanation: "Official explanation"
+      misprint: "There is a misprint in the official text: it says (%{printed}). The correct answer is (%{key})."
+      review_all: "All questions"
+      review_missed: "Only missed (%{count})"

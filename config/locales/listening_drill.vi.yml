@@ -1,0 +1,32 @@
+vi:
+  nav:
+    listening_drill: "Nghe và chọn"
+  listening_drill:
+    title: "Nghe và chọn"
+    lede: "Bạn nghe bản ghi âm thật của một từ rồi chọn xem mình vừa nghe thấy gì. Mỗi lượt có tối đa 20 từ, mất khoảng ba phút."
+    sets_label: "Luyện phần nào"
+    suggested: "nên bắt đầu ở đây"
+    sets:
+      tones: "Mọi cặp thanh"
+      t14: "Thanh 1 và 4"
+      t23: "Thanh 2 và 3"
+      t34: "Thanh 3 và 4"
+      aspiration: "ㄅ hay ㄆ, ㄉ hay ㄊ…"
+      sibilants: "ㄐ, ㄓ hay ㄗ"
+      an_ang: "ㄢ hay ㄤ"
+    next: "Tiếp"
+    again: "Thêm một lượt"
+    results: "Kết quả của bạn: đúng / đã nghe"
+    why:
+      t12: "Thanh 1 cao từ đầu đến cuối. Thanh 2 bắt đầu thấp hơn rồi đi lên."
+      t13: "Thanh 1 giữ ở trên cao, thanh 3 nằm dưới đáy giọng."
+      t14: "Cả hai đều bắt đầu cao. Thanh 1 giữ nguyên độ cao, thanh 4 rơi xuống."
+      t23: "Cả hai đều bắt đầu thấp. Thanh 2 đi lên ở cuối, thanh 3 ở yên dưới thấp."
+      t24: "Hãy nghe phần cuối: thanh 2 đi lên, thanh 4 đi xuống."
+      t34: "Thanh 4 bắt đầu cao rồi rơi xuống. Thanh 3 thấp gần như ngay từ đầu."
+      third: "Cả hai chữ đều mang thanh 3. Khi đứng trước một thanh 3 khác, chữ đầu đọc thành thanh 2 nên giọng đi lên."
+      aspiration: "Hãy nghe luồng hơi trước nguyên âm, giống chỗ khác nhau giữa t và th: ㄆ ㄊ ㄎ ㄑ ㄔ ㄘ có hơi, ㄅ ㄉ ㄍ ㄐ ㄓ ㄗ không có."
+      curled_front: "ㄐ ㄑ ㄒ nghe nhẹ và mảnh, mặt lưỡi sát phần trước của vòm miệng. ㄓ ㄔ ㄕ nghe trầm hơn, đầu lưỡi rụt về sau."
+      curled_flat: "ㄗ ㄘ ㄙ là tiếng xì sắc ngay sau răng. ㄓ ㄔ ㄕ trầm hơn, lưỡi lùi xa răng."
+      flat_front: "ㄗ ㄘ ㄙ là tiếng xì sắc ngay sau răng. ㄐ ㄑ ㄒ mềm hơn, mặt lưỡi nâng lên sát vòm miệng."
+      an_ang: "ㄢ kết thúc bằng đầu lưỡi chạm sau răng, như “an”. ㄤ kết thúc ở phía sau miệng, như “ang”."

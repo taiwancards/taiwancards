@@ -1,0 +1,13 @@
+ja:
+  nav:
+    copybook: "筆画"
+    tab:
+      copybook: "筆画"
+    item_lede:
+      copybook: "公式に定められた31種類の筆画。それぞれの書き方と間違えやすい点。"
+  stroke_guide:
+    title: "31種類の筆画"
+    lede: "台湾の教育部は、漢字の筆画を31種類、四つのグループに分けています。名前、グループ、並び順は公式のとおりで、説明はこのサイトで書いたものです。例の漢字では、その筆画に色を付けています。"
+    print: "練習帳を印刷する"
+    confusion: "間違えやすい点："
+    example: "%{character}の%{number}画目"

@@ -19,6 +19,7 @@
           p.text-xs.text-muted-foreground = t("characters.several_readings", count: @profile.readings.size)
         - if lexeme.meaning.present?
           p.text-base = lexeme.meaning
+        = render("shared/han_viet", text: lexeme.text, note: true)
         = render("shared/course_taught", lesson: @taught_in)
         = render("shared/pointer_forms", text: lexeme.text)
         = render("shared/pronounce", lexeme:)
@@ -27,8 +28,7 @@
       - if @profile.moe_index.present?
         span.rounded-full.bg-muted.font-medium class="px-2.5 py-1" title=t("characters.moe_index_hint")
           = t("characters.moe_index", number: @profile.moe_index)
-      - parts_of_speech(lexeme).each do |label|
-        span.rounded-full.bg-muted.font-medium class="px-2.5 py-1" = label
+      = render("shared/parts_of_speech", lexeme:)
       - if @profile.radical.present?
         - canonical = lexeme.data["radical_canonical"]
         - radical_body = capture do
@@ -88,6 +88,7 @@
             button.rounded-lg.border.border-border.px-4.py-2.text-sm.font-medium.text-emerald-600[
               type="button" data-action="hanzi-writer#quiz" class="hover:bg-emerald-500/10 hover:border-emerald-400" ]
               = t("characters.practice")
+          = render("kanji/stroke_order", text: lexeme.text)
           .text-2xl.font-semibold.text-emerald-600.min-h-8[
             data-hanzi-writer-target="status" data-practicing=t("characters.practicing") data-done=t("characters.practice_done") ]
 

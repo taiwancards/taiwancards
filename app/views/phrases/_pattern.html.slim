@@ -11,7 +11,7 @@ article.rounded-2xl.border.border-border.p-4.space-y-2 class=("bg-muted/30" if p
     span.pinyin.text-sm.text-muted-foreground = reading_text(pattern.pinyin)
 
   - if pattern.zhuyin.present?
-    p.zhuyin.text-xs.text-muted-foreground lang="zh-TW" = reading_text(pattern.zhuyin)
+    p.zhuyin.break-keep.text-xs.text-muted-foreground lang="zh-TW" = reading_text(pattern.zhuyin)
 
   p.text-sm = pattern.name(I18n.locale)
 

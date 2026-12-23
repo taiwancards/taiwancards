@@ -3,7 +3,8 @@
 module Huayu
   class RegionalNotes
     DATA = JsonData.new("huayu/regional_notes.json")
-    SECTIONS = %w[initials finals rimes blocks tones grammar particles].freeze
+    SECTIONS = %w[initials finals rimes blocks tones grammar particles measure_words words].freeze
+    MEASURE_WORD_SLOTS = %w[overview].freeze
     TONE_SLOTS = %w[reference cannot cumulative t1 t3 t4 low fourth retroflex nasal].freeze
 
     class << self

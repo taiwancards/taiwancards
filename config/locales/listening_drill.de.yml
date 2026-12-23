@@ -1,0 +1,32 @@
+de:
+  nav:
+    listening_drill: "Hören und wählen"
+  listening_drill:
+    title: "Hören und wählen"
+    lede: "Du hörst die echte Aufnahme eines Wortes und wählst, was gesagt wurde. Eine Runde hat bis zu 20 Wörter und dauert etwa drei Minuten."
+    sets_label: "Was du üben willst"
+    suggested: "fang hier an"
+    sets:
+      tones: "Alle Tonpaare"
+      t14: "Ton 1 und 4"
+      t23: "Ton 2 und 3"
+      t34: "Ton 3 und 4"
+      aspiration: "ㄅ oder ㄆ, ㄉ oder ㄊ…"
+      sibilants: "ㄐ, ㄓ oder ㄗ"
+      an_ang: "ㄢ oder ㄤ"
+    next: "Weiter"
+    again: "Noch eine Runde"
+    results: "Deine Antworten: richtig / gehört"
+    why:
+      t12: "Der erste Ton ist von Anfang bis Ende hoch. Der zweite beginnt tiefer und steigt."
+      t13: "Der erste Ton bleibt ganz oben in der Stimme, der dritte ganz unten."
+      t14: "Beide beginnen hoch. Der erste Ton bleibt oben, der vierte fällt."
+      t23: "Beide beginnen tief. Der zweite Ton steigt zum Ende hin, der dritte bleibt unten."
+      t24: "Achte auf das Ende: Der zweite Ton geht nach oben, der vierte nach unten."
+      t34: "Der vierte Ton beginnt hoch und fällt. Der dritte ist fast von Anfang an tief."
+      third: "Beide Zeichen haben den dritten Ton. Vor einem weiteren dritten Ton wird der erste wie ein zweiter gesprochen, also steigend."
+      aspiration: "Achte auf den Hauch vor dem Vokal: ㄆ ㄊ ㄎ ㄑ ㄔ ㄘ haben ihn, ㄅ ㄉ ㄍ ㄐ ㄓ ㄗ nicht. Stimmhaft ist keiner dieser Laute."
+      curled_front: "ㄐ ㄑ ㄒ klingen hell und dünn, fast wie das ch in „ich“. ㄓ ㄔ ㄕ klingen dunkler, die Zungenspitze liegt weiter hinten."
+      curled_flat: "ㄗ ㄘ ㄙ zischen scharf direkt hinter den Zähnen. ㄓ ㄔ ㄕ zischen tiefer und dunkler, die Zunge liegt weiter hinten."
+      flat_front: "ㄗ ㄘ ㄙ zischen scharf direkt hinter den Zähnen. ㄐ ㄑ ㄒ sind weicher, eher wie das ch in „ich“."
+      an_ang: "ㄢ endet mit der Zungenspitze hinter den Zähnen, wie in „an“. ㄤ endet weit hinten im Mund, wie in „lang“."

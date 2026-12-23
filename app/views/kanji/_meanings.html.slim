@@ -2,6 +2,9 @@
 
 p.max-w-3xl.text-sm.leading-relaxed = t("kanji_bridge.meanings.lede")
 
+- if @deck_ids.any?
+  = button_to t("kanji_bridge.meanings.deck", count: @deck_ids.size), desks_path, params: {lexeme_ids: @deck_ids, name: t("kanji_bridge.meanings.deck_name", count: @deck_ids.size)}, class: "min-h-11 cursor-pointer rounded-lg border border-border px-4 text-sm font-medium hover:bg-muted md:min-h-9"
+
 - if bridge.words_available?
   p.text-sm.text-muted-foreground
     = t("kanji_bridge.meanings.counts", **Huayu::KanjiBridge::WORD_KINDS.to_h { |kind| [kind.to_sym, number_with_delimiter(bridge.words_of(kind).size)] })

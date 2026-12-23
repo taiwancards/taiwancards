@@ -87,19 +87,17 @@ RSpec.describe "Exams" do
 
       page = Nokogiri::HTML(response.body)
       expect(page.at("input[name=mode][value=exam]")["disabled"]).to(be_nil)
-      expect(page.at("[data-exam-time-missing]")).to(be_nil)
       expect(response.body).to(include(I18n.t("exams.exam_hint_reading", minutes: 60)))
     end
 
-    it "treats a reading paper without a time limit as an error, not as an untimed paper" do
+    it "offers practice alone for a reading paper without a time limit" do
       manifest["bundles"]["c-set1-reading"]["minutes"] = nil
       Huayu::TocflBundles.reset!
 
       get("/exams/#{band_c.slug}")
 
       page = Nokogiri::HTML(response.body)
-      expect(page.at("input[name=mode][value=exam]")["disabled"]).not_to(be_nil)
-      expect(page.at("[data-exam-time-missing]").text).to(include(I18n.t("exams.exam_time_missing")))
+      expect(page.css("input[name=mode]").pluck("value")).to(eq(%w[practice]))
     end
 
     it "answers not found for a paper whose bundle is not published yet, or that does not exist" do

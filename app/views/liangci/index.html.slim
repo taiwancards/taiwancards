@@ -6,6 +6,8 @@
     = link_to liangci_game_path, class: "shrink-0 rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground hover:opacity-90" do
       = t("liangci.play")
 
+  = regional_note("measure_words", "overview", css: "max-w-3xl")
+
   .flex.flex-wrap.text-sm class="gap-1.5"
     = link_to t("liangci.all"), liangci_path, class: "rounded-lg border px-3 py-1.5 #{@category ? "border-border hover:bg-muted" : "border-primary bg-primary/10 font-medium text-primary"}"
     - Liangci::CATEGORIES.each do |category|

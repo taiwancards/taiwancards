@@ -1,0 +1,17 @@
+- example = stroke_example(stroke)
+
+article.space-y-3.rounded-xl.border.border-border.bg-card.p-4 data-stroke=stroke.text
+  .flex.items-center.gap-4
+    - if example
+      = link_to example, character_path(stroke.example), class: "block size-20 shrink-0 rounded-lg border border-border bg-background p-1 transition-colors hover:border-brand"
+    .min-w-0
+      h3.text-2xl.font-semibold = zhuyin_ruby(stroke.text, stroke.zhuyin)
+      p.pinyin.text-sm.text-muted-foreground lang="zh-Latn" = stroke.pinyin
+  .space-y-2.text-sm.leading-relaxed class="[&_[lang=zh-TW]]:whitespace-nowrap"
+    p = mark_script(stroke.how)
+    - if stroke.confusion
+      p.text-muted-foreground
+        span.font-medium.text-foreground = t("stroke_guide.confusion")
+        =< mark_script(stroke.confusion)
+    - if stroke.note
+      p.text-muted-foreground = mark_script(stroke.note)

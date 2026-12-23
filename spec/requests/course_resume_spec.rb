@@ -31,13 +31,14 @@ RSpec.describe "Continuing the current lesson" do
     expect(link.text).not_to(include(I18n.t("course.tasks_left", count: 3)))
   end
 
-  it "puts the current lesson in the guided hero even while the pre-course is under way" do
+  it "puts the current lesson in the guided hero once the pre-course is skipped, not before" do
     use_starter_fixture
     user = sign_in(create(:user, prefs: {"goal" => "guided", "start_level" => "zero"}))
+    CourseCompletion.progress(user:, lesson: where_from, tab: "words", answers: {})
     get("/desk")
     expect(page.at_css("section.bg-brand-soft #precourse")).to(be_present)
 
-    CourseCompletion.progress(user:, lesson: where_from, tab: "words", answers: {})
+    Learn::Starter.new(user).skip!
     get("/desk")
 
     hero = page.at_css("section.bg-brand-soft")

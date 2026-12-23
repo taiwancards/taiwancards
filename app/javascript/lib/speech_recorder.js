@@ -52,16 +52,20 @@ export function encodeWav(audioBuffer) {
 }
 
 export class SpeechRecorder {
-  async start() {
-    if (this.recording) return true;
-
+  async open() {
     this.prime();
     try {
       this.stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      return true;
     } catch (error) {
       this.error = error;
       return false;
     }
+  }
+
+  async start() {
+    if (this.recording) return true;
+    if (!this.stream && !(await this.open())) return false;
 
     this.chunks = [];
     await new Promise((resolve) => setTimeout(resolve, MIC_SETTLE_MS));

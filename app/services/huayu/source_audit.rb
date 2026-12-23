@@ -51,6 +51,7 @@ module Huayu
       huayu/name_readings.json
       huayu/phonetics.json
       huayu/solar_terms.json
+      huayu/stroke_guide.json
       huayu/tea_classes.json
       textbook/lessons
       pronunciation

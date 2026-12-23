@@ -1,0 +1,9 @@
+li.space-y-3.rounded-xl.border.border-border.bg-card.p-4 id=question.id
+  = render("naturalization/question", question:)
+  - if question.answer
+    details
+      summary.inline-flex.min-h-11.cursor-pointer.items-center.text-sm.font-medium.text-primary.underline.underline-offset-2 class="md:min-h-8" = t("naturalization.show_answer")
+      p.mt-1.text-lg.leading-loose lang="zh-TW" = render("notices/line", text: question.answer, tokens: @tokens[question.answer])
+      = render("naturalization/notes", question:)
+  - else
+    = render("naturalization/notes", question:)

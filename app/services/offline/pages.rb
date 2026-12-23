@@ -23,6 +23,7 @@ module Offline
       /offline
       /offline/browse
       /hanzi
+      /copybook
       /syllables
       /variants
       /metro

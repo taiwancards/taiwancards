@@ -144,6 +144,7 @@ module Site
 
     def strip_dynamic(html)
       html
+        .gsub(/ nonce="[^"]*"/, "")
         .gsub(%r{<meta name="csrf-(param|token)"[^>]*>\n?}, "")
         .gsub(%r{<meta name="csp-nonce"[^>]*>\n?}, "")
         .gsub(%r{<script type="importmap".*?</script>\n?}m, "")
@@ -151,7 +152,6 @@ module Site
         .gsub(%r{<script type="module">.*?</script>\n?}m, "")
         .gsub(%r{<link[^>]*rel="manifest"[^>]*>\n?}, "")
         .gsub(%r{<link[^>]*rel="alternate"[^>]*>\n?}, "")
-        .gsub(/ nonce="[^"]*"/, "")
     end
 
     def collect_and_keep_assets(html)

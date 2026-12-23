@@ -1,0 +1,13 @@
+id:
+  nav:
+    copybook: "Goresan"
+    tab:
+      copybook: "Goresan"
+    item_lede:
+      copybook: "31 goresan resmi: cara menulis masing-masing dan bagian yang mudah keliru."
+  stroke_guide:
+    title: "31 goresan hanzi"
+    lede: "Kementerian Pendidikan Taiwan menetapkan 31 goresan dan membaginya menjadi empat kelompok. Nama, kelompok, dan urutannya resmi, sedangkan penjelasannya dari kami. Pada setiap hanzi contoh, goresan yang dibahas diberi warna."
+    print: "Cetak lembar latihan"
+    confusion: "Mudah keliru:"
+    example: "%{character}, goresan ke-%{number}"

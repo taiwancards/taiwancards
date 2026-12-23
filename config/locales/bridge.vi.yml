@@ -1,3 +1,6 @@
 vi:
   character_sheet:
     bridge: Âm Hán Việt
+  han_viet:
+    label: Âm Hán Việt
+    hint: "Âm Hán Việt ở đây là của từng chữ. Ghép lại chưa chắc đã thành một từ tiếng Việt, và nghĩa cũng có thể khác."

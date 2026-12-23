@@ -1,0 +1,24 @@
+- content_for(:title, "#{t("naturalization.tabs.test")} · #{t("naturalization.title")}")
+- content_for(:robots, "noindex, follow")
+
+.py-6.space-y-5
+  = render("naturalization/head", lede: t("naturalization.test_lede", count: Huayu::Naturalization::TEST_SIZE, points: Huayu::Naturalization::POINTS))
+  = render("naturalization/marks", mark: nil)
+
+  = form_with url: naturalization_test_result_path, method: :get, class: "space-y-3" do
+    ol.space-y-3
+      - @questions.each_with_index do |question, index|
+        li.rounded-xl.border.border-border.bg-card.p-4
+          fieldset.space-y-3
+            legend.text-lg.font-medium.leading-loose lang="zh-TW"
+              span.mr-1.text-sm.tabular-nums.text-muted-foreground = "#{index + 1}."
+              = naturalization_reading(@tokens[question.text])
+            input type="hidden" name="answers[#{question.number}]" value="0" autocomplete="off"
+            .space-y-2
+              - (1..question.options.size).to_a.shuffle.each do |number|
+                label.flex.min-h-11.cursor-pointer.items-center.gap-3.rounded-lg.border.border-border.px-3.py-2.text-lg class="hover:bg-muted has-[:checked]:border-primary has-[:checked]:bg-primary/5"
+                  input.shrink-0 type="radio" name="answers[#{question.number}]" value=number autocomplete="off"
+                  span.min-w-0 lang="zh-TW" = render("naturalization/option", question:, number:)
+    button.min-h-11.rounded-lg.bg-primary.px-5.font-semibold.text-primary-foreground type="submit" class="hover:opacity-90" = t("naturalization.finish")
+
+  = render("naturalization/foot")

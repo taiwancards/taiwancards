@@ -49,6 +49,18 @@ RSpec.describe "Pre-course on the home screen" do
         expect(page.css("a[href='/en/course/where-from']")).to(be_present)
       end
 
+      it "keeps the pre-course after a course lesson was only opened" do
+        user = learner(goal)
+        lesson = Huayu::CourseLessons.find("hello")
+        CourseCompletion.progress(user:, lesson:, tab: "words", answers: {})
+
+        get("/desk")
+        expect(row.text).to(include("Lesson 1 · Hello"))
+
+        get("/course")
+        expect(page.at_css("[data-controller='tabs']")["data-tabs-active-value"]).to(eq("starter"))
+      end
+
       it "shows how far the learner is" do
         user = learner(goal)
         finish_starter(user, "hello")

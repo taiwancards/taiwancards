@@ -18,6 +18,8 @@ module GrammarHelper
   SENTENCE_END = /(?<=[.!?？！。])\s+/
   STANDALONE_RUN = /〘?\p{Han}(?:[\p{Han}，、：；]*\p{Han})?[？！。…]*〙?/
   HAN = /\p{Han}/
+  OPENING = %w[( （].freeze
+  BRACKET = /[()（）]/
   EXAMPLE_MIN = INLINE_MAX + 1
   EXAMPLE_LINE = /
     (?:(?<zh>#{ZH_RUN})#{SEPARATOR}(?<gloss>#{GLOSS}))
@@ -196,6 +198,7 @@ module GrammarHelper
       match = Regexp.last_match
       next if match[:zh].scan(HAN).size < EXAMPLE_MIN
       next unless HanScript.mandarin_piece?(match[:zh], context: text)
+      next if grammar_bracketed?(match)
 
       prose = text[cursor...match.begin(0)]
       blocks.concat(grammar_prose_blocks(prose, blocks.empty?)) if prose.present?
@@ -216,6 +219,7 @@ module GrammarHelper
       match = Regexp.last_match
       next if match[0].scan(HAN).size < EXAMPLE_MIN
       next unless HanScript.mandarin_piece?(match[0], context: prose)
+      next if grammar_bracketed?(match)
 
       before = prose[cursor...match.begin(0)]
       blocks << [:prose, grammar_tidy(before, first && blocks.empty?)] if before.present?
@@ -227,6 +231,16 @@ module GrammarHelper
     blocks << [:prose, grammar_tidy(rest, first && blocks.empty?)] if rest.present?
     blocks
   end
+
+  def grammar_bracketed?(match)
+    open = match.pre_match.scan(BRACKET).reduce(0) { |depth, bracket| [depth + grammar_depth(bracket), 0].max }
+    return false if open.zero?
+
+    after = 0
+    match.post_match.scan(BRACKET).any? { |bracket| (after += grammar_depth(bracket)).negative? }
+  end
+
+  def grammar_depth(bracket) = OPENING.include?(bracket) ? 1 : -1
 
   def grammar_tidy(prose, first)
     prose = prose.sub(/\A[\s.,;:！。，、]+/, "") unless first

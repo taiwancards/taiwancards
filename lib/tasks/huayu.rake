@@ -33,6 +33,11 @@ namespace(:huayu) do
     pp(Huayu::GrammarImporter.new.call)
   end
 
+  desc("Mark the example sentences whose head can be blanked on a grammar card (idempotent, offline)")
+  task(grammar_blanks: :environment) do
+    pp(Huayu::GrammarBlanks.new.call)
+  end
+
   desc("Load the owner-only reading texts from reading_stories.json (idempotent, offline)")
   task(import_stories: :environment) do
     pp(Huayu::ReadingStories.new.call)
@@ -59,7 +64,9 @@ namespace(:huayu) do
     pp(Huayu::CangjieImporter.new.call)
   end
 
-  desc("Build the browser table of character readings for names written in characters (upload with bin/distribute assets)")
+  desc(
+    "Build the browser table of character readings for names written in characters (upload with bin/distribute assets)"
+  )
   task(name_readings: :environment) do
     pp(Huayu::NameReadings.new.call)
   end

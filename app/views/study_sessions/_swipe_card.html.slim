@@ -1,4 +1,4 @@
-- readings_label = lexeme.spoken_set.map { |r| r["zhuyin"].presence || r["pinyin"] }.compact_blank.join(" · ")
+- readings_label = main_reading(lexeme)
 - front_hanzi = %w[recognition reading tone].include?(facet)
 - listening = facet == "listening"
 - clip = listening ? audio_for(lexeme) : nil
@@ -73,14 +73,19 @@
                 - if readings_label.present?
                   .text-xl.font-medium lang="zh-TW" = reading_text(readings_label)
                 = render("study_sessions/meaning", lexeme:, lead: StudyHelper::ANSWER_MEANING, rest: StudyHelper::ANSWER_SENSES)
+                = render("study_sessions/other_readings", lexeme:)
               - elsif front_hanzi
                 - if readings_label.present?
                   .text-2xl.font-medium = reading_text(readings_label)
                 = render("study_sessions/meaning", lexeme:, lead: StudyHelper::ANSWER_MEANING, rest: StudyHelper::ANSWER_SENSES)
+                = render("study_sessions/other_readings", lexeme:)
               - else
                 .text-5xl.font-semibold lang="zh-TW" = lexeme.text
                 - if readings_label.present?
                   .text-xl.font-medium = reading_text(readings_label)
+                = render("study_sessions/other_readings", lexeme:)
+              - if lexeme.character?
+                = render("shared/han_viet", text: lexeme.text, note: true)
               = render("shared/page_use", lexeme:, css: "justify-center")
               - if lexeme.word? && Locales.kanji_bridge?
                 = render("kanji/word_badge", text: lexeme.text, note: true, css: "justify-center")

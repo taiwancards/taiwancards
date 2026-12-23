@@ -1,0 +1,17 @@
+li.space-y-3.rounded-xl.border.border-border.bg-card.p-4[
+  id=question.id
+  data-controller="course-task" data-course-task-kind-value="choice"
+  data-course-task-answer-value=(question.key - 1)
+  data-task-id=question.id
+  data-course-task-right-label-value=t("course.right")
+  data-course-task-wrong-label-value=t("course.wrong")
+  data-action="course-task:done->course-quiz#record" ]
+  = render("naturalization/question", question:)
+  .space-y-2
+    - question.options.each_index do |slot|
+      button.min-h-11.w-full.rounded-lg.border.border-border.px-3.py-2.text-left.text-lg.transition-colors[
+        type="button" lang="zh-TW" data-course-task-target="option" data-slot=slot data-action="course-task#choose" class="hover:bg-muted" ]
+        = render("naturalization/option", question:, number: slot + 1)
+  p.text-sm role="status" data-course-task-target="feedback"
+  .space-y-3 data-course-task-target="note" hidden=true
+    = render("naturalization/notes", question:)

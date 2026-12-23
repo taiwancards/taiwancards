@@ -124,7 +124,7 @@ RSpec.describe "A study run" do
       response.body[/<a[^>]*href="([^"]*)"[^>]*>#{I18n.t("study.continue_anyway")}</, 1]&.gsub("&amp;", "&")
     end
 
-    def quota_title = ERB::Util.html_escape(I18n.t("study.quota_title", multiple: 1))
+    def quota_title = ERB::Util.html_escape(I18n.t("study.quota_title"))
 
     before { Array.new(3) { |n| create(:lexeme, kind: :word, text: "新詞#{n}", meanings: {"en" => "x"}) } }
 
@@ -152,6 +152,7 @@ RSpec.describe "A study run" do
       finish_sitting
 
       expect(response.body).to(include(I18n.t("study.next_sitting"), quota_title))
+      expect(response.body).not_to(include("x over"))
       expect(continue_anyway_href).to(include("beyond_limit=1"))
 
       get("/study", params: {mode: "daily"})

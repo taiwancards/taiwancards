@@ -265,6 +265,24 @@ class User < ApplicationRecord
     update!(prefs: prefs.merge("phonetic_misses" => merged.reject { |_key, value| value.zero? }))
   end
 
+  MAX_LISTENING_ANSWERS = 9999
+
+  preference :listening_set, one_of: Huayu::ListeningDrill::SETS, allow_nil: true
+
+  def listening_results
+    Hash(prefs["listening_results"])
+  end
+
+  def record_listening_round!(set, results)
+    self.listening_set = set
+    merged = listening_results.merge(results) do |_contrast, old, new|
+      old.zip(new).map { |before, now| (before + now).clamp(0, MAX_LISTENING_ANSWERS) }
+    end
+
+    write_prefs("listening_results" => merged)
+    save!
+  end
+
   KEPT_ON_RESET = %w[
     locale
     zhuyin_position

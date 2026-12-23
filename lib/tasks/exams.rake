@@ -1,6 +1,20 @@
 # frozen_string_literal: true
 
 namespace(:exams) do
+  desc(
+    "Bring in the official TOCFL practice sets, their sound and the speaking tasks. Usage: rake exams:import[folder]"
+  )
+  task(:import, [:folder] => :environment) do |_, args|
+    folder = Pathname(args[:folder].to_s)
+    abort("exams: name the folder that holds bundles/, media/ and the indexes") unless folder.join("bundles").directory?
+
+    report = Huayu::TocflSetImporter.new(kit: folder).call
+    report.removed.each { |path| puts("  removed #{path}") }
+    puts("exams: #{report.sets} set(s), #{report.questions} question(s), #{report.clips} clip(s)")
+  rescue Huayu::TocflSetImporter::Broken => error
+    abort("exams: nothing imported\n#{error.message}")
+  end
+
   desc("Summarize the TOCFL paper bundles into data/huayu/tocfl_bundles.json for the exam hall")
   task(bundles: :environment) do
     source = Huayu::TocflBundles.source_root

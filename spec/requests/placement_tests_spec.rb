@@ -211,6 +211,8 @@ RSpec.describe "Placement test" do
       expect(current_test).not_to(be_refined)
       get("/placement")
       expect(response.body).to(include(I18n.t("placement.apply_partial")))
+      expect(response.body).to(include(I18n.t("placement.apply_level")))
+      expect(response.body).not_to(include(I18n.t("placement.apply")))
     end
 
     it "refines with more questions and a per-skill profile, showing progress against an estimate" do

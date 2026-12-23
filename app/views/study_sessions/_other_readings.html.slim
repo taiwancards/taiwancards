@@ -1,0 +1,7 @@
+- readings = other_readings(lexeme)
+- if readings.any?
+  .space-y-1.text-sm.text-muted-foreground data-other-readings=""
+    - readings.each do |reading, meaning|
+      p.flex.flex-wrap.items-baseline.justify-center.gap-x-2
+        span.whitespace-nowrap.font-medium lang="zh-TW" = reading_text(reading)
+        span = meaning

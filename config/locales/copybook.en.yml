@@ -1,0 +1,10 @@
+en:
+  copybook:
+    title: "Practice sheets"
+    lede: "Print pages like a Taiwanese school copybook: the character with its zhuyin, the stroke order step by step, three characters to trace and seven empty squares. Columns run from right to left, as in Taiwan."
+    source: "Characters from"
+    typed: "Or type your own"
+    show: "Show"
+    missing: "Printed without these characters:"
+    parts: "Parts"
+    empty: "There is nothing to print here. Choose another source or type some characters."

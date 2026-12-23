@@ -77,3 +77,6 @@
         = link_to t("tocfl.exam.practice.#{key}"), path, class: "flex min-h-12 items-center rounded-lg border border-border bg-card px-3 py-2.5 text-sm font-medium hover:bg-muted"
       = link_to t("exams.title"), exams_path, class: "flex min-h-12 items-center rounded-lg border border-border bg-card px-3 py-2.5 text-sm font-medium hover:bg-muted"
       = link_to t("tocfl.exam.practice.official"), official[:papers], target: "_blank", rel: "noopener", class: "flex min-h-12 items-center rounded-lg border border-dashed border-border px-3 py-2.5 text-sm font-medium hover:bg-muted"
+      - if (course = Huayu::TocflExam.free_course)
+        = link_to course, target: "_blank", rel: "noopener", class: "flex min-h-12 items-center rounded-lg border border-dashed border-border px-3 py-2.5 text-sm font-medium hover:bg-muted" do
+          span = mark_script(t("tocfl.exam.practice.free_course"))

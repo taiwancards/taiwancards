@@ -19,6 +19,8 @@ module Learn
 
     def today = @today ||= Study::TodayDesk.new(user).summary
 
+    def nothing_due? = today[:due].zero? && today[:new].zero?
+
     def daily_load = @daily_load ||= Study::DailyLoad.new(user)
 
     def road = @road ||= Learn::Road.new(user)
@@ -51,11 +53,7 @@ module Learn
 
     def starter = @starter ||= Learn::Starter.new(user)
 
-    def starter_first?
-      starter.underway? &&
-        !resume&.current? &&
-        Huayu::CourseLessons.lessons.none? { |lesson| course.completions.key?(lesson.slug) }
-    end
+    def starter_first? = starter.underway? && !course.lesson_finished?
 
     def lesson_block? = starter_first? || resume_lesson.present?
 

@@ -169,4 +169,41 @@ RSpec.describe Deploy::SyncSteps do
     expect(step("homonyms").paths).to(include(*described_class::CURATED_PAGE_SOURCES))
     expect(step("sense_meanings").paths).to(include(*described_class::CURATED_PAGE_SOURCES))
   end
+
+  it "copies entry glosses to single senses after every step that writes them and whenever their files change" do
+    names = described_class::STEPS.map(&:name)
+
+    %w[textbook_lexemes naer_terms common_words places song_vocabulary ru_glosses gloss_overrides chengyu]
+      .each do |name|
+        expect(names.index("sense_meanings")).to(be > names.index(name), "#{name} writes entry glosses")
+        written = step(name).paths - %w[huayu/moe_idioms.json huayu/moe_revised.jsonl]
+        expect(step("sense_meanings").paths).to(include(*written), "#{name} reads a file the filler ignores")
+      end
+  end
+
+  it "marks the blanks of grammar cards after every step that changes the grammar or the dictionary" do
+    names = described_class::STEPS.map(&:name)
+    writers = %w[
+      textbook_lexemes
+      taiwan_everyday
+      medicine
+      games
+      naer_terms
+      grammar
+      common_words
+      places
+      song_vocabulary
+      school_levels
+      tocfl
+      chengyu
+      retired_words
+      pointers
+      segmentation
+    ]
+
+    writers.each { |name| expect(names.index("grammar_blanks")).to(be > names.index(name), "#{name} runs too late") }
+    expect(step("grammar_blanks").paths).to(
+      include("huayu/grammar_lessons.json", *described_class::SEGMENTATION_SOURCES)
+    )
+  end
 end

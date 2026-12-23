@@ -7,7 +7,7 @@
     h1.text-balance.text-2xl.font-bold.tracking-tight lang="zh-TW" = @text.zh
     p.text-sm.text-muted-foreground = @text.title(I18n.locale)
 
-  = render("shared/reading_tools", grammar: @text.lines.any? { |line| line.grammar.any? }, translated: true, saved: @words&.saved_count, total: @words&.total)
+  = render("shared/reading_tools", grammar: @text.lines.any? { |line| line.grammar.any? }, translated: true, saved: @words&.saved_count, total: @words&.total, known_percent: @words&.known_percent)
 
   .grid.items-start.gap-4[
     class="lg:grid-cols-[minmax(0,1fr)_18rem]"

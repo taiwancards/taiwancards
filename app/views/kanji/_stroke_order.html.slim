@@ -1,0 +1,13 @@
+- entry = Locales.kanji_bridge? ? Huayu::JapaneseStrokeOrder.for(local_assigns.fetch(:text)) : nil
+- if entry
+  .space-y-1.text-sm.leading-relaxed.text-left lang="ja" data-stroke-order=entry.text
+    p.font-medium
+      = taiwan_glyph(entry.text, css: "mr-1")
+      = t("kanji_bridge.strokes.differs")
+      - if entry.strokes
+        span.ml-1 = t("kanji_bridge.strokes.counts", taiwan: entry.strokes.first, japan: entry.strokes.last)
+    - entry.rules.each do |rule|
+      p.text-muted-foreground = "#{rule.title}：#{t("kanji_bridge.strokes.taiwan")}は#{rule.taiwan}#{t("kanji_bridge.strokes.japan")}は#{rule.japan}"
+    - if entry.note
+      p.text-muted-foreground = entry.note
+    p = link_to t("kanji_bridge.strokes.guide"), kanji_path(section: "strokes"), class: "text-primary underline-offset-2 hover:underline"

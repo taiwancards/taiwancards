@@ -163,6 +163,21 @@ RSpec.describe "Graded reader" do
       expect(page.css(".word-saved[data-lexeme-id='#{lexeme.id}']")).not_to(be_empty)
     end
 
+    it "gives the share of the words already known, not the words only started" do
+      other = text.lines.map(&:zh).join.scan(/\p{Han}/).uniq.second
+      create(:lexeme, kind: :character, text: other, meanings: {"en" => "another meaning"})
+      Huayu::TextAnalyzer.reset_vocabulary!
+      Lexemes::Activator.new(user: current_user).call(lexeme)
+
+      get("/en/graded/#{tier}/#{text.id}")
+      expect(page.css("[data-known-share]").text.strip).to(eq("Words known: 0%"))
+
+      LexemeMemory.owned_by(current_user).where(lexeme:).update_all(state: LexemeMemory.states[:review])
+
+      get("/en/graded/#{tier}/#{text.id}")
+      expect(page.css("[data-known-share]").text.strip).to(eq("Words known: 50%"))
+    end
+
     it "adds every new word of the text and leaves it in study only once" do
       2.times { post("/en/graded/#{tier}/#{text.id}/words") }
 
@@ -179,6 +194,7 @@ RSpec.describe "Graded reader" do
         expect(analyzer["data-analyzer-activate-url-value"]).to(be_blank)
         expect(analyzer["data-analyzer-login-url-value"]).to(eq("/en/login"))
         expect(page.css("[data-reading-target='saved']")).to(be_empty)
+        expect(page.css("[data-known-share]")).to(be_empty)
         expect(page.css("form[action$='/words']")).to(be_empty)
         expect(response.headers["Cache-Control"]).to(include("public"))
       end

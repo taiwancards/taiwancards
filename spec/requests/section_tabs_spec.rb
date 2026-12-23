@@ -11,7 +11,7 @@ RSpec.describe "Section tabs" do
     {
       I18n.t("nav.zhuyin") => [practice_zhuyin_path, zhuyin_training_path, practice_drill_path, syllables_path],
       I18n.t("nav.tones") => [tones_path, tones_drill_path],
-      I18n.t("nav.writing") => [writing_path, hanzi_path],
+      I18n.t("nav.writing") => [writing_path, copybook_path, copybook_sheet_path, hanzi_path],
       I18n.t("nav.cangjie_book") => [cangjie_lessons_path, cangjie_path]
     }
   end

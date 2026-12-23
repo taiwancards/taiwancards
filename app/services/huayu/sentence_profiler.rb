@@ -27,7 +27,8 @@ module Huayu
       app/services/huayu/sentence_profiler.rb
       app/services/lexemes/level_scale.rb
       app/services/huayu/variant_forms.rb
-    ].freeze
+    ]
+      .freeze
 
     def self.rule_digest
       RULE_FILES.map { |path| Digest::SHA256.file(Rails.root.join(path)).hexdigest }.join(":")

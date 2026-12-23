@@ -64,5 +64,16 @@ RSpec.describe "TOCFL" do
         expect(response.body).to(include(I18n.t("tocfl.exam.title", locale: code)), code)
       end
     end
+
+    it "links the free OCAC course only where the course speaks the language of the edition" do
+      linked = Locales::ALL.select do |code|
+        get("/#{code}/tocfl/exam")
+        link = Nokogiri::HTML(response.body).at_css("a[href='#{Huayu::TocflExam::FREE_COURSE}']")
+        expect(link.text).to(include("來！學華語", "OCAC")) if link
+        link
+      end
+
+      expect(linked).to(eq(%w[en vi de id]))
+    end
   end
 end

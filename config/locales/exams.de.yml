@@ -1,0 +1,56 @@
+de:
+  exams:
+    jump: "Zu deiner Stufe"
+    kinds:
+      real: "Echte Prüfungsfragen"
+      bank: "Offizielle Aufgabensammlung"
+    kind_hints:
+      real: "Fragen aus früheren TOCFL-Prüfungen, vom Prüfungskomitee freigegeben. Wähle einen Aufgabentyp und einen Aufgabensatz."
+      bank: "Offizielle Übungsfragen, die in den Probeprüfungen oben nicht vorkommen. Wähle einen Aufgabentyp und einen Aufgabensatz."
+    credits:
+      real: "Fragen aus früheren TOCFL-Prüfungen von 國家華語測驗推動工作委員會 (Steering Committee for the Test of Proficiency – Huayu), hier zum kostenlosen Lernen."
+      bank: "Übungsfragen von 國家華語測驗推動工作委員會 (Steering Committee for the Test of Proficiency – Huayu), hier zum kostenlosen Lernen."
+      speaking: "Aufgaben, Aufnahmen und Kommentare von 國家華語測驗推動工作委員會 (Steering Committee for the Test of Proficiency – Huayu), hier zum kostenlosen Lernen."
+    source_link: "Auf der offiziellen TOCFL-Website ansehen"
+    practice_hint_reading: "Wechsle frei zwischen den Fragen und prüf jede Antwort gleich nach."
+    types:
+      picture: "Fragen zum Bild"
+      exchange: "Kurze Wortwechsel"
+      conversation: "Dialoge mit Bildern"
+      dialogue: "Dialoge"
+      talk: "Vorträge und Durchsagen"
+      sentence: "Einzelne Sätze"
+      gaps: "Lücken füllen"
+      paragraph: "Absätze ergänzen"
+      text: "Texte mit Fragen"
+    guides:
+      title: "Offizielle Lernhefte für Band B"
+      body: "Zehn kostenlose Einheiten zu Alltagsthemen mit Dialogen, Artikeln, Wortschatz und Übungen. Die Zahlen öffnen die Teile jeder Einheit als PDF auf der offiziellen TOCFL-Website."
+    speaking:
+      title: "TOCFL: Sprechen"
+      teaser: "Offizielle Aufgaben mit den offiziellen Zeiten. Nimm dich auf und hör dir bewertete Beispielantworten an."
+      lede: "Offizielle Aufgaben mit den offiziellen Zeiten: Bereite dich vor und sprich dann, bis die Zeit um ist. Deine Aufnahme bleibt auf diesem Gerät und wird gelöscht, sobald du die Seite schließt. Hör sie dir an und vergleiche sie mit Beispielantworten, die das Prüfungskomitee bewertet hat."
+      prepare: "%{seconds} s Vorbereitung"
+      straight_away: "Ohne Vorbereitung"
+      answer: "%{seconds} s Sprechzeit"
+      finish: "Fertig"
+      yours: "Deine Aufnahme"
+      samples: "Beispielantworten mit Punkten"
+      score: "Punkte: %{score}"
+      types:
+        answer: "Eine Frage beantworten"
+        experience: "Von einer Erfahrung erzählen"
+        picture: "Ein Bild beschreiben"
+        opinion: "Die eigene Meinung sagen"
+      room:
+        start: "Starten"
+        again: "Noch einmal aufnehmen"
+        asking: "Erlaube den Zugriff auf das Mikrofon"
+        preparing: "Vorbereiten"
+        recording: "Jetzt sprechen"
+        broken: "Die Aufnahme hat nicht geklappt. Versuch es noch einmal."
+    player:
+      explanation: "Offizielle Erklärung"
+      misprint: "Im offiziellen Text steckt ein Druckfehler: Dort steht (%{printed}). Richtig ist (%{key})."
+      review_all: "Alle Fragen"
+      review_missed: "Nur Fehler (%{count})"

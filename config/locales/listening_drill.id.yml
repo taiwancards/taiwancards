@@ -1,0 +1,32 @@
+id:
+  nav:
+    listening_drill: "Dengar dan pilih"
+  listening_drill:
+    title: "Dengar dan pilih"
+    lede: "Kamu mendengar rekaman asli sebuah kata, lalu memilih apa yang diucapkan. Satu putaran berisi paling banyak 20 kata, kira-kira tiga menit."
+    sets_label: "Mau melatih apa"
+    suggested: "mulai di sini"
+    sets:
+      tones: "Semua pasangan nada"
+      t14: "Nada 1 dan 4"
+      t23: "Nada 2 dan 3"
+      t34: "Nada 3 dan 4"
+      aspiration: "ㄅ atau ㄆ, ㄉ atau ㄊ…"
+      sibilants: "ㄐ, ㄓ, atau ㄗ"
+      an_ang: "ㄢ atau ㄤ"
+    next: "Lanjut"
+    again: "Satu putaran lagi"
+    results: "Jawabanmu: benar / didengar"
+    why:
+      t12: "Nada pertama tinggi dari awal sampai akhir. Nada kedua mulai lebih rendah, lalu naik."
+      t13: "Nada pertama tetap di bagian atas suara, nada ketiga tetap di dasar suara."
+      t14: "Keduanya mulai tinggi. Nada pertama tetap tinggi, nada keempat turun."
+      t23: "Keduanya mulai rendah. Nada kedua naik di ujungnya, nada ketiga tetap di bawah."
+      t24: "Dengarkan ujungnya: nada kedua naik, nada keempat turun."
+      t34: "Nada keempat mulai tinggi lalu turun. Nada ketiga rendah hampir sejak awal."
+      third: "Kedua hanzi bernada ketiga. Sebelum nada ketiga lain, yang pertama diucapkan sebagai nada kedua, jadi suaranya naik."
+      aspiration: "Dengarkan embusan napas sebelum vokal: ㄆ ㄊ ㄎ ㄑ ㄔ ㄘ punya embusan itu, ㄅ ㄉ ㄍ ㄐ ㄓ ㄗ tidak."
+      curled_front: "ㄐ ㄑ ㄒ terdengar ringan dan tipis, lidah dekat langit-langit depan. ㄓ ㄔ ㄕ terdengar lebih berat, ujung lidah ditarik ke belakang."
+      curled_flat: "ㄗ ㄘ ㄙ mendesis tajam tepat di belakang gigi. ㄓ ㄔ ㄕ mendesis lebih rendah, lidah lebih ke belakang."
+      flat_front: "ㄗ ㄘ ㄙ mendesis tajam tepat di belakang gigi. ㄐ ㄑ ㄒ lebih lembut, lidah terangkat ke langit-langit."
+      an_ang: "ㄢ berakhir dengan ujung lidah di belakang gigi, seperti “-an”. ㄤ berakhir di belakang mulut, seperti “-ang”."

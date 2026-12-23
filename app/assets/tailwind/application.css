@@ -1766,6 +1766,16 @@ abbr.glossary {
     font-family: "Taipei Sans TC", "Han TC", var(--font-hanzi);
   }
 
+  .char-sheet
+    .sheet-table:not(:lang(ja))
+    :is(.sheet-meaning, .sheet-bridge, .sheet-gloss),
+  .char-sheet
+    .sheet-table
+    :is(.sheet-meaning, .sheet-bridge, .sheet-gloss)
+    [lang="zh-TW"] {
+    word-break: keep-all;
+  }
+
   .char-sheet .sheet-zh {
     font-family: "Taipei Sans TC", "Han TC", var(--font-hanzi);
     font-size: 1.15em;
@@ -1828,6 +1838,204 @@ abbr.glossary {
   .char-sheet:not(.show-source) [data-column="source"],
   .char-sheet:not(.show-frequency) [data-column="frequency"] {
     display: none;
+  }
+
+  .copy-pages {
+    container-type: inline-size;
+    max-width: 190mm;
+    margin-inline: auto;
+  }
+
+  .copy-page {
+    --u: calc(100cqw / 190);
+    display: flex;
+    flex-direction: column;
+    height: calc(276 * var(--u));
+    color: #000;
+    background: #fff;
+  }
+
+  .copy-page + .copy-page {
+    margin-top: 2rem;
+  }
+
+  .copy-head,
+  .copy-foot {
+    display: flex;
+    flex: none;
+    align-items: flex-end;
+    width: calc(168 * var(--u));
+    margin-inline: auto;
+    font-family: "TW Kai", var(--font-hanzi);
+  }
+
+  .copy-head {
+    gap: calc(2 * var(--u));
+    height: calc(8 * var(--u));
+    padding-bottom: calc(2 * var(--u));
+    font-size: calc(4 * var(--u));
+    line-height: 1;
+  }
+
+  .copy-line {
+    width: calc(40 * var(--u));
+    margin-right: calc(6 * var(--u));
+    border-bottom: calc(0.25 * var(--u)) solid #555;
+  }
+
+  .copy-foot {
+    justify-content: space-between;
+    height: calc(6 * var(--u));
+    font-size: calc(2.6 * var(--u));
+    line-height: 1;
+    color: #555;
+  }
+
+  .copy-grid {
+    display: flex;
+    flex: 1;
+    flex-direction: row-reverse;
+    width: calc(168 * var(--u));
+    min-height: 0;
+    margin-inline: auto;
+    border: calc(0.4 * var(--u)) solid #333;
+  }
+
+  .copy-column {
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .copy-column + .copy-column {
+    border-right: calc(0.4 * var(--u)) solid #333;
+  }
+
+  .copy-row {
+    display: flex;
+    flex: none;
+    height: calc(20 * var(--u));
+  }
+
+  .copy-row + .copy-row,
+  .copy-steps + .copy-row {
+    border-top: calc(0.2 * var(--u)) solid #777;
+  }
+
+  .copy-cell {
+    position: relative;
+    flex: none;
+    width: calc(20 * var(--u));
+  }
+
+  .copy-cell::before,
+  .copy-cell::after {
+    content: "";
+    position: absolute;
+    border: 0 dashed #bbb;
+  }
+
+  .copy-cell::before {
+    inset: 0 50% 0 auto;
+    border-right-width: calc(0.15 * var(--u));
+  }
+
+  .copy-cell::after {
+    inset: 50% 0 auto;
+    border-top-width: calc(0.15 * var(--u));
+  }
+
+  .copy-model::before,
+  .copy-model::after {
+    display: none;
+  }
+
+  .copy-side {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    border-left: calc(0.15 * var(--u)) solid #999;
+  }
+
+  .copy-glyph {
+    position: relative;
+    z-index: 1;
+    display: block;
+    width: 100%;
+    height: 100%;
+    fill: #000;
+  }
+
+  .copy-trace {
+    fill: #c4c4c4;
+    color: #b0b0b0;
+  }
+
+  .copy-sound {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-right: calc(2.2 * var(--u));
+    font-family: "TW Kai", var(--font-hanzi);
+    font-size: calc(4.2 * var(--u));
+    line-height: 1.05;
+  }
+
+  .copy-tone {
+    position: absolute;
+    bottom: 0.35em;
+    left: 100%;
+    font-size: 0.8em;
+    line-height: 1;
+  }
+
+  .copy-neutral {
+    height: 0.45em;
+    line-height: 1;
+  }
+
+  .copy-steps {
+    display: grid;
+    flex: 1;
+    grid-template-columns: repeat(3, 1fr);
+    align-content: start;
+    min-height: 0;
+    border-top: calc(0.2 * var(--u)) solid #777;
+  }
+
+  .copy-steps-many {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .copy-steps-most {
+    grid-template-columns: repeat(5, 1fr);
+  }
+
+  .copy-step {
+    position: relative;
+    aspect-ratio: 1;
+    padding: calc(0.9 * var(--u)) 0 0 calc(0.9 * var(--u));
+  }
+
+  .copy-step .copy-glyph {
+    fill: #aaa;
+  }
+
+  .copy-step .copy-new {
+    fill: #c00;
+  }
+
+  .copy-number {
+    position: absolute;
+    top: calc(0.4 * var(--u));
+    left: calc(0.5 * var(--u));
+    font-size: calc(1.8 * var(--u));
+    line-height: 1;
+    color: #555;
   }
 
   .sheet-table {
@@ -1955,6 +2163,17 @@ abbr.glossary {
       order: 1;
     }
 
+    .char-sheet .sheet-word-text {
+      display: inline-block;
+      max-width: 100%;
+      white-space: normal;
+    }
+
+    .char-sheet .sheet-word-text .sheet-small {
+      display: inline-block;
+      white-space: nowrap;
+    }
+
     .sheet-table td.sheet-words {
       order: 2;
     }
@@ -1971,15 +2190,43 @@ abbr.glossary {
   }
 
   @media print {
-    body:has(.char-sheet) > header,
-    body:has(.char-sheet) > footer,
-    body:has(.char-sheet) > nav {
-      display: none;
+    body:has(.char-sheet) > :not(main) {
+      display: none !important;
     }
 
     body:has(.char-sheet) > main {
       max-width: none;
       padding-bottom: 0 !important;
+    }
+
+    body:has(.copy-sheet) > :not(main) {
+      display: none !important;
+    }
+
+    body:has(.copy-sheet) > main {
+      max-width: none;
+      padding: 0 !important;
+    }
+
+    .copy-sheet {
+      padding: 0 !important;
+    }
+
+    .copy-pages {
+      container-type: normal;
+      max-width: none;
+    }
+
+    .copy-page {
+      --u: 1mm;
+      width: 190mm;
+      break-inside: avoid;
+      print-color-adjust: exact;
+    }
+
+    .copy-page + .copy-page {
+      margin-top: 0;
+      break-before: page;
     }
 
     .char-sheet {

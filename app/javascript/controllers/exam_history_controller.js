@@ -24,7 +24,7 @@ export default class extends Controller {
       if (node.textContent.trim()) continue;
       const top = best(all[node.dataset.slug]);
       if (!top) continue;
-      node.textContent = this.templateValue
+      node.textContent = (node.dataset.template || this.templateValue)
         .replace("%{score}", top.raw)
         .replace("%{total}", top.total);
       node.hidden = false;

@@ -7,7 +7,6 @@ namespace(:moe) do
     NOTICE = "conciseddict_10312.pdf"
     BITRATE = "32k"
     SILENCE_DB = 35
-    SILENCE_MIN = 0.12
     HEAD_PAD_MS = 120
     TAIL_PAD_MS = 400
     TAIL_SHARE = 0.6
@@ -20,13 +19,15 @@ namespace(:moe) do
         id_length: 4,
         dir: "word_wav",
         parts: ["dict_concised_music_word_2014_#{VERSION}.zip"],
-        stage: "moe-stage"
+        stage: "moe-stage",
+        pause: 0.12
       },
       "words" => {
         id_length: nil,
         dir: "www_wav",
         parts: (1..5).map { |n| format("dict_concised_music_www_2014_#{VERSION}.zip.%03d", n) },
-        stage: "moe-stage-words"
+        stage: "moe-stage-words",
+        pause: 0.5
       }
     }.freeze
 
@@ -79,8 +80,8 @@ namespace(:moe) do
       target
     end
 
-    def head_ms(wav)
-      out = `ffmpeg -hide_banner -i #{Shellwords.escape(wav.to_s)} -af silencedetect=n=-#{SILENCE_DB}dB:d=#{SILENCE_MIN} -f null - 2>&1`
+    def head_ms(wav, pause)
+      out = `ffmpeg -hide_banner -i #{Shellwords.escape(wav.to_s)} -af silencedetect=n=-#{SILENCE_DB}dB:d=#{pause} -f null - 2>&1`
       starts = out.scan(/silence_start: ([\d.]+)/).flatten.map(&:to_f)
       ends = out.scan(/silence_end: ([\d.]+)/).flatten.map(&:to_f)
       return nil if starts.empty?
@@ -192,7 +193,7 @@ namespace(:moe) do
               )
             end
 
-            cut = head_ms(source)
+            cut = head_ms(source, scope[:pause])
             mutex.synchronize do
               (index[row[:text]] ||= []) <<
                 {
@@ -312,7 +313,7 @@ namespace(:moe) do
                 end)
                 _text, reading = pair
                 wav = root.join("#{reading["id"]}.wav")
-                reading["head_ms"] = head_ms(wav) if wav.exist?
+                reading["head_ms"] = head_ms(wav, scope[:pause]) if wav.exist?
                 mutex.synchronize do
                   done += 1
                   puts("    #{done}/#{total} (#{(done * 100.0 / total).round}%)") if (done % REPORT_EVERY).zero?

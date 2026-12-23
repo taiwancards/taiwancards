@@ -1,5 +1,6 @@
 - lesson = Huayu::GrammarLessons.find(lexeme.data["grammar_slug"])
-- example = lesson&.examples&.first
+- prompt = Study::GrammarPrompt.new(lesson, turn:, blanks: lexeme.data["blanks"])
+- example = prompt.example
 - grade_button = "flex min-h-16 w-full items-center justify-center rounded-2xl border border-border px-2 py-3 text-center text-sm font-semibold transition-colors"
 
 .select-none data-controller="swipe-card"
@@ -11,37 +12,49 @@
     = form.hidden_field :elapsed_ms, value: "", data: { swipe_card_target: "elapsed" }
 
   .mx-auto class="max-w-3xl"
-    .grid.items-center.gap-3 class="grid-cols-[1fr_1.7fr_1fr]"
-      .w-full class="col-start-2 row-start-1"
+    .grid.items-center.gap-3 class="md:grid-cols-[1fr_1.7fr_1fr]"
+      .hidden.w-full class="md:block md:col-start-2 md:row-start-1"
         button[ type="button" data-action="swipe-card#rateEasy"
           class="#{grade_button} text-violet-500 hover:border-violet-400 hover:bg-violet-500/10" ]
           = t("study.grade.easy")
 
-      .w-full class="col-start-1 row-start-2"
+      .hidden.w-full class="md:block md:col-start-1 md:row-start-2"
         button[ type="button" data-action="swipe-card#rateAgain"
           class="#{grade_button} text-red-500 hover:border-red-400 hover:bg-red-500/10" ]
           = t("study.grade.again")
 
-      .relative class="col-start-2 row-start-2"
+      .relative.min-w-0 class="md:col-start-2 md:row-start-2"
         .touch-none.cursor-pointer.rounded-3xl.border.border-border.bg-card.px-6.py-8.shadow-xl[
           data-swipe-card-target="card"
           data-action="pointerdown->swipe-card#start pointermove->swipe-card#move pointerup->swipe-card#end pointercancel->swipe-card#cancel click->swipe-card#flip" ]
           .flex.flex-col.items-center.justify-center.gap-3.text-center style="min-height: 15rem"
             .flex.items-center.gap-2.text-xs.font-medium.uppercase.tracking-wide.text-muted-foreground
               = icon(:book, css: "size-4")
-              = t("study.ask.grammar")
-            .text-4xl.font-semibold lang="zh-TW" = lexeme.data["head"].presence || lexeme.text
-            - if lesson
-              .rounded-lg.bg-muted.px-3.py-1.text-sm.font-medium lang="zh-TW" = lesson.formula_for(I18n.locale)
-            - if example
-              .text-lg.leading-relaxed lang="zh-TW" = example.zh
+              = t(prompt.blanked? ? "study.ask.production" : "study.ask.grammar")
+            - if prompt.blanked?
+              .text-2xl.font-medium.leading-relaxed lang="zh-TW" = prompt.question
+              .text-base.text-muted-foreground = example.translation(I18n.locale)
+            - else
+              .text-4xl.font-semibold lang="zh-TW" = lexeme.data["head"].presence || lexeme.text
+              - if lesson
+                .rounded-lg.bg-muted.px-3.py-1.text-sm.font-medium = mark_script(lesson.formula_for(I18n.locale))
+              - if example
+                .text-lg.leading-relaxed lang="zh-TW" = example.zh
 
             .hidden.w-full.space-y-3.text-left data-swipe-card-target="back"
               hr.border-border
+              - if prompt.blanked?
+                .flex.flex-col.items-center.gap-3.text-center
+                  .text-4xl.font-semibold lang="zh-TW" = prompt.head
+                  .text-lg.leading-relaxed lang="zh-TW"
+                    = prompt.before
+                    mark.bg-transparent.font-semibold.text-primary = prompt.head
+                    = prompt.after
+                  .rounded-lg.bg-muted.px-3.py-1.text-sm.font-medium = mark_script(lesson.formula_for(I18n.locale))
               - if lesson
                 .text-base.font-semibold.text-center = lesson.title(I18n.locale)
                 p.text-sm.leading-relaxed.text-muted-foreground = lesson.body(I18n.locale)
-              - if example&.translation(I18n.locale).present?
+              - if !prompt.blanked? && example&.translation(I18n.locale).present?
                 .rounded-lg.border.border-border.px-3.py-2 class="bg-muted/30"
                   .text-base lang="zh-TW" = example.zh
                   .mt-1.text-sm.text-muted-foreground = example.translation(I18n.locale)
@@ -50,14 +63,19 @@
                   = link_to t("study.open_lesson"), grammar_lesson_path(lesson.slug), data: { no_swipe: "" },
                     class: "text-xs text-muted-foreground underline underline-offset-2 hover:text-foreground"
 
-      .w-full class="col-start-3 row-start-2"
+      .hidden.w-full class="md:block md:col-start-3 md:row-start-2"
         button[ type="button" data-action="swipe-card#rateGood"
           class="#{grade_button} text-emerald-600 hover:border-emerald-400 hover:bg-emerald-500/10" ]
           = t("study.grade.good")
 
-      .w-full class="col-start-2 row-start-3"
+      .hidden.w-full class="md:block md:col-start-2 md:row-start-3"
         button[ type="button" data-action="swipe-card#rateHard"
           class="#{grade_button} text-amber-500 hover:border-amber-400 hover:bg-amber-500/10" ]
           = t("study.grade.hard")
+
+    .mt-3.flex.gap-2 class="md:hidden"
+      - %i[again hard good easy].each do |rating|
+        .min-w-0.flex-1
+          = render("study_sessions/grade_button", rating:, arrow: true)
 
   p.mx-auto.mt-3.max-w-3xl.text-center.text-xs.text-muted-foreground = t("study.hint")

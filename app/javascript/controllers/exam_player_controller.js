@@ -79,6 +79,7 @@ export default class extends Controller {
     index: String,
     locale: String,
     thresholds: Array,
+    mock: { type: Boolean, default: true },
     strings: Object,
   };
 
@@ -959,6 +960,11 @@ export default class extends Controller {
     });
   }
 
+  questionLabel(item) {
+    const label = this.t("question", { n: item.n });
+    return item.local ? `${label} (${item.local})` : label;
+  }
+
   questionsLabel(numbers) {
     if (numbers.length === 1) return this.t("question", { n: numbers[0] });
     return this.t("questions_range", {
@@ -1445,7 +1451,7 @@ export default class extends Controller {
           ? [
               h(
                 "span",
-                { class: "flex min-h-11 items-center gap-2 pr-16" },
+                { class: "flex min-h-11 items-center gap-2 pr-24" },
                 letter,
                 marks,
               ),
@@ -1474,7 +1480,7 @@ export default class extends Controller {
       {
         class: context.bare ? "flex flex-wrap gap-2" : "grid gap-2",
         role: "radiogroup",
-        "aria-label": this.t("question", { n }),
+        "aria-label": this.questionLabel(item),
       },
       nodes,
     );
@@ -1518,7 +1524,7 @@ export default class extends Controller {
     const children = [
       h("div", {
         class: "text-xs font-semibold tabular-nums text-muted-foreground",
-        text: this.t("question", { n }),
+        text: this.questionLabel(item),
       }),
       this.content(item.stem, { large: true, lazy: review }),
       this.optionNodes(item, { review }),
@@ -1539,6 +1545,7 @@ export default class extends Controller {
             text: this.t("revealed"),
           }),
         );
+      if (item.explanation) children.push(this.explanation(item));
     } else if (
       this.state.mode === "practice" &&
       !this.state.revealed.includes(n)
@@ -1562,6 +1569,40 @@ export default class extends Controller {
         "data-exam-item": String(n),
       },
       children,
+    );
+  }
+
+  explanation(item) {
+    const { text, misprint } = item.explanation;
+    const key = this.bundle.key?.[String(item.n)];
+    return h(
+      "details",
+      {
+        class: "rounded-lg border border-border px-3",
+        "data-exam-explanation": String(item.n),
+      },
+      h("summary", {
+        class: "cursor-pointer py-3 text-sm font-medium md:py-2",
+        text: this.t("explanation"),
+      }),
+      h(
+        "div",
+        { class: "space-y-2 pb-3" },
+        misprint
+          ? h("p", {
+              class:
+                "rounded-lg border border-amber-400 bg-amber-500/10 px-3 py-2 text-sm",
+              "data-exam-misprint": "",
+              text: this.t("misprint", { printed: misprint, key }),
+            })
+          : null,
+        h(
+          "div",
+          { class: "space-y-1 text-base leading-relaxed", lang: "zh-TW" },
+          h("p", { class: "font-semibold", text: `正答：（${key}）` }),
+          this.lines(text),
+        ),
+      ),
     );
   }
 
@@ -1617,6 +1658,12 @@ export default class extends Controller {
 
   partHeader(entry, { withIntro }) {
     const part = entry.part;
+    if (!this.mockValue)
+      return h("p", {
+        class: "text-sm font-medium",
+        lang: "zh-TW",
+        text: part.title,
+      });
     const header = h(
       "div",
       { class: "flex flex-wrap items-baseline gap-x-2" },
@@ -1849,13 +1896,6 @@ export default class extends Controller {
             text: this.t("level_source"),
           }),
         );
-    } else {
-      summary.push(
-        h("p", {
-          class: "text-xs text-muted-foreground",
-          text: this.t("no_scale"),
-        }),
-      );
     }
     this.recordNode = h("div", {
       class: "text-sm text-muted-foreground",
@@ -1882,51 +1922,53 @@ export default class extends Controller {
         ),
       );
 
-    const parts = h(
-      "div",
-      { class: "space-y-2" },
-      h("h3", {
-        class:
-          "text-sm font-semibold uppercase tracking-wide text-muted-foreground",
-        text: this.t("by_part"),
-      }),
-      outcome.parts.map((part) =>
-        h(
-          "div",
-          { class: "space-y-1" },
+    const parts =
+      this.mockValue &&
+      h(
+        "div",
+        { class: "space-y-2" },
+        h("h3", {
+          class:
+            "text-sm font-semibold uppercase tracking-wide text-muted-foreground",
+          text: this.t("by_part"),
+        }),
+        outcome.parts.map((part) =>
           h(
             "div",
-            { class: "flex items-baseline justify-between gap-3 text-sm" },
+            { class: "space-y-1" },
             h(
-              "span",
-              { class: "min-w-0" },
+              "div",
+              { class: "flex items-baseline justify-between gap-3 text-sm" },
+              h(
+                "span",
+                { class: "min-w-0" },
+                h("span", {
+                  class: "font-medium",
+                  text: this.t("part", { n: part.id }),
+                }),
+                partTitle(part.title)
+                  ? h("span", {
+                      lang: "zh-TW",
+                      text: ` · ${partTitle(part.title)}`,
+                    })
+                  : null,
+              ),
               h("span", {
-                class: "font-medium",
-                text: this.t("part", { n: part.id }),
+                class: "shrink-0 tabular-nums",
+                text: `${part.correct} / ${part.total}`,
               }),
-              partTitle(part.title)
-                ? h("span", {
-                    lang: "zh-TW",
-                    text: ` · ${partTitle(part.title)}`,
-                  })
-                : null,
             ),
-            h("span", {
-              class: "shrink-0 tabular-nums",
-              text: `${part.correct} / ${part.total}`,
-            }),
-          ),
-          h(
-            "div",
-            { class: "h-2 overflow-hidden rounded-full bg-muted" },
-            h("div", {
-              class: "h-full rounded-full bg-emerald-500",
-              style: `width: ${part.total ? Math.round((part.correct * 100) / part.total) : 0}%`,
-            }),
+            h(
+              "div",
+              { class: "h-2 overflow-hidden rounded-full bg-muted" },
+              h("div", {
+                class: "h-full rounded-full bg-emerald-500",
+                style: `width: ${part.total ? Math.round((part.correct * 100) / part.total) : 0}%`,
+              }),
+            ),
           ),
         ),
-      ),
-    );
+      );
 
     const actions = h(
       "div",
@@ -1947,32 +1989,74 @@ export default class extends Controller {
     );
 
     this.reviewNode = h("div", { class: "space-y-4" });
+    this.reviewFilter = h("div");
+    this.onlyMissed = false;
     this.renderReview();
 
-    this.resultTarget.replaceChildren(
+    const blocks = [
       h(
         "div",
         { class: "space-y-3 rounded-2xl border border-border bg-card p-4" },
         summary,
       ),
-      h(
-        "div",
-        { class: "rounded-2xl border border-border bg-card p-4" },
-        parts,
-      ),
+      parts &&
+        h(
+          "div",
+          { class: "rounded-2xl border border-border bg-card p-4" },
+          parts,
+        ),
       actions,
       h(
         "section",
         { class: "space-y-3" },
         h("h3", { class: "text-lg font-semibold", text: this.t("review") }),
+        this.reviewFilter,
         this.reviewNode,
       ),
+    ];
+    this.resultTarget.replaceChildren(...blocks.filter(Boolean));
+  }
+
+  missed() {
+    return new Set(
+      this.outcome.items.filter((item) => !item.correct).map((item) => item.n),
+    );
+  }
+
+  renderReviewFilter(missed) {
+    if (missed === 0 || missed === this.outcome.total) return;
+    const choice = (only, text) =>
+      h("button", {
+        type: "button",
+        class: `min-h-11 rounded-lg border px-4 text-sm font-medium md:min-h-9 ${this.onlyMissed === only ? "border-primary bg-primary/10" : "border-border hover:bg-muted"}`,
+        "aria-pressed": String(this.onlyMissed === only),
+        "data-exam-filter": only ? "missed" : "all",
+        text,
+        onclick: () => {
+          this.stopPlayback();
+          this.onlyMissed = only;
+          this.renderReview();
+          this.reviewFilter
+            .querySelector(`[data-exam-filter=${only ? "missed" : "all"}]`)
+            ?.focus();
+        },
+      });
+    this.reviewFilter.className = "flex flex-wrap gap-2";
+    this.reviewFilter.replaceChildren(
+      choice(false, this.t("review_all")),
+      choice(true, this.t("review_missed", { count: missed })),
     );
   }
 
   renderReview() {
     let lastPart = null;
-    const blocks = this.groups.map((entry) => {
+    const missed = this.missed();
+    this.renderReviewFilter(missed.size);
+    const shown = (item) => !this.onlyMissed || missed.has(item.n);
+    const entries = this.groups.filter((entry) =>
+      entry.group.items.some(shown),
+    );
+    const blocks = entries.map((entry) => {
       const children = [];
       if (entry.partIndex !== lastPart) {
         lastPart = entry.partIndex;
@@ -1986,7 +2070,9 @@ export default class extends Controller {
       children.push(this.sharedOptions(entry.group));
       if (this.listening) children.push(this.transcript(entry.group));
       children.push(
-        entry.group.items.map((item) => this.itemNode(item, { review: true })),
+        entry.group.items
+          .filter(shown)
+          .map((item) => this.itemNode(item, { review: true })),
       );
       return h(
         "div",

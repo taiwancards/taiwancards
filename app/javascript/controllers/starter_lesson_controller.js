@@ -1,4 +1,10 @@
 import { Controller } from "@hotwired/stimulus";
+import {
+  forgetStore,
+  readStore,
+  starterPlace,
+  writeStore,
+} from "lib/lesson_store";
 import { scrollBehavior } from "lib/motion";
 
 const ADVANCE_MS = 650;
@@ -7,11 +13,31 @@ const WRONG = ["border-red-500", "text-red-600"];
 
 export default class extends Controller {
   static targets = ["intro", "step", "bar", "form", "symbols", "words"];
-  static values = { right: String, wrong: String };
+  static values = {
+    right: String,
+    wrong: String,
+    slug: String,
+    finished: Boolean,
+  };
 
   connect() {
     this.results = { symbols: {}, words: {} };
     this.index = -1;
+    if (this.finishedValue)
+      return forgetStore(`starter-lesson:${this.slugValue}`);
+    this.resume();
+  }
+
+  resume() {
+    const place = starterPlace(
+      readStore(`starter-lesson:${this.slugValue}`),
+      this.stepTargets.length,
+    );
+    if (!place) return;
+    this.results = place.results;
+    this.store();
+    this.introTarget.hidden = true;
+    this.show(place.index);
   }
 
   disconnect() {
@@ -26,15 +52,35 @@ export default class extends Controller {
   next() {
     if (this.timer) clearTimeout(this.timer);
     const reached = this.index + 1;
-    const share = reached / this.stepTargets.length;
-    this.barTarget.style.width = `${Math.round(share * 100)}%`;
-    if (reached >= this.stepTargets.length) return this.finish();
+    if (reached >= this.stepTargets.length) {
+      this.fill(reached);
+      return this.finish();
+    }
 
-    this.current?.setAttribute("hidden", "");
-    this.index = reached;
-    this.current.hidden = false;
+    this.show(reached);
+    this.keep();
     window.scrollTo({ top: 0, behavior: scrollBehavior() });
     this.listen();
+  }
+
+  show(index) {
+    this.fill(index);
+    this.current?.setAttribute("hidden", "");
+    this.index = index;
+    this.current.hidden = false;
+  }
+
+  fill(reached) {
+    const share = reached / this.stepTargets.length;
+    this.barTarget.style.width = `${Math.round(share * 100)}%`;
+  }
+
+  keep() {
+    writeStore(`starter-lesson:${this.slugValue}`, {
+      index: this.index,
+      steps: this.stepTargets.length,
+      results: this.results,
+    });
   }
 
   finish() {
@@ -53,6 +99,7 @@ export default class extends Controller {
     if (!(subject in this.results[group]))
       this.results[group][subject] = correct;
     this.store();
+    this.keep();
 
     const feedback = step.querySelector("[data-feedback]");
     if (correct) {

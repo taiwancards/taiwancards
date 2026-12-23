@@ -8,13 +8,13 @@ vi:
           body: "Từ điển và cách viết chữ Hán theo dữ liệu của Bộ Giáo dục Đài Loan, từ vựng và ngữ pháp theo các danh sách TOCFL và TBCL của Bộ. Không dựa trên bộ thẻ vô danh của ai đó."
         real:
           title: "Chỉ có giọng thật và văn bản thật"
-          body: "Không có một giọng đọc nhân tạo nào: các từ do người đọc của bộ từ điển quốc gia thuộc Bộ Giáo dục thu âm, còn câu và đề thi nghe đúng như bản ghi âm của người thật. Từ nào không có bản ghi thì không có nút nghe. Ví dụ được chọn từ các bộ dữ liệu chính thức và những kho ngữ liệu lớn gồm lời nói và chữ viết thật ở Đài Loan. Không có nội dung do AI tạo ra, không rác AI, không bản dịch AI vô tội vạ."
+          body: "Không có một giọng đọc nhân tạo nào: các từ do người đọc của bộ từ điển quốc gia thuộc Bộ Giáo dục thu âm, còn câu và đề thi đều là bản ghi âm nguyên gốc của người thật. Từ nào không có bản ghi thì không có nút nghe. Hầu hết ví dụ được chọn từ các bộ dữ liệu chính thức và những kho ngữ liệu lớn gồm lời nói và chữ viết thật ở Đài Loan. Không có nội dung do AI tạo ra, không rác AI, không bản dịch AI vô tội vạ."
         measured:
           title: "Đo đếm, không phỏng đoán"
           body: "Cấp độ, độ khó và thứ tự học từ đều được tính từ một kho ngữ liệu Đài Loan do chúng tôi tự xây dựng và tự đo: tần suất, độ phân tán, độ gắn kết của các kết hợp từ, ngữ vực. Phát âm của bạn cũng được chấm bằng các phép đo âm học và so với giọng người đọc thật ở Đài Loan, chứ không phải để AI đoán mò."
         written:
           title: "Viết riêng cho người Việt"
-          body: "Không phải bản dịch từ tiếng Anh, cũng không phải kiểu dịch Google từng chữ, mà là một phiên bản được biên soạn kỹ lưỡng từ đầu đến cuối dành cho người Việt. Ngữ âm, ngữ pháp và mọi thứ khác đều được giải thích qua lăng kính tiếng Việt (giọng Hà Nội). Vì vậy, nếu tiếng Việt là tiếng mẹ đẻ của bạn, cứ mạnh dạn chọn giao diện tiếng Việt và tận hưởng trọn vẹn mọi thứ trên trang."
+          body: "Không phải kiểu dịch Google cho xong, cũng không phải một văn bản đem dịch ra mọi thứ tiếng. Ngữ âm, ngữ pháp và mọi thứ khác đều được giải thích qua lăng kính tiếng Việt (giọng Hà Nội), còn phần dịch và lời giải thích đã được đọc lại nhiều lần và đối chiếu với nguồn của Đài Loan. Vì vậy, nếu tiếng Việt là tiếng mẹ đẻ của bạn, cứ mạnh dạn chọn giao diện tiếng Việt và tận hưởng trọn vẹn mọi thứ trên trang."
         open:
           title: "Không phải thêm một app flashcard “vibe code” cho có"
           body: "Mã nguồn chất lượng, có kiểm thử, và dữ liệu của bạn được giữ gìn cẩn thận: không công cụ theo dõi, không quảng cáo, không bán dữ liệu. Tất cả đều mở và do con người làm ra. Các thư viện và bộ dữ liệu được công bố riêng: taiwan-strokes (thứ tự nét), twsyllables (âm tiết tiếng Quan thoại Đài Loan), twngrams (tần suất tính từ kho ngữ liệu Đài Loan), twfilter (lọc ra văn bản Đài Loan), dsprb và dtwrb (phân tích và so sánh âm thanh). Cứ lấy về, kiểm tra và dùng."
@@ -94,7 +94,7 @@ vi:
           papers:
             term: "Đề thi thật"
             body:
-              other: "%{number} đề kèm âm thanh gốc, đồng hồ tính giờ và điểm đạt chính thức, y như trong phòng thi."
+              other: "%{number} đề kèm âm thanh gốc, đồng hồ tính giờ và điểm đạt chính thức, y như trong phòng thi. Ngoài ra còn có câu hỏi từ đề thi thật, ngân hàng câu hỏi chính thức xếp theo dạng và phần luyện nói."
           plan:
             term: "Kế hoạch theo ngày thi và danh sách từ"
             body: "Chọn cấp độ và ngày thi, bạn sẽ có chỉ tiêu mỗi ngày và mức sẵn sàng theo từng cấp. Danh sách từ TOCFL và TBCL có kèm tiến độ của từng cấp."

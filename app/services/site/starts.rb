@@ -9,7 +9,7 @@ module Site
       when :course
         Huayu::CourseLessons.lessons.size
       when :exams
-        Huayu::TocflPapers.published.size
+        Huayu::TocflPapers.mocks.size
       when :graded
         Graded::Library.all.size
       when :grammar

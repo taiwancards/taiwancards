@@ -75,6 +75,13 @@ RSpec.describe "Level character table", :no_auth do
     expect(response.body).not_to(include("sheet-bridge"))
   end
 
+  it "speaks of characters for daily life only where the table has them" do
+    get("/en/tbcl/1/characters")
+
+    expect(response.body).to(include("every character in TBCL grade 1 words."))
+    expect(response.body).not_to(include("plus the ones you need most"))
+  end
+
   it "links the table from the level's word list" do
     get("/ru/tbcl/1")
 

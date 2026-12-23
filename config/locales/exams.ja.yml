@@ -1,0 +1,56 @@
+ja:
+  exams:
+    jump: "自分のレベルへ"
+    kinds:
+      real: "過去の本試験問題"
+      bank: "公式問題バンク"
+    kind_hints:
+      real: "TOCFL実施委員会が公開した、過去の本試験の問題です。問題の種類とセットを選んでください。"
+      bank: "上の公式模試とは重ならない公式の練習問題です。問題の種類とセットを選んでください。"
+    credits:
+      real: "TOCFLの過去の本試験問題（作成：〘國家華語測驗推動工作委員會〙＝国家華語測験推進工作委員会）を、無料の学習用に掲載しています。"
+      bank: "公式の練習問題（作成：〘國家華語測驗推動工作委員會〙＝国家華語測験推進工作委員会）を、無料の学習用に掲載しています。"
+      speaking: "問題・音声・講評（作成：〘國家華語測驗推動工作委員會〙＝国家華語測験推進工作委員会）を、無料の学習用に掲載しています。"
+    source_link: "TOCFL公式サイトで見る"
+    practice_hint_reading: "問題を自由に行き来でき、解答はいつでも確認できます。"
+    types:
+      picture: "イラスト問題"
+      exchange: "短いやりとり"
+      conversation: "イラスト付きの会話"
+      dialogue: "会話"
+      talk: "説明・アナウンス"
+      sentence: "短文の理解"
+      gaps: "空所補充"
+      paragraph: "段落の穴埋め"
+      text: "文章の読解"
+    guides:
+      title: "Band B公式学習ガイド"
+      body: "身近なテーマを扱う全10単元の無料教材で、会話、記事、語彙、練習問題が入っています。数字を押すと、TOCFL公式サイトにある各パートのPDFが開きます。"
+    speaking:
+      title: "TOCFLスピーキング"
+      teaser: "公式の問題を公式の制限時間で。自分の声を録音して、得点付きの解答例と聞き比べられます。"
+      lede: "公式の問題を公式の制限時間で練習します。準備をしてから、時間いっぱいまで話してください。録音はこの端末の中だけに残り、ページを閉じると消えます。聞き返して、実施委員会が採点した解答例と比べてみましょう。"
+      prepare: "準備%{seconds}秒"
+      straight_away: "準備時間なし"
+      answer: "解答%{seconds}秒"
+      finish: "終了する"
+      yours: "あなたの録音"
+      samples: "得点付きの解答例"
+      score: "得点：%{score}"
+      types:
+        answer: "質問に答える"
+        experience: "経験を話す"
+        picture: "絵を説明する"
+        opinion: "意見を述べる"
+      room:
+        start: "始める"
+        again: "もう一度録音する"
+        asking: "ブラウザでマイクの使用を許可してください"
+        preparing: "準備"
+        recording: "話してください"
+        broken: "録音できませんでした。もう一度お試しください。"
+    player:
+      explanation: "公式解説"
+      misprint: "公式の解説には誤植があり、（%{printed}）と印刷されています。正解は（%{key}）です。"
+      review_all: "すべての問題"
+      review_missed: "間違えた問題だけ（%{count}）"

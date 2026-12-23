@@ -15,6 +15,7 @@ module Locales
   OWN_SENTENCES_ONLY = %w[ja].freeze
   KANJI_READERS = %w[ja].freeze
   KANJI_BRIDGE = %w[/kanji].freeze
+  HAN_VIET_READERS = %w[vi].freeze
   COUNTRIES = {
     "VN" => "vi",
     **%w[RU UA BY KZ KG UZ TJ TM AM AZ MD].to_h { |country| [country, "ru"] },
@@ -31,6 +32,8 @@ module Locales
   def writes_han?(locale = I18n.locale) = HAN_PROSE.include?(locale.to_s)
 
   def kanji_bridge?(locale = I18n.locale) = KANJI_READERS.include?(locale.to_s)
+
+  def han_viet?(locale = I18n.locale) = HAN_VIET_READERS.include?(locale.to_s)
 
   def serves?(path, locale) = !KANJI_BRIDGE.include?(path) || kanji_bridge?(locale)
 

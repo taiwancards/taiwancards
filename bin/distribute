@@ -253,7 +253,8 @@ tocfl_paper_filters() {
 
 tocfl_clip_filters() {
   ruby -rjson -e '
-    JSON.parse(File.read(ARGV[0])).fetch("bundles", {}).each_value do |bundle|
+    manifest = JSON.parse(File.read(ARGV[0]))
+    [*manifest.fetch("bundles", {}).values, manifest["speaking"]].compact.each do |bundle|
       bundle.fetch("clips", []).each { |clip| puts "--include", clip }
     end
   ' "$TOCFL_MANIFEST"

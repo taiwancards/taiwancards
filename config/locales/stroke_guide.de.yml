@@ -1,0 +1,13 @@
+de:
+  nav:
+    copybook: "Striche"
+    tab:
+      copybook: "Striche"
+    item_lede:
+      copybook: "Die 31 amtlichen Striche: wie man jeden schreibt und wo man sich leicht vertut."
+  stroke_guide:
+    title: "Die 31 Striche"
+    lede: "Das taiwanische Bildungsministerium unterscheidet 31 Striche und teilt sie in vier Gruppen ein. Namen, Gruppen und Reihenfolge sind amtlich, die Erklärungen stammen von uns. In jedem Beispielzeichen ist der jeweilige Strich farbig hervorgehoben."
+    print: "Übungsseiten ausdrucken"
+    confusion: "Aufgepasst:"
+    example: "%{character}, Strich %{number}"

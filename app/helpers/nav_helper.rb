@@ -128,6 +128,7 @@ module NavHelper
           [t("nav.section_tab.by_ear"), tones_drill_path, t("nav.tones_drill")]
         ]
       ),
+      nav_item(:speaker, t("nav.listening_drill"), practice_listening_path),
       nav_item(:stats, t("nav.pronunciation"), pronunciation_path),
       nav_item(:speaker, t("nav.dictation"), practice_dictation_path),
       nav_item(:stats, t("nav.numbers"), practice_numbers_path)
@@ -140,7 +141,12 @@ module NavHelper
         :pencil,
         t("nav.writing"),
         writing_path,
-        tabs: [[t("nav.section_tab.practice"), writing_path], [t("nav.hanzi"), hanzi_path, t("nav.hanzi")]]
+        tabs: [
+          [t("nav.section_tab.practice"), writing_path],
+          [t("nav.copybook"), copybook_path, t("stroke_guide.title")],
+          [t("copybook.title"), copybook_sheet_path, t("copybook.title")],
+          [t("nav.hanzi"), hanzi_path, t("nav.hanzi")]
+        ]
       ),
       nav_item(:keyboard, t("nav.typing"), practice_typing_path),
       nav_item(
@@ -172,6 +178,7 @@ module NavHelper
       nav_item(:sentences, t("nav.everyday"), everyday_path),
       nav_item(:book, t("nav.phrases"), phrases_path),
       nav_item(:book, t("nav.notices"), notices_path),
+      nav_item(:book, t("nav.naturalization"), naturalization_path),
       nav_item(:desk, t("nav.metro"), metro_path),
       nav_item(:book, t("nav.calendar"), calendar_path),
       nav_item(:health, t("nav.medicine"), medicine_path),

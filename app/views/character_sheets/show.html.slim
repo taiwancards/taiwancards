@@ -2,6 +2,7 @@
 - content_for(:head, stylesheet_link_tag("sans_faces"))
 - bridged = @rows.any?(&:bridge)
 - bridge_shown = @rows.count(&:bridge) * 2 >= @rows.size
+- lede = @rows.any? { |row| row.source == :life } ? "lede_extended" : "lede"
 - optional = [*("bridge" if bridged), *%w[cangjie radical structure word3 sentence source frequency]]
 .char-sheet.py-6.space-y-5 class=("show-bridge" if bridge_shown) data-controller="character-sheet"
   style data-character-sheet-target="page" = "@page { size: A4 landscape; margin: 10mm; }"
@@ -11,7 +12,7 @@
 
   header.space-y-2.print:hidden
     h1.text-2xl.font-bold.tracking-tight = t("character_sheet.title", n: @level)
-    p.text-sm.text-muted-foreground = t("character_sheet.lede", count: @rows.size, n: @level)
+    p.text-sm.text-muted-foreground = t("character_sheet.#{lede}", count: @rows.size, n: @level)
 
   .flex.flex-wrap.items-end.gap-x-6.gap-y-3.rounded-xl.border.border-border.bg-card.px-4.py-3.text-sm.print:hidden
     fieldset.flex.flex-wrap.gap-x-4.gap-y-1

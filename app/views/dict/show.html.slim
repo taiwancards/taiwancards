@@ -10,8 +10,7 @@
       .flex.flex-wrap.items-center.text-xs class="gap-1.5 sm:justify-end"
         .flex.flex-wrap.items-center class="gap-1.5 sm:flex-nowrap"
           = score_badge(lexeme)
-          - parts_of_speech(lexeme).each do |label|
-            span.rounded-full.bg-muted.font-medium class="px-2.5 py-1" = label
+          = render("shared/parts_of_speech", lexeme:)
           = level_badges(lexeme, profile: @sentence_profile, marks: true)
         - if @liangci&.measure_word
           = link_to liangci_entry_path(lexeme.text), class: "inline-flex items-center gap-1.5 rounded-full bg-primary/10 px-2.5 py-1 font-medium text-primary hover:bg-primary/20 hit-area" do
@@ -104,6 +103,7 @@
 
   - [lexeme.note.presence, Huayu::UsageNotes.for(lexeme.text)].compact.each do |word_note|
     p.rounded-xl.border.border-border.p-3.text-sm.leading-relaxed = mark_script(word_note)
+  = regional_note("words", lexeme.text, css: nil)
 
   - everyday_examples = Array(lexeme.data["examples"]).select { |row| row.is_a?(Hash) && row["zh"].present? }
   - if everyday_examples.any?
@@ -236,6 +236,8 @@
   - if @profile.component_characters.any?
     section.space-y-2
       h2.text-sm.font-semibold.uppercase.tracking-wide.text-muted-foreground = t("words.characters")
+      - if Locales.han_viet? && @profile.component_characters.any? { |char| Huayu::CharacterSheet.bridge(char.text) }
+        p.text-xs.text-muted-foreground = t("han_viet.hint")
       .flex.flex-wrap.gap-2
         - @profile.component_characters.each do |char|
           = link_to character_path(char.text), class: "flex items-center gap-2 rounded-xl border border-border bg-card px-3 py-2 transition-colors hover:border-primary/50 hover:bg-muted" do
@@ -243,6 +245,7 @@
             .min-w-0
               - char_reading, char_reading_css = headline_reading(char.spoken_set.first)
               .text-xs.font-medium class=char_reading_css = char_reading
+              = render("shared/han_viet", text: char.text, css: "text-xs")
               - if char.meaning.present?
                 .truncate.text-xs.text-muted-foreground style="max-width: 9rem" = char.meaning
 

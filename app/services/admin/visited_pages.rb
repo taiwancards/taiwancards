@@ -67,7 +67,7 @@ module Admin
 
     def href(visit)
       return nil unless visit.relative? || visit.origin.match?(WEB)
-      return nil unless (visit.verb == READ ? recognize(visit) : recognize(visit, READ))
+      return nil unless visit.verb == READ ? recognize(visit) : recognize(visit, READ)
 
       visit.relative? ? visit.location : "#{visit.origin}#{visit.location}"
     end

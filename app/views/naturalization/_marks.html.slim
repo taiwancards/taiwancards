@@ -1,0 +1,6 @@
+ul.space-y-1.text-sm
+  - Huayu::Naturalization::PASS_MARKS.each do |route, points|
+    li.flex.flex-wrap.items-baseline.gap-x-2
+      - if mark
+        span.font-semibold class=(mark.passed?(route) ? "text-emerald-700 dark:text-emerald-400" : "text-red-600 dark:text-red-400") = t("naturalization.#{mark.passed?(route) ? "passed" : "failed"}")
+      span = t("naturalization.pass.#{route}", points:)

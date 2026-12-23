@@ -1,0 +1,13 @@
+en:
+  nav:
+    copybook: "Strokes"
+    tab:
+      copybook: "Strokes"
+    item_lede:
+      copybook: "The 31 official strokes: how to write each one and what is easy to get wrong."
+  stroke_guide:
+    title: "The 31 strokes"
+    lede: "Taiwan's Ministry of Education names 31 strokes and sorts them into four groups. The names, the groups and the order are official; the explanations are ours. In each example character, the stroke in question is in color."
+    print: "Print practice sheets"
+    confusion: "Easy to get wrong:"
+    example: "%{character}, stroke %{number}"

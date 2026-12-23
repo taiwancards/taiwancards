@@ -1,7 +1,7 @@
 .mx-auto.max-w-md.rounded-3xl.border.border-dashed.border-border.px-6.py-14.text-center.space-y-4
   div
     - if @daily&.reached?
-      p.text-lg.font-medium = t("study.quota_title", multiple: @daily.multiple)
+      p.text-lg.font-medium = t(@daily.overreaching? ? "study.quota_title_more" : "study.quota_title", multiple: @daily.multiple)
       p.mt-1.text-sm.text-muted-foreground
         = t("study.quota_body", count: @daily.new_today, quota: @daily.quota)
       - if @daily.overreaching?

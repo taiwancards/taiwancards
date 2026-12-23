@@ -2,12 +2,15 @@
 - translated = local_assigns.fetch(:translated, false)
 - saved = local_assigns[:saved]
 - total = local_assigns[:total]
+- known_percent = local_assigns[:known_percent]
 - focus = local_assigns.fetch(:focus, true)
 
 .flex.flex-wrap.items-center.gap-2
   - if saved
     span.rounded-lg.bg-muted.px-3.py-1.5.text-xs.font-medium.tabular-nums
       = t("reading.my_words_html", saved: tag.span(saved, data: {reading_target: "saved"}), total:)
+  - if known_percent
+    span.rounded-lg.bg-muted.px-3.py-1.5.text-xs.font-medium.tabular-nums data-known-share="" = t("graded.known_share", percent: known_percent)
   .ml-auto.flex.flex-wrap.items-center.justify-end.gap-2
     = render("shared/audio_speed")
     button.inline-flex.min-h-11.items-center.gap-1.rounded-lg.border.border-border.px-3.text-xs.font-medium.text-muted-foreground.transition-colors[

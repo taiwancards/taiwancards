@@ -33,4 +33,30 @@ RSpec.describe GrammarHelper do
 
     expect(blocks).to(include([:example, "我喜歡喝茶", "„Ich trinke gern Tee.“"]))
   end
+
+  it "leaves an example inside brackets in its sentence and sets the others apart" do
+    text = "Es heißt fertig (z. B. 我去了日本 — „Ich war in Japan“). Zum Beispiel: 我喜歡喝茶 — „Ich trinke gern Tee.“"
+
+    expect(helper.send(:grammar_blocks, text)).to(
+      eq(
+        [
+          [:prose, "Es heißt fertig (z. B. 我去了日本 — „Ich war in Japan“). Zum Beispiel:"],
+          [:example, "我喜歡喝茶", "„Ich trinke gern Tee.“"]
+        ]
+      )
+    )
+  end
+
+  it "leaves a bare example inside nested full-width brackets in its sentence" do
+    text = "済んだと言います（我去了日本（昨年））。次は 我去過日本"
+
+    expect(helper.send(:grammar_blocks, text)).to(
+      eq(
+        [
+          [:prose, "済んだと言います（我去了日本（昨年））。次は"],
+          [:example, "我去過日本", nil]
+        ]
+      )
+    )
+  end
 end

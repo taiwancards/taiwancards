@@ -271,12 +271,6 @@ module Deploy
         ]
       ),
       Step.new(
-        name: "sense_meanings",
-        task: "huayu:fill_sense_meanings",
-        paths: %w[huayu/sense_glosses.jsonl] + CURATED_PAGE_SOURCES,
-        code: %w[app/services/huayu/sense_meaning_filler.rb]
-      ),
-      Step.new(
         name: "collocation_meanings",
         task: "huayu:fill_collocation_meanings",
         paths: %w[huayu/collocation_glosses.jsonl] + CURATED_PAGE_SOURCES,
@@ -327,6 +321,19 @@ module Deploy
         task: "huayu:import_chengyu",
         paths: %w[huayu/moe_idioms.json huayu/chengyu.json],
         code: %w[app/services/huayu/chengyu_importer.rb]
+      ),
+      Step.new(
+        name: "sense_meanings",
+        task: "huayu:fill_sense_meanings",
+        paths: %w[
+          huayu/sense_glosses.jsonl
+          huayu/gloss_overrides.json
+          huayu/ru_glosses.json
+          huayu/chengyu.json
+          textbook
+        ] +
+          DICTIONARY_SOURCES,
+        code: %w[app/services/huayu/sense_meaning_filler.rb]
       ),
       Step.new(
         name: "parts_of_speech",
@@ -432,6 +439,25 @@ module Deploy
           app/services/lexemes/level_scale.rb
           app/services/huayu/text_analyzer.rb
           app/services/huayu/variant_forms.rb
+        ]
+      ),
+      Step.new(
+        name: "grammar_blanks",
+        task: "huayu:grammar_blanks",
+        paths: SEGMENTATION_SOURCES +
+          %w[
+            huayu/grammar_lessons.json
+            huayu/chengyu.json
+            huayu/school_levels.json
+            huayu/tocfl.csv
+            huayu/word_pointers.jsonl
+            huayu/word_rejects.jsonl
+            textbook
+          ],
+        code: %w[
+          app/services/huayu/grammar_blanks.rb
+          app/services/huayu/grammar_importer.rb
+          app/services/huayu/grammar_lessons.rb
         ]
       )
     ].freeze

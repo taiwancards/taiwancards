@@ -8,13 +8,13 @@ id:
           body: "Kamus dan penulisan hanzi mengikuti data Kementerian Pendidikan Taiwan, kata dan tata bahasa mengikuti daftar TOCFL dan TBCL dari kementerian yang sama. Bukan dek anonim buatan entah siapa."
         real:
           title: "Hanya suara asli dan teks sungguhan"
-          body: "Tidak ada satu pun suara sintetis: kata-katanya dibacakan oleh pengisi suara kamus resmi Kementerian Pendidikan Taiwan, sedangkan kalimat dan soal ujian terdengar persis seperti yang direkam orang sungguhan. Kalau rekamannya tidak ada, tombol suaranya juga tidak ada. Contoh kalimat dipilih dari dataset resmi dan korpus besar ucapan serta tulisan nyata dari Taiwan. Tanpa konten buatan AI, tanpa AI slop, tanpa terjemahan AI yang asal-asalan."
+          body: "Tidak ada satu pun suara sintetis: kata-katanya dibacakan oleh pengisi suara kamus resmi Kementerian Pendidikan Taiwan, sedangkan kalimat dan soal ujian terdengar persis seperti yang direkam orang sungguhan. Kalau rekamannya tidak ada, tombol suaranya juga tidak ada. Hampir semua contoh kalimat dipilih dari dataset resmi dan korpus besar ucapan serta tulisan nyata dari Taiwan. Tanpa konten buatan AI, tanpa AI slop, tanpa terjemahan AI yang asal-asalan."
         measured:
           title: "Diukur, bukan dikira-kira"
           body: "Level, tingkat kesulitan, dan urutan kata dihitung dari korpus Taiwan yang kami susun dan ukur sendiri: frekuensi, sebaran, kekuatan kolokasi, dan ragam bahasa. Pelafalanmu juga dinilai lewat pengukuran akustik yang dibandingkan dengan penutur asli Taiwan, bukan ditebak-tebak oleh AI."
         written:
           title: "Ditulis untuk penutur bahasa Indonesia"
-          body: "Bukan terjemahan dari bahasa Inggris, apalagi terjemahan Google kata per kata, melainkan versi yang dikurasi utuh untuk penutur bahasa Indonesia. Fonetik, tata bahasa, dan semua yang lain dijelaskan lewat kacamata bahasa Indonesia. Jadi kalau bahasa Indonesia memang bahasamu, jangan ragu memakainya sebagai bahasa antarmuka, lalu nikmati semua materi di situs ini."
+          body: "Bukan terjemahan Google yang asal jadi, bukan pula satu teks yang diterjemahkan begitu saja ke semua bahasa. Fonetik, tata bahasa, dan semua yang lain dijelaskan lewat kacamata bahasa Indonesia, sedangkan terjemahan dan penjelasannya sudah dibaca ulang beberapa kali dan dicocokkan dengan sumber dari Taiwan. Jadi kalau bahasa Indonesia memang bahasamu, jangan ragu memakainya sebagai bahasa antarmuka, lalu nikmati semua materi di situs ini."
         open:
           title: "Bukan sekadar aplikasi flashcard hasil vibe coding"
           body: "Kode berkualitas yang dilengkapi tes, dan datamu dijaga ketat: tanpa pelacak, tanpa iklan, dan datamu tidak pernah dijual. Semuanya terbuka dan dibuat oleh manusia. Kami juga merilis pustaka dan dataset terpisah: taiwan-strokes (urutan goresan), twsyllables (suku kata bahasa Mandarin Taiwan), twngrams (frekuensi dari korpus Taiwan), twfilter (penyaring teks Taiwan), serta dsprb dan dtwrb (analisis dan perbandingan suara). Silakan ambil, cek, dan pakai."
@@ -94,7 +94,7 @@ id:
           papers:
             term: "Soal ujian asli"
             body:
-              other: "%{number} set soal dengan audio asli, pengatur waktu, dan nilai kelulusan resmi, persis seperti ujian sungguhan."
+              other: "%{number} set soal dengan audio asli, pengatur waktu, dan nilai kelulusan resmi, persis seperti ujian sungguhan. Ditambah soal ujian sungguhan dan bank soal resmi menurut jenisnya, serta latihan berbicara."
           plan:
             term: "Rencana menuju hari H dan daftar kata"
             body: "Masukkan level dan tanggal ujianmu, lalu kamu dapat target harian dan gambaran kesiapanmu per level. Daftar TOCFL dan TBCL dilengkapi progres di setiap level."

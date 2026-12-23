@@ -16,6 +16,7 @@ module Huayu
 
     SCOPES = {"words" => "moe_audio_words", "chars" => "moe_audio"}.freeze
     CLIP_ID = /\A[0-9A-Z]{4,}\z/
+    FAULTY = %w[500500021 567500009].freeze
 
     class << self
       def for(text, zhuyin: nil)
@@ -27,7 +28,7 @@ module Huayu
           next if readings.blank?
 
           pick = choose(text, readings, zhuyin)
-          next if pick.nil?
+          next if pick.nil? || FAULTY.include?(pick["id"])
 
           return Clip.new(
             scope:,

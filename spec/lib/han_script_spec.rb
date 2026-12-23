@@ -53,4 +53,12 @@ RSpec.describe HanScript do
   it "strips the marks for plain text" do
     expect(described_class.plain("〘電話〙は日本語と同じ")).to(eq("電話は日本語と同じ"))
   end
+
+  it "keeps a Japanese line without kana in the Japanese face beside a Latin name or label" do
+    ["TOCFL公式模試", "A · 第1回", "私、僕 (pron.)", "居留証（ARC）"].each do |line|
+      expect(mandarin(line, :ja)).to(eq([]))
+    end
+
+    expect(mandarin("hǎo 好", :ja)).to(eq(%w[好]))
+  end
 end

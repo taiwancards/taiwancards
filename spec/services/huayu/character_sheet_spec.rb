@@ -229,6 +229,64 @@ RSpec.describe Huayu::CharacterSheet do
     expect(row.more.sole.note).to(have_attributes(label: "surname", definition: "姓。"))
   end
 
+  describe "a gloss that keeps a sense of another reading" do
+    def meaning_of(text, zhuyin, pinyin, readings, meaning, locale: :de)
+      chars = text.chars.zip(readings).map { |char, known|
+        character(
+          char,
+          60,
+          readings: {"zhuyin" => known.first},
+          data: {"readings" => known.map { |reading| {"zhuyin" => reading} }}
+        )
+      }
+      link(word(text, zhuyin, pinyin, {"tbcl_grade" => 1}, meanings: {locale.to_s => meaning}), *chars)
+      list = [{"traditional" => text.first, "level" => "基礎-第1級", "source" => "hanzi"}]
+      sheet_data["example_words"] = {text.first => [text]}
+      described_class.new(level: 1, locale:, list:).rows.sole.readings.flat_map(&:words).sole.meaning
+    end
+
+    it "prints only the sense of the reading that is shown" do
+      readings = [%w[ㄓㄠ ㄔㄠˊ], %w[ㄧㄤˊ]]
+
+      expect(
+        meaning_of(
+          "朝陽",
+          "ㄓㄠ ㄧㄤˊ",
+          "zhāoyáng",
+          readings,
+          "Morgensonne; (cháoyáng) der Sonne zugewandt; Sonne"
+        )
+      )
+        .to(eq("Morgensonne; Sonne"))
+    end
+
+    it "keeps a sense marked with the reading that is shown" do
+      readings = [%w[ㄓㄠ ㄔㄠˊ], %w[ㄧㄤˊ]]
+
+      expect(
+        meaning_of("朝陽", "ㄔㄠˊ ㄧㄤˊ", "cháoyáng", readings, "(cháoyáng) der Sonne zugewandt")
+      )
+        .to(eq("(cháoyáng) der Sonne zugewandt"))
+    end
+
+    it "does not take a word in brackets for a reading the characters do not have" do
+      gloss = "đỉnh; (toán) điểm cực đại"
+
+      expect(Huayu::Zhuyin.from_pinyin("toán").split.size).to(eq(2))
+      expect(
+        meaning_of(
+          "頂點",
+          "ㄉㄧㄥˇ ㄉㄧㄢˇ",
+          "dǐngdiǎn",
+          [%w[ㄉㄧㄥˇ], %w[ㄉㄧㄢˇ]],
+          gloss,
+          locale: :vi
+        )
+      )
+        .to(eq(gloss))
+    end
+  end
+
   it "leaves the characters of the earlier levels out of a later level" do
     list = [["你好", 1], ["好水", 2]].map { |text, level|
       {"traditional" => text, "level" => "基礎-第#{level}級", "source" => "word"}

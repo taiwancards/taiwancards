@@ -125,32 +125,10 @@
 
     section.space-y-4
       h2.text-lg.font-semibold = t("hanzi.strokes_title")
-      p.max-w-3xl.text-sm.leading-relaxed.text-muted-foreground = s.note("basic_eight")
+      = link_to t("nav.item_lede.copybook"), copybook_path, class: "inline-flex min-h-11 items-center text-sm text-brand hover:underline md:min-h-0"
       .rounded-2xl.border.p-4 class="border-amber-500/50 bg-amber-500/5"
         p.text-sm.leading-relaxed = s.note("tw_vs_cn")
         p.mt-2.text-sm.leading-relaxed = s.note("false_friend")
-
-      - [["strokes_basic", s.strokes_basic], ["strokes_compound", s.strokes_compound]].each do |key, rows|
-        - next if rows.empty?
-        .space-y-2
-          h3.text-sm.font-semibold.uppercase.tracking-wide.text-muted-foreground
-            = t("hanzi.#{key}")
-            span.ml-2.font-normal = rows.size
-          .grid.gap-2 class="sm:grid-cols-2 lg:grid-cols-3"
-            - rows.each do |row|
-              .rounded-xl.border.border-border.p-3
-                .flex.flex-wrap.items-baseline.gap-x-2
-                  - if row["glyph"].present?
-                    span.text-2xl.leading-none.text-brand lang="zh-TW" = row["glyph"]
-                  span.font-semibold lang="zh-TW" = row["text"]
-                  span.zhuyin.text-xs.text-brand lang="zh-TW" = row["zhuyin"]
-                  span.pinyin.text-xs.text-muted-foreground = row["pinyin"]
-                  - if row["example"].present?
-                    = link_to character_path(row["example"]), class: "ml-auto shrink-0 text-lg font-semibold hover:text-brand", lang: "zh-TW" do
-                      = row["example"]
-                p.mt-1.text-xs.leading-relaxed.text-muted-foreground = s.text(row)
-                - if s.note_for(row).present?
-                  p.mt-1.text-xs.leading-relaxed.text-amber-600 = s.note_for(row)
 
       .space-y-3.rounded-2xl.border.border-border.p-4
         h3.text-sm.font-semibold.uppercase.tracking-wide.text-muted-foreground = t("hanzi.watch_title")

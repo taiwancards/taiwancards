@@ -1,0 +1,32 @@
+en:
+  nav:
+    listening_drill: "Hear and choose"
+  listening_drill:
+    title: "Hear it, choose it"
+    lede: "You hear a real recording of a word and choose what was said. A round is up to 20 words and takes about three minutes."
+    sets_label: "What to practice"
+    suggested: "start here"
+    sets:
+      tones: "All tone pairs"
+      t14: "Tones 1 and 4"
+      t23: "Tones 2 and 3"
+      t34: "Tones 3 and 4"
+      aspiration: "ㄅ or ㄆ, ㄉ or ㄊ…"
+      sibilants: "ㄐ, ㄓ or ㄗ"
+      an_ang: "ㄢ or ㄤ"
+    next: "Next"
+    again: "Another round"
+    results: "Your answers so far: right / heard"
+    why:
+      t12: "The first tone is high from start to end. The second starts lower and climbs."
+      t13: "The first tone stays at the top of the voice, the third stays at the bottom."
+      t14: "Both start high. The first tone stays there, the fourth drops."
+      t23: "Both start low. The second tone climbs toward the end, the third stays down."
+      t24: "Listen to the end: the second tone goes up, the fourth goes down."
+      t34: "The fourth tone starts high and falls. The third is low almost from the start."
+      third: "Both characters have a third tone. Before another third tone the first one is said as a second, so it rises."
+      aspiration: "Listen for the puff of air before the vowel: ㄆ ㄊ ㄎ ㄑ ㄔ ㄘ have it, ㄅ ㄉ ㄍ ㄐ ㄓ ㄗ do not."
+      curled_front: "ㄐ ㄑ ㄒ sound light and thin, with the tongue close to the front of the palate. ㄓ ㄔ ㄕ sound darker, with the tip of the tongue drawn back."
+      curled_flat: "ㄗ ㄘ ㄙ are a sharp hiss right behind the teeth. ㄓ ㄔ ㄕ are a lower, darker hiss from further back."
+      flat_front: "ㄗ ㄘ ㄙ are a sharp hiss right behind the teeth. ㄐ ㄑ ㄒ are softer, as if a short “ee” were hiding in them."
+      an_ang: "ㄢ ends with the tip of the tongue behind the teeth. ㄤ ends far back in the mouth and rings longer."

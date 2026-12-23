@@ -69,7 +69,16 @@ RSpec.describe NavHelper do
       nav = as(user).language_nav
 
       expect(item_paths(nav, "sounds")).to(
-        eq([practice_zhuyin_path, tones_path, pronunciation_path, practice_dictation_path, practice_numbers_path])
+        eq(
+          [
+            practice_zhuyin_path,
+            tones_path,
+            practice_listening_path,
+            pronunciation_path,
+            practice_dictation_path,
+            practice_numbers_path
+          ]
+        )
       )
       expect(tab_paths(nav, "sounds", practice_zhuyin_path)).to(
         eq([practice_zhuyin_path, zhuyin_training_path, practice_drill_path, syllables_path])
@@ -84,7 +93,9 @@ RSpec.describe NavHelper do
     expect(item_paths(nav, "characters")).to(
       eq([writing_path, practice_typing_path, cangjie_lessons_path, variants_path])
     )
-    expect(tab_paths(nav, "characters", writing_path)).to(eq([writing_path, hanzi_path]))
+    expect(tab_paths(nav, "characters", writing_path)).to(
+      eq([writing_path, copybook_path, copybook_sheet_path, hanzi_path])
+    )
     expect(tab_paths(nav, "characters", cangjie_lessons_path)).to(eq([cangjie_lessons_path, cangjie_path]))
 
     I18n.with_locale(:ja) { expect(item_paths(as(learner).language_nav, "characters")).to(include(kanji_path)) }
@@ -198,6 +209,7 @@ RSpec.describe NavHelper do
       tones_path,
       tones_drill_path,
       writing_path,
+      copybook_path,
       hanzi_path,
       cangjie_lessons_path,
       cangjie_path,

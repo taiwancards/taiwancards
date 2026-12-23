@@ -1,0 +1,56 @@
+vi:
+  exams:
+    jump: "Đến cấp độ của bạn"
+    kinds:
+      real: "Câu hỏi từ đề thi thật"
+      bank: "Ngân hàng câu hỏi chính thức"
+    kind_hints:
+      real: "Câu hỏi của các kỳ thi TOCFL trước đây do ủy ban công bố. Hãy chọn dạng câu hỏi rồi chọn bộ."
+      bank: "Câu hỏi luyện tập chính thức, không trùng với các đề thi thử ở trên. Hãy chọn dạng câu hỏi rồi chọn bộ."
+    credits:
+      real: "Câu hỏi của các kỳ thi TOCFL trước đây do 國家華語測驗推動工作委員會 (Ủy ban Công tác Thúc đẩy Kỳ thi Năng lực Hoa ngữ Quốc gia) biên soạn, đăng tại đây để bạn học miễn phí."
+      bank: "Câu hỏi luyện tập do 國家華語測驗推動工作委員會 (Ủy ban Công tác Thúc đẩy Kỳ thi Năng lực Hoa ngữ Quốc gia) biên soạn, đăng tại đây để bạn học miễn phí."
+      speaking: "Đề nói, bản ghi âm và nhận xét do 國家華語測驗推動工作委員會 (Ủy ban Công tác Thúc đẩy Kỳ thi Năng lực Hoa ngữ Quốc gia) biên soạn, đăng tại đây để bạn học miễn phí."
+    source_link: "Xem trên trang chính thức của TOCFL"
+    practice_hint_reading: "Chuyển qua lại giữa các câu và kiểm tra đáp án bất cứ lúc nào."
+    types:
+      picture: "Câu hỏi theo tranh"
+      exchange: "Đối đáp ngắn"
+      conversation: "Hội thoại có tranh"
+      dialogue: "Hội thoại"
+      talk: "Bài nói và thông báo"
+      sentence: "Hiểu từng câu"
+      gaps: "Điền vào chỗ trống"
+      paragraph: "Hoàn thành đoạn văn"
+      text: "Đọc hiểu"
+    guides:
+      title: "Tài liệu học chính thức cho Band B"
+      body: "Mười bài miễn phí về các chủ đề đời thường, gồm hội thoại, bài đọc, từ vựng và bài tập. Bấm vào số để mở từng phần dạng PDF trên trang chính thức của TOCFL."
+    speaking:
+      title: "Luyện nói TOCFL"
+      teaser: "Đề chính thức, đúng thời gian chính thức. Ghi âm câu trả lời rồi nghe bài mẫu đã được chấm điểm."
+      lede: "Đề chính thức, đúng thời gian chính thức: chuẩn bị, rồi nói cho đến khi hết giờ. Bản ghi âm chỉ nằm trên thiết bị này và sẽ bị xóa khi bạn đóng trang. Hãy nghe lại và so với các bài mẫu do ủy ban khảo thí chấm điểm."
+      prepare: "Chuẩn bị %{seconds} giây"
+      straight_away: "Nói ngay"
+      answer: "Trả lời %{seconds} giây"
+      finish: "Xong"
+      yours: "Bản ghi âm của bạn"
+      samples: "Bài mẫu kèm điểm"
+      score: "Điểm: %{score}"
+      types:
+        answer: "Trả lời câu hỏi"
+        experience: "Kể về trải nghiệm"
+        picture: "Miêu tả tranh"
+        opinion: "Nêu ý kiến"
+      room:
+        start: "Bắt đầu"
+        again: "Ghi âm lại"
+        asking: "Hãy cho phép trình duyệt dùng micro"
+        preparing: "Chuẩn bị"
+        recording: "Mời bạn nói"
+        broken: "Ghi âm không thành công. Hãy thử lại."
+    player:
+      explanation: "Giải thích chính thức"
+      misprint: "Bản chính thức in nhầm đáp án (%{printed}). Đáp án đúng là (%{key})."
+      review_all: "Tất cả các câu"
+      review_missed: "Chỉ câu sai (%{count})"

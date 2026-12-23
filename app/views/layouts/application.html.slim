@@ -22,7 +22,7 @@ html lang=I18n.locale class=html_preference_classes
     = javascript_importmap_tags
 
   body.min-h-dvh.bg-background.text-foreground.antialiased data-controller="offline-boot page-view" data-page-view-url-value=page_view_path(locale: nil)
-    - if !turbo_native_app? && !content_for?(:full_bleed)
+    - unless content_for?(:full_bleed)
       a.sr-only.focus:not-sr-only.focus:fixed.focus:left-4.focus:top-2.focus:z-50.focus:inline-flex.focus:min-h-11.focus:items-center.focus:rounded-lg.focus:bg-primary.focus:px-4.focus:text-sm.focus:font-semibold.focus:text-primary-foreground href="#main"
         = t("nav.skip_to_content")
       = render "shared/header"
@@ -39,16 +39,15 @@ html lang=I18n.locale class=html_preference_classes
         = render "shared/flash"
         = render "shared/lesson_return"
         = yield
-    - unless turbo_native_app?
-      - unless content_for?(:full_bleed)
-        = render "shared/footer"
-      = render "shared/bottom_nav" unless content_for?(:without_tabs)
-      = render "shared/desk_sheet" if authenticated?
-      - if authenticated? && !content_for?(:full_bleed)
-        = render "shared/local_reset"
-        - unless impersonating?
-          div hidden=true data-controller="time-zone" data-time-zone-current-value=current_user.time_zone data-time-zone-url-value=time_zone_path(locale: nil)
-        - if language_dialog?
-          = render "shared/language_dialog"
-        - if changelog_announcement?
-          = turbo_frame_tag("changelog", src: changelog_news_path(locale: nil), target: "_top")
+    - unless content_for?(:full_bleed)
+      = render "shared/footer"
+    = render "shared/bottom_nav" unless content_for?(:without_tabs)
+    = render "shared/desk_sheet" if authenticated?
+    - if authenticated? && !content_for?(:full_bleed)
+      = render "shared/local_reset"
+      - unless impersonating?
+        div hidden=true data-controller="time-zone" data-time-zone-current-value=current_user.time_zone data-time-zone-url-value=time_zone_path(locale: nil)
+      - if language_dialog?
+        = render "shared/language_dialog"
+      - if changelog_announcement?
+        = turbo_frame_tag("changelog", src: changelog_news_path(locale: nil), target: "_top")

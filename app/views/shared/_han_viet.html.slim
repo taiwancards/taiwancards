@@ -1,0 +1,7 @@
+- bridge = Locales.han_viet? ? Huayu::CharacterSheet.bridge(local_assigns.fetch(:text)) : nil
+- if bridge&.form.present?
+  div class=local_assigns.fetch(:css, "text-sm") data-han-viet="true"
+    span.text-muted-foreground = "#{t("han_viet.label")}: "
+    span.font-medium = bridge.form
+    - if local_assigns[:note] && bridge.note.present?
+      span.text-muted-foreground = " · #{bridge.note}"

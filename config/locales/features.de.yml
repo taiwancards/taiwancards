@@ -8,13 +8,13 @@ de:
           body: "Wörterbücher und die Schreibweise der Zeichen folgen den Daten des taiwanischen Bildungsministeriums, Wörter und Grammatik seinen TOCFL- und TBCL-Listen. Nicht irgendeinem anonymen Stapel."
         real:
           title: "Nur echte Stimmen und echte Texte"
-          body: "Keine einzige synthetische Stimme: Die Wörter sprechen die Sprecherinnen und Sprecher aus dem staatlichen Wörterbuch des Bildungsministeriums, und Sätze und Prüfungsaufgaben klingen genau so, wie echte Menschen sie aufgenommen haben. Wo es keine Aufnahme gibt, gibt es auch keinen Button zum Abspielen. Die Beispiele sind aus offiziellen Datensätzen und großen Korpora ausgewählt, in denen Taiwan wirklich spricht und schreibt. Nichts Generiertes, kein KI-Slop, keine x-beliebigen KI-Übersetzungen."
+          body: "Keine einzige synthetische Stimme: Die Wörter sprechen die Sprecherinnen und Sprecher aus dem staatlichen Wörterbuch des Bildungsministeriums, und Sätze und Prüfungsaufgaben klingen genau so, wie echte Menschen sie aufgenommen haben. Wo es keine Aufnahme gibt, gibt es auch keinen Button zum Abspielen. Fast alle Beispiele sind aus offiziellen Datensätzen und großen Korpora ausgewählt, in denen Taiwan wirklich spricht und schreibt. Nichts Generiertes, kein KI-Slop, keine x-beliebigen KI-Übersetzungen."
         measured:
           title: "Gemessen, nicht geschätzt"
           body: "Stufen, Schwierigkeit und Reihenfolge der Wörter sind aus einem taiwanischen Korpus abgeleitet, das wir selbst aufgebaut und vermessen haben: Häufigkeit, Streuung, Kollokationsstärke, Stilebene. Auch deine Aussprache bewerten akustische Messungen im Vergleich mit echten Sprecherinnen und Sprechern aus Taiwan, nicht das Raten eines neuronalen Netzes."
         written:
           title: "Für deutsche Muttersprachler geschrieben"
-          body: "Keine Übersetzung aus dem Englischen und kein Wort-für-Wort-Google-Translate, sondern eine durchgehend kuratierte Fassung für deutsche Muttersprachler. Phonetik, Grammatik und alles andere sind vom Deutschen aus erklärt. Wenn Deutsch deine Muttersprache ist, stell die Oberfläche also ruhig auf Deutsch um und genieß alles, was es hier gibt."
+          body: "Keine gedankenlose Google-Übersetzung und auch nicht ein und derselbe Text für alle Sprachen. Phonetik, Grammatik und alles andere sind vom Deutschen aus erklärt; Übersetzungen und Erläuterungen wurden mehrmals durchgesehen und mit taiwanischen Quellen abgeglichen. Wenn Deutsch deine Muttersprache ist, stell die Oberfläche also ruhig auf Deutsch um und genieß alles, was es hier gibt."
         open:
           title: "Kein vibe-gecodetes Karteikartenprojekt"
           body: "Sauberer Code mit Tests und ein sorgsamer Umgang mit deinen Daten: keine Tracker, keine Werbung, kein Verkauf deiner Daten. Alles ist offen und von einem Menschen gemacht. Eigenständig veröffentlicht sind diese Bibliotheken und Datensätze: taiwan-strokes (Strichfolge), twsyllables (die Silben des taiwanischen Mandarin), twngrams (Häufigkeiten aus einem taiwanischen Korpus), twfilter (wählt taiwanische Texte aus), dsprb und dtwrb (zerlegen und vergleichen Audiosignale). Nimm sie, prüf sie, nutz sie."
@@ -100,8 +100,8 @@ de:
           papers:
             term: "Echte Prüfungen"
             body:
-              one: "%{number} Prüfung mit den Originalaufnahmen, Timer und den offiziellen Bestehensgrenzen – wie am echten Prüfungstag."
-              other: "%{number} Prüfungen mit den Originalaufnahmen, Timer und den offiziellen Bestehensgrenzen – wie am echten Prüfungstag."
+              one: "%{number} Prüfung mit den Originalaufnahmen, Timer und den offiziellen Bestehensgrenzen – wie am echten Prüfungstag. Dazu echte Prüfungsfragen und die offizielle Aufgabensammlung nach Typ sowie Aufgaben zum Sprechen."
+              other: "%{number} Prüfungen mit den Originalaufnahmen, Timer und den offiziellen Bestehensgrenzen – wie am echten Prüfungstag. Dazu echte Prüfungsfragen und die offizielle Aufgabensammlung nach Typ sowie Aufgaben zum Sprechen."
           plan:
             term: "Prüfungsplan und Wortlisten"
             body: "Gib Stufe und Prüfungstag an, und du bekommst ein Tagespensum und siehst, wie prüfungsreif du auf jeder Stufe bist. Dazu die Wortlisten von TOCFL und TBCL, Stufe für Stufe mit deinem Fortschritt."

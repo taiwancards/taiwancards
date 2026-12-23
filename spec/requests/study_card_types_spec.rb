@@ -52,6 +52,43 @@ RSpec.describe "Card types per facet" do
     end
   end
 
+  context("with a word of several readings") do
+    let(:facets) { %w[recognition] }
+    let(:readings) {
+      [
+        {"zhuyin" => "ㄔ", "pinyin" => "chī"},
+        {"zhuyin" => "ㄐㄧˊ", "pinyin" => "jí"},
+        {"zhuyin" => "ㄑㄧˋ", "pinyin" => "qì"}
+      ]
+    }
+    let(:lexeme) {
+      create(
+        :lexeme,
+        kind: :character,
+        text: "吃",
+        meanings: {"en" => "to eat"},
+        readings: readings.first,
+        data: {"readings" => readings}
+      )
+    }
+    let(:card) { Nokogiri::HTML(response.body) }
+
+    before do
+      LexemeSense.create!(lexeme:, position: 0, reading: "chī", meanings: {"en" => "to chew and swallow"})
+      LexemeSense.create!(lexeme:, position: 1, reading: "jí", meanings: {"en" => "(jí) to stutter"})
+      deck.add_lexemes([lexeme.id])
+    end
+
+    it "explains the second reading and leaves out one without a meaning" do
+      study
+
+      others = card.css("[data-other-readings] p").map { |line| line.text.squish }
+      expect(others).to(eq(["ㄐㄧˊto stutter"]))
+      expect(card.text).not_to(include("ㄔ · ㄐㄧˊ"))
+      expect(card.text).not_to(include("ㄑㄧˋ"))
+    end
+  end
+
   context("with a listening facet") do
     let(:facets) { %w[listening] }
 
