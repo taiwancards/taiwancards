@@ -1,0 +1,42 @@
+[
+  {
+    "id": "stele",
+    "title": "曹全碑",
+    "writer": null,
+    "date": "185",
+    "script": "clerical",
+    "kind": "rubbing",
+    "holder": "某館",
+    "institution": "某館",
+    "source_url": "https://example.org/w",
+    "accessed": "2026-12-24",
+    "rights_words": "開放使用",
+    "decision": "taken",
+    "file": "stele-1a2b3c4d.jpg",
+    "width": 1600,
+    "height": 2400,
+    "characters": ["永"],
+    "note": {
+      "en": "A rubbing.",
+      "ru": "A rubbing. [ru]",
+      "vi": "A rubbing. [vi]",
+      "de": "A rubbing. [de]",
+      "ind": "A rubbing. [ind]",
+      "ja": "A rubbing. [ja]"
+    }
+  },
+  {
+    "id": "letter",
+    "title": "行書信札",
+    "writer": "某人",
+    "date": "185",
+    "script": "running",
+    "kind": "rubbing",
+    "holder": "某館",
+    "institution": "某館",
+    "source_url": "https://example.org/w",
+    "accessed": "2026-12-24",
+    "rights_words": "開放使用",
+    "decision": "link"
+  }
+]

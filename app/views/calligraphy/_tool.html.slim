@@ -1,0 +1,14 @@
+- picked = local_assigns.fetch(:picked)
+article.min-w-0.space-y-2.rounded-xl.border.border-border.bg-card.p-4.scroll-mt-28[
+  id=(tool.key unless picked) class=("max-w-xl" if picked) hidden=picked
+  data-tool-chooser-target="panel" data-tool=tool.key ]
+  h3.font-semibold = mark_script(tool.name)
+  - if picked
+    p.text-sm.font-medium.text-muted-foreground = t("calligraphy.behaviors.#{tool.behavior}")
+  p.text-sm.leading-relaxed = mark_script(tool.shows)
+  - if calligraphy_cell(tool)
+    p.text-sm.text-muted-foreground = calligraphy_cell(tool)
+  .flex.flex-wrap.gap-2
+    = calligraphy_sheet_link(t(tool.cell ? "calligraphy.open_sheet" : "calligraphy.try_sizes"), calligraphy_sheet_path(tool.sheet || "preset=sizes"))
+    - if tool.brush? && Huayu::Calligraphy.size_rule && calligraphy_linkable?("brush")
+      = link_to t("calligraphy.size.title"), calligraphy_brush_path(anchor: "brush-size-helper"), class: CalligraphyHelper::BUTTON

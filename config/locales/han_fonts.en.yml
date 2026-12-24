@@ -1,0 +1,20 @@
+en:
+  han_fonts:
+    lede: "Choose the font for Mandarin characters across the site. Practice sheets and stroke guides always stay in TW-Kai, because that is the shape to copy when you write."
+    categories:
+      reading:
+        title: "For reading"
+        note: "Good for every day: the characters stay easy to tell apart on every page."
+      beauty:
+        title: "For beauty"
+        note: "These fonts are lovely to look at, but they are not the best choice for the interface and everyday study. You can still set one."
+    maker: "Made by"
+    details: "About this font"
+    seen: "The style"
+    suits: "Suits"
+    recommended: "Recommended"
+    chosen: "Your font"
+    apply: "Use this font"
+    download: "Download %{size} and use"
+    loading: "The font is downloading…"
+    failed: "The font did not download, so your current one stays. Check the connection and try again."

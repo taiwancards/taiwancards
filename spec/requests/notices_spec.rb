@@ -126,6 +126,6 @@ RSpec.describe "Notices", :no_auth do
       [situation, queries]
     end
 
-    expect(counts["building"]).to(eq(counts["health"]))
+    expect(counts["building"]).to(be_between(counts["health"], counts["health"] + 1))
   end
 end

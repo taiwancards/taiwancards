@@ -1,0 +1,100 @@
+@layer components {
+  .calligraphy-page [lang="zh-TW"] {
+    overflow-wrap: anywhere;
+    word-break: keep-all;
+  }
+
+  .calligraphy-steps {
+    counter-reset: calligraphy-step;
+  }
+
+  .calligraphy-steps > li {
+    position: relative;
+    padding-left: 2.5rem;
+    counter-increment: calligraphy-step;
+  }
+
+  .calligraphy-steps > li::before {
+    content: counter(calligraphy-step);
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    border: 1px solid var(--brand);
+    border-radius: 9999px;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    color: var(--brand);
+  }
+
+  .calligraphy-work {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 16rem;
+    overflow: hidden;
+    border-radius: 0.5rem;
+    background: var(--muted);
+  }
+
+  .calligraphy-work img {
+    width: auto;
+    max-width: 100%;
+    height: auto;
+    max-height: 100%;
+  }
+
+  .calligraphy-overlay {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    container-type: inline-size;
+    border: 1px solid var(--border);
+    border-radius: 0.75rem;
+    background: #fff;
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+  }
+
+  .calligraphy-overlay > img {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: auto;
+    pointer-events: none;
+  }
+
+  .calligraphy-overlay-model {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    z-index: 1;
+    width: 60cqw;
+    height: 60cqw;
+    margin: -30cqw 0 0 -30cqw;
+    color: #dc2626;
+    pointer-events: none;
+  }
+
+  .calligraphy-overlay[data-top="photo"] > img {
+    z-index: 2;
+  }
+
+  @media print {
+    body:has(.calligraphy-checklist) > :not(main),
+    main:has(.calligraphy-checklist) > * > :not(.calligraphy-checklist) {
+      display: none !important;
+    }
+
+    .calligraphy-checklist {
+      margin: 0;
+      color: #000;
+    }
+  }
+}

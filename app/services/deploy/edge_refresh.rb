@@ -3,6 +3,7 @@
 module Deploy
   module EdgeRefresh
     DELAY = 90
+    HOST_MARKERS = %w[RENDER KAMAL_VERSION].freeze
 
     module_function
 
@@ -25,6 +26,8 @@ module Deploy
       purged
     end
 
-    def due? = Rails.env.production? && ENV["RENDER"].present? && DerivedCaches.edge_configured?
+    def due? = Rails.env.production? && hosted? && DerivedCaches.edge_configured?
+
+    def hosted? = HOST_MARKERS.any? { |name| ENV[name].present? }
   end
 end

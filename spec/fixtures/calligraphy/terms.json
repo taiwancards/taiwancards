@@ -1,0 +1,22 @@
+{
+  "groups": [
+    {
+      "key": "brushes",
+      "title": {
+        "en": "Brushes",
+        "ru": "Brushes [ru]",
+        "vi": "Brushes [vi]",
+        "de": "Brushes [de]",
+        "ind": "Brushes [ind]",
+        "ja": "Brushes [ja]"
+      },
+      "terms": ["兼毫", "毛筆"],
+      "ja_notes": {
+        "毛筆": {
+          "kind": "same",
+          "note": "日本語の「筆」です。"
+        }
+      }
+    }
+  ]
+}

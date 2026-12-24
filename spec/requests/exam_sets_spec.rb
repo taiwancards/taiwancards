@@ -131,7 +131,8 @@ RSpec.describe "Official TOCFL practice sets" do
       get("/exams/bank-a-reading-gaps-1")
 
       credit = page.at("[data-exam-credit='bank']")
-      expect(credit.text).to(include("國家華語測驗推動工作委員會", "free study"))
+      expect(credit.text).to(include("國家華語測驗推動工作委員會"))
+      expect(credit.text).not_to(match(/©|free/))
       expect(credit.at("a")["href"]).to(eq("https://tocfl.edu.tw/tocfl/index.php/exam/test/page/1"))
       expect(page.at("h1").text).to(eq("Fill in the gaps · Set 1"))
       expect(page.css("input[name=mode]")).to(be_empty)

@@ -58,7 +58,7 @@
               = everyday_tag_label(tag)
 
     .flex.flex-wrap.items-center.gap-x-3.gap-y-1.text-xs.text-muted-foreground
-      - [[t("everyday.tier_core"), "bg-brand"], [t("everyday.taiwan_marked"), "bg-emerald-500"], [t("everyday.registers.vulgar"), "bg-red-500"]].each do |label, tone|
+      - [[t("everyday.tier_core"), "bg-brand"], [t("everyday.taiwan_marked"), "bg-emerald-500"], [t("everyday.registers.vulgar"), "bg-red-500"], [t("everyday.registers.insult"), "bg-amber-500"]].each do |label, tone|
         span.inline-flex.items-center class="gap-1.5"
           span.inline-block.rounded-full class="size-[5px] #{tone}"
           = label
@@ -81,26 +81,26 @@
         button.hit-area.inline-flex.items-center.gap-1.rounded-lg.border.border-border.px-3.py-1.text-xs.font-medium.transition-colors[
           type="button" data-action="menu#toggle" class="hover:bg-muted"
           title=t("everyday.make_deck", count: @lexemes.size) aria-label=t("everyday.make_deck_button") ]
-        span.text-sm.leading-none aria-hidden="true" +
-        span = t("everyday.make_deck_button")
+          span.text-sm.leading-none aria-hidden="true" +
+          span = t("everyday.make_deck_button")
 
-      .absolute.right-0.top-full.z-50.hidden.mt-1.rounded-xl.border.border-border.bg-background.p-4.shadow-xl[
-        class="w-[min(22rem,88vw)]" data-menu-target="panel" ]
-        = form_with url: desks_path, method: :post, class: "space-y-3" do |form|
-          p.text-sm.font-medium = t("everyday.make_deck", count: @lexemes.size)
-          p.text-xs.text-muted-foreground = t("everyday.make_deck_hint")
+        .absolute.right-0.top-full.z-50.hidden.mt-1.rounded-xl.border.border-border.bg-background.p-4.shadow-xl[
+          class="w-[min(22rem,88vw)]" data-menu-target="panel" ]
+          = form_with url: desks_path, method: :post, class: "space-y-3" do |form|
+            p.text-sm.font-medium = t("everyday.make_deck", count: @lexemes.size)
+            p.text-xs.text-muted-foreground = t("everyday.make_deck_hint")
 
-          - @lexemes.each do |lexeme|
-            = hidden_field_tag "lexeme_ids[]", lexeme.id, id: nil
+            - @lexemes.each do |lexeme|
+              = hidden_field_tag "lexeme_ids[]", lexeme.id, id: nil
 
-          = text_field_tag :name, default_deck_name, class: "w-full rounded-lg border border-border bg-card px-3 py-2 text-sm"
-          = render("shared/facet_picker", scope: "everyday")
+            = text_field_tag :name, default_deck_name, class: "w-full rounded-lg border border-border bg-card px-3 py-2 text-sm"
+            = render("shared/facet_picker", scope: "everyday")
 
-          .flex.flex-wrap.gap-2
-            = form.submit t("everyday.make_deck_button"), class: "rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground hover:opacity-90 cursor-pointer"
-            - if @collection.present?
-              = link_to t("everyday.study"), study_path(mode: "collection", collection_id: @collection.id),
-                class: "rounded-lg border border-border px-4 py-2 text-sm font-medium hover:bg-muted"
+            .flex.flex-wrap.gap-2
+              = form.submit t("everyday.make_deck_button"), class: "rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground hover:opacity-90 cursor-pointer"
+              - if @collection.present?
+                = link_to t("everyday.study"), study_path(mode: "collection", collection_id: @collection.id),
+                  class: "rounded-lg border border-border px-4 py-2 text-sm font-medium hover:bg-muted"
 
     - if @sort != "category"
       .grid class="gap-1.5 sm:grid-cols-2 lg:grid-cols-3"
@@ -114,7 +114,7 @@
             summary.flex.cursor-pointer.list-none.items-baseline.gap-x-2.px-3.py-2 class="[&::-webkit-details-marker]:hidden hover:bg-muted/40"
               h2.text-sm.font-semibold.uppercase.tracking-wide
                 - if @area
-                  = group.present? ? everyday_tag_label(group) : t("everyday.other")
+                  = group.present? ? everyday_tag_label(group) : t(@sections.one? ? "everyday.domains.#{@area}" : "everyday.other")
                 - else
                   = t("everyday.domains.#{group}", default: t("everyday.other"))
               - if @area && group.present?

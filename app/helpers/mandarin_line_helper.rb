@@ -13,13 +13,13 @@ module MandarinLineHelper
   def mandarin_word(text, content = text) = Huayu::LineBreaks::Unit.new(text:, kind: :core, content:)
 
   def mandarin_tokens(tokens)
-    mandarin_line(
-      tokens.flat_map { |token|
-        next Huayu::LineBreaks.literals(token.text) if token.kind == :literal
+    mandarin_line(tokens.flat_map { |token| mandarin_token_units(token) { yield(token) } })
+  end
 
-        [mandarin_word(token.kind == :slot ? token.name : token.text, capture { yield(token) })]
-      }
-    )
+  def mandarin_token_units(token)
+    return Huayu::LineBreaks.literals(token.text) if token.kind == :literal
+
+    [mandarin_word(token.kind == :slot ? token.name : token.text, capture { yield(token) })]
   end
 
   def mandarin_cloze(pieces)

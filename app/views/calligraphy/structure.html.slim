@@ -1,0 +1,19 @@
+.calligraphy-page.py-6.space-y-8
+  = render("calligraphy/head", page: "structure")
+  .grid.items-start.gap-4 class="lg:grid-cols-2"
+    - @rules.each do |rule|
+      article.min-w-0.space-y-3.rounded-xl.border.border-border.bg-card.p-4.scroll-mt-28 id=rule.key
+        h2.text-lg.font-semibold
+          = mark_script(rule.title)
+          =< tag.span(rule.term, lang: "zh-TW", class: "text-muted-foreground")
+        p.text-sm.leading-relaxed = mark_script(rule.body)
+        - if rule.examples.any?
+          .flex.flex-wrap.items-start.gap-2
+            - rule.examples.each do |character|
+              = render("calligraphy/strokes_of", character:)
+          = render("calligraphy/label", key: "standard_form")
+          div
+            = calligraphy_sheet_link(t("calligraphy.open_sheet"), copybook_sheet_path(text: rule.examples.join))
+        - if rule.videos.any?
+          = render("calligraphy/videos", videos: rule.videos, grid: "grid gap-3")
+  = render("calligraphy/downloads", page: "structure")

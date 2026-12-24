@@ -28,8 +28,11 @@ module Huayu
       health
       leisure
       faith
+      intimacy
+      lgbt
     ]
       .freeze
+    FORM_LABELS = %w[register insult domain].freeze
 
     private
 
@@ -46,7 +49,7 @@ module Huayu
       lexeme.data = if homonym
         split(lexeme.data, entry, metadata(entry))
       else
-        lexeme.data.merge(metadata(entry)).except(Lexeme::PAGE_KEY)
+        lexeme.data.except("insult").merge(metadata(entry)).except(Lexeme::PAGE_KEY)
       end
 
       lexeme.save! if lexeme.changed?
@@ -73,9 +76,27 @@ module Huayu
         )
         counterpart = kind == "abbr" ? "full" : "abbr"
         variant.data = variant.data.merge("variant_of" => lexeme.text, counterpart => back_reference(lexeme))
+        variant.data = variant.data.except(*FORM_LABELS).merge(form_labels(lexeme)) if labeled_by_form?(variant)
         variant.save! if variant.changed?
         @upserter.link_characters(variant)
       end
+    end
+
+    def labeled_by_form?(variant)
+      (variant.sources & Lexeme::PAGE_SOURCES) == [SOURCE] &&
+        variant.data["placements"].blank? &&
+        !variant.page_side? &&
+        !variant.dictionary_word?
+    end
+
+    def form_labels(lexeme)
+      return {} unless lexeme.intimate_or_rude?
+
+      {
+        "register" => lexeme.page_register,
+        "insult" => (true if lexeme.page_insult?),
+        "domain" => lexeme.data["domain"]
+      }.compact
     end
 
     def back_reference(lexeme)
@@ -106,6 +127,7 @@ module Huayu
         "rank" => entry["rank"].presence&.to_i,
         "origin" => entry["origin"],
         "register" => entry["register"],
+        "insult" => (true if entry["insult"] == true),
         "domain" => entry["domain"].presence || "life",
         "china" => entry["china"].presence,
         "china_everyday" => entry["china_everyday"],

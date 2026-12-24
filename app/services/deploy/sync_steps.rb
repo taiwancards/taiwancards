@@ -2,10 +2,12 @@
 
 module Deploy
   module SyncSteps
-    Step = Data.define(:name, :task, :paths, :media_paths, :code) do
-      def initialize(name:, task:, paths: [], media_paths: [], code: [])
+    Step = Data.define(:name, :task, :paths, :media_paths, :code, :needs) do
+      def initialize(name:, task:, paths: [], media_paths: [], code: [], needs: [])
         super
       end
+
+      def absent? = sources.none?(&:exist?) || needs.any? { |relative| !AppData.path(relative).exist? }
 
       def sources = paths.map { |relative| AppData.path(relative) } +
         media_paths.map { |relative| AppData.media_path(relative) }
@@ -459,6 +461,13 @@ module Deploy
           app/services/huayu/grammar_importer.rb
           app/services/huayu/grammar_lessons.rb
         ]
+      ),
+      Step.new(
+        name: "place_gazetteer",
+        task: "huayu:import_place_gazetteer",
+        needs: %w[huayu/places.jsonl],
+        paths: %w[huayu/places.jsonl] + SEGMENTATION_SOURCES,
+        code: %w[app/services/huayu/place_gazetteer_importer.rb app/services/huayu/place_trust.rb]
       )
     ].freeze
 

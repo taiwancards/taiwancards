@@ -1,0 +1,28 @@
+.calligraphy-page.py-6.space-y-8
+  = render("calligraphy/head", page: "start")
+  = render("calligraphy/blocks", blocks: @blocks)
+
+  - if @tools.any? && calligraphy_linkable?("tools")
+    section.space-y-3 data-controller="tool-chooser"
+      h2.text-lg.font-semibold = t("calligraphy.in_hand")
+      = render("calligraphy/chooser", tools: @tools)
+      div aria-live="polite"
+        - @tools.each do |tool|
+          = render("calligraphy/tool", tool:, picked: true)
+
+  - if @steps.any?
+    section.space-y-4
+      h2.text-lg.font-semibold = t("calligraphy.path")
+      ol.calligraphy-steps.max-w-3xl.space-y-5
+        - @steps.each do |step|
+          li.min-h-7.space-y-1.scroll-mt-28 id=step.key
+            h3.font-semibold = mark_script(step.title)
+            p.text-sm.leading-relaxed = mark_script(step.body)
+            - links = step.links.select { |link| link["sheet"] || calligraphy_linkable?(link["page"]) }
+            - if links.any?
+              .flex.flex-wrap.gap-2.pt-1
+                - links.each do |link|
+                  - if link["sheet"]
+                    = calligraphy_sheet_link(t("calligraphy.open_sheet"), calligraphy_sheet_path(link["sheet"]))
+                  - else
+                    = link_to calligraphy_title(link["page"]), calligraphy_page_path(link["page"]), class: CalligraphyHelper::CHIP

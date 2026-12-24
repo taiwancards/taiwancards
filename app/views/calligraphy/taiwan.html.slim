@@ -1,0 +1,13 @@
+.calligraphy-page.py-6.space-y-8
+  = render("calligraphy/head", page: "taiwan")
+  = render("calligraphy/blocks", blocks: @blocks)
+  - if @places.any?
+    section.space-y-3
+      h2.text-lg.font-semibold = t("calligraphy.places")
+      .grid.items-start.gap-4 class="sm:grid-cols-2 lg:grid-cols-3"
+        - @places.each do |place|
+          article.min-w-0.space-y-1.rounded-xl.border.border-border.bg-card.p-4 id=place.key
+            h3.text-lg.font-semibold = link_to place.name, place.url, class: "hover:underline", lang: "zh-TW", rel: "noopener"
+            p.text-xs.text-muted-foreground lang="zh-TW" = place.city
+            p.text-sm.leading-relaxed = mark_script(place.body)
+  = render("calligraphy/downloads", page: "taiwan")

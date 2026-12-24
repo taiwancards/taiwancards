@@ -1,0 +1,10 @@
+.copy-large.copy-sizes
+  - Huayu::CopybookLayout::SIZES.each do |size|
+    div style=copybook_page_style(layout, cell: size)
+      .copy-size = "#{size} mm"
+      .copy-band
+        - layout.cells_wide(size).times do |at|
+          .copy-square
+            = copybook_guide(size)
+            - if at < 2
+              = copybook_character(entry, layout, css: "copy-trace", label: (entry.text if at.zero?))

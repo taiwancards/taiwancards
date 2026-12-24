@@ -144,7 +144,7 @@ module Huayu
     def analyze(row)
       id, text, data, kind = row
       stored = data["segments"]
-      own = text if kind == Lexeme.kinds.fetch("collocation")
+      own = text if kind == "collocation"
       units = if stored.is_a?(Array) && stored.any?
         stored
       else

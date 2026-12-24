@@ -22,6 +22,17 @@ RSpec.describe SharedAssets do
 
     expect(described_class.url_for("json", "cangjie5.json")).to(start_with("https://assets.example.test/json/"))
     expect(described_class.url_for("fonts", "tw-kai-full.woff2")).to(start_with("https://assets.example.test/fonts/"))
+    expect(described_class.url_for("calligraphy", "plan.pdf")).to(
+      eq("https://assets.example.test/calligraphy/plan.pdf")
+    )
+  end
+
+  it "keeps calligraphy files on this machine in development, before they are uploaded" do
+    with_base("https://assets.example.test")
+    allow(Rails.env).to(receive(:development?).and_return(true))
+
+    expect(described_class.url_for("calligraphy", "plan.pdf")).to(eq("/calligraphy/plan.pdf"))
+    expect(described_class.url_for("json", "cangjie5.json")).to(start_with("https://assets.example.test/json/"))
   end
 
   it "stamps each file with its own contents" do

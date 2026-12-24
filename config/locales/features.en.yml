@@ -1,5 +1,82 @@
 en:
   features:
+    showcase:
+      heading: "All of Taiwan in one dictionary"
+      lede: "Paste in any text from Taiwan. It splits into words on its own, and every word opens with a tap. Even the name of a village. Even the newest slang."
+      kinds:
+        abbreviation: "abbreviation"
+        place: "place"
+        hokkien: "from Hokkien"
+        food: "food"
+        everyday: "everyday"
+        slang: "slang"
+      switch: "Sample texts"
+      pause: "Pause"
+      play: "Play"
+      passages:
+        market:
+          label: "Market"
+          translation: "No drive through the Hsuehshan Tunnel today, and you can still buy real Sanxing scallions and Yilan smoked duck that gets tastier the longer you chew. So handy! Can't wait to come back to the next fair for more good finds."
+          caption: "Visitors at a Yilan farm fair in New Taipei, 2019, as the city told it"
+        train:
+          label: "Train"
+          translation: "Taiwan Railway sold close to nine million bento boxes last year. That's no small thing! The biggest bento shop in all of Taiwan is the railway."
+          caption: "A legislator to the head of Taiwan Railway, Legislative Yuan, 2024"
+        typhoon:
+          label: "Typhoon"
+          translation: "Everywhere, people are on Facebook begging for a day off, gushing over how handsome or beautiful their mayors are, all hoping for a generous call on the typhoon day…"
+          caption: "A legislator to the Minister of Labor, Legislative Yuan, 2024"
+        chips:
+          label: "TSMC"
+          translation: "Look: in 2023, TSMC's plants in Taiwan had 2,463 newborns, 1.8% of all the babies born here. And it's a private company, you know!"
+          caption: "A legislator, Legislative Yuan, 2024"
+      glosses:
+        雪隧: "Hsuehshan Tunnel, the road to Yilan"
+        正港: "the real thing (Taiwanese Hokkien)"
+        三星蔥: "scallions of Sanxing, Yilan's pride"
+        宜蘭: "Yilan, county past the mountains from Taipei"
+        鴨賞: "Yilan's salted smoked duck"
+        好康: "a good deal, a perk (Taiwanese Hokkien)"
+        臺鐵: "Taiwan Railway, short for 臺灣鐵路"
+        便當: "boxed meal, a loan from Japanese bentō"
+        間: "counter for shops; 最大間 = the biggest one"
+        便當店: "bento shop, found on every street"
+        敲碗: "to beg impatiently, literally “bang a bowl”"
+        首長: "head of a city or county, mayor"
+        颱風假: "typhoon day: no work, no school"
+        從寬: "leniently, on the generous side"
+        臺積電: "TSMC, short for 臺灣積體電路"
+        廠區: "plant grounds, factory site"
+        新生兒: "newborn baby"
+        耶: "“you know!”, a particle typical of Taiwan"
+      tiles:
+        places:
+          title: "Geography"
+          body: "From counties to the smallest villages, streets and temples"
+        history:
+          title: "History and politics"
+          body: "From martial law to diplomacy"
+        life:
+          title: "Daily life and food"
+          body: "Things you run into every day"
+        faith:
+          title: "Faith and traditions"
+          body: "Gods, ghosts and temple fairs"
+        hokkien:
+          title: "From Hokkien"
+          body: "Taiwanese Hokkien in everyday talk"
+        japanese:
+          title: "From Japanese"
+          body: "Borrowed long ago, local by now"
+        slang:
+          title: "Slang"
+          body: "Memes, chats and comment sections"
+        love:
+          title: "Dating, sex, LGBT"
+          body: "The way people really say it"
+      closing:
+        lead: "Real words and phrases, the way people in Taiwan actually talk and write."
+        rest: "Many of them aren't in textbooks or the big dictionaries, and almost none of these villages and streets are. Here it's all in one place, and every release adds words and splits texts more accurately."
     trust:
       heading: "Real science and real work, not AI slop"
       items:

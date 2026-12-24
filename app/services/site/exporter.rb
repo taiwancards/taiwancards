@@ -91,7 +91,8 @@ module Site
       html = absolutize_links(html, locale)
       html = absolutize_forms(html)
       html = canonicalise(html, locale, path)
-      html.sub("</head>", "#{behavior}\n</head>")
+      scripts = path == "/" ? [behavior, motion] : [behavior]
+      html.sub("</head>") { "#{scripts.join("\n")}\n</head>" }
     end
 
     def refuse_server_forms(html, path)
@@ -238,6 +239,21 @@ module Site
             var view = JSON.stringify({ path: location.pathname, referrer: document.referrer, site: true });
             navigator.sendBeacon("#{app_url}/hit", new Blob([view], { type: "text/plain" }));
           }
+        })();
+        </script>
+      HTML
+    end
+
+    MOTION = Rails.root.join("app/javascript/lib/landing_motion.js")
+
+    def motion
+      <<~HTML
+        <script>
+        (function () {
+        #{MOTION.read.sub(/^export /, "").strip}
+
+        var start = function () { startLandingMotion(document); };
+        document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", start) : start();
         })();
         </script>
       HTML

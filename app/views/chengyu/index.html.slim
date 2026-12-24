@@ -84,7 +84,7 @@
               = score_badge(entry)
               span.ml-auto.size-2.shrink-0.rounded-full class=word_state_dot(state)
             - if entry.meaning.present?
-              .text-sm.text-muted-foreground = entry.meaning
+              .text-sm.text-muted-foreground = shown_meaning(entry)
             - elsif entry.data["chengyu_gloss"].present?
               .text-sm.text-muted-foreground lang="zh-TW" = truncate(entry.data["chengyu_gloss"], length: 110)
           = render("shared/quick_add", lexeme: entry)

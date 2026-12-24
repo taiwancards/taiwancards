@@ -37,11 +37,6 @@ module Huayu
       lexeme&.data&.dig(KEY, Locales::DEFAULT, field) == ""
     end
 
-    def self.localized?(lexeme, locale = I18n.locale)
-      key = Locales.key(locale)
-      key != Locales::DEFAULT && FIELDS.any? { |field| lexeme&.data&.dig(KEY, key, field).present? }
-    end
-
     def initialize(path: PATH, locale: "ru", kind: :character)
       @path = Pathname(path)
       @locale = Locales.key(locale)

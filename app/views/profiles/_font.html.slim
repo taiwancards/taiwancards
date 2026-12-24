@@ -1,0 +1,57 @@
+- chosen = font == current_font
+- button = "inline-flex min-h-11 items-center rounded-lg bg-primary px-4 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90 disabled:opacity-50"
+
+article.flex.min-w-0.flex-col.gap-4.rounded-2xl.border.bg-card.p-5[
+  id="font-#{font.id}" class=(chosen ? "border-primary ring-1 ring-primary" : "border-border") ]
+  header.space-y-2
+    h3.flex.flex-wrap.items-baseline.gap-x-2
+      span.text-lg.font-semibold lang="zh-TW" style=font_sample_style(font) = font.name
+      span.text-sm.text-muted-foreground = font.latin
+    - if font.recommended?
+      p.text-sm.leading-relaxed
+        span.mr-2.inline-block.rounded-full.bg-brand-soft.px-2.text-xs.font-semibold.text-brand class="py-0.5" = t("han_fonts.recommended")
+        = font.text(:reason)
+
+  .flex.flex-1.items-center.rounded-xl.bg-muted.px-4.py-4
+    - if font.sliced?
+      .min-w-0 lang="zh-TW" style=font_sample_style(font)
+        - Fonts::Sample::LINES.each do |han, zhuyin|
+          p.leading-tight class="text-[30px]" = han
+          p.mb-1 class="text-[13px]" = zhuyin
+    - else
+      = image_tag font.sample_asset, alt: Fonts::Sample.text, lang: "zh-TW", loading: "lazy", class: "h-auto max-w-full"
+
+  .space-y-1.text-sm.leading-relaxed
+    p
+      span.text-muted-foreground = "#{t("han_fonts.suits")}: "
+      = font.text(:suits)
+    - if font.note.any?
+      p.han-model = mark_script(font.text(:note))
+
+  details.group.text-sm.leading-relaxed
+    summary.flex.min-h-11.cursor-pointer.list-none.items-center.gap-1.font-medium.text-muted-foreground class="md:min-h-8 hover:text-foreground [&::-webkit-details-marker]:hidden"
+      = icon(:chevron_down, css: "size-4 transition-transform group-open:rotate-180")
+      = t("han_fonts.details")
+    dl.space-y-2.pt-1
+      div
+        dt.text-xs.font-medium.text-muted-foreground = t("han_fonts.seen")
+        dd = font.text(:seen)
+      div
+        dt.text-xs.font-medium.text-muted-foreground = t("han_fonts.maker")
+        dd = mark_script(font.maker)
+
+  - if chosen
+    p.inline-flex.min-h-11.items-center.gap-2.text-sm.font-semibold.text-primary
+      = icon(:check, css: "size-5")
+      = t("han_fonts.chosen")
+  - else
+    = form_with url: profile_path, method: :patch, data: font_form_data(font) do |form|
+      = hidden_field_tag :tab, "fonts", id: nil
+      = hidden_field_tag "user[han_font]", font.id, id: nil
+      - if font.whole?
+        button type="submit" class=button data-font-download-target="button"
+          = t("han_fonts.download", size: file_size(font.megabytes))
+        progress.mt-3.w-full max="1" value="0" hidden=true aria-label=t("han_fonts.loading") data-font-download-target="progress"
+        p.mt-2.text-sm.text-muted-foreground role="status" data-font-download-target="status"
+      - else
+        button type="submit" class=button = t("han_fonts.apply")

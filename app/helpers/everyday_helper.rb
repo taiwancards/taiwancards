@@ -23,14 +23,16 @@ module EverydayHelper
     "slang" => "話",
     "civics" => "民",
     "leisure" => "樂",
-    "faith" => "廟"
+    "faith" => "廟",
+    "intimacy" => "愛",
+    "lgbt" => "彩"
   }.freeze
 
   GROUPS = {
     "daily" => %w[food drinks breakfast produce life],
     "errands" => %w[health money payments housing admin work],
     "moving" => %w[transport places nature travel leisure],
-    "society" => %w[people slang civics faith]
+    "society" => %w[people slang civics faith intimacy lgbt]
   }.freeze
 
   def everyday_glyph(domain)
@@ -41,6 +43,15 @@ module EverydayHelper
     return nil if tag.blank?
 
     t("everyday.tags.#{tag}", default: tag)
+  end
+
+  def everyday_labels(lexeme)
+    topics = lexeme.page_topics
+    register = lexeme.page_register.to_s
+    register = "slang" if register == "casual" && topics.any?
+    shown = [register, ("insult" if lexeme.page_insult?)].compact_blank - ["neutral"]
+    shown.map { |key| t("everyday.registers.#{key}", default: key) } +
+      topics.map { |topic| t("everyday.domains.#{topic}") }
   end
 
   SUGAR = [

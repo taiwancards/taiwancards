@@ -75,7 +75,7 @@ module Collections
         t: lexeme.text,
         k: lexeme.kind,
         r: reading_for(lexeme),
-        m: lexeme.meaning.to_s.truncate(160),
+        m: Huayu::GlossReadings.new(lexeme).shortened(lexeme.meaning, 160),
         l: lexeme.data["tocfl_level"].presence,
         b: lexeme.data["tbcl_grade"].presence,
         f: lexeme.freq_rank,

@@ -1,0 +1,11 @@
+@font-face {
+  font-family: "TW MOE Li";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/moe-li-f0ba5eda.ttf") format("truetype");
+}
+
+:root[data-han-font="moe_li"] {
+  --font-han: "TW MOE Li", "TW Kai";
+}

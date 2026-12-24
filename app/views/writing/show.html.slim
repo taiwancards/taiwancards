@@ -1,6 +1,6 @@
 - content_for(:title, t("writing.title"))
 
-.py-6.space-y-6.pinyin-locked.zhuyin-locked
+.han-model.py-6.space-y-6.pinyin-locked.zhuyin-locked
   = render("shared/section_tabs")
 
   header.flex.flex-wrap.items-center.justify-between.gap-3
@@ -28,7 +28,7 @@
       data-writing-quiz-label-again-value=t("writing.revealed") ]
 
       .rounded-3xl.border.border-border.bg-card.px-6.py-6.text-center.shadow-sm
-        .text-xl.font-semibold = @lexeme.meaning
+        .text-xl.font-semibold = shown_meaning(@lexeme)
         - if @lexeme.reading("pinyin").present?
           .mt-1.text-sm.text-muted-foreground = reading_text(@lexeme.spelled_pinyin)
 

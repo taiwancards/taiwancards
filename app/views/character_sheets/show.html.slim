@@ -4,13 +4,13 @@
 - bridge_shown = @rows.count(&:bridge) * 2 >= @rows.size
 - lede = @rows.any? { |row| row.source == :life } ? "lede_extended" : "lede"
 - optional = [*("bridge" if bridged), *%w[cangjie radical structure word3 sentence source frequency]]
-.char-sheet.py-6.space-y-5 class=("show-bridge" if bridge_shown) data-controller="character-sheet"
+.char-sheet.han-model.py-6.space-y-5 class=("show-bridge" if bridge_shown) data-controller="character-sheet"
   style data-character-sheet-target="page" = "@page { size: A4 landscape; margin: 10mm; }"
   = link_to tbcl_level_path(@level), class: "inline-flex min-h-11 items-center gap-1 text-sm text-muted-foreground hover:text-foreground md:min-h-0 print:hidden" do
     span ←
     span = t("tbcl.grade", n: @level)
 
-  header.space-y-2.print:hidden
+  header.space-y-2
     h1.text-2xl.font-bold.tracking-tight = t("character_sheet.title", n: @level)
     p.text-sm.text-muted-foreground = t("character_sheet.#{lede}", count: @rows.size, n: @level)
 

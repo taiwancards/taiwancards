@@ -1,0 +1,95 @@
+{
+  "blocks": [
+    {
+      "key": "wash",
+      "kind": "steps",
+      "title": {
+        "en": "Wash the brush",
+        "ru": "Wash the brush [ru]",
+        "vi": "Wash the brush [vi]",
+        "de": "Wash the brush [de]",
+        "ind": "Wash the brush [ind]",
+        "ja": "Wash the brush [ja]"
+      },
+      "steps": [
+        {
+          "en": "Let water run down.",
+          "ru": "Let water run down. [ru]",
+          "vi": "Let water run down. [vi]",
+          "de": "Let water run down. [de]",
+          "ind": "Let water run down. [ind]",
+          "ja": "Let water run down. [ja]"
+        },
+        {
+          "en": "Hang it up.",
+          "ru": "Hang it up. [ru]",
+          "vi": "Hang it up. [vi]",
+          "de": "Hang it up. [de]",
+          "ind": "Hang it up. [ind]",
+          "ja": "Hang it up. [ja]"
+        }
+      ],
+      "certainty": "two_sources",
+      "sources": ["plan_a", "plan_c"],
+      "sources_ja": ["plan_ja"],
+      "videos": ["wash_video"],
+      "terms": ["兼毫"]
+    },
+    {
+      "key": "open",
+      "kind": "contrast",
+      "title": {
+        "en": "Open a new brush",
+        "ru": "Open a new brush [ru]",
+        "vi": "Open a new brush [vi]",
+        "de": "Open a new brush [de]",
+        "ind": "Open a new brush [ind]",
+        "ja": "Open a new brush [ja]"
+      },
+      "positions": [
+        {
+          "who": {
+            "en": "One plan",
+            "ru": "One plan [ru]",
+            "vi": "One plan [vi]",
+            "de": "One plan [de]",
+            "ind": "One plan [ind]",
+            "ja": "One plan [ja]"
+          },
+          "says": {
+            "en": "Soak it.",
+            "ru": "Soak it. [ru]",
+            "vi": "Soak it. [vi]",
+            "de": "Soak it. [de]",
+            "ind": "Soak it. [ind]",
+            "ja": "Soak it. [ja]"
+          }
+        },
+        {
+          "who": {
+            "en": "One maker",
+            "ru": "One maker [ru]",
+            "vi": "One maker [vi]",
+            "de": "One maker [de]",
+            "ind": "One maker [ind]",
+            "ja": "One maker [ja]"
+          },
+          "says": {
+            "en": "Do not soak it.",
+            "ru": "Do not soak it. [ru]",
+            "vi": "Do not soak it. [vi]",
+            "de": "Do not soak it. [de]",
+            "ind": "Do not soak it. [ind]",
+            "ja": "Do not soak it. [ja]"
+          }
+        }
+      ],
+      "certainty": "contrast",
+      "sources": ["plan_a", "maker_l"]
+    }
+  ],
+  "size_rule": {
+    "factor": 1.5,
+    "sources": ["maker_l"]
+  }
+}

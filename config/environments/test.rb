@@ -17,6 +17,7 @@ Rails.application.configure do
   config.action_controller.allow_forgery_protection = false
 
   config.active_support.deprecation = :stderr
+  config.active_support.executor_around_test_case = false
 
   config.action_controller.raise_on_missing_callback_actions = true
 

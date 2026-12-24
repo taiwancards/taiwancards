@@ -18,7 +18,7 @@
         - if @profile.several_readings?
           p.text-xs.text-muted-foreground = t("characters.several_readings", count: @profile.readings.size)
         - if lexeme.meaning.present?
-          p.text-base = lexeme.meaning
+          p.text-base = shown_meaning(lexeme)
         = render("shared/han_viet", text: lexeme.text, note: true)
         = render("shared/course_taught", lesson: @taught_in)
         = render("shared/pointer_forms", text: lexeme.text)
@@ -68,12 +68,14 @@
       - if @word
         = link_to t("liangci.as_word"), dict_entry_path(lexeme.text),
           class: "hit-area rounded-full border border-border px-2.5 py-1 text-muted-foreground hover:bg-muted"
+      - if (scripts = script_viewer_path(lexeme.text))
+        = link_to t("calligraphy.viewer.open"), scripts, class: "hit-area rounded-full border border-border px-2.5 py-1 text-muted-foreground hover:bg-muted"
 
   - if Locales.kanji_bridge?
     = render("kanji/character", text: lexeme.text)
 
   - if @profile.strokes_available?
-    section.rounded-2xl.border.border-border.bg-card.p-4[
+    section.han-model.rounded-2xl.border.border-border.bg-card.p-4[
       data-controller="hanzi-writer" data-hanzi-writer-char-value=lexeme.text
       data-hanzi-writer-url-value=strokes_url_for(lexeme.text) ]
       .flex.flex-wrap.items-center.gap-4
@@ -117,11 +119,6 @@
         - if narrative
           .mt-2.space-y-1.border-t.border-border.pt-2
             p.leading-relaxed = @profile.etymology_text
-            - if @profile.etymology_source
-              p.text-xs.text-muted-foreground
-                = @profile.etymology_source.attribution
-                - if @profile.etymology_translated?
-                  span.ml-1 = t("characters.etymology_translated")
 
   - groups = @profile.reading_groups
   section.space-y-3
@@ -145,7 +142,7 @@
                     span.shrink-0.text-xs.text-muted-foreground.tabular-nums = "#{index + 1}."
                     - meaning = sense.meaning(I18n.locale)
                     - if meaning.present?
-                      span = meaning
+                      span = shown_gloss(meaning, lexeme)
                     - else
                       span.text-muted-foreground lang="zh-TW" = Huayu::ConcisedMarkup.definition(sense.gloss_zh)
         .flex.flex-wrap.gap-2
@@ -188,7 +185,7 @@
           .rounded-lg.border.border-border.bg-card.px-3.py-2
             .text-sm lang="zh-TW" = hanzi(phrase.text, skip: lexeme.text)
             - if phrase.meaning.present?
-              .text-xs.text-muted-foreground = phrase.meaning
+              .text-xs.text-muted-foreground = shown_meaning(phrase)
 
   - if current_user
     - if @profile.memories.any?

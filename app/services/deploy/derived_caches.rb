@@ -7,6 +7,7 @@ module Deploy
     def refresh
       ContentCache.clear
       Site::Counts.warm!
+      Site::Sitemap.warm!
       Pronunciation::SyllableIndex.for
       Pronunciation::Catalog.entries
     end

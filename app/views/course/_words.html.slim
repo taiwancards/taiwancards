@@ -17,7 +17,7 @@ ul.grid.overflow-hidden.rounded-xl.border.border-border.bg-card class="sm:grid-c
         .flex.flex-wrap.items-baseline.gap-x-2.gap-y-1
           - if word.form_of
             span.shrink-0.text-muted-foreground lang="zh-TW" = "= #{word.form_of}"
-          span.min-w-0.break-words = word.gloss(I18n.locale)
+          span.min-w-0.break-words = shown_gloss(word.gloss(I18n.locale))
           - if word.pos.present?
             span.text-xs.text-muted-foreground = word.pos
           = course_register_chip(word)

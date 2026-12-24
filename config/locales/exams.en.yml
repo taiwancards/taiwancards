@@ -8,9 +8,9 @@ en:
       real: "Questions from past TOCFL exams, released by the exam committee. Pick a question type and a set."
       bank: "Official practice questions that don't appear in the mock tests above. Pick a question type and a set."
     credits:
-      real: "Questions from past TOCFL exams by 國家華語測驗推動工作委員會 (Steering Committee for the Test of Proficiency – Huayu), here for free study."
-      bank: "Practice questions by 國家華語測驗推動工作委員會 (Steering Committee for the Test of Proficiency – Huayu), here for free study."
-      speaking: "Speaking tasks, recordings and comments by 國家華語測驗推動工作委員會 (Steering Committee for the Test of Proficiency – Huayu), here for free study."
+      real: "Questions from past TOCFL exams by 國家華語測驗推動工作委員會 (Steering Committee for the Test of Proficiency – Huayu)."
+      bank: "Practice questions by 國家華語測驗推動工作委員會 (Steering Committee for the Test of Proficiency – Huayu)."
+      speaking: "Speaking tasks, recordings and comments by 國家華語測驗推動工作委員會 (Steering Committee for the Test of Proficiency – Huayu)."
     source_link: "See it on the official TOCFL site"
     practice_hint_reading: "Move freely between questions and check any answer as you go."
     types:

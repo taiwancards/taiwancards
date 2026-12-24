@@ -320,11 +320,12 @@ RSpec.describe "Textbook" do
     end
 
     it "builds a personal deck from the lesson vocabulary" do
+      me = Current.user
       expect { post("/textbook/1/2/deck") }.to(change(Collection, :count).by(1))
 
       desk = Collection.order(:id).last
       expect(response).to(redirect_to(my_desk_path(desk)))
-      expect(desk.user).to(eq(Current.user))
+      expect(desk.user).to(eq(me))
       expect(desk.lexemes).to(contain_exactly(drink, tea_word, speak, weather))
       expect(desk.settings).to(eq({}))
       expect(desk.study_settings.effective_facets).to(eq(%w[recognition production]))

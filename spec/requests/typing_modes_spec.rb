@@ -29,6 +29,14 @@ RSpec.describe "Typing modes" do
     expect(response.body).to(include("&quot;prompt&quot;:&quot;zì&quot;"))
   end
 
+  it "keeps the reading it asks for out of the meaning" do
+    Lexeme.where(kind: :character).first.update!(meanings: {"en" => "(zì) letter; character"})
+
+    get("/practice/typing", params: {mode: "pinyin"})
+
+    expect(response.body).to(include("&quot;meaning&quot;:&quot;letter; character&quot;"))
+  end
+
   it "uses only characters the learner has actually studied" do
     studied = Lexeme.where(kind: :character).first(6)
     studied.each do |lexeme|

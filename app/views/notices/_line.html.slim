@@ -5,7 +5,7 @@
 - if tokens.blank?
   = text
 - else
-  = mandarin_tokens(tokens) do |token|
+  = place_tokens(tokens) do |token|
     span.cursor-pointer.rounded.transition-colors[class="hover:bg-primary/10"
       data-analyzer-target="word" data-token=analyze_token_payload(token).to_json
       data-action="mouseenter->analyzer#open click->analyzer#open" ]

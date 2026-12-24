@@ -61,7 +61,7 @@ li.space-y-3.rounded-xl.border.border-border.bg-card.p-4[
         button class=option_classes type="button" data-course-task-target="option" data-slot=slot data-action="course-task#choose"
           span lang=option_lang
             - if meaning
-              = exercise.option_text(option, I18n.locale)
+              = shown_gloss(exercise.option_text(option, I18n.locale))
             - else
               = persona_text(exercise.option_text(option, I18n.locale), Huayu::CoursePersona::MANDARIN, interactive: false)
 

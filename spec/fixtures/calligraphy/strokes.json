@@ -1,0 +1,97 @@
+{
+  "head": [
+    {
+      "key": "parts",
+      "kind": "text",
+      "title": {
+        "en": "Start, travel, end",
+        "ru": "Start, travel, end [ru]",
+        "vi": "Start, travel, end [vi]",
+        "de": "Start, travel, end [de]",
+        "ind": "Start, travel, end [ind]",
+        "ja": "Start, travel, end [ja]"
+      },
+      "body": {
+        "en": "Every stroke has 起筆, 行筆 and 收筆.",
+        "ru": "Every stroke has 起筆, 行筆 and 收筆. [ru]",
+        "vi": "Every stroke has 起筆, 行筆 and 收筆. [vi]",
+        "de": "Every stroke has 起筆, 行筆 and 收筆. [de]",
+        "ind": "Every stroke has 起筆, 行筆 and 收筆. [ind]",
+        "ja": "Every stroke has 起筆, 行筆 and 收筆. [ja]"
+      },
+      "certainty": "two_sources",
+      "sources": ["plan_a", "plan_c"]
+    }
+  ],
+  "strokes": [
+    {
+      "stroke": "橫",
+      "guide": "橫",
+      "blocks": [
+        {
+          "key": "heng_steps",
+          "kind": "steps",
+          "title": {
+            "en": "橫, step by step",
+            "ru": "橫, step by step [ru]",
+            "vi": "橫, step by step [vi]",
+            "de": "橫, step by step [de]",
+            "ind": "橫, step by step [ind]",
+            "ja": "橫, step by step [ja]"
+          },
+          "steps": [
+            {
+              "en": "Enter to the left.",
+              "ru": "Enter to the left. [ru]",
+              "vi": "Enter to the left. [vi]",
+              "de": "Enter to the left. [de]",
+              "ind": "Enter to the left. [ind]",
+              "ja": "Enter to the left. [ja]"
+            },
+            {
+              "en": "Travel right.",
+              "ru": "Travel right. [ru]",
+              "vi": "Travel right. [vi]",
+              "de": "Travel right. [de]",
+              "ind": "Travel right. [ind]",
+              "ja": "Travel right. [ja]"
+            }
+          ],
+          "certainty": "two_sources",
+          "sources": ["plan_a", "plan_c"],
+          "model": "school",
+          "sheet": "text=一二三十&cell=70&grid=jiugong&tool=brush"
+        }
+      ]
+    },
+    {
+      "stroke": "豎 懸針",
+      "guide": "豎",
+      "blocks": [
+        {
+          "key": "needle",
+          "kind": "steps",
+          "steps": [
+            {
+              "en": "Lift slowly.",
+              "ru": "Lift slowly. [ru]",
+              "vi": "Lift slowly. [vi]",
+              "de": "Lift slowly. [de]",
+              "ind": "Lift slowly. [ind]",
+              "ja": "Lift slowly. [ja]"
+            }
+          ],
+          "certainty": "two_sources",
+          "sources": ["plan_a", "plan_c"],
+          "model": "ou"
+        }
+      ]
+    }
+  ],
+  "video_only": [
+    {
+      "stroke": "斜鉤",
+      "videos": ["hook_video"]
+    }
+  ]
+}

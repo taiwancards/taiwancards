@@ -1,0 +1,8 @@
+.calligraphy-page.py-6.space-y-8
+  = render("calligraphy/head", page: "hand")
+  - {"pen" => @pen, "brush" => @brush}.each do |tool, blocks|
+    - if blocks.any?
+      section.space-y-3 data-tool=tool
+        h2.text-lg.font-semibold = t("calligraphy.hold.#{tool}")
+        = render("calligraphy/blocks", blocks:, heading: :h3)
+  = render("calligraphy/downloads", page: "hand")

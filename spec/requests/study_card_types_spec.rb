@@ -87,6 +87,15 @@ RSpec.describe "Card types per facet" do
       expect(card.text).not_to(include("ㄔ · ㄐㄧˊ"))
       expect(card.text).not_to(include("ㄑㄧˋ"))
     end
+
+    it "writes a reading inside the meaning the way the reader has chosen" do
+      lexeme.update!(meanings: {"en" => "to eat; (jí) to stutter"})
+
+      study
+      note = card.at_css(".gloss-note")
+      expect(note.at_css(".gloss-zhuyin").text).to(eq("ㄐㄧˊ"))
+      expect(note.at_css(".gloss-pinyin").text).to(eq("jí"))
+    end
   end
 
   context("with a listening facet") do

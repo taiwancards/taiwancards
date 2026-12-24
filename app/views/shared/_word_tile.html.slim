@@ -7,7 +7,8 @@
 - marks = []
 - marks << [t("everyday.tier_core"), "bg-brand"] if tier.to_i == 1
 - marks << [t("everyday.taiwan_marked"), "bg-emerald-500"] if page ? lexeme.page_taiwan_only? : lexeme.data["taiwan_only"]
-- marks << [t("everyday.registers.vulgar"), "bg-red-500"] if (page ? lexeme.page_register : lexeme.data["register"]) == "vulgar"
+- marks << [t("everyday.registers.vulgar"), "bg-red-500"] if (page ? lexeme.page_register : lexeme.data["register"]) == Lexeme::VULGAR
+- marks << [t("everyday.registers.insult"), "bg-amber-500"] if page ? lexeme.page_insult? : lexeme.data["insult"]
 
 .flex.items-start.gap-1.rounded-lg.border.border-border.px-2.py-1.transition-colors class="hover:bg-muted/40"
   = link_to dict_entry_path(lexeme.text), class: "min-w-0 flex-1" do
@@ -17,7 +18,7 @@
       span.pinyin.text-xs.leading-tight.text-muted-foreground = reading_text(lexeme.spelled_pinyin(readings))
       - marks.each do |label, tone|
         span.inline-block.shrink-0.rounded-full class="size-[5px] #{tone}" title=label
-    p.leading-snug class=meaning_class = page ? lexeme.page_meaning : lexeme.meaning
+    p.leading-snug class=meaning_class = shown_gloss(page ? lexeme.page_meaning : lexeme.meaning, lexeme)
     = yield
 
   .flex.shrink-0.items-center

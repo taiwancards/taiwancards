@@ -3,19 +3,6 @@
 require "rails_helper"
 
 RSpec.describe "Naming section", :no_auth do
-  let!(:source) do
-    ContentSource.create!(
-      slug: Huayu::TaiwanNames::SOURCE_SLUG,
-      name: "Name records",
-      attribution: "Name data from Wikidata, dedicated to the public domain under CC0 1.0.",
-      license_name: "CC0 1.0",
-      license_commercial: true,
-      register: :official,
-      enabled: true,
-      enabled_for_admins: true
-    )
-  end
-
   it "counts surnames from the record rather than naming any itself" do
     get("/names")
 
@@ -39,12 +26,11 @@ RSpec.describe "Naming section", :no_auth do
     expect(response.body).to(include(I18n.t("names.positions.first")))
   end
 
-  it "says plainly what the pair score means and where the counts come from" do
+  it "says plainly what the pair score means" do
     get("/names")
 
     expect(response.body).to(include(I18n.t("names.pairs.heading")))
     expect(response.body).to(include(I18n.t("names.pairs.body")))
-    expect(response.body).to(include(Huayu::TaiwanNames.source.attribution))
   end
 
   it "refuses a field nobody publishes rather than showing everything" do

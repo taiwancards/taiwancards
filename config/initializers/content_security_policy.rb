@@ -30,6 +30,7 @@ Rails.application.configure do
     policy.font_src(:self, :data, *assets)
     policy.media_src(:self, :data, :blob, *media)
     policy.connect_src(:self, *assets)
+    policy.frame_src("https://www.youtube-nocookie.com")
   end
 
   config.content_security_policy_nonce_generator = -> (request) do

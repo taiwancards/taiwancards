@@ -79,9 +79,10 @@
             .min-w-0.flex-1
               .flex.min-w-0.items-baseline.gap-2
                 span.shrink-0.text-lg.font-semibold lang="zh-TW" = lexeme.text
-                span.min-w-0.truncate.text-xs.text-muted-foreground = reading_text(lexeme.spoken_set.first&.dig("zhuyin").presence || lexeme.spoken_set.first&.dig("pinyin"))
+                - reading, reading_css = headline_reading(lexeme.spoken_set.first)
+                span.min-w-0.truncate.text-xs.text-muted-foreground class=reading_css = reading
               - if lexeme.meaning.present?
-                .truncate.text-sm.text-muted-foreground = lexeme.meaning
+                .truncate.text-sm.text-muted-foreground = shown_meaning(lexeme)
       .flex.flex-wrap.items-center.gap-3
         = form.submit t("desks.remove_selected"), class: "rounded-lg border border-border px-4 py-2 text-sm font-medium hover:bg-muted cursor-pointer"
         = render("shared/pager", page: @page, pages: @pages, path: -> (page) { my_desk_path(@desk, page: page) })

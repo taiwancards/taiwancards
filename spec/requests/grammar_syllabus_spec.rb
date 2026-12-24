@@ -2,21 +2,8 @@
 
 require "rails_helper"
 
-RSpec.describe "Grammar syllabus provenance", :no_auth do
-  let!(:source) do
-    ContentSource.create!(
-      slug: Huayu::TbclGrammar::SOURCE_SLUG,
-      name: "TBCL benchmarks",
-      attribution: "資料來源：國家教育研究院《臺灣華語文能力基準》。",
-      license_name: "NAER open data",
-      license_commercial: true,
-      register: :academic,
-      enabled: true,
-      enabled_for_admins: true
-    )
-  end
-
-  it "places a taught point in the official benchmarks and names where that claim comes from" do
+RSpec.describe "Grammar syllabus", :no_auth do
+  it "places a taught point in the official benchmarks and names who publishes them" do
     lesson = Huayu::GrammarLessons.taught.find { |candidate| !candidate.supplementary? }
     point = Huayu::TbclGrammar.find(lesson.id)
 
@@ -25,7 +12,7 @@ RSpec.describe "Grammar syllabus provenance", :no_auth do
     expect(response).to(have_http_status(:ok))
     expect(response.body).to(include(I18n.t("grammar.syllabus.official")))
     expect(response.body).to(include(point.tier))
-    expect(response.body).to(include(Huayu::TbclGrammar.source.attribution))
+    expect(response.body).to(include(Huayu::TbclGrammar::ATTRIBUTION))
   end
 
   it "says plainly when a point is ours rather than the syllabus's" do

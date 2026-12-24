@@ -15,6 +15,7 @@ export default class extends Controller {
     activateUrl: String,
     add: String,
     added: String,
+    parts: String,
     loginUrl: String,
     signIn: String,
   };
@@ -23,7 +24,7 @@ export default class extends Controller {
     this.outside = (e) => {
       if (
         !this.popoverTarget.contains(e.target) &&
-        !e.target.closest("[data-analyzer-target=word]")
+        !e.target.closest("[data-analyzer-target=word], .place-name")
       )
         this.close();
     };
@@ -46,17 +47,36 @@ export default class extends Controller {
 
   open(event) {
     const anchor = event.currentTarget;
-    const token = JSON.parse(anchor.dataset.token);
+    if (anchor.closest(".place-name")) return;
+    this.present(
+      event,
+      anchor,
+      this.render(JSON.parse(anchor.dataset.token), anchor),
+    );
+  }
+
+  openPlace(event) {
+    const anchor = event.currentTarget;
+    this.present(event, anchor, this.renderPlace(anchor));
+  }
+
+  openPart(event) {
+    const part = this.partsOf(this.marked)[event.params.index];
+    const body = this.docked() ? this.panelBodyTarget : this.popoverTarget;
+    body.innerHTML = this.render(JSON.parse(part.dataset.token), part);
+  }
+
+  present(event, anchor, content) {
     if (this.docked()) {
       if (event.type === "mouseenter") return;
       this.mark(anchor);
       this.panelEmptyTarget.hidden = true;
-      this.panelBodyTarget.innerHTML = this.render(token, anchor);
+      this.panelBodyTarget.innerHTML = content;
       this.panelBodyTarget.classList.remove("hidden");
       return;
     }
     this.mark(anchor);
-    this.popoverTarget.innerHTML = this.render(token, anchor);
+    this.popoverTarget.innerHTML = content;
     this.popoverTarget.classList.remove("hidden");
 
     if (this.narrow()) {
@@ -166,6 +186,46 @@ export default class extends Controller {
     this.dispatch("saved");
   }
 
+  partsOf(place) {
+    return [...place.querySelectorAll("[data-token]")];
+  }
+
+  renderReading({ zhuyin, pinyin }) {
+    const symbols = zhuyin
+      ? `<span class="zhuyin" lang="zh-TW">${readingHtml(zhuyin)}</span>`
+      : "";
+    const letters = pinyin
+      ? `<span class="pinyin">${zhuyin ? "&nbsp;· " : ""}${readingHtml(pinyin)}</span>`
+      : "";
+    return `${symbols}${letters}`;
+  }
+
+  renderPlace(anchor) {
+    const place = JSON.parse(anchor.dataset.place);
+    const reading = this.renderReading(place);
+    const parts = this.partsOf(anchor)
+      .map((word, index) => {
+        const token = JSON.parse(word.dataset.token);
+        const meaning =
+          token.meaning ||
+          (token.chars || []).map((char) => char.meaning).join(" · ");
+        return `<button type="button" data-action="analyzer#openPart:stop" data-analyzer-index-param="${index}" class="flex min-h-11 w-full items-center gap-2 text-left text-sm hover:text-primary md:min-h-8">
+          <span lang="zh-TW" class="shrink-0 text-base font-medium">${escapeHtml(token.text)}</span>
+          <span class="min-w-0 truncate text-muted-foreground">${meaning}</span>
+        </button>`;
+      })
+      .join("");
+    return `
+      <a href="${escapeHtml(place.href)}" class="text-lg font-semibold text-primary hover:underline" lang="zh-TW">${escapeHtml(place.text)}</a>
+      ${reading ? `<div class="mt-0.5 break-keep text-sm font-medium">${reading}</div>` : ""}
+      <div class="mt-1 text-sm">${escapeHtml(place.line)}</div>
+      <div class="mt-2 border-t border-border pt-2">
+        <div class="text-xs text-muted-foreground">${escapeHtml(this.partsValue)}</div>
+        ${parts}
+      </div>
+    `;
+  }
+
   saveControl(token, anchor) {
     if (!token.lexemeId) return "";
     if (anchor.dataset.saved === "true") {
@@ -181,13 +241,7 @@ export default class extends Controller {
   }
 
   render(token, anchor) {
-    const zhuyin = token.zhuyin
-      ? `<span class="zhuyin" lang="zh-TW">${readingHtml(token.zhuyin)}</span>`
-      : "";
-    const pinyin = token.pinyin
-      ? `<span class="pinyin">${token.zhuyin ? "&nbsp;· " : ""}${readingHtml(token.pinyin)}</span>`
-      : "";
-    const reading = `${zhuyin}${pinyin}`;
+    const reading = this.renderReading(token);
     const chars = (token.chars || [])
       .map(
         (
@@ -195,7 +249,7 @@ export default class extends Controller {
         ) => `<div class="grid grid-cols-[1.5rem_auto_1fr] items-baseline gap-x-2 gap-y-0.5 text-sm">
           <span lang="zh-TW" class="text-base">${escapeHtml(c.text)}</span>
           <span class="zhuyin whitespace-nowrap text-muted-foreground" lang="zh-TW">${readingHtml(c.zhuyin)}</span>
-          <span class="min-w-0 break-words text-muted-foreground">${escapeHtml(c.meaning)}</span>
+          <span class="min-w-0 break-words text-muted-foreground">${c.meaning}</span>
         </div>`,
       )
       .join("");
@@ -210,7 +264,7 @@ export default class extends Controller {
       <div class="flex items-center justify-between gap-2">${link}${audio}</div>
       ${reading ? `<div class="mt-0.5 break-keep text-sm font-medium">${reading}</div>` : ""}
       ${token.pos ? `<div class="text-xs uppercase tracking-wide text-muted-foreground">${escapeHtml(token.pos)}</div>` : ""}
-      ${token.meaning ? `<div class="mt-1 text-sm">${escapeHtml(token.meaning)}</div>` : ""}
+      ${token.meaning ? `<div class="mt-1 text-sm">${token.meaning}</div>` : ""}
       ${chars ? `<div class="mt-2 space-y-1 border-t border-border pt-2">${chars}</div>` : ""}
       ${add}
     `;

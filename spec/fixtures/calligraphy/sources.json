@@ -1,0 +1,36 @@
+{
+  "plan_a": {
+    "title": "書法教案",
+    "holder": "甲國小",
+    "author": "王老師",
+    "url": "https://example.org/a",
+    "date": "2020-05-01",
+    "read": "2026-12-24",
+    "origin": "A"
+  },
+  "plan_c": {
+    "title": "書法入門",
+    "holder": "乙書法學會",
+    "author": "",
+    "url": "https://example.org/c",
+    "date": null,
+    "read": "2026-12-24",
+    "origin": "C"
+  },
+  "plan_ja": {
+    "title": "書写の手引き",
+    "holder": "ある学校",
+    "author": "",
+    "url": "https://example.org/ja",
+    "date": null,
+    "read": "2026-12-24"
+  },
+  "maker_l": {
+    "title": "毛筆保養",
+    "holder": "筆莊",
+    "author": "",
+    "url": "https://example.org/l",
+    "date": null,
+    "read": "2026-12-24"
+  }
+}

@@ -1,12 +1,15 @@
 # frozen_string_literal: true
 
 class SearchController < ApplicationController
+  SUGGESTED_PLACES = 3
+
   def index
     @query = Huayu::TypedQuery.normalize(params[:q])
 
     if params[:frame].present?
       @page = Lexemes::Search.new(user: current_user).call(@query)
       @results = @page.results
+      @places = Lexemes::PlaceSearch.new.call(@query, limit: SUGGESTED_PLACES)
       return render(partial: "results", layout: false)
     end
 
@@ -18,6 +21,7 @@ class SearchController < ApplicationController
     else
       @result = @corpus.call
       @compatibility = @corpus.compatibility
+      @places = @corpus.page == 1 ? Lexemes::PlaceSearch.new.call(@query) : []
     end
 
     render(:index)

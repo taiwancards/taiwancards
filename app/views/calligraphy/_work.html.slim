@@ -1,0 +1,19 @@
+figure.min-w-0.space-y-3.rounded-xl.border.border-border.bg-card.p-4 id="work-#{work.id}" data-work=work.id data-script=work.script
+  - if work.taken?
+    = link_to work.original_url, class: "calligraphy-work", aria: {label: t("calligraphy.full_picture", title: work.title)} do
+      = image_tag work.image_url, alt: work.title, width: work.width, height: work.height, loading: "lazy"
+  figcaption.space-y-1.text-sm
+    p.text-lg.font-semibold lang="zh-TW"
+      - if work.taken?
+        = work.title
+      - else
+        = link_to work.title, work.source_url, class: "hover:underline", rel: "noopener"
+    p.text-muted-foreground
+      - if work.writer.present?
+        span lang="zh-TW" = work.writer
+        = " · "
+      - if work.date.present?
+        = "#{work.date} · "
+      = calligraphy_title(work.script)
+    - if work.note
+      p.leading-relaxed = mark_script(work.note)

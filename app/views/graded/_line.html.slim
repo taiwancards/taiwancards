@@ -2,7 +2,7 @@
 - syllables = local_assigns[:syllables]&.dup
 - saved_ids = local_assigns.fetch(:saved_ids)
 
-= mandarin_tokens(tokens) do |token|
+= place_tokens(tokens) do |token|
   - zhuyin = syllables&.shift(token.text.scan(/\p{Han}/).size)&.join(" ")
   - saved = token.lexeme && saved_ids.include?(token.lexeme.id)
   span.cursor-pointer.rounded.transition-colors[class="max-md:mx-0.5 hover:bg-primary/10" class=("word-saved" if saved)

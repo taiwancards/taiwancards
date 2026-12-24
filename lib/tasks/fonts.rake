@@ -24,50 +24,22 @@ namespace(:fonts) do
     warn("fonts: first failure — #{failed.first}") if failed.any?
   end
 
-  desc("Build the TW-Kai brush face as unicode-range slices, subset to the characters this dictionary uses")
-  task(kai: :environment) do
+  desc("Build one font of config/han_fonts.yml by its id: its files, its stylesheet and its sample")
+  task(:build, [:id] => :environment) do |_task, arguments|
     started = Time.current
-    directory = FontAssets.directory
-    next puts("fonts:kai already built in #{directory}") if FontAssets.kai_installed?
-
-    Dir.mktmpdir do |workspace|
-      workspace = Pathname.new(workspace)
-      puts("fonts:kai preparing python")
-      python = Fonts::KaiBuilder.new(workspace).prepare_python
-      next puts("fonts:kai skipped — no usable python3 for subsetting") if python.nil?
-
-      Fonts::KaiBuilder.new(workspace).call(python:, directory:)
-    end
-
-    puts("fonts:kai finished in #{elapsed(started)}")
-  rescue => e
-    puts("fonts:kai skipped — #{e.class}: #{e.message}")
+    build_font(arguments[:id], &:call)
+    puts("fonts:build finished in #{elapsed(started)}")
   end
 
-  desc("Build the Taipei Sans TC face, regular and bold, as unicode-range slices over the same characters as TW-Kai")
-  task(sans: :environment) do
-    started = Time.current
-    directory = FontAssets.directory
-    next puts("fonts:sans already built in #{directory}") if FontAssets.sans_installed?
+  desc("Rebuild only the sample of one font of config/han_fonts.yml")
+  task(:sample, [:id] => :environment) { |_task, arguments| build_font(arguments[:id], &:sample) }
+end
 
-    Dir.mktmpdir do |workspace|
-      builder = Fonts::SansBuilder.new(Pathname.new(workspace))
-      missing = builder.missing_sources
-      if missing.any?
-        next puts("fonts:sans skipped — #{missing.join(", ")} missing from #{Fonts::SansBuilder.source_directory}")
-      end
+def build_font(id)
+  typeface = Fonts::Registry.find(id)
+  abort("fonts: unknown id #{id.inspect}, known: #{Fonts::Registry.ids.join(", ")}") if typeface.nil?
 
-      puts("fonts:sans preparing python")
-      python = builder.prepare_python
-      next puts("fonts:sans skipped — no usable python3 for subsetting") if python.nil?
-
-      builder.call(python:, directory:)
-    end
-
-    puts("fonts:sans finished in #{elapsed(started)}")
-  rescue => e
-    puts("fonts:sans skipped — #{e.class}: #{e.message}")
-  end
+  Dir.mktmpdir { |workspace| yield(Fonts::Builder.new(typeface, workspace: Pathname.new(workspace))) }
 end
 
 def complete?(path)

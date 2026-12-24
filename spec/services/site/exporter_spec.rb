@@ -3,7 +3,7 @@
 require "rails_helper"
 
 RSpec.describe Site::Exporter do
-  let(:root) { Rails.root.join("tmp/site_spec") }
+  let(:root) { Rails.root.join("tmp/site_spec_#{Process.pid}") }
   let(:io) { StringIO.new }
 
   let(:app_url) { "https://study.example.test" }
@@ -118,6 +118,12 @@ RSpec.describe Site::Exporter do
 
   it "leaves no module script behind, since the static site has no import map" do
     root.glob("**/*.html").each { |file| expect(file.read).not_to(include("type=\"module\"")) }
+  end
+
+  it "carries the motion of the landing inline, on the landing alone" do
+    expect(page("en", "index.html").scan("function startLandingMotion(root)").length).to(eq(1))
+    expect(page("en", "index.html")).not_to(include("export function"))
+    expect(page("en", "terms", "index.html")).not_to(include("startLandingMotion"))
   end
 
   it "sends app links to the app and keeps its own pages local" do

@@ -1,0 +1,350 @@
+- id: tw_kai
+  name: 全字庫正楷體
+  latin: TW-Kai
+  family: TW Kai
+  maker: 數位發展部 · Ministry of Digital Affairs
+  source_url: https://www.cns11643.gov.tw/
+  license: SIL OFL 1.1 / 政府資料開放授權條款 v1
+  license_url: https://www.cns11643.gov.tw/pageView.jsp?ID=59
+  category: reading
+  recommended: true
+  delivery: sliced
+  stylesheet: kai_faces
+  download: CNS11643_KAI_FONT_URL
+  archive: kai.zip
+  files:
+    400: TW-Kai.ttf
+  seen:
+    en: "The brush style of Taiwan's schoolbooks: children there learn to read and write from characters like these."
+    ru: "Кистевой стиль школьных учебников Тайваня: по таким иероглифам дети там учатся читать и писать."
+    vi: "Kiểu nét bút lông trong sách giáo khoa của Đài Loan: trẻ em ở đó học đọc và học viết theo chữ như thế này."
+    de: "Der Pinselstil der Schulbücher Taiwans: Mit solchen Zeichen lernen die Kinder dort lesen und schreiben."
+    id: "Gaya kuas buku pelajaran sekolah Taiwan: anak-anak di sana belajar membaca dan menulis dari hanzi seperti ini."
+    ja: "台湾の教科書でおなじみの楷書体です。子どもたちはこの形で読み書きを覚えます。"
+  suits:
+    en: Everyone who is learning to read and write.
+    ru: Всем, кто учится читать и писать.
+    vi: Bất kỳ ai đang học đọc và học viết.
+    de: Alle, die lesen und schreiben lernen.
+    id: Siapa pun yang sedang belajar membaca dan menulis.
+    ja: 読み書きを学んでいるすべての人に。
+  reason:
+    en: Every stroke looks the way you write it by hand, so reading also teaches you to write.
+    ru: Каждая черта выглядит так, как её пишут от руки, поэтому за чтением вы учитесь и писать.
+    vi: Mỗi nét trông đúng như khi viết tay, nên đọc cũng là học viết.
+    de: Jeder Strich sieht so aus, wie man ihn mit der Hand schreibt. So lernen Sie beim Lesen auch das Schreiben.
+    id: Setiap goresan tampak seperti saat ditulis tangan, jadi sambil membaca Anda juga belajar menulis.
+    ja: 一画一画が手で書くときと同じ形なので、読みながら書き方も身につきます。
+- id: taipei_sans
+  name: 臺北黑體
+  latin: Taipei Sans TC
+  family: Taipei Sans TC
+  maker: 翰字鑄造 · JT Foundry · 台北黑體
+  source_url: https://sites.google.com/view/jtfoundry/
+  license: SIL OFL 1.1
+  license_url: https://openfontlicense.org/
+  category: reading
+  recommended: true
+  delivery: sliced
+  stylesheet: sans_faces
+  files:
+    400: TaipeiSansTCBeta-Regular.ttf
+    700: TaipeiSansTCBeta-Bold.ttf
+  seen:
+    en: Plain, even lines without brush marks, the usual style of text on a screen.
+    ru: Простые ровные линии без следов кисти, обычный стиль текста на экране.
+    vi: Nét đều, giản dị, không có dấu bút lông, kiểu chữ thường gặp trên màn hình.
+    de: Schlichte, gleichmäßige Striche ohne Pinselspuren, der übliche Stil für Text am Bildschirm.
+    id: Garis polos dan rata tanpa bekas kuas, gaya yang lazim untuk teks di layar.
+    ja: 筆の跡がなく、線の太さがそろったゴシック体です。画面の文字によく使われる書体です。
+  suits:
+    en: Those who read a lot on a phone.
+    ru: Тем, кто много читает с телефона.
+    vi: Người đọc nhiều trên điện thoại.
+    de: Alle, die viel am Handy lesen.
+    id: Mereka yang banyak membaca di ponsel.
+    ja: スマートフォンでたくさん読む人に。
+  reason:
+    en: The lines stay clear even in small type, and there is a real bold.
+    ru: Черты остаются чёткими даже в мелком тексте, и есть настоящее жирное начертание.
+    vi: Nét chữ vẫn rõ ngay cả ở cỡ nhỏ, và có kiểu đậm thật sự.
+    de: Die Striche bleiben auch in kleiner Schrift klar, und es gibt einen echten fetten Schnitt.
+    id: Garisnya tetap jelas meski hurufnya kecil, dan ada versi tebalnya.
+    ja: 小さな文字でも線がはっきり見え、太字もきちんと用意されています。
+- id: genyo
+  name: 源樣明體
+  latin: GenYoMin2 TW
+  family: Taiwan Book
+  renamed: true
+  maker: But Ko · Adobe
+  source_url: https://github.com/ButTaiwan/genyo-font
+  license: SIL OFL 1.1
+  license_url: https://openfontlicense.org/
+  category: reading
+  recommended: true
+  delivery: sliced
+  stylesheet: genyo_faces
+  files:
+    400: GenYoMin2TW-R.otf
+    700: GenYoMin2TW-B.otf
+  seen:
+    en: "The printed style of books and newspapers: thin lines across, thick lines down."
+    ru: "Печатный стиль книг и газет: горизонтальные черты тонкие, вертикальные толстые."
+    vi: "Kiểu chữ in của sách báo: nét ngang mảnh, nét dọc đậm."
+    de: "Der Druckstil von Büchern und Zeitungen: waagerechte Striche dünn, senkrechte dick."
+    id: "Gaya cetak buku dan koran: garis mendatar tipis, garis tegak tebal."
+    ja: "本や新聞でおなじみの明朝体です。横線は細く、縦線は太く作られています。"
+  suits:
+    en: "Those who read long texts and stories here."
+    ru: "Тем, кто читает здесь длинные тексты и рассказы."
+    vi: "Người đọc các bài dài và truyện trên trang này."
+    de: "Alle, die hier lange Texte und Geschichten lesen."
+    id: "Mereka yang membaca teks panjang dan cerita di sini."
+    ja: "長い文章や物語を読む人に。"
+  reason:
+    en: "A long text looks like a page of a book, and there is a real bold."
+    ru: "Длинный текст выглядит как страница книги, и есть настоящее жирное начертание."
+    vi: "Bài dài trông như một trang sách, và có kiểu đậm thật sự."
+    de: "Ein langer Text sieht aus wie eine Buchseite, und es gibt einen echten fetten Schnitt."
+    id: "Teks panjang tampak seperti halaman buku, dan ada versi tebalnya."
+    ja: "長い文章が本のページのように見え、太字もきちんと用意されています。"
+- id: iansui
+  name: 芫荽
+  latin: Iansui
+  family: Iansui
+  maker: But Ko · Fontworks
+  source_url: https://github.com/ButTaiwan/iansui
+  license: SIL OFL 1.1
+  license_url: https://openfontlicense.org/
+  category: reading
+  recommended: false
+  delivery: sliced
+  stylesheet: iansui_faces
+  files:
+    400: Iansui-Regular.ttf
+  seen:
+    en: Looks like neat handwriting in pen or pencil.
+    ru: Похож на аккуратный почерк ручкой или карандашом.
+    vi: Giống chữ viết tay ngay ngắn bằng bút mực hay bút chì.
+    de: Sieht aus wie eine saubere Handschrift mit Stift.
+    id: Mirip tulisan tangan rapi dengan pena atau pensil.
+    ja: ペンや鉛筆でていねいに書いたような文字です。
+  suits:
+    en: Those who want to get used to handwriting and like a soft, warm look.
+    ru: Тем, кто хочет привыкнуть к рукописному письму и любит мягкие, тёплые формы.
+    vi: Người muốn làm quen với chữ viết tay và thích nét mềm mại, ấm áp.
+    de: Alle, die sich an Handschrift gewöhnen möchten und weiche, warme Formen mögen.
+    id: Mereka yang ingin terbiasa dengan tulisan tangan dan menyukai bentuk yang lembut dan hangat.
+    ja: 手書きの文字に慣れたい人、やわらかく温かみのある形が好きな人に。
+- id: gensen
+  name: 源泉圓體
+  latin: GenSenRounded2 TW
+  family: Taiwan Round
+  renamed: true
+  maker: But Ko · Adobe
+  source_url: https://github.com/ButTaiwan/gensen-font
+  license: SIL OFL 1.1
+  license_url: https://openfontlicense.org/
+  category: reading
+  recommended: false
+  delivery: sliced
+  stylesheet: gensen_faces
+  files:
+    400: GenSenRounded2TW-R.otf
+  seen:
+    en: "Even lines with soft, rounded ends. The characters keep the shapes usual in Taiwan."
+    ru: "Ровные линии с мягкими скруглёнными концами. Иероглифы сохраняют привычный для Тайваня вид."
+    vi: "Nét đều, đầu nét bo tròn mềm mại. Chữ giữ hình dạng quen thuộc ở Đài Loan."
+    de: "Gleichmäßige Striche mit weichen, runden Enden. Die Zeichen behalten die in Taiwan übliche Form."
+    id: "Garis rata dengan ujung lembut dan membulat. Bentuk hanzinya tetap seperti yang lazim di Taiwan."
+    ja: "線の太さがそろい、端がやわらかく丸い書体です。字の形は台湾で普段使われているものです。"
+  suits:
+    en: "Those who like the plain style but want it gentler."
+    ru: "Тем, кому нравится простой стиль, но помягче."
+    vi: "Người thích kiểu chữ giản dị nhưng mềm mại hơn."
+    de: "Alle, die es schlicht mögen, aber etwas weicher."
+    id: "Mereka yang suka gaya polos, tetapi lebih lembut."
+    ja: "すっきりした書体が好きで、もう少しやわらかさがほしい人に。"
+- id: huninn
+  name: jf open 粉圓
+  latin: open huninn
+  family: Taiwan Bubble
+  renamed: true
+  maker: justfont · Motoya
+  source_url: https://github.com/justfont/open-huninn-font
+  license: SIL OFL 1.1
+  license_url: https://openfontlicense.org/
+  category: beauty
+  recommended: false
+  delivery: sliced
+  stylesheet: huninn_faces
+  files:
+    400: jf-openhuninn-2.1.ttf
+  seen:
+    en: "Thick, round and cheerful lines without sharp corners."
+    ru: "Толстые, круглые, весёлые линии без острых углов."
+    vi: "Nét dày, tròn và vui mắt, không có góc nhọn."
+    de: "Dicke, runde, fröhliche Striche ohne scharfe Ecken."
+    id: "Garis tebal, bulat, dan ceria tanpa sudut tajam."
+    ja: "太く丸く、角のない楽しい書体です。"
+  suits:
+    en: "Those who want a friendly, playful look."
+    ru: "Тем, кто хочет дружелюбный, игривый вид."
+    vi: "Người thích vẻ thân thiện, tinh nghịch."
+    de: "Alle, die es freundlich und verspielt mögen."
+    id: "Mereka yang ingin tampilan ramah dan ceria."
+    ja: "親しみやすく、遊び心のある見た目が好きな人に。"
+  note:
+    en: "It draws 真 in the older form 眞, and some other characters, such as 直 and 神, also differ from the shapes taught in Taiwan's schools."
+    ru: "Иероглиф 真 здесь нарисован в старой форме 眞, и некоторые другие, например 直 и 神, тоже отличаются от того, как учат в школах Тайваня."
+    vi: "Phông này vẽ chữ 真 theo dạng cũ 眞, và vài chữ khác như 直, 神 cũng khác với dạng dạy ở trường học Đài Loan."
+    de: "Das Zeichen 真 steht hier in der älteren Form 眞, und auch einige andere wie 直 und 神 weichen von der Form ab, die Schulen in Taiwan lehren."
+    id: "Hanzi 真 digambar dalam bentuk lama 眞, dan beberapa lainnya seperti 直 dan 神 juga berbeda dari bentuk yang diajarkan di sekolah Taiwan."
+    ja: "〘真〙の字が古い形の〘眞〙で表示され、〘直〙や〘神〙など、ほかにも台湾の学校で習う形と違う字があります。"
+- id: jason
+  name: 清松手寫體1
+  latin: JasonHandwriting1
+  family: Taiwan Hand
+  renamed: true
+  maker: 游清松 · max32002
+  source_url: https://github.com/max32002/JasonHandWritingFonts
+  license: SIL OFL 1.1
+  license_url: https://openfontlicense.org/
+  category: beauty
+  recommended: false
+  delivery: sliced
+  stylesheet: jason_faces
+  files:
+    400: JasonHandwriting1-Regular.ttf
+  seen:
+    en: "One person's handwriting, lively and a little uneven, as in a note to a friend."
+    ru: "Почерк одного человека, живой и чуть неровный, как в записке другу."
+    vi: "Chữ viết tay của một người, sinh động và hơi không đều, như trong mẩu giấy gửi bạn."
+    de: "Die Handschrift eines Menschen, lebendig und etwas ungleichmäßig, wie auf einem Zettel an Freunde."
+    id: "Tulisan tangan satu orang, hidup dan sedikit tidak rata, seperti di catatan untuk teman."
+    ja: "一人の人が書いた手書き文字です。友だちへのメモのように、生き生きとして少し不ぞろいです。"
+  suits:
+    en: "Those who want to practice reading real handwriting."
+    ru: "Тем, кто хочет потренироваться читать живой почерк."
+    vi: "Người muốn tập đọc chữ viết tay thật."
+    de: "Alle, die das Lesen echter Handschrift üben möchten."
+    id: "Mereka yang ingin berlatih membaca tulisan tangan asli."
+    ja: "本物の手書き文字を読む練習をしたい人に。"
+- id: chenyu
+  name: 辰宇落雁體
+  latin: ChenYuluoyan
+  family: Taiwan Thin Hand
+  renamed: true
+  maker: 劉韋辰 · 王立宇
+  source_url: https://github.com/Chenyu-otf/chenyuluoyan_thin
+  license: SIL OFL 1.1
+  license_url: https://openfontlicense.org/
+  category: beauty
+  recommended: false
+  delivery: sliced
+  hinting: false
+  zhuyin: false
+  stylesheet: chenyu_faces
+  files:
+    400: ChenYuluoyan-2.0-Thin.ttf
+  seen:
+    en: "Thin, light handwriting with long, flowing strokes."
+    ru: "Тонкий, лёгкий почерк с длинными плавными чертами."
+    vi: "Chữ viết tay mảnh, nhẹ, nét dài và uyển chuyển."
+    de: "Eine dünne, leichte Handschrift mit langen, fließenden Strichen."
+    id: "Tulisan tangan tipis dan ringan dengan goresan panjang yang mengalir."
+    ja: "細く軽やかな手書き文字で、線が長く流れるようにのびています。"
+  suits:
+    en: "Those who like an airy look and read in large type."
+    ru: "Тем, кто любит воздушный вид и читает крупный текст."
+    vi: "Người thích vẻ thanh thoát và đọc chữ cỡ lớn."
+    de: "Alle, die es luftig mögen und in großer Schrift lesen."
+    id: "Mereka yang suka tampilan ringan dan membaca huruf besar."
+    ja: "軽やかな見た目が好きで、大きな文字で読む人に。"
+- id: cubic
+  name: 俐方體11號
+  latin: Cubic 11
+  family: Taiwan Pixel
+  renamed: true
+  maker: ACh · M+ Fonts Project
+  source_url: https://github.com/ACh-K/Cubic-11
+  license: SIL OFL 1.1
+  license_url: https://openfontlicense.org/
+  category: beauty
+  recommended: false
+  delivery: sliced
+  stylesheet: cubic_faces
+  files:
+    400: Cubic_11.ttf
+  seen:
+    en: "Pixel style: every character is built from small squares, as in old video games."
+    ru: "Пиксельный стиль: каждый иероглиф собран из маленьких квадратов, как в старых видеоиграх."
+    vi: "Kiểu điểm ảnh: mỗi chữ ghép từ những ô vuông nhỏ, như trong trò chơi điện tử cũ."
+    de: "Pixelstil: Jedes Zeichen besteht aus kleinen Quadraten, wie in alten Videospielen."
+    id: "Gaya piksel: setiap hanzi tersusun dari kotak kecil, seperti di gim video lama."
+    ja: "ドット文字です。昔のテレビゲームのように、一字一字が小さな四角でできています。"
+  suits:
+    en: "Those who love retro games."
+    ru: "Тем, кто любит ретроигры."
+    vi: "Người mê trò chơi cổ điển."
+    de: "Alle, die Retrospiele lieben."
+    id: "Mereka yang menyukai gim retro."
+    ja: "レトロゲームが好きな人に。"
+- id: moe_li
+  name: 教育部隸書
+  latin: TW-MOE-Li
+  family: TW MOE Li
+  maker: 中華民國教育部 · Ministry of Education
+  source_url: https://language.moe.gov.tw/material/info?m=9fe3fb11-c3d5-41f2-b029-6d18a2c2fd0d
+  license: CC BY-ND 3.0 TW
+  license_url: https://creativecommons.org/licenses/by-nd/3.0/tw/
+  category: beauty
+  recommended: false
+  delivery: whole
+  stylesheet: moe_li_faces
+  archive: moeli.zip
+  files:
+    400: "*.ttf"
+  seen:
+    en: Clerical script, an old style with wide, flat characters and wavy strokes.
+    ru: Лишу, старинный стиль с широкими приземистыми иероглифами и волнистыми чертами.
+    vi: Chữ lệ, một kiểu chữ cổ với thân chữ rộng, dẹt và nét lượn sóng.
+    de: Kanzleischrift, ein alter Stil mit breiten, flachen Zeichen und geschwungenen Strichen.
+    id: Aksara lishu, gaya kuno dengan huruf lebar dan pipih serta goresan bergelombang.
+    ja: 隷書体です。横に広く平たい形と、波打つような線が特徴の古い書体です。
+  suits:
+    en: Those who love calligraphy and want to learn to read this style.
+    ru: Тем, кто любит каллиграфию и хочет научиться читать этот стиль.
+    vi: Người yêu thư pháp và muốn tập đọc kiểu chữ này.
+    de: Alle, die Kalligrafie lieben und diesen Stil lesen lernen möchten.
+    id: Mereka yang menyukai kaligrafi dan ingin belajar membaca gaya ini.
+    ja: 書が好きで、この書体を読めるようになりたい人に。
+- id: chongxi_seal
+  name: 崇羲篆體
+  latin: Chong Xi Small Seal
+  family: Chong Xi Small Seal
+  maker: 中央研究院 · Academia Sinica
+  source_url: https://xiaoxue.iis.sinica.edu.tw/chongxi/
+  license: CC BY-ND 3.0 TW
+  license_url: https://creativecommons.org/licenses/by-nd/3.0/tw/
+  category: beauty
+  recommended: false
+  delivery: whole
+  stylesheet: chongxi_seal_faces
+  archive: chongxi.zip
+  files:
+    400: chongxi_seal.otf
+  seen:
+    en: Small seal script, an ancient style with even, rounded lines. Some of its characters were composed in modern times.
+    ru: Малая печать (сяочжуань), древний стиль с ровными округлыми линиями. Часть иероглифов этого шрифта составлена уже в наше время.
+    vi: Chữ tiểu triện, một kiểu chữ cổ với nét đều và tròn. Một phần chữ của phông này được ghép trong thời hiện đại.
+    de: Kleine Siegelschrift, ein alter Stil mit gleichmäßigen, runden Linien. Ein Teil der Zeichen wurde erst in neuerer Zeit zusammengesetzt.
+    id: Aksara segel kecil, gaya kuno dengan garis yang rata dan membulat. Sebagian hanzinya baru disusun di zaman modern.
+    ja: 小篆です。太さのそろった丸みのある線が特徴の古い書体です。一部の文字は現代になって組み立てられたものです。
+  suits:
+    en: Those who love old scripts and seals.
+    ru: Тем, кто любит старинное письмо и печати.
+    vi: Người yêu chữ cổ và con dấu.
+    de: Alle, die alte Schriften und Siegel lieben.
+    id: Mereka yang menyukai aksara kuno dan stempel.
+    ja: 古い書体や印鑑が好きな人に。

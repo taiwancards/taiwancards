@@ -15,6 +15,11 @@ module Lexemes
     MEANING = 6
     FUZZY = 7
 
+    READING_TIERS = [TONED, PARTIAL, PLAIN].freeze
+    LISTED_USAGE = 100_000.0
+    OFFICIAL_WEIGHT = 3
+    UNUSED = [].freeze
+
     Result = Data.define(:lexeme, :tier)
 
     Page = Data.define(:results, :truncated) do
@@ -117,7 +122,8 @@ module Lexemes
     end
 
     def exact_texts(parsed)
-      [parsed.raw, *Huayu::VariantForms.tai_twins(parsed.raw)]
+      [parsed.raw, *Huayu::VariantForms.tai_twins(parsed.raw)] |
+        Huayu::VariantForms.new(user: @user).spellings(parsed.raw)
     end
 
     def bindings(parsed)
@@ -133,13 +139,40 @@ module Lexemes
     end
 
     def ranked(rows, parsed)
-      scored = rows.map { |lexeme| [tier_for(lexeme, parsed), lexeme] }
+      scored = rows.map { |lexeme| [tier_for(lexeme, parsed), lexeme] }.reject { |tier, _| tier.nil? }
+      usage = parsed.syllables.many? ? usage_order(scored) : {}
       scored
-        .reject { |tier, _| tier.nil? }
         .sort_by { |tier, lexeme|
-          [tier, lexeme.score || Float::INFINITY, lexeme.text.length, kind_rank(lexeme), lexeme.text]
+          [
+            tier,
+            usage.fetch(lexeme.id, UNUSED),
+            lexeme.score || Float::INFINITY,
+            lexeme.text.length,
+            kind_rank(lexeme),
+            lexeme.text
+          ]
         }
         .map { |tier, lexeme| Result.new(lexeme: lexeme, tier: tier) }
+    end
+
+    def usage_order(scored)
+      variants = Huayu::VariantForms.new(user: @user)
+      scored
+        .filter_map { |tier, lexeme| lexeme if READING_TIERS.include?(tier) }
+        .group_by { |lexeme| variants.family(lexeme.text) }
+        .each_with_object({}) do |(family, rows), order|
+          shared = [
+            -rows.uniq(&:text).sum { |lexeme| usage_of(lexeme) } * (rows.any?(&:level_index) ? OFFICIAL_WEIGHT : 1),
+            rows.filter_map(&:score).min || Float::INFINITY,
+            family
+          ]
+          rows.each { |lexeme| order[lexeme.id] = [*shared, *variants.standing(lexeme.text)] }
+        end
+    end
+
+    def usage_of(lexeme)
+      listed = lexeme.freq_rank ? LISTED_USAGE / lexeme.freq_rank : 0
+      lexeme.data["register_n"].to_i + listed
     end
 
     def kind_rank(lexeme)

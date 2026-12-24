@@ -115,7 +115,7 @@ export default class extends Controller {
       right.className = `${this.optionClass()} border-emerald-500 bg-emerald-500/10`;
 
     this.revealTarget.textContent = `${this.current.text} ${this.current.zhuyin}`;
-    this.glossTarget.textContent = this.current.meaning || "";
+    this.glossTarget.innerHTML = this.current.meaning || "";
     this.scoreTarget.textContent = this.scoreTarget.dataset.template
       .replace("%{correct}", this.correct)
       .replace("%{total}", this.total);

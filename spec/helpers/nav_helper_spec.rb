@@ -18,6 +18,8 @@ RSpec.describe NavHelper do
 
   let(:learner) { build(:user, prefs: {"goal" => nil}) }
 
+  before { use_calligraphy({}) }
+
   it "lays the menu out in seven groups for a learner and six for a guest" do
     expect(as(learner).language_nav.map { |entry| entry[:id] }).to(
       eq(%w[learn dictionary sounds characters tocfl taiwan settings])
@@ -91,7 +93,7 @@ RSpec.describe NavHelper do
     nav = as(learner).language_nav
 
     expect(item_paths(nav, "characters")).to(
-      eq([writing_path, practice_typing_path, cangjie_lessons_path, variants_path])
+      eq([writing_path, practice_characters_path, practice_typing_path, cangjie_lessons_path, variants_path])
     )
     expect(tab_paths(nav, "characters", writing_path)).to(
       eq([writing_path, copybook_path, copybook_sheet_path, hanzi_path])
@@ -101,6 +103,18 @@ RSpec.describe NavHelper do
     I18n.with_locale(:ja) { expect(item_paths(as(learner).language_nav, "characters")).to(include(kanji_path)) }
     I18n.with_locale(:vi) { expect(item_paths(as(learner).language_nav, "characters")).to(include(variants_path)) }
     expect(item_paths(as(nil).language_nav, "characters")).to(eq(item_paths(nav, "characters")))
+  end
+
+  it "offers calligraphy after writing once there is something to read, with a tab for each page that has it" do
+    use_calligraphy(calligraphy_fixture.except("works"))
+    nav = as(nil).language_nav
+
+    expect(item_paths(nav, "characters").first(2)).to(eq([writing_path, calligraphy_path]))
+    expect(tab_paths(nav, "characters", calligraphy_path)).to(include(calligraphy_path, calligraphy_brush_path))
+    expect(tab_paths(nav, "characters", calligraphy_path)).not_to(include(calligraphy_works_path))
+    tab_paths(nav, "characters", calligraphy_path).each do |path|
+      expect(helper.nav_item_lede(path)).to(be_present, path)
+    end
   end
 
   it "collects everything about the TOCFL in one group, the plan only for a learner" do

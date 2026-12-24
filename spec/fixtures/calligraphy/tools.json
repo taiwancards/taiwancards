@@ -1,0 +1,80 @@
+{
+  "tools": [
+    {
+      "key": "gel",
+      "name": {
+        "en": "Gel pen",
+        "ru": "Gel pen [ru]",
+        "vi": "Gel pen [vi]",
+        "de": "Gel pen [de]",
+        "ind": "Gel pen [ind]",
+        "ja": "Gel pen [ja]"
+      },
+      "behavior": "fixed",
+      "shows": {
+        "en": "Shape and order.",
+        "ru": "Shape and order. [ru]",
+        "vi": "Shape and order. [vi]",
+        "de": "Shape and order. [de]",
+        "ind": "Shape and order. [ind]",
+        "ja": "Shape and order. [ja]"
+      },
+      "cell": [15, 20],
+      "sheet": "tool=pen&cell=20"
+    },
+    {
+      "key": "soft_tip",
+      "name": {
+        "en": "Brush pen",
+        "ru": "Brush pen [ru]",
+        "vi": "Brush pen [vi]",
+        "de": "Brush pen [de]",
+        "ind": "Brush pen [ind]",
+        "ja": "Brush pen [ja]"
+      },
+      "behavior": "pressure",
+      "shows": {
+        "en": "Thick and thin.",
+        "ru": "Thick and thin. [ru]",
+        "vi": "Thick and thin. [vi]",
+        "de": "Thick and thin. [de]",
+        "ind": "Thick and thin. [ind]",
+        "ja": "Thick and thin. [ja]"
+      },
+      "cell": null
+    }
+  ],
+  "blocks": [
+    {
+      "key": "groups",
+      "kind": "list",
+      "title": {
+        "en": "Four groups",
+        "ru": "Four groups [ru]",
+        "vi": "Four groups [vi]",
+        "de": "Four groups [de]",
+        "ind": "Four groups [ind]",
+        "ja": "Four groups [ja]"
+      },
+      "steps": [
+        {
+          "en": "Fixed",
+          "ru": "Fixed [ru]",
+          "vi": "Fixed [vi]",
+          "de": "Fixed [de]",
+          "ind": "Fixed [ind]",
+          "ja": "Fixed [ja]"
+        },
+        {
+          "en": "Pressure",
+          "ru": "Pressure [ru]",
+          "vi": "Pressure [vi]",
+          "de": "Pressure [de]",
+          "ind": "Pressure [ind]",
+          "ja": "Pressure [ja]"
+        }
+      ],
+      "certainty": "ours"
+    }
+  ]
+}

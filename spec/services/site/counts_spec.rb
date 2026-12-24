@@ -46,7 +46,13 @@ RSpec.describe Site::Counts do
     end
   end
 
-  it "takes one query for every kind" do
-    expect(count_queries { described_class.compute }.count).to(eq(1))
+  it "counts the places from their own table" do
+    Place.create!(text: "三民里", kind: "village", trust: "page")
+
+    expect(described_class.compute).to(include(places: 1))
+  end
+
+  it "takes one query for every kind of entry and one for the places" do
+    expect(count_queries { described_class.compute }.count).to(eq(2))
   end
 end

@@ -23,7 +23,9 @@ class DoorsController < ApplicationController
 
   def text
     lines = DoorsHelper::TEXT_EXAMPLE.lines.map(&:chomp)
-    @lines = lines.zip(Huayu::TextAnalyzer.new(locale: I18n.locale).analyze_lines(lines))
+    analyzer = Huayu::TextAnalyzer.new(locale: I18n.locale)
+    @lines = lines.zip(analyzer.analyze_lines(lines, places: true))
+    @place_spans = analyzer.place_spans
   end
 
   def continue

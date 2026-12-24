@@ -15,7 +15,8 @@ class StoriesController < ApplicationController
   def show
     @text = stories.find(params[:id])
     lines = @text.lines
-    @lines = lines.zip(analyzer.analyze_lines(lines), @text.translations(I18n.locale))
+    @lines = lines.zip(analyzer.analyze_lines(lines, places: true), @text.translations(I18n.locale))
+    @place_spans = analyzer.place_spans
     @known_ids = known_lexeme_ids(token_lexeme_ids(@lines))
     @neighbors = neighbors
   end

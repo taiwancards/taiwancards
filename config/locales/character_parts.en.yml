@@ -1,0 +1,37 @@
+en:
+  nav:
+    character_parts: "Parts of characters"
+    tab:
+      practice-characters: "Parts"
+    item_lede:
+      practice-characters: "Find the missing radical, put a character together, collect a family with one shared part."
+  character_parts:
+    title: "Parts of characters"
+    lede: "Characters are built from parts. Find the ones that belong together."
+    modes_label: "Exercise"
+    levels_label: "Level"
+    modes:
+      radical: "Which radical?"
+      build: "Build the character"
+      family: "One part, many characters"
+    drawing: "The character without its radical"
+    radical_hint: "Which radical belongs in the empty place?"
+    build_hint:
+      row: "Tap the two parts from left to right."
+      column: "Tap the two parts from top to bottom."
+    slot: "Place %{number}"
+    family_hint: "Which radicals make a character with %{part}? Find them all."
+    found: "Found: %{found} of %{total}"
+    made: "With %{part} it is a different character:"
+    none: "No character has %{part} in this place."
+    why_meaning: "In %{char} the meaning part is %{part}, “%{meaning}”."
+    why_listed: "The radical of %{char} is %{part}, “%{meaning}”. Dictionaries list the character under it."
+    correct: "Correct!"
+    wrong_order: "Right parts, but in the other order."
+    other: "These parts make a different character:"
+    neither: "These two parts do not make this character. It is built like this:"
+    load_failed: "The drawing did not load. Go on to the next one."
+    empty: "Choose another level or another exercise."
+    next: "Next"
+    again: "Another round"
+    results: "Your answers so far: right / asked"

@@ -119,17 +119,6 @@ module Huayu
       kind && I18n.t("characters.etymology_types.#{kind}", default: kind)
     end
 
-    def etymology_translated?
-      EtymologyTranslations.localized?(lexeme)
-    end
-
-    def etymology_source
-      slug = lexeme.data["etymology_source"].presence
-      return nil if slug.nil?
-
-      @etymology_source ||= ContentSource.find_by(slug: slug)
-    end
-
     def taiwan_specific?
       lexeme.data["taiwan_specific"].present?
     end

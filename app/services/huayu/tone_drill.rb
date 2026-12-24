@@ -18,7 +18,7 @@ module Huayu
 
       per = [(count / TONES.size.to_f).ceil, PER_TONE].max
       picked = TONES.flat_map { |tone| pool.fetch(tone).sample(per, random: @rng) }
-      picked.shuffle(random: @rng).first(count).each_with_index.map { |item, index| alternate(item, index) }
+      picked.shuffle(random: @rng).first(count).each_with_index.map { |item, index| alternate(shown(item), index) }
     end
 
     def self.tone_of(zhuyin)
@@ -29,6 +29,11 @@ module Huayu
     end
 
     private
+
+    def shown(item)
+      lexeme = item[:lexeme]
+      item.except(:lexeme).merge(meaning: GlossReadings.new(lexeme).marked(lexeme.meaning))
+    end
 
     def alternate(item, index)
       clip = CnsVoice.alternating(item[:zhuyin], index)
@@ -63,7 +68,7 @@ module Huayu
                 text: lexeme.text,
                 zhuyin:,
                 pinyin: lexeme.readings["pinyin"],
-                meaning: lexeme.meaning(I18n.locale),
+                lexeme:,
                 tone:,
                 clip: MoeAudio.clip_url(clip.scope, clip.id),
                 stop_ms: clip.head_ms

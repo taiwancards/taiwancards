@@ -1,0 +1,16 @@
+.copy-large
+  - copybook_rows(page, layout).each do |cells|
+    .copy-band
+      - cells.each do |entry, role|
+        .copy-square class=("copy-model" if role == :model || role == :alone)
+          = copybook_guide(layout.cell)
+          - if entry
+            = copybook_character(entry, layout, css: ("copy-trace" unless role == :model), label: (entry.text unless role == :traced))
+    .copy-captions lang="zh-TW" style="height:calc(#{layout.caption} * var(--u))"
+      - cells.each do |entry, role|
+        span
+          - if entry && role != :traced
+            = entry.text
+            =< tag.span(entry.zhuyin, class: "zhuyin")
+            - if layout.regular?
+              =< "#{entry.strokes.size}畫"

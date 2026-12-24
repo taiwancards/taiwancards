@@ -70,6 +70,25 @@ RSpec.describe "Sitemap", :no_auth do
     end
   end
 
+  it "reads the entries once however many parts a section has" do
+    stub_const("Site::Sitemap::CHUNK", 1)
+    create(:lexeme, kind: :character, text: "水", readings: {"zhuyin" => "ㄕㄨㄟˇ"})
+    create(:lexeme, kind: :character, text: "火", readings: {"zhuyin" => "ㄏㄨㄛˇ"})
+
+    with_cache do
+      scans = 0
+      counter = -> (*, payload) {
+        scans += 1 if payload[:sql].include?("lexeme_senses") && !payload[:sql].include?("COUNT")
+      }
+      ActiveSupport::Notifications.subscribed(counter, "sql.active_record") do
+        2.times { |part| get("/sitemaps/characters-#{part + 1}.xml.gz") }
+      end
+
+      expect(response).to(have_http_status(:ok))
+      expect(scans).to(eq(2))
+    end
+  end
+
   it "lists the course and every one of its lessons" do
     get("/sitemaps/pages.xml.gz")
 

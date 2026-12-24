@@ -1,0 +1,20 @@
+de:
+  han_fonts:
+    lede: "Wähle, in welcher Schrift die Zeichen auf der Seite erscheinen. Übungsblätter und Strichfolgen bleiben immer in TW-Kai, denn das ist die Vorlage zum Schreiben."
+    categories:
+      reading:
+        title: "Zum Lesen"
+        note: "Gut für jeden Tag: Die Zeichen lassen sich auf jeder Seite leicht unterscheiden."
+      beauty:
+        title: "Zum Anschauen"
+        note: "Diese Schriften sind schön, aber für die Oberfläche und das tägliche Lernen nicht die beste Wahl. Einstellen kannst du sie trotzdem."
+    maker: "Gestaltet von"
+    details: "Über diese Schrift"
+    seen: "Der Stil"
+    suits: "Passt für"
+    recommended: "Empfohlen"
+    chosen: "Deine Schrift"
+    apply: "Diese Schrift verwenden"
+    download: "%{size} laden und verwenden"
+    loading: "Die Schrift wird geladen …"
+    failed: "Die Schrift konnte nicht geladen werden, deine bisherige bleibt. Prüf die Verbindung und versuch es noch einmal."

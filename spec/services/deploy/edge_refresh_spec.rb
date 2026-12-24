@@ -28,7 +28,18 @@ RSpec.describe Deploy::EdgeRefresh do
     expect(cloudflare).to(have_received(:purge_everything))
   end
 
-  it "never schedules a purge outside a Render production boot" do
+  it "never schedules a purge outside a hosted production boot" do
     expect(described_class.later(delay: 0)).to(be_nil)
+  end
+
+  it "counts a boot as hosted on Render and under Kamal, and nowhere else" do
+    allow(ENV).to(receive(:[]).and_call_original)
+    markers = {"RENDER" => nil, "KAMAL_VERSION" => nil}
+    states = [markers, markers.merge("RENDER" => "true"), markers.merge("KAMAL_VERSION" => "abc123")].map do |state|
+      state.each { |name, value| allow(ENV).to(receive(:[]).with(name).and_return(value)) }
+      described_class.hosted?
+    end
+
+    expect(states).to(eq([false, true, true]))
   end
 end

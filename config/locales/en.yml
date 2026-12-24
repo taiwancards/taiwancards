@@ -174,7 +174,6 @@ en:
     ro: Romanian
   names:
     title: How a Taiwanese name is built
-    attribution: "Name data from Wikidata, dedicated to the public domain under CC0 1.0."
     meta_description: >-
       What Taiwanese names are made of, which surnames Taiwan actually uses — counted in the household
       register — and which characters turn up in given names.
@@ -406,9 +405,7 @@ en:
       The language of the interface and of everything in it. It switches more than buttons and menus: word
       meanings, notes, grammar explanations and breakdowns are all written in every language and move with
       it.
-    han_font:
-      kai: "Character font: brush-style (kaishu)"
-      sans: "Character font: sans-serif"
+    han_font: Character font
     readings_toggle: Zhuyin and pinyin
     audio_rate_toggle: Audio speed
     audio_rate_hint: >-
@@ -783,7 +780,7 @@ en:
   exams:
     title: "TOCFL exam hall"
     lede: "Official TOCFL practice for every level: full mock tests with the original recordings, time limits and score tables, plus real exam questions and the official question bank, sorted by type. Practice at your own pace, or take a mock test in exam mode. Your answers are checked on your device against the official key. In Taiwan the test is now also given in a computer-adaptive form, which picks fewer questions to match your answers and does not let you go back."
-    credit: "Questions and recordings: official TOCFL material © 國家華語測驗推動工作委員會 (Steering Committee for the Test of Proficiency – Huayu), offered here free for study."
+    credit: "Questions and recordings: official TOCFL material of 國家華語測驗推動工作委員會 (Steering Committee for the Test of Proficiency – Huayu)."
     band: "Band %{band}"
     set: "Set %{number}"
     skills:
@@ -1501,9 +1498,7 @@ en:
       Find the song and its words become a deck. The lyrics themselves are not kept: they are fetched, split
       into words, and dropped.
     song_words: Take this song
-    song_note: >-
-      Lyrics come from the open LRCLIB database and belong to their authors. Nothing but the word list stays
-      here.
+    song_note: "Only the word list stays here, not the lyrics."
   progress:
     title: Progress
     tabs:
@@ -1712,7 +1707,6 @@ en:
     practice_done: "✓ Well done"
     due: Due %{when}
     etymology: Etymology
-    etymology_translated: Our translation.
     etymology_types:
       pictographic: pictogram
       ideographic: combined meanings
@@ -1903,6 +1897,7 @@ en:
     tabs:
       show: Account
       display: Display
+      fonts: Font
       guide: Guide
       backup: Backups
     level_field: The level you already have
@@ -1983,7 +1978,7 @@ en:
   hanzi:
     evolution_title: How the shapes changed
     evolution_lede: The same characters across three thousand years. Watch the drawing straighten into a set of strokes — and see why a pictogram still shows its object while the modern form no longer does.
-    evolution_gap: Clerical script appears only where an openly licensed form was available. A dash means the image is missing, not that the form never existed.
+    evolution_gap: "A dash means the image is missing, not that the form never existed."
     era:
       modern: Today
       oracle: oracle bone
@@ -2140,7 +2135,7 @@ en:
     back: Back to sentences
     browse: Browse sentences
     missing_title: No such sentence
-    missing_hint: The link is out of date or mistyped. The sentence may have been removed during a corpus cleanup, or hidden because of its source license.
+    missing_hint: "The link is out of date or mistyped. The sentence may have been removed during a corpus cleanup."
     at_most_hint: and below
     any_level: any
     guaranteed_only: guaranteed levels only
@@ -2186,7 +2181,7 @@ en:
   dict:
     revised:
       title: "Also in the full dictionary"
-      note: "From %{source}. Shown only where our own entry has no senses yet, and only above Novice level."
+      note: "Meanings of this word in the dictionary %{source}."
     title: Words & phrases
     back: Back to the dictionary
     found: "%{count} entries in the dictionary"
@@ -2272,11 +2267,9 @@ en:
     taigi_native: "The characters are not read the Mandarin way: this is how the word is written in Taiwanese Hokkien, and that is the language it is spoken in. The approximate Mandarin sound is shown beside the headword."
     taigi_phonetic: "The characters were picked for their sound, not their meaning: read them with their ordinary Mandarin readings and the Taiwanese Hokkien word comes out. What the characters themselves mean does not matter."
     taigi_say: "Sounds roughly like"
-    no_corpus: no written data
-    no_corpus_hint: "This one lives in speech: it does not occur in our written corpora, so no corpus frequency has been measured."
     collocations: Collocations
     senses: Senses
-    senses_source: Sense order and examples follow 教育部《國語辭典簡編本》; translations are ours.
+    senses_source: Sense order and examples follow 教育部《國語辭典簡編本》.
     etymology: Origin
     taiwan_specific: Taiwan usage
     taiwan_specific_hint: Marked as specifically used in Taiwan
@@ -3666,12 +3659,11 @@ en:
       female: Female
       male: Male
     play: "%{syllable}, tone %{tone}"
-    credit: "Audio: %{attribution}. Open Government Data License."
+    credit: "Audio: %{attribution}."
   levels:
     marked: Marked
     download: Download this list (CSV)
-    download_note: >-
-      Free, no email required. Every source and license is named inside the file.
+    download_note: "Free, no email required."
   licenses:
     moe_notice: 使用說明 — the official usage notice, retained in full as the license requires
     title: Licenses & credits
@@ -3698,7 +3690,7 @@ en:
       twfilter_tables: "The tables twfilter works from: character inventories, orthographic pairs, lexical markers. Each file has its own license; all of them allow commercial use."
     open_source_title: Third-party open source we use
     fonts_title: Fonts
-    fonts_note: All four are served from our own server. We ship the kaishu and Taipei Sans faces modified, as stated below.
+    fonts_note: "All of them are served from our own server. What we changed in each one is stated below."
     corpora_title: Corpora and dictionaries
     corpora_note: Every text corpus in the database, with the license it arrives under. Only sources whose license permits both free and commercial use are published here; the rest are used for statistics alone and no sentence from them is stored.
     data_title: Reference data
@@ -3706,6 +3698,12 @@ en:
     statistics_title: Statistics only
     statistics_note: "Sources we took only numbers from: frequencies, the word segmentation model, calibration of pronunciation scoring. Not a single sentence or recording from them is in the app."
     outro: "All Mandarin content is in Taiwan's traditional characters, cross-checked against the Ministry of Education dictionaries. No source is here by default: where the license did not allow us to store the text itself, we took only statistics from it, and no sentence from it remains in the database. Names, brands and lesson texts remain the property of their respective owners."
+    tocfl_credits:
+      mock: "Questions and recordings: official TOCFL material © 國家華語測驗推動工作委員會 (Steering Committee for the Test of Proficiency – Huayu), offered here free for study."
+      real: "Questions from past TOCFL exams by 國家華語測驗推動工作委員會 (Steering Committee for the Test of Proficiency – Huayu), here for free study."
+      bank: "Practice questions by 國家華語測驗推動工作委員會 (Steering Committee for the Test of Proficiency – Huayu), here for free study."
+      speaking: "Speaking tasks, recordings and comments by 國家華語測驗推動工作委員會 (Steering Committee for the Test of Proficiency – Huayu), here for free study."
+      link: "See it on the official TOCFL site"
     items:
       counted_corpora: "News articles, essays, forum posts, comments, and the subtitles of talks and films. We only counted the words in them: how often a word occurs and which words stand next to it. The licenses of these collections do not allow commercial use, or the rights stay with the authors, so not one of their sentences is in the app."
       moe_dictionaries: "The definitions, readings and example sentences in our dictionary come from the Ministry's dictionaries. We quote them word for word, but as excerpts: not every sense and not every example. The translations are ours, and where 一 and 不 change their tone, the readings use our own notation. The linked page has the official usage notice (使用說明) for each dictionary."
@@ -3724,7 +3722,9 @@ en:
       roboto: The interface face, used for Latin text and for pinyin. Self-hosted rather than loaded from Google, so no request leaves for a third party when you open a page.
       noto_sans_tc: The fallback face for traditional characters the kaishu face does not cover. Also self-hosted.
       tw_kai: "Taiwan's own kaishu brush face from the CNS11643 全字庫, published by 數位發展部. The site sets its characters in this face, and its 臺 outline is what the site logo is drawn from. We ship a subset of it: the file is reduced to the characters this app actually uses, and the logo embeds outlines taken from it, so the copy here is modified rather than original."
-      taipei_sans: "The sans-serif face for characters, switched on with the 楷｜黑 toggle in the header. Made by JT Foundry from Source Han Sans. We ship a subset in regular and bold: the files are reduced to the characters this app actually uses, so the copy here is modified rather than original."
+      taipei_sans: "The sans-serif face for characters, which you can choose in your profile. Made by JT Foundry from Source Han Sans. We ship a subset in regular and bold: the files are reduced to the characters this app actually uses, so the copy here is modified rather than original."
+      font_sliced: "A font for characters that you can choose in your profile. We ship a subset: the files are reduced to the characters this app actually uses, so the copy here is modified rather than original."
+      font_whole: "A font for characters that you can choose in your profile. We ship the whole file exactly as its author published it."
       moe: Ministry of Education standard character forms and the set of 4,808 common characters.
       bopomofo_audio: Zhuyin symbol recordings from the MOE 國語注音符號手冊 open-components bundle, released separately under CC BY 4.0. 2017 © 教育部,國語注音符號手冊-開放部件.
       tocfl: The official TOCFL word lists, level by level, in the edition of September 23, 2024.
@@ -3864,6 +3864,8 @@ en:
       civics: News and society
       leisure: Somewhere to go
       faith: Temples and festivals
+      intimacy: Sex and dating
+      lgbt: LGBT
     tea:
       title: "Tea: six classes and the Taiwanese scale"
       hint: Classes differ by what was done to the leaf, not by the plant. The percentages are rough guides, not exact figures.
@@ -3880,6 +3882,21 @@ en:
       freq: by frequency
       difficulty: easiest first
     tags:
+      約會: "Dating, apps and hookups"
+      感情: "Relationships and cheating"
+      形容人: "Describing people, insults included"
+      身體: "The body and underwear"
+      性行為: "Having sex"
+      性反應: "Arousal, orgasm and masturbation"
+      癖好與用品: "Kinks and sex toys"
+      安全性行為: "Protection, tests and risks"
+      成人產業: "Porn and sex work"
+      性暴力: "Sexual violence and harassment"
+      性別認同: "Gender identity and expression"
+      角色: "Roles and types"
+      圈內話: "Scene slang and places"
+      權益與歧視: "Support, prejudice and slurs"
+      性健康: "Sexual health and HIV"
       三鶯線: "Light Blue Line (Sanying)"
       大樓: The building and deliveries
       設備: Utilities and appliances
@@ -4063,6 +4080,8 @@ en:
       health: Health and medicine
       leisure: Leisure and outings
       faith: Temples and festivals
+      intimacy: Sex and dating
+      lgbt: LGBT
     origins:
       hokkien: from Taiwanese Hokkien
       japanese: from Japanese
@@ -4073,6 +4092,8 @@ en:
       neutral: neutral
       casual: casual
       vulgar: strong language
+      insult: insulting
+      slang: slang
   variants:
     meanings:
       taxi: "taxi"
@@ -4142,7 +4163,7 @@ en:
     station_count:
       one: 1 station
       other: "%{count} stations"
-    attribution: "Map drawn from open station coordinates: OpenStreetMap contributors; station data published by Taipei Rapid Transit Corporation under Taiwan's Open Government Data License; and station data from 交通部運輸資料流通服務平臺 (Transport Data eXchange, TDX), the transport data platform of Taiwan's Ministry of Transportation and Communications. Positions are real; hollow circles are transfer stations. Station names are written the way each operator writes them."
+    attribution: "Station data: Taipei Rapid Transit Corporation and 交通部運輸資料流通服務平臺 (Transport Data eXchange, TDX), the transport data platform of Taiwan's Ministry of Transportation and Communications. Positions are real; hollow circles are transfer stations. Station names are written the way each operator writes them."
   culture:
     title: Taiwan culture notes
     lede: "Short notes about how everyday life in Taiwan actually works. Most of them come with a lesson of the course, from first words to B1."
@@ -4689,7 +4710,7 @@ en:
       song: Songs
       news: News
       graded: Graded texts
-    attribution_pts: "Source: 公視 PTS — used for personal study."
+    attribution_pts: "Source: 公視 PTS"
     fetched: Fetched %{count} news items.
     add: Add to study
     sign_in_to_save: Sign in to save this word
@@ -4779,6 +4800,7 @@ en:
       words: Dictionary entries
       collocations: Idioms and collocations
       sentences: Sentences and examples
+      places: Places in Taiwan
     tools:
       heading: What's inside, and how it all connects
       lede: >-

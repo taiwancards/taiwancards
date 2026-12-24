@@ -54,6 +54,21 @@ RSpec.describe Huayu::SentenceProfiler do
     expect(described_class.stale.pluck(:id)).to(eq([lexeme.id]))
   end
 
+  it "reads a collocation by its pieces, not by its own entry" do
+    create(:lexeme, kind: :word, text: "一面", data: {"tbcl_grade" => "5"})
+    create(:lexeme, kind: :character, text: "一", data: {"tbcl_grade" => "1"})
+    create(:lexeme, kind: :character, text: "面", data: {"tbcl_grade" => "1"})
+    create(:lexeme, kind: :character, text: "網", data: {"tbcl_grade" => "1"})
+    Huayu::TextAnalyzer.reset_vocabulary!
+    lexeme = create(:lexeme, kind: :collocation, text: "網一面", content_sources: [source])
+
+    run
+
+    expect(SentenceProfile.find_by(lexeme_id: lexeme.id).tbcl_index).to(eq(5))
+  ensure
+    Huayu::TextAnalyzer.reset_vocabulary!
+  end
+
   it "refreshes only the scope it is given" do
     stale = sentence!("老師說話。", difficulty: 100, segments: %w[老師 說話])
     other = sentence!("學生讀書。", difficulty: 240, segments: %w[學生 讀書])

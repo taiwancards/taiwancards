@@ -24,15 +24,25 @@ RSpec.describe Lexemes::DerivedLevels do
     expect(word.data["tbcl_exact"]).to(be(true))
   end
 
-  it "files a long term where most of it sits" do
+  it "files a long term at its hardest character" do
     %w[甲 乙 丙].each { |text| character(text, tbcl: 2) }
     character("丁", tbcl: 4)
     word = create(:lexeme, kind: :word, text: "甲乙丙丁")
 
     run
 
-    expect(word.reload.data["tbcl"]).to(eq(2))
-    expect(word.data["tbcl_exact"]).to(be(false))
+    expect(word.reload.data["tbcl"]).to(eq(4))
+    expect(word.data["tbcl_exact"]).to(be(true))
+  end
+
+  it "gives no level when one character of a long term is on no list" do
+    %w[甲 乙 丙].each { |text| character(text, tbcl: 1, tocfl: "Novice1") }
+    character("丁")
+    word = create(:lexeme, kind: :word, text: "甲乙丙丁")
+
+    run
+
+    expect(word.reload.data.values_at("tbcl", "tocfl")).to(eq([nil, nil]))
   end
 
   it "never derives a word's level from its own official grade" do

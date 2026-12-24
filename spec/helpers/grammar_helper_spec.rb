@@ -28,6 +28,13 @@ RSpec.describe GrammarHelper do
     expect(helper.grammar_quote("Saya minum teh.", "id")).to(include("“Saya minum teh.”"))
   end
 
+  it "keeps a short reading on one line and lets a long one wrap" do
+    spoken = -> (size) { double(reading: {"zhuyin" => Array.new(size, "ㄕˋ").join(" ")}) }
+
+    expect(helper.grammar_reading("是", spoken.call(6))).to(include("class=\"reading\""))
+    expect(helper.grammar_reading("是", spoken.call(7))).to(include("class=\"reading reading-long\""))
+  end
+
   it "recognizes a German gloss beside a Chinese example" do
     blocks = helper.send(:grammar_blocks, "Zum Beispiel: 我喜歡喝茶 — „Ich trinke gern Tee.“")
 

@@ -2,9 +2,10 @@
 
 module Site
   class Counts
-    KEY = "landing/counts/v6"
+    KEY = "landing/counts/v7"
     TTL = 12.hours
-    KINDS = %i[radicals characters words collocations sentences].freeze
+    LEXEMES = %i[radicals characters words collocations sentences].freeze
+    KINDS = [*LEXEMES, :places].freeze
 
     class << self
       def fetch
@@ -21,7 +22,7 @@ module Site
 
       def compute
         counted = Lexeme.unrestricted.group(:kind).count
-        KINDS.index_with { |name| counted[name.to_s.singularize].to_i }
+        LEXEMES.index_with { |name| counted[name.to_s.singularize].to_i }.merge(places: Place.count)
       end
     end
   end

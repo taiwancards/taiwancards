@@ -1,0 +1,11 @@
+@font-face {
+  font-family: "Chong Xi Small Seal";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/chongxi-seal-b5f52fe6.otf") format("opentype");
+}
+
+:root[data-han-font="chongxi_seal"] {
+  --font-han: "Chong Xi Small Seal", "TW Kai";
+}

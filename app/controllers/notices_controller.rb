@@ -17,7 +17,9 @@ class NoticesController < ApplicationController
     raise ActiveRecord::RecordNotFound if @situation.nil?
 
     @notices = Huayu::TaiwanNotices.in_situation(@situation)
-    @tokens = Huayu::TextAnalyzer.new(locale: I18n.locale).analyze_map(@notices.flat_map(&:texts))
+    analyzer = Huayu::TextAnalyzer.new(locale: I18n.locale)
+    @tokens = analyzer.analyze_map(@notices.flat_map(&:texts), places: true)
+    @place_spans = analyzer.place_spans
   end
 
   private

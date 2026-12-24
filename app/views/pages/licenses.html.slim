@@ -28,6 +28,8 @@
     ["全字庫正楷體 · TW-Kai", "https://www.cns11643.gov.tw/", "SIL OFL 1.1 / 政府資料開放授權條款 v1", "https://www.cns11643.gov.tw/pageView.jsp?ID=59", :tw_kai], \
     ["Taipei Sans TC", "https://sites.google.com/view/jtfoundry/", "SIL OFL 1.1", "https://openfontlicense.org/", :taipei_sans] \
   ]
+- chosen_fonts = Fonts::Registry.all.reject { |font| %w[tw_kai taipei_sans].include?(font.id) }
+- fonts += chosen_fonts.map { |font| ["#{font.name} · #{font.latin}", font.source_url, font.license, font.license_url, :"font_#{font.delivery}", font.maker] }
 - sources = [ \
     ["教育部 · Taiwan MOE", "https://language.moe.gov.tw/", :moe], \
     ["教育部國語辭典公眾授權網 (CC BY-ND 3.0 TW)", "https://language.moe.gov.tw/001/Upload/Files/site_content/M0001/respub/index.html", :moe_dictionaries], \
@@ -48,6 +50,7 @@
     ["g0v · moedict-data (CC BY-ND 3.0 TW)", "https://github.com/g0v/moedict-data", :g0v], \
     ["教育部《臺灣台語常用詞辭典》 (CC BY-ND 3.0 TW)", "https://sutian.moe.edu.tw/", :moe_taigi], \
     ["OpenStreetMap (ODbL 1.0) · 臺北大眾捷運股份有限公司 (政府資料開放授權條款 v1) · 交通部運輸資料流通服務平臺 (資料授權利用條款)", "https://www.openstreetmap.org/copyright", :metro_map], \
+    ["政府資料開放平臺 · 臺灣地名 (政府資料開放授權條款 v1)", "https://data.gov.tw/", :places], \
     ["LRCLIB", "https://lrclib.net/", :lrclib] \
   ]
 - statistics = [ \
@@ -101,12 +104,14 @@
     h2.text-lg.font-semibold = t("licenses.fonts_title")
     p.text-sm.text-muted-foreground = t("licenses.fonts_note")
     .space-y-3
-      - fonts.each do |name, url, lic, lic_url, key|
+      - fonts.each do |name, url, lic, lic_url, key, maker|
         .rounded-xl.border.border-border.p-4
           p
             = link_to name, url, link_opts
             span.text-muted-foreground = " — "
             = link_to lic, lic_url, link_opts
+          - if maker
+            p.mt-1.text-sm = mark_script(maker)
           p.mt-1.text-sm.text-muted-foreground = t("licenses.items.#{key}")
 
   section.space-y-3
@@ -135,10 +140,14 @@
         .rounded-xl.border.border-border.p-4
           = link_to name, url, link_opts
           p.mt-1.text-sm.text-muted-foreground = t("licenses.items.#{key}")
+          - if key == :places
+            p.mt-1.break-words.text-sm.text-muted-foreground lang="zh-TW" = Huayu::PlaceCredits::ATTRIBUTION
           - if key == :tocfl
             .mt-2.space-y-1
               - %w[mock real bank speaking].each do |kind|
-                = render("exams/credit", kind:)
+                p.text-xs.leading-relaxed.text-muted-foreground data-exam-credit=kind
+                  = t("licenses.tocfl_credits.#{kind}")
+                  =< link_to t("licenses.tocfl_credits.link"), Huayu::TocflExam::OFFICIAL.fetch(kind.to_sym), link_opts
 
   section.space-y-3
     h2.text-lg.font-semibold = t("licenses.statistics_title")
@@ -148,5 +157,24 @@
         .rounded-xl.border.border-border.p-4
           = link_to name, url, link_opts
           p.mt-1.text-sm.text-muted-foreground = t("licenses.items.#{key}")
+
+  - calligraphy = Huayu::CalligraphyCredits.new.groups
+  - if calligraphy.any?
+    section#calligraphy.space-y-3
+      h2.text-lg.font-semibold = t("calligraphy.credits.title")
+      .divide-y.divide-border.rounded-xl.border.border-border.px-4.text-sm
+        - calligraphy.each do |group|
+          .py-3
+            p.break-words
+              = mark_script(group.holder)
+              - if group.terms
+                span.text-muted-foreground = " — "
+                = group.terms_url ? link_to(group.terms, group.terms_url, link_opts) : mark_script(group.terms)
+            ul.mt-1.flex.flex-wrap.gap-x-4.gap-y-1.text-muted-foreground
+              - group.items.each do |item|
+                li data-credit=item.id
+                  = link_to item.title, item.url, **link_opts, lang: "zh-TW"
+                  - if item.changes.any?
+                    = " (#{item.changes.map { |change| t("calligraphy.credits.#{change}") }.join(", ")})"
 
   p.text-sm.text-muted-foreground = t("licenses.outro")

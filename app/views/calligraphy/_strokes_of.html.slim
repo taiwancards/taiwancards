@@ -1,0 +1,10 @@
+details.han-model.rounded-lg.border.border-border[
+  class="noscript:hidden" data-controller="hanzi-writer" data-hanzi-writer-char-value=character
+  data-hanzi-writer-url-value=strokes_url_for(character) data-hanzi-writer-lazy-value="true"
+  data-action="toggle->hanzi-writer#open" ]
+  summary.flex.min-h-11.cursor-pointer.items-center.gap-3.px-3.py-2.text-sm
+    span.text-4xl lang="zh-TW" = character
+    span.text-muted-foreground = t("characters.stroke_order")
+  .space-y-2.p-3
+    .flex.size-40.items-center.justify-center.rounded-xl.border.border-dashed.border-border data-hanzi-writer-target="canvas"
+    button class=CalligraphyHelper::BUTTON type="button" data-action="hanzi-writer#animate" = t("characters.animate")

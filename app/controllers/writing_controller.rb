@@ -54,6 +54,8 @@ class WritingController < ApplicationController
     scope
   end
 
+  def offered_scope = @collection&.desk? ? writable_scope : writable_scope.unprompted
+
   def pick_lexeme
     return writable_scope.find_by(id: params[:lexeme_id]) if params[:lexeme_id].present?
 
@@ -79,7 +81,7 @@ class WritingController < ApplicationController
 
   def build_queue
     mistakes = mistake_lexeme_ids
-    fresh = writable_scope
+    fresh = offered_scope
       .where
       .not(id: mistakes)
       .order(order_by_difficulty)

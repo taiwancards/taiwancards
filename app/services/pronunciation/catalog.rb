@@ -44,6 +44,7 @@ module Pronunciation
 
     def rows
       Lexeme
+        .unprompted
         .where(kind: :word)
         .where("readings ->> 'pinyin' IS NOT NULL")
         .order(:score, :id)

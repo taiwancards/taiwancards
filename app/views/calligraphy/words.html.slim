@@ -1,0 +1,16 @@
+.calligraphy-page.py-6.space-y-8
+  = render("calligraphy/head", page: "words")
+  - @groups.each do |group|
+    - words = @words.values_at(*group.terms).compact
+    - if words.any?
+      section.space-y-3 id=group.key
+        h2.text-lg.font-semibold = mark_script(group.title)
+        .grid.gap-3 class="sm:grid-cols-2 lg:grid-cols-3"
+          - words.each do |word|
+            = link_to word.character? ? character_path(word.text) : dict_entry_path(text: word.text), class: "min-w-0 space-y-1 rounded-xl border border-border bg-card p-4 transition-colors hover:bg-muted" do
+              span.block.text-2xl.font-semibold = zhuyin_ruby(word.text, word.zhuyin)
+              - if word.pinyin.present?
+                span.pinyin.block.text-sm.text-muted-foreground lang="zh-Latn" = word.pinyin
+              span.block.text-sm.leading-relaxed = shown_gloss(word.gloss)
+              - if (note = calligraphy_term_note(group, word.text))
+                span.block.text-sm.leading-relaxed.text-muted-foreground = mark_script(note)

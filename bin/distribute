@@ -33,7 +33,7 @@ usage: bin/distribute [archive|media|assets|runtime|all|pull|status] [--dry-run]
 
   archive  source corpora and the speech corpus      -> private R2 bucket
   media    word, syllable, listening and TOCFL paper audio -> public R2 bucket behind the CDN
-  assets   web fonts, browser data and TOCFL papers  -> public assets bucket behind the CDN
+  assets   web fonts, browser data, calligraphy images and TOCFL papers -> public assets bucket behind the CDN
   runtime  everything the running app reads         -> private runtime bucket
   all      archive, media, assets, runtime
 
@@ -117,15 +117,18 @@ do_archive() {
 }
 
 do_assets() {
+  local kind
   need R2_ASSETS_BUCKET
   echo "== assets -> s3://$R2_ASSETS_BUCKET"
 
   if [ -d storage/fonts ]; then
     echo "   fonts"
-    r2 sync storage/fonts "s3://$R2_ASSETS_BUCKET/fonts" \
-      --content-type font/woff2 --cache-control "$IMMUTABLE" \
-      --exclude '*' --include '*.woff2' \
-      --no-progress ${DRY[@]+"${DRY[@]}"}
+    for kind in woff2 ttf otf; do
+      r2 sync storage/fonts "s3://$R2_ASSETS_BUCKET/fonts" \
+        --content-type "font/$kind" --cache-control "$IMMUTABLE" \
+        --exclude '*' --include "*.$kind" \
+        --no-progress ${DRY[@]+"${DRY[@]}"}
+    done
   fi
 
   if [ -d storage/json ]; then
@@ -134,6 +137,16 @@ do_assets() {
       --content-type application/json --cache-control "$IMMUTABLE" \
       --exclude '*' --include '*.json' \
       --no-progress ${DRY[@]+"${DRY[@]}"}
+  fi
+
+  if [ -d storage/calligraphy ]; then
+    echo "   calligraphy"
+    for kind in jpg:image/jpeg png:image/png webp:image/webp pdf:application/pdf; do
+      r2 sync storage/calligraphy "s3://$R2_ASSETS_BUCKET/calligraphy" \
+        --content-type "${kind#*:}" --cache-control "$IMMUTABLE" \
+        --exclude '*' --include "*.${kind%%:*}" \
+        --no-progress ${DRY[@]+"${DRY[@]}"}
+    done
   fi
 
   if [ -f storage/packs/manifest.json ]; then
@@ -282,6 +295,8 @@ RUNTIME_PAIRS=(
   "media/audio/textbook|media/audio/textbook"
 )
 
+RUNTIME_SKIP=(--exclude places.jsonl)
+
 RUNTIME_ARCHIVES=(
   "data/pronunciation/templates|pronunciation/templates.tar.gz"
 )
@@ -324,7 +339,7 @@ do_runtime() {
     }
     echo "   $src"
     r2 sync "$src" "s3://$R2_RUNTIME_BUCKET/$dest" --no-progress \
-      --exclude '.*' --exclude '*/.*' ${DRY[@]+"${DRY[@]}"}
+      --exclude '.*' --exclude '*/.*' "${RUNTIME_SKIP[@]}" ${DRY[@]+"${DRY[@]}"}
   done
 
   local digest

@@ -1,0 +1,5 @@
+.calligraphy-page.py-6.space-y-8
+  = render("calligraphy/head", page: "brush")
+  = render("calligraphy/blocks", blocks: @blocks)
+  = render("calligraphy/size", rule: @size_rule) if @size_rule
+  = render("calligraphy/downloads", page: "brush")

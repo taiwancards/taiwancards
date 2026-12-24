@@ -1,0 +1,81 @@
+{
+  "blocks": [
+    {
+      "key": "about",
+      "kind": "text",
+      "title": {
+        "en": "What this is",
+        "ru": "What this is [ru]",
+        "vi": "What this is [vi]",
+        "de": "What this is [de]",
+        "ind": "What this is [ind]",
+        "ja": "What this is [ja]"
+      },
+      "body": {
+        "en": "Practice on paper.",
+        "ru": "Practice on paper. [ru]",
+        "vi": "Practice on paper. [vi]",
+        "de": "Practice on paper. [de]",
+        "ind": "Practice on paper. [ind]",
+        "ja": "Practice on paper. [ja]"
+      },
+      "certainty": "ours"
+    }
+  ],
+  "steps": [
+    {
+      "key": "sit",
+      "title": {
+        "en": "Sit and hold",
+        "ru": "Sit and hold [ru]",
+        "vi": "Sit and hold [vi]",
+        "de": "Sit and hold [de]",
+        "ind": "Sit and hold [ind]",
+        "ja": "Sit and hold [ja]"
+      },
+      "body": {
+        "en": "Feet flat on the floor.",
+        "ru": "Feet flat on the floor. [ru]",
+        "vi": "Feet flat on the floor. [vi]",
+        "de": "Feet flat on the floor. [de]",
+        "ind": "Feet flat on the floor. [ind]",
+        "ja": "Feet flat on the floor. [ja]"
+      },
+      "links": [
+        {
+          "page": "hand"
+        },
+        {
+          "page": "regular"
+        }
+      ]
+    },
+    {
+      "key": "two_strokes",
+      "title": {
+        "en": "Two strokes",
+        "ru": "Two strokes [ru]",
+        "vi": "Two strokes [vi]",
+        "de": "Two strokes [de]",
+        "ind": "Two strokes [ind]",
+        "ja": "Two strokes [ja]"
+      },
+      "body": {
+        "en": "Write 橫 and 豎.",
+        "ru": "Write 橫 and 豎. [ru]",
+        "vi": "Write 橫 and 豎. [vi]",
+        "de": "Write 橫 and 豎. [de]",
+        "ind": "Write 橫 and 豎. [ind]",
+        "ja": "Write 橫 and 豎. [ja]"
+      },
+      "links": [
+        {
+          "page": "copybook"
+        },
+        {
+          "sheet": "text=一二三&cell=20"
+        }
+      ]
+    }
+  ]
+}

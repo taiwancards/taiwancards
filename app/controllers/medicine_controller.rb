@@ -38,7 +38,7 @@ class MedicineController < ApplicationController
       text: lexeme.text,
       zhuyin: lexeme.page_readings["zhuyin"],
       pinyin: lexeme.spelled_pinyin(lexeme.page_readings),
-      meaning: lexeme.page_meaning(I18n.locale),
+      meaning: helpers.shown_gloss(lexeme.page_meaning, lexeme),
       note: lexeme.page_note,
       pairLabel: (t("medicine.#{med["folk"] ? "folk_label" : "formal_label"}") if pair_text),
       pairText: pair_text,

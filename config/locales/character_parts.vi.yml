@@ -1,0 +1,37 @@
+vi:
+  nav:
+    character_parts: "Các phần của chữ Hán"
+    tab:
+      practice-characters: "Phần chữ"
+    item_lede:
+      practice-characters: "Tìm bộ thủ còn thiếu, ghép chữ, tìm mọi chữ có chung một phần."
+  character_parts:
+    title: "Các phần của chữ Hán"
+    lede: "Chữ Hán được ghép từ nhiều phần. Hãy tìm những phần đi được với nhau."
+    modes_label: "Bài tập"
+    levels_label: "Cấp"
+    modes:
+      radical: "Bộ thủ nào?"
+      build: "Ghép chữ"
+      family: "Một phần, nhiều chữ"
+    drawing: "Chữ thiếu bộ thủ"
+    radical_hint: "Bộ thủ nào nằm ở chỗ trống?"
+    build_hint:
+      row: "Chạm vào hai phần, từ trái sang phải."
+      column: "Chạm vào hai phần, từ trên xuống dưới."
+    slot: "Ô %{number}"
+    family_hint: "Những bộ thủ nào ghép với %{part} thành một chữ? Hãy tìm hết."
+    found: "Đã tìm: %{found}/%{total}"
+    made: "Với %{part} thì thành chữ khác:"
+    none: "Không có chữ nào có %{part} ở chỗ này."
+    why_meaning: "Trong chữ %{char}, phần chỉ nghĩa là %{part}, “%{meaning}”."
+    why_listed: "Bộ thủ của chữ %{char} là %{part}, “%{meaning}”. Từ điển xếp chữ này theo bộ đó."
+    correct: "Đúng rồi!"
+    wrong_order: "Đúng hai phần rồi, nhưng thứ tự bị ngược."
+    other: "Hai phần này ghép thành chữ khác:"
+    neither: "Hai phần này không ghép thành chữ cần tìm. Chữ đó gồm:"
+    load_failed: "Không tải được hình. Bạn sang chữ tiếp theo nhé."
+    empty: "Bạn hãy chọn cấp khác hoặc bài tập khác."
+    next: "Tiếp"
+    again: "Thêm một lượt"
+    results: "Kết quả của bạn: đúng / đã làm"

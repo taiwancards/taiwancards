@@ -1,6 +1,7 @@
 - example = stroke_example(stroke)
+- brush = Huayu::Calligraphy.brush_stroke(stroke.text)
 
-article.space-y-3.rounded-xl.border.border-border.bg-card.p-4 data-stroke=stroke.text
+article.space-y-3.rounded-xl.border.border-border.bg-card.p-4.scroll-mt-28 id=stroke_anchor(stroke.text) data-stroke=stroke.text
   .flex.items-center.gap-4
     - if example
       = link_to example, character_path(stroke.example), class: "block size-20 shrink-0 rounded-lg border border-border bg-background p-1 transition-colors hover:border-brand"
@@ -15,3 +16,5 @@ article.space-y-3.rounded-xl.border.border-border.bg-card.p-4 data-stroke=stroke
         =< mark_script(stroke.confusion)
     - if stroke.note
       p.text-muted-foreground = mark_script(stroke.note)
+  - if brush
+    = link_to t("calligraphy.with_brush"), calligraphy_strokes_path(anchor: stroke_anchor(brush)), class: CalligraphyHelper::OUTBOUND

@@ -1,0 +1,13 @@
+- content_for(:head) do
+  style = font_sample_faces(Fonts::Registry.all.select(&:sliced?))
+
+= render layout: "profiles/shell" do
+  p.max-w-3xl.text-sm.leading-relaxed.text-muted-foreground = t("han_fonts.lede")
+
+  - Fonts::Registry::CATEGORIES.each do |category|
+    section.space-y-3
+      header.space-y-1
+        h2.text-lg.font-semibold = t("han_fonts.categories.#{category}.title")
+        p.max-w-3xl.text-sm.leading-relaxed.text-muted-foreground = t("han_fonts.categories.#{category}.note")
+      .grid.gap-3.md:grid-cols-2
+        = render partial: "profiles/font", collection: Fonts::Registry.in_category(category), as: :font

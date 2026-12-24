@@ -24,10 +24,10 @@
     - if @compatibility&.any?
       = render("compatibility", check: @compatibility)
 
-    - if @result.empty?
+    - if @result.empty? && @places.empty?
       p.rounded-xl.border.border-dashed.border-border.px-4.py-10.text-center.text-sm.text-muted-foreground
         = t("search.empty", query: @corpus.fields.join(" "))
-    - else
+    - elsif @result.any?
       p.text-sm.text-muted-foreground = t("search.found", count: @result.total)
 
       .grid.gap-2 class="sm:grid-cols-2"
@@ -44,9 +44,11 @@
                 - if lexeme.pointer?
                   .truncate.text-sm.text-muted-foreground = pointer_summary(lexeme)
                 - elsif lexeme.meaning.present?
-                  .truncate.text-sm.text-muted-foreground = lexeme.meaning
+                  .truncate.text-sm.text-muted-foreground = shown_meaning(lexeme)
             - if lexeme.word? || lexeme.character?
               = render("shared/quick_add", lexeme:)
 
       - base = ->(number) { search_path(request.query_parameters.merge(page: number)) }
       = render("shared/pager", page: @result.page, pages: @result.pages, path: base)
+
+    = render("places/results", results: @places)

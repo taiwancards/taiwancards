@@ -1,0 +1,20 @@
+vi:
+  han_fonts:
+    lede: "Chọn phông chữ Hán cho toàn trang. Vở tập viết và hướng dẫn nét luôn dùng TW-Kai, vì đó là mẫu để bạn viết theo."
+    categories:
+      reading:
+        title: "Để đọc"
+        note: "Hợp dùng hằng ngày: chữ nào cũng dễ phân biệt trên mọi trang."
+      beauty:
+        title: "Để ngắm"
+        note: "Những phông này rất đẹp, nhưng không phải lựa chọn tốt nhất cho giao diện và việc học hằng ngày. Bạn vẫn có thể dùng nếu thích."
+    maker: "Tác giả"
+    details: "Về phông này"
+    seen: "Kiểu chữ"
+    suits: "Hợp với ai"
+    recommended: "Nên dùng"
+    chosen: "Phông chữ của bạn"
+    apply: "Dùng phông này"
+    download: "Tải %{size} và dùng"
+    loading: "Đang tải phông chữ…"
+    failed: "Chưa tải được phông chữ nên phông hiện tại được giữ nguyên. Hãy kiểm tra kết nối rồi thử lại."

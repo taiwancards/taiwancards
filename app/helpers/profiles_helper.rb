@@ -1,12 +1,14 @@
 # frozen_string_literal: true
 
 module ProfilesHelper
-  TABS = %w[show display backup].freeze
+  TABS = %w[show display fonts backup].freeze
 
   def profile_tab_path(tab)
     case tab
     when "display"
       profile_display_path
+    when "fonts"
+      profile_fonts_path
     when "backup"
       profile_backup_path
     else

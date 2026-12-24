@@ -82,7 +82,7 @@ export default class extends Controller {
     const good = index === this.item.answer;
     this.optionTargets[this.item.answer].dataset.state = "right";
     this.wordTarget.textContent = `${this.item.text} ${this.item.zhuyin}`;
-    this.meaningTarget.textContent = this.item.meaning || "";
+    this.meaningTarget.innerHTML = this.item.meaning || "";
     this.tally(good);
 
     if (good) {

@@ -73,7 +73,7 @@
           class="#{grade_button} text-amber-500 hover:border-amber-400 hover:bg-amber-500/10" ]
           = t("study.grade.hard")
 
-    .mt-3.flex.gap-2 class="md:hidden"
+    .sticky.bottom-0.z-20.-mx-4.mt-1.flex.gap-2.px-4.pt-2 class="bg-background pb-[max(0.5rem,env(safe-area-inset-bottom))] md:hidden"
       - %i[again hard good easy].each do |rating|
         .min-w-0.flex-1
           = render("study_sessions/grade_button", rating:, arrow: true)

@@ -12,7 +12,7 @@
       - if uses > 1
         span = t("zhuci.uses_count", count: uses)
       span.rounded-full.border.border-border class="px-2 py-0.5" = t("zhuci.families.#{entry.data["family"]}")
-  p.mt-2.text-sm.leading-relaxed = entry.meaning
+  p.mt-2.text-sm.leading-relaxed = shown_meaning(entry)
   - force = entry.data.dig("force", locale).presence
   - if force
     p.mt-1.text-xs.leading-relaxed.text-muted-foreground = force

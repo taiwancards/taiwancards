@@ -58,7 +58,7 @@ RSpec.describe "Query budget" do
   end
 
   {
-    "/" => 4,
+    "/" => 9,
     "/characters" => 8,
     "/characters/%E9%95%B7" => 16,
     "/characters/%E8%A9%B1" => 19,

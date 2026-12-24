@@ -3,8 +3,6 @@
 module Huayu
   class TaiwanNames
     DATA = JsonData.new("huayu/taiwan_names.json", default: {}, watch: true)
-    SOURCE_SLUG = "wikidata_people"
-    SURNAME_SOURCE_SLUG = "moi_names"
     FIELDS = %w[light virtue wisdom strength nature prosperity peace aspiration].freeze
     POSITIONS = %w[any first second].freeze
     COHORTS = %w[elder middle young recent].freeze
@@ -57,10 +55,6 @@ module Huayu
       def available? = surnames.any?
 
       def meta = DATA.value["meta"] || {}
-
-      def source = ContentSource.find_by(slug: SOURCE_SLUG)
-
-      def surname_source = ContentSource.find_by(slug: SURNAME_SOURCE_SLUG)
 
       def surnames(limit: TOP_SURNAMES) = all_surnames.first(limit)
 

@@ -3,6 +3,7 @@
 module LevelBadgesHelper
   SCHEMES = %w[tocfl tbcl].freeze
   MARK_LIMIT = 6
+  LOWEST_ESTIMATE = 5
 
   Placement = Data.define(:value, :exact)
 
@@ -28,7 +29,7 @@ module LevelBadgesHelper
 
   def approximate_level_hint(lexeme, scheme, name)
     grade = lexeme.data["tocfl_via"] if scheme == "tocfl"
-    return t("tocfl.approximate_hint_tbcl", n: name, grade:) if grade.present?
+    return t("tocfl.approximate_hint_tbcl", n: name, grade:) if grade.present? && level_placement(lexeme, "tbcl", nil)
 
     t("#{scheme}.approximate_hint", n: name)
   end
@@ -69,17 +70,18 @@ module LevelBadgesHelper
     official = official_level(lexeme, scheme)
     return Placement.new(value: official, exact: true) if official.present?
 
-    covered = profile&.level_for(scheme)
-    return Placement.new(value: covered, exact: fully_covered?(lexeme, profile, scheme)) if covered.present?
+    covered = profile&.level_for(scheme) if lexeme.kind == "sentence"
+    return Placement.new(value: covered, exact: profile.exact_for?(scheme)) if covered.present?
 
     derived = lexeme.data[scheme]
-    return if derived.blank?
+    return if derived.blank? || misleading?(lexeme, scheme, derived)
 
     Placement.new(value: level_value(scheme, derived), exact: false)
   end
 
-  def fully_covered?(lexeme, profile, scheme)
-    lexeme.kind == "sentence" && profile.exact_for?(scheme)
+  def misleading?(lexeme, scheme, derived)
+    listed = scheme == "tocfl" && lexeme.data["tocfl_via"].present? && lexeme.data["tbcl_grade"].present?
+    !listed && derived.to_i < LOWEST_ESTIMATE
   end
 
   def official_level(lexeme, scheme)

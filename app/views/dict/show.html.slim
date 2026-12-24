@@ -44,13 +44,7 @@
         - if origin_label
           span.rounded-full.bg-brand/10.font-medium.text-brand class="px-2.5 py-1" title=t("everyday.origin_hint")
             = origin_label
-        - register = lexeme.data["register"].to_s.presence
-        - if register && register != "neutral"
-          span.rounded-full.bg-muted.font-medium class="px-2.5 py-1"
-            = t("everyday.registers.#{register}", default: register)
-        - if lexeme.data["corpus_attested"] == false
-          span.rounded-full.border.border-dashed.border-border.text-muted-foreground class="px-2.5 py-1" title=t("words.no_corpus_hint")
-            = t("words.no_corpus")
+        = render("shared/everyday_labels", lexeme:) unless lexeme.page_side?
         - @profile.sources.each do |source|
           = source_badge(source)
         - if current_user
@@ -76,7 +70,7 @@
           span.zhuyin.text-base.font-medium.text-brand lang="zh-TW" = taigi_reading["zhuyin"]
           span.pinyin.text-sm.text-muted-foreground = taigi_reading["pinyin"]
       - if @profile.show_flat_meaning? && @profile.meaning.present?
-        p.text-base = @profile.meaning
+        p.text-base = shown_gloss(@profile.meaning, lexeme)
       = render("shared/page_use", lexeme:, linked: true)
       = render("shared/short_form", lexeme:)
       - if Locales.kanji_bridge?
@@ -162,7 +156,7 @@
           = link_to dict_entry_path(collocation.text), class: "rounded-lg border border-border px-3 py-1.5 hover:bg-muted" do
             span.text-base lang="zh-TW" = collocation.text
             - if collocation.meaning.present?
-              span.ml-2.text-xs.text-muted-foreground = truncate(collocation.meaning, length: 34)
+              span.ml-2.text-xs.text-muted-foreground = short_meaning(collocation, 34)
 
   - if lexeme.data["chengyu_gloss"].present? || lexeme.data["chengyu_story"].present?
     section.space-y-2
@@ -211,7 +205,7 @@
           = link_to lexeme_page_path(sense.lexeme), class: "flex flex-wrap items-baseline gap-x-2 rounded-lg border border-border px-3 py-2 hover:bg-muted" do
             span.text-base.font-medium lang="zh-TW" = sense.lexeme.text
             - if sense.meaning(I18n.locale).present?
-              span.text-sm.text-muted-foreground = sense.meaning(I18n.locale)
+              span.text-sm.text-muted-foreground = shown_gloss(sense.meaning(I18n.locale), lexeme)
 
   - if @profile.etymology.present?
     section.space-y-2
@@ -231,7 +225,7 @@
             - if word.reading("zhuyin").present?
               .text-xs.text-muted-foreground = reading_text(word.reading("zhuyin"))
             - if word.meaning(I18n.locale).present?
-              .mt-1.max-w-56.text-xs.text-muted-foreground = word.meaning(I18n.locale)
+              .mt-1.max-w-56.text-xs.text-muted-foreground = shown_meaning(word)
 
   - if @profile.component_characters.any?
     section.space-y-2
@@ -247,7 +241,7 @@
               .text-xs.font-medium class=char_reading_css = char_reading
               = render("shared/han_viet", text: char.text, css: "text-xs")
               - if char.meaning.present?
-                .truncate.text-xs.text-muted-foreground style="max-width: 9rem" = char.meaning
+                .truncate.text-xs.text-muted-foreground style="max-width: 9rem" = shown_meaning(char)
 
   - if current_user
     - if @profile.memories.any?

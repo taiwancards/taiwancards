@@ -44,12 +44,19 @@ module Huayu
           taken = -> (text) { words.include?(text) || merges.include?(text) || excluded.include?(text) }
           twins = taiwan_twins(entries, taken) | taiwan_twins(merges, taken)
           words |= twins.grep(ALNUM)
+          spellings = VariantForms.unlisted_spellings.reject do |text, head|
+            taken.call(text) || twins.include?(text) || excluded.include?(head)
+          end
+
+          words |= spellings.keys.grep(ALNUM)
+          merges |= spellings.keys.grep_v(ALNUM)
           {
             words: words,
             max: [words.map(&:length).max || 2, MAX_WORD].min,
             mixed: mixed_pattern(words),
             merges: merges,
-            twins: twins
+            twins: twins,
+            spellings: spellings
           }
         end
       end
@@ -98,6 +105,8 @@ module Huayu
       end
     end
 
+    attr_reader :place_spans
+
     def initialize(locale: I18n.locale)
       @locale = locale
     end
@@ -106,7 +115,7 @@ module Huayu
       analyze_lines([text]).first || []
     end
 
-    def analyze_lines(lines)
+    def analyze_lines(lines, places: false)
       batches = Array(lines).map do |line|
         line = line.to_s.strip
         line.blank? ? [] : tokenize(line, known_words)
@@ -114,12 +123,14 @@ module Huayu
 
       batches = merge_longest(batches)
       index = index_for(batches)
-      batches.map { |tokens| said(build(tokens, index)) }
+      analyzed = batches.map { |tokens| said(build(tokens, index)) }
+      @place_spans = PlaceSpans.new.call(analyzed) if places
+      analyzed
     end
 
-    def analyze_map(lines)
+    def analyze_map(lines, places: false)
       lines = Array(lines).uniq
-      analyze_lines(lines).each_with_index.to_h { |tokens, index| [lines[index], tokens] }
+      analyze_lines(lines, places:).each_with_index.to_h { |tokens, index| [lines[index], tokens] }
     end
 
     def analyze_cuts(cuts)
@@ -209,6 +220,9 @@ module Huayu
         elsif text == "在地" && second && second[1] == "上"
           out << [:char, "在"] << [:word, "地上"]
           index += 2
+        elsif text == "第" && second && second[1] == "三" && third && third[1] == "者"
+          out << [:word, "第三者"]
+          index += 3
         elsif text == "一" && second && second[1] == "共有"
           out << [:word, "一共"] << [:char, "有"]
           index += 2
@@ -425,7 +439,11 @@ module Huayu
       han_texts = batches.flat_map { |tokens| tokens.reject { |kind, _| kind == :literal }.map(&:last) }.uniq
       return {lexemes: {}, chars: {}} if han_texts.empty?
 
-      lexemes = Lexeme.where(kind: TOKEN_KINDS).index_by_spelling(han_texts, preference: KIND_PREFERENCE)
+      heads = self.class.vocabulary[:spellings].slice(*han_texts)
+      lexemes = Lexeme
+        .where(kind: TOKEN_KINDS)
+        .index_by_spelling(han_texts | heads.values, preference: KIND_PREFERENCE)
+      heads.each { |text, head| lexemes[text] ||= lexemes[head] if lexemes[head] }
       char_texts = han_texts.flat_map(&:chars).uniq - lexemes.keys
       chars = lexemes.select { |text, lexeme| text.length == 1 && lexeme.character? }
       chars = chars.merge(Lexeme.where(kind: :character, text: char_texts).index_by(&:text))

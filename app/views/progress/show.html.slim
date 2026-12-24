@@ -105,9 +105,9 @@
           p.text-xs.text-muted-foreground = t("stats.leeches_hint")
         .flex.flex-wrap.gap-2
           - @leeches.each do |lexeme|
-            = link_to dict_entry_path(text: lexeme.text), class: "inline-flex items-baseline gap-2 rounded-lg border border-border px-3 py-1.5 hover:bg-muted", title: lexeme.meaning do
+            = link_to dict_entry_path(text: lexeme.text), class: "inline-flex items-baseline gap-2 rounded-lg border border-border px-3 py-1.5 hover:bg-muted", title: titled_meaning(lexeme) do
               span.font-hanzi.text-lg lang="zh-TW" = lexeme.text
-              span.max-w-40.truncate.text-xs.text-muted-foreground = lexeme.meaning
+              span.max-w-40.truncate.text-xs.text-muted-foreground = shown_meaning(lexeme)
 
   section#mistakes.scroll-mt-28 class=card
     .flex.flex-wrap.items-center.justify-between.gap-3

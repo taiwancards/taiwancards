@@ -86,7 +86,8 @@
                 = render("study_sessions/other_readings", lexeme:)
               - if lexeme.character?
                 = render("shared/han_viet", text: lexeme.text, note: true)
-              = render("shared/page_use", lexeme:, css: "justify-center")
+              - if !lexeme.page_side? || !lexeme.intimate_or_rude? || desks_holding(lexeme).any?
+                = render("shared/page_use", lexeme:, css: "justify-center")
               - if lexeme.word? && Locales.kanji_bridge?
                 = render("kanji/word_badge", text: lexeme.text, note: true, css: "justify-center")
               - if (confusable = Huayu::WordPairs.for_word(lexeme.text).first(StudyHelper::CONFUSABLE_SETS)).any?
@@ -122,7 +123,7 @@
       .hidden.w-full class="md:block md:col-start-2 md:row-start-3"
         = render("study_sessions/grade_button", rating: :hard)
 
-    .mt-3.flex.gap-2 class="md:hidden"
+    .sticky.bottom-0.z-20.-mx-4.mt-1.flex.gap-2.px-4.pt-2 class="bg-background pb-[max(0.5rem,env(safe-area-inset-bottom))] md:hidden"
       - %i[again hard good easy].each do |rating|
         .min-w-0.flex-1
           = render("study_sessions/grade_button", rating:, arrow: true)

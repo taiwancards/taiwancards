@@ -6,4 +6,4 @@ button.flex.min-w-0.aspect-square.flex-col.items-center.justify-center.rounded-2
   span.text-xs.text-muted-foreground = arrows[option[:direction]]
   span.text-2xl.font-bold lang="zh-TW" = option[:entry].text
   span.text-xs.leading-tight.text-muted-foreground = reading_text(option[:entry].spelled_pinyin)
-  span.line-clamp-2.text-xs.leading-tight.text-muted-foreground = option[:entry].meaning
+  span.line-clamp-2.text-xs.leading-tight.text-muted-foreground = shown_meaning(option[:entry])

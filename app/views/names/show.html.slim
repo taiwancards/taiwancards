@@ -156,7 +156,7 @@
                   .text-2xl.font-semibold.leading-none lang="zh-TW" = row.text
                   .text-xs.text-muted-foreground lang="zh-TW" = row.zhuyin
                 .min-w-0.flex-1.space-y-1
-                  .line-clamp-2.text-sm.text-muted-foreground = row.meaning(I18n.locale)
+                  .line-clamp-2.text-sm.text-muted-foreground = shown_gloss(row.meaning(I18n.locale))
                   .flex.flex-wrap.items-center.gap-1.text-xs.text-muted-foreground
                     span.rounded-full.bg-muted class="px-1.5 py-0.5" = t("names.leans.#{row.leans}")
                     - row.fields.each do |field|
@@ -173,6 +173,3 @@
               span.inline-flex.items-baseline.gap-2.rounded-full.border.border-border.px-3.py-1.5
                 span.text-sm.font-semibold lang="zh-TW" = pair.text
                 span.text-xs.text-muted-foreground.tabular-nums = t("names.pmi", value: pair.pmi.round(1))
-
-      - if @source&.attribution.present?
-        p.text-xs.text-muted-foreground = t("names.attribution")

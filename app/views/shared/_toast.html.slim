@@ -1,4 +1,6 @@
-.pointer-events-none.fixed.inset-x-0.top-16.z-50.flex.justify-center.px-4 data-controller="toast" role="status"
+.pointer-events-none.fixed.inset-x-0.z-50.flex.justify-center.px-4[
+  data-controller="toast" role="status"
+  class="bottom-[calc(6rem+env(safe-area-inset-bottom))] md:bottom-auto md:top-16" ]
   .pointer-events-auto.flex.items-center.gap-2.rounded-full.border.px-4.py-2.text-sm.font-medium.shadow-lg[
     class=(alert ? "border-destructive/30 bg-destructive/10 text-destructive backdrop-blur" : "border-border bg-card text-card-foreground") ]
     = message

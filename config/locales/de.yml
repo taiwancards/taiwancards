@@ -173,7 +173,6 @@ de:
     ro: Rumänisch
   names:
     title: Wie ein taiwanischer Name aufgebaut ist
-    attribution: "Namensdaten aus Wikidata, unter CC0 1.0 der Gemeinfreiheit überlassen."
     meta_description: Woraus taiwanische Namen bestehen, welche Familiennamen in Taiwan laut Haushaltsregister wirklich vorkommen und welche Zeichen in Vornamen auftauchen.
     caveat: Gezählt aus %{people} Namen von Menschen mit Bezug zu Taiwan. In den Daten sind Menschen überrepräsentiert, die bekannt genug sind, dass über sie geschrieben wird. Sie zeigen also, wie im letzten Jahrhundert Namen vergeben wurden, nicht, wie Kinder in diesem Jahr heißen.
     percent: "%{value} %"
@@ -369,9 +368,7 @@ de:
     settings: Einstellungen
     language: Sprache
     interface_language: "Die Sprache der Oberfläche und aller Inhalte darin. Umgestellt werden nicht nur Buttons und Menüs: Wortbedeutungen, Anmerkungen, Grammatikerklärungen und Analysen sind in jeder Sprache eigens geschrieben und wechseln mit."
-    han_font:
-      kai: "Schrift der Zeichen: Kaishu-Pinsel"
-      sans: "Schrift der Zeichen: serifenlos"
+    han_font: Schrift der Zeichen
     readings_toggle: Zhuyin und Pinyin
     audio_rate_toggle: Wiedergabetempo
     audio_rate_hint: "Wiedergabetempo in drei Stufen: normal, ¾ und ½. Beim Verlangsamen wird der Klang gedehnt, ohne dass sich die Tonhöhe ändert – die Töne bleiben also, wo sie sind. Das Tempo gilt für jeden Abspielbutton, bis du es änderst."
@@ -739,7 +736,7 @@ de:
   exams:
     title: "TOCFL-Prüfungssaal"
     lede: "Offizielles TOCFL-Übungsmaterial für alle Stufen: vollständige Probeprüfungen mit Originalaufnahmen, Bearbeitungszeiten und Punktetabellen, dazu echte Prüfungsfragen und die offizielle Aufgabensammlung, nach Aufgabentyp sortiert. Übe in deinem Tempo oder leg eine Probeprüfung im Prüfungsmodus ab. Deine Antworten werden auf deinem Gerät mit dem offiziellen Lösungsschlüssel verglichen. In Taiwan wird der Test inzwischen auch computeradaptiv angeboten: Er wählt weniger Fragen passend zu deinen Antworten aus und lässt dich nicht zurückgehen."
-    credit: "Fragen und Aufnahmen sind offizielles TOCFL-Material © 國家華語測驗推動工作委員會 (Steering Committee for the Test of Proficiency – Huayu) und stehen hier kostenlos zum Lernen bereit."
+    credit: "Fragen und Aufnahmen: offizielles TOCFL-Material von 國家華語測驗推動工作委員會 (Steering Committee for the Test of Proficiency – Huayu)."
     band: "Band %{band}"
     set: "Satz %{number}"
     skills:
@@ -1446,7 +1443,7 @@ de:
       photo: Ein Foto
     song_hint: "Such das Lied, und seine Wörter werden zu einem Stapel. Der Liedtext selbst wird nicht gespeichert: Er wird abgerufen, in Wörter zerlegt und wieder verworfen."
     song_words: Dieses Lied nehmen
-    song_note: Die Liedtexte stammen aus der offenen Datenbank LRCLIB und gehören ihren Urhebern. Hier bleibt nur die Wortliste.
+    song_note: "Hier bleibt nur die Wortliste, nicht der Liedtext."
   progress:
     title: Fortschritt
     tabs:
@@ -1655,7 +1652,6 @@ de:
     practice_done: "✓ Gut gemacht"
     due: Fällig %{when}
     etymology: Etymologie
-    etymology_translated: Unsere Übersetzung.
     etymology_types:
       pictographic: Piktogramm
       ideographic: zusammengesetztes Ideogramm
@@ -1846,6 +1842,7 @@ de:
     tabs:
       show: Konto
       display: Anzeige
+      fonts: Schrift
       guide: Hilfe
       backup: Sicherungen
     level_field: Die Stufe, die du schon hast
@@ -1926,7 +1923,7 @@ de:
   hanzi:
     evolution_title: Wie sich die Formen verändert haben
     evolution_lede: Dieselben Zeichen über dreitausend Jahre. Sieh zu, wie aus der Zeichnung nach und nach eine Folge gerader Striche wird – und warum ein Piktogramm seinen Gegenstand noch zeigt, die heutige Form aber nicht mehr.
-    evolution_gap: Die Kanzleischrift erscheint nur, wo es eine frei lizenzierte Form gab. Ein Gedankenstrich bedeutet, dass das Bild fehlt – nicht, dass es die Form nie gab.
+    evolution_gap: "Ein Strich bedeutet, dass das Bild fehlt, nicht, dass es die Form nie gab."
     era:
       modern: Heute
       oracle: Orakelknochen
@@ -2079,7 +2076,7 @@ de:
     back: Zurück zu den Sätzen
     browse: Sätze ansehen
     missing_title: Diesen Satz gibt es nicht
-    missing_hint: Der Link ist veraltet oder vertippt. Vielleicht wurde der Satz beim Aufräumen des Korpus entfernt oder wegen der Lizenz seiner Quelle ausgeblendet.
+    missing_hint: "Der Link ist veraltet oder vertippt. Vielleicht wurde der Satz beim Aufräumen des Korpus entfernt."
     at_most_hint: und darunter
     any_level: alle
     guaranteed_only: nur gesicherte Stufen
@@ -2125,7 +2122,7 @@ de:
   dict:
     revised:
       title: Auch im großen Wörterbuch
-      note: Aus %{source}. Nur dort angezeigt, wo unser eigener Eintrag noch keine Bedeutungen hat, und nur oberhalb der Novice-Stufen.
+      note: Bedeutungen dieses Wortes im Wörterbuch %{source}.
     title: Wörter und Wendungen
     back: Zurück zum Wörterbuch
     found: "%{count} Einträge im Wörterbuch"
@@ -2211,11 +2208,9 @@ de:
     taigi_native: "Die Zeichen werden nicht auf Mandarin gelesen: So schreibt man das Wort auf taiwanischem Hokkien, und in dieser Sprache wird es auch gesprochen. Den ungefähren Mandarin-Klang siehst du neben dem Stichwort."
     taigi_phonetic: "Die Zeichen wurden nach ihrem Klang ausgewählt, nicht nach ihrer Bedeutung: Lies sie mit ihren gewöhnlichen Mandarin-Lesungen, und heraus kommt das Wort auf taiwanischem Hokkien. Was die Zeichen selbst bedeuten, spielt keine Rolle."
     taigi_say: Klingt ungefähr wie
-    no_corpus: keine Schriftdaten
-    no_corpus_hint: "Dieses Wort lebt in der gesprochenen Sprache: In unseren schriftlichen Korpora kommt es nicht vor, deshalb gibt es keine gemessene Korpushäufigkeit."
     collocations: Kollokationen
     senses: Bedeutungen
-    senses_source: Reihenfolge der Bedeutungen und Beispiele nach 教育部《國語辭典簡編本》; die Übersetzungen sind von uns.
+    senses_source: Reihenfolge der Bedeutungen und Beispiele nach 教育部《國語辭典簡編本》.
     etymology: Herkunft
     taiwan_specific: Taiwan-typisch
     taiwan_specific_hint: Als speziell in Taiwan gebräuchlich markiert
@@ -3568,11 +3563,11 @@ de:
       female: Weiblich
       male: Männlich
     play: "%{syllable}, %{tone}. Ton"
-    credit: "Audio: %{attribution}. Open Government Data License."
+    credit: "Audio: %{attribution}."
   levels:
     marked: Markiert
     download: Diese Liste herunterladen (CSV)
-    download_note: Kostenlos, ohne E-Mail-Adresse. Alle Quellen und Lizenzen sind in der Datei genannt.
+    download_note: "Kostenlos, ohne E-Mail-Adresse."
   licenses:
     moe_notice: 使用說明 – die offiziellen Nutzungshinweise, vollständig wiedergegeben, wie es die Lizenz verlangt
     title: Lizenzen und Danksagungen
@@ -3599,7 +3594,7 @@ de:
       twfilter_tables: "Die Tabellen, mit denen twfilter arbeitet: Zeicheninventare, orthografische Paare, lexikalische Marker. Jede Datei hat ihre eigene Lizenz; alle erlauben die kommerzielle Nutzung."
     open_source_title: Offener Code anderer Projekte, den wir nutzen
     fonts_title: Schriften
-    fonts_note: Alle vier liegen auf unserem eigenen Server. Die Kaishu-Schrift und Taipei Sans liefern wir verändert aus; das ist unten vermerkt.
+    fonts_note: "Alle liegen auf unserem eigenen Server. Was wir an ihnen geändert haben, steht jeweils darunter."
     corpora_title: Korpora und Wörterbücher
     corpora_note: Jedes Textkorpus in der Datenbank mit der Lizenz, unter der es zu uns kommt. Veröffentlicht werden nur Quellen, deren Lizenz sowohl freie als auch kommerzielle Nutzung erlaubt; die übrigen fließen nur in Statistiken ein, und kein einziger Satz daraus wird gespeichert.
     data_title: Referenzdaten
@@ -3607,6 +3602,12 @@ de:
     statistics_title: Nur Statistik
     statistics_note: "Quellen, aus denen wir nur Zahlen übernommen haben: Häufigkeiten, das Modell zum Zerlegen von Texten in Wörter, die Kalibrierung der Aussprachebewertung. Kein einziger Satz und keine einzige Aufnahme daraus ist in der App."
     outro: "Alle Mandarin-Inhalte stehen in Taiwans Langzeichen und sind mit den Wörterbüchern des Bildungsministeriums abgeglichen. Keine Quelle ist ungeprüft hier gelandet: Wo die Lizenz nicht erlaubte, den Text selbst zu speichern, haben wir nur Statistik daraus gewonnen, und kein einziger Satz davon ist in der Datenbank geblieben. Namen, Marken und Lektionstexte bleiben Eigentum ihrer jeweiligen Inhaber."
+    tocfl_credits:
+      mock: "Fragen und Aufnahmen sind offizielles TOCFL-Material © 國家華語測驗推動工作委員會 (Steering Committee for the Test of Proficiency – Huayu) und stehen hier kostenlos zum Lernen bereit."
+      real: "Fragen aus früheren TOCFL-Prüfungen von 國家華語測驗推動工作委員會 (Steering Committee for the Test of Proficiency – Huayu), hier zum kostenlosen Lernen."
+      bank: "Übungsfragen von 國家華語測驗推動工作委員會 (Steering Committee for the Test of Proficiency – Huayu), hier zum kostenlosen Lernen."
+      speaking: "Aufgaben, Aufnahmen und Kommentare von 國家華語測驗推動工作委員會 (Steering Committee for the Test of Proficiency – Huayu), hier zum kostenlosen Lernen."
+      link: "Auf der offiziellen TOCFL-Website ansehen"
     items:
       counted_corpora: "Presseartikel, Essays, Forenbeiträge, Kommentare und die Untertitel von Vorträgen und Filmen. Wir haben darin nur Wörter gezählt: wie oft ein Wort vorkommt und welche Wörter neben ihm stehen. Die Lizenzen dieser Sammlungen erlauben keine kommerzielle Nutzung, oder die Rechte liegen weiter bei den Urhebern; deshalb ist kein einziger Satz daraus in der App."
       moe_dictionaries: "Die Bedeutungserklärungen, Lesungen und Beispielsätze in unserem Wörterbuch stammen aus den Wörterbüchern des Bildungsministeriums. Wir zitieren sie wörtlich, aber in Auszügen: nicht jede Bedeutung und nicht jedes Beispiel. Die Übersetzungen sind von uns, und wo 一 und 不 ihren Ton wechseln, stehen die Lesungen in unserer eigenen Schreibweise. Auf der verlinkten Seite findest du zu jedem Wörterbuch die offiziellen Nutzungshinweise (使用說明)."
@@ -3625,7 +3626,9 @@ de:
       roboto: Die Hauptschrift der Oberfläche, für lateinischen Text und Pinyin. Sie liegt auf unserem Server statt bei Google, deshalb geht beim Öffnen einer Seite keine Anfrage an Dritte.
       noto_sans_tc: Die Ersatzschrift für Langzeichen, die die Kaishu-Schrift nicht enthält. Ebenfalls auf unserem Server.
       tw_kai: "Taiwans eigene Kaishu-Pinselschrift aus der Zeichendatenbank CNS11643 全字庫, herausgegeben vom Digitalministerium (數位發展部). In ihr setzt die Seite ihre Zeichen, und das Logo ist nach ihrem 臺 gezeichnet. Wir liefern eine Teilmenge aus: Die Datei ist auf die Zeichen reduziert, die diese App tatsächlich verwendet, und das Logo enthält daraus entnommene Umrisse. Unsere Kopie ist also verändert, nicht original."
-      taipei_sans: "Die serifenlose Schrift für die Zeichen, einzuschalten mit dem Umschalter 楷｜黑 oben auf der Seite. Von JT Foundry auf Grundlage von Source Han Sans gestaltet. Wir liefern eine Teilmenge in normal und fett aus: Die Dateien sind auf die Zeichen reduziert, die diese App tatsächlich verwendet. Unsere Kopie ist also verändert, nicht original."
+      taipei_sans: "Die serifenlose Schrift für die Zeichen, wählbar im Profil. Von JT Foundry auf Grundlage von Source Han Sans gestaltet. Wir liefern eine Teilmenge in normal und fett aus: Die Dateien sind auf die Zeichen reduziert, die diese App tatsächlich verwendet. Unsere Kopie ist also verändert, nicht original."
+      font_sliced: "Eine Schrift für die Zeichen, wählbar im Profil. Wir liefern eine Teilmenge aus: Die Dateien sind auf die Zeichen reduziert, die diese App tatsächlich verwendet. Unsere Kopie ist also verändert, nicht original."
+      font_whole: "Eine Schrift für die Zeichen, wählbar im Profil. Wir liefern die ganze Datei genau so aus, wie sie veröffentlicht wurde."
       moe: Die Standardzeichenformen des Bildungsministeriums und die Liste der 4808 gebräuchlichen Zeichen.
       bopomofo_audio: Aufnahmen der Zhuyin-Zeichen aus dem offenen Komponentenpaket zum Zhuyin-Handbuch 國語注音符號手冊 des Bildungsministeriums, separat unter CC BY 4.0 veröffentlicht. 2017 © 教育部,國語注音符號手冊-開放部件.
       tocfl: Die offiziellen TOCFL-Wortschatzlisten, Stufe für Stufe, in der Fassung vom 23. September 2024.
@@ -3746,6 +3749,8 @@ de:
       civics: Nachrichten und Gesellschaft
       leisure: Ausgehen
       faith: Tempel und Feste
+      intimacy: Sex und Dating
+      lgbt: LGBT
     tea:
       title: "Tee: sechs Klassen und die taiwanische Skala"
       hint: Die Klassen unterscheiden sich durch die Verarbeitung des Blatts, nicht durch die Pflanze. Die Prozentangaben sind übliche Richtwerte, keine festen Größen.
@@ -3762,6 +3767,21 @@ de:
       freq: nach Häufigkeit
       difficulty: leichteste zuerst
     tags:
+      約會: "Dating, Apps und One-Night-Stands"
+      感情: "Beziehungen und Fremdgehen"
+      形容人: "Wie man über Leute redet, auch abwertend"
+      身體: "Körper und Unterwäsche"
+      性行為: "Sex"
+      性反應: "Erregung, Orgasmus und Selbstbefriedigung"
+      癖好與用品: "Vorlieben und Sextoys"
+      安全性行為: "Schutz, Tests und Risiken"
+      成人產業: "Pornos und Sexarbeit"
+      性暴力: "Sexuelle Gewalt und Belästigung"
+      性別認同: "Geschlechtsidentität und Ausdruck"
+      角色: "Rollen und Typen"
+      圈內話: "Szenesprache und Treffpunkte"
+      權益與歧視: "Unterstützung, Vorurteile und Schimpfwörter"
+      性健康: "Sexuelle Gesundheit und HIV"
       三鶯線: "Hellblaue Linie (Sanying)"
       大樓: Wohnhaus und Pakete
       設備: Strom, Wasser, Geräte
@@ -3945,6 +3965,8 @@ de:
       health: Gesundheit und Medizin
       leisure: Freizeit und Ausflüge
       faith: Tempel und Feste
+      intimacy: Sex und Dating
+      lgbt: LGBT
     origins:
       hokkien: aus dem taiwanischen Hokkien
       japanese: aus dem Japanischen
@@ -3955,6 +3977,8 @@ de:
       neutral: neutral
       casual: umgangssprachlich
       vulgar: derb
+      insult: beleidigend
+      slang: Slang
   variants:
     meanings:
       taxi: "Taxi"
@@ -4024,7 +4048,7 @@ de:
     station_count:
       one: 1 Station
       other: "%{count} Stationen"
-    attribution: "Die Karte beruht auf offenen Stationskoordinaten: von den Mitwirkenden bei OpenStreetMap, aus Stationsdaten der Taipei Rapid Transit Corporation unter Taiwans Open Government Data License und aus Stationsdaten von 交通部運輸資料流通服務平臺 (Transport Data eXchange, TDX), der Verkehrsdatenplattform des taiwanischen Verkehrsministeriums. Die Stationen sind lagegetreu eingezeichnet; leere Kreise sind Umsteigestationen. Die Stationsnamen sind so geschrieben, wie der jeweilige Betreiber sie schreibt."
+    attribution: "Stationsdaten: Taipei Rapid Transit Corporation und 交通部運輸資料流通服務平臺 (Transport Data eXchange, TDX), die Verkehrsdatenplattform des taiwanischen Verkehrsministeriums. Die Stationen sind lagegetreu eingezeichnet; leere Kreise sind Umsteigestationen. Die Stationsnamen sind so geschrieben, wie der jeweilige Betreiber sie schreibt."
   culture:
     title: Kulturnotizen zu Taiwan
     lede: "Kurze Notizen darüber, wie der Alltag in Taiwan tatsächlich funktioniert. Die meisten gehören zu einer Lektion des Kurses, von den ersten Wörtern bis B1."
@@ -4178,7 +4202,7 @@ de:
     chengyu_html: "<p>成語 sind viersilbige feste Wendungen, die aus klassischen Texten und Gleichnissen stammen. Was sie wörtlich sagen, ist oft weit von dem entfernt, was sie bedeuten: 雪中送炭 heißt wörtlich „im Schnee Holzkohle bringen“, bedeutet aber „genau dann helfen, wenn Hilfe gebraucht wird“. Deshalb trägt jede Redewendung hier nicht nur eine Übersetzung, sondern auch eine <strong>Wertung</strong> – anerkennend, neutral oder abwertend. Ob du etwas 十拿九穩 oder 莫名其妙 nennst, macht einen himmelweiten Unterschied.</p><p>Die Liste stammt aus dem Wörterbuch: Manche Redewendungen sind anhand von Wörterbuchangaben markiert, andere wurden von Hand geprüft – diese haben einen Hinweis, wann man sie tatsächlich sagt, und ein echtes Beispiel. Tippe auf eine Redewendung, um den ganzen Eintrag mit Audio, Zerlegung der Zeichen und Beispielsätzen zu öffnen.</p>"
     tbcl_html: "<p>TBCL (臺灣華語文能力基準) ist die Skala, nach der Mandarin in Taiwan tatsächlich unterrichtet wird: sieben Stufen, von eins bis sieben. Sie ist anders aufgebaut als die TOCFL-Prüfung – sie folgt einem Lehrplan, nicht einem Prüfungsformat.</p><p>Innerhalb einer Stufe reichen die Einträge vom häufigsten bis zum seltensten. Der Balken zeigt, wie viel von der Stufe du schon kannst – mitgezählt wird alles, was du irgendwo in der App gelernt hast, nicht nur hier.</p>"
     characters_html: "<p>Die 4808 gebräuchlichen Langzeichen aus der Liste des Bildungsministeriums. Jede Kachel zeigt ein Zeichen; tippe darauf, und du siehst Lesungen (Zhuyin + Pinyin), Strichfolge, Etymologie, die Wörter, in denen es vorkommt, und wie fest es in deinem Gedächtnis sitzt.</p><p>Die Zeichen sind nach Häufigkeit sortiert, die, denen du am häufigsten begegnest, kommen also zuerst.</p>"
-    sentences_html: "<p>Vollständige Beispielsätze aus den Lektionen. Jedes Wort in einem Satz verlinkt auf seinen Wörterbucheintrag, du kannst also auf alles Unbekannte tippen. Mit dem Quellenfilter beschränkst du die Liste auf ein Buch oder eine Lektion.</p>"
+    sentences_html: "<p>Vollständige Beispielsätze. Jedes Wort in einem Satz verlinkt auf seinen Wörterbucheintrag, du kannst also auf alles Unbekannte tippen. Filtern lassen sich die Sätze nach Stufe und Stil.</p>"
     search_html: "<p>Drei Felder, die sich kombinieren lassen. <strong>Schreibung oder Bedeutung</strong> nimmt Zeichen oder ein Wort in einer der Sprachen der Seite: Deutsch, Englisch, Russisch, Vietnamesisch, Indonesisch oder Japanisch. <strong>Pinyin</strong> und <strong>Zhuyin</strong> nehmen eine Lesung; Töne kannst du als Tonzeichen, als Ziffern nach jeder Silbe oder gar nicht schreiben – <code>nǐhǎo</code>, <code>ni3hao3</code> und <code>ni hao</code> führen alle zum selben Wort. Gibst du Töne an, kommen zuerst die Einträge mit genau diesen Tönen und erst danach der Rest.</p><p>Setzt du den Haken bei <strong>Stattdessen in der Satzsammlung suchen</strong>, fällt die Einteilung nach Art weg: Jeder Treffer ist ein Satz, in dem dein Wort markiert ist, zehn pro Seite, filterbar nach Stufe und Stil. Stehen zwei Wörter in der Anfrage, sagt dir die Seite außerdem, ob sie zusammenpassen.</p>"
     radicals_html: "<p>Die 214 Kangxi-Radikale – die Bausteine, unter denen jedes Zeichen eingeordnet ist. Tippe auf ein Radikal, um die Zeichen zu sehen, die es enthalten.</p>"
     zhuci_html: "<p>Die Partikeln, die das taiwanische Mandarin ans Satzende hängt: 啦, 喔, 耶, 嘛, 齁 und die übrigen. Eine Wörterbuchbedeutung tragen sie gar nicht, dafür alles, was im Tonfall liegt – Wärme, Ungeduld, eine freundliche Warnung, gespielte Empörung. Wer mit „doch“, „ja“ und „halt“ aufgewachsen ist, versteht das Prinzip sofort. Die Karten sind in Gruppen geordnet – Grundpartikeln, taiwanischer Alltag, Satzenden und feste Wendungen, Kombinationen –, und am Ende stehen die Schreibungen, die dir im Chat begegnen; öffne eine, um alle Nuancen zu sehen, die sie ausdrücken kann – mit Beispielen, deren Übersetzung die Stimmung bewahrt.</p>"
@@ -4368,7 +4392,7 @@ de:
       song: Lieder
       news: Nachrichten
       graded: Stufenlektüre
-    attribution_pts: "Quelle: 公視 PTS – zum persönlichen Lernen genutzt."
+    attribution_pts: "Quelle: 公視 PTS"
     fetched: "%{count} Nachrichten abgerufen."
     add: Zum Lernen hinzufügen
     sign_in_to_save: Melde dich an, um dieses Wort zu speichern
@@ -4447,6 +4471,7 @@ de:
       words: Wörterbucheinträge
       collocations: Redewendungen und Kollokationen
       sentences: Sätze und Beispiele
+      places: Orte in Taiwan
     tools:
       heading: Was drin ist – und wie alles zusammenhängt
       lede: "Keine lose Sammlung von Bereichen, sondern ein einziges System. Ein Wort aus einer Lektion, einer Prüfung oder deinem eigenen Text landet in deinem Stapel. Derselbe Wörterbucheintrag führt zu den Zeichen, zu Beispielsätzen und zur Grammatik. Und Wiederholen, Schreiben, Diktat und Sprechen ergeben einen gemeinsamen Fortschritt. Du musst nichts zusammensuchen und nichts einrichten: aufmachen und lernen."

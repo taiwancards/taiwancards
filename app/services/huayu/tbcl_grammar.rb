@@ -3,7 +3,7 @@
 module Huayu
   class TbclGrammar
     DATA = JsonData.new("huayu/tbcl_grammar_points.json", default: [], watch: true)
-    SOURCE_SLUG = "naer_tbcl"
+    ATTRIBUTION = "國家教育研究院《臺灣華語文能力基準》語法點表（112-01-04）"
     TIERS = %w[基礎 進階].freeze
 
     Point = Data.define(:id, :pattern, :tier, :level, :starred) do
@@ -22,8 +22,6 @@ module Huayu
       def starred_count = table.count(&:starred?)
 
       def available? = table.any?
-
-      def source = ContentSource.find_by(slug: SOURCE_SLUG)
 
       def reset!
         DATA.reset!

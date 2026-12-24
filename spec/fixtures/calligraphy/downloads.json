@@ -1,0 +1,56 @@
+[
+  {
+    "id": "plan",
+    "title": "書法教案",
+    "author": "王老師",
+    "institution": "甲國小",
+    "url": "https://example.org/plan",
+    "accessed": "2026-12-24",
+    "rights_words": "nothing stated on the page (pages checked: that page)",
+    "kind": "lesson_plan",
+    "page": "hand",
+    "decision": "taken",
+    "files": [
+      {
+        "name": "書法教案.pdf",
+        "file": "plan-1a2b3c4d.pdf",
+        "pages": 10,
+        "bytes": 385556
+      }
+    ],
+    "pages": 10,
+    "bytes": 385556,
+    "inside": {
+      "en": "A lesson plan.",
+      "ru": "A lesson plan. [ru]",
+      "vi": "A lesson plan. [vi]",
+      "de": "A lesson plan. [de]",
+      "ind": "A lesson plan. [ind]",
+      "ja": "A lesson plan. [ja]"
+    }
+  },
+  {
+    "id": "book",
+    "title": "認識書法藝術",
+    "author": "某人",
+    "institution": "某館",
+    "url": "https://example.org/book",
+    "accessed": "2026-12-24",
+    "rights_words": "創用 CC",
+    "license": "CC BY-NC-ND 2.5 TW",
+    "license_url": "https://example.org/license",
+    "kind": "book",
+    "page": "clerical",
+    "decision": "link",
+    "pages": 116,
+    "bytes": 30979327,
+    "inside": {
+      "en": "A book.",
+      "ru": "A book. [ru]",
+      "vi": "A book. [vi]",
+      "de": "A book. [de]",
+      "ind": "A book. [ind]",
+      "ja": "A book. [ja]"
+    }
+  }
+]

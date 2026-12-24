@@ -13,8 +13,8 @@ article.min-w-0.space-y-3.rounded-xl.border.border-border.bg-card.p-4
               span.zhuyin.text-base.text-brand lang="zh-TW" = reading_text(reading["zhuyin"])
             - if reading["pinyin"].present?
               span.pinyin.text-xs.text-muted-foreground = reading_text(reading["pinyin"])
-      - if (meaning = lexeme.meaning).present?
-        p.break-words.text-sm.leading-snug = meaning
+      - if lexeme.meaning.present?
+        p.break-words.text-sm.leading-snug = shown_meaning(lexeme)
   - [["lesson_words", card.lesson_words], ["words", card.words], ["lookalikes", card.lookalikes]].each do |label, tokens|
     - next if tokens.empty?
     .flex.flex-wrap.items-baseline.gap-x-2.gap-y-1
@@ -22,7 +22,7 @@ article.min-w-0.space-y-3.rounded-xl.border.border-border.bg-card.p-4
       - tokens.each do |token|
         span.text-lg = textbook_token(token, ruby: false)
   - if card.strokes?
-    details[
+    details.han-model[
       data-controller="hanzi-writer" data-hanzi-writer-char-value=card.text
       data-hanzi-writer-url-value=strokes_url_for(card.text) data-hanzi-writer-lazy-value="true"
       data-action="toggle->hanzi-writer#open" ]

@@ -8,7 +8,7 @@
 
 = render "landing/nav"
 
-main.pb-6
+main.pb-6 data-controller="landing-motion"
   section.relative.overflow-hidden.border-b.border-border
     .relative.mx-auto.w-full.max-w-5xl.px-4.py-8 class="md:py-10"
       .grid.items-center.gap-8 class="lg:grid-cols-[minmax(0,1fr)_22rem] lg:gap-10"
@@ -28,7 +28,7 @@ main.pb-6
               p = landing_lines(t("landing.hero.lede.#{block}")) { |line| with_glossary(mark_script(line)) }
 
         .relative.mx-auto.w-full class="max-w-sm"
-          .rounded-3xl.border.border-border.bg-card.shadow-xl.p-6
+          .rounded-3xl.border.border-border.bg-card.shadow-xl.p-6 data-motion-dots=""
             .text-center
               .text-6xl.font-semibold.leading-none lang="zh-TW" 鳳梨
               .mt-3.text-lg.text-brand lang="zh-TW" ㄈㄥˋ ㄌㄧˊ
@@ -40,18 +40,22 @@ main.pb-6
                   span.text-xs.text-muted-foreground = t("memories.#{facet}")
                   .flex.gap-1
                     - 5.times do |dot|
-                      span.size-2.rounded-full class=(dot < filled ? "bg-brand" : "bg-border")
+                      span.size-2.rounded-full.bg-border
+                        - if dot < filled
+                          span.block.size-full.rounded-full.bg-brand data-motion-dot=""
             p.mt-5.text-center.text-xs.leading-relaxed.text-muted-foreground = t("landing.hero.specimen.caption")
+
+  = render("landing/showcase", showcase: @showcase)
 
   - if @counts.present?
     section.border-b.border-border class="bg-muted/55"
       .mx-auto.w-full.max-w-5xl.px-4.py-8
         p.text-xs.font-medium.uppercase.tracking-widest.text-muted-foreground = t("landing.counts.heading")
-        .mt-5.grid.gap-6 class="grid-cols-2 md:grid-cols-5"
-          - %i[radicals characters words collocations sentences].each do |key|
+        .mt-5.grid.gap-6 class="grid-cols-2 sm:grid-cols-3 lg:grid-cols-6"
+          - Site::Counts::KINDS.each do |key|
             - next if @counts[key].to_i.zero?
             div
-              .text-2xl.font-bold.tracking-tight class="md:text-3xl" = number_with_delimiter(@counts[key])
+              .text-2xl.font-bold.tabular-nums.tracking-tight class="md:text-3xl" data-motion-count="" = number_with_delimiter(@counts[key])
               .mt-1.text-xs.leading-snug.text-muted-foreground class="md:text-sm" = t("landing.counts.#{key}")
 
   section.border-b.border-border aria-labelledby="trust-heading"

@@ -126,6 +126,7 @@ module Placement
     def lexemes(grade, kinds = %i[character word])
       Lexeme
         .unrestricted
+        .unprompted
         .where(kind: kinds)
         .at_level(grade)
         .where("lexemes.data ? 'tocfl_level'")
@@ -385,6 +386,7 @@ module Placement
       markers = ChinaMarker.where(active: true).band_hard.where.not(taiwan_form: [nil, ""]).to_a.shuffle(random: @rng)
       words = Lexeme
         .unrestricted
+        .unprompted
         .where(kind: %i[word character], text: markers.map(&:taiwan_form))
         .index_by(&:text)
       markers.each do |marker|

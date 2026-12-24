@@ -165,7 +165,7 @@ module Huayu
         text: lexeme.text,
         zhuyin: reading["zhuyin"],
         pinyin: reading["pinyin"],
-        meaning: lexeme.meaning(@locale),
+        meaning: GlossReadings.new(lexeme, locale: @locale).marked(lexeme.meaning(@locale)),
         clip: MoeAudio.clip_url(clip.scope, clip.id),
         stop_ms: clip.head_ms
       }

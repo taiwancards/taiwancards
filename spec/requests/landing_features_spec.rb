@@ -61,7 +61,7 @@ RSpec.describe "everything the app can do, on the landing", :no_auth do
   end
 
   it "never says that a machine prepared a text, in any language" do
-    words = /machine|maschinell|máy|mesin|機械|машин/i
+    words = /machine|maschinell|(?<!nhà )máy|mesin|機械|машин/i
 
     I18n.available_locales.each do |locale|
       expect(page_in(locale).at_css("main").text).not_to(match(words), locale.to_s)

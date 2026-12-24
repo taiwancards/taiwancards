@@ -72,7 +72,7 @@ module Huayu
         text: lexeme.text,
         zhuyin: debut[:zhuyin] || lexeme.headline_zhuyin,
         word: (debut[:word] unless debut[:word] == lexeme.text),
-        meaning: lexeme.meaning(@locale),
+        meaning: GlossReadings.new(lexeme, locale: @locale).marked(lexeme.meaning(@locale)),
         kind:,
         hint: (hint unless phono_semantic),
         semantic:,

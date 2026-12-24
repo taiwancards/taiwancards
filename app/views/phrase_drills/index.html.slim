@@ -67,7 +67,7 @@
                   = "#{scheme.upcase} #{grade}"
               span title=t("phrase_drills.level_hint", score: phrase.data["difficulty"])
                 = score_badge(phrase)
-            p.text-sm = phrase.meaning
+            p.text-sm = shown_meaning(phrase)
 
       .fixed.z-50.hidden.w-72.rounded-xl.border.border-border.bg-card.p-3.text-base.shadow-xl[
         data-analyzer-target="popover" class="max-w-[85vw]" ]

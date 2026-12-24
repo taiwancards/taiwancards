@@ -1,0 +1,101 @@
+{
+  "overview": [
+    {
+      "key": "order",
+      "kind": "text",
+      "title": {
+        "en": "No fixed order",
+        "ru": "No fixed order [ru]",
+        "vi": "No fixed order [vi]",
+        "de": "No fixed order [de]",
+        "ind": "No fixed order [ind]",
+        "ja": "No fixed order [ja]"
+      },
+      "body": {
+        "en": "Teachers differ.",
+        "ru": "Teachers differ. [ru]",
+        "vi": "Teachers differ. [vi]",
+        "de": "Teachers differ. [de]",
+        "ind": "Teachers differ. [ind]",
+        "ja": "Teachers differ. [ja]"
+      },
+      "certainty": "two_sources",
+      "sources": ["plan_a", "plan_c"]
+    }
+  ],
+  "scripts": [
+    {
+      "id": "regular",
+      "han": "楷書",
+      "font": null,
+      "blocks": [
+        {
+          "key": "regular_what",
+          "kind": "text",
+          "body": {
+            "en": "The everyday form.",
+            "ru": "The everyday form. [ru]",
+            "vi": "The everyday form. [vi]",
+            "de": "The everyday form. [de]",
+            "ind": "The everyday form. [ind]",
+            "ja": "The everyday form. [ja]"
+          },
+          "certainty": "official",
+          "sources": ["plan_a"]
+        }
+      ],
+      "models": [
+        {
+          "name": "九成宮",
+          "note": {
+            "en": "A frequent first choice.",
+            "ru": "A frequent first choice. [ru]",
+            "vi": "A frequent first choice. [vi]",
+            "de": "A frequent first choice. [de]",
+            "ind": "A frequent first choice. [ind]",
+            "ja": "A frequent first choice. [ja]"
+          }
+        }
+      ],
+      "videos": []
+    },
+    {
+      "id": "clerical",
+      "han": "隸書",
+      "font": "moe_li",
+      "blocks": [
+        {
+          "key": "clerical_what",
+          "kind": "text",
+          "body": {
+            "en": "Wide shapes.",
+            "ru": "Wide shapes. [ru]",
+            "vi": "Wide shapes. [vi]",
+            "de": "Wide shapes. [de]",
+            "ind": "Wide shapes. [ind]",
+            "ja": "Wide shapes. [ja]"
+          },
+          "certainty": "official",
+          "sources": ["plan_a"]
+        }
+      ],
+      "models": [
+        {
+          "work": "stele"
+        },
+        {
+          "work": "gone"
+        }
+      ],
+      "videos": ["script_video"]
+    },
+    {
+      "id": "seal",
+      "han": "篆書",
+      "font": "chongxi_seal",
+      "blocks": [],
+      "models": [],
+      "videos": []
+    }
+  ]
+}

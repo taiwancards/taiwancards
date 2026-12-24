@@ -16,7 +16,7 @@
             span.font-semibold = @radical.readings["zhuyin"]
             span.ml-1.text-muted-foreground = @radical.readings["pinyin"]
       - if @radical.meaning.present?
-        p.text-base = @radical.meaning
+        p.text-base = shown_meaning(@radical)
       .text-xs.text-muted-foreground = t("radicals.strokes_group", count: @radical.data["strokes"])
 
   section.space-y-2

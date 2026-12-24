@@ -26,6 +26,10 @@ module ApplicationHelper
     action: "language-memory#remember"
   }
 
+  def file_size(megabytes)
+    "#{number_with_precision(megabytes, precision: 1, strip_insignificant_zeros: true)} #{t("offline.megabyte")}"
+  end
+
   def score_badge(lexeme)
     return if lexeme.score.nil?
 

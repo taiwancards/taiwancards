@@ -24,8 +24,6 @@ class NamesController < ApplicationController
     @field_counts = Huayu::TaiwanNames.field_counts
     @pairs = Huayu::TaiwanNames.pairs.first(24)
     @meta = Huayu::TaiwanNames.meta
-    @source = Huayu::TaiwanNames.source
-    @surname_source = Huayu::TaiwanNames.surname_source
     @contours = Huayu::TaiwanNames.contours.first(6)
   end
 end

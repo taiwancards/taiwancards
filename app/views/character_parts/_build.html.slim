@@ -1,0 +1,29 @@
+- slot = "size-16 rounded-2xl border-2 border-dashed border-brand text-5xl leading-none"
+
+.mx-auto.max-w-xl[
+  data-controller="part-build"
+  data-action="keydown@document->part-build#key pagehide@window->part-build#send"
+  data-part-build-items-value=character_parts_items(@items).to_json
+  data-part-build-mode-value=@mode
+  data-part-build-level-value=@level
+  data-part-build-url-value=practice_characters_path ]
+
+  .space-y-3.scroll-mt-16.scroll-mb-24 data-part-build-target="round"
+    .flex.flex-col.items-center.gap-2.rounded-3xl.border.border-border.bg-card.px-4.py-3.text-center.shadow-sm
+      p.text-xs.text-muted-foreground.tabular-nums data-part-build-target="progress"
+      .flex.h-36.items-center.justify-center
+        .flex.gap-2 class="data-[column=true]:flex-col" data-part-build-target="frame"
+          - 2.times do |index|
+            button[ type="button" lang="zh-TW" class=slot data-part-build-target="slot" data-action="part-build#undo"
+              aria-label=t("character_parts.slot", number: index + 1) data-label=t("character_parts.slot", number: index + 1) ]
+        p.leading-none class="text-[8rem]" lang="zh-TW" hidden=true data-part-build-target="whole"
+      = render("cue", name: "part-build")
+
+    p.text-center.text-sm.text-muted-foreground[
+      data-part-build-target="hint"
+      data-row=t("character_parts.build_hint.row")
+      data-column=t("character_parts.build_hint.column") ]
+    = render("tiles", name: "part-build", count: Huayu::CharacterParts::TILES, columns: "grid-cols-3")
+    = render("feedback", name: "part-build")
+
+  = render("done", name: "part-build")

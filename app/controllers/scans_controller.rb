@@ -66,7 +66,9 @@ class ScansController < ApplicationController
     return head(:unprocessable_content) if body.blank?
 
     lines = body.lines(chomp: true)
-    analyzed = lines.zip(Huayu::TextAnalyzer.new(locale: I18n.locale).analyze_lines(lines))
+    analyzer = Huayu::TextAnalyzer.new(locale: I18n.locale)
+    analyzed = lines.zip(analyzer.analyze_lines(lines, places: true))
+    @place_spans = analyzer.place_spans
     render(partial: "scans/words", locals: {lines: analyzed, known_ids: known_lexeme_ids(token_lexeme_ids(analyzed))})
   end
 

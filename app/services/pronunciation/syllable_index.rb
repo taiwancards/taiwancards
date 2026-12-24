@@ -25,6 +25,7 @@ module Pronunciation
       best = {}
 
       Lexeme
+        .unprompted
         .where(kind: %i[word character])
         .where("readings ->> 'pinyin' IS NOT NULL")
         .where("char_length(text) = 1")

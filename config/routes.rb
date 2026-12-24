@@ -176,6 +176,7 @@ Rails.application.routes.draw do
     get("profile", to: "profiles#show")
     patch("profile", to: "profiles#update")
     get("profile/display", to: "profiles#display", as: :profile_display)
+    get("profile/fonts", to: "profiles#fonts", as: :profile_fonts)
     get("profile/level", to: "profiles#level", as: :profile_level)
     get("profile/backup", to: "profiles#backup", as: :profile_backup)
     get("profile/export", to: "profiles#export", as: :profile_export)
@@ -261,6 +262,24 @@ Rails.application.routes.draw do
     post("writing/grade", to: "writing#grade", as: :writing_grade)
     get("copybook", to: "copybook#show", as: :copybook)
     get("copybook/sheet", to: "copybook_sheets#show", as: :copybook_sheet)
+    get("calligraphy", to: "calligraphy#show", as: :calligraphy)
+    get(
+      "calligraphy/scripts/:script",
+      to: "calligraphy#script",
+      as: :calligraphy_script,
+      constraints: {script: /regular|clerical|seal|running|cursive/}
+    )
+    get("calligraphy/tools", to: "calligraphy#tools", as: :calligraphy_tools)
+    get("calligraphy/brush", to: "calligraphy#brush", as: :calligraphy_brush)
+    get("calligraphy/hand", to: "calligraphy#hand", as: :calligraphy_hand)
+    get("calligraphy/strokes", to: "calligraphy#strokes", as: :calligraphy_strokes)
+    get("calligraphy/structure", to: "calligraphy#structure", as: :calligraphy_structure)
+    get("calligraphy/scripts", to: "calligraphy#scripts", as: :calligraphy_scripts)
+    get("calligraphy/works", to: "calligraphy#works", as: :calligraphy_works)
+    get("calligraphy/videos", to: "calligraphy#videos", as: :calligraphy_videos)
+    get("calligraphy/check", to: "calligraphy#check", as: :calligraphy_check)
+    get("calligraphy/words", to: "calligraphy#words", as: :calligraphy_words)
+    get("calligraphy/taiwan", to: "calligraphy#taiwan", as: :calligraphy_taiwan)
     get("plan", to: "study_plans#show", as: :study_plan)
     get("plan/new", to: "study_plans#new", as: :new_study_plan)
     post("plan", to: "study_plans#create")
@@ -280,6 +299,8 @@ Rails.application.routes.draw do
     post("practice/dictation", to: "dictations#create")
     get("practice/listening", to: "listening_drills#show", as: :practice_listening)
     post("practice/listening", to: "listening_drills#create")
+    get("practice/characters", to: "character_parts#show", as: :practice_characters)
+    post("practice/characters", to: "character_parts#create")
     get("syllables", to: "syllables#show", as: :syllables)
     get("names", to: "names#show", as: :names)
     get("names/data", to: "names#data", as: :names_data, defaults: {format: :json})

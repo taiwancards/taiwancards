@@ -1,0 +1,18 @@
+- page = local_assigns.fetch(:page)
+- ready = Huayu::Calligraphy.ready?(page)
+- lede = t("nav.item_lede.#{nav_item_key(calligraphy_page_path(page))}", default: nil)
+- content_for(:title, calligraphy_title(page))
+- content_for(:meta_description, lede) if lede
+- content_for(:robots, "noindex, follow") unless ready
+- tabs = calligraphy_tabs(page)
+
+.space-y-5
+  - if tabs.many?
+    = render("shared/tabs", tabs:, label: t("nav.calligraphy"), wrap: true)
+  header.space-y-2
+    h1.text-2xl.font-bold.tracking-tight
+      = calligraphy_title(page)
+      - if local_assigns[:han] && !Locales.writes_han?
+        =<> tag.span(local_assigns[:han], lang: "zh-TW")
+    - if ready && lede
+      p.max-w-3xl.text-sm.leading-relaxed.text-muted-foreground = mark_script(lede)

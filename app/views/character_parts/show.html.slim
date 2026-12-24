@@ -1,0 +1,31 @@
+- content_for(:title) { t("character_parts.title") }
+
+.py-4.space-y-3.pinyin-locked.zhuyin-locked class="md:py-6 md:space-y-4"
+  div
+    h1.text-2xl.font-bold.tracking-tight = t("character_parts.title")
+    p.mt-1.max-w-3xl.text-sm.text-muted-foreground = t("character_parts.lede")
+
+  nav.flex.flex-wrap.gap-1 aria-label=t("character_parts.modes_label")
+    - Huayu::CharacterParts::MODES.each do |mode|
+      = link_to t("character_parts.modes.#{mode}"), practice_characters_path(mode:),
+        aria: {current: (mode == @mode ? "page" : nil)}, class: parts_tab_classes(mode == @mode)
+
+  nav.-mx-4.flex.gap-1.overflow-x-auto.px-4 class="md:mx-0 md:flex-wrap md:px-0" aria-label=t("character_parts.levels_label")
+    - @levels.each do |level|
+      = link_to t("grammar.level_label", level:), practice_characters_path(mode: @mode, level:),
+        aria: {current: (level == @level ? "page" : nil)}, class: parts_tab_classes(level == @level)
+
+  - if @items.empty?
+    p.rounded-lg.border.border-dashed.border-border.px-4.py-8.text-center.text-sm.text-muted-foreground
+      = t("character_parts.empty")
+  - else
+    = render(@mode)
+
+  - if @results.any?
+    section.space-y-2
+      h2.text-lg.font-semibold = t("character_parts.results")
+      .flex.flex-wrap.gap-2
+        - @results.sort.each do |level, (right, total)|
+          span.rounded-full.border.border-border.px-3.py-1.text-sm.tabular-nums
+            span.font-medium = t("grammar.level_label", level:)
+            span.ml-1.5.text-muted-foreground = "#{right}/#{total}"

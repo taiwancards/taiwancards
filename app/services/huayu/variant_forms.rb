@@ -60,6 +60,13 @@ module Huayu
       %w[坐落 座落],
       %w[情慾 情欲],
       %w[食慾 食欲],
+      %w[性慾 性欲],
+      %w[烙賽 落賽],
+      %w[總鋪師 總舖師],
+      %w[笑筊 笑杯],
+      %w[知識分子 知識份子],
+      %w[大部分 大部份],
+      %w[飄洋過海 漂洋過海],
       %w[捆綁 綑綁],
       %w[接著 接着],
       %w[沉重 沈重],
@@ -67,13 +74,58 @@ module Huayu
       %w[劃分 畫分],
       %w[羨慕 羡慕],
       %w[詞彙 辭彙],
-      %w[飢餓 饑餓]
+      %w[飢餓 饑餓],
+      %w[瘦金體 瘦金書],
+      %w[摹寫 模寫],
+      %w[手跡 手蹟],
+      %w[摹本 模本],
+      %w[卷軸 捲軸],
+      %w[玄祕塔碑 玄秘塔碑],
+      %w[谿山行旅圖 溪山行旅圖],
+      %w[伙房 夥房],
+      %w[紋面 文面],
+      %w[總鋪師 總舖師],
+      %w[八二三炮戰 八二三砲戰],
+      %w[金門炮戰 金門砲戰],
+      %w[砲戰 炮戰],
+      %w[福佬話 鶴佬話],
+      %w[諧音梗 諧音哏],
+      %w[臺灣台語 台灣台語 臺灣臺語],
+      %w[刈包 割包],
+      %w[爌肉飯 控肉飯 焢肉飯],
+      %w[炮臺 砲臺 炮台 砲台],
+      %w[統籌分配款 統籌分配稅款],
+      %w[嘴砲 嘴炮],
+      %w[板規 版規],
+      %w[每週 每周],
+      %w[電線桿 電線杆],
+      %w[當鋪 當舖],
+      %w[閨蜜 閨密],
+      %w[瑜珈 瑜伽],
+      %w[博弈 博奕],
+      %w[碎念 碎唸],
+      %w[碎碎念 碎碎唸],
+      %w[秘笈 祕笈],
+      %w[版主 板主],
+      %w[世界盃 世界杯],
+      %w[大砲 大炮],
+      %w[凶宅 兇宅],
+      %w[紓壓 舒壓],
+      %w[要嘛 要麼],
+      %w[癡情 痴情],
+      %w[空姐 空姊],
+      %w[櫃姐 櫃姊],
+      %w[恐怖分子 恐怖份子],
+      %w[淋濕 淋溼],
+      %w[神鵰俠侶 神雕俠侶],
+      %w[高材生 高才生],
+      %w[買帳 買賬],
+      %w[帳冊 賬冊]
     ].freeze
 
     FORMS = GROUPS.flat_map { |group| group.map { |char| [char, group] } }.to_h.freeze
     RANKS = GROUPS.flat_map { |group| group.each_with_index.map { |char, index| [char, index] } }.to_h.freeze
-    WORD_FORMS = WORDS.flat_map { |group| group.map { |text| [text, group] } }.to_h.freeze
-    WORD_RANKS = WORDS.flat_map { |group| group.each_with_index.map { |text, index| [text, index] } }.to_h.freeze
+    CURATED = "huayu/taiwan_everyday.json"
     SPELLINGS = 27
     LAST = Float::INFINITY
 
@@ -95,10 +147,65 @@ module Huayu
     end
 
     def spellings(text)
-      WORD_FORMS.fetch(text.to_s) { glyph_spellings(text.to_s) }
+      self.class.word_forms.fetch(text.to_s) { glyph_spellings(text.to_s) }
     end
 
+    def family(text) = spellings(text).min || text
+
+    def standing(text) = [glyphs(text), text]
+
     def taiwan?(text) = text.to_s.match?(TAIWAN)
+
+    def self.word_forms
+      @word_forms ||= (curated_words + WORDS).flat_map { |group| group.map { |text| [text, group] } }.to_h.freeze
+    end
+
+    def self.curated_words
+      JsonData.new(CURATED, default: []).value.filter_map do |row|
+        variants = Array(row["variants"]).compact_blank - [row["text"]]
+        [row["text"], *variants] if variants.any?
+      end
+    end
+
+    def self.reset! = @word_forms = nil
+
+    def self.unlisted_spellings
+      forms = word_forms
+      listed = Lexeme
+        .where(kind: Lexeme::DICTIONARY_KINDS, text: forms.keys)
+        .where(restricted: false)
+        .pluck(:text, :readings)
+        .to_h
+      loose = forms.keys.filter_map do |text|
+        next if text.length < 2 || listed.key?(text)
+
+        head = forms[text].find { |form| listed.key?(form) && form.length == text.length }
+        [text, head] if head
+      end
+
+      sounds = character_sounds(loose.flat_map { |text, _| text.chars })
+      loose.select { |text, head| same_sound?(text, listed[head], sounds) }.to_h
+    end
+
+    def self.character_sounds(chars)
+      Lexeme
+        .where(kind: :character, text: chars.uniq)
+        .pluck(:text, :readings, Arel.sql("data -> 'readings'"))
+        .to_h { |text, main, others| [text, [main, *others].flat_map { |row| bare_syllables(row) }.to_set] }
+    end
+
+    def self.same_sound?(text, reading, sounds)
+      syllables = bare_syllables(reading)
+      return false unless syllables.length == text.length
+
+      text.chars.zip(syllables).all? { |char, syllable| sounds[char]&.include?(syllable) }
+    end
+
+    def self.bare_syllables(reading)
+      reading.to_h["zhuyin"].to_s.delete("ˊˇˋ˙").split
+    end
+
+    private_class_method :character_sounds, :same_sound?, :bare_syllables
 
     def self.tai_twins(text)
       text = text.to_s
@@ -134,7 +241,7 @@ module Huayu
     def glyphs(text)
       taiwan = taiwan_positions(text)
 
-      WORD_RANKS.fetch(text, 0) +
+      self.class.word_forms.fetch(text, []).index(text).to_i +
         text.each_char.with_index.sum { |char, index| glyph_rank(char, taiwan.include?(index)) }
     end
 

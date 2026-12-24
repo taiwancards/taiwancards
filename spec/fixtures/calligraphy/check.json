@@ -1,0 +1,71 @@
+{
+  "groups": [
+    {
+      "key": "order",
+      "title": {
+        "en": "In this order",
+        "ru": "In this order [ru]",
+        "vi": "In this order [vi]",
+        "de": "In this order [de]",
+        "ind": "In this order [ind]",
+        "ja": "In this order [ja]"
+      },
+      "items": [
+        {
+          "en": "Every stroke is there",
+          "ru": "Every stroke is there [ru]",
+          "vi": "Every stroke is there [vi]",
+          "de": "Every stroke is there [de]",
+          "ind": "Every stroke is there [ind]",
+          "ja": "Every stroke is there [ja]"
+        },
+        {
+          "en": "The character stands upright",
+          "ru": "The character stands upright [ru]",
+          "vi": "The character stands upright [vi]",
+          "de": "The character stands upright [de]",
+          "ind": "The character stands upright [ind]",
+          "ja": "The character stands upright [ja]"
+        }
+      ],
+      "certainty": "official"
+    },
+    {
+      "key": "strokes",
+      "title": {
+        "en": "Strokes",
+        "ru": "Strokes [ru]",
+        "vi": "Strokes [vi]",
+        "de": "Strokes [de]",
+        "ind": "Strokes [ind]",
+        "ja": "Strokes [ja]"
+      },
+      "items": [
+        {
+          "en": "The tip is not frayed",
+          "ru": "The tip is not frayed [ru]",
+          "vi": "The tip is not frayed [vi]",
+          "de": "The tip is not frayed [de]",
+          "ind": "The tip is not frayed [ind]",
+          "ja": "The tip is not frayed [ja]"
+        }
+      ],
+      "certainty": "ours"
+    }
+  ],
+  "blocks": [
+    {
+      "key": "limits",
+      "kind": "text",
+      "body": {
+        "en": "No sheet shows how you hold the brush.",
+        "ru": "No sheet shows how you hold the brush. [ru]",
+        "vi": "No sheet shows how you hold the brush. [vi]",
+        "de": "No sheet shows how you hold the brush. [de]",
+        "ind": "No sheet shows how you hold the brush. [ind]",
+        "ja": "No sheet shows how you hold the brush. [ja]"
+      },
+      "certainty": "ours"
+    }
+  ]
+}

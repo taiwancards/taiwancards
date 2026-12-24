@@ -1,0 +1,4 @@
+- text = Huayu::Calligraphy.label(local_assigns.fetch(:key))
+- if text
+  p.inline-flex.rounded-md.border.border-border.bg-muted.px-2.text-xs.text-muted-foreground class="py-0.5" data-label=local_assigns.fetch(:key)
+    span = mark_script(text)

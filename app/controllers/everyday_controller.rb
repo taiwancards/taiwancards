@@ -117,6 +117,7 @@ class EverydayController < ApplicationController
 
   def collect_samples
     base_scope
+      .unprompted
       .where("#{Lexeme::PAGE_TIER_SQL}::int = 1")
       .reorder(Arel.sql("collection_items.position"))
       .pluck(:text, Arel.sql(PLACEMENTS_SQL))
@@ -137,7 +138,9 @@ class EverydayController < ApplicationController
       keys.each { |key| groups[key] << lexeme }
     end
 
-    groups.sort_by { |group, lexemes| [group.nil? ? 1 : 0, -lexemes.size] }
+    groups.sort_by do |group, lexemes|
+      [group.nil? ? 1 : 0, Lexeme::LABELED_TOPICS.include?(group) ? 1 : 0, -lexemes.size]
+    end
   end
 
   def placement_domains(lexeme) = domains_in(lexeme.data["placements"])

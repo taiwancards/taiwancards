@@ -42,7 +42,7 @@
               .zhuyin.text-xs.text-muted-foreground lang="zh-TW" = reading_text(word.lexeme.reading("zhuyin"))
             - gloss = word.lexeme.meaning(I18n.locale).presence || word.senses.filter_map { |sense| sense.meaning(I18n.locale) }.first
             - if gloss.present?
-              .mt-1.max-w-56.text-xs.text-muted-foreground = gloss
+              .mt-1.max-w-56.text-xs.text-muted-foreground = shown_gloss(gloss, word.lexeme)
         - else
           .rounded-lg.border.border-dashed.border-border.px-3.py-2.text-muted-foreground
             span.text-lg lang="zh-TW" = word.text
@@ -70,6 +70,6 @@
                 - char_headline, char_headline_css = headline_reading(char_reading)
                 span.text-xs.text-muted-foreground lang="zh-TW" class=char_headline_css = char_headline
               - if char.lexeme.meaning.present?
-                span.truncate.text-xs.text-muted-foreground style="max-width: 9rem" = char.lexeme.meaning
+                span.truncate.text-xs.text-muted-foreground style="max-width: 9rem" = shown_meaning(char.lexeme)
         - else
           .rounded-lg.border.border-dashed.border-border.text-lg.text-muted-foreground lang="zh-TW" class="px-2.5 py-1.5" = char.text

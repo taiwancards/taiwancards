@@ -64,16 +64,6 @@ RSpec.describe FontAssets do
     expect(described_class.kai_installed?).to(be(false))
   end
 
-  it "tells the sans faces apart from the kai faces" do
-    expect(described_class.sans_installed?).to(be(false))
-
-    described_class.directory.join("taipei-sans-400-core-5e6f7a8b.woff2").binwrite("regular core")
-    described_class.directory.join("taipei-sans-700-core-9a8b7c6d.woff2").binwrite("bold core")
-
-    expect(described_class.sans_installed?).to(be(true))
-    expect(described_class.kai_faces.map { |file| file.basename.to_s }).to(all(start_with("tw-kai-")))
-  end
-
   it "leaves the stamp off a file it cannot find" do
     with_base("https://fonts.example.test")
 

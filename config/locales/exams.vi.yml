@@ -8,9 +8,9 @@ vi:
       real: "Câu hỏi của các kỳ thi TOCFL trước đây do ủy ban công bố. Hãy chọn dạng câu hỏi rồi chọn bộ."
       bank: "Câu hỏi luyện tập chính thức, không trùng với các đề thi thử ở trên. Hãy chọn dạng câu hỏi rồi chọn bộ."
     credits:
-      real: "Câu hỏi của các kỳ thi TOCFL trước đây do 國家華語測驗推動工作委員會 (Ủy ban Công tác Thúc đẩy Kỳ thi Năng lực Hoa ngữ Quốc gia) biên soạn, đăng tại đây để bạn học miễn phí."
-      bank: "Câu hỏi luyện tập do 國家華語測驗推動工作委員會 (Ủy ban Công tác Thúc đẩy Kỳ thi Năng lực Hoa ngữ Quốc gia) biên soạn, đăng tại đây để bạn học miễn phí."
-      speaking: "Đề nói, bản ghi âm và nhận xét do 國家華語測驗推動工作委員會 (Ủy ban Công tác Thúc đẩy Kỳ thi Năng lực Hoa ngữ Quốc gia) biên soạn, đăng tại đây để bạn học miễn phí."
+      real: "Câu hỏi của các kỳ thi TOCFL trước đây do 國家華語測驗推動工作委員會 (Ủy ban Công tác Thúc đẩy Kỳ thi Năng lực Hoa ngữ Quốc gia) biên soạn."
+      bank: "Câu hỏi luyện tập do 國家華語測驗推動工作委員會 (Ủy ban Công tác Thúc đẩy Kỳ thi Năng lực Hoa ngữ Quốc gia) biên soạn."
+      speaking: "Đề nói, bản ghi âm và nhận xét do 國家華語測驗推動工作委員會 (Ủy ban Công tác Thúc đẩy Kỳ thi Năng lực Hoa ngữ Quốc gia) biên soạn."
     source_link: "Xem trên trang chính thức của TOCFL"
     practice_hint_reading: "Chuyển qua lại giữa các câu và kiểm tra đáp án bất cứ lúc nào."
     types:

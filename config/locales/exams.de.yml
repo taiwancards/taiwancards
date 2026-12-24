@@ -8,9 +8,9 @@ de:
       real: "Fragen aus früheren TOCFL-Prüfungen, vom Prüfungskomitee freigegeben. Wähle einen Aufgabentyp und einen Aufgabensatz."
       bank: "Offizielle Übungsfragen, die in den Probeprüfungen oben nicht vorkommen. Wähle einen Aufgabentyp und einen Aufgabensatz."
     credits:
-      real: "Fragen aus früheren TOCFL-Prüfungen von 國家華語測驗推動工作委員會 (Steering Committee for the Test of Proficiency – Huayu), hier zum kostenlosen Lernen."
-      bank: "Übungsfragen von 國家華語測驗推動工作委員會 (Steering Committee for the Test of Proficiency – Huayu), hier zum kostenlosen Lernen."
-      speaking: "Aufgaben, Aufnahmen und Kommentare von 國家華語測驗推動工作委員會 (Steering Committee for the Test of Proficiency – Huayu), hier zum kostenlosen Lernen."
+      real: "Fragen aus früheren TOCFL-Prüfungen von 國家華語測驗推動工作委員會 (Steering Committee for the Test of Proficiency – Huayu)."
+      bank: "Übungsfragen von 國家華語測驗推動工作委員會 (Steering Committee for the Test of Proficiency – Huayu)."
+      speaking: "Aufgaben, Aufnahmen und Kommentare von 國家華語測驗推動工作委員會 (Steering Committee for the Test of Proficiency – Huayu)."
     source_link: "Auf der offiziellen TOCFL-Website ansehen"
     practice_hint_reading: "Wechsle frei zwischen den Fragen und prüf jede Antwort gleich nach."
     types:

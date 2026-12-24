@@ -2,6 +2,7 @@
 
 @import "../../../vendor/javascript/tw-animate-css.css";
 @import "../stylesheets/fonts.css";
+@import "./calligraphy.css";
 
 @font-face {
   font-family: "Han TC";
@@ -212,6 +213,23 @@
     display: none;
   }
 
+  .no-pinyin .gloss-pinyin,
+  :root:not(.no-pinyin) .gloss-zhuyin,
+  .no-zhuyin .gloss-note:not(.zhuyin-locked *) {
+    display: none;
+  }
+
+  .gloss-zhuyin,
+  .gloss-pinyin {
+    color: var(--color-muted-foreground);
+  }
+
+  .gloss-zhuyin {
+    font-size: 0.875em;
+    letter-spacing: -0.12em;
+    word-break: keep-all;
+  }
+
   .no-zhuyin ruby.zy:not(.zhuyin-locked *) > rt {
     display: none;
   }
@@ -229,49 +247,6 @@
   .no-zhuyin .pref-mark-zhuyin,
   .no-pinyin .pref-mark-pinyin {
     opacity: 0.25;
-  }
-
-  .han-switch {
-    display: inline-flex;
-    gap: 0.125rem;
-    border: 1px solid var(--border);
-    border-radius: calc(var(--radius) - 2px);
-    padding: 0.125rem;
-  }
-
-  .han-switch-kai,
-  .han-switch-sans {
-    display: inline-flex;
-    width: 1.625rem;
-    height: 1.625rem;
-    align-items: center;
-    justify-content: center;
-    border-radius: calc(var(--radius) - 4px);
-    font-size: 1rem;
-    font-weight: 400;
-    line-height: 1;
-    color: var(--muted-foreground);
-    transition:
-      background-color 150ms ease,
-      color 150ms ease;
-  }
-
-  .han-switch-kai {
-    font-family: "TW Kai Mark", var(--font-hanzi);
-  }
-
-  .han-switch-sans {
-    font-family: "Taipei Sans TC Mark", "Han TC", sans-serif;
-  }
-
-  :root:not(.han-sans) .han-switch-kai,
-  :root.han-sans .han-switch-sans {
-    background: var(--primary);
-    color: var(--primary-foreground);
-  }
-
-  .group:hover .han-switch {
-    background: var(--muted);
   }
 
   .layer-translation,
@@ -295,6 +270,13 @@
   .word-saved {
     border-bottom: 1px dotted
       color-mix(in oklab, var(--color-primary) 45%, transparent);
+  }
+
+  .place-name {
+    cursor: pointer;
+    border-radius: 0.25rem;
+    border-bottom: 2px dotted
+      color-mix(in oklab, var(--color-brand) 65%, transparent);
   }
 
   .line-open .layer-translation {
@@ -1402,6 +1384,11 @@
     white-space: nowrap;
   }
 
+  .reading-long {
+    white-space: normal;
+    word-break: keep-all;
+  }
+
   .reading::before {
     content: "(";
   }
@@ -1537,6 +1524,21 @@
     @apply my-3 border-l-2 border-border pl-3 text-muted-foreground;
   }
 
+  .showcase-card .zy-run {
+    --zy-color: color-mix(in oklch, currentColor 75%, transparent);
+  }
+
+  .showcase-card:has(label:nth-of-type(1) > :checked)
+    .showcase-passage:not(:nth-child(1)),
+  .showcase-card:has(label:nth-of-type(2) > :checked)
+    .showcase-passage:not(:nth-child(2)),
+  .showcase-card:has(label:nth-of-type(3) > :checked)
+    .showcase-passage:not(:nth-child(3)),
+  .showcase-card:has(label:nth-of-type(4) > :checked)
+    .showcase-passage:not(:nth-child(4)) {
+    visibility: hidden;
+  }
+
   .features-page :is(li, dd, p) > [lang="zh-TW"] {
     font-size: 1.15em;
     line-height: 1;
@@ -1552,8 +1554,11 @@
       sans-serif;
   }
 
-  :root.han-sans {
-    --font-han: "Taipei Sans TC";
+  .han-model {
+    --font-han: "TW Kai";
+    --font-hanzi:
+      var(--font-han), "PingFang TC", "Microsoft JhengHei", "Noto Sans TC",
+      serif;
   }
 
   :lang(ja) {
@@ -1884,19 +1889,127 @@ abbr.glossary {
   }
 
   .copy-foot {
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-end;
+    height: calc(8 * var(--u));
+    gap: calc(0.6 * var(--u));
+    font-size: calc(2.3 * var(--u));
+    line-height: 1.1;
+    color: #555;
+  }
+
+  .copy-measure,
+  .copy-credit {
+    display: flex;
+    align-items: flex-end;
     justify-content: space-between;
-    height: calc(6 * var(--u));
-    font-size: calc(2.6 * var(--u));
+    gap: calc(2 * var(--u));
+  }
+
+  .copy-measure {
+    justify-content: flex-start;
+  }
+
+  .copy-ruler {
+    flex: none;
+    width: calc(101 * var(--u));
+    height: calc(3.5 * var(--u));
+    stroke: #000;
+    stroke-width: 0.2;
+  }
+
+  .copy-ruler-page {
+    margin-block: auto;
+    font-size: calc(4.5 * var(--u));
+    line-height: 1.5;
+    text-align: center;
+  }
+
+  .copy-ruler-page .copy-ruler {
+    margin-inline: auto;
+  }
+
+  .copy-ruler-page p {
+    max-width: calc(140 * var(--u));
+    margin: calc(6 * var(--u)) auto 0;
+  }
+
+  .copy-body {
+    flex: none;
+    height: calc(260 * var(--u));
+  }
+
+  .copy-large {
+    width: fit-content;
+    margin-inline: auto;
+  }
+
+  .copy-band {
+    display: flex;
+  }
+
+  .copy-square {
+    position: relative;
+    flex: none;
+    width: calc(var(--cell) * var(--u));
+    height: calc(var(--cell) * var(--u));
+  }
+
+  .copy-captions {
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    font-family: "TW Kai", var(--font-hanzi);
+    font-size: calc(2.2 * var(--u));
     line-height: 1;
     color: #555;
   }
 
+  .copy-captions > span {
+    width: calc(var(--cell) * var(--u));
+    padding-left: calc(0.5 * var(--u));
+    white-space: nowrap;
+  }
+
+  .copy-sizes {
+    width: calc(180 * var(--u));
+  }
+
+  .copy-size {
+    height: calc(2.4 * var(--u));
+    font-size: calc(2 * var(--u));
+    line-height: calc(2.4 * var(--u));
+    color: #555;
+  }
+
+  .copy-guide {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+
+  .copy-font {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    font-family: var(--copy-font);
+    font-size: calc(var(--cell) * 0.84 * var(--u));
+    line-height: 1;
+    color: #000;
+  }
+
   .copy-grid {
     display: flex;
-    flex: 1;
+    flex: none;
     flex-direction: row-reverse;
     width: calc(168 * var(--u));
-    min-height: 0;
     margin-inline: auto;
     border: calc(0.4 * var(--u)) solid #333;
   }
@@ -1915,7 +2028,7 @@ abbr.glossary {
   .copy-row {
     display: flex;
     flex: none;
-    height: calc(20 * var(--u));
+    height: calc(var(--cell) * var(--u));
   }
 
   .copy-row + .copy-row,
@@ -1926,29 +2039,7 @@ abbr.glossary {
   .copy-cell {
     position: relative;
     flex: none;
-    width: calc(20 * var(--u));
-  }
-
-  .copy-cell::before,
-  .copy-cell::after {
-    content: "";
-    position: absolute;
-    border: 0 dashed #bbb;
-  }
-
-  .copy-cell::before {
-    inset: 0 50% 0 auto;
-    border-right-width: calc(0.15 * var(--u));
-  }
-
-  .copy-cell::after {
-    inset: 50% 0 auto;
-    border-top-width: calc(0.15 * var(--u));
-  }
-
-  .copy-model::before,
-  .copy-model::after {
-    display: none;
+    width: calc(var(--cell) * var(--u));
   }
 
   .copy-side {
@@ -1970,8 +2061,12 @@ abbr.glossary {
   }
 
   .copy-trace {
-    fill: #c4c4c4;
+    fill: var(--trace);
     color: #b0b0b0;
+  }
+
+  .copy-font.copy-trace {
+    color: var(--trace);
   }
 
   .copy-sound {
@@ -1979,9 +2074,9 @@ abbr.glossary {
     display: flex;
     flex-direction: column;
     align-items: center;
-    margin-right: calc(2.2 * var(--u));
+    margin-right: calc(var(--cell) * 0.11 * var(--u));
     font-family: "TW Kai", var(--font-hanzi);
-    font-size: calc(4.2 * var(--u));
+    font-size: calc(var(--cell) * 0.21 * var(--u));
     line-height: 1.05;
   }
 

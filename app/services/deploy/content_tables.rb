@@ -19,6 +19,7 @@ module Deploy
       ["content_sources", %w[id], nil, false],
       ["lexemes", %w[id], nil, false],
       ["china_markers", %w[id], nil, false],
+      ["places", %w[id], nil, false],
       ["textbook_lessons", %w[id], nil, false],
       ["collections", %w[id], SYSTEM_COLLECTIONS, false],
       ["lexeme_links", %w[id], nil, false],

@@ -1,0 +1,49 @@
+{
+  "rules": [
+    {
+      "key": "even",
+      "term": "均間",
+      "title": {
+        "en": "Even gaps",
+        "ru": "Even gaps [ru]",
+        "vi": "Even gaps [vi]",
+        "de": "Even gaps [de]",
+        "ind": "Even gaps [ind]",
+        "ja": "Even gaps [ja]"
+      },
+      "body": {
+        "en": "The gaps are the same.",
+        "ru": "The gaps are the same. [ru]",
+        "vi": "The gaps are the same. [vi]",
+        "de": "The gaps are the same. [de]",
+        "ind": "The gaps are the same. [ind]",
+        "ja": "The gaps are the same. [ja]"
+      },
+      "examples": ["三", "川", "目"],
+      "certainty": "two_sources",
+      "sources": ["plan_a", "plan_c"]
+    },
+    {
+      "key": "own",
+      "term": "主次",
+      "title": {
+        "en": "One main stroke",
+        "ru": "One main stroke [ru]",
+        "vi": "One main stroke [vi]",
+        "de": "One main stroke [de]",
+        "ind": "One main stroke [ind]",
+        "ja": "One main stroke [ja]"
+      },
+      "body": {
+        "en": "The others are shorter.",
+        "ru": "The others are shorter. [ru]",
+        "vi": "The others are shorter. [vi]",
+        "de": "The others are shorter. [de]",
+        "ind": "The others are shorter. [ind]",
+        "ja": "The others are shorter. [ja]"
+      },
+      "examples": ["大"],
+      "certainty": "ours"
+    }
+  ]
+}

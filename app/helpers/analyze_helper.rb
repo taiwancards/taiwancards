@@ -19,7 +19,8 @@ module AnalyzeHelper
       "data-analyzer-login-url-value": login_path,
       "data-analyzer-sign-in-value": t("reader.sign_in_to_save"),
       "data-analyzer-added-value": t("reader.added"),
-      "data-analyzer-add-value": t("reader.add")
+      "data-analyzer-add-value": t("reader.add"),
+      "data-analyzer-parts-value": t("places.parts")
     }
   end
 
@@ -37,7 +38,7 @@ module AnalyzeHelper
       pos: lexeme&.data&.dig("pos"),
       zhuyin: token.zhuyin,
       pinyin: token.pinyin,
-      meaning: lexeme&.meaning(I18n.locale),
+      meaning: (shown_meaning(lexeme) if lexeme&.meaning),
       audio: audio_url_for(lexeme),
       href: character_or_word_path(token),
       lexemeId: lexeme&.id,
@@ -45,7 +46,7 @@ module AnalyzeHelper
         {
           text: char.text,
           zhuyin: char.spoken_set.first&.dig("zhuyin"),
-          meaning: char.meaning(I18n.locale)
+          meaning: shown_meaning(char)
         }
       end
     }.compact

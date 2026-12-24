@@ -3,7 +3,7 @@
 require "rails_helper"
 
 RSpec.describe Fonts::Slicer do
-  subject(:slicer) { described_class.new(Pathname.new(Dir.tmpdir)) }
+  subject(:slicer) { described_class.new(instance_double(Fonts::Toolbox)) }
 
   it "puts the most frequent characters and the pinned ranges in the core and the rest in slices" do
     create(:lexeme, :character, text: "好", data: {"freq_rank" => 2})
@@ -29,5 +29,23 @@ RSpec.describe Fonts::Slicer do
     expect(css).to(include("font-family: 'Taipei Sans TC';", "font-weight: 700;", "font-display: swap;"))
     expect(css).to(include("src: url(\"/fonts/taipei-sans-700-01-1a2b3c4d.woff2\")"))
     expect(css).to(include("unicode-range: U+4E00-4E02, U+4E09;"))
+  end
+
+  it "leaves zhuyin out of a font that is told to borrow it" do
+    toolbox = instance_double(Fonts::Toolbox, coverage: ["好", "ㄅ", "ˊ"].map(&:ord))
+    allow(toolbox).to(receive(:subset) { |_source, _points, target, **| target.binwrite("face") })
+
+    Dir.mktmpdir do |directory|
+      faces = described_class
+        .new(toolbox, zhuyin: false)
+        .slice(
+          source: "font.ttf",
+          plan: [["好", "ㄅ", "ˊ"].map(&:ord), []],
+          prefix: "f",
+          directory: Pathname(directory)
+        )
+
+      expect(faces.map(&:last)).to(eq([["好".ord]]))
+    end
   end
 end

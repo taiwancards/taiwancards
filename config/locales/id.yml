@@ -173,7 +173,6 @@ id:
     ro: Bahasa Rumania
   names:
     title: Bagaimana nama Taiwan disusun
-    attribution: "Data nama berasal dari Wikidata, dilepaskan ke domain publik dengan lisensi CC0 1.0."
     meta_description: Dari apa nama Taiwan tersusun, marga apa yang benar-benar dipakai di Taiwan — dihitung dari catatan kependudukan — dan hanzi apa yang muncul dalam nama diri.
     caveat: Dihitung dari %{people} nama orang yang berkaitan dengan Taiwan. Data ini condong ke orang yang cukup terkenal untuk ditulis tentangnya, jadi yang tergambar adalah kebiasaan memberi nama selama seabad terakhir, bukan nama yang diberikan kepada anak-anak tahun ini.
     percent: "%{value}%"
@@ -369,9 +368,7 @@ id:
     settings: Pengaturan
     language: Bahasa
     interface_language: "Bahasa antarmuka dan seluruh isinya. Yang berganti bukan hanya tombol dan menu: arti kata, catatan, penjelasan tata bahasa, dan uraian ditulis dalam setiap bahasa dan ikut berganti."
-    han_font:
-      kai: "Fon hanzi: kaishu (kuas)"
-      sans: "Fon hanzi: sans-serif"
+    han_font: Fon hanzi
     readings_toggle: Zhuyin dan pinyin
     audio_rate_toggle: Kecepatan audio
     audio_rate_hint: "Kecepatan putar dalam tiga tingkat: normal, ¾, dan ½. Saat diperlambat, bunyi direntangkan tanpa mengubah tinggi nada, jadi nadanya tetap utuh. Berlaku untuk semua tombol dengar sampai kamu mengubahnya."
@@ -738,7 +735,7 @@ id:
   exams:
     title: "Ruang ujian TOCFL"
     lede: "Bahan latihan resmi TOCFL untuk semua level: paket latihan lengkap dengan rekaman asli, batas waktu, dan tabel skornya, ditambah soal ujian sungguhan dan bank soal resmi yang disusun menurut jenis soal. Berlatihlah sesuai kecepatanmu, atau kerjakan satu paket latihan dalam mode ujian. Jawabanmu dicek di perangkatmu dengan kunci jawaban resmi. Di Taiwan, tes ini sekarang juga diselenggarakan dalam bentuk adaptif berbasis komputer, yang memilih lebih sedikit soal sesuai jawabanmu dan tidak membolehkan kembali ke soal sebelumnya."
-    credit: "Soal dan rekaman ini adalah materi resmi TOCFL © 國家華語測驗推動工作委員會 (Steering Committee for the Test of Proficiency – Huayu), disediakan gratis di sini untuk belajar."
+    credit: "Soal dan rekaman: materi resmi TOCFL dari 國家華語測驗推動工作委員會 (Steering Committee for the Test of Proficiency – Huayu)."
     band: "Band %{band}"
     set: "Set %{number}"
     skills:
@@ -1440,7 +1437,7 @@ id:
       photo: Foto
     song_hint: "Cari lagunya, dan kata-katanya menjadi dek. Liriknya sendiri tidak disimpan: lirik diambil, dipecah menjadi kata, lalu dibuang."
     song_words: Ambil lagu ini
-    song_note: Lirik berasal dari basis data terbuka LRCLIB dan milik para penciptanya. Yang tersimpan di sini hanya daftar katanya.
+    song_note: "Yang tersimpan di sini hanya daftar katanya, bukan liriknya."
   progress:
     title: Progres
     tabs:
@@ -1647,7 +1644,6 @@ id:
     practice_done: "✓ Bagus sekali"
     due: Perlu diulang %{when}
     etymology: Etimologi
-    etymology_translated: Terjemahan kami.
     etymology_types:
       pictographic: piktogram
       ideographic: gabungan ideogram
@@ -1838,6 +1834,7 @@ id:
     tabs:
       show: Akun
       display: Tampilan
+      fonts: Fon
       guide: Panduan
       backup: Cadangan
     level_field: Level yang sudah kamu punya
@@ -1918,7 +1915,7 @@ id:
   hanzi:
     evolution_title: Bagaimana bentuknya berubah
     evolution_lede: Hanzi yang sama sepanjang tiga ribu tahun. Lihat bagaimana gambar berangsur lurus menjadi rangkaian goresan — dan mengapa piktogram masih memperlihatkan bendanya, sedangkan bentuk modernnya tidak lagi.
-    evolution_gap: Aksara juru tulis hanya muncul kalau ada bentuk dengan lisensi terbuka. Tanda pisah berarti gambarnya tidak ada, bukan berarti bentuknya tidak pernah ada.
+    evolution_gap: "Tanda pisah berarti gambarnya belum ada, bukan berarti bentuk itu tidak pernah ada."
     era:
       modern: Sekarang
       oracle: tulang ramalan
@@ -2071,7 +2068,7 @@ id:
     back: Kembali ke kalimat
     browse: Jelajahi kalimat
     missing_title: Kalimat tidak ditemukan
-    missing_hint: Tautannya sudah usang atau salah ketik. Kalimat ini mungkin dihapus saat korpus dibersihkan, atau disembunyikan karena lisensi sumbernya.
+    missing_hint: "Tautannya sudah usang atau salah ketik. Kalimat ini mungkin dihapus saat korpus dibersihkan."
     at_most_hint: dan di bawahnya
     any_level: semua
     guaranteed_only: hanya level yang pasti
@@ -2117,7 +2114,7 @@ id:
   dict:
     revised:
       title: Juga ada di kamus lengkap
-      note: Dari %{source}. Hanya ditampilkan jika entri kami sendiri belum punya arti, dan hanya di atas level Novice.
+      note: Arti kata ini dalam kamus %{source}.
     title: Kata dan frasa
     back: Kembali ke kamus
     found: "%{count} entri di kamus"
@@ -2201,11 +2198,9 @@ id:
     taigi_native: "Hanzi ini tidak dibaca dengan cara Mandarin: begitulah kata ini ditulis dalam bahasa Hokkien Taiwan, dan memang dalam bahasa itulah kata ini diucapkan. Perkiraan bunyi Mandarinnya ditampilkan di samping kata utama."
     taigi_phonetic: "Hanzi ini dipilih karena bunyinya, bukan artinya: bacalah dengan bacaan Mandarin biasa, maka terdengarlah kata Hokkien Taiwan-nya. Arti hanzi itu sendiri tidak penting."
     taigi_say: Bunyinya kira-kira
-    no_corpus: tidak ada data tulisan
-    no_corpus_hint: "Kata ini hidup dalam bahasa lisan: kata ini tidak muncul di korpus tulisan kami, jadi frekuensi korpusnya belum diukur."
     collocations: Kolokasi
     senses: Arti
-    senses_source: Urutan arti dan contoh mengikuti 教育部《國語辭典簡編本》; terjemahannya dari kami.
+    senses_source: Urutan arti dan contoh mengikuti 教育部《國語辭典簡編本》.
     etymology: Asal-usul
     taiwan_specific: Khas Taiwan
     taiwan_specific_hint: Ditandai sebagai kata yang khas dipakai di Taiwan
@@ -3558,11 +3553,11 @@ id:
       female: Perempuan
       male: Laki-laki
     play: "%{syllable}, nada %{tone}"
-    credit: "Audio: %{attribution}. Open Government Data License (Lisensi Data Terbuka Pemerintah)."
+    credit: "Audio: %{attribution}."
   levels:
     marked: Ditandai
     download: Unduh daftar ini (CSV)
-    download_note: Gratis, tanpa perlu email. Setiap sumber dan lisensinya tercantum di dalam berkas.
+    download_note: "Gratis, tanpa perlu email."
   licenses:
     moe_notice: 使用說明 — pemberitahuan penggunaan resmi, dimuat utuh sesuai syarat lisensinya
     title: Lisensi dan kredit
@@ -3589,7 +3584,7 @@ id:
       twfilter_tables: "Tabel yang menjadi dasar kerja twfilter: inventaris hanzi, pasangan ortografi, penanda leksikal. Setiap berkas punya lisensinya sendiri; semuanya mengizinkan pemakaian komersial."
     open_source_title: Kode terbuka pihak lain yang kami pakai
     fonts_title: Fon
-    fonts_note: "Keempatnya ada di server kami sendiri. Fon kaishu dan Taipei Sans kami sajikan dalam bentuk yang sudah diubah, seperti dijelaskan di bawah."
+    fonts_note: "Semuanya ada di server kami sendiri. Apa yang kami ubah pada masing-masing dijelaskan di bawah."
     corpora_title: Korpus dan kamus
     corpora_note: Setiap korpus teks di database, beserta lisensi yang menyertainya. Hanya sumber yang lisensinya mengizinkan pemakaian bebas sekaligus komersial yang ditampilkan di sini; sisanya hanya dipakai untuk statistik dan tidak ada satu kalimat pun darinya yang disimpan.
     data_title: Data rujukan
@@ -3597,6 +3592,12 @@ id:
     statistics_title: "Hanya statistik"
     statistics_note: "Sumber yang hanya kami ambil angkanya: frekuensi, model pemisahan teks menjadi kata, dan kalibrasi penilaian pelafalan. Tidak ada satu kalimat atau rekaman pun dari sumber-sumber ini di dalam aplikasi."
     outro: "Semua konten Mandarin memakai hanzi tradisional Taiwan dan dicek silang dengan kamus Kementerian Pendidikan Taiwan. Tidak ada sumber yang masuk ke sini begitu saja: kalau lisensinya tidak mengizinkan teksnya disimpan, yang kami ambil hanya statistiknya, dan tidak ada satu kalimat pun darinya yang tersisa di database. Nama, merek, dan teks pelajaran tetap menjadi milik pemiliknya masing-masing."
+    tocfl_credits:
+      mock: "Soal dan rekaman ini adalah materi resmi TOCFL © 國家華語測驗推動工作委員會 (Steering Committee for the Test of Proficiency – Huayu), disediakan gratis di sini untuk belajar."
+      real: "Soal dari ujian TOCFL yang sudah lewat karya 國家華語測驗推動工作委員會 (Steering Committee for the Test of Proficiency – Huayu), di sini untuk belajar gratis."
+      bank: "Soal latihan karya 國家華語測驗推動工作委員會 (Steering Committee for the Test of Proficiency – Huayu), di sini untuk belajar gratis."
+      speaking: "Soal, rekaman, dan komentar karya 國家華語測驗推動工作委員會 (Steering Committee for the Test of Proficiency – Huayu), di sini untuk belajar gratis."
+      link: "Lihat di situs resmi TOCFL"
     items:
       counted_corpora: "Artikel berita, esai, kiriman forum, komentar, serta subtitel ceramah dan film. Kami hanya menghitung kata di dalamnya: seberapa sering sebuah kata muncul dan kata apa yang berdampingan dengannya. Lisensi kumpulan ini tidak mengizinkan pemakaian komersial, atau haknya tetap dipegang penulisnya, jadi tidak ada satu kalimat pun darinya di aplikasi."
       moe_dictionaries: "Definisi, bacaan, dan contoh kalimat di kamus kami berasal dari kamus-kamus Kementerian Pendidikan. Kami mengutipnya kata demi kata, tetapi hanya sebagian: tidak semua arti dan tidak semua contoh. Terjemahannya buatan kami, dan saat 一 dan 不 berubah nada, bacaannya kami tulis dengan notasi kami sendiri. Di halaman yang ditautkan ada pemberitahuan penggunaan resmi (使用說明) untuk setiap kamus."
@@ -3615,7 +3616,9 @@ id:
       roboto: Fon utama antarmuka, dipakai untuk huruf Latin dan pinyin. Ada di server kami sendiri, tidak dimuat dari Google, jadi tidak ada permintaan yang terkirim keluar saat kamu membuka halaman.
       noto_sans_tc: Fon cadangan untuk hanzi tradisional yang tidak ada di fon kaishu. Fon ini juga ada di server kami sendiri.
       tw_kai: "Fon kuas kaishu milik Taiwan dari CNS11643 全字庫, diterbitkan oleh 數位發展部. Fon inilah yang dipakai untuk hanzi di seluruh situs, dan bentuk 臺 darinya menjadi dasar logo situs. Kami hanya menyertakan sebagiannya: berkasnya dikurangi menjadi hanzi yang benar-benar dipakai aplikasi ini, dan logonya memakai bentuk yang diambil dari fon itu, jadi salinan di sini sudah diubah, bukan asli."
-      taipei_sans: "Fon sans-serif untuk hanzi, bisa dipilih lewat tombol 楷｜黑 di bagian atas halaman. Dibuat oleh JT Foundry berdasarkan Source Han Sans. Kami hanya menyertakan sebagiannya, dalam versi reguler dan tebal: berkasnya dikurangi menjadi hanzi yang benar-benar dipakai aplikasi ini, jadi salinan di sini sudah diubah, bukan asli."
+      taipei_sans: "Fon sans-serif untuk hanzi, bisa dipilih di profil. Dibuat oleh JT Foundry berdasarkan Source Han Sans. Kami hanya menyertakan sebagiannya, dalam versi reguler dan tebal: berkasnya dikurangi menjadi hanzi yang benar-benar dipakai aplikasi ini, jadi salinan di sini sudah diubah, bukan asli."
+      font_sliced: "Fon hanzi yang bisa dipilih di profil. Kami hanya menyertakan sebagiannya: berkasnya dikurangi menjadi hanzi yang benar-benar dipakai aplikasi ini, jadi salinan di sini sudah diubah, bukan asli."
+      font_whole: "Fon hanzi yang bisa dipilih di profil. Kami menyertakan berkasnya secara utuh, persis seperti yang diterbitkan pembuatnya."
       moe: Bentuk hanzi standar Kementerian Pendidikan dan himpunan 4808 hanzi umum.
       bopomofo_audio: Rekaman simbol zhuyin dari paket komponen terbuka MOE 國語注音符號手冊, dirilis terpisah dengan lisensi CC BY 4.0. 2017 © 教育部,國語注音符號手冊-開放部件.
       tocfl: Daftar kosakata resmi TOCFL, level demi level, edisi 23 September 2024.
@@ -3736,6 +3739,8 @@ id:
       civics: Berita dan masyarakat
       leisure: Tempat untuk dikunjungi
       faith: Kelenteng dan hari raya
+      intimacy: Seks dan kencan
+      lgbt: LGBT
     tea:
       title: "Teh: enam golongan dan skala Taiwan"
       hint: Golongan teh dibedakan oleh perlakuan pada daunnya, bukan oleh tanamannya. Persentasenya kisaran yang lazim diterima, bukan angka pasti.
@@ -3752,6 +3757,21 @@ id:
       freq: menurut frekuensi
       difficulty: termudah dulu
     tags:
+      約會: "Kencan, aplikasi, dan cinta semalam"
+      感情: "Hubungan dan perselingkuhan"
+      形容人: "Sebutan untuk orang, termasuk hinaan"
+      身體: "Tubuh dan pakaian dalam"
+      性行為: "Berhubungan seks"
+      性反應: "Gairah, orgasme, dan masturbasi"
+      癖好與用品: "Fetis dan alat bantu seks"
+      安全性行為: "Perlindungan, tes, dan risiko"
+      成人產業: "Pornografi dan kerja seks"
+      性暴力: "Kekerasan dan pelecehan seksual"
+      性別認同: "Identitas dan ekspresi gender"
+      角色: "Peran dan tipe"
+      圈內話: "Bahasa gaul dan tempat kumpul komunitas"
+      權益與歧視: "Dukungan, prasangka, dan hinaan"
+      性健康: "Kesehatan seksual dan HIV"
       三鶯線: "Jalur Biru Muda (Sanying)"
       大樓: Gedung dan paket kiriman
       設備: Utilitas dan peralatan rumah
@@ -3935,6 +3955,8 @@ id:
       health: Kesehatan dan pengobatan
       leisure: Santai dan jalan-jalan
       faith: Kelenteng dan hari raya
+      intimacy: Seks dan kencan
+      lgbt: LGBT
     origins:
       hokkien: dari bahasa Hokkien Taiwan
       japanese: dari bahasa Jepang
@@ -3945,6 +3967,8 @@ id:
       neutral: netral
       casual: santai
       vulgar: kasar
+      insult: menghina
+      slang: bahasa gaul
   variants:
     meanings:
       taxi: "taksi"
@@ -4014,7 +4038,7 @@ id:
     station_count:
       one: 1 stasiun
       other: "%{count} stasiun"
-    attribution: "Peta digambar dari data terbuka koordinat stasiun: kontributor OpenStreetMap; data stasiun yang diterbitkan Taipei Rapid Transit Corporation di bawah Open Government Data License Taiwan; serta data stasiun dari 交通部運輸資料流通服務平臺 (Transport Data eXchange, TDX), platform data transportasi milik Kementerian Transportasi dan Komunikasi Taiwan. Letak stasiun sesuai dengan aslinya; lingkaran kosong adalah stasiun transit. Nama stasiun ditulis persis seperti yang dipakai operatornya."
+    attribution: "Data stasiun: Taipei Rapid Transit Corporation dan 交通部運輸資料流通服務平臺 (Transport Data eXchange, TDX), platform data transportasi milik Kementerian Transportasi dan Komunikasi Taiwan. Letak stasiun sesuai dengan aslinya; lingkaran kosong adalah stasiun transit. Nama stasiun ditulis persis seperti yang dipakai operatornya."
   culture:
     title: Catatan budaya Taiwan
     lede: "Catatan singkat tentang bagaimana kehidupan sehari-hari di Taiwan sebenarnya berjalan. Sebagian besar terkait dengan satu pelajaran kursus, dari kata-kata pertama sampai B1."
@@ -4168,7 +4192,7 @@ id:
     chengyu_html: "<p>成語 adalah ungkapan baku empat suku kata yang berasal dari teks klasik dan cerita perumpamaan. Makna harfiahnya sering jauh sekali dari maksudnya: 雪中送炭 secara harfiah berarti “mengirim arang di tengah salju”, tetapi maksudnya “menolong tepat saat pertolongan paling dibutuhkan”. Karena itu setiap ungkapan di sini tidak hanya diberi terjemahan, tetapi juga <strong>nuansa</strong> — memuji, netral, atau mencela. Menyebut sesuatu 十拿九穩 dan menyebutnya 莫名其妙 bedanya bagai langit dan bumi.</p><p>Daftarnya diambil dari kamus: sebagian ungkapan ditandai berdasarkan label kamus, sebagian lagi dicek secara manual — yang ini disertai catatan kapan sebenarnya dipakai, ditambah contoh nyata. Ketuk sebuah ungkapan untuk melihat entri lengkap dengan audio, uraian hanzi, dan contoh kalimat.</p>"
     tbcl_html: "<p>TBCL (臺灣華語文能力基準) adalah skala yang benar-benar dipakai untuk mengajar bahasa Mandarin di Taiwan: tujuh tingkat, dari satu sampai tujuh. Susunannya berbeda dari ujian TOCFL — mengikuti kurikulum pengajaran, bukan format tes.</p><p>Di dalam satu tingkat, entri diurutkan dari yang paling sering sampai yang paling jarang. Bilahnya menunjukkan berapa banyak isi tingkat itu yang sudah kamu kuasai — semua yang sudah dipelajari di bagian mana pun di aplikasi ikut dihitung, bukan hanya di sini.</p>"
     characters_html: "<p>4.808 hanzi tradisional umum dari daftar resmi Kementerian Pendidikan. Tiap kotak menampilkan hanzinya; ketuk untuk melihat cara baca (zhuyin + pinyin), urutan goresan, etimologi, kata-kata tempat hanzi itu muncul, dan seberapa kuat ingatanmu.</p><p>Hanzi diurutkan menurut frekuensi, jadi yang paling sering kamu temui muncul lebih dulu.</p>"
-    sentences_html: "<p>Contoh kalimat lengkap yang diambil dari pelajaran. Setiap kata dalam kalimat tertaut ke entri kamusnya, jadi kamu bisa mengetuk apa pun yang belum dikenal. Pakai filter sumber untuk fokus pada satu buku atau satu pelajaran.</p>"
+    sentences_html: "<p>Contoh kalimat lengkap. Setiap kata dalam kalimat tertaut ke entri kamusnya, jadi kamu bisa mengetuk apa pun yang belum dikenal. Kalimat bisa disaring menurut level dan gaya.</p>"
     search_html: "<p>Tiga kolom yang bisa dipakai bersamaan. <strong>Tulisan atau arti</strong> menerima hanzi atau kata dalam salah satu bahasa situs ini: Indonesia, Inggris, Rusia, Vietnam, Jerman, atau Jepang. <strong>Pinyin</strong> dan <strong>zhuyin</strong> menerima cara baca; nada boleh ditulis dengan tanda, dengan angka setelah tiap suku kata, atau tidak ditulis sama sekali — <code>nǐhǎo</code>, <code>ni3hao3</code>, dan <code>ni hao</code> semuanya menemukan kata yang sama. Kalau kamu menulis nadanya, entri dengan nada yang persis sama muncul lebih dulu, baru kemudian sisanya.</p><p>Centang <strong>cari di bank kalimat</strong>, maka pembagian jenis entri disingkirkan: setiap hasil berupa kalimat dengan katamu ditandai di dalamnya, sepuluh per halaman, disaring menurut level dan gaya. Kalau ada dua kata di kueri, halaman ini juga memberi tahu apakah keduanya biasa dipakai bersama.</p>"
     radicals_html: "<p>214 radikal Kangxi — komponen yang dipakai untuk mengelompokkan semua hanzi. Ketuk sebuah radikal untuk melihat hanzi yang memuatnya.</p>"
     zhuci_html: "<p>Partikel di akhir kalimat bahasa Mandarin Taiwan: 啦, 喔, 耶, 嘛, 齁, dan lainnya. Partikel ini sama sekali tidak menambah arti kamus, tetapi menentukan seluruh nuansa bicara — kehangatan, ketidaksabaran, peringatan yang ramah, pura-pura kesal. Penutur bahasa Indonesia sebenarnya sudah punya nalurinya, berkat kan, dong, sih, deh, dan lho — meski tidak ada yang sama persis. Kartu dikelompokkan — partikel inti, sehari-hari di Taiwan, ekor kalimat dan ungkapan tetap, pasangan — dan diakhiri dengan ejaan yang akan kamu temui di obrolan; buka salah satunya untuk melihat seluruh rentang rasa yang dibawanya, dengan contoh yang diterjemahkan supaya suasananya tetap terasa.</p>"
@@ -4358,7 +4382,7 @@ id:
       song: Lagu
       news: Berita
       graded: Teks berjenjang
-    attribution_pts: "Sumber: 公視 PTS — dipakai untuk belajar pribadi."
+    attribution_pts: "Sumber: 公視 PTS"
     fetched: "%{count} berita berhasil diambil."
     add: Tambah ke daftar belajar
     sign_in_to_save: Masuk untuk menyimpan kata ini
@@ -4437,6 +4461,7 @@ id:
       words: Entri kamus
       collocations: Idiom dan kolokasi
       sentences: Kalimat dan contoh
+      places: Tempat di Taiwan
     tools:
       heading: Apa saja isinya, dan bagaimana semuanya terhubung
       lede: "Ini bukan sekadar kumpulan fitur, tapi satu sistem. Kata dari pelajaran, soal ujian, atau teksmu sendiri masuk ke dek. Entri kamus yang sama membawamu ke hanzi, contoh kalimat, dan tata bahasa. Pengulangan, menulis, dikte, dan cek suara dihitung dalam satu progres yang sama. Tidak ada yang perlu dirakit atau diatur: buka, lalu langsung belajar."

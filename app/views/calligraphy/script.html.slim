@@ -1,0 +1,32 @@
+.calligraphy-page.py-6.space-y-8
+  = render("calligraphy/head", page: @script.id, han: @script.han)
+  - if @script.blocks.any? && CalligraphyHelper::LIVING_IN_WORKS.include?(@script.id)
+    = render("calligraphy/label", key: "works_only")
+  = render("calligraphy/blocks", blocks: @script.blocks)
+
+  - if @script.models.any?
+    section.space-y-3
+      h2.text-lg.font-semibold = t("calligraphy.first_models")
+      .grid.items-start.gap-4 class="sm:grid-cols-2 lg:grid-cols-3"
+        - @script.models.each do |model|
+          - if model.work
+            = render("calligraphy/work", work: model.work)
+          - else
+            article.min-w-0.space-y-1.rounded-xl.border.border-border.bg-card.p-4
+              h3.text-lg.font-semibold lang="zh-TW" = model.name
+              - if model.note
+                p.text-sm.leading-relaxed = mark_script(model.note)
+
+  - others = @works - @script.models.filter_map(&:work)
+  - if others.any?
+    section.space-y-3
+      h2.text-lg.font-semibold = calligraphy_title("works")
+      .grid.items-start.gap-4 class="sm:grid-cols-2 lg:grid-cols-3"
+        = render(partial: "calligraphy/work", collection: others)
+
+  - if @script.videos.any?
+    section.space-y-3
+      h2.text-lg.font-semibold = calligraphy_title("videos")
+      = render("calligraphy/videos", videos: @script.videos)
+
+  = render("calligraphy/downloads", page: @script.id)

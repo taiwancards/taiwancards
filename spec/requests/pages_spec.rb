@@ -34,6 +34,17 @@ RSpec.describe "Pages" do
     expect(response.body).to(include("國家教育研究院"))
   end
 
+  it "credits the TOCFL committee for every kind of exam material", :no_auth do
+    get("/licenses")
+
+    links = Nokogiri::HTML5(response.body).css("[data-exam-credit]").to_h do |credit|
+      expect(credit.text).to(include("國家華語測驗推動工作委員會"))
+      [credit["data-exam-credit"], credit.at("a")["href"]]
+    end
+
+    expect(links).to(eq(%w[mock real bank speaking].index_with { |kind| Huayu::TocflExam::OFFICIAL[kind.to_sym] }))
+  end
+
   it "renders a public privacy policy page", :no_auth do
     allow(Site).to(receive(:support_email).and_return("support@example.test"))
     get("/privacy")
@@ -115,6 +126,37 @@ RSpec.describe "Pages" do
     %i[en ru].each { |locale| expect(I18n.t("licenses.items.moe_audio", locale:)).to(be_present) }
   end
 
+  it "credits the makers of the whole fonts and every calligraphy picture and document we host", :no_auth do
+    files = calligraphy_fixture.slice("works", "downloads")
+    files["works"].first.merge!(
+      "license" => "CC BY 4.0",
+      "license_url" => "https://creativecommons.org/licenses/by/4.0/",
+      "changes" => %w[cropped reduced]
+    )
+    use_calligraphy(files)
+    get(licenses_path)
+    document = Nokogiri::HTML5(response.body)
+    credits = document.css("#calligraphy [data-credit]")
+
+    expect(document.text).to(
+      include("中華民國教育部 · Ministry of Education", "中央研究院 · Academia Sinica")
+    )
+    expect(credits.pluck("data-credit")).to(eq(%w[stele plan]))
+    expect(credits.first.text.squish).to(eq("曹全碑 (cropped, reduced)"))
+    expect(document.css("#calligraphy a").pluck("href")).to(
+      eq(%w[https://creativecommons.org/licenses/by/4.0/ https://example.org/w https://example.org/plan])
+    )
+    expect(document.at_css("#calligraphy").text).to(include("某館", "王老師 · 甲國小"))
+    expect(document.at_css("#calligraphy").text).not_to(include("nothing stated"))
+  end
+
+  it "names no calligraphy credit while nothing is hosted", :no_auth do
+    use_calligraphy({})
+    get(licenses_path)
+
+    expect(Nokogiri::HTML5(response.body).at_css("#calligraphy")).to(be_nil)
+  end
+
   it "features every own open project with every place it is published", :no_auth do
     get(licenses_path)
 
@@ -133,7 +175,7 @@ RSpec.describe "Pages" do
     expect(featured.text).to(include(I18n.t("licenses.projects_lead")))
   end
 
-  it "names the licence each third-party project really carries", :no_auth do
+  it "names the license each third-party project really carries", :no_auth do
     get(licenses_path)
 
     cards = Nokogiri::HTML5(response.body).css(".rounded-xl").to_h { |card| [card.at_css("a")&.text, card.text] }

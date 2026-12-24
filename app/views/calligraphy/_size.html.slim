@@ -1,0 +1,12 @@
+section.max-w-xl.space-y-3.rounded-xl.border.border-border.bg-card.p-4.scroll-mt-28.noscript:hidden#brush-size-helper[
+  data-controller="brush-size" data-brush-size-factor-value=rule.factor ]
+  h2.text-lg.font-semibold = t("calligraphy.size.title")
+  p.text-sm.leading-relaxed = t("calligraphy.size.rule", factor: number_with_precision(rule.factor, precision: 1))
+  label.block.space-y-1.text-sm
+    span.block.font-medium = t("calligraphy.size.length")
+    input.min-h-11.w-28.rounded-lg.border.border-border.bg-background.px-3.text-base type="text" inputmode="decimal" autocomplete="off" maxlength="5" data-brush-size-target="length" data-action="input->brush-size#update"
+  div aria-live="polite"
+    - calligraphy_brush_cells.each do |cell|
+      .space-y-2 hidden=true data-brush-size-target="result" data-millimeters=cell
+        p.font-medium = t("calligraphy.size.result", size: cell / CalligraphyHelper::WHOLE_CENTIMETER)
+        = calligraphy_sheet_link(t("calligraphy.open_sheet"), copybook_sheet_path(tool: "brush", cell:))

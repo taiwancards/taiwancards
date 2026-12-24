@@ -131,6 +131,7 @@ module Placement
       cutoff = FREQ_CUTOFF.fetch(grade)
       Lexeme
         .unrestricted
+        .unprompted
         .where(kind: %i[character word])
         .where(
           "#{Lexeme::LEVEL_INDEX_SQL} <= :grade OR (#{Lexeme::LEVEL_INDEX_SQL} IS NULL AND #{Lexeme::FREQ_RANK_SQL} <= :cutoff)",

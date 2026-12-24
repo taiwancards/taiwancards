@@ -2,7 +2,7 @@
 
 p.max-w-3xl.text-sm.leading-relaxed = t("kanji_bridge.strokes.lede")
 
-section.space-y-3
+section.han-model.space-y-3
   h2.text-lg.font-semibold = t("kanji_bridge.strokes.rules_title")
   .grid.gap-3 class="sm:grid-cols-2"
     - order.rules.each do |rule|
@@ -21,7 +21,7 @@ section.space-y-3
           - rule.members.each do |member|
             = link_to member, character_path(member), lang: "zh-TW", class: "hover:text-primary"
 
-section.space-y-3
+section.han-model.space-y-3
   h2.text-lg.font-semibold = t("kanji_bridge.strokes.single_title")
   .divide-y.divide-border.rounded-xl.border.border-border.bg-card
     - order.single.each do |entry|

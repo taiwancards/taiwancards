@@ -1,15 +1,14 @@
-header.sticky.top-0.z-40.border-b.border-border class="bg-background/85 backdrop-blur supports-[backdrop-filter]:bg-background/70"
-  .mx-auto.flex.h-14.w-full.items-center.gap-2.px-4 class="#{local_assigns.fetch(:width, "max-w-5xl")} sm:gap-3"
-    = link_to root_path, class: "flex min-w-0 shrink items-center gap-2 text-lg tracking-tight" do
+header.sticky.z-40.border-b.border-border class="-top-10 sm:top-0 bg-background/85 backdrop-blur supports-[backdrop-filter]:bg-background/70"
+  .mx-auto.flex.w-full.flex-wrap.items-center.gap-x-2.px-4 class="#{local_assigns.fetch(:width, "max-w-5xl")} max-sm:pb-1.5 sm:h-14 sm:flex-nowrap md:gap-x-3"
+    = link_to root_path, class: "flex min-h-11 min-w-11 shrink-0 items-center gap-2 text-lg tracking-tight" do
       = image_tag "/icon.svg?v=6", alt: "", width: 36, height: 36, class: "size-9 shrink-0"
       span.hidden class="sm:inline"
         span.font-bold Taiwan
         span.font-normal.text-muted-foreground Cards
 
-    .ml-auto.flex.shrink-0.items-center.gap-1
-      = render "shared/language_flags"
+    = render "shared/language_flags", css: "max-sm:order-first max-sm:w-full max-sm:justify-center sm:ml-auto"
 
-      - if authenticated?
-        = link_to t("landing.open_app"), desk_path, class: "rounded-lg bg-primary px-3 py-2 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90"
-      - else
-        = link_to t("auth.login"), login_path, class: "rounded-lg bg-primary px-3 py-2 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90"
+    - if authenticated?
+      = link_to t("landing.open_app"), desk_path, class: "max-sm:ml-auto inline-flex min-h-11 shrink-0 items-center rounded-lg bg-primary px-3 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90"
+    - else
+      = link_to t("auth.login"), login_path, class: "max-sm:ml-auto inline-flex min-h-11 shrink-0 items-center rounded-lg bg-primary px-3 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90"

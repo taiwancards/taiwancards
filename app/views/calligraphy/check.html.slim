@@ -1,0 +1,6 @@
+.calligraphy-page.py-6.space-y-8
+  = render("calligraphy/head", page: "check")
+  - if @groups.any?
+    = render("calligraphy/checklist", groups: @groups)
+    = render("calligraphy/overlay")
+  = render("calligraphy/blocks", blocks: @blocks)

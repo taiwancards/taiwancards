@@ -33,12 +33,12 @@ module Lexemes
       @ceiling = ceiling
     end
 
-    def place(units, excluding: nil)
+    def place(units, excluding: nil, coverage: COVERAGE)
       levels = atoms(units, excluding)
       return BLANK if levels.empty?
 
       known = levels.compact
-      target = (levels.length * COVERAGE).ceil
+      target = (levels.length * coverage).ceil
       return BLANK if known.length < target
 
       unknown = levels.length - known.length

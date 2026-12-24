@@ -1,0 +1,17 @@
+- watch = t(video.platform == "youtube" ? "calligraphy.video.youtube" : "calligraphy.video.page")
+.min-w-0.rounded-lg.border.border-border.p-3.text-sm.space-y-1[
+  data-video=video.id data-controller=("video-embed" if video.embeddable?)
+  data-video-embed-url-value=(video.embed_url if video.embeddable?)
+  data-video-embed-title-value=(video.title if video.embeddable?)
+  data-action=("turbo:before-cache@document->video-embed#close" if video.embeddable?) ]
+  p.font-medium lang="zh-TW" = mandarin_text(video.title)
+  - if video.description
+    p.leading-relaxed = mark_script(video.description)
+  - if video.length
+    p.text-xs.text-muted-foreground = video.length
+  - if video.embeddable?
+    .overflow-hidden.rounded-lg.bg-muted hidden=true data-video-embed-target="frame"
+  .flex.flex-wrap.items-center.gap-x-4.gap-y-1.pt-1
+    - if video.embeddable?
+      button class="#{CalligraphyHelper::BUTTON} noscript:hidden" type="button" aria-label="#{t("calligraphy.video.show")}: #{video.title}" data-video-embed-target="button" data-action="video-embed#open" = t("calligraphy.video.show")
+    = link_to watch, video.url, class: CalligraphyHelper::OUTBOUND, rel: "noopener", aria: {label: "#{watch}: #{video.title}"}

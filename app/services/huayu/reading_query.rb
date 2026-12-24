@@ -44,7 +44,7 @@ module Huayu
 
       def toned_tokens = [pinyin_toned, zhuyin_toned].compact_blank.uniq
 
-      def plain_tokens = [pinyin_plain, zhuyin_plain].compact_blank.uniq
+      def plain_tokens = [pinyin_plain, (zhuyin_plain if source == :zhuyin)].compact_blank.uniq
 
       def tokens = (toned_tokens + plain_tokens).uniq
     end

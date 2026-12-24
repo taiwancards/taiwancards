@@ -7,6 +7,7 @@ class ReadingText < ApplicationRecord
   enum :kind, {article: 0, song: 1, news: 2, graded: 3, story: 4}
 
   LIBRARY_KINDS = (kinds.keys - %w[story]).freeze
+  PUBLIC_DOMAIN = "公有領域。"
   LEARNER_LIMIT = Collections::TextPreview::MAX_CHARS
 
   validates :title, presence: true
@@ -37,7 +38,7 @@ class ReadingText < ApplicationRecord
   end
 
   def attribution
-    body_data["attribution"].presence
+    body_data["attribution"].to_s.delete_suffix(PUBLIC_DOMAIN).presence
   end
 
   def category

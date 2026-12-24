@@ -16,6 +16,6 @@
         li.flex.min-w-0.flex-wrap.items-baseline.gap-x-2.rounded-lg.border.border-border.bg-card.px-3.py-2
           span.min-w-0.break-words.text-lg.font-semibold lang="zh-TW" = lexeme.text
           - if meaning
-            span.min-w-0.max-w-full.truncate.text-sm.text-muted-foreground = meaning
+            span.min-w-0.max-w-full.truncate.text-sm.text-muted-foreground = shown_gloss(meaning, lexeme)
     - if preview.more.positive?
       p.text-sm.text-muted-foreground = t("shares.sample_more", count: preview.more)

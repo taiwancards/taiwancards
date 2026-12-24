@@ -14,6 +14,7 @@ module GrammarHelper
   KAGI_GLOSS = /「[^」]+」|#{GLOSS}/
   SEPARATOR = /\s*(?:[—–-]\s*)?/
   INLINE_MAX = 3
+  READING_ON_ONE_LINE = 6
   CONTINUATION = /\A[[:lower:]]/
   SENTENCE_END = /(?<=[.!?？！。])\s+/
   STANDALONE_RUN = /〘?\p{Han}(?:[\p{Han}，、：；]*\p{Han})?[？！。…]*〙?/
@@ -99,7 +100,8 @@ module GrammarHelper
     pinyin = reading.to_h["pinyin"].presence
     return nil if zhuyin.nil? && pinyin.nil?
 
-    tag.span(class: "reading") do
+    long = [zhuyin, pinyin].compact.any? { |line| line.split.size > READING_ON_ONE_LINE }
+    tag.span(class: class_names("reading", "reading-long" => long)) do
       safe_join(
         [
           (tag.span(reading_text(zhuyin), class: "zy-reading", lang: "zh-TW") if zhuyin),
@@ -303,7 +305,7 @@ module GrammarHelper
     link_to(
       lexeme_page_path(entry),
       class: "hover:text-primary hover:underline underline-offset-4",
-      title: entry.meaning(I18n.locale).presence,
+      title: titled_meaning(entry),
       &
     )
   end

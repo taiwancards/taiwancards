@@ -7,7 +7,7 @@ vi:
       copybook: "31 nét chính thức: cách viết từng nét và những chỗ dễ nhầm."
   stroke_guide:
     title: "31 nét chữ Hán"
-    lede: "Bộ Giáo dục Đài Loan quy định 31 nét và chia thành bốn nhóm. Tên nét, cách chia nhóm và thứ tự ở đây đều theo danh sách chính thức, còn phần giải thích là của chúng tôi. Trong mỗi chữ ví dụ, nét đang nói đến được tô màu."
+    lede: "Bộ Giáo dục Đài Loan quy định 31 nét và chia thành bốn nhóm. Tên nét, cách chia nhóm và thứ tự ở đây đều theo danh sách chính thức. Trong mỗi chữ ví dụ, nét đang nói đến được tô màu."
     print: "In vở tập viết"
     confusion: "Dễ nhầm:"
     example: "%{character}, nét %{number}"

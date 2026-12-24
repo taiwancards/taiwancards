@@ -58,6 +58,68 @@ RSpec.describe Lexemes::Search do
     end
   end
 
+  describe "words that sound the same" do
+    def used(text, pinyin, zhuyin, score:, data: {})
+      word(text, pinyin, zhuyin, score:).tap { |lexeme| lexeme.update!(data: lexeme.data.merge(data)) }
+    end
+
+    it "puts the word people use above one written with easier characters" do
+      used("讀牌", "dúpái", "ㄉㄨˊ ㄆㄞˊ", score: 167)
+      used("獨派", "dúpài", "ㄉㄨˊ ㄆㄞˋ", score: 348, data: {"register_n" => 5, "freq_rank" => 13_216})
+
+      expect(texts("dupai")).to(eq(%w[獨派 讀牌]))
+      expect(texts("ㄉㄨㄆㄞ")).to(eq(%w[獨派 讀牌]))
+      expect(texts("du2pai2")).to(eq(%w[讀牌 獨派]))
+    end
+
+    it "counts the use of a word on an official list three times" do
+      used(
+        "缺點",
+        "quēdiǎn",
+        "ㄑㄩㄝ ㄉㄧㄢˇ",
+        score: 29,
+        data: {"register_n" => 100, "tocfl_level" => "B1"}
+      )
+      used("缺電", "quēdiàn", "ㄑㄩㄝ ㄉㄧㄢˋ", score: 5, data: {"register_n" => 270})
+      used(
+        "動靜",
+        "dòngjìng",
+        "ㄉㄨㄥˋ ㄐㄧㄥˋ",
+        score: 5,
+        data: {"register_n" => 20, "tocfl_level" => "C"}
+      )
+      used("東京", "dōngjīng", "ㄉㄨㄥ ㄐㄧㄥ", score: 29, data: {"register_n" => 270})
+
+      expect(texts("quedian")).to(eq(%w[缺點 缺電]))
+      expect(texts("dongjing")).to(eq(%w[東京 動靜]))
+    end
+
+    it "counts two spellings of one word together and puts the main one first" do
+      used("臺大", "táidà", "ㄊㄞˊ ㄉㄚˋ", score: 31, data: {"register_n" => 40})
+      used("台大", "táidà", "ㄊㄞˊ ㄉㄚˋ", score: 30, data: {"register_n" => 60})
+      used("抬大", "táidà", "ㄊㄞˊ ㄉㄚˋ", score: 20, data: {"register_n" => 80})
+
+      expect(texts("taida")).to(eq(%w[臺大 台大 抬大]))
+    end
+
+    it "weighs the frequency list with the corpus counts and falls back to the score" do
+      used("甲乙", "jiǎyǐ", "ㄐㄧㄚˇ ㄧˇ", score: 10)
+      used("假以", "jiǎyǐ", "ㄐㄧㄚˇ ㄧˇ", score: 20)
+      used("甲蟻", "jiǎyǐ", "ㄐㄧㄚˇ ㄧˇ", score: 30, data: {"freq_rank" => 9_000})
+
+      used("甲椅", "jiǎyǐ", "ㄐㄧㄚˇ ㄧˇ", score: 40, data: {"register_n" => 2})
+
+      expect(texts("jiayi")).to(eq(%w[甲蟻 甲椅 甲乙 假以]))
+    end
+  end
+
+  it "does not take two syllables typed in pinyin for one syllable of zhuyin" do
+    word("食物", "shíwù", "ㄕˊ ㄨˋ", score: 52)
+    word("書", "shū", "ㄕㄨ", score: 4)
+
+    expect(texts("shiwu")).to(eq(%w[食物]))
+  end
+
   describe "spellings" do
     before { word("學校", "xuéxiào", "ㄒㄩㄝˊ ㄒㄧㄠˋ", score: 5, meaning: "school") }
 
@@ -101,6 +163,21 @@ RSpec.describe Lexemes::Search do
       word("臺海", "táihǎi", "ㄊㄞˊ ㄏㄞˇ", score: 40, meaning: "the Taiwan Strait")
 
       expect(texts("台海").first(2)).to(eq(%w[臺海 台海]))
+    end
+  end
+
+  describe "a variant spelling the dictionary does not hold" do
+    it "finds a word by its whole-word variant" do
+      word("砲戰", "pàozhàn", "ㄆㄠˋ ㄓㄢˋ", score: 50, meaning: "artillery battle")
+
+      result = described_class.new.call("炮戰").results.first
+      expect([result.lexeme.text, result.tier]).to(eq(["砲戰", described_class::EXACT]))
+    end
+
+    it "finds a word by its variant character" do
+      word("雙脣音", "shuāngchúnyīn", "ㄕㄨㄤ ㄔㄨㄣˊ ㄧㄣ", score: 50, meaning: "bilabial")
+
+      expect(texts("雙唇音").first).to(eq("雙脣音"))
     end
   end
 

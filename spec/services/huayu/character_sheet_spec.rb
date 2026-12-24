@@ -119,6 +119,17 @@ RSpec.describe Huayu::CharacterSheet do
     expect(rows["吃"]).to(have_attributes(phonetic: nil, source: :life))
   end
 
+  it "reads a sound part with its full tone when the light one comes first" do
+    Lexeme.find_by!(kind: :character, text: "馬").update!(
+      readings: {"zhuyin" => "˙ㄇㄚ", "pinyin" => "ma"},
+      data: {"readings" => [{"zhuyin" => "˙ㄇㄚ", "pinyin" => "ma"}, {"zhuyin" => "ㄇㄚˇ", "pinyin" => "mǎ"}]}
+    )
+
+    row = described_class.new(level: 1, locale: :ru).rows.find { |found| found.text == "媽" }
+
+    expect(row.phonetic_zhuyin).to(eq("ㄇㄚˇ"))
+  end
+
   it "gives the reader's own form and note only in an edition that has them" do
     sheet_data["bridges"] = {"你" => {"vi" => {"form" => "nễ", "note" => "你 = bạn"}}}
     bridges = %i[vi ru].to_h { |locale|

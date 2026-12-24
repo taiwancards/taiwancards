@@ -47,7 +47,25 @@ class Lexeme < ApplicationRecord
   DICTIONARY_SOURCES = %w[TBCL TOCFL Textbook].freeze
   PAGE_SOURCES = ["Taiwan everyday", "Taiwan medicine", "Taiwan games", "Taiwan places"].freeze
   PAGE_KEY = "page"
-  PAGE_DESCRIPTIONS = %w[taiwan_only register origin note tier facets china hokkien examples abbr full capital].freeze
+  PAGE_DESCRIPTIONS = %w[
+    taiwan_only
+    register
+    insult
+    origin
+    note
+    tier
+    facets
+    china
+    hokkien
+    examples
+    abbr
+    full
+    capital
+  ]
+    .freeze
+  INTIMATE_TOPIC = "intimacy"
+  LABELED_TOPICS = [INTIMATE_TOPIC, "lgbt"].freeze
+  VULGAR = "vulgar"
   PUBLIC_ID_KINDS = %i[sentence].freeze
   PUBLIC_ID_FORMAT = /\A[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\z/i
 
@@ -81,12 +99,28 @@ class Lexeme < ApplicationRecord
     }
   )
   scope :unrestricted, -> { where(restricted: false) }
+  scope :unprompted, -> { where(UNPROMPTED_SQL) }
   scope :taiwan_preferred, -> { where(CHINA_SIDE_SQL) }
 
   def self.page_value_sql(key)
     "(CASE WHEN jsonb_exists(lexemes.data, '#{PAGE_KEY}') THEN lexemes.data -> '#{PAGE_KEY}' ->> '#{key}' " \
       "ELSE lexemes.data ->> '#{key}' END)"
   end
+
+  UNPROMPTED_SQL = <<~SQL
+    lexemes.id NOT IN (
+      SELECT pages.id FROM lexemes pages
+      WHERE pages.sources ?| ARRAY[#{PAGE_SOURCES.map { |source| "'#{source}'" }.join(", ")}]
+      AND NOT pages.data ? '#{PAGE_KEY}'
+      AND (
+        pages.data->>'domain' = '#{INTIMATE_TOPIC}'
+        OR pages.data->'placements' @> '[{"domain": "#{INTIMATE_TOPIC}"}]'
+        OR pages.data->>'register' = '#{VULGAR}'
+        OR pages.data->>'insult' = 'true'
+      )
+    )
+  SQL
+    .squish
 
   PAGE_ORIGIN_SQL = page_value_sql("origin").freeze
   PAGE_TIER_SQL = page_value_sql("tier").freeze
@@ -275,6 +309,14 @@ class Lexeme < ApplicationRecord
   def page_taiwan_only? = page_value("taiwan_only") == true
 
   def page_register = page_value("register")
+
+  def page_insult? = page_value("insult") == true
+
+  def page_topics
+    LABELED_TOPICS & [data["domain"], *Array(data["placements"]).map { |row| row["domain"] }]
+  end
+
+  def intimate_or_rude? = page_topics.include?(INTIMATE_TOPIC) || page_register == VULGAR || page_insult?
 
   def page_origin = page_value("origin")
 

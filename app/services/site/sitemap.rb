@@ -30,6 +30,7 @@ module Site
       /practice/numbers
       /practice/dictation
       /practice/listening
+      /practice/characters
       /handwriting
       /everyday
       /phrases
@@ -49,6 +50,31 @@ module Site
       /menu
     ]
       .freeze
+    HEAVY_SECTIONS = %w[characters dict].freeze
+
+    def self.warm! = HEAVY_SECTIONS.each { |section| paths(section) }
+
+    def self.paths(section)
+      Rails.cache.fetch(["sitemaps", "paths", section], expires_in: ContentCache::TTL) { listed(section) }
+    end
+
+    def self.listed(section)
+      case section
+      when "characters"
+        entry_paths(Lexeme.where(kind: :character), "/characters")
+      when "dict"
+        entry_paths(Lexeme.where(kind: %i[word collocation]), "/dict")
+      end
+    end
+
+    def self.entry_paths(scope, prefix)
+      scope.where(WORTH_INDEXING).order(:text).pluck(:text).map { |text| "#{prefix}/#{ERB::Util.url_encode(text)}" }
+    end
+
+    WORTH_INDEXING = "lexemes.readings ->> 'zhuyin' IS NOT NULL OR " \
+      "EXISTS (SELECT 1 FROM lexeme_senses s WHERE s.lexeme_id = lexemes.id)"
+
+    private_class_method :listed, :entry_paths
 
     def initialize(origin:)
       @origin = origin.to_s.chomp("/")
@@ -111,10 +137,8 @@ module Site
       case section
       when "pages"
         HUBS.length + optional_pages.length
-      when "characters"
-        character_scope.count
-      when "dict"
-        dict_scope.count
+      when *HEAVY_SECTIONS
+        paths_for(section).length
       when "grammar"
         Huayu::GrammarLessons.taught.length
       when "lists"
@@ -149,10 +173,8 @@ module Site
       case section
       when "pages"
         HUBS + optional_pages
-      when "characters"
-        character_paths
-      when "dict"
-        dict_paths
+      when *HEAVY_SECTIONS
+        self.class.paths(section)
       when "grammar"
         grammar_paths
       when "lists"
@@ -167,8 +189,14 @@ module Site
         changelog_paths +
         cangjie_paths +
         pair_paths +
+        calligraphy_paths +
         course_paths +
         notice_paths
+    end
+
+    def calligraphy_paths
+      Huayu::Calligraphy.listed.map { |page| page == "start" ? "/calligraphy" : "/calligraphy/#{page}" } +
+        Huayu::Calligraphy.listed_scripts.map { |script| "/calligraphy/scripts/#{script}" }
     end
 
     def changelog_paths = Changelog.new.any? ? ["/changelog"] : []
@@ -181,21 +209,6 @@ module Site
 
     def cangjie_paths
       Huayu::CangjieLessons.all.map { |lesson| "/cangjie/lessons/#{lesson.slug}" }
-    end
-
-    WORTH_INDEXING = "lexemes.readings ->> 'zhuyin' IS NOT NULL OR " \
-      "EXISTS (SELECT 1 FROM lexeme_senses s WHERE s.lexeme_id = lexemes.id)"
-
-    def character_scope = Lexeme.where(kind: :character).where(WORTH_INDEXING)
-
-    def dict_scope = Lexeme.where(kind: %i[word collocation]).where(WORTH_INDEXING)
-
-    def character_paths
-      character_scope.order(:text).pluck(:text).map { |text| "/characters/#{ERB::Util.url_encode(text)}" }
-    end
-
-    def dict_paths
-      dict_scope.order(:text).pluck(:text).map { |text| "/dict/#{ERB::Util.url_encode(text)}" }
     end
 
     def grammar_paths

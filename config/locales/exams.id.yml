@@ -8,9 +8,9 @@ id:
       real: "Soal dari ujian TOCFL yang sudah lewat, dirilis oleh panitia ujian. Pilih jenis soal, lalu pilih setnya."
       bank: "Soal latihan resmi yang tidak ada di paket latihan di atas. Pilih jenis soal, lalu pilih setnya."
     credits:
-      real: "Soal dari ujian TOCFL yang sudah lewat karya 國家華語測驗推動工作委員會 (Steering Committee for the Test of Proficiency – Huayu), di sini untuk belajar gratis."
-      bank: "Soal latihan karya 國家華語測驗推動工作委員會 (Steering Committee for the Test of Proficiency – Huayu), di sini untuk belajar gratis."
-      speaking: "Soal, rekaman, dan komentar karya 國家華語測驗推動工作委員會 (Steering Committee for the Test of Proficiency – Huayu), di sini untuk belajar gratis."
+      real: "Soal dari ujian TOCFL yang sudah lewat, karya 國家華語測驗推動工作委員會 (Steering Committee for the Test of Proficiency – Huayu)."
+      bank: "Soal latihan karya 國家華語測驗推動工作委員會 (Steering Committee for the Test of Proficiency – Huayu)."
+      speaking: "Soal, rekaman, dan komentar karya 國家華語測驗推動工作委員會 (Steering Committee for the Test of Proficiency – Huayu)."
     source_link: "Lihat di situs resmi TOCFL"
     practice_hint_reading: "Pindah antarsoal dengan bebas dan cek jawaban kapan saja."
     types:

@@ -85,6 +85,8 @@ class PronunciationController < ApplicationController
 
   def pronounceable = Pronunciation::Queue.pronounceable(@collection)
 
+  def offered = Pronunciation::Queue.offered(@collection)
+
   def risky_syllables
     return [] unless @drills.available?
 
@@ -100,7 +102,7 @@ class PronunciationController < ApplicationController
     return pick_from_section if @section
 
     queue, position = practice_queue(QUEUE_SLOT, deck: @collection&.id) { build_queue }
-    practiceable(queue[position]) || pronounceable.order(Arel.sql("RANDOM()")).first
+    practiceable(queue[position]) || offered.order(Arel.sql("RANDOM()")).first
   end
 
   def practiceable(id)
@@ -141,6 +143,6 @@ class PronunciationController < ApplicationController
       )
       .ids
 
-    ids.presence || pronounceable.curriculum_order.limit(QUEUE_SIZE).pluck(:id)
+    ids.presence || offered.curriculum_order.limit(QUEUE_SIZE).pluck(:id)
   end
 end

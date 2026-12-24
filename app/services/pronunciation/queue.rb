@@ -38,6 +38,10 @@ module Pronunciation
       collection ? scope.where(id: collection.lexemes.select(:id)) : scope
     end
 
+    def self.offered(collection = nil)
+      collection&.desk? ? pronounceable(collection) : pronounceable(collection).unprompted
+    end
+
     def initialize(
       user:,
       collection: nil,
@@ -186,7 +190,7 @@ module Pronunciation
       keys = @drills.available? ? @drills.approved_keys.to_a : []
       index = SyllableIndex.for
       singles = keys.filter_map { |key| index[key] }
-      words = pronounceable.where(kind: :word).curriculum_order.limit(BEGINNER_POOL).pluck(:id)
+      words = offered.where(kind: :word).curriculum_order.limit(BEGINNER_POOL).pluck(:id)
 
       (order_by_curriculum(singles) + words).uniq - attempted_ids
     end
@@ -220,12 +224,14 @@ module Pronunciation
     end
 
     def base
-      return pronounceable if @collection || beginner?
+      return offered if @collection || beginner?
 
-      pronounceable.where(kind: :word)
+      offered.where(kind: :word)
     end
 
     def pronounceable = self.class.pronounceable(@collection)
+
+    def offered = self.class.offered(@collection)
 
     def target_for(lexeme)
       Huayu::PronunciationTarget.new(lexeme).syllables

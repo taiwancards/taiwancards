@@ -3,6 +3,7 @@
 module Lexemes
   class DerivedLevels
     KINDS = %i[word collocation].freeze
+    COVERAGE = 1
     SCALES = {
       "tocfl" => SentenceProfile::TOCFL_LEVELS.length,
       "tbcl" => SentenceProfile::TBCL_GRADES.length
@@ -62,7 +63,7 @@ module Lexemes
 
     def levels(units, text)
       SCALES.each_key.with_object({}) do |scale, memo|
-        placed = vocabulary.fetch(scale).place(units, excluding: text)
+        placed = vocabulary.fetch(scale).place(units, excluding: text, coverage: COVERAGE)
         memo[scale] = placed.index
         memo["#{scale}_exact"] = placed.exact
       end

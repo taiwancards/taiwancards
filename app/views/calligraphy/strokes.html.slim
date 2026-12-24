@@ -1,0 +1,27 @@
+.calligraphy-page.py-6.space-y-8
+  = render("calligraphy/head", page: "strokes")
+  - if @strokes.any?
+    nav.flex.flex-wrap.gap-2 aria-label=calligraphy_title("strokes")
+      - @strokes.each do |stroke|
+        = link_to stroke.text, "##{stroke_anchor(stroke.text)}", class: CalligraphyHelper::CHIP, lang: "zh-TW"
+      = link_to t("stroke_guide.title"), copybook_path, class: CalligraphyHelper::CHIP
+
+  = render("calligraphy/blocks", blocks: @blocks)
+
+  - @strokes.each do |stroke|
+    section.space-y-3.scroll-mt-28 id=stroke_anchor(stroke.text)
+      .flex.flex-wrap.items-baseline.gap-x-4
+        h2.han-model.text-3xl.font-semibold lang="zh-TW" = stroke.text
+        = link_to t("calligraphy.with_pen"), copybook_path(anchor: stroke_anchor(stroke.guide)), class: CalligraphyHelper::OUTBOUND
+      = render("calligraphy/blocks", blocks: stroke.blocks, heading: :h3)
+
+  - if @videos.any?
+    section.space-y-3
+      h2.text-lg.font-semibold = t("calligraphy.strokes_in_videos")
+      .grid.items-start.gap-4 class="sm:grid-cols-2 lg:grid-cols-3"
+        - @videos.each do |row|
+          .min-w-0.space-y-2
+            h3.han-model.text-2xl.font-semibold lang="zh-TW" = row.text
+            = render(partial: "calligraphy/video", collection: row.videos)
+
+  = render("calligraphy/downloads", page: "strokes")

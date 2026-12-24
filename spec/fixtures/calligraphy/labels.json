@@ -1,0 +1,81 @@
+{
+  "labels": {
+    "standard_form": {
+      "en": "Ministry standard form",
+      "ru": "Ministry standard form [ru]",
+      "vi": "Ministry standard form [vi]",
+      "de": "Ministry standard form [de]",
+      "ind": "Ministry standard form [ind]",
+      "ja": "Ministry standard form [ja]"
+    },
+    "clerical_font": {
+      "en": "A modern clerical font",
+      "ru": "A modern clerical font [ru]",
+      "vi": "A modern clerical font [vi]",
+      "de": "A modern clerical font [de]",
+      "ind": "A modern clerical font [ind]",
+      "ja": "A modern clerical font [ja]"
+    },
+    "seal_attested": {
+      "en": "Small seal in a modern font",
+      "ru": "Small seal in a modern font [ru]",
+      "vi": "Small seal in a modern font [vi]",
+      "de": "Small seal in a modern font [de]",
+      "ind": "Small seal in a modern font [ind]",
+      "ja": "Small seal in a modern font [ja]"
+    },
+    "seal_composed": {
+      "en": "Composed from seal parts",
+      "ru": "Composed from seal parts [ru]",
+      "vi": "Composed from seal parts [vi]",
+      "de": "Composed from seal parts [de]",
+      "ind": "Composed from seal parts [ind]",
+      "ja": "Composed from seal parts [ja]"
+    },
+    "seal_general": {
+      "en": "Small seal, some forms composed",
+      "ru": "Small seal, some forms composed [ru]",
+      "vi": "Small seal, some forms composed [vi]",
+      "de": "Small seal, some forms composed [de]",
+      "ind": "Small seal, some forms composed [ind]",
+      "ja": "Small seal, some forms composed [ja]"
+    },
+    "works_only": {
+      "en": "This script lives in works",
+      "ru": "This script lives in works [ru]",
+      "vi": "This script lives in works [vi]",
+      "de": "This script lives in works [de]",
+      "ind": "This script lives in works [ind]",
+      "ja": "This script lives in works [ja]"
+    },
+    "history_not_model": {
+      "en": "Shown as history",
+      "ru": "Shown as history [ru]",
+      "vi": "Shown as history [vi]",
+      "de": "Shown as history [de]",
+      "ind": "Shown as history [ind]",
+      "ja": "Shown as history [ja]"
+    }
+  },
+  "terms": [
+    {
+      "han": "兼毫",
+      "name": {
+        "en": "mixed-hair brush",
+        "ru": "mixed-hair brush [ru]",
+        "vi": "mixed-hair brush [vi]",
+        "de": "mixed-hair brush [de]",
+        "ind": "mixed-hair brush [ind]",
+        "ja": "mixed-hair brush [ja]"
+      },
+      "gloss": {
+        "en": "hair of two kinds",
+        "ru": "hair of two kinds [ru]",
+        "vi": "hair of two kinds [vi]",
+        "de": "hair of two kinds [de]",
+        "ind": "hair of two kinds [ind]",
+        "ja": "hair of two kinds [ja]"
+      }
+    }
+  ]
+}

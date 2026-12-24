@@ -1,0 +1,42 @@
+{
+  "blocks": [
+    {
+      "key": "school",
+      "kind": "text",
+      "title": {
+        "en": "At school",
+        "ru": "At school [ru]",
+        "vi": "At school [vi]",
+        "de": "At school [de]",
+        "ind": "At school [ind]",
+        "ja": "At school [ja]"
+      },
+      "body": {
+        "en": "Pen first, brush second.",
+        "ru": "Pen first, brush second. [ru]",
+        "vi": "Pen first, brush second. [vi]",
+        "de": "Pen first, brush second. [de]",
+        "ind": "Pen first, brush second. [ind]",
+        "ja": "Pen first, brush second. [ja]"
+      },
+      "certainty": "official",
+      "sources": ["plan_a"]
+    }
+  ],
+  "places": [
+    {
+      "key": "hengshan",
+      "name": "橫山書法藝術館",
+      "city": "桃園市",
+      "url": "https://example.org/h",
+      "body": {
+        "en": "A museum of calligraphy.",
+        "ru": "A museum of calligraphy. [ru]",
+        "vi": "A museum of calligraphy. [vi]",
+        "de": "A museum of calligraphy. [de]",
+        "ind": "A museum of calligraphy. [ind]",
+        "ja": "A museum of calligraphy. [ja]"
+      }
+    }
+  ]
+}

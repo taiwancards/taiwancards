@@ -1,0 +1,15 @@
+.copy-foot
+  .copy-measure
+    = copybook_ruler
+    span lang=I18n.locale = t("copybook.measure")
+  .copy-credit
+    - if font
+      span
+        span lang=I18n.locale = mark_script(@sheet.label)
+        =< tag.span("字型：#{font.maker.split(" · ").first} #{font.name}", lang: "zh-TW")
+    - else
+      - if layout.contest?
+        span lang=I18n.locale = t("copybook.contest_note")
+      span lang="zh-TW" = "#{layout.large? || layout.sizes? ? "字形" : "筆順"}：#{Huayu::StrokeData::ATTRIBUTION}"
+    - if total > 1
+      span.shrink-0 #{number} / #{total}

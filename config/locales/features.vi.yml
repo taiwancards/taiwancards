@@ -1,5 +1,82 @@
 vi:
   features:
+    showcase:
+      heading: "Cả Đài Loan trong một cuốn từ điển"
+      lede: "Dán bất kỳ văn bản Đài Loan nào vào: câu chữ tự tách thành từng từ, chạm vào từ nào là mở ra từ đó. Kể cả tên một ngôi làng, kể cả tiếng lóng vừa mới xuất hiện."
+      kinds:
+        abbreviation: "viết tắt"
+        place: "địa danh"
+        hokkien: "gốc Mân Nam"
+        food: "món ăn"
+        everyday: "đời thường"
+        slang: "tiếng lóng"
+      switch: "Văn bản mẫu"
+      pause: "Tạm dừng"
+      play: "Phát"
+      passages:
+        market:
+          label: "Chợ"
+          translation: "Hôm nay khỏi phải chạy qua hầm Tuyết Sơn mà vẫn mua được hành lá Tam Tinh chính hiệu với vịt hun khói Nghi Lan càng nhai càng thơm, tiện quá trời luôn! Mong tới đợt sau lại ghé săn đồ hời."
+          caption: "Khách tại hội chợ nông sản Nghi Lan ở Tân Bắc, 2019, theo lời kể của thành phố"
+        train:
+          label: "Tàu hỏa"
+          translation: "Năm ngoái Đường sắt Đài Loan bán gần 9 triệu hộp cơm, đâu phải chuyện dễ! Tiệm cơm hộp lớn nhất cả Đài Loan chính là Đường sắt Đài Loan."
+          caption: "Một nghị sĩ nói với chủ tịch Đường sắt Đài Loan, Viện Lập pháp, 2024"
+        typhoon:
+          label: "Bão"
+          translation: "Dân mạng khắp nơi đều lên Facebook năn nỉ, khen lãnh đạo địa phương mình nào là đẹp trai, nào là xinh gái, chỉ mong lúc quyết định cho nghỉ bão thì nới tay một chút…"
+          caption: "Một nghị sĩ nói với Bộ trưởng Lao động, Viện Lập pháp, 2024"
+        chips:
+          label: "TSMC"
+          translation: "Nhìn mà xem: năm 2023, các nhà máy TSMC ở Đài Loan có 2.463 em bé chào đời, chiếm 1,8% trẻ sơ sinh cả nước. Mà đó là công ty tư nhân đấy nhé!"
+          caption: "Một nghị sĩ, Viện Lập pháp, 2024"
+      glosses:
+        雪隧: "hầm Tuyết Sơn, đường đi Nghi Lan"
+        正港: "chính hiệu (từ tiếng Mân Nam Đài Loan)"
+        三星蔥: "hành lá Tam Tinh, niềm tự hào Nghi Lan"
+        宜蘭: "Nghi Lan, huyện bên kia núi từ Đài Bắc"
+        鴨賞: "vịt muối hun khói kiểu Nghi Lan"
+        好康: "món hời (từ tiếng Mân Nam Đài Loan)"
+        臺鐵: "Đường sắt Đài Loan, viết tắt của 臺灣鐵路"
+        便當: "cơm hộp, mượn từ tiếng Nhật bentō"
+        間: "lượng từ cho cửa tiệm; 最大間 = tiệm lớn nhất"
+        便當店: "tiệm cơm hộp, phố nào cũng có"
+        敲碗: "nài nỉ đòi, nghĩa đen “gõ bát”"
+        首長: "người đứng đầu thành phố hoặc huyện"
+        颱風假: "ngày nghỉ bão, khỏi đi làm, đi học"
+        從寬: "nới tay, theo hướng rộng rãi"
+        臺積電: "TSMC, viết tắt của 臺灣積體電路"
+        廠區: "khu nhà máy"
+        新生兒: "trẻ sơ sinh"
+        耶: "“đấy nhé!”, trợ từ kiểu Đài Loan"
+      tiles:
+        places:
+          title: "Địa lý"
+          body: "Từ các huyện đến ngôi làng, con đường, ngôi chùa nhỏ nhất"
+        history:
+          title: "Lịch sử và chính trị"
+          body: "Từ thời thiết quân luật đến ngoại giao"
+        life:
+          title: "Đời sống và ăn uống"
+          body: "Những thứ ngày nào cũng gặp"
+        faith:
+          title: "Tín ngưỡng và phong tục"
+          body: "Thần linh, vong hồn và hội đền"
+        hokkien:
+          title: "Gốc Mân Nam"
+          body: "Tiếng Mân Nam Đài Loan trong lời nói hằng ngày"
+        japanese:
+          title: "Gốc tiếng Nhật"
+          body: "Mượn từ lâu, giờ đã thành quen"
+        slang:
+          title: "Tiếng lóng"
+          body: "Meme, tin nhắn và bình luận"
+        love:
+          title: "Hẹn hò, tình dục, LGBT"
+          body: "Đúng như cách mọi người vẫn nói"
+      closing:
+        lead: "Từ và cụm từ thật, đúng như cách người ta nói và viết ở Đài Loan."
+        rest: "Nhiều từ không có trong cả giáo trình lẫn các từ điển lớn, còn những ngôi làng và con đường này thì hầu như không có. Ở đây mọi thứ nằm cùng một chỗ, sau mỗi bản cập nhật lại thêm từ mới và tách từ chính xác hơn."
     trust:
       heading: "Khoa học và công sức thật, không phải rác AI"
       items:

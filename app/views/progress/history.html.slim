@@ -58,7 +58,7 @@
                 - history_reading, history_reading_css = headline_reading(lexeme.spoken_set.first)
                 .text-xs.text-muted-foreground class=history_reading_css = history_reading
               td.px-3.py-2.text-muted-foreground
-                .line-clamp-1 = lexeme.meaning
+                .line-clamp-1 = shown_meaning(lexeme)
               td.px-3.py-2
                 .flex.flex-wrap.items-center class="gap-1.5"
                   - entry[:facets].each do |facet|

@@ -1,0 +1,13 @@
+.calligraphy-page.py-6.space-y-8 data-controller="tool-chooser" data-tool-chooser-all-value="true"
+  = render("calligraphy/head", page: "tools")
+  = render("calligraphy/chooser", tools: @tools)
+
+  - @tools.group_by(&:behavior).each do |behavior, tools|
+    section.space-y-3 data-tool-chooser-target="group"
+      h2.text-lg.font-semibold = t("calligraphy.behaviors.#{behavior}")
+      .grid.items-start.gap-4 class="sm:grid-cols-2 lg:grid-cols-3"
+        - tools.each do |tool|
+          = render("calligraphy/tool", tool:, picked: false)
+
+  = render("calligraphy/blocks", blocks: @blocks)
+  = render("calligraphy/downloads", page: "tools")

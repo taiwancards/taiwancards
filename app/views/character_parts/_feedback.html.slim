@@ -1,0 +1,19 @@
+.space-y-3.text-center aria-live="polite"
+  p.text-sm data=({ \
+    "#{name}-target": "note", \
+    failed: t("character_parts.load_failed"), \
+    correct: t("character_parts.correct"), \
+    order: t("character_parts.wrong_order"), \
+    other: t("character_parts.other"), \
+    neither: t("character_parts.neither") \
+  })
+  .mx-auto.flex.w-fit.items-center.gap-3.rounded-2xl.border.border-border.px-4.py-2.text-left[
+    hidden=true class="[&[hidden]]:hidden" data=({"#{name}-target": "made"}) ]
+    span.shrink-0.text-4xl lang="zh-TW" data=({"#{name}-target": "madeChar"})
+    span.min-w-0.text-sm
+      span.block.font-medium data=({"#{name}-target": "madeReading"})
+      span.block.text-muted-foreground data=({"#{name}-target": "madeMeaning"})
+  p.text-sm data=({"#{name}-target": "why"})
+  button.min-h-11.scroll-mb-24.rounded-lg.bg-primary.px-5.text-sm.font-medium.text-primary-foreground[
+    type="button" hidden=true data=({"#{name}-target": "next", action: "#{name}#next"}) ]
+    = t("character_parts.next")

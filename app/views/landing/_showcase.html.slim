@@ -1,0 +1,50 @@
+section.border-b.border-border aria-labelledby="showcase-heading"
+  .mx-auto.w-full.max-w-5xl.px-4.py-10 class="md:py-14"
+    h2#showcase-heading.text-3xl.font-bold.tracking-tight.text-balance = t("features.showcase.heading")
+    p.mt-3.text-base.leading-relaxed.text-pretty class="text-foreground/80" = t("features.showcase.lede")
+
+    .showcase-card.mt-6.rounded-3xl.border.border-border.bg-card.p-4.shadow-lg class="sm:p-6 lg:px-8" data-motion-showcase=""
+      .flex.items-start.justify-between.gap-1
+        fieldset.flex.min-w-0.flex-wrap.gap-1 class="sm:gap-2"
+          legend.sr-only = t("features.showcase.switch")
+          - showcase.examples.each_with_index do |example, index|
+            label.relative.inline-flex.min-h-11.min-w-11.cursor-pointer.items-center.justify-center.overflow-hidden.rounded-full.border.border-border.px-2.font-medium.transition-colors class="text-[0.8125rem] hover:bg-muted has-checked:border-brand has-checked:bg-brand has-checked:text-white has-focus-visible:ring-2 has-focus-visible:ring-brand has-focus-visible:ring-offset-2 sm:px-4 sm:text-sm"
+              input.sr-only type="radio" name="showcase" value=example.key checked=index.zero? autocomplete="off"
+              = t("features.showcase.passages.#{example.key}.label")
+              span.absolute.inset-x-0.bottom-0.h-1.origin-left.bg-white aria-hidden="true" class="opacity-70 [transform:scaleX(0)]" data-motion-bar=""
+        button.invisible.inline-flex.size-11.shrink-0.items-center.justify-center.rounded-full.border.border-border.text-muted-foreground.transition-colors[
+          type="button" class="hover:bg-muted hover:text-foreground" aria-label=t("features.showcase.pause")
+          data-motion-toggle="" data-pause=t("features.showcase.pause") data-play=t("features.showcase.play") ]
+          span data-motion-pause="" = icon(:pause, stroke: 2.4)
+          span data-motion-play="" hidden=true = icon(:play)
+
+      .mt-4.grid class="[touch-action:pan-y_pinch-zoom]" aria-live="off" data-motion-stage=""
+        - showcase.examples.each do |example|
+          .showcase-passage.col-start-1.row-start-1.grid.min-w-0.content-start.gap-4 class="lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] lg:gap-x-8" data-motion-passage=""
+            p.min-w-0.text-2xl.text-balance lang="zh-TW" class="sm:text-3xl lg:text-[1.75rem]" data-motion-line=""
+              = mandarin_tokens(example.tokens) do |token|
+                = showcase_word(token, marked: example.kind(token))
+            .min-w-0
+              p.text-base.leading-snug.text-pretty data-motion-after="" = mark_script(t("features.showcase.passages.#{example.key}.translation"))
+              p.mt-2.text-xs.leading-snug.text-muted-foreground data-motion-after="" = mark_script(t("features.showcase.passages.#{example.key}.caption"))
+            dl.min-w-0.border-border class="md:max-lg:grid md:max-lg:grid-cols-2 md:max-lg:gap-x-8 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-start lg:border-l lg:pl-8"
+              - example.highlights.each do |token|
+                .border-t.border-border.py-2 class="lg:first:border-t-0" data-word=token.text
+                  dt.flex.flex-wrap.items-center.gap-x-3.gap-y-1
+                    span.text-xl.font-semibold.leading-tight lang="zh-TW" = token.text
+                    span.rounded-full.bg-brand-soft.px-2.text-xs.font-medium.text-brand class="py-0.5" = t("features.showcase.kinds.#{example.kind(token)}")
+                  dd.mt-1.text-sm.leading-snug.text-muted-foreground = mark_script(t("features.showcase.glosses.#{token.text}"))
+
+    ul.mt-6.grid.grid-cols-2.gap-3 class="lg:grid-cols-4"
+      - Site::Showcase::TILES.each_key do |tile|
+        - words = showcase.words(tile)
+        - next if words.empty?
+        li.flex.min-w-0.flex-col.rounded-2xl.border.border-border.bg-card.p-3 class="sm:p-4" data-motion-tile=""
+          h3.text-base.font-semibold.leading-snug.hyphens-auto = t("features.showcase.tiles.#{tile}.title")
+          p.mt-1.text-sm.leading-snug.text-muted-foreground class=("max-sm:hidden" unless tile == :places) = t("features.showcase.tiles.#{tile}.body")
+          .mt-auto.flex.flex-wrap.gap-x-4.pt-2 lang="zh-TW"
+            - words.each do |lexeme|
+              = link_to lexeme.text, dict_entry_path(lexeme.text), title: titled_meaning(lexeme), class: "inline-flex min-h-11 min-w-11 items-center whitespace-nowrap text-lg text-brand underline decoration-border underline-offset-4 hover:decoration-brand"
+
+    p.mt-6.text-lg.font-semibold.leading-snug.text-pretty = t("features.showcase.closing.lead")
+    p.mt-2.text-sm.leading-relaxed.text-pretty class="text-foreground/80 sm:text-base" = t("features.showcase.closing.rest")

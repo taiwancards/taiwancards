@@ -1,0 +1,76 @@
+- viewer = local_assigns.fetch(:viewer)
+- character = viewer.character
+- histories = evolution_rows.to_h
+- square = "flex size-32 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-dashed border-border sm:size-auto sm:aspect-square sm:w-full sm:max-w-64"
+- glyph = "text-[6rem] leading-none sm:text-[8rem] lg:text-[11rem]"
+
+section#viewer.scroll-mt-28.space-y-5[
+  data-controller="script-viewer" data-script-viewer-standard-value=viewer.standard.join
+  data-script-viewer-composed-value=viewer.composed.join data-script-viewer-strokes-value=strokes_url_for("CHARACTER") ]
+  .space-y-3
+    h2.text-lg.font-semibold = t("calligraphy.viewer.title")
+    = form_with url: calligraphy_scripts_path(anchor: "viewer"), method: :get, class: "flex flex-wrap items-end gap-2", data: {action: "script-viewer#show", script_viewer_target: "form"} do
+      label.space-y-1.text-sm
+        span.block = t("calligraphy.viewer.character")
+        input.h-11.w-24.rounded-lg.border.border-border.bg-card.px-3.text-center.text-2xl[
+          type="text" name="char" value=character lang="zh-TW" autocomplete="off" required=true data-script-viewer-target="input" ]
+      button.min-h-11.rounded-lg.bg-primary.px-4.text-sm.font-semibold.text-primary-foreground.hover:opacity-90 type="submit" = t("calligraphy.viewer.show")
+    p.text-sm.text-muted-foreground role="status" data-script-viewer-target="hint" data-text=t("calligraphy.viewer.hint")
+      - if params[:char].present? && !viewer.accepted?
+        = t("calligraphy.viewer.hint")
+
+  .grid.items-start.gap-4 class="sm:grid-cols-3"
+    article.flex.min-w-0.gap-4.rounded-xl.border.border-border.bg-card.p-4 class="sm:flex-col" data-viewer="regular"
+      .han-model class=square
+        span class=glyph lang="zh-TW" data-script-viewer-target="glyph" = character
+      .min-w-0.flex-1.space-y-2
+        h3.font-semibold = calligraphy_title("regular")
+        = render("calligraphy/label", key: "standard_form")
+        details[
+          class="noscript:hidden" data-script-viewer-target="strokes" data-controller="hanzi-writer" data-hanzi-writer-char-value=character
+          data-hanzi-writer-url-value=strokes_url_for(character) data-hanzi-writer-lazy-value="true"
+          data-action="toggle->hanzi-writer#open" ]
+          summary.cursor-pointer class=CalligraphyHelper::BUTTON = t("characters.stroke_order")
+          .space-y-2.pt-3
+            .flex.size-40.items-center.justify-center.rounded-lg.border.border-dashed.border-border data-hanzi-writer-target="canvas"
+            button class=CalligraphyHelper::BUTTON type="button" data-action="hanzi-writer#animate" = t("characters.animate")
+
+    - viewer.columns.each do |column|
+      article.flex.min-w-0.gap-4.rounded-xl.border.border-border.bg-card.p-4[
+        class="noscript:hidden sm:flex-col" hidden=!column.shown data-viewer=column.script data-script-viewer-target="column" data-gaps=column.gaps.join
+        data-url=column.font[:url] data-family=column.font[:family] data-bytes=column.font[:bytes] ]
+        div class=square
+          span class=glyph hidden=true lang="zh-TW" style="font-family:'#{column.font[:family]}'" data-script-viewer-target="glyph" = character
+        .min-w-0.flex-1.space-y-2
+          h3.font-semibold = calligraphy_title(column.script)
+          div
+            button.text-left class=CalligraphyHelper::BUTTON type="button" data-action="script-viewer#load"
+              = t("calligraphy.viewer.load", size: file_size(column.font[:megabytes]))
+            progress.mt-2.w-full max="1" value="0" hidden=true aria-label=t("han_fonts.loading")
+            p.text-sm.text-muted-foreground class="not-empty:mt-2" role="status" data-loading=t("han_fonts.loading") data-failed=t("calligraphy.viewer.failed")
+          - column.notes.each do |key|
+            p.text-sm.leading-relaxed.text-muted-foreground hidden=(key != column.note) data-script-viewer-target="note" data-key=key
+              = t("calligraphy.viewer.#{key}")
+
+  .space-y-3 hidden=!histories.key?(character) data-script-viewer-target="history"
+    h3.font-semibold = t("calligraphy.viewer.history")
+    = render("calligraphy/label", key: "history_not_model")
+    - histories.each do |text, eras|
+      .flex.flex-wrap.gap-4 hidden=(text != character) data-script-viewer-target="eras" data-character=text
+        - eras.each do |era|
+          figure.space-y-1.text-center
+            = image_tag evolution_image(text, era), alt: "#{text} #{t("hanzi.era.#{era}")}", class: "mx-auto size-20 object-contain", loading: "lazy"
+            figcaption.text-xs.text-muted-foreground
+              span lang="zh-TW" = t("hanzi.era.#{era}_zh")
+              =< t("hanzi.era.#{era}")
+
+  - if viewer.strips.any?
+    .space-y-4
+      - viewer.strips.each do |strip|
+        .space-y-3 data-viewer=strip.script
+          h3.font-semibold = calligraphy_title(strip.script)
+          = render("calligraphy/label", key: "works_only")
+          .flex.items-start.gap-4.overflow-x-auto.pb-2 data-script-viewer-target="strip"
+            - strip.works.each do |work, position|
+              .w-72.shrink-0 data-characters=work.characters.join data-position=position
+                = render("calligraphy/work", work:)

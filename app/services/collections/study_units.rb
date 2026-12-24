@@ -11,16 +11,16 @@ module Collections
     end
 
     def ids
-      @ids ||= cards_only? ? @collection.ordered_lexeme_ids : resolved
+      @ids ||= cards_only? ? ordered_ids : resolved
     end
 
     def window(offset:, limit:)
-      return @collection.ordered_lexeme_ids(limit:, offset:) if cards_only?
+      return ordered_ids(limit:, offset:) if cards_only?
 
       ids.drop(offset).first(limit)
     end
 
-    def count = cards_only? ? @collection.items_count : ids.size
+    def count = cards_only? && @collection.desk? ? @collection.items_count : ids.size
 
     def derivable?
       LexemeLink
@@ -30,6 +30,14 @@ module Collections
     end
 
     private
+
+    def items
+      return @collection.collection_items if @collection.desk?
+
+      @collection.collection_items.where(lexeme_id: Lexeme.unprompted.select(:id))
+    end
+
+    def ordered_ids(limit: nil, offset: nil) = items.limit(limit).offset(offset).pluck(:lexeme_id)
 
     def cards_only? = @scope == StudySettings::DEFAULT_SCOPE
 
@@ -43,8 +51,7 @@ module Collections
     end
 
     def resolved
-      cards = @collection
-        .collection_items
+      cards = items
         .joins(:lexeme)
         .pluck(:lexeme_id, Arel.sql("lexemes.kind = #{CHARACTER}"))
       parts = components_of(cards.reject(&:last).map(&:first))

@@ -102,7 +102,7 @@ function isAsset(url) {
   if (url.origin === self.location.origin)
     return ASSET_PATHS.some((rule) => rule.test(url.pathname));
 
-  return /\.(woff2|css|js|json)$/.test(url.pathname);
+  return /\.(woff2|ttf|otf|css|js|json)$/.test(url.pathname);
 }
 
 async function asset(request) {

@@ -44,7 +44,7 @@ module Liangci
     end
 
     def easiest_nouns
-      nouns.order(Arel.sql("lexemes.score NULLS LAST")).limit(POOL).to_a
+      nouns.unprompted.order(Arel.sql("lexemes.score NULLS LAST")).limit(POOL).to_a
     end
 
     def correct_for(noun)

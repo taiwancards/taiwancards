@@ -53,6 +53,7 @@ class User < ApplicationRecord
   validates :email, presence: true, uniqueness: {case_sensitive: false}, format: {with: URI::MailTo::EMAIL_REGEXP}
   validates :password, length: {minimum: 8}, allow_nil: true
   validates :locale, inclusion: {in: -> (_) { I18n.available_locales.map(&:to_s) }}
+  validates :han_font, inclusion: {in: -> (_) { Fonts::Registry.ids }}, if: :han_font_changed?
   validates :time_zone, inclusion: {in: -> (_) { TZInfo::Timezone.all_identifiers }}, allow_nil: true
 
   generates_token_for :email_verification, expires_in: 2.days do
@@ -78,6 +79,8 @@ class User < ApplicationRecord
     user.save!
     user
   end
+
+  def font = Fonts::Registry.resolve(han_font)
 
   def zone = time_zone && ActiveSupport::TimeZone[time_zone]
 
@@ -280,6 +283,21 @@ class User < ApplicationRecord
     end
 
     write_prefs("listening_results" => merged)
+    save!
+  end
+
+  MAX_CHARACTER_PARTS_ANSWERS = 9999
+
+  def character_parts_results
+    Hash(prefs["character_parts_results"])
+  end
+
+  def record_character_parts_round!(mode, level, counts)
+    merged = character_parts_results.deep_merge(mode => {level.to_s => counts}) do |_key, old, new|
+      old.zip(new).map { |before, now| (before + now).clamp(0, MAX_CHARACTER_PARTS_ANSWERS) }
+    end
+
+    write_prefs("character_parts_results" => merged)
     save!
   end
 

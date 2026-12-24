@@ -6,7 +6,7 @@
 - pinyin = entry.spelled_pinyin(reading).to_s.strip
 - border = accent ? "border-primary/60 bg-primary/10" : "border-border bg-card"
 
-= link_to lexeme_page_path(entry), title: entry.meaning, class: "inline-flex items-baseline gap-1.5 rounded-lg border #{border} px-2 py-1 transition-colors hover:border-primary/50 hover:bg-muted" do
+= link_to lexeme_page_path(entry), title: titled_meaning(entry), class: "inline-flex items-baseline gap-1.5 rounded-lg border #{border} px-2 py-1 transition-colors hover:border-primary/50 hover:bg-muted" do
   - if zhuyin.present?
     = zhuyin_ruby(entry.text, zhuyin, css: "text-base font-medium")
   - else

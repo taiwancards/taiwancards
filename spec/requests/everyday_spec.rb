@@ -194,6 +194,23 @@ RSpec.describe "Taiwan everyday vocabulary" do
     expect(deck.study_facets).not_to(include("writing"))
   end
 
+  it "opens the deck form from a labeled button and makes the deck the form describes" do
+    path.write([entries.second.merge("domain" => "intimacy")].to_json)
+    import
+    user = sign_in(create(:user))
+
+    get(everyday_path(area: "intimacy"))
+
+    menu = Nokogiri::HTML5(response.body).at("[data-controller='menu']:has(form[action$='#{desks_path}'])")
+    expect(menu.at("button[data-action='menu#toggle']").text).to(include(I18n.t("everyday.make_deck_button")))
+
+    form = menu.at("[data-menu-target='panel'] form")
+    ids = form.css("input[name='lexeme_ids[]']").map { |field| field["value"] }
+    post(desks_path, params: {lexeme_ids: ids, name: form.at("input[name='name']")["value"]})
+
+    expect(Collection.desks_for(user).sole.lexemes.map(&:text)).to(eq(%w[三小]))
+  end
+
   it "offers a deck name that follows the active filter" do
     import
     sign_in(create(:user))

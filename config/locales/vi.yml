@@ -173,7 +173,6 @@ vi:
     ro: Tiếng Romania
   names:
     title: Tên người Đài Loan được cấu tạo thế nào
-    attribution: "Dữ liệu về tên người lấy từ Wikidata, thuộc phạm vi công cộng theo giấy phép CC0 1.0."
     meta_description: >-
       Tên người Đài Loan gồm những gì, người Đài Loan thực sự mang những họ nào theo số liệu hộ tịch, và những chữ nào hay xuất hiện trong tên riêng.
     caveat: >-
@@ -400,9 +399,7 @@ vi:
       Ngôn ngữ của giao diện và mọi nội dung bên trong. Không chỉ nút bấm và menu thay đổi: nghĩa của từ,
       ghi chú, giải thích ngữ pháp và phần phân tích cũng chuyển theo. Phần nào chưa có bản tiếng Việt sẽ
       hiện bằng tiếng Anh.
-    han_font:
-      kai: "Phông chữ Hán: chữ khải"
-      sans: "Phông chữ Hán: không chân"
+    han_font: Phông chữ Hán
     readings_toggle: Chú âm và bính âm
     audio_rate_toggle: Tốc độ âm thanh
     audio_rate_hint: >-
@@ -770,7 +767,7 @@ vi:
   exams:
     title: "Phòng thi TOCFL"
     lede: "Tài liệu luyện thi TOCFL chính thức cho mọi cấp độ: trọn bộ đề thi thử kèm bản ghi âm gốc, thời gian làm bài và bảng quy đổi điểm, cùng câu hỏi từ đề thi thật và ngân hàng câu hỏi chính thức xếp theo dạng. Luyện tập theo nhịp của bạn, hoặc làm một đề thi thử ở chế độ thi. Câu trả lời được chấm ngay trên thiết bị của bạn theo đáp án chính thức. Ở Đài Loan, kỳ thi hiện cũng được tổ chức dưới dạng thích ứng trên máy tính: ít câu hơn, câu hỏi được chọn theo câu trả lời của bạn và không cho quay lại."
-    credit: "Câu hỏi và bản ghi âm là tài liệu chính thức của TOCFL © 國家華語測驗推動工作委員會 (Ủy ban Công tác Thúc đẩy Kỳ thi Năng lực Hoa ngữ Quốc gia), được cung cấp miễn phí tại đây để học tập."
+    credit: "Câu hỏi và bản ghi âm là tài liệu chính thức của TOCFL, do 國家華語測驗推動工作委員會 (Ủy ban Công tác Thúc đẩy Kỳ thi Năng lực Hoa ngữ Quốc gia) biên soạn."
     band: "Band %{band}"
     set: "Bộ %{number}"
     skills:
@@ -1457,8 +1454,7 @@ vi:
       Tìm bài hát và các từ trong đó sẽ thành bộ thẻ. Lời bài hát không được giữ lại: lời được tải về, tách
       thành từ rồi bỏ đi.
     song_words: Lấy bài hát này
-    song_note: >-
-      Lời bài hát lấy từ cơ sở dữ liệu mở LRCLIB và thuộc về tác giả. Ở đây chỉ giữ lại danh sách từ.
+    song_note: "Ở đây chỉ giữ lại danh sách từ, không giữ lời bài hát."
   progress:
     title: Tiến độ
     tabs:
@@ -1654,7 +1650,6 @@ vi:
     practice_done: "✓ Tốt lắm"
     due: Đến hạn %{when}
     etymology: Nguồn gốc chữ
-    etymology_translated: Bản dịch của chúng tôi.
     etymology_types:
       pictographic: chữ tượng hình
       ideographic: chữ hội ý
@@ -1844,6 +1839,7 @@ vi:
     tabs:
       show: Tài khoản
       display: Hiển thị
+      fonts: Phông chữ
       guide: Hướng dẫn
       backup: Sao lưu
     level_field: Trình độ bạn đã có
@@ -1924,7 +1920,7 @@ vi:
   hanzi:
     evolution_title: Tự dạng đã thay đổi thế nào
     evolution_lede: Cùng những chữ ấy qua ba nghìn năm. Hãy xem hình vẽ dần thẳng lại thành một tập hợp nét — và vì sao chữ tượng hình vẫn còn thấy được sự vật, còn dạng chữ ngày nay thì không.
-    evolution_gap: Lệ thư chỉ xuất hiện ở những chữ có sẵn tự dạng với giấy phép mở. Dấu gạch ngang nghĩa là thiếu hình ảnh, không có nghĩa là tự dạng đó chưa từng tồn tại.
+    evolution_gap: "Dấu gạch nghĩa là chưa có hình, không phải là dạng chữ đó chưa từng tồn tại."
     era:
       modern: Ngày nay
       oracle: giáp cốt văn
@@ -2078,7 +2074,7 @@ vi:
     back: Quay lại danh sách câu
     browse: Xem các câu
     missing_title: Không có câu này
-    missing_hint: Liên kết đã cũ hoặc bị gõ sai. Câu có thể đã bị xóa khi dọn kho ngữ liệu, hoặc bị ẩn do giấy phép của nguồn.
+    missing_hint: "Liên kết đã cũ hoặc bị gõ sai. Câu có thể đã bị xóa khi dọn kho ngữ liệu."
     at_most_hint: trở xuống
     any_level: mọi cấp
     guaranteed_only: chỉ cấp độ chắc chắn
@@ -2124,7 +2120,7 @@ vi:
   dict:
     revised:
       title: "Cũng có trong từ điển đầy đủ"
-      note: "Lấy từ %{source}. Chỉ hiện khi mục từ của chúng tôi chưa có nghĩa nào, và chỉ ở trên cấp Novice."
+      note: "Nghĩa của từ này trong từ điển %{source}."
     title: Từ và cụm từ
     back: Quay lại từ điển
     found: "%{count} mục trong từ điển"
@@ -2208,11 +2204,9 @@ vi:
     taigi_native: "Những chữ này không đọc theo kiểu tiếng Quan thoại: đây là cách viết từ này trong tiếng Mân Nam Đài Loan, và từ này được nói bằng chính ngôn ngữ đó. Âm đọc gần đúng theo tiếng Quan thoại được ghi bên cạnh mục từ."
     taigi_phonetic: "Các chữ được chọn vì âm chứ không vì nghĩa: đọc chúng theo cách đọc tiếng Quan thoại thông thường sẽ ra từ tiếng Mân Nam Đài Loan. Bản thân nghĩa của các chữ không quan trọng."
     taigi_say: "Nghe gần giống"
-    no_corpus: không có dữ liệu văn viết
-    no_corpus_hint: "Từ này sống trong khẩu ngữ: nó không xuất hiện trong kho ngữ liệu văn viết của chúng tôi, nên chưa đo được tần suất."
     collocations: Kết hợp từ
     senses: Các nghĩa
-    senses_source: Thứ tự nghĩa và ví dụ theo 教育部《國語辭典簡編本》; bản dịch là của chúng tôi.
+    senses_source: Thứ tự nghĩa và ví dụ theo 教育部《國語辭典簡編本》.
     etymology: Nguồn gốc
     taiwan_specific: Đài Loan
     taiwan_specific_hint: Được đánh dấu là dùng riêng ở Đài Loan
@@ -3590,12 +3584,11 @@ vi:
       female: Nữ
       male: Nam
     play: "%{syllable}, thanh %{tone}"
-    credit: "Âm thanh: %{attribution}. Giấy phép Dữ liệu Mở của Chính phủ."
+    credit: "Âm thanh: %{attribution}."
   levels:
     marked: Đã đánh dấu
     download: Tải danh sách này (CSV)
-    download_note: >-
-      Miễn phí, không cần để lại địa chỉ. Mọi nguồn và giấy phép đều được ghi trong tệp.
+    download_note: "Miễn phí, không cần để lại địa chỉ."
   licenses:
     moe_notice: 使用說明 — thông báo sử dụng chính thức, giữ nguyên toàn văn theo yêu cầu của giấy phép
     title: Giấy phép và ghi công
@@ -3622,7 +3615,7 @@ vi:
       twfilter_tables: "Các bảng mà twfilter dùng để làm việc: bộ chữ, cặp chính tả, dấu hiệu từ vựng. Mỗi tệp có giấy phép riêng; tất cả đều cho phép dùng thương mại."
     open_source_title: Mã nguồn mở của bên thứ ba mà chúng tôi sử dụng
     fonts_title: Phông chữ
-    fonts_note: "Cả bốn đều nằm trên máy chủ của chúng tôi. Phông chữ khải và Taipei Sans được phát hành ở dạng đã chỉnh sửa, như ghi bên dưới."
+    fonts_note: "Tất cả đều nằm trên máy chủ của chúng tôi. Những gì chúng tôi thay đổi ở từng phông được ghi bên dưới."
     corpora_title: Kho ngữ liệu và từ điển
     corpora_note: Mọi kho văn bản trong cơ sở dữ liệu, kèm giấy phép đi cùng. Chỉ những nguồn có giấy phép cho phép dùng cả miễn phí lẫn thương mại mới được công bố ở đây; phần còn lại chỉ dùng để thống kê và không câu nào của chúng được lưu.
     data_title: Dữ liệu tham chiếu
@@ -3630,6 +3623,12 @@ vi:
     statistics_title: "Chỉ dùng để thống kê"
     statistics_note: "Những nguồn mà từ đó chúng tôi chỉ lấy các con số: tần suất, mô hình tách từ, dữ liệu hiệu chỉnh việc chấm phát âm. Không một câu hay một bản ghi nào từ các nguồn này có trong ứng dụng."
     outro: "Mọi nội dung tiếng Quan thoại đều bằng chữ phồn thể Đài Loan, đối chiếu với các từ điển của Bộ Giáo dục Đài Loan. Không nguồn nào được đưa vào đây “theo mặc định”: khi giấy phép không cho lưu bản thân văn bản, chúng tôi chỉ lấy số liệu thống kê từ đó, và trong cơ sở dữ liệu không còn câu nào của nguồn ấy. Tên riêng, thương hiệu và văn bản bài học thuộc về chủ sở hữu tương ứng."
+    tocfl_credits:
+      mock: "Câu hỏi và bản ghi âm là tài liệu chính thức của TOCFL © 國家華語測驗推動工作委員會 (Ủy ban Công tác Thúc đẩy Kỳ thi Năng lực Hoa ngữ Quốc gia), được cung cấp miễn phí tại đây để học tập."
+      real: "Câu hỏi của các kỳ thi TOCFL trước đây do 國家華語測驗推動工作委員會 (Ủy ban Công tác Thúc đẩy Kỳ thi Năng lực Hoa ngữ Quốc gia) biên soạn, đăng tại đây để bạn học miễn phí."
+      bank: "Câu hỏi luyện tập do 國家華語測驗推動工作委員會 (Ủy ban Công tác Thúc đẩy Kỳ thi Năng lực Hoa ngữ Quốc gia) biên soạn, đăng tại đây để bạn học miễn phí."
+      speaking: "Đề nói, bản ghi âm và nhận xét do 國家華語測驗推動工作委員會 (Ủy ban Công tác Thúc đẩy Kỳ thi Năng lực Hoa ngữ Quốc gia) biên soạn, đăng tại đây để bạn học miễn phí."
+      link: "Xem trên trang chính thức của TOCFL"
     items:
       counted_corpora: "Bài báo, tản văn, bài đăng trên diễn đàn, bình luận, phụ đề của các bài nói chuyện và phim. Chúng tôi chỉ đếm từ trong đó: một từ xuất hiện bao nhiêu lần và những từ nào đứng cạnh nó. Giấy phép của các nguồn này không cho phép dùng vào mục đích thương mại, hoặc quyền vẫn thuộc về tác giả, nên trong ứng dụng không có câu nào lấy từ đây."
       moe_dictionaries: "Định nghĩa, cách đọc và câu ví dụ trong từ điển của chúng tôi được lấy từ các từ điển của Bộ Giáo dục. Chúng tôi trích nguyên văn nhưng có chọn lọc: không phải mọi nghĩa, cũng không phải mọi ví dụ. Phần dịch là của chúng tôi; ở những chỗ 一 và 不 đổi thanh, cách đọc được ghi theo quy ước riêng của chúng tôi. Trang được dẫn liên kết có thông báo sử dụng chính thức (使用說明) của từng từ điển."
@@ -3648,7 +3647,9 @@ vi:
       roboto: Phông chữ giao diện, dùng cho chữ Latinh và bính âm, có đủ dấu tiếng Việt. Được tự lưu trữ thay vì tải từ Google, nên khi bạn mở trang không có yêu cầu nào gửi tới bên thứ ba.
       noto_sans_tc: Phông dự phòng cho những chữ phồn thể mà phông chữ khải không có. Cũng được tự lưu trữ.
       tw_kai: "Phông chữ khải nét bút lông của chính Đài Loan từ 全字庫 CNS11643, do 數位發展部 phát hành. Trang web hiển thị chữ Hán bằng phông này, và đường nét chữ 臺 của nó là nguồn gốc của logo trang web. Chúng tôi phát hành một tập con: tệp được rút gọn còn những chữ ứng dụng thực sự dùng, và logo lấy đường nét từ đó, nên bản ở đây đã được chỉnh sửa chứ không phải bản gốc."
-      taipei_sans: "Phông chữ không chân cho chữ Hán, bật bằng nút 楷｜黑 ở đầu trang. Do JT Foundry làm dựa trên Source Han Sans. Chúng tôi phát hành một tập con, gồm nét thường và nét đậm: tệp được rút gọn còn những chữ ứng dụng thực sự dùng, nên bản ở đây đã được chỉnh sửa chứ không phải bản gốc."
+      taipei_sans: "Phông chữ không chân cho chữ Hán, có thể chọn trong hồ sơ. Do JT Foundry làm dựa trên Source Han Sans. Chúng tôi phát hành một tập con, gồm nét thường và nét đậm: tệp được rút gọn còn những chữ ứng dụng thực sự dùng, nên bản ở đây đã được chỉnh sửa chứ không phải bản gốc."
+      font_sliced: "Phông chữ Hán có thể chọn trong hồ sơ. Chúng tôi phát hành một tập con: tệp được rút gọn còn những chữ ứng dụng thực sự dùng, nên bản ở đây đã được chỉnh sửa chứ không phải bản gốc."
+      font_whole: "Phông chữ Hán có thể chọn trong hồ sơ. Chúng tôi phát hành nguyên tệp, đúng như tác giả đã công bố."
       moe: Tự dạng chuẩn của Bộ Giáo dục Đài Loan và bộ 4808 chữ thông dụng.
       bopomofo_audio: Bản ghi các ký hiệu chú âm từ bộ phần mở của 國語注音符號手冊 của Bộ Giáo dục, phát hành riêng theo CC BY 4.0. 2017 © 教育部,國語注音符號手冊-開放部件.
       tocfl: Danh sách từ vựng TOCFL chính thức theo từng cấp, bản ngày 23 tháng 9 năm 2024.
@@ -3784,6 +3785,8 @@ vi:
       civics: Thời sự và xã hội
       leisure: Đi đâu chơi
       faith: Đền miếu và lễ hội
+      intimacy: Tình dục và hẹn hò
+      lgbt: LGBT
     tea:
       title: "Trà: sáu loại và thang đo kiểu Đài Loan"
       hint: Các loại trà khác nhau ở cách xử lý lá, không phải ở giống cây. Tỷ lệ phần trăm là con số ước lượng được chấp nhận, không phải hằng số.
@@ -3800,6 +3803,21 @@ vi:
       freq: theo tần suất
       difficulty: dễ nhất trước
     tags:
+      約會: "Hẹn hò, ứng dụng và tình một đêm"
+      感情: "Chuyện yêu đương và ngoại tình"
+      形容人: "Cách nói về người khác, kể cả lời xúc phạm"
+      身體: "Cơ thể và đồ lót"
+      性行為: "Quan hệ tình dục"
+      性反應: "Hưng phấn, cực khoái và thủ dâm"
+      癖好與用品: "Sở thích tình dục và đồ chơi"
+      安全性行為: "Bảo vệ, xét nghiệm và rủi ro"
+      成人產業: "Phim khiêu dâm và mại dâm"
+      性暴力: "Bạo lực và quấy rối tình dục"
+      性別認同: "Bản dạng và thể hiện giới"
+      角色: "Vai trò và kiểu người"
+      圈內話: "Tiếng lóng và chỗ tụ tập trong giới"
+      權益與歧視: "Ủng hộ, kỳ thị và lời miệt thị"
+      性健康: "Sức khỏe tình dục và HIV"
       三鶯線: "Tuyến Xanh da trời (Tam Oanh)"
       大樓: Tòa nhà và nhận hàng
       設備: Điện nước và đồ gia dụng
@@ -3982,6 +4000,8 @@ vi:
       health: Sức khỏe và y tế
       leisure: Giải trí và đi chơi
       faith: Đền miếu và lễ hội
+      intimacy: Tình dục và hẹn hò
+      lgbt: LGBT
     origins:
       hokkien: từ tiếng Mân Nam Đài Loan
       japanese: từ tiếng Nhật
@@ -3992,6 +4012,8 @@ vi:
       neutral: trung tính
       casual: thân mật
       vulgar: thô tục
+      insult: xúc phạm
+      slang: tiếng lóng
   variants:
     meanings:
       taxi: "taxi"
@@ -4060,7 +4082,7 @@ vi:
     zoom_out: Thu nhỏ
     station_count:
       other: "%{count} ga"
-    attribution: "Bản đồ vẽ từ dữ liệu mở về tọa độ các ga: những người đóng góp OpenStreetMap; dữ liệu ga do Công ty Tàu điện Đài Bắc (Taipei Rapid Transit Corporation) công bố theo Giấy phép Dữ liệu Mở của Chính phủ Đài Loan; và dữ liệu ga từ 交通部運輸資料流通服務平臺 (Transport Data eXchange, TDX), nền tảng dữ liệu giao thông của Bộ Giao thông Đài Loan. Các ga nằm đúng vị trí thực tế; vòng tròn rỗng là ga chuyển tuyến. Tên ga được viết đúng như cách đơn vị vận hành viết."
+    attribution: "Dữ liệu ga: Công ty Tàu điện Đài Bắc (Taipei Rapid Transit Corporation) và 交通部運輸資料流通服務平臺 (Transport Data eXchange, TDX), nền tảng dữ liệu giao thông của Bộ Giao thông Đài Loan. Các ga nằm đúng vị trí thực tế; vòng tròn rỗng là ga chuyển tuyến. Tên ga được viết đúng như cách đơn vị vận hành viết."
   culture:
     title: Ghi chú văn hóa Đài Loan
     lede: "Những ghi chú ngắn về đời sống hằng ngày ở Đài Loan thực tế ra sao. Phần lớn gắn với một bài trong khóa học, từ những từ đầu tiên tới B1."
@@ -4311,9 +4333,7 @@ vi:
       <p>4808 chữ phồn thể thông dụng trong bộ chữ của Bộ Giáo dục Đài Loan. Mỗi ô hiện một chữ; chạm vào để
       xem cách đọc (chú âm + bính âm), thứ tự nét, nguồn gốc chữ, những từ có chữ đó và mức độ bạn nhớ nó.</p><p>Các
       chữ được xếp theo tần suất, nên những chữ bạn gặp nhiều nhất đứng trước.</p>
-    sentences_html: >-
-      <p>Câu ví dụ đầy đủ lấy từ các bài học. Mỗi từ trong câu là một liên kết tới mục từ điển, nên bạn có thể
-      chạm vào bất cứ thứ gì lạ. Dùng bộ lọc nguồn để tập trung vào một quyển hoặc một bài.</p>
+    sentences_html: "<p>Câu ví dụ đầy đủ. Mỗi từ trong câu là một liên kết tới mục từ điển, nên bạn có thể chạm vào bất cứ thứ gì lạ. Có thể lọc câu theo cấp độ và phong cách.</p>"
     search_html: >-
       <p>Ba ô kết hợp với nhau. <strong>Chữ viết hoặc nghĩa</strong> nhận chữ Hán hoặc một từ bằng bất kỳ ngôn ngữ nào của trang: tiếng Việt, tiếng Anh, tiếng Nga, tiếng Đức, tiếng Indonesia hoặc tiếng Nhật. <strong>Bính âm</strong> và <strong>chú âm</strong> nhận cách đọc; thanh điệu có thể ghi bằng
       dấu, bằng số sau mỗi âm tiết, hoặc bỏ qua — <code>nǐhǎo</code>, <code>ni3hao3</code> và <code>ni hao</code>
@@ -4539,7 +4559,7 @@ vi:
       song: Bài hát
       news: Tin tức
       graded: Văn bản theo cấp độ
-    attribution_pts: "Nguồn: 公視 PTS — dùng cho việc tự học."
+    attribution_pts: "Nguồn: 公視 PTS"
     fetched: Đã lấy %{count} tin.
     add: Thêm vào danh sách học
     sign_in_to_save: Đăng nhập để lưu từ này
@@ -4624,6 +4644,7 @@ vi:
       words: Mục từ điển
       collocations: Thành ngữ và kết hợp từ
       sentences: Câu và ví dụ
+      places: Địa danh Đài Loan
     tools:
       heading: Bên trong có gì và mọi thứ liên kết với nhau ra sao
       lede: >-

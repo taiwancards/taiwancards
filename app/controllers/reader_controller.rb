@@ -49,7 +49,8 @@ class ReaderController < ApplicationController
 
   def show
     lines = @text.lines
-    @lines = lines.zip(analyzer.analyze_lines(lines))
+    @lines = lines.zip(analyzer.analyze_lines(lines, places: true))
+    @place_spans = analyzer.place_spans
     @known_ids = known_lexeme_ids(token_lexeme_ids(@lines))
   end
 

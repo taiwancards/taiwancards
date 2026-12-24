@@ -1,0 +1,33 @@
+article.min-w-0.space-y-3.rounded-xl.border.border-border.bg-card.p-4.scroll-mt-28 id=block.key data-kind=block.kind
+  - if block.title
+    = content_tag(heading, mark_script(block.title), class: "text-lg font-semibold")
+  - if block.model
+    p.text-xs.font-medium.text-muted-foreground data-model=block.model = mark_script(t("calligraphy.models.#{block.model}"))
+  - if block.body
+    p.text-sm.leading-relaxed = mark_script(block.body)
+  - if block.kind == "steps"
+    ol.calligraphy-steps.space-y-3.text-sm.leading-relaxed
+      - block.steps.each do |step|
+        li.min-h-7 = mark_script(step)
+  - elsif block.kind == "list"
+    ul.list-disc.space-y-1.pl-5.text-sm.leading-relaxed
+      - block.steps.each do |step|
+        li = mark_script(step)
+  - elsif block.kind == "contrast"
+    dl.grid.gap-3 class="sm:grid-cols-2"
+      - block.positions.each do |position|
+        .rounded-lg.border.border-border.p-3.space-y-1
+          dt.text-xs.font-medium.text-muted-foreground = mark_script(position.who)
+          dd.text-sm.leading-relaxed = mark_script(position.says)
+  - block.videos.each do |video|
+    = render("calligraphy/video", video:)
+  - if block.sheet || block.terms.any?
+    .flex.flex-wrap.gap-2
+      - if block.sheet
+        = calligraphy_sheet_link(t("calligraphy.open_sheet"), calligraphy_sheet_path(block.sheet))
+      - block.terms.each do |term|
+        - known = calligraphy_glossary[term]
+        = link_to dict_entry_path(text: term), class: CalligraphyHelper::CHIP, title: (HanScript.plain(known.gloss) if known) do
+          span lang="zh-TW" = term
+          - if known
+            span.ml-1.text-muted-foreground = mark_script(known.name)

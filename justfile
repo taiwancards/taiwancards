@@ -180,6 +180,11 @@ mirror-init: _require-db _require-mirror
     rm -f tmp/mirror.dump
     RAILS_ENV=production SECRET_KEY_BASE=mirror DATABASE_URL="$MIRROR_DATABASE_URL" bin/rails db:migrate
 
+# Apply the pending migrations to the Render database from this machine, before a content push
+[group('content')]
+migrate-prod: _require-db
+    RAILS_ENV=production SECRET_KEY_BASE=migrate PG_STATEMENT_TIMEOUT=0 PG_LOCK_TIMEOUT=10s DATABASE_URL="$PROD_DATABASE_URL" bin/rails db:migrate
+
 # Compute the content sync on the mirror and push the verified difference to Render
 [group('content')]
 push: _require-db _require-mirror

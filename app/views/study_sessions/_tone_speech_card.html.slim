@@ -35,7 +35,7 @@
 
       .text-5xl.font-semibold lang="zh-TW" = lexeme.text
       - if lexeme.meaning.present?
-        .text-sm.text-muted-foreground = lexeme.meaning
+        .text-sm.text-muted-foreground = shown_meaning(lexeme)
 
       .mx-auto.flex.w-fit.gap-1.rounded-2xl.bg-muted.p-1
         - syllables.each do |part|

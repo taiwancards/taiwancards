@@ -41,6 +41,9 @@
                           class: "size-10 object-contain", loading: "lazy"
                       - else
                         span.text-xs.text-muted-foreground —
+                  - if (scripts = script_viewer_path(char))
+                    td.px-2.py-1
+                      = link_to t("calligraphy.viewer.open"), scripts, class: "hit-area whitespace-nowrap text-sm text-brand hover:underline"
         p.text-xs.leading-relaxed.text-muted-foreground = t("hanzi.evolution_gap")
 
     section.space-y-4
@@ -123,7 +126,7 @@
                   = t("hanzi.misses")
             p.text-sm.leading-relaxed.text-muted-foreground = s.text(row)
 
-    section.space-y-4
+    section.han-model.space-y-4
       h2.text-lg.font-semibold = t("hanzi.strokes_title")
       = link_to t("nav.item_lede.copybook"), copybook_path, class: "inline-flex min-h-11 items-center text-sm text-brand hover:underline md:min-h-0"
       .rounded-2xl.border.p-4 class="border-amber-500/50 bg-amber-500/5"

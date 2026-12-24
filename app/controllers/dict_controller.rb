@@ -32,6 +32,7 @@ class DictController < ApplicationController
     ordered = @sort == "freq" ? scope.frequency_order : scope.curriculum_order
     page, = paginate(ordered, per_page: PER_PAGE, content_key: content_key)
     @entries = page.to_a
+    @places = @page == 1 ? Lexemes::PlaceSearch.new.call(Huayu::TypedQuery.normalize(@q)) : []
     load_progress(@entries)
   end
 
@@ -52,7 +53,7 @@ class DictController < ApplicationController
       neighbor ||= Lexeme.visible_to(current_user).find_by(id: @text) if @text.match?(/\A\d+\z/)
       return redirect_to(lexeme_page_path(neighbor)) if neighbor
 
-      return render(:missing, status: :not_found)
+      return show_place
     end
 
     return show_pointer(entry) if entry.pointer?
@@ -105,6 +106,15 @@ class DictController < ApplicationController
     return nil if spellings.empty?
 
     Lexeme.visible_to(current_user).where(kind: KINDS, text: spellings).in_order_of(:text, spellings).first
+  end
+
+  def show_place
+    @places = Lexemes::PlaceSearch.new.call(@text)
+    name = @places.first&.text
+    return render(:missing, status: :not_found) if name.nil? || name.length != @text.strip.length
+    return redirect_to(dict_entry_path(name)) if name != @text
+
+    render(:place)
   end
 
   def show_pointer(entry)

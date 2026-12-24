@@ -1,0 +1,23 @@
+.mx-auto.max-w-xl[
+  data-controller="part-radical"
+  data-action="keydown@document->part-radical#key pagehide@window->part-radical#send"
+  data-part-radical-items-value=character_parts_items(@items).to_json
+  data-part-radical-strokes-value=character_parts_strokes(@items).to_json
+  data-part-radical-mode-value=@mode
+  data-part-radical-level-value=@level
+  data-part-radical-url-value=practice_characters_path ]
+
+  .space-y-3.scroll-mt-16.scroll-mb-24 data-part-radical-target="round"
+    .flex.flex-col.items-center.gap-2.rounded-3xl.border.border-border.bg-card.px-4.py-3.text-center.shadow-sm
+      p.text-xs.text-muted-foreground.tabular-nums data-part-radical-target="progress"
+      .size-36.text-foreground[
+        role="img" lang="zh-TW" aria-label=t("character_parts.drawing")
+        data-part-radical-target="canvas" data-label=t("character_parts.drawing")
+        class="flex items-center justify-center text-[8rem] leading-none md:size-44" ]
+      = render("cue", name: "part-radical")
+
+    p.text-center.text-sm.text-muted-foreground = t("character_parts.radical_hint")
+    = render("tiles", name: "part-radical", count: Huayu::CharacterParts::OPTIONS, columns: "grid-cols-2 sm:grid-cols-4")
+    = render("feedback", name: "part-radical")
+
+  = render("done", name: "part-radical")

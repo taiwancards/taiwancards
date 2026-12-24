@@ -27,7 +27,7 @@
           span.text-3xl.font-bold lang="zh-TW" = @round[:noun].text
           span.text-xs.text-muted-foreground = reading_text(@round[:noun].spelled_pinyin)
           - if @round[:noun].meaning.present?
-            span.line-clamp-2.text-xs.text-muted-foreground = @round[:noun].meaning
+            span.line-clamp-2.text-xs.text-muted-foreground = shown_meaning(@round[:noun])
         = render("option", option: by_dir["right"]) if by_dir["right"]
         div
         = render("option", option: by_dir["down"]) if by_dir["down"]

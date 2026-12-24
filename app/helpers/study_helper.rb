@@ -59,9 +59,21 @@ module StudyHelper
 
   def meaning_senses(lexeme)
     meaning = lexeme.meaning.to_s.strip
-    return [meaning].compact_blank unless SPLIT_MEANING_KINDS.include?(lexeme.kind)
+    senses = SPLIT_MEANING_KINDS.include?(lexeme.kind) ? meaning.split(SENSE_SEPARATOR).map(&:strip) : [meaning]
+    senses.compact_blank.map { |sense| shown_gloss(sense, lexeme) }
+  end
 
-    meaning.split(SENSE_SEPARATOR).map(&:strip).compact_blank
+  def shown_meaning(lexeme) = shown_gloss(lexeme.meaning, lexeme)
+
+  def short_meaning(lexeme, limit)
+    Huayu::GlossReadings.new(lexeme).shortened(lexeme.meaning, limit)
+  end
+
+  def shown_gloss(gloss, lexeme = nil) = Huayu::GlossReadings.new(lexeme).marked(gloss)
+
+  def titled_meaning(lexeme)
+    system = {"zhuyin" => :zhuyin, "pinyin" => :pinyin}[readings_mode]
+    Huayu::GlossReadings.new(lexeme).plain(lexeme.meaning, system).presence
   end
 
   def main_reading(lexeme) = card_reading(lexeme.spoken_set.first)
@@ -75,7 +87,7 @@ module StudyHelper
       .reject { |reading| reading["pinyin"] == main["pinyin"] }
       .filter_map { |reading|
         meaning = senses.fetch(reading["pinyin"], []).filter_map { |sense| sense.meaning(I18n.locale) }.first
-        [card_reading(lexeme.spoken(reading)), unmarked_meaning(meaning, reading)] if meaning
+        [card_reading(lexeme.spoken(reading)), shown_gloss(unmarked_meaning(meaning, reading), lexeme)] if meaning
       }
       .first(OTHER_READINGS)
   end

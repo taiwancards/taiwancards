@@ -47,14 +47,12 @@ RSpec.describe Huayu::EtymologyTranslations do
       expect(profile.etymology_hint).to(eq("рот"))
       expect(profile.etymology_text).to(eq("Фоноидеограмма (形聲)."))
       expect(profile.etymology_type).to(eq("фоноидеограмма"))
-      expect(profile).to(be_etymology_translated)
     end
 
     I18n.with_locale(:en) do
       expect(profile.etymology_hint).to(eq("mouth"))
       expect(profile.etymology_text).to(eq("Phono-semantic compound."))
       expect(profile.etymology_type).to(eq("meaning + sound"))
-      expect(profile).not_to(be_etymology_translated)
     end
   end
 
@@ -70,7 +68,6 @@ RSpec.describe Huayu::EtymologyTranslations do
     I18n.with_locale(:ru) do
       expect(profile.etymology_hint).to(eq("flight of a dragon"))
       expect(profile.etymology_text).to(eq("Ideogrammic compound."))
-      expect(profile).not_to(be_etymology_translated)
     end
   end
 
@@ -143,17 +140,14 @@ RSpec.describe Huayu::EtymologyTranslations do
     I18n.with_locale(:en) do
       expect(profile.etymology_text).to(eq("Pictogram (象形): rotation (originally a spiral)."))
       expect(profile.etymology_hint).to(eq("a spiral"))
-      expect(profile).not_to(be_etymology_translated)
     end
 
     I18n.with_locale(:ru) do
       expect(profile.etymology_text).to(eq("Pictogram (象形): rotation (originally a spiral)."))
-      expect(profile).not_to(be_etymology_translated)
     end
 
     I18n.with_locale(:de) do
       expect(profile.etymology_text).to(eq("Piktogramm (象形): Drehung (ursprünglich eine Spirale)."))
-      expect(profile).to(be_etymology_translated)
     end
   end
 

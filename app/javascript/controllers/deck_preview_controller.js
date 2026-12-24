@@ -167,7 +167,7 @@ export default class extends Controller {
     this.panelTextTarget.href = entry.u || "#";
     this.panelKindTarget.textContent = entry.k || "";
     this.panelReadingTarget.textContent = entry.r || "";
-    this.panelMeaningTarget.textContent = entry.m || "";
+    this.panelMeaningTarget.innerHTML = entry.m || "";
     this.panelTocflTarget.textContent = entry.l || this.labelNoneValue;
     this.panelTbclTarget.textContent = entry.b || this.labelNoneValue;
     this.panelFreqTarget.textContent = entry.f || this.labelNoneValue;

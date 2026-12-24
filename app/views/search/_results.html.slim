@@ -1,6 +1,6 @@
 - if @query.blank?
   .px-4.py-6.text-center.text-sm.text-muted-foreground = t("search.prompt")
-- elsif @results.empty?
+- elsif @results.empty? && @places.empty?
   .px-4.py-6.text-center.text-sm.text-muted-foreground = t("search.empty", query: @query)
 - else
   ul.divide-y.divide-border
@@ -21,13 +21,16 @@
               - if lexeme.pointer?
                 .truncate.text-sm.text-muted-foreground = pointer_summary(lexeme)
               - elsif lexeme.meaning.present?
-                .truncate.text-sm.text-muted-foreground = lexeme.meaning
+                .truncate.text-sm.text-muted-foreground = shown_meaning(lexeme)
         - if path
           = link_to inner, path, class: "block min-w-0 flex-1", data: {search_target: "row"}
         - else
           .block.min-w-0.flex-1 = inner
         - if lexeme.word? || lexeme.character?
           = render("shared/quick_add", lexeme:)
+
+- if @places.present?
+  = render("places/results", results: @places, css: "border-t border-border p-3")
 
 - if @query.present?
   = link_to search_path(search_query_param(@query) => @query), class: "flex items-center gap-2 border-t border-border px-4 text-sm font-medium hover:bg-muted py-2.5" do

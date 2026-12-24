@@ -1,5 +1,5 @@
 doctype html
-html lang=I18n.locale class=html_preference_classes
+html lang=I18n.locale class=html_preference_classes data-han-font=html_font
   head
     meta charset="utf-8"
     meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"
@@ -18,7 +18,7 @@ html lang=I18n.locale class=html_preference_classes
     link rel="apple-touch-icon" href="/apple-touch-icon.png?v=6"
     link rel="manifest" href=pwa_manifest_path(locale: I18n.locale)
     = stylesheet_link_tag :app, "data-turbo-track": "reload"
-    = render "shared/han_font_boot"
+    = font_stylesheet
     = javascript_importmap_tags
 
   body.min-h-dvh.bg-background.text-foreground.antialiased data-controller="offline-boot page-view" data-page-view-url-value=page_view_path(locale: nil)
@@ -43,6 +43,7 @@ html lang=I18n.locale class=html_preference_classes
       = render "shared/footer"
     = render "shared/bottom_nav" unless content_for?(:without_tabs)
     = render "shared/desk_sheet" if authenticated?
+    div hidden=true data-controller="stored-font" data-stored-font-url-value=(profile_path if stored_font_wanted?)
     - if authenticated? && !content_for?(:full_bleed)
       = render "shared/local_reset"
       - unless impersonating?

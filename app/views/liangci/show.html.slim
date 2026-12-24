@@ -19,7 +19,7 @@
       - if @word
         = link_to t("liangci.as_word"), dict_entry_path(@entry.text), class: "hit-area rounded-full border border-border px-2.5 py-1 text-muted-foreground hover:bg-muted"
     = render("shared/course_taught", lesson: @taught_in)
-    p.text-base = @entry.meaning
+    p.text-base = shown_meaning(@entry)
     - if @entry.data.dig("notes", Locales.key).present?
       p.rounded-lg.border.border-border.bg-card.px-3.py-2.text-sm.text-muted-foreground
         = @entry.data.dig("notes", Locales.key)
@@ -42,7 +42,7 @@
                   span.text-base.font-normal.text-primary = @entry.text
                   span = noun.text
                 span.text-xs.text-muted-foreground = reading_text(noun.spelled_pinyin)
-              .truncate.text-sm.text-muted-foreground = noun.meaning
+              .truncate.text-sm.text-muted-foreground = shown_meaning(noun)
             - if Array(noun.data["classifiers"]).any? { |row| row["text"] == @entry.text && row["main"] }
               span.shrink-0.text-xs.text-muted-foreground = t("liangci.main_short")
 
@@ -65,4 +65,4 @@
                   span.text-primary = @entry.text
                   span = example.noun.text
                 span>  —
-                = example.noun.meaning
+                = shown_meaning(example.noun)

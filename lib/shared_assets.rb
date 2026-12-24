@@ -1,7 +1,8 @@
 # frozen_string_literal: true
 
 module SharedAssets
-  MOUNTS = %w[fonts json packs].freeze
+  MOUNTS = %w[fonts json packs calligraphy].freeze
+  LOCAL_IN_DEVELOPMENT = %w[calligraphy].freeze
   PACKS = "packs"
   MANIFEST = "manifest.json"
   MANIFEST_CACHE_CONTROL = "public, max-age=60"
@@ -22,7 +23,7 @@ module SharedAssets
 
   def url_for(mount, name)
     path = "/#{mount}/#{name}"
-    return path if base_url.nil?
+    return path if base_url.nil? || (Rails.env.development? && LOCAL_IN_DEVELOPMENT.include?(mount))
 
     "#{base_url}#{path}#{stamp(mount, name)}"
   end

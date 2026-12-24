@@ -123,7 +123,7 @@
                   .h-full.rounded-full.transition-all.duration-700 style="width:0" data-role="bar"
         .font-semibold class=prompt_size(@lexeme.text) lang="zh-TW" = hanzi(@lexeme.text)
         - if @lexeme.meaning.present?
-          .mt-1.line-clamp-1.text-xs.text-muted-foreground = @lexeme.meaning
+          .mt-1.line-clamp-1.text-xs.text-muted-foreground = shown_meaning(@lexeme)
         .mt-3.flex.flex-wrap.justify-center.gap-2
           - @syllables.each_with_index do |syllable, index|
             button.relative.flex.min-w-16.flex-col.items-center.overflow-hidden.rounded-xl.border-2.border-border.px-2.transition-colors[

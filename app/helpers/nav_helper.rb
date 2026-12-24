@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 module NavHelper
-  Item = Data.define(:icon, :label, :path, :tabs) do
+  Item = Data.define(:icon, :label, :path, :tabs, :inner) do
     def paths = tabs.empty? ? [path] : tabs.map(&:path)
 
     def pages = tabs.empty? ? [[path, icon, label]] : tabs.map { |tab| [tab.path, icon, tab.title] }
@@ -47,12 +47,13 @@ module NavHelper
     end
   end
 
-  def nav_item(icon, label, path, tabs: [])
+  def nav_item(icon, label, path, tabs: [], inner: [])
     Item.new(
       icon:,
       label:,
       path:,
-      tabs: tabs.map { |tab_label, tab_path, title| Tab.new(label: tab_label, title: title || label, path: tab_path) }
+      tabs: tabs.map { |tab_label, tab_path, title| Tab.new(label: tab_label, title: title || label, path: tab_path) },
+      inner:
     )
   end
 
@@ -148,6 +149,8 @@ module NavHelper
           [t("nav.hanzi"), hanzi_path, t("nav.hanzi")]
         ]
       ),
+      calligraphy_item,
+      nav_item(:characters, t("nav.character_parts"), practice_characters_path),
       nav_item(:keyboard, t("nav.typing"), practice_typing_path),
       nav_item(
         :keyboard,
@@ -161,6 +164,19 @@ module NavHelper
       nav_item(:characters, t("nav.variants"), variants_path),
       (nav_item(:characters, t("kanji_bridge.nav"), kanji_path) if Locales.kanji_bridge?)
     ].compact
+  end
+
+  def calligraphy_item
+    pages = Huayu::Calligraphy.listed
+    return if pages.empty?
+
+    nav_item(
+      :pencil,
+      t("nav.calligraphy"),
+      calligraphy_path,
+      tabs: pages.map { |page| [calligraphy_tab(page), calligraphy_page_path(page), calligraphy_title(page)] },
+      inner: Huayu::Calligraphy.listed_scripts.map { |script| calligraphy_page_path(script) }
+    )
   end
 
   def tocfl_items
@@ -271,7 +287,7 @@ module NavHelper
     words.compact.uniq.join(" ").downcase
   end
 
-  def nav_item_active?(item) = item.paths.any? { |path| current_page?(path) }
+  def nav_item_active?(item) = [*item.paths, *item.inner].any? { |path| current_page?(path) }
 
   def nav_entry_active?(entry)
     if entry[:type] == :menu

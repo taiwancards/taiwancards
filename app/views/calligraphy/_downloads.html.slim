@@ -1,0 +1,18 @@
+- downloads = Huayu::Calligraphy.downloads(local_assigns.fetch(:page))
+- if downloads.any?
+  section.space-y-3
+    h2.text-lg.font-semibold = t("calligraphy.downloads")
+    .grid.items-start.gap-4 class="sm:grid-cols-2 lg:grid-cols-3"
+      - downloads.each do |download|
+        article.min-w-0.space-y-2.rounded-xl.border.border-border.bg-card.p-4.text-sm data-download=download.id
+          h3.text-lg.font-semibold lang="zh-TW" = download.title
+          - if download.inside
+            p.leading-relaxed = mark_script(download.inside)
+          - if download.pages && download.megabytes
+            p.text-muted-foreground = t("calligraphy.download_size", pages: download.pages, size: file_size(download.megabytes))
+          .flex.flex-wrap.gap-2
+            - if download.taken?
+              - download.file_urls.each.with_index(1) do |url, number|
+                = link_to [t("calligraphy.download"), (number if download.files.many?)].compact.join(" "), url, class: CalligraphyHelper::BUTTON, target: "_blank", rel: "noopener"
+            - else
+              = link_to t("calligraphy.open_page"), download.url, class: CalligraphyHelper::BUTTON, rel: "noopener"

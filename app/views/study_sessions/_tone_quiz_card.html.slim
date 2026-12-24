@@ -38,7 +38,7 @@
               = t("study.tone_quiz.ask")
             .text-5xl.font-semibold lang="zh-TW" = lexeme.text
             - if lexeme.meaning.present?
-              .text-sm.text-muted-foreground = lexeme.meaning
+              .text-sm.text-muted-foreground = shown_meaning(lexeme)
             .text-base.font-semibold.min-h-6 data-card-tone-quiz-target="result"
 
   p.mx-auto.mt-4.max-w-3xl.text-center.text-xs.text-muted-foreground = t("study.tone_quiz.hint")

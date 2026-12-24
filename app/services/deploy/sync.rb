@@ -37,7 +37,7 @@ module Deploy
       return @skipped << "#{step.name} (account)" if content_only? && SyncSteps::USER_TABLE_STEPS.include?(step.name)
 
       sources = step.sources
-      return @skipped << "#{step.name} (absent)" if sources.none?(&:exist?)
+      return @skipped << "#{step.name} (absent)" if step.absent?
 
       guard = SyncGuard.new(step.name, sources + step.code_paths)
       return @skipped << step.name unless guard.stale?

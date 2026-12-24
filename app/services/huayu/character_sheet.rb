@@ -161,6 +161,10 @@ module Huayu
       end
     end
 
+    def main_readings(chars, inside: characters)
+      reading_groups(chars, character_lexemes(chars), inside:).transform_values { |groups| groups.dig(0, 0, "zhuyin") }
+    end
+
     def sentence_candidates(limit)
       chars = characters
       lexemes = character_lexemes(chars)
@@ -264,6 +268,7 @@ module Huayu
         data["lat"].nil? &&
         data["register"] == NEUTRAL &&
         !FOREIGN_DOMAINS.include?(data["domain"]) &&
+        !intimate_or_rude?(data) &&
         (!english.to_s.match?(NAMED) || NAMED_DOMAINS.include?(data["domain"]))
     end
 
@@ -280,7 +285,7 @@ module Huayu
       everyday = everyday_rows.select do |_, data, _|
         tiers.cover?(data["tier"].to_i) &&
           data["lat"].nil? &&
-          data["register"] != VULGAR &&
+          !intimate_or_rude?(data) &&
           !LIFE_EXCLUDED_DOMAINS.include?(data["domain"])
       end
 
@@ -293,16 +298,24 @@ module Huayu
 
     def unfit_words
       @unfit_words ||= everyday_rows
-        .select { |_, data, _| data["register"] == VULGAR || UNFIT_DOMAINS.include?(data["domain"]) }
+        .select { |_, data, _| unfit?(data) }
         .to_set(&:first)
+    end
+
+    def unfit?(data)
+      UNFIT_DOMAINS.include?(data["domain"]) || (intimate_or_rude?(data) && data["homonym"] != true)
+    end
+
+    def intimate_or_rude?(data)
+      data["register"] == VULGAR || data["insult"] == true || data["domain"] == Lexeme::INTIMATE_TOPIC
     end
 
     def excluded_words = @excluded_words ||= DATA.value.fetch("excluded_words", []).to_set
 
     def marker_words = @marker_words ||= ChinaMarker.active.pluck(:word).to_set
 
-    def reading_groups(chars, lexemes)
-      @inside = chars.to_set
+    def reading_groups(chars, lexemes, inside: chars)
+      @inside = inside.to_set
       links = LexemeLink
         .where(child_id: lexemes.values.map(&:id))
         .joins(:parent)
@@ -552,7 +565,7 @@ module Huayu
         semantic:,
         semantic_meaning: semantic && component_meaning(char, semantic, components[semantic]),
         phonetic:,
-        phonetic_zhuyin: phonetic && first(components[phonetic]&.readings&.dig("zhuyin")).presence,
+        phonetic_zhuyin: phonetic && full_tone(components[phonetic]),
         cangjie_parts: lexeme.data["cangjie"].to_s.downcase.chars.filter_map { |letter|
           (part = CANGJIE[letter.ord - 97]) && [part, letter.upcase]
         },
@@ -667,6 +680,16 @@ module Huayu
     def useful_phonetics = @useful_phonetics ||= DATA.value.fetch("useful_phonetics", []).to_set
 
     def first(value) = value.to_s.split(ALTERNATIVES).first.to_s.strip
+
+    def full_tone(component)
+      own = first(component&.readings&.dig("zhuyin")).presence
+      return own unless own&.start_with?(ReadingQuery::NEUTRAL)
+
+      component.reading_set.map { |reading| first(reading["zhuyin"]) }.find { |reading|
+        !reading.start_with?(ReadingQuery::NEUTRAL)
+      } ||
+        own
+    end
 
     def short(value) = joined(gloss_parts(value))
 

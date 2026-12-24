@@ -2,49 +2,39 @@
 
 module Fonts
   class Slicer
-    RANGES = "U+0020-007E,U+00A0-00FF,U+2000-206F,U+3000-303F,U+FF00-FFEF," \
-      "U+3105-312F,U+31A0-31BF,U+02C7,U+02CA,U+02CB,U+02D9"
+    ZHUYIN = "U+02C7,U+02CA,U+02CB,U+02D9,U+3105-312F,U+31A0-31BF"
+    RANGES = "U+0020-007E,U+00A0-00FF,U+2000-206F,U+3000-303F,U+FF00-FFEF"
     UI_GLYPHS = "U+81FA"
     CORE_SIZE = 300
     SLICE_SIZE = 1200
 
-    def initialize(workspace)
-      @workspace = workspace
-    end
+    FORMATS = {".woff2" => "woff2", ".ttf" => "truetype", ".otf" => "opentype"}.freeze
 
-    def prepare_python
-      venv = @workspace.join("venv")
-      return nil unless system("python3", "-m", "venv", venv.to_s, out: File::NULL, err: File::NULL)
-
-      pip = venv.join("bin/pip")
-      return nil unless system(pip.to_s, "install", "-q", "fonttools", "brotli", out: File::NULL, err: File::NULL)
-
-      venv.join("bin/pyftsubset")
+    def initialize(toolbox, hinting: true, zhuyin: true)
+      @toolbox = toolbox
+      @hinting = hinting
+      @zhuyin = zhuyin
     end
 
     def plan
-      pinned = expand("#{RANGES},#{UI_GLYPHS}")
+      pinned = expand("#{RANGES},#{ZHUYIN},#{UI_GLYPHS}")
       characters = ordered_characters
       core = (pinned + characters.first(CORE_SIZE).map(&:ord)).uniq.sort
       rest = characters.drop(CORE_SIZE).map(&:ord).uniq - core
       [core, rest.each_slice(SLICE_SIZE).map(&:sort)]
     end
 
-    def slice(python:, ttf:, plan:, prefix:, directory:)
+    def slice(source:, plan:, prefix:, directory:)
+      covered = @toolbox.coverage(source).to_set
+      covered -= expand(ZHUYIN) unless @zhuyin
       core, slices = plan
-      faces = [[build(python, ttf, core, "#{prefix}-core", directory), core]]
-      slices.each_with_index do |points, index|
-        faces << [build(python, ttf, points, format("%s-%02d", prefix, index + 1), directory), points]
+      parts = [["#{prefix}-core", core]]
+      slices.each.with_index(1) { |points, index| parts << [format("%s-%02d", prefix, index), points] }
+
+      parts.filter_map do |name, points|
+        present = points.select { |point| covered.include?(point) }
+        [build(source, present, name, directory), present] if present.any?
       end
-
-      faces
-    end
-
-    def mark(python:, ttf:, character:)
-      target = @workspace.join("mark-#{character.ord.to_s(16)}.woff2")
-      raise "pyftsubset failed for the #{character} mark" unless subset(python, ttf, [character.ord], target)
-
-      "data:font/woff2;base64,#{Base64.strict_encode64(target.binread)}"
     end
 
     def face(family:, weight:, source:, points:)
@@ -54,8 +44,7 @@ module Fonts
           font-style: normal;
           font-weight: #{weight};
           font-display: swap;
-          src: url("#{source}") format('woff2');
-          unicode-range: #{unicode_range(points)};
+          src: url("#{source}") format('#{FORMATS.fetch(File.extname(source))}');#{range_line(points)}
         }
       CSS
     end
@@ -105,27 +94,16 @@ module Fonts
       }
     end
 
-    def build(python, ttf, points, prefix, directory)
-      scratch = @workspace.join("#{prefix}.woff2")
-      raise "pyftsubset failed for #{prefix}" unless subset(python, ttf, points, scratch)
-
-      name = "#{prefix}-#{Digest::SHA256.file(scratch).hexdigest[0, 8]}.woff2"
-      FileUtils.mv(scratch, directory.join(name))
-      name
+    def build(source, points, name, directory)
+      scratch = directory.join("#{name}.woff2")
+      @toolbox.subset(source, points, scratch, hinting: @hinting)
+      target = directory.join("#{name}-#{Digest::SHA256.file(scratch).hexdigest[0, 8]}.woff2")
+      FileUtils.mv(scratch, target)
+      target
     end
 
-    def subset(python, ttf, points, target)
-      system(
-        python.to_s,
-        ttf.to_s,
-        "--unicodes=#{points.map { |point| format("U+%04X", point) }.join(",")}",
-        "--flavor=woff2",
-        "--layout-features=*",
-        "--name-IDs=*",
-        "--output-file=#{target}",
-        out: File::NULL,
-        err: File::NULL
-      )
+    def range_line(points)
+      points && "\n  unicode-range: #{unicode_range(points)};"
     end
 
     def unicode_range(points)

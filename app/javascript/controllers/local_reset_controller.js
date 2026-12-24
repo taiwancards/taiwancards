@@ -7,7 +7,6 @@ const KEYS = [
   "graded.translations",
   "cangjie.progress",
   "audio.rate",
-  "han-font",
   "character-sheet",
   "reading.size",
   "course-persona",

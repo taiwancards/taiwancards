@@ -33,7 +33,7 @@
       - if @lesson
         = link_to t("zhuci.as_grammar"), grammar_lesson_path(@lesson.slug), class: "hit-area rounded-full border border-border px-2.5 py-1 text-muted-foreground hover:bg-muted"
     = render("shared/course_taught", lesson: @taught_in)
-    p.text-base.leading-relaxed = @entry.meaning
+    p.text-base.leading-relaxed = shown_meaning(@entry)
 
   - force = @entry.data.dig("force", locale).presence
   - if force

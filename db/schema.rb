@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_22_120000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_24_190000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension("pg_catalog.plpgsql")
   enable_extension("pg_trgm")
@@ -532,6 +532,20 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_22_120000) do
     t.index(["user_id"], name: "index_placement_tests_on_user_id")
   end
 
+  create_table("places", force: :cascade) do |t|
+    t.string("text", null: false)
+    t.string("kind", null: false)
+    t.string("county")
+    t.string("township")
+    t.string("trust", null: false)
+    t.string("pinyin")
+    t.string("zhuyin")
+    t.string("name_en")
+    t.float("latitude", limit: 24)
+    t.float("longitude", limit: 24)
+    t.index(["text", "trust"], name: "index_places_on_text_and_trust", opclass: {text: :varchar_pattern_ops})
+  end
+
   create_table("pronunciation_attempts", force: :cascade) do |t|
     t.string("best_match")
     t.datetime("created_at", null: false)
@@ -889,6 +903,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_22_120000) do
     t.datetime("reminders_off_at")
     t.string("country")
     t.string("changelog_seen_version")
+    t.string("han_font", default: "tw_kai", null: false)
     t.index("lower((email)::text)", name: "index_users_on_lower_email", unique: true)
     t.index(["google_uid"], name: "index_users_on_google_uid", unique: true, where: "(google_uid IS NOT NULL)")
   end

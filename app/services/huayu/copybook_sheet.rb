@@ -8,47 +8,86 @@ module Huayu
     ALTERNATIVES = " / "
     LEVELS = (1..7)
     TEXT_LIMIT = 200
-    PER_SHEET = 30
+    SAMPLE = "永"
+    STANDARD = JsonData.new("huayu/moe4808.json", default: [])
+    FONT_GAPS = {"seal" => %w[彞]}.freeze
 
     Entry = Data.define(:text, :zhuyin, :strokes)
 
-    def initialize(level: nil, deck: nil, text: nil, part: 1)
+    def self.scripts
+      CopybookLayout::SCRIPTS.select { |script| Calligraphy::FONTS.exclude?(script) || printable?(script) }
+    end
+
+    def self.printable?(script)
+      Calligraphy.font(script) && Calligraphy.label(script == "seal" ? "seal_general" : "clerical_font")
+    end
+
+    private_class_method :printable?
+
+    def initialize(level: nil, deck: nil, text: nil, part: 1, layout: CopybookLayout.new)
       @level = level
       @deck = deck
       @text = text.to_s.strip.first(TEXT_LIMIT)
       @part = part.to_i
+      @layout = layout
     end
 
     def entries
-      @entries ||= readings.slice(*shown).map do |char, zhuyin|
-        Entry.new(text: char, zhuyin:, strokes: JSON.parse(StrokeData.raw(char)).fetch("strokes"))
-      end
+      @entries ||= readings.slice(*shown).map { |char, zhuyin| Entry.new(text: char, zhuyin:, strokes: strokes(char)) }
     end
 
-    def missing = characters - drawn
+    def missing = characters.reject { |char| drawable?(char) }
 
     def total = drawn.size
+
+    def label
+      return if @layout.regular?
+
+      Calligraphy.label(@layout.script == "seal" ? Calligraphy.seal_label(shown) : "clerical_font")
+    end
 
     def part = @part.clamp(1, parts.size.clamp(1, nil))
 
     def parts
-      @parts ||= drawn.each_slice(PER_SHEET).with_index.map { |chars, index|
-        first = (index * PER_SHEET) + 1
+      @parts ||= drawn.each_slice(per_part).with_index.map { |chars, index|
+        first = (index * per_part) + 1
         first..(first + chars.size - 1)
       }
     end
 
     private
 
-    def shown = drawn.each_slice(PER_SHEET).to_a.fetch(part - 1, [])
+    def per_part = @layout.per_part
 
-    def drawn = @drawn ||= characters.select { |char| StrokeData.has?(char) }
+    def shown = drawn.each_slice(per_part).to_a.fetch(part - 1, [])
+
+    def drawn
+      @drawn ||= if @layout.ruler?
+        []
+      elsif @layout.sizes?
+        characters.select { |char| drawable?(char) }.first(1)
+      else
+        characters.select { |char| drawable?(char) }
+      end
+    end
+
+    def drawable?(char)
+      return StrokeData.has?(char) if @layout.regular?
+
+      standard.include?(char) && FONT_GAPS.fetch(@layout.script, []).exclude?(char)
+    end
+
+    def standard = @standard ||= STANDARD.value.to_set
+
+    def strokes(char) = @layout.regular? ? JSON.parse(StrokeData.raw(char)).fetch("strokes") : []
 
     def characters = @characters ||= source.map(&:first).uniq
 
     def source
-      @source ||= if @text.present?
-        typed
+      @source ||= if @layout.ruler?
+        []
+      elsif @text.present? || @layout.sizes?
+        typed(@text.presence || SAMPLE)
       elsif @deck
         collected
       else
@@ -56,9 +95,9 @@ module Huayu
       end
     end
 
-    def typed
-      line = SentenceReadings.new.call([@text])[@text]
-      aligned(@text, SpokenTones.base(line&.zhuyin))
+    def typed(text)
+      line = SentenceReadings.new.call([text])[text]
+      aligned(text, SpokenTones.base(line&.zhuyin))
     end
 
     def collected
@@ -68,10 +107,10 @@ module Huayu
         .flat_map { |text, readings| aligned(text, first(readings.to_h["zhuyin"])) }
     end
 
-    def listed
-      ContentCache
-        .fetch("copybook", "level", @level) { CharacterSheet.new(level: @level).characters }
-        .map { |char| [char, nil] }
+    def listed = level_characters(@level).map { |char| [char, nil] }
+
+    def level_characters(level)
+      ContentCache.fetch("copybook", "level", level) { CharacterSheet.new(level:).characters }
     end
 
     def aligned(text, zhuyin)
@@ -101,11 +140,17 @@ module Huayu
     end
 
     def taught
-      @taught ||= ContentCache.fetch("copybook", "taught") do
-        CharacterSheet.levels.reverse.flat_map { |level| CharacterSheet.new(level:).rows }.to_h { |row|
-          [row.text, row.main.zhuyin]
-        }
-      end
+      @taught ||= CharacterSheet
+        .levels
+        .sort_by { |level| level == @level ? 0 : level }
+        .each_with_object({}) do |level, found|
+          missing = shown - found.keys
+          break found if missing.empty?
+
+          inside = level_characters(level)
+          chars = inside & missing
+          found.merge!(CharacterSheet.new(level:).main_readings(chars, inside:)) if chars.any?
+        end
     end
 
     def first(value) = value.to_s.split(ALTERNATIVES).first.to_s.strip

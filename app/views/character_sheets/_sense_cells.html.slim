@@ -1,4 +1,4 @@
-td.sheet-meaning lang=own_text_lang = reading.meaning
+td.sheet-meaning lang=own_text_lang = shown_gloss(reading.meaning)
 td.sheet-words
   - reading.words.each_with_index do |word, index|
     .sheet-word data-column=("word3" if index == 2)
@@ -7,7 +7,7 @@ td.sheet-words
         span.zhuyin.sheet-small lang="zh-TW" = reading_text(word.zhuyin)
         span.pinyin.sheet-small lang="zh-Latn" = reading_text(word.pinyin)
       - if word.meaning
-        span.sheet-gloss lang=own_text_lang = word.meaning
+        span.sheet-gloss lang=own_text_lang = shown_gloss(word.meaning)
   - if reading.note
     .sheet-note
       span.sheet-note-label = t("character_sheet.labels.#{reading.note.label}", char: reading.note.target)

@@ -1,0 +1,5 @@
+- blocks = local_assigns.fetch(:blocks)
+- heading = local_assigns.fetch(:heading, :h2)
+- if blocks.any?
+  .grid.items-start.gap-4 class="lg:grid-cols-2"
+    = render(partial: "calligraphy/block", collection: blocks, locals: {heading:})

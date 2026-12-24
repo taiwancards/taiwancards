@@ -1,0 +1,20 @@
+id:
+  han_fonts:
+    lede: "Pilih fon untuk hanzi di seluruh situs. Lembar latihan dan panduan goresan selalu memakai TW-Kai, karena bentuk itulah yang ditiru saat menulis."
+    categories:
+      reading:
+        title: "Untuk membaca"
+        note: "Cocok untuk sehari-hari: setiap hanzi mudah dibedakan di semua halaman."
+      beauty:
+        title: "Untuk keindahan"
+        note: "Fon ini indah dilihat, tetapi bukan pilihan terbaik untuk tampilan situs dan belajar sehari-hari. Kamu tetap boleh memakainya."
+    maker: "Pembuat"
+    details: "Tentang fon ini"
+    seen: "Gayanya"
+    suits: "Cocok untuk"
+    recommended: "Disarankan"
+    chosen: "Fonmu"
+    apply: "Pakai fon ini"
+    download: "Unduh %{size} dan pakai"
+    loading: "Fon sedang diunduh…"
+    failed: "Fon gagal diunduh, jadi fon yang sekarang tetap dipakai. Periksa koneksi lalu coba lagi."

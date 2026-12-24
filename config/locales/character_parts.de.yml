@@ -1,0 +1,37 @@
+de:
+  nav:
+    character_parts: "Zeichen aus Teilen"
+    tab:
+      practice-characters: "Teile"
+    item_lede:
+      practice-characters: "Das fehlende Radikal finden, ein Zeichen zusammensetzen, alle Zeichen mit einem gemeinsamen Teil finden."
+  character_parts:
+    title: "Zeichen aus Teilen"
+    lede: "Zeichen sind aus Teilen zusammengesetzt. Finde heraus, welche zusammengehören."
+    modes_label: "Übung"
+    levels_label: "Stufe"
+    modes:
+      radical: "Welches Radikal?"
+      build: "Zeichen zusammensetzen"
+      family: "Ein Teil, viele Zeichen"
+    drawing: "Das Zeichen ohne sein Radikal"
+    radical_hint: "Welches Radikal gehört an die leere Stelle?"
+    build_hint:
+      row: "Tippe die beiden Teile von links nach rechts an."
+      column: "Tippe die beiden Teile von oben nach unten an."
+    slot: "Platz %{number}"
+    family_hint: "Welche Radikale ergeben zusammen mit %{part} ein Zeichen? Finde alle."
+    found: "Gefunden: %{found} von %{total}"
+    made: "Mit %{part} ist es ein anderes Zeichen:"
+    none: "Kein Zeichen hat %{part} an dieser Stelle."
+    why_meaning: "In %{char} ist %{part} der Teil für die Bedeutung: „%{meaning}“."
+    why_listed: "Das Radikal von %{char} ist %{part}, „%{meaning}“. Darunter steht das Zeichen im Wörterbuch."
+    correct: "Richtig!"
+    wrong_order: "Die Teile stimmen, aber die Reihenfolge ist umgekehrt."
+    other: "Diese Teile ergeben ein anderes Zeichen:"
+    neither: "Diese beiden Teile ergeben das gesuchte Zeichen nicht. Es besteht aus:"
+    load_failed: "Die Zeichnung konnte nicht geladen werden. Weiter mit dem nächsten Zeichen."
+    empty: "Wähle eine andere Stufe oder eine andere Übung."
+    next: "Weiter"
+    again: "Noch eine Runde"
+    results: "Deine Antworten: richtig / gefragt"

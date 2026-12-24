@@ -1,5 +1,82 @@
 id:
   features:
+    showcase:
+      heading: "Seluruh Taiwan dalam satu kamus"
+      lede: "Tempel teks Taiwan apa saja: teksnya langsung terbagi jadi kata-kata, dan setiap kata terbuka sekali ketuk. Bahkan nama desa, bahkan slang yang baru muncul."
+      kinds:
+        abbreviation: "singkatan"
+        place: "tempat"
+        hokkien: "dari Hokkien"
+        food: "makanan"
+        everyday: "sehari-hari"
+        slang: "slang"
+      switch: "Contoh teks"
+      pause: "Jeda"
+      play: "Putar"
+      passages:
+        market:
+          label: "Pasar"
+          translation: "Hari ini nggak perlu lewat Terowongan Hsuehshan, tapi tetap bisa beli daun bawang Sanxing asli dan bebek asap Yilan yang makin dikunyah makin gurih. Praktis banget! Nggak sabar nunggu acara berikutnya buat berburu barang bagus lagi."
+          caption: "Pengunjung bazar hasil tani Yilan di New Taipei, 2019, seperti dituturkan pemkot"
+        train:
+          label: "Kereta"
+          translation: "Tahun lalu Kereta Api Taiwan menjual hampir 9 juta bento, itu nggak gampang, lho! Toko bento terbesar se-Taiwan ya Kereta Api Taiwan."
+          caption: "Seorang anggota parlemen kepada pimpinan Kereta Api Taiwan, Yuan Legislatif, 2024"
+        typhoon:
+          label: "Topan"
+          translation: "Warganet di mana-mana merengek di Facebook, memuji kepala daerahnya ganteng atau cantik, semua itu biar libur topan diputuskan dengan longgar…"
+          caption: "Seorang anggota parlemen kepada Menteri Tenaga Kerja, Yuan Legislatif, 2024"
+        chips:
+          label: "TSMC"
+          translation: "Lihat, tahun 2023 ada 2.463 bayi lahir dari karyawan pabrik TSMC di Taiwan, 1,8% dari semua bayi baru lahir di sini. Padahal itu perusahaan swasta, lho!"
+          caption: "Seorang anggota parlemen, Yuan Legislatif, 2024"
+      glosses:
+        雪隧: "Terowongan Hsuehshan, jalan ke Yilan"
+        正港: "asli (dari Hokkien Taiwan)"
+        三星蔥: "daun bawang Sanxing, kebanggaan Yilan"
+        宜蘭: "Yilan, kabupaten di balik gunung dari Taipei"
+        鴨賞: "bebek asin asap khas Yilan"
+        好康: "untung, barang bagus (dari Hokkien Taiwan)"
+        臺鐵: "Kereta Api Taiwan, singkatan 臺灣鐵路"
+        便當: "bento, nasi kotak; serapan dari Jepang"
+        間: "kata bilangan untuk toko; 最大間 = yang terbesar"
+        便當店: "toko bento, ada di tiap jalan"
+        敲碗: "merengek minta, harfiah “mengetuk mangkuk”"
+        首長: "kepala daerah, wali kota atau bupati"
+        颱風假: "libur topan: tak kerja, tak sekolah"
+        從寬: "dengan longgar, murah hati"
+        臺積電: "TSMC, singkatan dari 臺灣積體電路"
+        廠區: "area pabrik"
+        新生兒: "bayi baru lahir"
+        耶: "“lho!”, partikel khas Taiwan"
+      tiles:
+        places:
+          title: "Geografi"
+          body: "Dari kabupaten sampai desa, jalan, dan kuil terkecil"
+        history:
+          title: "Sejarah dan politik"
+          body: "Dari darurat militer sampai diplomasi"
+        life:
+          title: "Keseharian dan makanan"
+          body: "Hal-hal yang kamu temui tiap hari"
+        faith:
+          title: "Kepercayaan dan tradisi"
+          body: "Dewa, arwah, dan perayaan kuil"
+        hokkien:
+          title: "Dari bahasa Hokkien"
+          body: "Hokkien Taiwan dalam obrolan sehari-hari"
+        japanese:
+          title: "Dari bahasa Jepang"
+          body: "Sudah lama dipinjam, kini terasa lokal"
+        slang:
+          title: "Slang"
+          body: "Meme, chat, dan kolom komentar"
+        love:
+          title: "Kencan, seks, LGBT"
+          body: "Seperti yang benar-benar diucapkan orang"
+      closing:
+        lead: "Kata dan ungkapan asli, persis seperti orang Taiwan bicara dan menulis."
+        rest: "Banyak yang tidak ada di buku pelajaran maupun kamus-kamus besar, apalagi desa dan jalan-jalan ini: hampir semuanya tidak ada. Di sini semuanya ada di satu tempat, dan di setiap rilis katanya bertambah dan pemisahan teksnya makin tepat."
     trust:
       heading: "Sains dan kerja keras, bukan AI slop"
       items:

@@ -1,0 +1,10 @@
+.calligraphy-page.py-6.space-y-8
+  = render("calligraphy/head", page: "works")
+  - if @scripts.many?
+    nav.flex.flex-wrap.gap-2 aria-label=calligraphy_title("scripts")
+      - [nil, *@scripts].each do |script|
+        = link_to script ? calligraphy_title(script) : t("calligraphy.all_scripts"), calligraphy_works_path(script:),
+          class: class_names(CalligraphyHelper::CHIP, "bg-muted font-medium" => script == @chosen),
+          aria: {current: ("true" if script == @chosen)}
+  .grid.items-start.gap-4 class="sm:grid-cols-2 lg:grid-cols-3"
+    = render(partial: "calligraphy/work", collection: @works)

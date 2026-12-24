@@ -42,7 +42,21 @@ RSpec.describe LevelBadgesHelper do
     end
 
     it "names the novice levels the way the lists do" do
-      expect(helper.level_badges(word("難喝", {"tocfl" => 2}))).to(include("≈TOCFL Novice 2"))
+      expect(helper.level_badges(word("難喝", {"tbcl_grade" => 1, "tocfl" => 2, "tocfl_via" => 1}))).to(
+        include("≈TOCFL Novice 2")
+      )
+    end
+
+    it "keeps back a low level that only the pieces speak for" do
+      expect(helper.level_badges(word("自用", {"tbcl" => 1, "tocfl" => 4}))).to(eq(""))
+      expect(helper.level_badges(word("大一", {"tbcl" => 3, "tocfl" => 4, "tocfl_via" => 3}))).to(eq(""))
+    end
+
+    it "does not name a TBCL grade that it keeps back" do
+      badges = helper.level_badges(word("讀牌", {"tbcl" => 4, "tocfl" => 5, "tocfl_via" => 4}))
+
+      expect(badges).to(include("≈TOCFL B1"))
+      expect(badges).not_to(include("TBCL"))
     end
 
     it "marks a level read off the pieces as approximate and does not link it" do
@@ -66,13 +80,13 @@ RSpec.describe LevelBadgesHelper do
       expect(badges).to(include("/tbcl/3"))
     end
 
-    it "keeps a collocation approximate even when every word of it is covered" do
-      collocation = composite(:collocation, "邊關")
+    it "takes the level of a collocation from its own estimate, not from the sentence profile" do
+      collocation = composite(:collocation, "邊關", {"tbcl" => 6})
       profile = SentenceProfile.create!(lexeme: collocation, difficulty: 1, tbcl_index: 2, tbcl_exact: true)
 
       badges = helper.level_badges(collocation, profile:)
 
-      expect(badges).to(include("≈TBCL 2"))
+      expect(badges).to(include("≈TBCL 6"))
       expect(badges).not_to(include("href"))
     end
 

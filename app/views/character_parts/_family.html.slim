@@ -1,0 +1,27 @@
+.mx-auto.max-w-xl[
+  data-controller="part-family"
+  data-action="keydown@document->part-family#key pagehide@window->part-family#send"
+  data-part-family-items-value=character_parts_items(@items).to_json
+  data-part-family-mode-value=@mode
+  data-part-family-level-value=@level
+  data-part-family-url-value=practice_characters_path ]
+
+  .space-y-3.scroll-mt-16.scroll-mb-24 data-part-family-target="round"
+    .flex.flex-col.items-center.gap-2.rounded-3xl.border.border-border.bg-card.px-4.py-3.text-center.shadow-sm
+      p.text-xs.text-muted-foreground.tabular-nums data-part-family-target="progress"
+      p.text-7xl.leading-tight lang="zh-TW" data-part-family-target="part"
+      p.text-sm data-part-family-target="hint"
+      p.text-sm.font-medium.tabular-nums aria-live="polite" data-part-family-target="count" data-template=t("character_parts.found", found: "%{found}", total: "%{total}")
+
+    = render("tiles", name: "part-family", count: Huayu::CharacterParts::FAMILY_MAX_TILES, columns: "grid-cols-[repeat(auto-fill,minmax(3.5rem,1fr))] sm:grid-cols-5")
+    = render("feedback", name: "part-family")
+
+    ul.divide-y.divide-border.rounded-2xl.border.border-border class="empty:hidden" data-part-family-target="found"
+    template data-part-family-target="foundTemplate"
+      li.flex.items-center.gap-3.px-4.py-2
+        span.shrink-0.text-3xl lang="zh-TW" data-part="char"
+        span.min-w-0.text-sm
+          span.block.font-medium data-part="reading"
+          span.block.text-muted-foreground data-part="meaning"
+
+  = render("done", name: "part-family")

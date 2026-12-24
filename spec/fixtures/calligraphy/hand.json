@@ -1,0 +1,53 @@
+{
+  "pen": [
+    {
+      "key": "pen_posture",
+      "kind": "list",
+      "title": {
+        "en": "Posture",
+        "ru": "Posture [ru]",
+        "vi": "Posture [vi]",
+        "de": "Posture [de]",
+        "ind": "Posture [ind]",
+        "ja": "Posture [ja]"
+      },
+      "steps": [
+        {
+          "en": "Feet flat.",
+          "ru": "Feet flat. [ru]",
+          "vi": "Feet flat. [vi]",
+          "de": "Feet flat. [de]",
+          "ind": "Feet flat. [ind]",
+          "ja": "Feet flat. [ja]"
+        }
+      ],
+      "certainty": "two_sources",
+      "sources": ["plan_a", "plan_c"]
+    }
+  ],
+  "brush": [
+    {
+      "key": "brush_grip",
+      "kind": "text",
+      "title": {
+        "en": "Grip",
+        "ru": "Grip [ru]",
+        "vi": "Grip [vi]",
+        "de": "Grip [de]",
+        "ind": "Grip [ind]",
+        "ja": "Grip [ja]"
+      },
+      "body": {
+        "en": "Firm fingers, an empty palm.",
+        "ru": "Firm fingers, an empty palm. [ru]",
+        "vi": "Firm fingers, an empty palm. [vi]",
+        "de": "Firm fingers, an empty palm. [de]",
+        "ind": "Firm fingers, an empty palm. [ind]",
+        "ja": "Firm fingers, an empty palm. [ja]"
+      },
+      "certainty": "official",
+      "sources": ["plan_a"],
+      "videos": ["grip_video"]
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+- best, more = local_assigns.fetch(:videos).partition(&:best?)
+- grid = local_assigns.fetch(:grid, "grid items-start gap-4 sm:grid-cols-2 lg:grid-cols-3")
+- if best.any?
+  div class=grid
+    = render(partial: "calligraphy/video", collection: best)
+- if more.any?
+  details.space-y-3
+    summary.inline-flex.min-h-11.cursor-pointer.items-center.text-sm.font-medium.text-brand.hover:underline class="md:min-h-8" = t("calligraphy.more_videos", number: more.size)
+    div class=grid
+      = render(partial: "calligraphy/video", collection: more)

@@ -55,6 +55,21 @@ RSpec.describe Huayu::VariantForms do
     expect(described_class.new(user: nil).call(lonely)).to(be_empty)
   end
 
+  it "pairs the two spellings of a cultural term whichever one is opened" do
+    word("刈包", "steamed bun with pork belly")
+    plain = word("割包", "steamed bun with pork belly")
+
+    expect(described_class.new(user: nil).call(plain).map(&:text)).to(eq(%w[刈包 割包]))
+    expect(described_class.new(user: nil).spellings("炮戰")).to(eq(%w[砲戰 炮戰]))
+  end
+
+  it "puts the official 臺灣台語 before 臺灣臺語" do
+    plain = word("臺灣臺語", "Taiwanese Hokkien")
+    word("臺灣台語", "Taiwanese Hokkien")
+
+    expect(described_class.new(user: nil).call(plain).map(&:text)).to(eq(%w[臺灣台語 臺灣臺語]))
+  end
+
   describe ".taiwan_twins" do
     it "returns the other spelling of a Taiwan word" do
       expect(described_class.taiwan_twins("台啤")).to(eq(["臺啤"]))

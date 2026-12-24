@@ -1,0 +1,6 @@
+.space-y-4.rounded-3xl.border.border-border.bg-card.px-4.py-8.text-center hidden=true data=({"#{name}-target": "done"})
+  p.text-lg.font-semibold.outline-none[
+    tabindex="-1"
+    data=({"#{name}-target": "score", template: t("tones.drill.score", correct: "%{correct}", total: "%{total}")}) ]
+  = link_to t("character_parts.again"), practice_characters_path(mode: @mode, level: @level), data: {turbo_action: "replace"},
+    class: "inline-flex min-h-11 items-center rounded-lg bg-primary px-5 text-sm font-medium text-primary-foreground"

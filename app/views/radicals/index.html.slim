@@ -13,5 +13,5 @@
             .flex.items-baseline.gap-1
               span.text-xs.text-muted-foreground = radical.data["number"]
               span.text-2xl.leading-none lang="zh-TW" = radical.text
-            span.text-xs.text-muted-foreground = radical.meaning
+            span.text-xs.text-muted-foreground = shown_meaning(radical)
             span.text-xs.text-muted-foreground.opacity-60 = t("radicals.chars_count", count: @counts[radical.data["number"]].to_i)

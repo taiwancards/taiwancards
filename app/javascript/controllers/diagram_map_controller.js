@@ -41,7 +41,7 @@ export default class extends Controller {
     this.textTarget.textContent = card.text;
     this.zhuyinTarget.innerHTML = readingHtml(card.zhuyin || "");
     this.pinyinTarget.innerHTML = readingHtml(card.pinyin || "");
-    this.meaningTarget.textContent = card.meaning || "";
+    this.meaningTarget.innerHTML = card.meaning || "";
     this.noteTarget.textContent = card.note || "";
     this.noteTarget.classList.toggle("hidden", !card.note);
     this.pairLabelTarget.textContent = card.pairLabel || "";

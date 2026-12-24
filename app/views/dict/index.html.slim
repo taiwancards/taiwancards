@@ -68,10 +68,10 @@
 
   p.text-sm.text-muted-foreground = t("dict.found", count: @total)
 
-  - if @entries.empty?
+  - if @entries.empty? && @places.empty?
     p.rounded-lg.border.border-dashed.border-border.px-4.py-10.text-center.text-sm.text-muted-foreground
       = t("words.empty")
-  - else
+  - elsif @entries.any?
     .grid.gap-2 class="sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4"
       - @entries.each_with_index do |entry, position|
         - state = @known_ids.include?(entry.id) ? :known : (@started_ids.include?(entry.id) ? :learning : :new)
@@ -81,10 +81,10 @@
               .flex.items-baseline.gap-2
                 span.text-lg.font-semibold lang="zh-TW" = entry.text
                 - entry_zhuyin = entry.spoken_set.first&.dig("zhuyin").presence
-                span.text-xs.text-muted-foreground lang=(entry_zhuyin ? "zh-TW" : nil) class=(entry_zhuyin ? nil : "pinyin")
+                span.text-xs.text-muted-foreground lang=(entry_zhuyin ? "zh-TW" : nil) class=(entry_zhuyin ? "zhuyin" : "pinyin")
                   = reading_text(entry_zhuyin || entry.spelled_pinyin(entry.spoken_set.first))
               - if entry.meaning.present?
-                .truncate.text-sm.text-muted-foreground = entry.meaning
+                .truncate.text-sm.text-muted-foreground = shown_meaning(entry)
             span.size-2.shrink-0.rounded-full class=word_state_dot(state)
           = render("shared/quick_add", lexeme: entry)
 
@@ -95,3 +95,5 @@
         span.text-sm.text-muted-foreground = t("words.page", page: @page, pages: @pages)
         - if @page < @pages
           = link_to "→", base.call(page: @page + 1), class: "hit-area rounded-md border border-border px-3 py-1.5 text-sm hover:bg-muted"
+
+  = render("places/results", results: @places)

@@ -1,5 +1,82 @@
 de:
   features:
+    showcase:
+      heading: "Ganz Taiwan in einem Wörterbuch"
+      lede: "Füg einen beliebigen Text aus Taiwan ein: Er wird von selbst in Wörter zerlegt, und jedes davon kannst du antippen. Sogar den Namen eines Dorfs, sogar ganz frischen Slang."
+      kinds:
+        abbreviation: "Abkürzung"
+        place: "Ort"
+        hokkien: "aus dem Hokkien"
+        food: "Essen"
+        everyday: "Alltag"
+        slang: "Slang"
+      switch: "Beispieltexte"
+      pause: "Anhalten"
+      play: "Abspielen"
+      passages:
+        market:
+          label: "Markt"
+          translation: "Heute muss man nicht mal durch den Hsuehshan-Tunnel und bekommt trotzdem echte Sanxing-Frühlingszwiebeln und Räucherente aus Yilan, die mit jedem Bissen besser schmeckt. Echt praktisch! Beim nächsten Termin kommen wir wieder und suchen nach Schnäppchen."
+          caption: "Besucher eines Yilan-Bauernmarkts in Neu-Taipeh, 2019, wie die Stadt es wiedergab"
+        train:
+          label: "Zug"
+          translation: "Die Taiwanische Eisenbahn hat letztes Jahr fast 9 Millionen Bento-Boxen verkauft, das muss man erst mal schaffen! Der größte Bento-Laden in ganz Taiwan ist die Bahn."
+          caption: "Ein Abgeordneter zum Chef der Taiwanischen Eisenbahn, Legislativ-Yuan, 2024"
+        typhoon:
+          label: "Taifun"
+          translation: "Überall betteln die Leute auf Facebook um Taifunfrei und schwärmen, wie gut ihr Bürgermeister oder wie schön ihre Bürgermeisterin aussieht, alles in der Hoffnung, dass die Entscheidung großzügig ausfällt…"
+          caption: "Ein Abgeordneter zur Arbeitsministerin, Legislativ-Yuan, 2024"
+        chips:
+          label: "TSMC"
+          translation: "Schaut mal: 2023 bekamen Beschäftigte der TSMC-Werke in Taiwan 2.463 Kinder, 1,8 % aller Neugeborenen im Land. Und das ist eine Privatfirma!"
+          caption: "Eine Abgeordnete, Legislativ-Yuan, 2024"
+      glosses:
+        雪隧: "Hsuehshan-Tunnel, der Weg nach Yilan"
+        正港: "waschecht (taiwanisches Hokkien)"
+        三星蔥: "Frühlingszwiebeln aus Sanxing in Yilan"
+        宜蘭: "Yilan, Landkreis hinter den Bergen von Taipeh"
+        鴨賞: "gepökelte Räucherente aus Yilan"
+        好康: "Schnäppchen (taiwanisches Hokkien)"
+        臺鐵: "Taiwanische Eisenbahn, kurz für 臺灣鐵路"
+        便當: "Bento-Box, Lehnwort aus dem Japanischen"
+        間: "Zählwort für Läden; 最大間 = der größte"
+        便當店: "Bento-Laden, an jeder Straßenecke"
+        敲碗: "betteln, wörtlich „auf die Schale klopfen“"
+        首長: "Oberhaupt einer Stadt oder eines Landkreises"
+        颱風假: "Taifunfrei: keine Arbeit, keine Schule"
+        從寬: "großzügig, nachsichtig"
+        臺積電: "TSMC, kurz für 臺灣積體電路"
+        廠區: "Werksgelände"
+        新生兒: "Neugeborenes"
+        耶: "„… wohlgemerkt!“, typisch für Taiwan"
+      tiles:
+        places:
+          title: "Geografie"
+          body: "Landkreise, kleinste Dörfer, Straßen und Tempel"
+        history:
+          title: "Geschichte und Politik"
+          body: "Vom Kriegsrecht bis zur Diplomatie"
+        life:
+          title: "Alltag und Essen"
+          body: "Was dir jeden Tag begegnet"
+        faith:
+          title: "Glaube und Bräuche"
+          body: "Götter, Geister und Tempelfeste"
+        hokkien:
+          title: "Aus dem Hokkien"
+          body: "Taiwanisches Hokkien im Alltag"
+        japanese:
+          title: "Aus dem Japanischen"
+          body: "Längst in Taiwan zu Hause"
+        slang:
+          title: "Slang"
+          body: "Memes, Chats und Kommentare"
+        love:
+          title: "Dating, Sex, LGBT"
+          body: "So, wie man es wirklich sagt"
+      closing:
+        lead: "Echte Wörter und Wendungen, so wie man in Taiwan spricht und schreibt."
+        rest: "Viele davon fehlen in Lehrbüchern und großen Wörterbüchern, und von diesen Dörfern und Straßen fast alle. Hier ist alles an einem Ort, und mit jedem Release kommen Wörter dazu und Texte werden genauer zerlegt."
     trust:
       heading: "Wissenschaft und Handarbeit statt KI-Slop"
       items:

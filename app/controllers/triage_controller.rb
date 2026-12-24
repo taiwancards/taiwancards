@@ -42,6 +42,7 @@ class TriageController < ApplicationController
 
     Lexeme
       .visible_to(current_user)
+      .unprompted
       .where(kind: @kind)
       .where
       .not(id: touched)

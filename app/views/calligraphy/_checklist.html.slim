@@ -1,0 +1,10 @@
+.calligraphy-checklist.space-y-4 data-controller="print"
+  .grid.items-start.gap-4 class="lg:grid-cols-2 print:grid-cols-2"
+    - groups.each do |group|
+      fieldset.min-w-0.break-inside-avoid.rounded-xl.border.border-border.bg-card.p-4 data-group=group.key
+        legend.px-1.text-lg.font-semibold = mark_script(group.title)
+        - group.items.each do |item|
+          label.flex.min-h-11.cursor-pointer.items-start.gap-3.py-2.text-sm.leading-relaxed
+            input.mt-1.size-4.shrink-0 type="checkbox" autocomplete="off"
+            span.min-w-0 = mark_script(item)
+  button class="#{CalligraphyHelper::BUTTON} print:hidden noscript:hidden" type="button" data-action="print#print" = t("character_sheet.print")

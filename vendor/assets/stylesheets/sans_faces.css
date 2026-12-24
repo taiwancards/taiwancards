@@ -4051,3 +4051,7 @@
     U+F9BE, U+F9C4, U+F9CA, U+F9E1, U+F9E4, U+F9E8-F9EA, U+FA00, U+FA08, U+FA0A,
     U+FA19, U+FA22, U+FA25-FA26;
 }
+
+:root[data-han-font="taipei_sans"] {
+  --font-han: "Taipei Sans TC", "TW Kai";
+}

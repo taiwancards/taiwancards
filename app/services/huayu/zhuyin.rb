@@ -156,6 +156,8 @@ module Huayu
       .sort_by(&:length)
       .reverse
       .freeze
+    KNOWN_SYLLABLES = SYLLABLES.to_set.freeze
+    LONGEST_SYLLABLE = SYLLABLES.first.length
 
     module_function
 
@@ -269,8 +271,9 @@ module Huayu
       return [[]] if plain.empty?
       return [] if depth > 24
 
-      SYLLABLES.flat_map { |candidate|
-        next [] if candidate.empty? || !plain.start_with?(candidate)
+      [LONGEST_SYLLABLE, plain.length].min.downto(1).flat_map { |length|
+        candidate = plain[0, length]
+        next [] unless KNOWN_SYLLABLES.include?(candidate)
 
         segmentations(plain.delete_prefix(candidate), depth + 1).map { |rest| [candidate] + rest }
       }

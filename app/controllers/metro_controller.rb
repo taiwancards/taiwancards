@@ -22,7 +22,7 @@ class MetroController < ApplicationController
       text: station.printed,
       zhuyin: reading["zhuyin"],
       pinyin: reading["pinyin"],
-      meaning: word&.page_meaning(I18n.locale),
+      meaning: (helpers.shown_gloss(word.page_meaning, word) if word),
       official: station.official,
       lines: lines_for(station),
       abbr: word&.page_value("abbr")&.dig("text"),

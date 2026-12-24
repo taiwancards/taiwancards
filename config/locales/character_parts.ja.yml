@@ -1,0 +1,37 @@
+ja:
+  nav:
+    character_parts: "漢字の部品"
+    tab:
+      practice-characters: "部品"
+    item_lede:
+      practice-characters: "足りない部首を選ぶ、部品から漢字を組み立てる、同じ部品をもつ漢字を集める。"
+  character_parts:
+    title: "漢字の部品"
+    lede: "漢字は部品の組み合わせでできています。合う部品を見つけてください。"
+    modes_label: "練習の種類"
+    levels_label: "レベル"
+    modes:
+      radical: "部首はどれ？"
+      build: "漢字を組み立てる"
+      family: "一つの部品、たくさんの漢字"
+    drawing: "部首が抜けた漢字"
+    radical_hint: "空いているところに入る部首はどれですか。"
+    build_hint:
+      row: "二つの部品を、左から右の順にタップしてください。"
+      column: "二つの部品を、上から下の順にタップしてください。"
+    slot: "%{number}番目の場所"
+    family_hint: "〘%{part}〙と組み合わせて漢字になる部首はどれですか。全部見つけてください。"
+    found: "見つけた数：%{found}／%{total}"
+    made: "〘%{part}〙を入れると、別の漢字になります。"
+    none: "ここに〘%{part}〙が入る漢字はありません。"
+    why_meaning: "〘%{char}〙で意味を表す部品は〘%{part}〙、「%{meaning}」です。"
+    why_listed: "〘%{char}〙の部首は〘%{part}〙、「%{meaning}」です。辞書ではこの部首で引きます。"
+    correct: "正解です！"
+    wrong_order: "部品は合っていますが、順番が逆です。"
+    other: "この組み合わせだと、別の漢字になります。"
+    neither: "この二つを組み合わせても、問題の漢字にはなりません。正しい組み合わせはこちらです。"
+    load_failed: "図を読み込めませんでした。次の問題に進んでください。"
+    empty: "別のレベルか、別の練習を選んでください。"
+    next: "次へ"
+    again: "もう1回"
+    results: "これまでの成績（正解／出題数）"

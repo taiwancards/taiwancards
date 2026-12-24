@@ -87,7 +87,7 @@ class PracticeController < ApplicationController
     scope = if mode == "hanzi"
       scope.where(id: studied_lexeme_ids)
     else
-      scope.where("lexemes.readings->>'pinyin' IS NOT NULL")
+      scope.unprompted.where("lexemes.readings->>'pinyin' IS NOT NULL")
     end
 
     scope
@@ -99,7 +99,7 @@ class PracticeController < ApplicationController
           text: lexeme.text,
           prompt: mode == "hanzi" ? lexeme.text : said["pinyin"],
           zhuyin: said["zhuyin"],
-          meaning: lexeme.meaning(I18n.locale)
+          meaning: Huayu::GlossReadings.new(lexeme).plain(lexeme.meaning, nil)
         }
       }
   end

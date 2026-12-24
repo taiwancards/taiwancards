@@ -1,0 +1,9 @@
+.calligraphy-page.py-6.space-y-8
+  = render("calligraphy/head", page: "videos")
+  - @topics.each do |topic, videos|
+    section.space-y-3 data-topic=topic
+      h2.text-lg.font-semibold = t("calligraphy.topics.#{topic}")
+      - videos.group_by(&:tool).each do |tool, shown|
+        - if tool
+          h3.text-sm.font-medium.text-muted-foreground = t("calligraphy.hold.#{tool}")
+        = render("calligraphy/videos", videos: shown)

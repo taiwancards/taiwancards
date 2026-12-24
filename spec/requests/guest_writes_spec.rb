@@ -16,6 +16,7 @@ RSpec.describe "Writing routes for a visitor with no account", :no_auth do
     numbers#result
     dictations#create
     listening_drills#create
+    character_parts#create
     placement_tests#create
     placement_tests#answer
   ]

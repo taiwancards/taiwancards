@@ -1,13 +1,14 @@
 - kind = study_card_kind(lexeme:, facet:, memory: local_assigns[:memory])
 
-- case kind
-- when :grammar
-  = render("study_sessions/grammar_card", lexeme:, facet:, session_id:, turn: local_assigns[:memory]&.reps.to_i)
-- when :writing
-  = render("study_sessions/writing_card", lexeme:, facet:, session_id:, chars: Huayu::WritingTarget.new(lexeme).chars)
-- when :tone_speech
-  = render("study_sessions/tone_speech_card", lexeme:, facet:, session_id:, syllables: Huayu::PronunciationTarget.new(lexeme).syllables)
-- when :tone_quiz
-  = render("study_sessions/tone_quiz_card", lexeme:, facet:, session_id:, options: Huayu::ToneQuiz.new(lexeme).call)
-- else
-  = render("study_sessions/swipe_card", lexeme:, facet:, session_id:, examples: local_assigns.fetch(:examples, true))
+.scroll-mt-16 data-controller="card-top" class="md:scroll-mt-32"
+  - case kind
+  - when :grammar
+    = render("study_sessions/grammar_card", lexeme:, facet:, session_id:, turn: local_assigns[:memory]&.reps.to_i)
+  - when :writing
+    = render("study_sessions/writing_card", lexeme:, facet:, session_id:, chars: Huayu::WritingTarget.new(lexeme).chars)
+  - when :tone_speech
+    = render("study_sessions/tone_speech_card", lexeme:, facet:, session_id:, syllables: Huayu::PronunciationTarget.new(lexeme).syllables)
+  - when :tone_quiz
+    = render("study_sessions/tone_quiz_card", lexeme:, facet:, session_id:, options: Huayu::ToneQuiz.new(lexeme).call)
+  - else
+    = render("study_sessions/swipe_card", lexeme:, facet:, session_id:, examples: local_assigns.fetch(:examples, true))

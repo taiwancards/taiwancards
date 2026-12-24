@@ -1,0 +1,37 @@
+id:
+  nav:
+    character_parts: "Bagian-bagian hanzi"
+    tab:
+      practice-characters: "Bagian"
+    item_lede:
+      practice-characters: "Cari radikal yang hilang, susun hanzi, temukan semua hanzi yang punya bagian yang sama."
+  character_parts:
+    title: "Bagian-bagian hanzi"
+    lede: "Hanzi tersusun dari bagian-bagian. Temukan bagian yang cocok satu sama lain."
+    modes_label: "Latihan"
+    levels_label: "Level"
+    modes:
+      radical: "Radikal yang mana?"
+      build: "Susun hanzi"
+      family: "Satu bagian, banyak hanzi"
+    drawing: "Hanzi tanpa radikalnya"
+    radical_hint: "Radikal mana yang mengisi tempat kosong?"
+    build_hint:
+      row: "Ketuk dua bagian dari kiri ke kanan."
+      column: "Ketuk dua bagian dari atas ke bawah."
+    slot: "Tempat %{number}"
+    family_hint: "Radikal mana saja yang membentuk hanzi bersama %{part}? Temukan semuanya."
+    found: "Ditemukan: %{found} dari %{total}"
+    made: "Dengan %{part}, hasilnya hanzi lain:"
+    none: "Tidak ada hanzi dengan %{part} di tempat ini."
+    why_meaning: "Pada %{char}, bagian yang menunjukkan makna adalah %{part}, “%{meaning}”."
+    why_listed: "Radikal %{char} adalah %{part}, “%{meaning}”. Di kamus, hanzi ini dicari lewat radikal itu."
+    correct: "Benar!"
+    wrong_order: "Bagiannya benar, tetapi urutannya terbalik."
+    other: "Kedua bagian ini membentuk hanzi lain:"
+    neither: "Kedua bagian ini tidak membentuk hanzi yang dicari. Susunannya begini:"
+    load_failed: "Gambarnya gagal dimuat. Lanjut ke hanzi berikutnya."
+    empty: "Pilih level lain atau latihan lain."
+    next: "Lanjut"
+    again: "Satu putaran lagi"
+    results: "Jawabanmu: benar / ditanyakan"

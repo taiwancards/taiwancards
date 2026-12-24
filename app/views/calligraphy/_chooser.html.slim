@@ -1,0 +1,5 @@
+- if tools.any?
+  nav.flex.flex-wrap.gap-2 aria-label=t("calligraphy.in_hand")
+    - tools.each do |tool|
+      = link_to calligraphy_tools_path(anchor: tool.key), class: "#{CalligraphyHelper::CHIP} aria-[current=true]:border-primary aria-[current=true]:bg-primary aria-[current=true]:text-primary-foreground", data: {tool_chooser_target: "link", tool: tool.key, action: "tool-chooser#choose"} do
+        span = mark_script(tool.name)

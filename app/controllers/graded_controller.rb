@@ -16,7 +16,9 @@ class GradedController < ApplicationController
   def show
     @cover = @tier.cover.call(@text.body)
     @readings = Graded::Readings.new.lines(@text)
-    @tokens = tokens_for(@text)
+    analyzer = Huayu::TextAnalyzer.new(locale: I18n.locale)
+    @tokens = tokens_for(@text, analyzer:, places: true)
+    @place_spans = analyzer.place_spans
     @quiz = Graded::Quiz.new(@text, tokens: @tokens)
     @following = Graded::Library.following(@text)
     @shelf = current_user && Graded::Shelf.new(current_user)
@@ -40,8 +42,8 @@ class GradedController < ApplicationController
 
   def text_words(tokens) = Graded::TextWords.new(tokens.values.flatten, user: current_user)
 
-  def tokens_for(text)
-    Huayu::TextAnalyzer.new(locale: I18n.locale).analyze_map(text.lines.map(&:zh))
+  def tokens_for(text, analyzer: Huayu::TextAnalyzer.new(locale: I18n.locale), places: false)
+    analyzer.analyze_map(text.lines.map(&:zh), places:)
   end
 
   def set_texts

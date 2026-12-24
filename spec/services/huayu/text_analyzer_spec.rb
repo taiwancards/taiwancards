@@ -118,6 +118,48 @@ RSpec.describe Huayu::TextAnalyzer do
     expect(read.call("長得很長")).to(eq(%w[ㄓㄤˇ ˙ㄉㄜ ㄏㄣˇ ㄔㄤˊ]))
   end
 
+  describe "a curated spelling that has no entry of its own" do
+    before { described_class.reset_vocabulary! }
+    after { described_class.reset_vocabulary! }
+
+    def character(text, zhuyin)
+      create(:lexeme, :character, text:, readings: {"zhuyin" => zhuyin})
+    end
+
+    def find(text, spelling)
+      described_class.new.analyze(text).find { |token| token.text == spelling }
+    end
+
+    it "is one word and opens the entry it belongs to when it sounds the same" do
+      entry = create(:lexeme, text: "嘴砲", readings: {"pinyin" => "zuǐpào", "zhuyin" => "ㄗㄨㄟˇ ㄆㄠˋ"})
+      character("嘴", "ㄗㄨㄟˇ")
+      character("炮", "ㄆㄠˋ")
+
+      expect(find("他只會嘴炮", "嘴炮")&.lexeme).to(eq(entry))
+    end
+
+    it "stays apart when its characters sound different" do
+      create(:lexeme, text: "刈包", readings: {"pinyin" => "guàbāo", "zhuyin" => "ㄍㄨㄚˋ ㄅㄠ"})
+      character("割", "ㄍㄜ")
+      character("包", "ㄅㄠ")
+
+      expect(described_class.vocabulary[:spellings]).not_to(include("割包"))
+    end
+
+    it "stays apart when the entry itself is kept out of texts" do
+      create(
+        :lexeme,
+        text: "嘴砲",
+        readings: {"pinyin" => "zuǐpào", "zhuyin" => "ㄗㄨㄟˇ ㄆㄠˋ"},
+        data: {"no_segment" => true}
+      )
+      character("嘴", "ㄗㄨㄟˇ")
+      character("炮", "ㄆㄠˋ")
+
+      expect(described_class.vocabulary[:spellings]).not_to(include("嘴炮"))
+    end
+  end
+
   describe "a word written in the other spelling of 臺 and 台" do
     after { described_class.reset_vocabulary! }
 

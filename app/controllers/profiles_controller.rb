@@ -11,6 +11,9 @@ class ProfilesController < ApplicationController
   def display
   end
 
+  def fonts
+  end
+
   def level
     redirect_to(profile_path(anchor: "level"), status: :moved_permanently)
   end
@@ -120,6 +123,7 @@ class ProfilesController < ApplicationController
         :locale,
         :zhuyin_position,
         :text_direction,
+        :han_font,
         :level,
         :newsletter,
         :reminders,

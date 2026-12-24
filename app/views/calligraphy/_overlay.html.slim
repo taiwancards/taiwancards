@@ -1,0 +1,61 @@
+- pick = "#{CalligraphyHelper::BUTTON} cursor-pointer focus-within:ring-2 focus-within:ring-brand"
+- pressed = "aria-pressed:border-primary aria-pressed:bg-primary aria-pressed:text-primary-foreground"
+- scripts = calligraphy_overlay_scripts
+section.space-y-4.noscript:hidden#photo-overlay[
+  data-controller="photo-overlay" data-action="turbo:before-cache@document->photo-overlay#clear"
+  data-photo-overlay-strokes-value=strokes_url_for("CHARACTER")
+  data-photo-overlay-standard-value=(Huayu::CopybookSheet::STANDARD.value.join if scripts.many?)
+  data-photo-overlay-messages-value={loading: t("han_fonts.loading"), failed: t("calligraphy.overlay.failed"), absent: t("calligraphy.overlay.absent"), broken: t("calligraphy.overlay.broken")}.to_json ]
+  .max-w-3xl.space-y-2
+    h2.text-lg.font-semibold = t("calligraphy.overlay.title")
+    p.text-sm.leading-relaxed = t("calligraphy.overlay.lede")
+    p.text-sm.leading-relaxed = t("calligraphy.overlay.private")
+
+  .flex.flex-wrap.items-end.gap-x-6.gap-y-3
+    label.block.space-y-1.text-sm
+      span.block.font-medium = t("calligraphy.overlay.character")
+      input.min-h-11.w-20.rounded-lg.border.border-border.bg-background.px-3.text-center.text-2xl.han-model type="text" lang="zh-TW" value="永" autocomplete="off" data-photo-overlay-target="character" data-action="input->photo-overlay#type compositionend->photo-overlay#type"
+    - if scripts.many?
+      .space-y-1.text-sm role="group" aria-label=t("calligraphy.overlay.script")
+        span.block.font-medium = t("calligraphy.overlay.script")
+        .flex.flex-wrap.gap-2
+          - scripts.each do |script, font|
+            button[
+              class="#{CalligraphyHelper::BUTTON} #{pressed}" type="button" aria-pressed=(script == "regular").to_s
+              data-photo-overlay-target="script" data-action="photo-overlay#choose" data-script=script
+              data-family=font&.family data-url=font&.url data-bytes=font&.bytes
+              data-gaps=(Huayu::CopybookSheet::FONT_GAPS.fetch(script, []).join if font) ]
+              = calligraphy_title(script)
+              - if font
+                = " · #{file_size(font.megabytes)}"
+
+  .space-y-2
+    - scripts.each do |script, _font|
+      div hidden=(script != "regular") data-photo-overlay-target="label" data-script=script
+        = render("calligraphy/label", key: calligraphy_overlay_label(script))
+    progress.w-full.max-w-xs max="1" value="0" hidden=true aria-label=t("han_fonts.loading") data-photo-overlay-target="progress"
+    p.text-sm role="status" data-photo-overlay-target="status"
+
+  .flex.flex-wrap.gap-2
+    label class=pick
+      = t("scan.camera")
+      input.sr-only type="file" accept="image/*" capture="environment" data-action="change->photo-overlay#pick"
+    label class=pick
+      = t("scan.choose")
+      input.sr-only type="file" accept="image/*" data-action="change->photo-overlay#pick"
+
+  .grid.items-start.gap-4 hidden=true class="lg:grid-cols-[minmax(0,32rem)_minmax(0,20rem)]" data-photo-overlay-target="desk"
+    .calligraphy-overlay[
+      tabindex="0" role="group" aria-label=t("calligraphy.overlay.stage") data-photo-overlay-target="stage"
+      data-action="pointerdown->photo-overlay#grab pointermove->photo-overlay#drag pointerup->photo-overlay#release pointercancel->photo-overlay#release keydown->photo-overlay#nudge" ]
+      img alt=t("calligraphy.overlay.photo") draggable="false" data-photo-overlay-target="photo"
+      .calligraphy-overlay-model aria-hidden="true" data-photo-overlay-target="model"
+    .space-y-3.text-sm
+      p.leading-relaxed = t("calligraphy.overlay.move")
+      - {transparency: {min: 0, max: 1, step: 0.01, value: 0.4}, size: {min: 0.2, max: 2.5, step: 0.01, value: 1}, turn: {min: -180, max: 180, step: 1, value: 0}}.each do |name, range|
+        label.block.space-y-1
+          span.block.font-medium = t("calligraphy.overlay.#{name}")
+          input.min-h-11.w-full type="range" *range data-photo-overlay-target=name data-action="input->photo-overlay#adjust" class="md:min-h-8"
+      .flex.flex-wrap.gap-2
+        button class="#{CalligraphyHelper::BUTTON} #{pressed}" type="button" aria-pressed="false" data-photo-overlay-target="swap" data-action="photo-overlay#swap" = t("calligraphy.overlay.swap")
+        button class=CalligraphyHelper::BUTTON type="button" data-action="photo-overlay#reset" = t("calligraphy.overlay.reset")

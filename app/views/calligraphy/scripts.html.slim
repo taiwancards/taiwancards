@@ -1,0 +1,12 @@
+.calligraphy-page.py-6.space-y-8
+  = render("calligraphy/head", page: "scripts")
+  - if @scripts.any?
+    .grid.gap-4 class="grid-cols-2 sm:grid-cols-3 lg:grid-cols-5"
+      - @scripts.each do |script|
+        = link_to calligraphy_script_path(script: script.id), class: "min-w-0 space-y-1 rounded-xl border border-border bg-card p-4 transition-colors hover:bg-muted" do
+          span.block.text-3xl.font-semibold lang="zh-TW" = script.han
+          - if calligraphy_title(script.id) != script.han
+            span.block.text-sm = calligraphy_title(script.id)
+    = render("calligraphy/viewer", viewer: script_viewer)
+  = render("calligraphy/blocks", blocks: @blocks)
+  = render("calligraphy/downloads", page: "scripts")

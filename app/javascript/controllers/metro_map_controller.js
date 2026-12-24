@@ -118,7 +118,7 @@ export default class extends Controller {
       )
       .join(" ");
     this.pinyinTarget.innerHTML = readingHtml(card.pinyin || "");
-    this.meaningTarget.textContent = card.meaning || "";
+    this.meaningTarget.innerHTML = card.meaning || "";
     this.officialTarget.textContent = card.official;
     this.linesTarget.textContent = card.lines.join(" · ");
     this.abbrTextTarget.textContent = card.abbr || "";

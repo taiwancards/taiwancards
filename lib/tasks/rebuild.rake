@@ -267,6 +267,11 @@ namespace(:huayu) do
     puts("places: #{result.imported} added, #{result.skipped} skipped")
   end
 
+  desc("Rebuild the table of place names that texts and search are annotated with")
+  task(import_place_gazetteer: :environment) do
+    puts("place gazetteer: #{Huayu::PlaceGazetteerImporter.new.call}")
+  end
+
   desc("Register the content sources and their licenses")
   task(import_sources: :environment) do
     puts("sources: #{ContentSources::Importer.new.call}")
@@ -343,7 +348,8 @@ namespace(:huayu) do
       ["huayu:reading_overrides", "curated reading overrides"],
       ["huayu:reorder_senses", "senses follow the reading order"],
       ["huayu:normalize_readings", "reading separators"],
-      ["huayu:rebuild_search", "search index"]
+      ["huayu:rebuild_search", "search index"],
+      ["huayu:import_place_gazetteer", "place names for texts and search"]
     ]
 
     steps.each_with_index do |(name, title), index|
@@ -440,6 +446,7 @@ namespace(:huayu) do
       ["huayu:reorder_senses", "senses follow the reading order"],
       ["huayu:normalize_readings", "reading separators"],
       ["huayu:rebuild_search", "search index"],
+      ["huayu:import_place_gazetteer", "place names for texts and search"],
       ["huayu:enforce_licenses", "drop what no commercial license covers"],
       ["huayu:compact", "reclaim space after the license purge"]
     ]
