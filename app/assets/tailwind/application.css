@@ -1283,6 +1283,13 @@
     opacity: 0.45;
   }
 
+  .tone-base-latin {
+    display: inline-block;
+    width: 0;
+    margin-left: 0;
+    text-indent: -0.4em;
+  }
+
   .zy-right ruby.zy > rt > .tone-base {
     position: absolute;
     left: 100%;

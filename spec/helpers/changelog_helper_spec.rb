@@ -53,11 +53,13 @@ RSpec.describe ChangelogHelper do
   end
 
   describe "item links" do
-    def line(text, locale: "ru", link: nil) = I18n.with_locale(locale) { helper.changelog_line(text, link:) }
+    def line(text, locale: "ru") = I18n.with_locale(locale) { helper.changelog_line(text) }
 
     it "links a site page in the interface language and keeps the rest as text" do
       expect(line("[Учебник](/course): 137 уроков")).to(
-        eq("<a class=\"#{ChangelogHelper::ITEM_LINK}\" href=\"/ru/course\">Учебник</a>: 137 уроков")
+        eq(
+          "<a class=\"#{ChangelogHelper::ITEM_LINK}\" target=\"_blank\" rel=\"noopener\" href=\"/ru/course\">Учебник</a>: 137 уроков"
+        )
       )
       expect(line("[コース](/course)：全137課", locale: "ja")).to(
         include("href=\"/ja/course\">コース</a>：全137課")
@@ -99,12 +101,6 @@ RSpec.describe ChangelogHelper do
     it "keeps a spaced dash on the line before it, inside and after a link" do
       expect(line("[Курс](/course) — уроки")).to(end_with("</a>\u00A0— уроки"))
       expect(line("[Курс — уроки](/course)")).to(include(">Курс\u00A0— уроки</a>"))
-    end
-
-    it "carries the dialog's action on the link" do
-      expect(line("[Курс](/course)", link: {action: "changelog#dismiss"})).to(
-        include("data-action=\"changelog#dismiss\"")
-      )
     end
 
     it "shows only the link's text where an item is plain text" do

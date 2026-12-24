@@ -36,6 +36,13 @@
               nav.flex.flex-wrap.gap-1.pl-6 aria-label=item.label
                 - item.tabs.each do |tab|
                   = link_to tab.label, tab.path, class: "inline-flex min-h-9 items-center rounded-full border border-border px-2.5 text-xs font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground md:min-h-7"
+        - if entry[:key] == :settings
+          = link_to changelog_path, data: {filter_target: "item", filter_text: t("changelog.link").downcase}, class: item_classes do
+            = icon(:news, css: "mt-0.5 size-4 shrink-0 text-muted-foreground")
+            span.min-w-0.flex-1 class="[overflow-wrap:anywhere]" = t("changelog.link")
+            - if changelog_dot?
+              span.mt-1.5.size-2.shrink-0.rounded-full.bg-primary aria-hidden="true"
+              span.sr-only = t("changelog.unseen")
         - if entry[:key] == :settings && current_user&.admin?
           = link_to admin_users_path, data: {filter_target: "item", filter_text: t("admin.title").downcase}, class: item_classes do
             = icon(:settings, css: "mt-0.5 size-4 shrink-0 text-muted-foreground")

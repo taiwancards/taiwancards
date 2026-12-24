@@ -18,6 +18,12 @@ module Lexemes
       names.map { |name| Result.new(text: name, places: places.fetch(name)) }
     end
 
+    def named(text)
+      return [] unless text.to_s.match?(SHAPE)
+
+      searchable.where(text: [text, *Huayu::VariantForms.tai_twins(text)]).order(:id).to_a
+    end
+
     private
 
     def names_for(spellings, limit)

@@ -156,7 +156,7 @@ RSpec.describe "Changelog" do
         expect(response.body).to(include("Version 2.2"))
       end
 
-      it "links a site page from an item in the reader's language and closes the dialog on the way" do
+      it "links a site page from an item in the reader's language, in a new tab, and leaves the dialog open" do
         seen!("2.1")
         read_in("ja")
         release("2.2", items: "[コース](/course)：全137課\n[外](https://example.com) と [文法](/grammar)")
@@ -165,7 +165,8 @@ RSpec.describe "Changelog" do
 
         body = response.body
         course = body[%r{<a [^>]*href="/ja/course"[^>]*>コース</a>}]
-        expect(course).to(include("data-action=\"changelog#dismiss\"", "text-primary underline"))
+        expect(course).to(include("target=\"_blank\"", "rel=\"noopener\"", "text-primary underline"))
+        expect(course).not_to(include("changelog#dismiss"))
         expect(body).to(include("</a>：全137課", "[外](https://example.com) と <a"))
         expect(body).to(match(%r{href="/ja/grammar">文法</a>}))
         expect(body).not_to(include("[コース]", "href=\"https://example.com\""))
@@ -254,10 +255,10 @@ RSpec.describe "Changelog" do
         expect(response.body).not_to(include("Fixture 3.0 line", "<dialog", "changelog#dismiss"))
       end
 
-      it "links the history from the footer without a dot or a frame" do
+      it "links the history from the header and the footer without a dot or a frame" do
         get("/grammar")
 
-        expect(response.body).to(include("href=\"/en/changelog\""))
+        expect(response.body.scan("href=\"/en/changelog\"").size).to(eq(2))
         expect(response.body).not_to(include("turbo-frame id=\"changelog\"", I18n.t("changelog.unseen")))
       end
 
@@ -269,7 +270,7 @@ RSpec.describe "Changelog" do
         expect(response).to(redirect_to(login_path))
       end
 
-      it "links a site page from an item as an ordinary link in the page's language" do
+      it "links a site page from an item in a new tab, in the page's language" do
         release("2.2", items: "[Учебник](/course) — 137 уроков\n<b>bold</b> [x](//example.com)")
 
         get("/ru/changelog")
@@ -277,7 +278,7 @@ RSpec.describe "Changelog" do
         body = response.body
         expect(body).to(
           match(
-            %r{<a class="[^"]*text-primary underline[^"]*" href="/ru/course">Учебник</a>\u00A0— 137 уроков}
+            %r{<a class="[^"]*text-primary underline[^"]*" target="_blank" rel="noopener" href="/ru/course">Учебник</a>\u00A0— 137 уроков}
           )
         )
         expect(body).to(include("&lt;b&gt;bold&lt;/b&gt; [x](//example.com)"))

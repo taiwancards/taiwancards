@@ -4,7 +4,7 @@ class ChangelogBackfill
   PATH = Rails.root.join("db/changelog/history.yml")
   FIELDS = %w[version released_on announce texts].freeze
 
-  Result = Data.define(:created, :skipped)
+  Result = Data.define(:created, :linked, :skipped)
 
   def initialize(path: PATH, publish: true)
     @path = Pathname(path)
@@ -14,11 +14,16 @@ class ChangelogBackfill
   def rows = @rows ||= YAML.safe_load_file(@path)
 
   def call
-    taken = ChangelogRelease.all.map(&:gem_version)
-    present, fresh = ordered.partition { |row| taken.include?(gem_version(row)) }
+    stored = ChangelogRelease.all.index_by { |release| release.gem_version.canonical_segments }
+    present, fresh = ordered.partition { |row| stored.key?(place(row)) }
+    linkable, kept = present.partition { |row| only_links_differ?(stored.fetch(place(row)), row) }
 
-    ChangelogRelease.transaction(requires_new: true) { fresh.each { |row| add(row) } }
-    Result.new(created: versions(fresh), skipped: versions(present))
+    ChangelogRelease.transaction(requires_new: true) do
+      fresh.each { |row| add(row) }
+      linkable.each { |row| stored.fetch(place(row)).update!(texts: row.fetch("texts")) }
+    end
+
+    Result.new(created: versions(fresh), linked: versions(linkable), skipped: versions(kept))
   end
 
   private
@@ -27,7 +32,20 @@ class ChangelogBackfill
 
   def gem_version(row) = Gem::Version.new(row.fetch("version"))
 
+  def place(row) = gem_version(row).canonical_segments
+
   def versions(list) = list.map { |row| row.fetch("version") }
+
+  def only_links_differ?(release, row)
+    written = row.fetch("texts")
+    release.texts != written && plain(release.texts) == plain(written)
+  end
+
+  def plain(texts)
+    texts.transform_values do |fields|
+      fields.transform_values { |text| text.lines(chomp: true).map { |line| ChangelogItem.new(line).plain } }
+    end
+  end
 
   def add(row)
     release = ChangelogRelease.new(row.slice(*FIELDS))

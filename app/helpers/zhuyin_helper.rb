@@ -37,7 +37,8 @@ module ZhuyinHelper
     parts = Huayu::SpokenTones.parts(value)
     return value unless parts.any?(&:last)
 
-    safe_join(parts.map { |text, based| based ? base_tone_tag(text) : text })
+    latin = value.match?(/\p{Latin}/)
+    safe_join(parts.map { |text, based| based ? base_tone_tag(text, latin:) : text })
   end
 
   def said_text(text, zhuyin: nil, pinyin: nil)
@@ -45,7 +46,7 @@ module ZhuyinHelper
     reading_text(zhuyin ? spoken.first : spoken.last)
   end
 
-  def base_tone_tag(mark) = tag.span(mark, class: "tone-base")
+  def base_tone_tag(mark, latin: false) = tag.span(mark, class: class_names("tone-base", "tone-base-latin" => latin))
 
   def sentence_readings(sentences)
     @sentence_readings ||= {}

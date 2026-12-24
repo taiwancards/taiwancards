@@ -3,7 +3,7 @@
 require "rails_helper"
 
 RSpec.describe ChangelogBackfill do
-  let(:versions) { %w[0.1 0.5 1.0 2.0 3.0 4.0 5.0] }
+  let(:versions) { %w[0.1 0.5 1.0 2.0 3.0 4.0 5.0 6.0] }
 
   describe "the history file" do
     let(:rows) { described_class.new.rows }
@@ -32,7 +32,25 @@ RSpec.describe ChangelogBackfill do
     it "opens the dialog for the newest release only" do
       announced = rows.select { |row| row.fetch("announce") }.map { |row| row.fetch("version") }
 
-      expect(announced).to(eq(["5.0"]))
+      expect(announced).to(eq(["6.0"]))
+    end
+
+    it "links the same existing pages in every language" do
+      rows.each do |row|
+        paths = Locales::STORED.map do |key|
+          row
+            .dig("texts", key, "items")
+            .lines
+            .flat_map { |line| ChangelogItem.new(line).parts.filter_map(&:path) }
+            .sort
+        end
+
+        expect(paths.uniq.size).to(eq(1), row.fetch("version"))
+        paths.first.each do |path|
+          address = path.split("#").first.split("/").map { |part| ERB::Util.url_encode(part) }.join("/")
+          expect(Rails.application.routes.recognize_path("/en#{address}")).to(include(:controller), path)
+        end
+      end
     end
   end
 
@@ -78,6 +96,23 @@ RSpec.describe ChangelogBackfill do
       expect(mine.reload).to(be_draft)
       expect(mine.items("en")).to(eq(["Written by hand"]))
       expect(ChangelogRelease.count).to(eq(versions.size))
+    end
+
+    it "adds the links of the file to a stored release with the same words and keeps everything else about it" do
+      described_class.new.call
+      release = ChangelogRelease.find_by!(version: "4.0")
+      bare = release.texts.transform_values { |fields|
+        fields.merge("items" => fields["items"].gsub(/\[([^\]]+)\]\([^)]+\)/, "\\1"))
+      }
+      release.update!(texts: bare)
+      before = release.reload.attributes.except("texts", "updated_at")
+
+      result = described_class.new.call
+
+      expect(result.linked).to(eq(["4.0"]))
+      expect(result.created).to(be_empty)
+      expect(release.reload.items("en")).to(include(a_string_including("](/practice/dictation)")))
+      expect(release.attributes.except("texts", "updated_at")).to(eq(before))
     end
 
     it "saves drafts when asked not to publish" do

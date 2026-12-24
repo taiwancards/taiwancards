@@ -18,7 +18,7 @@ dialog.m-auto.w-full.overflow-hidden.rounded-2xl.border.border-border.bg-card.p-
     ol.min-h-0.flex-1.divide-y.divide-border.overflow-y-auto.overscroll-contain.px-4.sm:px-6
       - releases.each_with_index do |release, index|
         li.py-4.sm:py-5
-          = render("changelog/release", release:, featured: index.zero?, link_data:)
+          = render("changelog/release", release:, featured: index.zero?)
     footer.flex.shrink-0.flex-wrap.items-center.justify-between.gap-2.border-t.border-border.px-4.py-3.sm:px-6[
       class="pb-[max(0.75rem,env(safe-area-inset-bottom))]" ]
       = link_to t("changelog.dialog.history"), changelog_path(locale: I18n.locale), data: link_data,

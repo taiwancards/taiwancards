@@ -1,14 +1,15 @@
 # frozen_string_literal: true
 
 namespace(:changelog) do
-  desc("Publish the release history of db/changelog/history.yml; versions already in the table are left alone. DRAFTS=1 saves drafts instead")
+  desc("Publish the releases of db/changelog/history.yml that are not in the table yet and add its links to the stored ones; a release worded differently is left alone. DRAFTS=1 saves new ones as drafts")
   task(backfill: :environment) do
     publish = ENV["DRAFTS"].blank?
     result = ChangelogBackfill.new(publish:).call
 
     puts("changelog: #{result.created.size} #{publish ? "published" : "saved as drafts"}: #{result.created.join(", ").presence || "none"}")
+    puts("changelog: links added to #{result.linked.join(", ")}") if result.linked.any?
     puts("changelog: #{result.skipped.size} already in the table, left alone: #{result.skipped.join(", ")}") if result.skipped.any?
-    next unless publish && result.created.any?
+    next unless (publish && result.created.any?) || result.linked.any?
 
     if !Render::Cloudflare.configured?
       puts("changelog: edge purge unconfigured")

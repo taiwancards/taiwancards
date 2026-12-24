@@ -1,0 +1,8 @@
+ul.divide-y.divide-border.rounded-xl.border.border-border.bg-card.text-left data-place-regions=true
+  - place_regions(places).each do |line, towns|
+    li.px-3.py-2.text-sm
+      span.font-medium = line
+      - if towns.any?
+        ul.mt-1.flex.flex-wrap.gap-x-3.gap-y-0.5.text-muted-foreground
+          - towns.each do |town|
+            li = town

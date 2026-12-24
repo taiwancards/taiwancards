@@ -62,4 +62,12 @@ RSpec.describe ZhuyinHelper do
     expect(html.css("rt").first.css(".t, .tone-base").map(&:text)).to(eq(%w[ˊ ˇ]))
     expect(html.text).not_to(include("\u2063"))
   end
+
+  it "gives the dictionary tone no room of its own inside a pinyin word" do
+    pinyin = helper.said_text("眉角角", pinyin: "méijiǎojiǎo")
+    zhuyin = helper.said_text("眉角角", zhuyin: "ㄇㄟˊ ㄐㄧㄠˇ ㄐㄧㄠˇ")
+
+    expect(Nokogiri::HTML.fragment(pinyin).css(".tone-base.tone-base-latin").map(&:text)).to(eq(["ˇ"]))
+    expect(Nokogiri::HTML.fragment(zhuyin).css(".tone-base").map { |mark| mark["class"] }).to(eq(["tone-base"]))
+  end
 end

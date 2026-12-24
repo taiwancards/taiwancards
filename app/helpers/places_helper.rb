@@ -32,16 +32,33 @@ module PlacesHelper
     kind = place_kind(place)
     return kind if place.county.nil?
 
-    county = Huayu::PlaceNames.label(place.county)
-    if place.township.nil?
-      return t(place.county.end_with?("縣") ? "places.in_county" : "places.in_city", kind:, county:)
-    end
+    return place_in_county(kind, place.county) if place.township.nil?
 
+    county = Huayu::PlaceNames.label(place.county)
     town = Huayu::PlaceNames.label(place.township)
     t(Huayu::PlaceNames.side?(place.township) ? "places.in_side" : "places.in_town", kind:, town:, county:)
   end
 
+  def place_regions(places)
+    located = places.select(&:county)
+    return [[place_kind(places.first), []]] if located.empty?
+
+    located
+      .group_by { |place| [place_kind(place), place.county] }
+      .sort_by { |(_kind, county), rows| [-rows.size, county] }
+      .map do |(kind, county), rows|
+        towns = rows.filter_map(&:township).uniq
+        next [place_line(rows), []] if towns.size < 2
+
+        [place_in_county(kind, county), towns.map { |town| Huayu::PlaceNames.label(town) }]
+      end
+  end
+
   private
+
+  def place_in_county(kind, county)
+    t(county.end_with?("縣") ? "places.in_county" : "places.in_city", kind:, county: Huayu::PlaceNames.label(county))
+  end
 
   def place_free_units(tokens, &) = tokens.flat_map { |token| mandarin_token_units(token, &) }
 

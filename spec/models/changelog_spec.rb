@@ -157,7 +157,7 @@ RSpec.describe Changelog do
 
     report = count_queries do
       changelog.announce_to?(user)
-      changelog.minor_news_for?(user)
+      changelog.news_for?(user)
       changelog.latest
     end
 
@@ -189,16 +189,16 @@ RSpec.describe Changelog do
 
       it "stays quiet and reports minor news instead" do
         expect(changelog.announce_to?(user)).to(be(false))
-        expect(changelog.minor_news_for?(user)).to(be(true))
+        expect(changelog.news_for?(user)).to(be(true))
       end
     end
 
     context("when a pop-up release is unseen among quiet ones") do
       let(:seen) { "1.9" }
 
-      it "announces, and does not count it as minor news" do
+      it "announces, and marks the link too" do
         expect(changelog.announce_to?(user)).to(be(true))
-        expect(changelog.minor_news_for?(user)).to(be(false))
+        expect(changelog.news_for?(user)).to(be(true))
       end
     end
 
@@ -207,7 +207,7 @@ RSpec.describe Changelog do
 
       it "ignores the draft and is silent" do
         expect(changelog.announce_to?(user)).to(be(false))
-        expect(changelog.minor_news_for?(user)).to(be(false))
+        expect(changelog.news_for?(user)).to(be(false))
       end
 
       it "announces a newly published release" do

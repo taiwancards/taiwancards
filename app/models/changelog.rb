@@ -15,12 +15,7 @@ class Changelog
 
   def announce_to?(user) = !user.nil? && unseen_entries(user).any?(&:announce)
 
-  def minor_news_for?(user)
-    return false if user.nil?
-
-    unseen = unseen_entries(user)
-    unseen.any? && unseen.none?(&:announce)
-  end
+  def news_for?(user) = !user.nil? && unseen_entries(user).any?
 
   def mark_seen(user, up_to: nil)
     newest = shown_entry(up_to) || latest

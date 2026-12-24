@@ -1,8 +1,15 @@
 - content_for(:title, @text)
 - content_for(:robots, "noindex, follow")
+- reading = place_reading(@text, @named)
 
 .py-10.mx-auto.max-w-xl.space-y-5
-  h1.text-center.text-5xl.font-semibold lang="zh-TW" = @text
+  header.space-y-2.text-center
+    h1.text-5xl.font-semibold lang="zh-TW" = @text
+    - if reading[:zhuyin]
+      p.zhuyin.text-lg lang="zh-TW" = reading[:zhuyin]
+    - if reading[:pinyin]
+      p.pinyin.text-lg.text-muted-foreground = reading[:pinyin]
+  = render("places/regions", places: @named)
   = render("places/results", results: @places)
   p.text-center
     = link_to t("dict.back"), dict_path, class: "inline-flex min-h-11 items-center gap-1 text-sm text-primary hover:underline"

@@ -243,6 +243,11 @@
               - if char.meaning.present?
                 .truncate.text-xs.text-muted-foreground style="max-width: 9rem" = shown_meaning(char)
 
+  - if @named_places.any?
+    section.space-y-2
+      h2.text-sm.font-semibold.uppercase.tracking-wide.text-muted-foreground = t("places.search_title")
+      = render("places/regions", places: @named_places)
+
   - if current_user
     - if @profile.memories.any?
       section.grid.gap-2 class="sm:grid-cols-2"

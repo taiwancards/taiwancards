@@ -3,13 +3,14 @@
 - if results.any?
   section.space-y-2 class=local_assigns[:css] data-places=results.size
     h2.text-xs.font-semibold.uppercase.tracking-wide.text-muted-foreground = t("places.search_title")
-    ul.divide-y.divide-border.rounded-xl.border.border-border.text-left
+    ul.divide-y.divide-border.overflow-hidden.rounded-xl.border.border-border.text-left
       - results.each do |result|
         - reading = place_reading(result.text, result.places)
-        li.flex.flex-wrap.items-baseline.gap-x-3.px-3 class="gap-y-0.5 py-2"
-          span.text-xl.font-semibold lang="zh-TW" = result.text
-          - if reading[:zhuyin]
-            span.zhuyin.text-sm lang="zh-TW" = reading[:zhuyin]
-          - if reading[:pinyin]
-            span.pinyin.text-sm = reading[:pinyin]
-          span.min-w-0.basis-full.text-sm.text-muted-foreground = place_line(result.places)
+        li
+          = link_to dict_entry_path(result.text), class: "flex flex-wrap items-baseline gap-x-3 gap-y-0.5 px-3 py-2 transition-colors hover:bg-muted", data: {search_target: "row"} do
+            span.text-xl.font-semibold lang="zh-TW" = result.text
+            - if reading[:zhuyin]
+              span.zhuyin.text-sm lang="zh-TW" = reading[:zhuyin]
+            - if reading[:pinyin]
+              span.pinyin.text-sm = reading[:pinyin]
+            span.min-w-0.basis-full.text-sm.text-muted-foreground = place_line(result.places)

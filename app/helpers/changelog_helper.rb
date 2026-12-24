@@ -40,12 +40,12 @@ module ChangelogHelper
     QUIET_AREAS.include?(controller_path) || QUIET_AREAS.include?("#{controller_path}##{action_name}")
   end
 
-  def changelog_dot? = authenticated? && Changelog.current.minor_news_for?(current_user)
+  def changelog_dot? = authenticated? && Changelog.current.news_for?(current_user)
 
-  def changelog_line(text, link: nil)
+  def changelog_line(text)
     parts = ChangelogItem.new(text).parts.map do |part|
       words = changelog_spacing(part.text)
-      part.link? ? link_to(words, part.href, class: ITEM_LINK, data: link) : words
+      part.link? ? link_to(words, part.href, class: ITEM_LINK, target: "_blank", rel: "noopener") : words
     end
 
     safe_join(parts)

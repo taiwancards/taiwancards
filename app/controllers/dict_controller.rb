@@ -70,6 +70,7 @@ class DictController < ApplicationController
     @sketch = @profile.sketch
     @sketch_lexemes = resolve_collocates(@sketch)
     @revised = @profile.revised_senses(level: current_user&.level_grade)
+    @named_places = Lexemes::PlaceSearch.new.named(lexeme.text)
     @taught_in = Huayu::CourseLessons.taught_word(
       course_spellings(lexeme),
       page: lexeme.kind,
@@ -114,6 +115,7 @@ class DictController < ApplicationController
     return render(:missing, status: :not_found) if name.nil? || name.length != @text.strip.length
     return redirect_to(dict_entry_path(name)) if name != @text
 
+    @named, @places = @places.first.places, @places.drop(1)
     render(:place)
   end
 

@@ -66,9 +66,11 @@ export function ageReading(number) {
 }
 
 export function readingHtml(value) {
+  const latin = /\p{Script=Latin}/u.test(value);
+  const css = latin ? "tone-base tone-base-latin" : "tone-base";
   return escapeHtml(value).replace(
     BASE_TONE,
-    (_, mark) => `<span class="tone-base">${mark}</span>`,
+    (_, mark) => `<span class="${css}">${mark}</span>`,
   );
 }
 
