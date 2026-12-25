@@ -3468,7 +3468,7 @@ vi:
       saved: Đã lưu nguồn “%{name}”.
       enabled: Hiện cho mọi người
       enabled_for_admins: Giữ cho quản trị viên
-      false: "tắt"
+      "off": "tắt"
       commercial_ok: được phép dùng thương mại
       commercial_no: chưa xác nhận quyền dùng thương mại
       measurement_hint: "%{count} nguồn chưa được phép dùng thương mại. Chúng được đo khi xây dựng lại dữ liệu — tần suất, ngữ vực, độ khó — và không câu nào của chúng được lưu trong cơ sở dữ liệu."

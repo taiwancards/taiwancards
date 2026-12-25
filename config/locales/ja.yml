@@ -3454,7 +3454,7 @@ ja:
       saved: 出典「%{name}」を保存しました。
       enabled: 全員に表示
       enabled_for_admins: 管理者には残す
-      false: オフ
+      "off": オフ
       commercial_ok: 商用利用可
       commercial_no: 商用利用は未確認
       measurement_hint: "%{count}件の出典は商用利用の許可が確認できていません。再構築の際に頻度・文体・難易度の測定にだけ使い、例文はデータベースに一切保存しません。"

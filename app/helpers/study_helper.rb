@@ -69,6 +69,17 @@ module StudyHelper
     Huayu::GlossReadings.new(lexeme).shortened(lexeme.meaning, limit)
   end
 
+  def leading_senses(lexeme, limit)
+    first, *others = lexeme.meaning.to_s.split("; ")
+    kept = others.reduce(first.to_s) { |text, sense|
+      longer = "#{text}; #{sense}"
+      break text if longer.length > limit
+
+      longer
+    }
+    shown_gloss(kept, lexeme)
+  end
+
   def shown_gloss(gloss, lexeme = nil) = Huayu::GlossReadings.new(lexeme).marked(gloss)
 
   def titled_meaning(lexeme)

@@ -65,7 +65,7 @@ export default class extends Controller {
   }
 
   async load() {
-    this.state = await installed();
+    this.state = await installed().catch(() => ({}));
 
     try {
       const response = await fetch(
@@ -74,9 +74,11 @@ export default class extends Controller {
       );
       if (!response.ok) throw new Error(response.status);
       this.manifest = await response.json();
-      await writeJson(META, MANIFEST_KEY, this.manifest);
-    } catch (error) {
-      this.manifest = (await readJson(META, MANIFEST_KEY)) || {
+      await writeJson(META, MANIFEST_KEY, this.manifest).catch(() => {});
+    } catch {
+      this.manifest = (await readJson(META, MANIFEST_KEY).catch(
+        () => null,
+      )) || {
         packs: Object.values(this.state)
           .map((pack) => pack.manifest)
           .filter(Boolean),
@@ -334,6 +336,14 @@ export default class extends Controller {
   async showStorage() {
     if (!navigator.storage || !navigator.storage.estimate) return;
 
+    try {
+      await this.measureStorage();
+    } catch {
+      this.storageTarget.textContent = "";
+    }
+  }
+
+  async measureStorage() {
     const { usage, quota } = await navigator.storage.estimate();
     this.storageTarget.textContent = this.labelsValue.storage
       .replace("%{used}", humanBytes(usage || 0, this.unit))

@@ -32,6 +32,19 @@ RSpec.describe "Admin content sources" do
     expect(source).to(be_enabled_for_admins)
   end
 
+  it "names a source that is off, in every language" do
+    ContentSource.find_by!(slug: "moj_law").update!(enabled: false, enabled_for_admins: false)
+    sign_in(admin)
+
+    Locales::ALL.each do |locale|
+      admin.update!(locale:)
+      get("/#{locale}/admin/content_sources")
+
+      expect(response.body).not_to(include("ranslation missing"), locale)
+      expect(response.body).to(include(I18n.t("admin.sources.off", locale:, raise: true)), locale)
+    end
+  end
+
   it "keeps non-admins out" do
     sign_in(reader)
     get("/admin/content_sources")

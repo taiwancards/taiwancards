@@ -3,6 +3,20 @@
 require "rails_helper"
 
 RSpec.describe Locales do
+  it "has only text keys in the locale files, so that no key is read as true or false" do
+    odd = lambda { |node, path|
+      next [] unless node.is_a?(Hash)
+
+      node.flat_map { |key, value|
+        own = [true, false].include?(key) ? [[*path, key].join(".")] : []
+        own + odd.call(value, [*path, key])
+      }
+    }
+
+    files = Rails.root.glob("config/locales/**/*.yml")
+    expect(files.flat_map { |file| odd.call(YAML.unsafe_load_file(file), []) }).to(be_empty)
+  end
+
   describe ".guess" do
     it "takes German from a German-speaking country when the browser names only English or nothing" do
       %w[DE AT CH LI LU].each do |country|
@@ -124,17 +138,6 @@ RSpec.describe Locales do
       expect(described_class.key("ja")).to(eq("ja"))
       expect(described_class.prefix("/ja/grammar")).to(eq("ja"))
       expect(described_class::OPEN_GRAPH.fetch("ja")).to(eq("ja_JP"))
-    end
-
-    it "shows a sentence only in its own translation, while the other editions fall back to English" do
-      row = {"en" => "I drink tea.", "vi" => "Tôi uống trà."}
-
-      expect(described_class.sentence(row, "ja")).to(be_nil)
-      expect(described_class.sentence(row.merge("ja" => "お茶を飲みます。"), "ja")).to(
-        eq("お茶を飲みます。")
-      )
-      expect(described_class.sentence(row, "de")).to(eq("I drink tea."))
-      expect(described_class.sentence(row, "vi")).to(eq("Tôi uống trà."))
     end
 
     it "shows a sentence only in its own translation, while the other editions fall back to English" do

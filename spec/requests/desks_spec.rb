@@ -29,6 +29,17 @@ RSpec.describe "Desks" do
     expect(response.body).to(include("В колоде"))
   end
 
+  it "says how many chosen words were marked as known, in every language" do
+    sign_in(create(:user))
+    lexeme = create(:lexeme)
+
+    Locales::ALL.each do |locale|
+      post("/#{locale}/desks/known", params: {lexeme_ids: [lexeme.id]})
+
+      expect(flash[:notice]).to(eq(I18n.t("textbook.marked_known", count: 1, locale:, raise: true)), locale)
+    end
+  end
+
   def tocfl_level
     collection = Collection.create!(kind: :tocfl, name: "TOCFL Novice 1", level_tag: "Novice1", position: 0)
     collection.add_lexeme(create(:lexeme, kind: :word, text: "你"))

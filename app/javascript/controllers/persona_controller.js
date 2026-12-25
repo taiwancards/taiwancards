@@ -84,8 +84,14 @@ function adoptName(name) {
 function fetchJson(cache, url, empty) {
   if (!cache.has(url)) {
     const request = fetch(url, { headers: { Accept: "application/json" } })
-      .then((response) => (response.ok ? response.json() : empty))
-      .catch(() => empty);
+      .then((response) => {
+        if (!response.ok) throw new Error(response.status);
+        return response.json();
+      })
+      .catch(() => {
+        cache.delete(url);
+        return empty;
+      });
     cache.set(url, request);
   }
   return cache.get(url);

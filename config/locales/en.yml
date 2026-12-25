@@ -3541,7 +3541,7 @@ en:
       saved: Source "%{name}" saved.
       enabled: Show to everyone
       enabled_for_admins: Keep for admins
-      false: "off"
+      "off": "off"
       commercial_ok: commercial use permitted
       commercial_no: commercial use unconfirmed
       measurement_hint: "%{count} sources are not cleared for commercial use. They are measured during the rebuild — frequency, registers, difficulty — and none of their sentences are kept in the database."

@@ -3455,7 +3455,7 @@ id:
       saved: Sumber “%{name}” disimpan.
       enabled: Tampilkan ke semua orang
       enabled_for_admins: Tetap untuk admin
-      false: nonaktif
+      "off": nonaktif
       commercial_ok: boleh dipakai komersial
       commercial_no: pemakaian komersial belum dipastikan
       measurement_hint: "%{count} sumber belum diizinkan untuk pemakaian komersial. Sumber ini hanya diukur saat pembangunan ulang — frekuensi, ragam bahasa, tingkat kesulitan — dan tidak satu pun kalimatnya disimpan di database."

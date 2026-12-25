@@ -39,10 +39,19 @@ export default class extends Controller {
   async load() {
     if (!supported()) return this.finish();
 
-    const state = await installed();
-    const ids = Object.keys(state);
+    try {
+      await this.readPacks();
+    } catch (error) {
+      this.dispatch("failed", { detail: { error } });
+    }
 
-    for (const id of ids) {
+    this.settleKind();
+    this.drawKinds();
+    this.finish();
+  }
+
+  async readPacks() {
+    for (const id of Object.keys(await installed())) {
       const index = await indexFor(id);
       if (!index) continue;
 
@@ -50,10 +59,6 @@ export default class extends Controller {
         this.rows.push({ row: row, pack: id, hay: haystack(row) }),
       );
     }
-
-    this.settleKind();
-    this.drawKinds();
-    this.finish();
   }
 
   finish() {

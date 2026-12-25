@@ -17,46 +17,57 @@ module Lexemes
     end
 
     def call(lexemes)
-      lexemes = Array(lexemes)
+      lexemes = Array(lexemes).uniq
       return {marked: 0, lexemes: 0} if lexemes.empty?
 
       window = window_days(lexemes.size)
-      marked = 0
+      held = memories_of(lexemes)
+      seeded = []
+      postponed = []
 
       lexemes.each_with_index do |lexeme, index|
-        FACETS.each do |facet|
-          next unless Lexemes::Facets.for(lexeme).include?(facet)
+        due = @now + (FIRST_DUE_DAY + offset_for(index, lexemes.size, window)).days
 
-          memory = LexemeMemory.find_or_initialize_by(lexeme:, facet: LexemeMemory.facets[facet], user: @user)
-          due = @now + (FIRST_DUE_DAY + offset_for(index, lexemes.size, window)).days
+        (FACETS & Lexemes::Facets.for(lexeme)).each do |facet|
+          memory = held[[lexeme.id, facet]]
+          key = {lexeme_id: lexeme.id, facet: LexemeMemory.facets.fetch(facet), user_id: @user.id}
 
           if fresh?(memory)
-            memory.assign_attributes(seed_attributes(due))
+            seeded << key.merge(seed_attributes(due))
           elsif memory.due_at.nil? || memory.due_at < due
-            memory.assign_attributes(due_at: due, stability: [memory.stability.to_f, BASE_STABILITY].max)
-          else
-            next
+            postponed << key.merge(due_at: due, stability: [memory.stability.to_f, BASE_STABILITY].max)
           end
-
-          memory.save!
-          marked += 1
         end
       end
 
-      {marked:, lexemes: lexemes.size}
+      LexemeMemory.transaction { [seeded, postponed].each { |rows| write(rows) } }
+
+      {marked: seeded.size + postponed.size, lexemes: lexemes.size}
     end
 
     def keep_normal(lexemes)
-      activator = Lexemes::Activator.new(now: @now)
-      Array(lexemes).each { |lexeme| activator.call(lexeme) }
+      lexemes = Array(lexemes)
+      Lexemes::Activator.new(user: @user, now: @now).call_many(lexemes)
 
-      {kept: Array(lexemes).size}
+      {kept: lexemes.size}
     end
 
     private
 
+    def memories_of(lexemes)
+      LexemeMemory
+        .where(user: @user, lexeme_id: lexemes.map(&:id), facet: FACETS)
+        .index_by { |memory| [memory.lexeme_id, memory.facet] }
+    end
+
+    def write(rows)
+      return if rows.empty?
+
+      LexemeMemory.upsert_all(rows, unique_by: %i[lexeme_id facet user_id])
+    end
+
     def fresh?(memory)
-      memory.new_record? || (memory.state_unseen? && memory.reps.to_i.zero?)
+      memory.nil? || (memory.state_unseen? && memory.reps.to_i.zero?)
     end
 
     def window_days(total)
@@ -69,7 +80,7 @@ module Lexemes
 
     def seed_attributes(due)
       {
-        state: :review,
+        state: LexemeMemory.states.fetch("review"),
         stability: BASE_STABILITY * @rng.rand(0.85..1.15),
         difficulty: DIFFICULTY,
         reps: 1,

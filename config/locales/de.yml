@@ -3465,7 +3465,7 @@ de:
       saved: Quelle „%{name}“ gespeichert.
       enabled: Für alle anzeigen
       enabled_for_admins: Für Admins behalten
-      false: aus
+      "off": aus
       commercial_ok: kommerzielle Nutzung erlaubt
       commercial_no: kommerzielle Nutzung nicht bestätigt
       measurement_hint: "%{count} Quellen sind nicht für kommerzielle Nutzung freigegeben. Sie werden beim Neuaufbau nur ausgewertet – Häufigkeit, Register, Schwierigkeit –, und keiner ihrer Sätze wird in der Datenbank gespeichert."

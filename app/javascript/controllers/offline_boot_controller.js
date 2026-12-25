@@ -47,7 +47,7 @@ export default class extends Controller {
 
     if (!css || !js) return;
 
-    await writeJson(META, "/__meta/assets", { css, js });
+    await writeJson(META, "/__meta/assets", { css, js }).catch(() => {});
   }
 
   nodes(selector) {

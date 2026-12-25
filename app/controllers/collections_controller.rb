@@ -62,7 +62,7 @@ class CollectionsController < ApplicationController
     return redirect_to(new_desk_path, alert: t("desks.empty_text")) if lexemes.empty?
 
     result = Lexemes::KnownMarker.new(current_user).call(lexemes)
-    redirect_to(desks_path, notice: t("desks.marked_known", count: result[:lexemes]))
+    redirect_to(desks_path, notice: t("textbook.marked_known", count: result[:lexemes]))
   end
 
   def create

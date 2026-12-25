@@ -6,12 +6,11 @@
   - @radicals.group_by { |radical| radical.data["strokes"] }.each do |strokes, radicals|
     section
       .mb-2.text-xs.font-semibold.uppercase.tracking-wide.text-muted-foreground = t("radicals.strokes_group", count: strokes)
-      .grid class="gap-1.5" style="grid-template-columns: repeat(auto-fill, minmax(5rem, 1fr))"
+      .grid.gap-2 class="grid-cols-[repeat(auto-fill,minmax(6.5rem,1fr))] sm:grid-cols-[repeat(auto-fill,minmax(8.5rem,1fr))]"
         - radicals.each do |radical|
           = link_to radical_path(radical.text),
-            class: "group flex flex-col items-center gap-0.5 rounded-lg border border-border py-2 hover:bg-muted" do
-            .flex.items-baseline.gap-1
-              span.text-xs.text-muted-foreground = radical.data["number"]
-              span.text-2xl.leading-none lang="zh-TW" = radical.text
-            span.text-xs.text-muted-foreground = shown_meaning(radical)
-            span.text-xs.text-muted-foreground.opacity-60 = t("radicals.chars_count", count: @counts[radical.data["number"]].to_i)
+            class: "relative flex min-w-0 flex-col items-center gap-2 rounded-xl border border-border bg-card px-2 pb-2.5 pt-4 text-center transition-colors hover:border-primary/40 hover:bg-muted" do
+            span class="absolute left-2.5 top-2 text-xs leading-none tabular-nums text-muted-foreground" = radical.data["number"]
+            span.text-4xl.leading-none lang="zh-TW" = radical.text
+            span class="w-full break-words text-xs leading-snug text-balance hyphens-auto [hyphenate-limit-chars:13_5_5]" = leading_senses(radical, 48)
+            span.mt-auto.whitespace-nowrap.text-xs.text-muted-foreground = t("radicals.chars_count", count: @counts[radical.data["number"]].to_i)
