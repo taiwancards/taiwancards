@@ -29,12 +29,11 @@ class DownloadsController < ApplicationController
   end
 
   def calligraphy
-    download = Huayu::Calligraphy.find_download(params[:id])
-    url = download.file_urls[params[:number].to_i - 1] if download&.taken?
-    raise ActiveRecord::RecordNotFound if url.nil?
+    file = calligraphy_file
+    raise ActiveRecord::RecordNotFound if file.nil?
 
-    @details = {file: "calligraphy", id: download.id, number: params[:number].to_i}
-    redirect_to(url, allow_other_host: true)
+    @details = {file: "calligraphy", id: file.id, number: file.number}
+    redirect_to(file.url, allow_other_host: true)
   end
 
   def print
@@ -50,6 +49,10 @@ class DownloadsController < ApplicationController
   private
 
   def level = params[:level].to_i
+
+  def calligraphy_file
+    Huayu::Calligraphy.files.find { |file| file.id == params[:id] && file.number == params[:number].to_i }
+  end
 
   def activity_details = @details
 

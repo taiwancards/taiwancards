@@ -153,6 +153,8 @@ module Huayu
       def file_urls = files.map { |file| SharedAssets.url_for(MOUNT, file) }
     end
 
+    DownloadFile = Data.define(:id, :number, :url)
+
     class << self
       def ready?(page) = contents(page).any?
 
@@ -282,9 +284,10 @@ module Huayu
         DATA["downloads"].value.select { |row| row["page"] == page }.map { |row| build_download(row) }
       end
 
-      def find_download(id)
-        row = DATA["downloads"].value.find { |candidate| candidate["id"] == id }
-        build_download(row) if row
+      def files
+        DATA["downloads"].value.map { |row| build_download(row) }.select(&:taken?).flat_map { |download|
+          download.file_urls.each.with_index(1).map { |url, number| DownloadFile.new(id: download.id, number:, url:) }
+        }
       end
 
       def font(script)
