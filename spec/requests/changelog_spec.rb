@@ -262,6 +262,15 @@ RSpec.describe "Changelog" do
         expect(response.body).not_to(include("turbo-frame id=\"changelog\"", I18n.t("changelog.unseen")))
       end
 
+      it "keeps the history one press away on every screen, as the last button of the header" do
+        get("/grammar")
+
+        last = Nokogiri::HTML(response.body).css("header > div:not([aria-hidden]) a").last
+        expect(last["href"]).to(eq("/en/changelog"))
+        expect(last["class"].split).to(include("inline-flex"))
+        expect(last["class"].split).not_to(include("hidden"))
+      end
+
       it "does not let guests mark anything or fetch the dialog" do
         patch("/changelog/seen")
         expect(response).to(redirect_to(login_path))

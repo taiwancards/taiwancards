@@ -52,8 +52,6 @@ header.sticky.top-0.z-40.border-b.border-border
       .hidden.md:block
         = render "shared/script_prefs", compact: true
 
-      = render "shared/news_link"
-
       - if current_user&.admin?
         = link_to admin_users_path, class: "hidden size-9 items-center justify-center rounded-full border border-border text-muted-foreground transition-colors hover:bg-muted hover:text-foreground md:inline-flex", title: t("admin.console"), aria: {label: t("admin.console")} do
           = icon(:settings, css: "size-5")
@@ -61,5 +59,7 @@ header.sticky.top-0.z-40.border-b.border-border
       = link_to menu_path, class: "group inline-flex size-11 items-center justify-center rounded-full md:hidden", title: t("nav.more"), aria: {label: t("nav.more")} do
         span.inline-flex.size-9.items-center.justify-center.rounded-full.border.border-border.text-muted-foreground.transition-colors.group-hover:bg-muted.group-hover:text-foreground
           = icon(:grip, css: "size-5")
+
+      = render "shared/news_link"
 
 = render "shared/subnav"
