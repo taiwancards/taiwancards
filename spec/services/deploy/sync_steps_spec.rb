@@ -46,6 +46,25 @@ RSpec.describe Deploy::SyncSteps do
     end
   end
 
+  it "lays the reviewed glosses over the words again whenever the code that imports the words changes" do
+    importers = %w[taiwan_everyday medicine games naer_terms common_words places song_vocabulary]
+    writers = importers.flat_map { |name| step(name).code }.uniq
+
+    %w[
+      homonyms
+      ru_glosses
+      gloss_overrides
+      collocation_meanings
+      vi_glosses
+      de_glosses
+      ind_glosses
+      ja_glosses
+      sense_meanings
+    ].each do |name|
+      expect(step(name).code).to(include(*writers), "#{name} would leave the imported glosses in place")
+    end
+  end
+
   it "keeps the deploy list of curated pages the same as the one the services read" do
     expect(described_class::CURATED_PAGE_SOURCES).to(match_array(Huayu::CuratedGlosses::PATHS))
   end

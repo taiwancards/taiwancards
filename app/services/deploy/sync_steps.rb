@@ -35,6 +35,21 @@ module Deploy
     ]
       .freeze
 
+    DICTIONARY_CODE = %w[
+      app/services/huayu/taiwan_everyday_importer.rb
+      app/services/huayu/medicine_importer.rb
+      app/services/huayu/games_importer.rb
+      app/services/huayu/curated_page_importer.rb
+      app/services/huayu/place_importer.rb
+      app/services/huayu/common_words_importer.rb
+      app/services/huayu/song_vocabulary_importer.rb
+      app/services/huayu/naer_term_importer.rb
+      app/services/lexemes/upserter.rb
+      app/services/lexemes/bulk_upserter.rb
+      app/models/lexeme.rb
+    ]
+      .freeze
+
     SEGMENTATION_SOURCES = (%w[
       huayu/bigram_frequency.json
       huayu/segmentation_vocab.json
@@ -229,19 +244,19 @@ module Deploy
             huayu/school_levels.json
             textbook
           ],
-        code: %w[app/services/huayu/homonym_repair.rb app/models/lexeme.rb]
+        code: %w[app/services/huayu/homonym_repair.rb] + DICTIONARY_CODE
       ),
       Step.new(
         name: "ru_glosses",
         task: "huayu:enrich_ru",
         paths: %w[huayu/ru_glosses.json] + CURATED_PAGE_SOURCES,
-        code: %w[app/services/huayu/ru_enricher.rb app/services/huayu/curated_glosses.rb]
+        code: %w[app/services/huayu/ru_enricher.rb app/services/huayu/curated_glosses.rb] + DICTIONARY_CODE
       ),
       Step.new(
         name: "gloss_overrides",
         task: "huayu:enrich_gloss_overrides",
         paths: %w[huayu/gloss_overrides.json] + CURATED_PAGE_SOURCES,
-        code: %w[app/services/huayu/gloss_override_enricher.rb app/services/huayu/curated_glosses.rb]
+        code: %w[app/services/huayu/gloss_override_enricher.rb app/services/huayu/curated_glosses.rb] + DICTIONARY_CODE
       ),
       Step.new(
         name: "etymology_translations",
@@ -276,35 +291,35 @@ module Deploy
         name: "collocation_meanings",
         task: "huayu:fill_collocation_meanings",
         paths: %w[huayu/collocation_glosses.jsonl] + CURATED_PAGE_SOURCES,
-        code: %w[app/services/huayu/collocation_meaning_filler.rb app/services/huayu/curated_glosses.rb]
+        code: %w[app/services/huayu/collocation_meaning_filler.rb app/services/huayu/curated_glosses.rb] + DICTIONARY_CODE
       ),
       Step.new(
         name: "vi_glosses",
         task: "huayu:enrich_vi",
         paths: %w[huayu/vi_glosses.json huayu/sense_glosses.jsonl huayu/collocation_glosses.jsonl] +
           CURATED_PAGE_SOURCES,
-        code: %w[app/services/huayu/locale_gloss_enricher.rb app/services/huayu/curated_glosses.rb]
+        code: %w[app/services/huayu/locale_gloss_enricher.rb app/services/huayu/curated_glosses.rb] + DICTIONARY_CODE
       ),
       Step.new(
         name: "de_glosses",
         task: "huayu:enrich_de",
         paths: %w[huayu/de_glosses.json huayu/sense_glosses.jsonl huayu/collocation_glosses.jsonl] +
           CURATED_PAGE_SOURCES,
-        code: %w[app/services/huayu/locale_gloss_enricher.rb app/services/huayu/curated_glosses.rb]
+        code: %w[app/services/huayu/locale_gloss_enricher.rb app/services/huayu/curated_glosses.rb] + DICTIONARY_CODE
       ),
       Step.new(
         name: "ind_glosses",
         task: "huayu:enrich_id",
         paths: %w[huayu/ind_glosses.json huayu/sense_glosses.jsonl huayu/collocation_glosses.jsonl] +
           CURATED_PAGE_SOURCES,
-        code: %w[app/services/huayu/locale_gloss_enricher.rb app/services/huayu/curated_glosses.rb]
+        code: %w[app/services/huayu/locale_gloss_enricher.rb app/services/huayu/curated_glosses.rb] + DICTIONARY_CODE
       ),
       Step.new(
         name: "ja_glosses",
         task: "huayu:enrich_ja",
         paths: %w[huayu/ja_glosses.json huayu/sense_glosses.jsonl huayu/collocation_glosses.jsonl] +
           CURATED_PAGE_SOURCES,
-        code: %w[app/services/huayu/locale_gloss_enricher.rb app/services/huayu/curated_glosses.rb]
+        code: %w[app/services/huayu/locale_gloss_enricher.rb app/services/huayu/curated_glosses.rb] + DICTIONARY_CODE
       ),
       Step.new(
         name: "corpus_sentences",
@@ -341,7 +356,7 @@ module Deploy
           textbook
         ] +
           DICTIONARY_SOURCES,
-        code: %w[app/services/huayu/sense_meaning_filler.rb]
+        code: %w[app/services/huayu/sense_meaning_filler.rb] + DICTIONARY_CODE
       ),
       Step.new(
         name: "parts_of_speech",
