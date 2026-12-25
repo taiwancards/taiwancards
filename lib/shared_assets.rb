@@ -1,8 +1,8 @@
 # frozen_string_literal: true
 
 module SharedAssets
-  MOUNTS = %w[fonts json packs calligraphy map].freeze
-  LOCAL_IN_DEVELOPMENT = %w[calligraphy map].freeze
+  MOUNTS = %w[fonts json packs calligraphy map sheets].freeze
+  LOCAL_IN_DEVELOPMENT = %w[calligraphy map sheets].freeze
   PACKS = "packs"
   MANIFEST = "manifest.json"
   MANIFEST_CACHE_CONTROL = "public, max-age=60"

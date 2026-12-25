@@ -1,0 +1,35 @@
+@layer components {
+  .print-mark {
+    max-width: none;
+    text-align: center;
+    font-family: var(--font-sans);
+    font-size: 7pt;
+    line-height: 1;
+    color: #000;
+    opacity: 0.35;
+  }
+
+  .print-mark-fixed,
+  .print-mark-space {
+    display: none;
+  }
+
+  @media print {
+    .print-mark-fixed {
+      display: block;
+      position: fixed;
+      inset: auto 0 0;
+      margin: 0 !important;
+    }
+
+    .print-mark-space {
+      display: table-footer-group;
+    }
+
+    .print-mark-space td {
+      height: 6mm;
+      padding: 0 !important;
+      border: 0;
+    }
+  }
+}

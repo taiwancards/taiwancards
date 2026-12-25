@@ -2131,7 +2131,8 @@ id:
     lede: "%{count} hanzi: semua hanzi dari kata-kata TBCL tingkat %{n}. Diurutkan dari yang paling sering muncul."
     lede_extended: "%{count} hanzi: semua hanzi dari kata-kata TBCL tingkat %{n}, ditambah yang paling sering dibutuhkan untuk hidup sehari-hari di Taiwan. Diurutkan dari yang paling sering muncul."
     columns: Kolom
-    print: Cetak
+    download: Unduh PDF
+    print: Cetak atau simpan PDF
     paper: Kertas
     character: Hanzi
     reading: Bacaan

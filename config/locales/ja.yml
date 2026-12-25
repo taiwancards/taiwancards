@@ -2130,7 +2130,8 @@ ja:
     lede: "%{count}字：TBCL第%{n}級の語に使われる漢字すべて。よく使う順に並んでいます。"
     lede_extended: "%{count}字：TBCL第%{n}級の語に使われる漢字すべてと、台湾で暮らすのに特によく使う漢字。よく使う順に並んでいます。"
     columns: 表示する列
-    print: 印刷
+    download: PDFをダウンロード
+    print: 印刷・PDF保存
     paper: 用紙
     character: 漢字
     reading: 読み

@@ -2200,7 +2200,8 @@ en:
     lede: "%{count} characters: every character in TBCL grade %{n} words. Ordered from most to least frequent."
     lede_extended: "%{count} characters: every character in TBCL grade %{n} words, plus the ones you need most for daily life in Taiwan. Ordered from most to least frequent."
     columns: Columns
-    print: Print
+    download: Download PDF
+    print: Print or save as PDF
     paper: Paper
     character: Character
     reading: Reading

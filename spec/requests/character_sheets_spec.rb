@@ -3,6 +3,8 @@
 require "rails_helper"
 
 RSpec.describe "Level character table", :no_auth do
+  let(:ready_files) { {"zhuyin" => "ab/one.pdf", "pinyin" => "cd/two.pdf"} }
+
   before do
     ContentCache.clear
     allow(Huayu::CharacterSheet::DATA).to(
@@ -86,6 +88,83 @@ RSpec.describe "Level character table", :no_auth do
     get("/ru/tbcl/1")
 
     expect(response.body).to(include("/ru/tbcl/1/characters"))
+  end
+
+  it "switches between every level that has a table, marking the open one and leaving the switch off the paper" do
+    levels = Huayu::CharacterSheet::DATA.value.merge("levels" => {"1" => {"excluded" => []}, "3" => {"excluded" => []}})
+    allow(Huayu::CharacterSheet::DATA).to(receive(:value).and_return(levels))
+
+    get("/ru/tbcl/1/characters")
+
+    switch = Nokogiri::HTML(response.body).at_css(
+      "header nav[aria-label='#{I18n.t("words.school_levels", locale: :ru)}']"
+    )
+    expect(switch.css("a").pluck("href")).to(eq(["/ru/tbcl/1/characters", "/ru/tbcl/3/characters"]))
+    expect(switch.css("a[aria-current='page']").pluck("href")).to(eq(["/ru/tbcl/1/characters"]))
+    expect(switch["class"]).to(include("print:hidden"))
+    expect(response.body).to(include(I18n.t("character_sheet.print", locale: :ru)))
+  end
+
+  it "opens with the radical and the sentence shown, as the ready files are printed" do
+    get("/ru/tbcl/1/characters")
+
+    page = Nokogiri::HTML5(response.body)
+    expect(page.css("[data-character-sheet-target='column'][checked]").pluck("value")).to(eq(%w[radical sentence]))
+    expect(page.at_css(".char-sheet")["class"]).to(include("show-radical", "show-sentence"))
+    expect(page.at_css(".char-sheet")["data-character-sheet-ready-value"]).to(eq(%w[radical sentence].to_json))
+  end
+
+  it "offers only printing where no file was built" do
+    allow(Huayu::CharacterSheetPdfs::DATA).to(receive(:value).and_return({}))
+
+    get("/ru/tbcl/1/characters")
+
+    page = Nokogiri::HTML5(response.body)
+    expect(page.at_css("[data-character-sheet-target='download']")).to(be_nil)
+    expect(page.at_css("[data-character-sheet-target='print']")["hidden"]).to(be_nil)
+  end
+
+  it "hands the page both ready files of its level and language, the same for every reader" do
+    files = ready_files.transform_values { |file| {"file" => file} }
+    allow(Huayu::CharacterSheetPdfs::DATA).to(receive(:value).and_return({"1" => {"ru" => files}}))
+
+    pages = %w[zhuyin pinyin].map do |readings|
+      cookies[:readings] = readings
+      get("/ru/tbcl/1/characters")
+      Nokogiri::HTML5(response.body)
+    end
+
+    pages.each do |page|
+      urls = JSON.parse(page.at_css(".char-sheet")["data-character-sheet-pdfs-value"])
+      expect(urls.transform_values { |url| url[%r{/sheets/[^?]+}] }).to(
+        eq(ready_files.transform_values { |file| "/sheets/#{file}" })
+      )
+      link = page.at_css("a[data-character-sheet-target='download'][download]")
+      expect(link.text.strip).to(eq(I18n.t("character_sheet.download", locale: :ru)))
+    end
+  end
+
+  it "shows a changed meaning at once, past the kept copy of the table" do
+    get("/ru/tbcl/1/characters")
+    expect(response.body).to(include("здравствуйте"))
+
+    changed = Huayu::CharacterSheet::DATA.value.merge("word_meanings" => {"你好" => {"ru" => "привет"}})
+    allow(Huayu::CharacterSheet::DATA).to(receive(:value).and_return(changed))
+    get("/ru/tbcl/1/characters")
+
+    expect(response.body).to(include("привет"))
+    expect(response.body).not_to(include("здравствуйте"))
+  end
+
+  it "sets each pinyin syllable under its own zhuyin syllable" do
+    get("/ru/tbcl/1/characters")
+
+    syllables = Nokogiri::HTML5(response.body).at_css(".sheet-readings").css(".sheet-syllable").map { |pair|
+      [pair.at_css(".zhuyin").children.first.text, pair.at_css(".pinyin").children.first.text]
+    }
+    expect(syllables).to(eq([["ㄋㄧˊ", "ní"], ["ㄏㄠˇ", "hǎo"]]))
+    expect(Nokogiri::HTML5(response.body).css(".sheet-readings .zhuyin .tone-base").map(&:text)).to(eq(["ˇ", "ˇ"]))
+    expect(Nokogiri::HTML5(response.body).css(".sheet-readings .pinyin .tone-base")).to(be_empty)
   end
 
   it "answers not found for a level without a table" do

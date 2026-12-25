@@ -4,90 +4,92 @@ ru:
       groups:
         study: Курс и карточки
         study_guest: Курс и уровень
-        dictionary: Словарь и грамматика
-        speech: Слух и речь
-        reading: Чтение
+        sounds: Чжуинь и тоны
+        dictionary: Словарь
+        grammar: Грамматика
+        practice: Слух, речь, чтение
         writing: Письмо
         exams: Экзамены
         taiwan: Тайвань
+        profile: Профиль
       headings:
-        learn: Учиться
-        goal: Уровень и цель
-        account: Настройки
-        find: Найти
-        grammar: Грамматика
-        collections: Подборки
-        listen_speak: Практика
-        tones: Тоны
         zhuyin: Чжуинь ㄅㄆㄇ
+        tones: Тоны
+        collections: Подборки
         by_hand: От руки
-        structure: Строение
-        keyboard: На клавиатуре
-        tocfl: TOCFL
-        word_lists: Списки слов
-        citizenship: Гражданство
-        talk: Язык на каждый день
-        papers: Документы и законы
-        maps: Карты
-        culture: Культура
+        structure: Строение иероглифа
+        cangjie: Цанцзе
+        papers: Документы
+        settings: Настройки
       items:
         today: Сегодня
-        course: Учебник с нуля
         decks: Мои колоды
-        triage: Отметить знакомые слова
-        progress: Мой прогресс
+        course: Учебник с нуля
         placement: Узнать свой уровень
-        plan: План к экзамену
-        profile: Аккаунт и вид сайта
-        settings: Настройки повторения
-        dict: Слова и сочетания
-        characters: Иероглифы
-        handwriting: Поиск по рисунку
-        sentences: Примеры предложений
+        triage: Отметить знакомые слова
+        zhuyin: "Чжуинь: как читать"
+        syllables: "Чжуинь: таблица слогов"
+        zhuyin_trainer: "Чжуинь: тренажёр на слух"
+        sounds_drill: "Чжуинь ↔ пиньинь: тренажёр"
+        typing: "Чжуинь: тренажёр печати"
+        tones: "Тоны: как устроены"
+        tones_drill: "Тоны: тренажёр на слух"
         radicals: 214 ключей
+        characters: Иероглифы
+        character_sheets: Таблицы иероглифов + PDF
+        handwriting: Найти иероглиф по рисунку
+        dict: Слова и сочетания
+        sentences: Примеры предложений
+        everyday: Слова по ситуациям
+        medicine: У врача и в аптеке
+        chengyu: Идиомы 成語
+        variants: Отличия от Китая
+        kanji: Сравнение с кандзи
         grammar: Грамматика по уровням
         liangci: Счётные слова 量詞
         zhuci: Частицы 吧, 啊, 呢
-        word_pairs: Слова, которые путают
-        chengyu: Идиомы 成語
-        kanji: Сравнение с кандзи
-        pronunciation: Проверить произношение
-        listening: Понимание на слух
-        dictation: Диктант
+        word_pairs: Сложные пары слов
         numbers: Числа, деньги, даты
-        tones: Как устроены тоны
-        tones_drill: Тоны на слух
-        zhuyin: Как читать чжуинь
-        zhuyin_trainer: Чжуинь на слух
-        sounds_drill: Чжуинь ↔ пиньинь
-        syllables: Таблица слогов
         graded: Тексты по уровням
         reader: Разобрать свой текст
         scan: Слова с фото
+        listening: Понимание на слух
+        dictation: Диктант
+        pronunciation: Проверить произношение
+        phrases: Разговорник
         copybook_sheet: Прописи для печати
-        writing: Писать по памяти
+        writing: "Писать по памяти: тренажёр"
         calligraphy: Каллиграфия
         hanzi: Как устроен иероглиф
         copybook: 31 вид черт
         character_parts: "Игра: собрать иероглиф"
-        typing: Клавиатура чжуинь
         cangjie_lessons: "Цанцзе: уроки"
-        cangjie: "Цанцзе: тренажёр"
+        cangjie: "Цанцзе: тренажёр клавиатуры"
         exams: Пробные тесты TOCFL
+        plan: План к экзамену
         tocfl_exam: Как проходит TOCFL
         tocfl: Слова TOCFL по уровням
-        tbcl: Слова TBCL, 7 ступеней
+        tbcl: Слова TBCL по уровням
         naturalization: Тест на гражданство
-        phrases: Разговорник
-        everyday: Слова по ситуациям
-        medicine: У врача и в аптеке
-        names: Тайваньские имена
-        variants: Отличия от Китая
-        notices: Счета, договоры, объявления
-        laws: Законы в жизни
+        names: Подобрать себе имя
         map: Карта Тайваня
         metro: Схемы метро
         culture: Как живут в Тайване
         calendar: Праздники и календарь
         festivals: Храмовые праздники
         games: Настольные игры
+        notices: Счета, договоры, объявления
+        laws: Законы в жизни
+        progress: Мой прогресс
+        profile: Аккаунт и вид сайта
+        settings: Настройки повторений
+      short:
+        zhuyin: Как читать
+        syllables: Таблица слогов
+        zhuyin_trainer: Тренажёр на слух
+        sounds_drill: Тренажёр чжуинь ↔ пиньинь
+        typing: Тренажёр печати
+        tones: Как устроены
+        tones_drill: Тренажёр на слух
+        cangjie_lessons: Уроки
+        cangjie: Тренажёр клавиатуры

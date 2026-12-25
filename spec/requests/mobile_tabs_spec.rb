@@ -65,7 +65,7 @@ RSpec.describe "Customizable bottom tabs" do
       expect(response.body).to(include("value=\"#{path}\""))
     end
 
-    expect(response.body).to(include(CGI.escapeHTML(I18n.t("nav.zhuyin_trainer"))))
+    expect(response.body).to(include(CGI.escapeHTML(I18n.t("nav.menu.items.zhuyin_trainer"))))
   end
 
   it "drops a destination that no longer exists in the menu" do

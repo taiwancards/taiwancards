@@ -33,7 +33,7 @@ usage: bin/distribute [archive|media|assets|runtime|all|pull|status] [--dry-run]
 
   archive  source corpora and the speech corpus      -> private R2 bucket
   media    word, syllable, listening and TOCFL paper audio -> public R2 bucket behind the CDN
-  assets   web fonts, browser data, calligraphy images and TOCFL papers -> public assets bucket behind the CDN
+  assets   web fonts, browser data, calligraphy images, character table PDFs and TOCFL papers -> public assets bucket behind the CDN
   runtime  everything the running app reads         -> private runtime bucket
   all      archive, media, assets, runtime
 
@@ -147,6 +147,15 @@ do_assets() {
         --exclude '*' --include "*.${kind%%:*}" \
         --no-progress ${DRY[@]+"${DRY[@]}"}
     done
+  fi
+
+  if [ -d storage/sheets ]; then
+    echo "   sheets"
+    r2 sync storage/sheets "s3://$R2_ASSETS_BUCKET/sheets" \
+      --content-type application/pdf --content-disposition attachment \
+      --cache-control "$IMMUTABLE" \
+      --exclude '*' --include '*.pdf' \
+      --no-progress ${DRY[@]+"${DRY[@]}"}
   fi
 
   if [ -d storage/map ]; then

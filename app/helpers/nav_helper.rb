@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 module NavHelper
-  Item = Data.define(:icon, :label, :path, :tabs, :inner) do
+  Item = Data.define(:icon, :label, :short, :path, :tabs, :inner) do
     def paths = tabs.empty? ? [path] : tabs.map(&:path)
 
     def pages = tabs.empty? ? [[path, icon, label]] : tabs.map { |tab| [tab.path, icon, tab.title] }
@@ -23,23 +23,18 @@ module NavHelper
 
   GROUPS = [
     {id: "study", key: :study, sections: :study_sections, guest_label: "study_guest"},
+    {id: "sounds", key: :speaker, sections: :sounds_sections},
     {id: "dictionary", key: :characters, sections: :dictionary_sections},
-    {id: "speech", key: :speaker, sections: :speech_sections},
-    {id: "reading", key: :book, sections: :reading_sections},
+    {id: "grammar", key: :book, sections: :grammar_sections},
+    {id: "practice", key: :microphone, sections: :practice_sections},
     {id: "writing", key: :pencil, sections: :writing_sections},
     {id: "exams", key: :stats, sections: :exam_sections},
-    {id: "taiwan", key: :map, sections: :taiwan_sections}
+    {id: "taiwan", key: :map, sections: :taiwan_sections},
+    {id: "profile", key: :user, sections: :profile_sections, signed_in: true}
   ].freeze
 
   def language_nav
-    [today_entry, *GROUPS.map { |group| menu_entry(group) }].compact
-  end
-
-  def today_entry
-    return if current_user.nil?
-
-    item = menu_item(:desk, :today, desk_path)
-    {type: :link, id: "today", key: item.icon, label: item.label, path: item.path, sections: [], items: [item]}
+    GROUPS.filter_map { |group| menu_entry(group) unless group[:signed_in] && current_user.nil? }
   end
 
   def menu_entry(group)
@@ -61,13 +56,15 @@ module NavHelper
   end
 
   def menu_item(icon, name, path, **)
-    nav_item(icon, t("nav.menu.items.#{name}"), path, **)
+    label = t("nav.menu.items.#{name}")
+    nav_item(icon, label, path, short: t("nav.menu.short.#{name}", default: label), **)
   end
 
-  def nav_item(icon, label, path, tabs: [], inner: [])
+  def nav_item(icon, label, path, short: label, tabs: [], inner: [])
     Item.new(
       icon:,
       label:,
+      short:,
       path:,
       tabs: tabs.map { |tab_label, tab_path, title| Tab.new(label: tab_label, title: title || label, path: tab_path) },
       inner:
@@ -78,30 +75,22 @@ module NavHelper
     return [menu_section(nil, course_item, placement_item)] if current_user.nil?
 
     [
-      menu_section(:learn, *learn_items),
-      menu_section(:goal, placement_item, plan_item),
-      (textbook_section if current_user.restricted_access?),
       menu_section(
-        :account,
-        menu_item(:user, :profile, profile_path),
-        menu_item(:settings, :settings, edit_settings_path)
-      )
+        nil,
+        menu_item(:decks, :decks, desks_path),
+        course_item,
+        placement_item,
+        menu_item(:study, :triage, triage_path)
+      ),
+      (textbook_section if current_user.restricted_access?)
     ].compact
-  end
-
-  def learn_items
-    decks = [menu_item(:decks, :decks, desks_path), menu_item(:study, :triage, triage_path)]
-    first = current_user.goal == "classes" ? [*decks, course_item] : [course_item, *decks]
-    [*first, menu_item(:stats, :progress, progress_path)]
   end
 
   def course_item = menu_item(:study, :course, course_path)
 
   def placement_item = menu_item(:stats, :placement, placement_path)
 
-  def plan_item = (menu_item(:stats, :plan, study_plan_path) if current_user)
-
-  def naturalization_item = menu_item(:book, :naturalization, naturalization_path)
+  def today_item = (menu_item(:desk, :today, desk_path) if current_user)
 
   def textbook_section
     Section.new(
@@ -114,62 +103,70 @@ module NavHelper
     )
   end
 
-  def dictionary_sections
+  def sounds_sections
     [
       menu_section(
-        :find,
-        menu_item(:translate, :dict, dict_path),
-        menu_item(:characters, :characters, characters_path),
-        menu_item(:pencil, :handwriting, handwriting_path),
-        menu_item(:sentences, :sentences, sentences_path),
-        menu_item(:characters, :radicals, radicals_path)
-      ),
-      menu_section(
-        :grammar,
-        menu_item(:book, :grammar, grammar_path),
-        menu_item(:words, :liangci, liangci_path),
-        menu_item(:words, :zhuci, zhuci_path)
-      ),
-      menu_section(
-        :collections,
-        menu_item(:words, :word_pairs, word_pairs_path),
-        menu_item(:book, :chengyu, chengyu_path),
-        (menu_item(:characters, :kanji, kanji_path) if Locales.kanji_bridge?)
-      )
-    ]
-  end
-
-  def speech_sections
-    [
-      menu_section(
-        :listen_speak,
-        menu_item(:microphone, :pronunciation, pronunciation_path),
-        menu_item(:speaker, :listening, practice_listening_path),
-        menu_item(:pencil, :dictation, practice_dictation_path),
-        menu_item(:stats, :numbers, practice_numbers_path)
+        :zhuyin,
+        menu_item(:book, :zhuyin, practice_zhuyin_path),
+        menu_item(:words, :syllables, syllables_path),
+        menu_item(:speaker, :zhuyin_trainer, zhuyin_training_path),
+        menu_item(:study, :sounds_drill, practice_drill_path),
+        menu_item(:keyboard, :typing, practice_typing_path)
       ),
       menu_section(
         :tones,
         menu_item(:book, :tones, tones_path),
         menu_item(:speaker, :tones_drill, tones_drill_path)
-      ),
-      menu_section(
-        :zhuyin,
-        menu_item(:book, :zhuyin, practice_zhuyin_path),
-        menu_item(:speaker, :zhuyin_trainer, zhuyin_training_path),
-        menu_item(:study, :sounds_drill, practice_drill_path),
-        menu_item(:words, :syllables, syllables_path)
       )
     ]
   end
 
-  def reading_sections
+  def dictionary_sections
+    [
+      menu_section(
+        nil,
+        menu_item(:characters, :radicals, radicals_path),
+        menu_item(:characters, :characters, characters_path),
+        character_sheets_item,
+        menu_item(:pencil, :handwriting, handwriting_path),
+        menu_item(:translate, :dict, dict_path),
+        menu_item(:sentences, :sentences, sentences_path)
+      ),
+      menu_section(
+        :collections,
+        menu_item(:words, :everyday, everyday_path),
+        menu_item(:health, :medicine, medicine_path),
+        menu_item(:book, :chengyu, chengyu_path),
+        menu_item(:translate, :variants, variants_path),
+        (menu_item(:characters, :kanji, kanji_path) if Locales.kanji_bridge?)
+      )
+    ]
+  end
+
+  def grammar_sections
+    [
+      menu_section(
+        nil,
+        menu_item(:book, :grammar, grammar_path),
+        menu_item(:words, :liangci, liangci_path),
+        menu_item(:words, :zhuci, zhuci_path),
+        menu_item(:words, :word_pairs, word_pairs_path),
+        menu_item(:stats, :numbers, practice_numbers_path)
+      )
+    ]
+  end
+
+  def practice_sections
     [
       menu_section(
         nil,
         menu_item(:book, :graded, graded_path),
         (menu_item(:translate, :reader, reader_path) if current_user),
-        (menu_item(:camera, :scan, new_scan_path) if current_user)
+        (menu_item(:camera, :scan, new_scan_path) if current_user),
+        menu_item(:speaker, :listening, practice_listening_path),
+        menu_item(:pencil, :dictation, practice_dictation_path),
+        menu_item(:microphone, :pronunciation, pronunciation_path),
+        menu_item(:sentences, :phrases, phrases_path)
       )
     ]
   end
@@ -189,8 +186,7 @@ module NavHelper
         menu_item(:study, :character_parts, practice_characters_path)
       ),
       menu_section(
-        :keyboard,
-        menu_item(:keyboard, :typing, practice_typing_path),
+        :cangjie,
         menu_item(:keyboard, :cangjie_lessons, cangjie_lessons_path),
         menu_item(:keyboard, :cangjie, cangjie_path)
       )
@@ -200,50 +196,58 @@ module NavHelper
   def exam_sections
     [
       menu_section(
-        :tocfl,
+        nil,
         menu_item(:stats, :exams, exams_path),
+        (menu_item(:stats, :plan, study_plan_path) if current_user),
         menu_item(:book, :tocfl_exam, tocfl_exam_path),
-        placement_item,
-        plan_item
-      ),
-      menu_section(
-        :word_lists,
         menu_item(:words, :tocfl, tocfl_levels_path),
-        menu_item(:words, :tbcl, tbcl_levels_path)
-      ),
-      menu_section(:citizenship, naturalization_item)
+        menu_item(:words, :tbcl, tbcl_levels_path),
+        menu_item(:book, :naturalization, naturalization_path)
+      )
     ]
   end
 
   def taiwan_sections
     [
       menu_section(
-        :talk,
-        menu_item(:sentences, :phrases, phrases_path),
-        menu_item(:words, :everyday, everyday_path),
-        menu_item(:health, :medicine, medicine_path),
+        nil,
         menu_item(:user, :names, names_path),
-        menu_item(:translate, :variants, variants_path)
-      ),
-      menu_section(
-        :papers,
-        menu_item(:book, :notices, notices_path),
-        menu_item(:book, :laws, laws_path),
-        naturalization_item
-      ),
-      menu_section(
-        :maps,
         menu_item(:map, :map, map_path),
-        menu_item(:map, :metro, metro_path)
-      ),
-      menu_section(
-        :culture,
+        menu_item(:map, :metro, metro_path),
         menu_item(:book, :culture, culture_path),
         menu_item(:desk, :calendar, calendar_path),
         menu_item(:desk, :festivals, festivals_path),
         menu_item(:study, :games, games_path)
+      ),
+      menu_section(
+        :papers,
+        menu_item(:book, :notices, notices_path),
+        menu_item(:book, :laws, laws_path)
       )
     ]
+  end
+
+  def profile_sections
+    [
+      menu_section(nil, menu_item(:stats, :progress, progress_path)),
+      menu_section(
+        :settings,
+        menu_item(:user, :profile, profile_path),
+        menu_item(:settings, :settings, edit_settings_path)
+      )
+    ]
+  end
+
+  def character_sheets_item
+    first, *rest = Huayu::CharacterSheet.levels
+    return if first.nil?
+
+    menu_item(
+      :printer,
+      :character_sheets,
+      tbcl_characters_path(id: first),
+      inner: rest.map { |level| tbcl_characters_path(id: level) }
+    )
   end
 
   def calligraphy_item
@@ -335,12 +339,18 @@ module NavHelper
 
   def mobile_tab_groups
     seen = Set.new
-    language_nav.map { |entry| [entry[:label], entry[:items].flat_map(&:pages).select { |path, *| seen.add?(path) }] }
+    mobile_tab_entries.map { |label, items| [label, items.flat_map(&:pages).select { |path, *| seen.add?(path) }] }
   end
 
   def mobile_tab_catalog
-    language_nav.flat_map { |entry| entry[:items].flat_map(&:pages) }.to_h { |path, icon_key, label|
+    mobile_tab_entries.flat_map { |_label, items| items.flat_map(&:pages) }.to_h { |path, icon_key, label|
       [path, [icon_key, label]]
+    }
+  end
+
+  def mobile_tab_entries
+    language_nav.each_with_index.map { |entry, index|
+      [entry[:label], index.zero? ? [today_item, *entry[:items]].compact : entry[:items]]
     }
   end
 
@@ -392,7 +402,7 @@ module NavHelper
 
   def nav_top_classes(active)
     class_names(
-      "flex items-center gap-1 whitespace-nowrap border-b-2 px-1.5 py-2.5 text-sm font-medium transition-colors lg:px-2 xl:gap-1.5 xl:px-3",
+      "flex items-center gap-1 whitespace-nowrap border-b-2 px-1 py-2.5 text-sm font-medium transition-colors lg:px-2 xl:gap-1.5 xl:px-3",
       active ? "border-primary text-foreground" : "border-transparent text-muted-foreground hover:text-foreground"
     )
   end

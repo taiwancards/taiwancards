@@ -4,90 +4,92 @@ vi:
       groups:
         study: Khóa học và thẻ từ
         study_guest: Khóa học và trình độ
-        dictionary: Từ điển và ngữ pháp
-        speech: Nghe và nói
-        reading: Đọc
+        sounds: Chú âm và thanh điệu
+        dictionary: Từ điển
+        grammar: Ngữ pháp
+        practice: Nghe, nói, đọc
         writing: Viết
         exams: Kỳ thi
         taiwan: Đài Loan
+        profile: Cá nhân
       headings:
-        learn: Học
-        goal: Trình độ và mục tiêu
-        account: Cài đặt
-        find: Tra cứu
-        grammar: Ngữ pháp
-        collections: Theo chủ đề
-        listen_speak: Luyện nghe nói
-        tones: Thanh điệu
         zhuyin: Chú âm ㄅㄆㄇ
+        tones: Thanh điệu
+        collections: Theo chủ đề
         by_hand: Viết tay
-        structure: Cấu tạo
-        keyboard: Gõ bàn phím
-        tocfl: TOCFL
-        word_lists: Danh sách từ vựng
-        citizenship: Quốc tịch
-        talk: Giao tiếp hằng ngày
-        papers: Giấy tờ và luật
-        maps: Bản đồ
-        culture: Văn hóa
+        structure: Cấu tạo chữ Hán
+        cangjie: Thương Hiệt
+        papers: Giấy tờ
+        settings: Cài đặt
       items:
         today: Hôm nay
-        course: Khóa học từ số 0
         decks: Bộ thẻ của tôi
-        triage: Đánh dấu từ đã biết
-        progress: Tiến độ của tôi
+        course: Khóa học từ số 0
         placement: Kiểm tra trình độ
-        plan: Kế hoạch ôn thi
-        profile: Tài khoản và hiển thị
-        settings: Cài đặt ôn tập
-        dict: Từ và cụm từ
-        characters: Chữ Hán
-        handwriting: Tra bằng cách vẽ
-        sentences: Câu ví dụ
+        triage: Đánh dấu từ đã biết
+        zhuyin: "Chú âm: cách đọc"
+        syllables: "Chú âm: bảng âm tiết"
+        zhuyin_trainer: "Chú âm: luyện nghe"
+        sounds_drill: "Chú âm ↔ bính âm: luyện tập"
+        typing: "Chú âm: luyện gõ"
+        tones: "Thanh điệu: kiến thức cơ bản"
+        tones_drill: "Thanh điệu: luyện nghe"
         radicals: 214 bộ thủ
+        characters: Chữ Hán
+        character_sheets: Bảng chữ Hán + PDF
+        handwriting: Tra chữ bằng cách viết tay
+        dict: Từ và cụm từ
+        sentences: Câu ví dụ
+        everyday: Từ vựng theo tình huống
+        medicine: Đi khám và mua thuốc
+        chengyu: Thành ngữ 成語
+        variants: Khác với Trung Quốc
+        kanji: So với kanji
         grammar: Ngữ pháp theo cấp độ
         liangci: Lượng từ 量詞
         zhuci: Trợ từ 吧, 啊, 呢
-        word_pairs: Từ dễ nhầm
-        chengyu: Thành ngữ 成語
-        kanji: So với kanji
-        pronunciation: Kiểm tra phát âm
+        word_pairs: Cặp từ dễ nhầm
+        numbers: Số, tiền, ngày tháng
+        graded: Bài đọc theo cấp độ
+        reader: Phân tích văn bản của tôi
+        scan: Từ vựng trong ảnh
         listening: Nghe hiểu
         dictation: Nghe chép
-        numbers: Số, tiền, ngày tháng
-        tones: Tìm hiểu thanh điệu
-        tones_drill: Nghe thanh điệu
-        zhuyin: Cách đọc chú âm
-        zhuyin_trainer: Nghe chú âm
-        sounds_drill: Chú âm ↔ bính âm
-        syllables: Bảng âm tiết
-        graded: Bài đọc theo cấp độ
-        reader: Đọc văn bản của tôi
-        scan: Từ vựng trong ảnh
+        pronunciation: Kiểm tra phát âm
+        phrases: Sổ tay mẫu câu
         copybook_sheet: Vở tập viết để in
-        writing: Viết theo trí nhớ
+        writing: Luyện viết theo trí nhớ
         calligraphy: Thư pháp
-        hanzi: Cấu tạo chữ Hán
+        hanzi: Chữ Hán cấu tạo thế nào
         copybook: 31 loại nét
         character_parts: "Trò chơi: ghép chữ"
-        typing: Bàn phím chú âm
         cangjie_lessons: "Thương Hiệt: bài học"
-        cangjie: "Thương Hiệt: luyện gõ"
+        cangjie: "Thương Hiệt: luyện gõ phím"
         exams: Đề thi thử TOCFL
+        plan: Kế hoạch ôn thi
         tocfl_exam: Kỳ thi TOCFL diễn ra thế nào
         tocfl: Từ vựng TOCFL theo cấp độ
-        tbcl: Từ vựng TBCL, 7 bậc
+        tbcl: Từ vựng TBCL theo cấp độ
         naturalization: Bài thi nhập quốc tịch
-        phrases: Sổ tay mẫu câu
-        everyday: Từ vựng theo tình huống
-        medicine: Đi khám và mua thuốc
-        names: Tên người Đài Loan
-        variants: Khác với Trung Quốc
-        notices: Hóa đơn, hợp đồng, thông báo
-        laws: Luật trong đời sống
+        names: Chọn tên tiếng Quan thoại
         map: Bản đồ Đài Loan
         metro: Sơ đồ tàu điện
         culture: Cuộc sống ở Đài Loan
         calendar: Lễ tết và lịch
         festivals: Lễ hội đền miếu
         games: Board game
+        notices: Hóa đơn, hợp đồng, thông báo
+        laws: Luật trong đời sống
+        progress: Tiến độ của tôi
+        profile: Tài khoản và hiển thị
+        settings: Cài đặt ôn tập
+      short:
+        zhuyin: Cách đọc
+        syllables: Bảng âm tiết
+        zhuyin_trainer: Luyện nghe
+        sounds_drill: Luyện chú âm ↔ bính âm
+        typing: Luyện gõ
+        tones: Kiến thức cơ bản
+        tones_drill: Luyện nghe
+        cangjie_lessons: Bài học
+        cangjie: Luyện gõ phím

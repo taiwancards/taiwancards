@@ -15,6 +15,7 @@ class FingerprintedAssets
     if env["PATH_INFO"].to_s.match?(PATTERN)
       headers["cache-control"] = SERVED.include?(status.to_i) ? FOREVER : NEVER
     end
+
     [status, headers, body]
   end
 end

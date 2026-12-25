@@ -1,17 +1,27 @@
 - content_for(:title, t("character_sheet.title", n: @level))
-- content_for(:head, stylesheet_link_tag("sans_faces"))
+- content_for(:head, stylesheet_link_tag("sans_faces", "noto_faces"))
 - bridged = @rows.any?(&:bridge)
 - bridge_shown = @rows.count(&:bridge) * 2 >= @rows.size
 - lede = @rows.any? { |row| row.source == :life } ? "lede_extended" : "lede"
 - optional = [*("bridge" if bridged), *%w[cangjie radical structure word3 sentence source frequency]]
-.char-sheet.han-model.py-6.space-y-5 class=("show-bridge" if bridge_shown) data-controller="character-sheet"
-  style data-character-sheet-target="page" = "@page { size: A4 landscape; margin: 10mm; }"
+- ready = [*("bridge" if bridge_shown), *Huayu::CharacterSheetPdfs::COLUMNS]
+- pdfs = Huayu::CharacterSheetPdfs.urls(@level)
+.char-sheet.han-model.py-6.space-y-5[
+  class=(ready.map { |column| "show-#{column}" }) data-controller="character-sheet"
+  data-character-sheet-ready-value=ready.to_json data-character-sheet-pdfs-value=pdfs.to_json ]
+  style data-character-sheet-target="page" = "@page { size: A4 landscape; margin: 9mm 10mm 7mm; }"
   = link_to tbcl_level_path(@level), class: "inline-flex min-h-11 items-center gap-1 text-sm text-muted-foreground hover:text-foreground md:min-h-0 print:hidden" do
     span ←
     span = t("tbcl.grade", n: @level)
 
   header.space-y-2
     h1.text-2xl.font-bold.tracking-tight = t("character_sheet.title", n: @level)
+    nav.flex.flex-wrap.gap-1.print:hidden aria-label=t("words.school_levels")
+      - @levels.each do |level|
+        - active = level == @level
+        = link_to level, tbcl_characters_path(id: level), aria: {current: (active ? "page" : nil)},
+          class: class_names("inline-flex min-h-11 min-w-11 items-center justify-center rounded-full px-3 text-sm font-medium transition-colors md:min-h-8 md:min-w-8",
+            active ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:bg-muted")
     p.text-sm.text-muted-foreground = t("character_sheet.#{lede}", count: @rows.size, n: @level)
 
   .flex.flex-wrap.items-end.gap-x-6.gap-y-3.rounded-xl.border.border-border.bg-card.px-4.py-3.text-sm.print:hidden
@@ -22,7 +32,7 @@
         = t("character_sheet.pinyin")
       - optional.each do |column|
         label.inline-flex.min-h-11.items-center.gap-2.md:min-h-0
-          input type="checkbox" value=column checked=(column == "bridge" && bridge_shown) data-character-sheet-target="column" data-action="character-sheet#change"
+          input type="checkbox" value=column checked=ready.include?(column) data-character-sheet-target="column" data-action="character-sheet#change"
           = t("character_sheet.#{column}")
     .flex.items-center.gap-3
       label.inline-flex.min-h-11.items-center.gap-2.md:min-h-0
@@ -30,7 +40,12 @@
         select.rounded-md.border.border-input.bg-background.px-2.py-1 data-character-sheet-target="paper" data-action="character-sheet#change"
           option value="a4" A4
           option value="letter" Letter
-      button.min-h-11.rounded-md.border.border-border.px-3.font-medium.hover:bg-muted.md:min-h-0 type="button" data-action="character-sheet#print"
+      - if pdfs.any?
+        = link_to t("character_sheet.download"), pdfs.values.first, download: "", hidden: true,
+          class: "inline-flex min-h-11 items-center rounded-md border border-border px-3 font-medium hover:bg-muted md:min-h-0",
+          data: {turbo: false, character_sheet_target: "download"}
+      button.min-h-11.rounded-md.border.border-border.px-3.font-medium.hover:bg-muted.md:min-h-0[
+        type="button" data-character-sheet-target="print" data-action="character-sheet#print" ]
         = t("character_sheet.print")
 
   = render("shared/print_mark", css: "print-mark-fixed")
@@ -87,16 +102,17 @@
                   - if row.phonetic_zhuyin
                     span.zhuyin.sheet-small.ml-1 lang="zh-TW" = row.phonetic_zhuyin
             = render("character_sheets/sense_cells", reading: row.main)
-            td data-column="sentence" data-label=t("character_sheet.sentence")
+            td.sheet-sentence data-column="sentence" data-label=t("character_sheet.sentence")
               - if row.sentence
-                .sheet-zh lang="zh-TW" = row.sentence.text
+                .sheet-zh lang="zh-TW" = mandarin_text(row.sentence.text)
                 - if row.sentence.meaning
                   .text-muted-foreground lang=own_text_lang = row.sentence.meaning
             td data-column="source" data-label=t("character_sheet.source") = t("character_sheet.source_#{row.source}")
             td data-column="frequency" data-label=t("character_sheet.frequency") = row.frequency
           - row.more.each do |reading|
             tr.sheet-more
-              td.sheet-num ↳
+              td.sheet-num
+                = icon(:further, css: "size-4 print:size-3", stroke: 1.5)
               td.sheet-char-cell
                 span.sheet-char-small lang="zh-TW" = row.text
               td data-column="cangjie"

@@ -35,29 +35,24 @@ RSpec.describe "Study goals" do
     User::GOALS.each { |goal| expect(response.body).to(include("value=\"#{goal}\"")) }
   end
 
-  it "starts the menu with the day's screen and keeps the exam tools in one group" do
+  it "keeps the exam tools in one group and leaves the day's screen to the bottom tabs" do
     sign_in(create(:user, prefs: {"goal" => "tocfl"}))
 
     get("/menu")
 
-    expect(response.body.index("href=\"#{desk_path}\"")).to(be < response.body.index("href=\"#{course_path}\""))
+    expect(Nokogiri::HTML(response.body).css("main a").pluck("href")).not_to(include(desk_path))
     exams = Nokogiri::HTML(response.body).at_css("#menu-exams")
     expect(exams.css("a").pluck("href")).to(include(study_plan_path, exams_path))
   end
 
-  it "puts the course first for a guided learner and the decks first for a class-goer" do
-    sign_in(create(:user, prefs: {"goal" => "guided"}))
-    get("/menu")
-    guided = response.body
+  it "lists the study group in the same order whatever the goal" do
+    orders = %w[guided classes].map do |goal|
+      sign_in(create(:user, prefs: {"goal" => goal}))
+      get("/menu")
+      Nokogiri::HTML(response.body).css("#menu-study a").pluck("href")
+    end
 
-    sign_in(create(:user, prefs: {"goal" => "classes"}))
-    get("/menu")
-    classes = response.body
-
-    course = "href=\"#{course_path}\""
-    decks = "href=\"#{desks_path}\""
-    expect(guided.index(course)).to(be < guided.index(decks))
-    expect(classes.index(decks)).to(be < classes.index(course))
+    expect(orders.uniq).to(eq([[desks_path, course_path, placement_path, triage_path]]))
   end
 
   it "marks what the mode recommends without hiding anything" do

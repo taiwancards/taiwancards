@@ -44,6 +44,11 @@ RSpec.describe Huayu::VariantForms do
     expect(described_class.new(user: nil).call(plain).map(&:text)).to(eq(%w[手錶 手表]))
   end
 
+  it "heads the mold and the thirst for knowledge with the ministry's spelling" do
+    expect(described_class.new(user: nil).spellings("霉菌")).to(eq(%w[黴菌 霉菌]))
+    expect(described_class.new(user: nil).spellings("求知欲")).to(eq(%w[求知慾 求知欲]))
+  end
+
   it "keeps a whole-word pair from touching other words with the same characters" do
     expect(described_class.new(user: nil).spellings("黑板")).to(be_empty)
     expect(described_class.new(user: nil).spellings("表面")).to(be_empty)

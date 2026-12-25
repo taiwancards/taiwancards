@@ -4,8 +4,12 @@ td.sheet-words
     .sheet-word data-column=("word3" if index == 2)
       span.sheet-word-text>
         span.sheet-zh lang="zh-TW" = word.text
-        span.zhuyin.sheet-small lang="zh-TW" = reading_text(word.zhuyin)
-        span.pinyin.sheet-small lang="zh-Latn" = reading_text(word.pinyin)
+        - pairs = word.syllables
+        span.sheet-readings data-unpaired=(word.text if pairs.nil?)
+          - (pairs || [[word.zhuyin, word.pinyin]]).each do |zhuyin, pinyin|
+            span.sheet-syllable>
+              span.zhuyin.sheet-small lang="zh-TW" = reading_text(zhuyin)
+              span.pinyin.sheet-small lang="zh-Latn" = Huayu::SpokenTones.plain(pinyin)
       - if word.meaning
         span.sheet-gloss lang=own_text_lang = shown_gloss(word.meaning)
   - if reading.note

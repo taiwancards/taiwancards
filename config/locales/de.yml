@@ -2141,7 +2141,8 @@ de:
     lede: "%{count} Schriftzeichen: alle Zeichen aus den Wörtern der TBCL-Stufe %{n}. Sortiert nach Häufigkeit."
     lede_extended: "%{count} Schriftzeichen: alle Zeichen aus den Wörtern der TBCL-Stufe %{n} und dazu die, die man im Alltag in Taiwan am häufigsten braucht. Sortiert nach Häufigkeit."
     columns: Spalten
-    print: Drucken
+    download: PDF herunterladen
+    print: Drucken oder als PDF speichern
     paper: Papier
     character: Zeichen
     reading: Lesung

@@ -2137,7 +2137,8 @@ vi:
     lede: "%{count} chữ: toàn bộ chữ trong các từ TBCL cấp %{n}. Xếp từ thường gặp đến ít gặp."
     lede_extended: "%{count} chữ: toàn bộ chữ trong các từ TBCL cấp %{n}, cộng thêm những chữ cần nhất cho cuộc sống ở Đài Loan. Xếp từ thường gặp đến ít gặp."
     columns: Cột hiển thị
-    print: In
+    download: Tải PDF
+    print: In hoặc lưu PDF
     paper: Khổ giấy
     character: Chữ
     reading: Cách đọc

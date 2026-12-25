@@ -33,11 +33,14 @@ RSpec.describe "Section tabs" do
 
   it "marks the open page and its group in the header" do
     {
-      zhuyin_training_path => "speech",
-      tones_drill_path => "speech",
+      zhuyin_training_path => "sounds",
+      tones_drill_path => "sounds",
       hanzi_path => "writing",
       cangjie_path => "writing",
-      study_plan_path => "study"
+      study_plan_path => "exams",
+      progress_path => "profile",
+      edit_settings_path => "profile",
+      tbcl_characters_path(id: Huayu::CharacterSheet.levels.last) => "dictionary"
     }.each do |path, group|
       get(path)
       follow_redirect! if response.redirect?
@@ -52,6 +55,28 @@ RSpec.describe "Section tabs" do
       link["class"].include?("bg-muted text")
     }
     expect(current.pluck("href")).to(eq([cangjie_path]))
+  end
+
+  it "lights no group on the day screen and keeps it out of the bar" do
+    get(desk_path)
+
+    header = page.at_css("nav.sticky")
+    expect(header.css("button").select { |button| button["class"].include?("border-primary") }).to(be_empty)
+    expect(header.css("a[href='#{desk_path}']")).to(be_empty)
+  end
+
+  it "opens every group as one column, with the short name under its heading" do
+    get(dict_path)
+
+    panels = page.css("nav.sticky [data-menu-target='panel']")
+    expect(panels.size).to(eq(9))
+    expect(panels.to_html).not_to(include("grid-cols-2"))
+    panels.each { |panel| expect(panel.css("> div").size).to(eq(1)) }
+    sounds = panels.find { |panel| panel.at_css("a[href='#{tones_drill_path}']") }
+    tones = sounds.css("p").find { |heading| heading.text.strip == I18n.t("nav.menu.headings.tones") }.parent
+    expect(tones.css("a").map { |link| link.text.strip }).to(
+      eq([I18n.t("nav.menu.short.tones"), I18n.t("nav.menu.short.tones_drill")])
+    )
   end
 
   it "keeps the strip off pages that are not part of a section" do

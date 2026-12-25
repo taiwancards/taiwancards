@@ -13,6 +13,14 @@ RSpec.describe ZhuyinHelper do
     fragment.text
   end
 
+  it "sets a word without a reading on the same blocks as a word with one, so both stand on one line" do
+    html = Nokogiri::HTML.fragment(helper.zhuyin_bare("同學"))
+
+    expect(html.at_css("span.zy-run.zy-right > ruby.zy").css("span.base").map(&:text)).to(eq(%w[同 學]))
+    expect(html.css("rt")).to(be_empty)
+    expect(helper.zhuyin_bare("ABC")).not_to(include("ruby"))
+  end
+
   it "pairs every character with its syllable" do
     expect(bases(helper.zhuyin_ruby("那邊", "ㄋㄚˋ ㄅㄧㄢ"))).to(eq(%w[那 邊]))
   end

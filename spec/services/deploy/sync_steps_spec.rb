@@ -60,9 +60,10 @@ RSpec.describe Deploy::SyncSteps do
       ind_glosses
       ja_glosses
       sense_meanings
-    ].each do |name|
-      expect(step(name).code).to(include(*writers), "#{name} would leave the imported glosses in place")
-    end
+    ]
+      .each do |name|
+        expect(step(name).code).to(include(*writers), "#{name} would leave the imported glosses in place")
+      end
   end
 
   it "keeps the deploy list of curated pages the same as the one the services read" do

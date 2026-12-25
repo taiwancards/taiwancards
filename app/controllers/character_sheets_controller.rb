@@ -6,9 +6,10 @@ class CharacterSheetsController < ApplicationController
 
   def show
     @level = params[:id].to_i
-    raise ActiveRecord::RecordNotFound unless Huayu::CharacterSheet.level?(@level)
+    @levels = Huayu::CharacterSheet.levels
+    raise ActiveRecord::RecordNotFound unless @levels.include?(@level)
 
-    @rows = ContentCache.fetch("character_sheet", @level, I18n.locale) {
+    @rows = ContentCache.fetch("character_sheet", Huayu::CharacterSheet.version, @level, I18n.locale) {
       Huayu::CharacterSheet.new(level: @level).rows
     }
   end

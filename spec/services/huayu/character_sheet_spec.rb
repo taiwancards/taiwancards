@@ -351,6 +351,56 @@ RSpec.describe Huayu::CharacterSheet do
     expect(rows["好"].main.words).to(be_empty)
   end
 
+  it "reads a Ministry example as the correction of its reading says" do
+    sheet_data["readings"] = {
+      "你" => [
+        {
+          "zhuyin" => "ㄋㄧˇ",
+          "pinyin" => "nǐ",
+          "words" => [{"text" => "你媽", "zhuyin" => "ㄋㄧˇ ㄇㄚˇ", "pinyin" => "nǐmǎ"}]
+        }
+      ]
+    }
+    sheet_data["example_words"] = {"你" => %w[你媽]}
+    sheet_data["word_readings"] = {"你媽" => {"zhuyin" => "ㄋㄧˇ ㄇㄚ", "pinyin" => "nǐmā"}}
+
+    example = described_class.new(level: 1, locale: :ru).rows.find { |row| row.text == "你" }.main.words.sole
+
+    expect(example).to(have_attributes(zhuyin: "ㄋㄧˇ ㄇㄚ", pinyin: "nǐmā"))
+  end
+
+  it "prints the reviewed meaning of a word instead of the dictionary's, language by language" do
+    link(word("你們", "ㄋㄧˇ ˙ㄇㄣ", "nǐmen", {"tbcl_grade" => 1}), @ni)
+    stored = {
+      "text" => "你我",
+      "zhuyin" => "ㄋㄧˇ ㄨㄛˇ",
+      "pinyin" => "nǐwǒ",
+      "meanings" => {"en" => "old", "ru" => "старое"}
+    }
+    sheet_data["readings"] = {"你" => [{"zhuyin" => "ㄋㄧˇ", "pinyin" => "nǐ", "words" => [stored]}]}
+    sheet_data["example_words"] = {"你" => %w[你我 你們]}
+    sheet_data["word_meanings"] = {
+      "你我" => {"ru" => "мы с тобой"},
+      "你們" => {"ru" => "вы (много людей)"}
+    }
+
+    shown = %i[ru en].to_h do |locale|
+      row = described_class.new(level: 1, locale:).rows.find { |found| found.text == "你" }
+      [locale, row.main.words.map(&:meaning)]
+    end
+
+    expect(shown).to(eq(ru: ["мы с тобой", "вы (много людей)"], en: %w[old 你們]))
+  end
+
+  it "takes a new version when its data changes, so that nothing older is served" do
+    before = described_class.version
+    allow(described_class::DATA).to(
+      receive(:value).and_return(sheet_data.merge("word_meanings" => {"你好" => {"ru" => "привет"}}))
+    )
+
+    expect(described_class.version).not_to(eq(before))
+  end
+
   it "gives a component the meaning it has inside the character, by its role where the shape stands for another" do
     sheet_data["component_meanings"] = {"女" => {"ru" => "женская часть"}, "母" => {"ru" => "мать"}}
 

@@ -2,92 +2,94 @@ ja:
   nav:
     menu:
       groups:
-        study: コースと単語カード
+        study: コースとカード
         study_guest: コースとレベル
-        dictionary: 辞書・文法
-        speech: 聞く・話す
-        reading: 読む
+        sounds: 注音と声調
+        dictionary: 辞書
+        grammar: 文法
+        practice: 聞く・話す・読む
         writing: 書く
         exams: 試験
         taiwan: 台湾
+        profile: マイページ
       headings:
-        learn: 学ぶ
-        goal: レベルと目標
-        account: 設定
-        find: 調べる
-        grammar: 文法
-        collections: テーマ別
-        listen_speak: 練習する
-        tones: 声調
         zhuyin: 注音 ㄅㄆㄇ
-        by_hand: 手で書く
-        structure: 構造
-        keyboard: キーボードで打つ
-        tocfl: TOCFL
-        word_lists: 単語リスト
-        citizenship: 帰化
-        talk: 日常のことば
-        papers: 書類と法律
-        maps: 地図
-        culture: 文化
+        tones: 声調
+        collections: テーマ別
+        by_hand: 手書き
+        structure: 漢字の構造
+        cangjie: 倉頡入力
+        papers: 書類
+        settings: 設定
       items:
         today: 今日
-        course: ゼロからのコース
         decks: マイデッキ
-        triage: 知っている単語をチェック
-        progress: 学習状況
+        course: ゼロから学ぶコース
         placement: レベル診断テスト
-        plan: 試験までの計画
-        profile: アカウントと表示
-        settings: 復習の設定
-        dict: 単語と表現
-        characters: 漢字
-        handwriting: 手書きで調べる
-        sentences: 例文
+        triage: 知っている単語をチェック
+        zhuyin: 注音：読み方
+        syllables: 注音：音節表
+        zhuyin_trainer: 注音：聞き取り練習
+        sounds_drill: 注音 ↔ ピンイン：変換練習
+        typing: 注音：タイピング練習
+        tones: 声調：しくみ
+        tones_drill: 声調：聞き取り練習
         radicals: 214の部首
+        characters: 漢字
+        character_sheets: 漢字一覧表（PDF）
+        handwriting: 手書きで漢字を探す
+        dict: 単語と表現
+        sentences: 例文
+        everyday: 場面別の単語
+        medicine: 病院と薬局
+        chengyu: 成語
+        variants: 中国との違い
+        kanji: 日本の漢字と比べる
         grammar: レベル別の文法
         liangci: 量詞（助数詞）
         zhuci: 語気助詞 吧・啊・呢
-        word_pairs: 間違えやすい単語
-        chengyu: 成語
-        kanji: 日本の漢字と比べる
-        pronunciation: 発音チェック
+        word_pairs: 間違えやすい単語ペア
+        numbers: 数字・お金・日付
+        graded: レベル別の読み物
+        reader: 好きな文章を解析
+        scan: 写真から単語を読み取る
         listening: リスニング
         dictation: ディクテーション
-        numbers: 数字・お金・日付
-        tones: 声調のしくみ
-        tones_drill: 声調の聞き取り
-        zhuyin: 注音の読み方
-        zhuyin_trainer: 注音の聞き取り
-        sounds_drill: 注音 ↔ ピンイン
-        syllables: 音節表
-        graded: レベル別の読み物
-        reader: 好きな文章を読む
-        scan: 写真から単語
+        pronunciation: 発音チェック
+        phrases: フレーズ集
         copybook_sheet: 印刷用の練習帳
-        writing: 漢字の書き取り
+        writing: 漢字の書き取り練習
         calligraphy: 書道
         hanzi: 漢字のしくみ
         copybook: 31種類の筆画
         character_parts: ゲーム：漢字を組み立てる
-        typing: 注音キーボード
         cangjie_lessons: 倉頡入力：レッスン
-        cangjie: 倉頡入力：練習
-        exams: TOCFL練習問題
+        cangjie: 倉頡入力：タイピング練習
+        exams: TOCFL公式模試
+        plan: 試験までの計画
         tocfl_exam: TOCFLのしくみ
         tocfl: TOCFLレベル別単語
-        tbcl: TBCL単語（7段階）
+        tbcl: TBCLレベル別単語
         naturalization: 帰化テスト
-        phrases: フレーズ集
-        everyday: 場面別の単語
-        medicine: 病院と薬局
-        names: 台湾の人名
-        variants: 中国との違い
-        notices: 請求書・契約書・お知らせ
-        laws: 暮らしの法律
+        names: 華語の名前を選ぶ
         map: 台湾の地図
         metro: MRT路線図
         culture: 台湾の暮らし
         calendar: 祝日と暦
         festivals: 廟のお祭り
         games: ボードゲーム
+        notices: 請求書・契約書・お知らせ
+        laws: 暮らしの法律
+        progress: 学習状況
+        profile: アカウントと表示
+        settings: 復習の設定
+      short:
+        zhuyin: 読み方
+        syllables: 音節表
+        zhuyin_trainer: 聞き取り練習
+        sounds_drill: 注音 ↔ ピンイン変換練習
+        typing: タイピング練習
+        tones: しくみ
+        tones_drill: 聞き取り練習
+        cangjie_lessons: レッスン
+        cangjie: タイピング練習

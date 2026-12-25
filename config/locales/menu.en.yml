@@ -4,90 +4,92 @@ en:
       groups:
         study: Course & cards
         study_guest: Course & level
-        dictionary: Dictionary & grammar
-        speech: Listen & speak
-        reading: Reading
+        sounds: Zhuyin & tones
+        dictionary: Dictionary
+        grammar: Grammar
+        practice: Listen, speak, read
         writing: Writing
         exams: Exams
         taiwan: Taiwan
+        profile: Profile
       headings:
-        learn: Learn
-        goal: Level and goal
-        account: Settings
-        find: Look up
-        grammar: Grammar
-        collections: Collections
-        listen_speak: Practice
-        tones: Tones
         zhuyin: Zhuyin ㄅㄆㄇ
+        tones: Tones
+        collections: Collections
         by_hand: By hand
-        structure: Structure
-        keyboard: On the keyboard
-        tocfl: TOCFL
-        word_lists: Word lists
-        citizenship: Citizenship
-        talk: Everyday language
-        papers: Papers and law
-        maps: Maps
-        culture: Culture
+        structure: Character structure
+        cangjie: Cangjie
+        papers: Paperwork
+        settings: Settings
       items:
         today: Today
-        course: Course from zero
         decks: My decks
-        triage: Mark words I know
-        progress: My progress
+        course: Course from scratch
         placement: Find my level
-        plan: Plan for the exam
-        profile: Account and display
-        settings: Review settings
-        dict: Words and phrases
-        characters: Characters
-        handwriting: Draw a character
-        sentences: Example sentences
+        triage: Mark words I know
+        zhuyin: "Zhuyin: how to read it"
+        syllables: "Zhuyin: syllable chart"
+        zhuyin_trainer: "Zhuyin: listening drill"
+        sounds_drill: "Zhuyin ↔ pinyin: drill"
+        typing: "Zhuyin: typing drill"
+        tones: "Tones: how they work"
+        tones_drill: "Tones: listening drill"
         radicals: 214 radicals
+        characters: Characters
+        character_sheets: Character tables + PDF
+        handwriting: Draw to find a character
+        dict: Words and phrases
+        sentences: Example sentences
+        everyday: Words by situation
+        medicine: Doctor and pharmacy
+        chengyu: Idioms 成語
+        variants: Differences from China
+        kanji: Compared with kanji
         grammar: Grammar by level
         liangci: Measure words 量詞
         zhuci: Particles 吧, 啊, 呢
-        word_pairs: Easily confused words
-        chengyu: Idioms 成語
-        kanji: Compared with kanji
-        pronunciation: Check my pronunciation
+        word_pairs: Tricky word pairs
+        numbers: Numbers, money, dates
+        graded: Texts by level
+        reader: Break down my own text
+        scan: Words from a photo
         listening: Listening
         dictation: Dictation
-        numbers: Numbers, money, dates
-        tones: How tones work
-        tones_drill: Tones by ear
-        zhuyin: How to read zhuyin
-        zhuyin_trainer: Zhuyin by ear
-        sounds_drill: Zhuyin ↔ pinyin
-        syllables: Syllable chart
-        graded: Texts by level
-        reader: Read my own text
-        scan: Words from a photo
+        pronunciation: Check my pronunciation
+        phrases: Phrasebook
         copybook_sheet: Practice sheets to print
-        writing: Write from memory
+        writing: "Write from memory: drill"
         calligraphy: Brush calligraphy
         hanzi: How a character is built
         copybook: The 31 strokes
         character_parts: "Game: build a character"
-        typing: Zhuyin keyboard
         cangjie_lessons: "Cangjie: lessons"
-        cangjie: "Cangjie: trainer"
+        cangjie: "Cangjie: keyboard drill"
         exams: TOCFL practice tests
+        plan: Exam study plan
         tocfl_exam: How the TOCFL works
         tocfl: TOCFL words by level
-        tbcl: TBCL words, 7 grades
+        tbcl: TBCL words by level
         naturalization: Citizenship test
-        phrases: Phrasebook
-        everyday: Words by situation
-        medicine: Doctor and pharmacy
-        names: Taiwanese names
-        variants: Differences from China
-        notices: Bills, leases, notices
-        laws: Laws in daily life
+        names: Pick a Mandarin name
         map: Map of Taiwan
         metro: Metro maps
         culture: Life in Taiwan
         calendar: Holidays and calendar
         festivals: Temple festivals
         games: Board games
+        notices: Bills, leases, notices
+        laws: Laws in daily life
+        progress: My progress
+        profile: Account and display
+        settings: Review settings
+      short:
+        zhuyin: How to read it
+        syllables: Syllable chart
+        zhuyin_trainer: Listening drill
+        sounds_drill: Zhuyin ↔ pinyin drill
+        typing: Typing drill
+        tones: How they work
+        tones_drill: Listening drill
+        cangjie_lessons: Lessons
+        cangjie: Keyboard drill

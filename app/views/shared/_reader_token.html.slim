@@ -19,5 +19,7 @@
       ruby
         = token.text
         rt.text-xs.font-normal.text-muted-foreground = reading_text(reading)
+    - elsif ruby
+      = zhuyin_bare(token.text, context: :text)
     - else
       = token.text

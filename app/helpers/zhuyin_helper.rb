@@ -25,6 +25,18 @@ module ZhuyinHelper
     )
   end
 
+  def zhuyin_bare(text, css: nil, context: :entry)
+    chars = text.to_s.chars
+    return tag.span(text, lang: "zh-TW", class: css) unless chars.any? { |char| char.match?(HAN) }
+
+    bases = chars.map { |char| char.match?(HAN) ? tag.span(char, class: "base") : char }
+    tag.span(
+      tag.ruby(safe_join(bases), class: "zy"),
+      lang: "zh-TW",
+      class: class_names("zy-run", zhuyin_run_class(context), css)
+    )
+  end
+
   def headline_reading(reading)
     zhuyin = reading.to_h["zhuyin"].to_s.strip
     pinyin = reading.to_h["pinyin"].to_s.strip

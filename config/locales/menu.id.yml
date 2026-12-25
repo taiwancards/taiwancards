@@ -4,90 +4,92 @@ id:
       groups:
         study: Kursus & kartu
         study_guest: Kursus & level
-        dictionary: Kamus & tata bahasa
-        speech: Dengar & bicara
-        reading: Membaca
+        sounds: Zhuyin & nada
+        dictionary: Kamus
+        grammar: Tata bahasa
+        practice: Dengar, bicara, baca
         writing: Menulis
         exams: Ujian
         taiwan: Taiwan
+        profile: Profil
       headings:
-        learn: Belajar
-        goal: Level dan target
-        account: Pengaturan
-        find: Cari
-        grammar: Tata bahasa
-        collections: Koleksi
-        listen_speak: Latihan
-        tones: Nada
         zhuyin: Zhuyin ㄅㄆㄇ
+        tones: Nada
+        collections: Koleksi
         by_hand: Tulis tangan
-        structure: Struktur
-        keyboard: Di papan ketik
-        tocfl: TOCFL
-        word_lists: Daftar kata
-        citizenship: Kewarganegaraan
-        talk: Bahasa sehari-hari
-        papers: Dokumen dan hukum
-        maps: Peta
-        culture: Budaya
+        structure: Struktur hanzi
+        cangjie: Cangjie
+        papers: Dokumen
+        settings: Pengaturan
       items:
         today: Hari ini
-        course: Kursus dari nol
         decks: Dekku
-        triage: Tandai kata yang sudah kukenal
-        progress: Progresku
+        course: Kursus dari nol
         placement: Cek levelku
-        plan: Rencana ujian
-        profile: Akun dan tampilan
-        settings: Pengaturan pengulangan
-        dict: Kata dan frasa
-        characters: Hanzi
-        handwriting: Cari dengan menggambar
-        sentences: Contoh kalimat
+        triage: Tandai kata yang sudah kukenal
+        zhuyin: "Zhuyin: cara membaca"
+        syllables: "Zhuyin: tabel suku kata"
+        zhuyin_trainer: "Zhuyin: latihan mendengar"
+        sounds_drill: "Zhuyin ↔ pinyin: latihan"
+        typing: "Zhuyin: latihan mengetik"
+        tones: "Nada: dasar-dasar"
+        tones_drill: "Nada: latihan mendengar"
         radicals: 214 radikal
+        characters: Hanzi
+        character_sheets: Tabel hanzi + PDF
+        handwriting: Cari hanzi dengan menggambar
+        dict: Kata dan frasa
+        sentences: Contoh kalimat
+        everyday: Kata menurut situasi
+        medicine: Dokter dan apotek
+        chengyu: Idiom 成語
+        variants: Beda dengan Tiongkok
+        kanji: Dibanding kanji
         grammar: Tata bahasa per level
         liangci: Kata penggolong 量詞
         zhuci: Partikel 吧, 啊, 呢
-        word_pairs: Kata yang mudah tertukar
-        chengyu: Idiom 成語
-        kanji: Dibanding kanji
-        pronunciation: Cek pelafalan
-        listening: Menyimak
-        dictation: Dikte
+        word_pairs: Kata yang sering tertukar
         numbers: Angka, uang, tanggal
-        tones: Mengenal nada
-        tones_drill: Nada lewat pendengaran
-        zhuyin: Cara membaca zhuyin
-        zhuyin_trainer: Zhuyin lewat pendengaran
-        sounds_drill: Zhuyin ↔ pinyin
-        syllables: Tabel suku kata
         graded: Bacaan per level
-        reader: Baca teksku sendiri
+        reader: Bedah teksku sendiri
         scan: Kata dari foto
-        copybook_sheet: Lembar menulis siap cetak
-        writing: Menulis dari ingatan
+        listening: Mendengarkan
+        dictation: Dikte
+        pronunciation: Cek pelafalan
+        phrases: Buku frasa
+        copybook_sheet: Lembar latihan siap cetak
+        writing: Latihan menulis dari ingatan
         calligraphy: Kaligrafi
-        hanzi: Struktur hanzi
+        hanzi: Bagaimana hanzi tersusun
         copybook: 31 jenis goresan
         character_parts: "Permainan: susun hanzi"
-        typing: Papan ketik zhuyin
         cangjie_lessons: "Cangjie: pelajaran"
-        cangjie: "Cangjie: latihan"
+        cangjie: "Cangjie: latihan papan ketik"
         exams: Latihan soal TOCFL
+        plan: Rencana ujian
         tocfl_exam: Seperti apa ujian TOCFL
         tocfl: Kata TOCFL per level
-        tbcl: Kata TBCL, 7 tingkat
+        tbcl: Kata TBCL per level
         naturalization: Tes kewarganegaraan
-        phrases: Buku frasa
-        everyday: Kata menurut situasi
-        medicine: Dokter dan apotek
-        names: Nama orang Taiwan
-        variants: Beda dengan Tiongkok
-        notices: Tagihan, kontrak, pengumuman
-        laws: Hukum sehari-hari
+        names: Pilih nama Mandarin
         map: Peta Taiwan
         metro: Peta MRT
         culture: Kehidupan di Taiwan
         calendar: Hari raya dan kalender
         festivals: Festival kelenteng
         games: Permainan papan
+        notices: Tagihan, kontrak, pengumuman
+        laws: Hukum sehari-hari
+        progress: Progresku
+        profile: Akun dan tampilan
+        settings: Pengaturan pengulangan
+      short:
+        zhuyin: Cara membaca
+        syllables: Tabel suku kata
+        zhuyin_trainer: Latihan mendengar
+        sounds_drill: Latihan zhuyin ↔ pinyin
+        typing: Latihan mengetik
+        tones: Dasar-dasar
+        tones_drill: Latihan mendengar
+        cangjie_lessons: Pelajaran
+        cangjie: Latihan papan ketik

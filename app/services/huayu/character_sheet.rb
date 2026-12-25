@@ -6,6 +6,7 @@ module Huayu
     EVERYDAY = JsonData.new("huayu/taiwan_everyday.json", default: [])
     COLLOQUIAL = JsonData.new("huayu/frequency/colloquial.json", default: {})
     SCHOOL_LEVELS = JsonData.new("huayu/school_levels.json", default: [])
+    SOURCES = [DATA, EVERYDAY, COLLOQUIAL, SCHOOL_LEVELS].freeze
     GRADE = /第(\d)/
     HAN = /\p{Han}/
     HAN_RUN = /\A\p{Han}+\z/
@@ -77,7 +78,10 @@ module Huayu
     ]
       .freeze
 
-    Word = Data.define(:text, :zhuyin, :pinyin, :meaning)
+    Word = Data.define(:text, :zhuyin, :pinyin, :meaning) do
+      def syllables = SyllablePairs.call(zhuyin, pinyin)
+    end
+
     Reading = Data.define(:zhuyin, :pinyin, :meaning, :words, :note)
     Note = Data.define(:label, :target, :definition)
     Sentence = Data.define(:text, :meaning)
@@ -120,6 +124,14 @@ module Huayu
       def levels = DATA.value.fetch("levels", {}).keys.map(&:to_i).sort
 
       def level?(level) = levels.include?(level.to_i)
+
+      def version
+        values = SOURCES.map(&:value)
+        return @version if @versioned&.zip(values)&.all? { |before, now| before.equal?(now) }
+
+        @versioned = values
+        @version = Digest::SHA256.hexdigest(values.map { |value| JSON.generate(value) }.join("\n"))[0, 12]
+      end
 
       def bridge(char, locale = I18n.locale)
         entry = DATA.value.dig("bridges", char.to_s, Locales.key(locale))
@@ -177,7 +189,7 @@ module Huayu
     def level_groups
       return picked_groups(characters, character_lexemes(characters)) if @list
 
-      ContentCache.fetch("character_sheet", "groups", @level) {
+      ContentCache.fetch("character_sheet", self.class.version, "groups", @level) {
         picked_groups(characters, character_lexemes(characters))
       }
     end
@@ -699,25 +711,31 @@ module Huayu
         text: word.text,
         zhuyin: spoken["zhuyin"],
         pinyin: spoken["pinyin"],
-        meaning: short_for(word.text, reading["zhuyin"], word.meanings[@key])
+        meaning: word_meaning(word.text) || short_for(word.text, reading["zhuyin"], word.meanings[@key])
       )
     end
 
     def ministry_example(word)
-      spoken = SpokenTones.call(word["text"], word.slice("zhuyin", "pinyin"))
+      printed = word.slice("zhuyin", "pinyin")
+      reading = DATA.value.dig("word_readings", word["text"]) || printed
+      spoken = SpokenTones.call(word["text"], reading)
+      sounds = [printed, reading].map { |row| ReadingForms.plain_zhuyin(row["zhuyin"]) }
       known = Lexeme
         .where(kind: %i[word collocation], text: word["text"], restricted: false)
         .order(:kind)
         .find { |lexeme|
-          ReadingForms.plain_zhuyin(first(lexeme.readings["zhuyin"])) == ReadingForms.plain_zhuyin(word["zhuyin"])
+          sounds.include?(ReadingForms.plain_zhuyin(first(lexeme.readings["zhuyin"])))
         }
       Word.new(
         text: word["text"],
         zhuyin: spoken["zhuyin"],
         pinyin: spoken["pinyin"],
-        meaning: short_for(word["text"], word["zhuyin"], word.dig("meanings", @key) || known&.meanings&.dig(@key))
+        meaning: word_meaning(word["text"]) ||
+          short_for(word["text"], reading["zhuyin"], word.dig("meanings", @key) || known&.meanings&.dig(@key))
       )
     end
+
+    def word_meaning(text) = DATA.value.dig("word_meanings", text, @key).presence
 
     def useful_phonetics = @useful_phonetics ||= DATA.value.fetch("useful_phonetics", []).to_set
 

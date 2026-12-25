@@ -129,7 +129,11 @@ RSpec.describe "Guest access", :no_auth do
     expect(response.body).to(include(login_path))
     groups = Nokogiri::HTML(response.body).css("nav.sticky button").map { |button| button.text.strip }
     expect(groups).to(
-      eq(%w[study_guest dictionary speech reading writing exams taiwan].map { |id| I18n.t("nav.menu.groups.#{id}") })
+      eq(
+        %w[study_guest sounds dictionary grammar practice writing exams taiwan].map { |id|
+          I18n.t("nav.menu.groups.#{id}")
+        }
+      )
     )
     expect(response.body).not_to(include("href=\"#{desks_path}\""))
   end

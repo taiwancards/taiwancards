@@ -18,61 +18,101 @@ RSpec.describe NavHelper do
 
   before { use_calligraphy({}) }
 
-  it "opens the day with one press and lays the rest out in seven groups" do
-    groups = %w[study dictionary speech reading writing exams taiwan]
+  it "lays the pages out in nine groups and leaves the day screen to the phone tabs" do
+    groups = %w[study sounds dictionary grammar practice writing exams taiwan profile]
 
-    expect(as(learner).language_nav.map { |entry| entry[:id] }).to(eq(["today", *groups]))
-    expect(as(learner).language_nav.first).to(include(type: :link, path: desk_path))
-    expect(as(nil).language_nav.map { |entry| entry[:id] }).to(eq(groups))
+    expect(as(learner).language_nav.map { |entry| entry[:id] }).to(eq(groups))
+    expect(as(nil).language_nav.map { |entry| entry[:id] }).to(eq(groups - ["profile"]))
+    expect(every_path(as(learner).language_nav)).not_to(include(desk_path))
   end
 
-  it "puts the decks first for a class-goer and the course first for everyone else" do
-    {nil => course_path, "tocfl" => course_path, "guided" => course_path, "classes" => desks_path}.each do |goal, path|
+  it "keeps the study group in one order whatever the goal" do
+    [nil, "tocfl", "guided", "classes"].each do |goal|
       nav = as(build(:user, prefs: {"goal" => goal})).language_nav
 
-      expect(item_paths(nav, "study").first).to(eq(path), goal.inspect)
-      expect(item_paths(nav, "study")).to(
-        include(course_path, desks_path, triage_path, progress_path, placement_path, study_plan_path)
-      )
+      expect(item_paths(nav, "study")).to(eq([desks_path, course_path, placement_path, triage_path]), goal.inspect)
     end
   end
 
   it "offers a guest only what works without an account" do
     nav = as(nil).language_nav
 
+    expect(group(nav, "study")[:label]).to(eq(I18n.t("nav.menu.groups.study_guest")))
     expect(item_paths(nav, "study")).to(eq([course_path, placement_path]))
-    expect(item_paths(nav, "reading")).to(eq([graded_path]))
-    expect(every_path(nav)).not_to(include(study_plan_path, new_scan_path, profile_path))
+    expect(item_paths(nav, "practice")).not_to(include(reader_path, new_scan_path))
+    expect(every_path(nav)).not_to(
+      include(study_plan_path, new_scan_path, reader_path, desks_path, triage_path, profile_path, progress_path)
+    )
   end
 
-  it "adds the owner-only pages to the study group" do
+  it "adds the owner-only pages to the end of the study group" do
     expect(item_paths(as(learner).language_nav, "study")).not_to(include(textbook_path))
     nav = as(build(:user, restricted_content: true)).language_nav
 
-    expect(item_paths(nav, "study")).to(include(textbook_path, textbook_phrases_path, stories_path))
+    expect(item_paths(nav, "study").last(3)).to(eq([textbook_path, textbook_phrases_path, stories_path]))
   end
 
-  it "gives every page its own line instead of hiding it behind another one" do
+  it "orders the dictionary from the radical up to the sentence and puts the trainers beside their theory" do
     nav = as(learner).language_nav
 
-    expect(item_paths(nav, "speech")).to(
-      include(practice_zhuyin_path, zhuyin_training_path, practice_drill_path, syllables_path, tones_drill_path)
+    expect(item_paths(nav, "dictionary").first(6)).to(
+      eq([radicals_path, characters_path, tbcl_characters_path(id: 1), handwriting_path, dict_path, sentences_path])
     )
-    expect(item_paths(nav, "writing")).to(
-      include(copybook_sheet_path, copybook_path, writing_path, hanzi_path, cangjie_lessons_path, cangjie_path)
+    expect(item_paths(nav, "sounds")).to(
+      eq(
+        [
+          practice_zhuyin_path,
+          syllables_path,
+          zhuyin_training_path,
+          practice_drill_path,
+          practice_typing_path,
+          tones_path,
+          tones_drill_path
+        ]
+      )
     )
-    expect(item_paths(nav, "writing").first).to(eq(copybook_sheet_path))
-    expect(item_paths(nav, "reading")).to(eq([graded_path, reader_path, new_scan_path]))
+    expect(item_paths(nav, "exams")).to(
+      eq([exams_path, study_plan_path, tocfl_exam_path, tocfl_levels_path, tbcl_levels_path, naturalization_path])
+    )
+    expect(item_paths(nav, "profile")).to(eq([progress_path, profile_path, edit_settings_path]))
   end
 
-  it "names every line of a group differently in every language" do
+  it "lists every page exactly once across the groups" do
+    [nil, learner, build(:user, restricted_content: true)].each do |user|
+      Locales::ALL.each do |locale|
+        I18n.with_locale(locale) do
+          paths = every_path(as(user).language_nav)
+
+          expect(paths.tally.select { |_path, count| count > 1 }).to(be_empty, "#{locale} #{user.inspect}")
+        end
+      end
+    end
+  end
+
+  it "points the character tables at the first level and keeps the group lit on the others" do
+    [nil, learner].each do |user|
+      item = group(as(user).language_nav, "dictionary")[:items].find { |entry|
+        entry.path == tbcl_characters_path(id: 1)
+      }
+
+      expect(item.label).to(eq(I18n.t("nav.menu.items.character_sheets")))
+      expect(item.inner).to(eq((Huayu::CharacterSheet.levels - [1]).map { |level| tbcl_characters_path(id: level) }))
+    end
+  end
+
+  it "names every line of a group differently in every language, in the menu and in the dropdown" do
     Locales::ALL.each do |locale|
       I18n.with_locale(locale) do
-        as(learner).language_nav.each do |entry|
+        as(build(:user, restricted_content: true)).language_nav.each do |entry|
           labels = entry[:items].map(&:label)
 
           expect(labels.uniq).to(eq(labels), "#{locale} #{entry[:id]}")
           expect(labels.join).not_to(include("ranslation missing"), "#{locale} #{entry[:id]}")
+          entry[:sections].each do |section|
+            shorts = section.items.map(&:short)
+            expect(shorts.uniq).to(eq(shorts), "#{locale} #{entry[:id]} #{section.label}")
+            expect(shorts).to(eq(section.items.map(&:label)), "#{locale} #{entry[:id]}") if section.label.nil?
+          end
         end
       end
     end
@@ -93,14 +133,16 @@ RSpec.describe NavHelper do
     item.tabs.each { |tab| expect(helper.nav_item_lede(tab.path)).to(be_present, tab.path) }
   end
 
-  it "lists twice only the pages people look for in two places" do
-    paths = every_path(as(build(:user, restricted_content: true)).language_nav)
+  it "keeps the day screen pinnable on the phone and every pinnable page in one place" do
+    catalog = as(learner).mobile_tab_catalog
 
-    expect(paths.tally.select { |_path, count| count > 1 }.keys).to(
-      contain_exactly(placement_path, study_plan_path, naturalization_path)
-    )
+    expect(catalog.fetch(desk_path)).to(eq([:desk, I18n.t("nav.menu.items.today")]))
+    expect(helper.default_mobile_tabs.first).to(eq(desk_path))
+    expect(helper.mobile_tabs.first.last).to(eq(desk_path))
     pinned = helper.mobile_tab_groups.flat_map { |_label, entries| entries.map(&:first) }
+    expect(pinned.first).to(eq(desk_path))
     expect(pinned.uniq).to(eq(pinned))
+    expect(as(nil).mobile_tab_catalog).not_to(include(desk_path))
   end
 
   it "keeps every page that could be pinned before the regrouping" do
@@ -171,6 +213,7 @@ RSpec.describe NavHelper do
 
     expect(catalog.fetch(zhuyin_training_path).last).to(eq(I18n.t("nav.menu.items.zhuyin_trainer")))
     expect(catalog.fetch(copybook_sheet_path).last).to(eq(I18n.t("nav.menu.items.copybook_sheet")))
+    expect(catalog.fetch(cangjie_path).last).to(eq(I18n.t("nav.menu.items.cangjie")))
   end
 
   it "keeps the bottom-tab and lede lookups resolving for the pages that moved" do
@@ -201,6 +244,6 @@ RSpec.describe NavHelper do
     nav = as(guided).language_nav
 
     expect(helper.recommended_paths).to(include(zhuyin_training_path))
-    expect(helper.recommended_group?(group(nav, "speech"))).to(be(true))
+    expect(helper.recommended_group?(group(nav, "sounds"))).to(be(true))
   end
 end

@@ -291,7 +291,8 @@ module Deploy
         name: "collocation_meanings",
         task: "huayu:fill_collocation_meanings",
         paths: %w[huayu/collocation_glosses.jsonl] + CURATED_PAGE_SOURCES,
-        code: %w[app/services/huayu/collocation_meaning_filler.rb app/services/huayu/curated_glosses.rb] + DICTIONARY_CODE
+        code: %w[app/services/huayu/collocation_meaning_filler.rb app/services/huayu/curated_glosses.rb] +
+          DICTIONARY_CODE
       ),
       Step.new(
         name: "vi_glosses",

@@ -229,6 +229,11 @@ offline *packs:
 offline-list:
     bin/rails offline:list
 
+# Print the level character tables into the ready-made PDF files
+[group('content')]
+sheets levels='' locales='':
+    LEVELS="{{ levels }}" LOCALES="{{ locales }}" bin/rails sheets:build
+
 # Cold archive to the private R2 bucket
 [group('content')]
 dist-archive:

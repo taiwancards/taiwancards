@@ -60,6 +60,15 @@ RSpec.describe "Characters" do
     expect(response.body).to(include("data-hanzi-writer-url-value=\"/characters/%E9%95%B7/strokes?v=0a1b2c3d\""))
   end
 
+  it "links the level character tables from the character list" do
+    allow(Huayu::CharacterSheet::DATA).to(receive(:value).and_return({"levels" => {"2" => {}, "1" => {}}}))
+
+    get("/characters")
+
+    link = Nokogiri::HTML(response.body).at_css("header a[href='#{tbcl_characters_path(id: 1)}']")
+    expect(link.text.strip).to(eq(I18n.t("nav.menu.items.character_sheets")))
+  end
+
   it "lists characters and filters by radical" do
     get("/characters")
     expect(response).to(have_http_status(:ok))
