@@ -2,6 +2,12 @@ import { Controller } from "@hotwired/stimulus";
 import { csrfToken } from "lib/csrf";
 
 const settled = new Set();
+const FLIGHT = {
+  duration: 420,
+  easing: "cubic-bezier(0.5, 0, 0.2, 1)",
+  fill: "forwards",
+};
+const LANDING = { duration: 360, easing: "ease-out" };
 
 export default class extends Controller {
   static values = { version: String, url: String };
@@ -20,8 +26,52 @@ export default class extends Controller {
     document.documentElement.classList.remove("overflow-hidden");
   }
 
-  dismiss() {
-    if (this.element.open) this.element.close();
+  dismiss(event) {
+    if (event?.type === "cancel") event.preventDefault();
+    if (!this.element.open || this.leaving) return;
+
+    this.leaving = true;
+    this.remember();
+    const button = this.newsButton();
+    if (!button) return this.element.close();
+
+    this.flyTo(button).then(() => {
+      this.element.close();
+      button.animate(
+        { transform: ["scale(1)", "scale(1.25)", "scale(1)"] },
+        LANDING,
+      );
+    });
+  }
+
+  newsButton() {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches)
+      return null;
+
+    const button = document.querySelector("[data-news-button]");
+    return button?.checkVisibility?.() ? button : null;
+  }
+
+  flyTo(button) {
+    const from = this.element.getBoundingClientRect();
+    const to = button.getBoundingClientRect();
+    const x = to.left + to.width / 2 - (from.left + from.width / 2);
+    const y = to.top + to.height / 2 - (from.top + from.height / 2);
+    const scale = Math.min(to.width / from.width, to.height / from.height);
+
+    this.element.animate(
+      { opacity: [1, 0] },
+      { ...FLIGHT, pseudoElement: "::backdrop" },
+    );
+    const flight = this.element.animate(
+      [
+        { transform: "none", opacity: 1 },
+        { opacity: 1, offset: 0.7 },
+        { transform: `translate(${x}px, ${y}px) scale(${scale})`, opacity: 0 },
+      ],
+      FLIGHT,
+    );
+    return flight.finished.catch(() => {});
   }
 
   press(event) {
@@ -35,11 +85,15 @@ export default class extends Controller {
 
   settle() {
     document.documentElement.classList.remove("overflow-hidden");
-    if (this.urlValue && !settled.has(this.versionValue)) {
-      settled.add(this.versionValue);
-      this.report();
-    }
+    this.remember();
     this.element.remove();
+  }
+
+  remember() {
+    if (!this.urlValue || settled.has(this.versionValue)) return;
+
+    settled.add(this.versionValue);
+    this.report();
   }
 
   report() {

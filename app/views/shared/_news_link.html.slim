@@ -1,6 +1,6 @@
 = link_to changelog_path, title: t("changelog.link"),
   class: "group inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-full md:min-h-9 md:min-w-9" do
-  span.relative.inline-flex.h-9.min-w-9.items-center.justify-center.gap-1.5.rounded-full.border.border-border.text-sm.font-medium.text-muted-foreground.transition-colors.group-hover:bg-muted.group-hover:text-foreground class="xl:px-3"
+  span.relative.inline-flex.h-9.min-w-9.items-center.justify-center.gap-1.5.rounded-full.border.border-border.text-sm.font-medium.text-muted-foreground.transition-colors.group-hover:bg-muted.group-hover:text-foreground data-news-button=true class="xl:px-3"
     = icon(:news, css: "size-5 xl:size-4")
     span.sr-only class="xl:not-sr-only" = t("changelog.link")
     - if changelog_dot?

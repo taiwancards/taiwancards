@@ -43,7 +43,6 @@ class User < ApplicationRecord
 
   attr_accessor :mailing_source
 
-  before_create :start_changelog_at_latest
   before_save :settle_admin
   before_destroy :forget_mail_journal, prepend: true
   after_create_commit :log_mailing_signup
@@ -389,10 +388,6 @@ class User < ApplicationRecord
 
   def settle_admin
     self.admin = admin?
-  end
-
-  def start_changelog_at_latest
-    self.changelog_seen_version ||= Changelog.new.latest&.version
   end
 
   def log_mailing_signup

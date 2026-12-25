@@ -8,7 +8,7 @@ dialog.m-auto.w-full.overflow-hidden.rounded-2xl.border.border-border.bg-card.p-
   data-controller="changelog"
   data-changelog-version-value=releases.first.version
   data-changelog-url-value=seen_url
-  data-action="close->changelog#settle pointerdown->changelog#press click->changelog#backdrop" ]
+  data-action="close->changelog#settle cancel->changelog#dismiss pointerdown->changelog#press click->changelog#backdrop" ]
   .flex.flex-col class=height
     header.flex.shrink-0.items-center.justify-between.gap-3.border-b.border-border.py-2.pl-4.pr-2.sm:pl-6
       h2#changelog-title.text-lg.font-semibold = t("changelog.dialog.title")

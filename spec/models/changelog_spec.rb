@@ -253,14 +253,11 @@ RSpec.describe Changelog do
   end
 
   describe "a new account" do
-    it "starts at the latest published version" do
-      expect(User.create!(email: "fresh@example.com", password: "password12").changelog_seen_version).to(eq("2.1"))
-    end
+    it "has everything ahead of it and hears about the newest release" do
+      newcomer = User.create!(email: "fresh@example.com", password: "password12")
 
-    it "starts with nothing seen when nothing is published" do
-      ChangelogRelease.published.find_each(&:unpublish)
-
-      expect(User.create!(email: "fresh@example.com", password: "password12").changelog_seen_version).to(be_nil)
+      expect(newcomer.changelog_seen_version).to(be_nil)
+      expect(Changelog.new.announce_to?(newcomer)).to(be(true))
     end
 
     it "keeps an existing account's state when it is loaded" do
