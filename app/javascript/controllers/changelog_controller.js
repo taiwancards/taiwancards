@@ -20,6 +20,7 @@ export default class extends Controller {
     this.pressedOutside = false;
     if (!this.element.open) this.element.showModal();
     document.documentElement.classList.add("overflow-hidden");
+    this.remember();
   }
 
   disconnect() {
