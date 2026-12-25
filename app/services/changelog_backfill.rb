@@ -4,11 +4,12 @@ class ChangelogBackfill
   PATH = Rails.root.join("db/changelog/history.yml")
   FIELDS = %w[version released_on announce texts].freeze
 
-  Result = Data.define(:created, :linked, :skipped)
+  Result = Data.define(:created, :linked, :rewritten, :skipped)
 
-  def initialize(path: PATH, publish: true)
+  def initialize(path: PATH, publish: true, rewrite: [])
     @path = Pathname(path)
     @publish = publish
+    @rewrite = rewrite.map { |version| Gem::Version.new(version).canonical_segments }
   end
 
   def rows = @rows ||= YAML.safe_load_file(@path)
@@ -16,14 +17,20 @@ class ChangelogBackfill
   def call
     stored = ChangelogRelease.all.index_by { |release| release.gem_version.canonical_segments }
     present, fresh = ordered.partition { |row| stored.key?(place(row)) }
-    linkable, kept = present.partition { |row| only_links_differ?(stored.fetch(place(row)), row) }
+    linkable, worded = present.partition { |row| only_links_differ?(stored.fetch(place(row)), row) }
+    reworded, kept = worded.partition { |row| reword?(stored.fetch(place(row)), row) }
 
     ChangelogRelease.transaction(requires_new: true) do
       fresh.each { |row| add(row) }
-      linkable.each { |row| stored.fetch(place(row)).update!(texts: row.fetch("texts")) }
+      [*linkable, *reworded].each { |row| stored.fetch(place(row)).update!(texts: row.fetch("texts")) }
     end
 
-    Result.new(created: versions(fresh), linked: versions(linkable), skipped: versions(kept))
+    Result.new(
+      created: versions(fresh),
+      linked: versions(linkable),
+      rewritten: versions(reworded),
+      skipped: versions(kept)
+    )
   end
 
   private
@@ -40,6 +47,8 @@ class ChangelogBackfill
     written = row.fetch("texts")
     release.texts != written && plain(release.texts) == plain(written)
   end
+
+  def reword?(release, row) = @rewrite.include?(place(row)) && release.texts != row.fetch("texts")
 
   def plain(texts)
     texts.transform_values do |fields|

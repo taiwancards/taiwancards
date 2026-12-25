@@ -47,7 +47,7 @@ RSpec.describe ChangelogBackfill do
 
         expect(paths.uniq.size).to(eq(1), row.fetch("version"))
         paths.first.each do |path|
-          address = path.split("#").first.split("/").map { |part| ERB::Util.url_encode(part) }.join("/")
+          address = path[/\A[^#?]+/].split("/").map { |part| ERB::Util.url_encode(part) }.join("/")
           expect(Rails.application.routes.recognize_path("/en#{address}")).to(include(:controller), path)
         end
       end
@@ -113,6 +113,20 @@ RSpec.describe ChangelogBackfill do
       expect(result.created).to(be_empty)
       expect(release.reload.items("en")).to(include(a_string_including("](/practice/dictation)")))
       expect(release.attributes.except("texts", "updated_at")).to(eq(before))
+    end
+
+    it "replaces the wording only of the releases it was told to rewrite" do
+      described_class.new.call
+      old = {"en" => {"items" => "Old words"}}
+      releases = %w[4.0 5.0].map { |version| ChangelogRelease.find_by!(version:) }
+      releases.each { |release| release.update_columns(texts: old) }
+
+      result = described_class.new(rewrite: ["5.0"]).call
+
+      expect(result.rewritten).to(eq(["5.0"]))
+      expect(result.skipped).to(include("4.0"))
+      expect(releases.map { |release| release.reload.texts == old }).to(eq([true, false]))
+      expect(described_class.new(rewrite: ["5.0"]).call.rewritten).to(be_empty)
     end
 
     it "saves drafts when asked not to publish" do

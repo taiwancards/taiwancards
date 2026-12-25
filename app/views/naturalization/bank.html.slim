@@ -13,16 +13,21 @@
 
   section.space-y-3[
     data-controller="analyzer course-quiz" data-course-quiz-total-value=@topic.questions.size *analyzer_attributes ]
-    .flex.flex-wrap.items-baseline.justify-between.gap-3
-      h2.text-lg.font-semibold
-        span lang="zh-TW" = @topic.zh
-        span.ml-2.text-sm.font-medium.text-muted-foreground = @topic.name
-      - if @bank == "written"
-        span.text-sm.tabular-nums.text-muted-foreground data-course-quiz-target="tally"
+    .grid.items-start.gap-4 class="lg:grid-cols-[minmax(0,1fr)_17rem]"
+      .min-w-0.space-y-3
+        .flex.flex-wrap.items-baseline.justify-between.gap-3
+          h2.text-lg.font-semibold
+            span lang="zh-TW" = @topic.zh
+            span.ml-2.text-sm.font-medium.text-muted-foreground = @topic.name
+          - if @bank == "written"
+            span.text-sm.tabular-nums.text-muted-foreground data-course-quiz-target="tally"
 
-    ol.space-y-3
-      - @topic.questions.each do |question|
-        = @bank == "written" ? render("naturalization/written", question:) : render("naturalization/oral", question:)
+        ol.space-y-3
+          - @topic.questions.each do |question|
+            = @bank == "written" ? render("naturalization/written", question:) : render("naturalization/oral", question:)
+
+      = render("shared/analyzer_panel")
+
     = render("shared/analyzer_popover")
 
   p.text-xs.text-muted-foreground

@@ -1,0 +1,34 @@
+id:
+  laws:
+    title: "Hukum sehari-hari"
+    lede: "Apa kata hukum Taiwan soal pekerjaan, sewa rumah, visa, dan polisi: teks resminya, artinya dalam bahasa sederhana, dan kata-kata yang perlu diketahui."
+    topics:
+      work:
+        name: "Pekerjaan"
+        lede: "Jam kerja, lembur, cuti, pemutusan kerja, izin kerja."
+      housing:
+        name: "Sewa rumah"
+        lede: "Uang jaminan, perbaikan, mengakhiri kontrak."
+      residence:
+        name: "Izin tinggal dan kewarganegaraan"
+        lede: "ARC dan APRC, pindah alamat, melewati batas izin tinggal, kewarganegaraan."
+      rights:
+        name: "Polisi dan hakmu"
+        lede: "Pemeriksaan identitas, pengacara dan juru bahasa, data pribadi, diskriminasi."
+      street:
+        name: "Jalan dan transportasi"
+        lede: "Pejalan kaki, ponsel saat menyetir, alkohol, makan di MRT, merokok, sampah."
+      family:
+        name: "Keluarga dan kesehatan"
+        lede: "Pernikahan, pernikahan sesama jenis, perintah perlindungan, asuransi kesehatan."
+      money:
+        name: "Belanja dan uang"
+        lede: "Pengembalian barang dalam 7 hari dan rekening bank milik orang lain."
+    phones: "Nomor telepon"
+    forms: "Cara membaca undang-undang"
+    forms_note: "Sekitar lima belas kata menopang hampir setiap pasal. Kalau kamu mengenalnya, kamu tahu apa yang boleh, apa yang wajib, dan apa sanksinya."
+    words: "Kata kunci"
+    amended: "undang-undang diubah %{date}"
+    source: "Teks undang-undang: Kementerian Kehakiman Taiwan (法務部), per %{date}. Teks bahasa Mandarin adalah teks resminya."
+  page_help:
+    laws_html: "<p>Empat puluh pasal yang hampir pasti ditemui siapa pun di Taiwan. Pertama artinya dalam bahasa sederhana, lalu di bawahnya pasal itu persis seperti tertulis dalam undang-undang.</p><p>Ketuk kata mana pun di teks undang-undang untuk melihat cara baca dan artinya. Nama undang-undang membuka halaman resminya.</p>"

@@ -1,0 +1,39 @@
+de:
+  nutrition:
+    per_100: "Pro 100 Gramm"
+    item: "Was"
+    names:
+      kcal: "Kalorien"
+      protein: "Eiweiß"
+      fat: "Fett"
+      carbs: "Kohlenhydrate"
+      sugar: "Zucker"
+      sodium: "Natrium"
+    units:
+      kcal: "%{number} kcal"
+      protein: "%{number} g"
+      fat: "%{number} g"
+      carbs: "%{number} g"
+      sugar: "%{number} g"
+      sodium: "%{number} mg"
+    tables:
+      drinks: "So viel Zucker steckt in deinem Getränk"
+      food: "So viele Kalorien hat Streetfood"
+    notes:
+      drinks: "Pro 100 Gramm Getränk; ein großer Becher aus dem Teeladen fasst etwa 700 ml. Beim Bubble Tea wurde nur die Flüssigkeit gemessen, ohne die Perlen."
+      food: "Pro 100 Gramm fertiges Gericht. Die Portionen sind unterschiedlich groß, vergleiche also die Gerichte miteinander."
+    groups:
+      bubble_tea: "Bubble Tea"
+      oolong_milk_tea: "Oolong-Milchtee"
+      oolong_tea: "Oolong-Tee"
+      tea_shop: "Teeläden"
+      coffee: "Kaffee"
+      convenience_store: "Convenience-Store"
+      breakfast_shop: "Frühstück"
+      night_market: "Nachtmarkt"
+      small_eateries: "Kleine Lokale"
+      breakfast: "Frühstück"
+      sweets: "Süßes"
+    market: "So heißt es auf dem Markt"
+    market_note: "Auf dem Preisschild steht oft nicht der Name aus dem Wörterbuch, sondern der örtliche. Viele dieser Namen kommen aus dem taiwanischen Hokkien."
+    source: "Daten der taiwanischen Lebensmittel- und Arzneimittelbehörde (食品藥物管理署)"

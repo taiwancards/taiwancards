@@ -49,7 +49,6 @@
   stylesheet: sans_faces
   files:
     400: TaipeiSansTCBeta-Regular.ttf
-    700: TaipeiSansTCBeta-Bold.ttf
   seen:
     en: Plain, even lines without brush marks, the usual style of text on a screen.
     ru: Простые ровные линии без следов кисти, обычный стиль текста на экране.

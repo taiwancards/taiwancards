@@ -1,0 +1,11 @@
+- links = related_links(local_assigns.fetch(:key))
+- if links.any?
+  nav.space-y-3.border-t.border-border.pt-6 aria-label=t("related.title")
+    h2.text-lg.font-semibold = t("related.title")
+    ul.grid.gap-3 class="sm:grid-cols-2 lg:grid-cols-4"
+      - links.each do |link|
+        li
+          = link_to link.path, class: "flex h-full min-h-11 flex-col gap-1 rounded-xl border border-border bg-card p-3 transition-colors hover:border-primary/50 hover:bg-muted" do
+            span.text-sm.font-semibold = link.label
+            - if link.lede
+              span.text-xs.leading-relaxed.text-muted-foreground = link.lede

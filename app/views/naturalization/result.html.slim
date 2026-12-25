@@ -12,22 +12,27 @@
 
   - if @mark.missed.any?
     section.space-y-3 data-controller="analyzer" *analyzer_attributes
-      h2.text-lg.font-semibold = t("naturalization.missed")
-      ol.space-y-3
-        - @mark.missed.each do |question|
-          li.space-y-2.rounded-xl.border.border-border.bg-card.p-4
-            = render("naturalization/question", question:)
-            - chosen = @mark.answers[question.number]
-            - if chosen.between?(1, question.options.size)
-              p.text-lg.leading-loose
-                span.mr-2.text-sm.font-medium.text-red-600 class="dark:text-red-400" = "✗ #{t("naturalization.your_answer")}"
-                span lang="zh-TW" = render("naturalization/option", question:, number: chosen)
-            - else
-              p.text-sm.text-muted-foreground = t("naturalization.no_answer")
-            p.text-lg.leading-loose
-              span.mr-2.text-sm.font-medium.text-emerald-700 class="dark:text-emerald-400" = "✓ #{t("naturalization.right_answer")}"
-              span lang="zh-TW" = render("naturalization/option", question:, number: question.key)
-            = render("naturalization/notes", question:)
+      .grid.items-start.gap-4 class="lg:grid-cols-[minmax(0,1fr)_17rem]"
+        .min-w-0.space-y-3
+          h2.text-lg.font-semibold = t("naturalization.missed")
+          ol.space-y-3
+            - @mark.missed.each do |question|
+              li.space-y-2.rounded-xl.border.border-border.bg-card.p-4
+                = render("naturalization/question", question:)
+                - chosen = @mark.answers[question.number]
+                - if chosen.between?(1, question.options.size)
+                  p.text-lg.leading-loose
+                    span.mr-2.text-sm.font-medium.text-red-600 class="dark:text-red-400" = "✗ #{t("naturalization.your_answer")}"
+                    span lang="zh-TW" = render("naturalization/option", question:, number: chosen)
+                - else
+                  p.text-sm.text-muted-foreground = t("naturalization.no_answer")
+                p.text-lg.leading-loose
+                  span.mr-2.text-sm.font-medium.text-emerald-700 class="dark:text-emerald-400" = "✓ #{t("naturalization.right_answer")}"
+                  span lang="zh-TW" = render("naturalization/option", question:, number: question.key)
+                = render("naturalization/notes", question:)
+
+        = render("shared/analyzer_panel")
+
       = render("shared/analyzer_popover")
 
   = render("naturalization/foot")

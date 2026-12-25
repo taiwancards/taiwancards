@@ -1,0 +1,39 @@
+vi:
+  nutrition:
+    per_100: "Trong 100 gam"
+    item: "Món"
+    names:
+      kcal: "Calo"
+      protein: "Chất đạm"
+      fat: "Chất béo"
+      carbs: "Tinh bột đường"
+      sugar: "Đường"
+      sodium: "Natri"
+    units:
+      kcal: "%{number} kcal"
+      protein: "%{number} g"
+      fat: "%{number} g"
+      carbs: "%{number} g"
+      sugar: "%{number} g"
+      sodium: "%{number} mg"
+    tables:
+      drinks: "Cốc nước của bạn có bao nhiêu đường"
+      food: "Đồ ăn đường phố bao nhiêu calo"
+    notes:
+      drinks: "Tính trên 100 gam đồ uống; cốc lớn ở tiệm trà khoảng 700 ml. Với trà sữa trân châu, mẫu chỉ đo phần nước, không tính trân châu."
+      food: "Tính trên 100 gam món đã chế biến. Khẩu phần mỗi nơi mỗi khác, nên hãy dùng con số để so sánh các món với nhau."
+    groups:
+      bubble_tea: "Trà sữa trân châu"
+      oolong_milk_tea: "Trà sữa ô long"
+      oolong_tea: "Trà ô long"
+      tea_shop: "Tiệm trà"
+      coffee: "Cà phê"
+      convenience_store: "Cửa hàng tiện lợi"
+      breakfast_shop: "Bữa sáng"
+      night_market: "Chợ đêm"
+      small_eateries: "Quán ăn nhỏ"
+      breakfast: "Bữa sáng"
+      sweets: "Đồ ngọt"
+    market: "Ngoài chợ gọi là gì"
+    market_note: "Bảng giá thường ghi tên địa phương chứ không phải tên trong từ điển, và nhiều tên trong số đó bắt nguồn từ tiếng Mân Nam Đài Loan."
+    source: "Theo Cục Quản lý Thực phẩm và Dược phẩm Đài Loan (食品藥物管理署)"

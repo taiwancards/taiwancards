@@ -74,6 +74,11 @@ module EverydayHelper
     ["熱", "rè", "hot", 100, true]
   ].freeze
 
+  def tea_entries
+    texts = [*Huayu::TeaClasses.classes, *Huayu::TeaClasses.scale].map(&:text)
+    Lexeme.where(kind: Lexeme::DICTIONARY_KINDS, text: texts).visible_to(current_user).distinct.pluck(:text).to_set
+  end
+
   def everyday_scales?(area)
     area == SCALE_DOMAIN
   end

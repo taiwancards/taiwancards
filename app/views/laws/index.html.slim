@@ -1,0 +1,44 @@
+- content_for(:title, t("laws.title"))
+- content_for(:meta_description, t("laws.lede"))
+.py-6.space-y-8 data-controller="analyzer" *analyzer_attributes
+  header.space-y-1
+    = render("shared/page_help", key: "laws", title: t("laws.title"))
+    p.max-w-2xl.text-sm.text-muted-foreground = t("laws.lede")
+
+  .grid.gap-3 class="md:grid-cols-2 xl:grid-cols-3"
+    - @topics.each do |topic, articles|
+      = link_to law_topic_path(topic:), class: "group block min-w-0 space-y-1 rounded-xl border border-border bg-card p-4 transition-colors hover:border-primary/50" do
+        h2.text-base.font-semibold class="group-hover:underline" = t("laws.topics.#{topic}.name")
+        p.text-sm.leading-relaxed.text-muted-foreground = t("laws.topics.#{topic}.lede")
+        p.text-xs.text-muted-foreground lang="zh-TW" = articles.map(&:law).uniq.join(" · ")
+
+  .grid.items-start.gap-4 class="lg:grid-cols-[minmax(0,1fr)_17rem]"
+    .min-w-0.space-y-8
+      - if @phones.any?
+        section.space-y-3#phones
+          h2.text-lg.font-semibold = t("laws.phones")
+          ul.grid.gap-3 class="md:grid-cols-2 xl:grid-cols-3"
+            - @phones.each do |phone|
+              li.min-w-0.space-y-1.rounded-xl.border.border-border.bg-card.p-4
+                a.inline-flex.min-h-11.items-center.text-2xl.font-bold.tabular-nums.text-primary href="tel:#{phone.number}" = phone.number
+                p.text-base.font-medium lang="zh-TW" = render("laws/line", text: phone.name, tokens: @tokens[phone.name])
+                p.text-sm.leading-relaxed.text-muted-foreground = phone.meaning
+
+      section.space-y-3#forms
+        h2.text-lg.font-semibold = t("laws.forms")
+        p.max-w-2xl.text-sm.leading-relaxed.text-muted-foreground = t("laws.forms_note")
+        ul.divide-y.divide-border.rounded-xl.border.border-border.bg-card.px-4
+          - @forms.each do |form|
+            li.space-y-1.py-3
+              .flex.flex-wrap.items-baseline.gap-x-3
+                span.text-lg.font-bold lang="zh-TW" = form.term
+                span.text-sm = form.meaning
+              p.text-base.leading-loose lang="zh-TW" = render("laws/line", text: form.example, tokens: @tokens[form.example])
+              p.text-xs.text-muted-foreground lang="zh-TW" = "#{form.law} 第#{form.number}條"
+
+    = render("shared/analyzer_panel")
+
+  = render("laws/foot")
+  = render("shared/analyzer_popover")
+
+  = render("shared/related", key: "laws")

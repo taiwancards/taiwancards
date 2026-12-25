@@ -1,0 +1,16 @@
+vi:
+  festivals:
+    title: "Lễ hội đền miếu và nghi lễ"
+    lede: "Hơn một trăm lễ hội dân gian của Đài Loan mà bạn có thể tận mắt xem: lễ gần nhất là khi nào, ở đâu và diễn ra những gì."
+    month: "Tháng %{month}/%{year}"
+    months: ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12"]
+    where: "Ở đâu"
+    everywhere: "Toàn Đài Loan"
+    usually: "thường %{span}"
+    announced: "Ngày chính xác được công bố lại mỗi lần."
+    source: "Dữ liệu của Cục Di sản Văn hóa Đài Loan (文化部文化資產局). Ngày đã được quy đổi từ âm lịch."
+  related:
+    title: "Cùng chủ đề"
+    word: "Từ này còn xuất hiện ở đâu"
+  page_help:
+    festivals_html: "<p>Đây là những lễ hội và nghi lễ được Đài Loan bảo tồn như di sản phi vật thể, lễ gần nhất xếp trước. Nhiều lễ theo âm lịch nên mỗi năm rơi vào một ngày khác: ở đây ngày đã được quy đổi sẵn.</p><p>Chạm vào địa điểm để mở trên bản đồ, chạm vào từ để mở trong từ điển.</p>"

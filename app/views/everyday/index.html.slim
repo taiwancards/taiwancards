@@ -66,6 +66,12 @@
     - if everyday_scales?(@area)
       = render("scales")
 
+    - if Huayu::Nutrition::TABLES.key?(@area)
+      = render("nutrition", area: @area)
+
+    - if @area == "produce"
+      = render("market")
+
     - if @area == "drinks" && Huayu::TeaClasses.any?
       = render("tea")
 
@@ -126,3 +132,5 @@
                 = render("word", lexeme:)
 
     = render("word_pairs/links", pairs: everyday_pairs(@area, @tag))
+
+  = render("shared/related", key: ["everyday", @area].compact.join("/"))

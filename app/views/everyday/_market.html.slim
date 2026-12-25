@@ -1,0 +1,18 @@
+- pairs = Huayu::Nutrition.market
+- if pairs.any?
+  - words = Lexeme.where(kind: Lexeme::DICTIONARY_KINDS, text: pairs.keys).visible_to(current_user).to_a.uniq(&:text).index_by(&:text)
+  section.space-y-3.rounded-2xl.border.border-border.p-4
+    div
+      h2.text-sm.font-semibold.uppercase.tracking-wide.text-muted-foreground = t("nutrition.market")
+      p.mt-1.max-w-2xl.text-sm.leading-relaxed.text-muted-foreground = t("nutrition.market_note")
+    ul.grid.gap-x-6 class="sm:grid-cols-2 lg:grid-cols-3"
+      - pairs.each do |standard, names|
+        - lexeme = words[standard]
+        - next if lexeme.nil?
+        li.min-w-0.border-b.border-border.py-2
+          p.text-lg.font-semibold lang="zh-TW" = names.join("、")
+          = link_to dict_entry_path(standard), class: "text-sm text-muted-foreground hover:underline" do
+            span lang="zh-TW" = "＝ #{standard}"
+            = " · "
+            = shown_gloss(lexeme.page_meaning.to_s.split(/[;；]/).first, lexeme)
+    p.text-xs.text-muted-foreground = t("nutrition.source")

@@ -8,6 +8,12 @@ id:
       other: "%{count} tempat di Taiwan memakai nama ini"
     namesakes_of_kind:
       other: "%{kind}: %{count} tempat dengan nama ini"
+    population: "Penduduk"
+    people:
+      other: "%{number} penduduk"
+    households:
+      other: "%{number} rumah tangga"
+    counted_by: "Menurut Kementerian Dalam Negeri Taiwan, %{month}"
     parts: "Kata dalam nama ini"
     search_title: "Tempat di Taiwan"
     towns:

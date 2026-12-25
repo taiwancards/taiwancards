@@ -1,0 +1,39 @@
+ja:
+  nutrition:
+    per_100: "100gあたり"
+    item: "メニュー"
+    names:
+      kcal: "カロリー"
+      protein: "たんぱく質"
+      fat: "脂質"
+      carbs: "炭水化物"
+      sugar: "糖類"
+      sodium: "ナトリウム"
+    units:
+      kcal: "%{number}kcal"
+      protein: "%{number}g"
+      fat: "%{number}g"
+      carbs: "%{number}g"
+      sugar: "%{number}g"
+      sodium: "%{number}mg"
+    tables:
+      drinks: "そのドリンク、砂糖はどのくらい？"
+      food: "屋台グルメのカロリー"
+    notes:
+      drinks: "ドリンク100gあたりの値です。ドリンクスタンドのLサイズは約700ml。タピオカミルクティーは液体だけを測った値で、タピオカは含みません。"
+      food: "調理済みの料理100gあたりの値です。一人前の量は店によって違うので、料理どうしの比較に使ってください。"
+    groups:
+      bubble_tea: "タピオカミルクティー"
+      oolong_milk_tea: "ウーロンミルクティー"
+      oolong_tea: "ウーロン茶"
+      tea_shop: "ドリンクスタンド"
+      coffee: "コーヒー"
+      convenience_store: "コンビニ"
+      breakfast_shop: "朝ごはん"
+      night_market: "夜市"
+      small_eateries: "食堂"
+      breakfast: "朝ごはん"
+      sweets: "スイーツ"
+    market: "市場での呼び名"
+    market_note: "値札には、辞書に載っている名前ではなく地元の呼び名が書かれていることがよくあります。その多くは台湾語から来た言葉です。"
+    source: "台湾の食品薬物管理署（食品藥物管理署）のデータ"

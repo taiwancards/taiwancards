@@ -10,6 +10,14 @@ de:
     namesakes_of_kind:
       one: "%{kind}: %{count} Ort mit diesem Namen"
       other: "%{kind}: %{count} Orte mit diesem Namen"
+    population: "Bevölkerung"
+    people:
+      one: "%{number} Einwohner"
+      other: "%{number} Einwohner"
+    households:
+      one: "%{number} Haushalt"
+      other: "%{number} Haushalte"
+    counted_by: "Laut Taiwans Innenministerium, %{month}"
     parts: "Wörter im Namen"
     search_title: "Orte in Taiwan"
     towns:

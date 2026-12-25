@@ -1,0 +1,15 @@
+- areas = local_assigns.fetch(:areas)
+- places = local_assigns.fetch(:places)
+- text = local_assigns.fetch(:text)
+- if areas.one?
+  section.space-y-1
+    h2.text-sm.font-semibold.uppercase.tracking-wide.text-muted-foreground = t("places.population")
+    = render("places/population", places: areas)
+    = render("places/map", places: areas)
+
+- if places.any?
+  section.space-y-2
+    h2.text-sm.font-semibold.uppercase.tracking-wide.text-muted-foreground = t("places.search_title")
+    = render("places/regions", places: places)
+    = render("places/population", places: places)
+    = render("places/map", places: places) if Huayu::TaiwanMap.entry?(text)

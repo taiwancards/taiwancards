@@ -20,3 +20,5 @@
                 = notice_text(:span, notice.names, class: "text-xs text-muted-foreground")
 
   p.text-xs.text-muted-foreground = t("notices.disclaimer")
+
+  = render("shared/related", key: "notices")

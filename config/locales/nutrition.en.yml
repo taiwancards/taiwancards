@@ -1,0 +1,39 @@
+en:
+  nutrition:
+    per_100: "Per 100 grams"
+    item: "Item"
+    names:
+      kcal: "Calories"
+      protein: "Protein"
+      fat: "Fat"
+      carbs: "Carbs"
+      sugar: "Sugar"
+      sodium: "Sodium"
+    units:
+      kcal: "%{number} kcal"
+      protein: "%{number} g"
+      fat: "%{number} g"
+      carbs: "%{number} g"
+      sugar: "%{number} g"
+      sodium: "%{number} mg"
+    tables:
+      drinks: "How much sugar is in your drink"
+      food: "How many calories are in street food"
+    notes:
+      drinks: "Per 100 grams of the drink; a large tea-shop cup holds about 700 ml. In the bubble tea samples only the liquid was measured, not the pearls."
+      food: "Per 100 grams of the finished dish. Portions vary, so use the numbers to compare dishes with each other."
+    groups:
+      bubble_tea: "Bubble tea"
+      oolong_milk_tea: "Oolong milk tea"
+      oolong_tea: "Oolong tea"
+      tea_shop: "Tea shops"
+      coffee: "Coffee"
+      convenience_store: "Convenience store"
+      breakfast_shop: "Breakfast"
+      night_market: "Night market"
+      small_eateries: "Small eateries"
+      breakfast: "Breakfast"
+      sweets: "Sweets"
+    market: "What the market calls it"
+    market_note: "The price tag often shows the local name instead of the dictionary one, and many of these names come from Taiwanese Hokkien."
+    source: "Figures from Taiwan's Food and Drug Administration (食品藥物管理署)"

@@ -335,6 +335,9 @@ de:
       everyday: Alltag
       phrases: Sprachführer
       notices: Papierkram
+      calendar-festivals: "Feste"
+      laws: "Gesetze"
+      map: "Karte von Taiwan"
       metro: MRT
       calendar: Kalender
       medicine: Medizin
@@ -410,6 +413,9 @@ de:
     everyday: Alltag
     variants: Wortschatzunterschiede
     names: Taiwanische Namen
+    festivals: "Tempelfeste und Rituale"
+    laws: "Gesetze im Alltag"
+    map: "Karte von Taiwan"
     metro: MRT in Taiwan
     calendar: Feste und Kalender
     medicine: Medizin und Krankenhaus
@@ -470,6 +476,9 @@ de:
       everyday: "Wortschatz nach Situation: Essen, Getränke, Verkehr, Behördengänge, Wetter, Slang."
       phrases: 186 Satzmuster in 17 Situationen, darunter die Hälfte, die du nur verstehen musst.
       notices: Medikamententüten, Lohnzettel, Rechnungen, Mietverträge, Mitteilungshefte und Hausaushänge, Feld für Feld gelesen.
+      calendar-festivals: "Die nächsten Volksfeste: Datum, Ort auf der Karte und die Wörter, die du dort hörst."
+      laws: "Taiwans Gesetze nach Situationen: offizieller Text, Bedeutung und Wörter."
+      map: "Eine genaue Karte aller Inseln: Tippe auf eine Stadt, eine Straße oder einen Berg und sieh Name und Lesung."
       metro: Karten der MRT und der Stadtbahnen in Taipeh, Taoyuan, Taichung und Kaohsiung, jede Station mit Lesung.
       calendar: Der Mondkalender, Feste, Wörter der Jahreszeiten und zwei Datumsumrechner.
       medicine: Wie du dich in der Apotheke und im Krankenhaus verständlich machst.
@@ -2493,6 +2502,7 @@ de:
     exam:
       title: Die TOCFL-Prüfung
       lede: Taiwans Sprachprüfung für Mandarin-Lernende, verantwortet vom SC-TOP, dem Steering Committee for the Test of Proficiency-Huayu (國家華語測驗推動工作委員會). Wie der Prüfungstag abläuft, wie bewertet wird und was dir eine Stufe bringt.
+      sittings: "2025 gab es 213.882 Anmeldungen zum TOCFL: 117.334 in Taiwan, 56.320 in Vietnam, 12.198 in Indonesien und 5.536 in Japan. Das sind fast 40 % mehr als im Jahr davor. Zahlen des taiwanischen Bildungsministeriums."
       tests_title: Vier Prüfungen
       tests_body: Hören und Lesen legst du zusammen am Computer ab, als eine Prüfung (聽讀測驗). Sprechen (口語) und Schreiben (寫作) sind eigene Prüfungen, für die du dich jeweils nach Band anmeldest. Für Kinder gibt es eine eigene Prüfung, den CCCC.
       adaptive_title: Ein Termin für alle Stufen

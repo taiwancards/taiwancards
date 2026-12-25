@@ -1,0 +1,9 @@
+- tokens = local_assigns.fetch(:tokens)
+- text = local_assigns.fetch(:text)
+- if tokens.blank?
+  = text
+- else
+  = mandarin_tokens(tokens) do |token|
+    span.cursor-pointer.rounded.transition-colors[
+      class="hover:bg-primary/10" data-analyzer-target="word" data-token=analyze_token_payload(token).to_json
+      data-action="click->analyzer#open" ] = token.text

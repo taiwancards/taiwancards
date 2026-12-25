@@ -1,0 +1,30 @@
+de:
+  festivals:
+    title: "Tempelfeste und Rituale"
+    lede: "Mehr als hundert Volksfeste in Taiwan, die du selbst erleben kannst: wann das nächste ist, wo es stattfindet und was dort passiert."
+    month: "%{month} %{year}"
+    months:
+      [
+        "Januar",
+        "Februar",
+        "März",
+        "April",
+        "Mai",
+        "Juni",
+        "Juli",
+        "August",
+        "September",
+        "Oktober",
+        "November",
+        "Dezember",
+      ]
+    where: "Wo"
+    everywhere: "Ganz Taiwan"
+    usually: "meist %{span}"
+    announced: "Der genaue Tag wird jedes Mal neu bekannt gegeben."
+    source: "Daten des taiwanischen Amts für Kulturerbe (文化部文化資產局). Die Termine sind aus dem Mondkalender umgerechnet."
+  related:
+    title: "Mehr zum Thema"
+    word: "Wo es noch vorkommt"
+  page_help:
+    festivals_html: "<p>Das sind die Feste und Rituale, die Taiwan als immaterielles Kulturerbe schützt, die nächsten zuerst. Viele richten sich nach dem Mondkalender und fallen deshalb jedes Jahr auf einen anderen Tag: Hier ist er schon umgerechnet.</p><p>Tippe auf einen Ort, um ihn auf der Karte zu öffnen, oder auf ein Wort, um es im Wörterbuch nachzuschlagen.</p>"

@@ -36,3 +36,5 @@
       = render("phrases/slot", slot:)
 
     = render("word_pairs/links", pairs: Huayu::WordPairs.for_link("phrases", @scene.id)) if @scene
+
+  = render("shared/related", key: "phrases")

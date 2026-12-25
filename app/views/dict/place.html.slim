@@ -10,6 +10,8 @@
     - if reading[:pinyin]
       p.pinyin.text-lg.text-muted-foreground = reading[:pinyin]
   = render("places/regions", places: @named)
+  = render("places/population", places: @named)
+  = render("places/map", places: @named)
   = render("places/results", results: @places)
   p.text-center
     = link_to t("dict.back"), dict_path, class: "inline-flex min-h-11 items-center gap-1 text-sm text-primary hover:underline"

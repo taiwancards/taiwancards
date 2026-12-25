@@ -13,6 +13,8 @@ RSpec.describe "Public caching" do
     /cangjie/lessons
     /practice/numbers
     /everyday
+    /laws
+    /map
     /metro
     /chengyu
   ]
@@ -49,7 +51,9 @@ RSpec.describe "Public caching" do
       "/dict/:text" => "/dict/#{CGI.escape("學校")}",
       "/characters/:text" => "/characters/#{CGI.escape("學")}",
       "/sentences/:id" => nil,
-      "/kanji" => "/ja/kanji"
+      "/kanji" => "/ja/kanji",
+      "/laws/:topic" => "/laws/work",
+      "/map/card" => "/map/card?name=#{CGI.escape("學校")}"
     }
   end
 

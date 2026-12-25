@@ -1,0 +1,39 @@
+en:
+  map:
+    title: "Map of Taiwan"
+    search: "Place, street or mountain"
+    filter: "What to show"
+    islands: "Islands"
+    translation: "Translation"
+    zoom_in: "Zoom in to see individual shops and restaurants"
+    failed: "The map could not be loaded. Please refresh the page."
+    close: "Close"
+    open_entry: "Open in the dictionary"
+    show: "Show on the map"
+    elevation: "%{meters} m"
+    disputed: "Administered by Japan. Taiwan and China also claim sovereignty over the islands."
+    groups:
+      nature: "Nature"
+      culture: "Culture"
+      transit: "Transport"
+      food: "Food"
+      shop: "Shops"
+      service: "Services"
+    controls:
+      zoom_in: "Zoom in"
+      zoom_out: "Zoom out"
+      north: "Reset to north"
+      locate: "My location"
+      unlocated: "Location is not available"
+      fullscreen: "Full screen"
+      leave_fullscreen: "Leave full screen"
+      nothing: "Nothing found"
+  page_help:
+    map_html: "<p>All of Taiwan on one map: the main island, Penghu, Kinmen, Matsu and the remote islands. Drag, zoom, rotate and tilt it like the map on your phone.</p><p>Tap a county, district, village, street or point: the place lights up, and a card shows its zhuyin, pinyin and a link to the dictionary. You can search in characters, pinyin or English. The page address remembers where you are, so you can share the link.</p>"
+  licenses:
+    items:
+      base_map: "The map of Taiwan: roads, buildings, coastlines, shops and some of the coordinates."
+      nutrition: "Calories and nutrients of dishes, drinks and foods."
+      festivals: "Festivals and rites: where, when and how they are held."
+      population: "Residents and households in counties, townships and villages."
+      boundaries: "County, township and village boundaries on the map of Taiwan."

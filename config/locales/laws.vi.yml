@@ -1,0 +1,34 @@
+vi:
+  laws:
+    title: "Luật trong đời sống"
+    lede: "Luật Đài Loan nói gì về việc làm, thuê nhà, thị thực và cảnh sát: văn bản chính thức, ý nghĩa bằng lời dễ hiểu và những từ nên biết."
+    topics:
+      work:
+        name: "Việc làm"
+        lede: "Giờ làm, tăng ca, nghỉ phép, thôi việc, giấy phép lao động."
+      housing:
+        name: "Thuê nhà"
+        lede: "Tiền cọc, sửa chữa, chấm dứt hợp đồng."
+      residence:
+        name: "Cư trú và quốc tịch"
+        lede: "ARC và APRC, đổi địa chỉ, quá hạn lưu trú, quốc tịch."
+      rights:
+        name: "Cảnh sát và quyền của bạn"
+        lede: "Kiểm tra giấy tờ, luật sư và phiên dịch, dữ liệu cá nhân, phân biệt đối xử."
+      street:
+        name: "Đường phố và giao thông"
+        lede: "Người đi bộ, điện thoại khi lái xe, rượu bia, ăn uống trên tàu điện, hút thuốc, rác."
+      family:
+        name: "Gia đình và sức khỏe"
+        lede: "Kết hôn, hôn nhân đồng giới, lệnh bảo vệ, bảo hiểm y tế."
+      money:
+        name: "Mua sắm và tiền bạc"
+        lede: "Trả hàng trong 7 ngày và tài khoản ngân hàng của người khác."
+    phones: "Số điện thoại"
+    forms: "Cách đọc một điều luật"
+    forms_note: "Khoảng mười lăm từ gánh gần như mọi điều luật. Nắm được chúng là bạn biết điều gì được phép, điều gì bắt buộc và mức phạt ra sao."
+    words: "Từ khóa"
+    amended: "luật sửa đổi %{date}"
+    source: "Văn bản luật: Bộ Tư pháp Đài Loan (法務部), cập nhật đến %{date}. Bản tiếng Quan thoại là bản chính thức."
+  page_help:
+    laws_html: "<p>Bốn mươi điều luật mà gần như ai sống ở Đài Loan cũng gặp. Trước hết là ý nghĩa bằng lời dễ hiểu, bên dưới là nguyên văn điều luật.</p><p>Chạm vào bất kỳ từ nào trong văn bản luật để xem cách đọc và nghĩa. Tên luật dẫn đến trang chính thức.</p>"

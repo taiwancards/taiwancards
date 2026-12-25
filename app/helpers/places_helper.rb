@@ -39,19 +39,27 @@ module PlacesHelper
     t(Huayu::PlaceNames.side?(place.township) ? "places.in_side" : "places.in_town", kind:, town:, county:)
   end
 
+  Region = Data.define(:line, :place, :towns)
+
   def place_regions(places)
     located = places.select(&:county)
-    return [[place_kind(places.first), []]] if located.empty?
+    return [Region.new(line: place_kind(places.first), place: nil, towns: [])] if located.empty?
 
     located
       .group_by { |place| [place_kind(place), place.county] }
       .sort_by { |(_kind, county), rows| [-rows.size, county] }
       .map do |(kind, county), rows|
-        towns = rows.filter_map(&:township).uniq
-        next [place_line(rows), []] if towns.size < 2
+        towns = rows.select(&:township).uniq(&:township)
+        next Region.new(line: place_line(rows), place: rows.find(&:latitude), towns: []) if towns.size < 2
 
-        [place_in_county(kind, county), towns.map { |town| Huayu::PlaceNames.label(town) }]
+        Region.new(line: place_in_county(kind, county), place: nil, towns:)
       end
+  end
+
+  def place_on_map(label, place)
+    return label if place&.latitude.nil?
+
+    link_to(label, map_link_path(place), class: "underline-offset-4 hover:underline", target: "_blank", rel: "noopener")
   end
 
   private

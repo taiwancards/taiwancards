@@ -1,4 +1,5 @@
-section.space-y-4.rounded-2xl.border.border-border.p-4
+- entries = tea_entries
+section.scroll-mt-28.space-y-4.rounded-2xl.border.border-border.p-4#tea
   div
     h2.text-sm.font-semibold.uppercase.tracking-wide.text-muted-foreground = t("everyday.tea.title")
     p.mt-1.text-xs.text-muted-foreground = t("everyday.tea.hint")
@@ -7,7 +8,8 @@ section.space-y-4.rounded-2xl.border.border-border.p-4
     - Huayu::TeaClasses.classes.each do |row|
       .rounded-xl.border.border-border.p-3
         .flex.flex-wrap.items-baseline.gap-x-2
-          span.text-lg.font-semibold lang="zh-TW" = row.text
+          = link_to_if entries.include?(row.text), row.text, dict_entry_path(row.text), class: "text-lg font-semibold hover:underline", lang: "zh-TW" do
+            span.text-lg.font-semibold lang="zh-TW" = row.text
           span.pinyin.text-xs.text-muted-foreground = reading_text(row.pinyin)
           span.text-sm.font-medium = row.name
           span.ml-auto.shrink-0.rounded-full.px-2.text-xs.text-brand class="py-0.5 bg-brand/10" = row.oxidation
@@ -18,7 +20,8 @@ section.space-y-4.rounded-2xl.border.border-border.p-4
     - Huayu::TeaClasses.scale.each do |row|
       .rounded-lg.border.border-border.px-3.py-2
         .flex.flex-wrap.items-baseline.gap-x-2
-          span.font-semibold lang="zh-TW" = row.text
+          = link_to_if entries.include?(row.text), row.text, dict_entry_path(row.text), class: "font-semibold hover:underline", lang: "zh-TW" do
+            span.font-semibold lang="zh-TW" = row.text
           span.pinyin.text-xs.text-muted-foreground = reading_text(row.pinyin)
           span.ml-auto.shrink-0.text-xs.text-muted-foreground
             = row.oxidation

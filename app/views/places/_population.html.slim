@@ -1,0 +1,7 @@
+- counted = local_assigns.fetch(:places).filter_map { |place| Huayu::PlacePopulation.for(place) }
+- if counted.one?
+  - entry = counted.first
+  p.text-sm
+    span.font-medium = t("places.people", count: entry.people, number: number_with_delimiter(entry.people))
+    = " · #{t("places.households", count: entry.households, number: number_with_delimiter(entry.households))}"
+    span.block.text-xs.text-muted-foreground = t("places.counted_by", month: l(entry.month, format: "%B %Y"), year: entry.month.year, number: entry.month.month)

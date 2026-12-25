@@ -71,6 +71,7 @@ class DictController < ApplicationController
     @sketch_lexemes = resolve_collocates(@sketch)
     @revised = @profile.revised_senses(level: current_user&.level_grade)
     @named_places = Lexemes::PlaceSearch.new.named(lexeme.text)
+    @areas = Place.areas.where(text: lexeme.text).to_a
     @taught_in = Huayu::CourseLessons.taught_word(
       course_spellings(lexeme),
       page: lexeme.kind,

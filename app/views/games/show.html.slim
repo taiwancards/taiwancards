@@ -61,3 +61,5 @@
               - if @collection.present?
                 = link_to t("everyday.study"), study_path(mode: "collection", collection_id: @collection.id),
                   class: "rounded-lg border border-border px-4 py-2 text-sm font-medium hover:bg-muted"
+
+  = render("shared/related", key: "games")

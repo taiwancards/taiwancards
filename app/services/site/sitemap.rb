@@ -35,6 +35,7 @@ module Site
       /everyday
       /phrases
       /notices
+      /laws
       /naturalization
       /naturalization/written
       /naturalization/oral
@@ -42,6 +43,8 @@ module Site
       /culture
       /games
       /calendar
+      /calendar/festivals
+      /map
       /metro
       /variants
       /kanji
@@ -191,7 +194,8 @@ module Site
         pair_paths +
         calligraphy_paths +
         course_paths +
-        notice_paths
+        notice_paths +
+        law_paths
     end
 
     def calligraphy_paths
@@ -202,6 +206,8 @@ module Site
     def changelog_paths = Changelog.new.any? ? ["/changelog"] : []
 
     def notice_paths = Huayu::TaiwanNotices.situations.map { |situation| "/notices/#{situation}" }
+
+    def law_paths = Huayu::EverydayLaw.topics.map { |topic| "/laws/#{topic}" }
 
     def course_paths = Huayu::CourseLessons.lessons.map { |lesson| "/course/#{lesson.slug}" }
 

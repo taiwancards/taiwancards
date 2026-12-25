@@ -363,6 +363,9 @@ vi:
       everyday: "Đời sống"
       phrases: "Mẫu câu"
       notices: "Giấy tờ"
+      calendar-festivals: "Lễ hội"
+      laws: "Luật"
+      map: "Bản đồ Đài Loan"
       metro: "Tàu điện"
       calendar: "Lịch"
       medicine: "Y tế"
@@ -446,6 +449,9 @@ vi:
     everyday: Đời sống hằng ngày
     variants: Khác biệt từ vựng
     names: Tên người Đài Loan
+    festivals: "Lễ hội đền miếu và nghi lễ"
+    laws: "Luật trong đời sống"
+    map: "Bản đồ Đài Loan"
     metro: Tàu điện ở Đài Loan
     calendar: Lễ tết và lịch
     medicine: Thuốc men và bệnh viện
@@ -506,6 +512,9 @@ vi:
       everyday: "Từ vựng theo tình huống: ăn uống, đồ uống, đi lại, giấy tờ, thời tiết, tiếng lóng."
       phrases: "186 mẫu câu trong 17 tình huống, kèm nửa còn lại bạn chỉ cần nghe hiểu."
       notices: "Túi thuốc, phiếu lương, hóa đơn, hợp đồng thuê nhà, sổ liên lạc và thông báo trong tòa nhà, đọc từng ô."
+      calendar-festivals: "Những lễ hội dân gian sắp tới: ngày, địa điểm trên bản đồ và những từ bạn sẽ nghe thấy."
+      laws: "Luật Đài Loan theo từng tình huống: văn bản chính thức, ý nghĩa và từ vựng."
+      map: "Bản đồ chi tiết của mọi hòn đảo: chạm vào thành phố, con đường hay ngọn núi để xem tên và cách đọc."
       metro: "Bản đồ tàu điện và đường sắt nhẹ ở Đài Bắc, Đào Viên, Đài Trung và Cao Hùng, ga nào cũng có cách đọc."
       calendar: "Âm lịch, lễ tết, từ vựng theo mùa và hai công cụ đổi ngày."
       medicine: "Cách diễn đạt cho người khác hiểu ở hiệu thuốc và bệnh viện."
@@ -2502,6 +2511,7 @@ vi:
     exam:
       title: Kỳ thi TOCFL
       lede: "Kỳ thi năng lực tiếng Quan thoại của Đài Loan dành cho người nước ngoài, do SC-TOP (國家華語測驗推動工作委員會, Ủy ban Công tác Thúc đẩy Kỳ thi Năng lực Hoa ngữ Quốc gia) tổ chức. Ngày thi diễn ra thế nào, điểm được tính ra sao và mỗi cấp mở ra những gì."
+      sittings: "Năm 2025 có 213.882 lượt đăng ký thi TOCFL: 117.334 lượt ở Đài Loan, 56.320 ở Việt Nam, 12.198 ở Indonesia và 5.536 ở Nhật Bản, tăng gần 40% so với năm trước. Số liệu của Bộ Giáo dục Đài Loan."
       tests_title: Bốn bài thi
       tests_body: "Nghe và đọc thi cùng nhau trên máy tính, thành một bài (聽讀測驗). Nói (口語) và viết (寫作) là hai bài thi riêng, đăng ký theo từng Band. Trẻ em có kỳ thi riêng là CCCC."
       adaptive_title: Một lần thi cho mọi cấp

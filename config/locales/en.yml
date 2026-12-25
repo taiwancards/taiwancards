@@ -369,6 +369,9 @@ en:
       everyday: "Daily"
       phrases: "Phrases"
       notices: "Paperwork"
+      calendar-festivals: "Festivals"
+      laws: "Laws"
+      map: "Map of Taiwan"
       metro: "Metro"
       calendar: "Calendar"
       medicine: "Medicine"
@@ -453,6 +456,9 @@ en:
     everyday: Everyday life
     variants: Vocabulary differences
     names: Taiwanese names
+    festivals: "Temple festivals and rites"
+    laws: "The law in daily life"
+    map: "Map of Taiwan"
     metro: Metro in Taiwan
     calendar: Festivals & calendar
     medicine: Medicine & hospitals
@@ -513,6 +519,9 @@ en:
       everyday: "Vocabulary by scene: food, drinks, transport, paperwork, weather, slang."
       phrases: "186 patterns across 17 scenes, including the half you only need to understand."
       notices: "Medicine bags, payslips, bills, leases, contact books and building notices, read field by field."
+      calendar-festivals: "The nearest folk festivals: the date, the place on the map and the words you will hear."
+      laws: "Taiwan's laws by situation: the official text, the meaning and the words."
+      map: "A detailed map of every island: tap a city, street or mountain to see its name and reading."
       metro: "Metro and light rail maps for Taipei, Taoyuan, Taichung and Kaohsiung, with a reading for every station."
       calendar: "The lunar calendar, festivals, seasonal words and two date converters."
       medicine: "How to make yourself understood at the pharmacy and the hospital."
@@ -2568,6 +2577,7 @@ en:
     exam:
       title: The TOCFL exam
       lede: "Taiwan's proficiency test for learners of Mandarin, set by SC-TOP, the Steering Committee for the Test of Proficiency-Huayu (國家華語測驗推動工作委員會). How it runs on test day, how it is scored, and what a level unlocks."
+      sittings: "In 2025 there were 213,882 registrations for the TOCFL: 117,334 in Taiwan, 56,320 in Vietnam, 12,198 in Indonesia and 5,536 in Japan. That is almost 40% more than the year before. Figures from Taiwan's Ministry of Education."
       tests_title: Four tests
       tests_body: "Listening and reading are taken together, on a computer, as one test (聽讀測驗). Speaking (口語) and writing (寫作) are separate tests, and you register for each by band. Children have a test of their own, the CCCC."
       adaptive_title: One sitting covers every level

@@ -111,6 +111,9 @@
           - if example_gloss
             p.text-sm.text-muted-foreground = example_gloss
 
+  - placed = @areas.one? || Huayu::TaiwanMap.entry?(lexeme.text)
+  = render("places/section", areas: @areas, places: @named_places, text: lexeme.text) if placed
+
   = render("shared/liangci", sidecar: @liangci)
 
   = render("shared/senses", profile: @profile)
@@ -130,6 +133,10 @@
             - example_gloss = Locales.pick(chengyu_example).presence
             - if example_gloss
               p.text-sm.text-muted-foreground = example_gloss
+
+  = render("shared/nutrition", text: lexeme.text)
+
+  = render("shared/connections", lexeme:)
 
   = render("shared/thesaurus", thesaurus: @thesaurus)
 
@@ -243,10 +250,7 @@
               - if char.meaning.present?
                 .truncate.text-xs.text-muted-foreground style="max-width: 9rem" = shown_meaning(char)
 
-  - if @named_places.any?
-    section.space-y-2
-      h2.text-sm.font-semibold.uppercase.tracking-wide.text-muted-foreground = t("places.search_title")
-      = render("places/regions", places: @named_places)
+  = render("places/section", areas: @areas, places: @named_places, text: lexeme.text) unless placed
 
   - if current_user
     - if @profile.memories.any?

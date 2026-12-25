@@ -1,0 +1,30 @@
+id:
+  festivals:
+    title: "Festival kelenteng dan ritual"
+    lede: "Lebih dari seratus festival rakyat Taiwan yang bisa kamu saksikan sendiri: kapan yang terdekat, di mana, dan apa yang terjadi di sana."
+    month: "%{month} %{year}"
+    months:
+      [
+        "Januari",
+        "Februari",
+        "Maret",
+        "April",
+        "Mei",
+        "Juni",
+        "Juli",
+        "Agustus",
+        "September",
+        "Oktober",
+        "November",
+        "Desember",
+      ]
+    where: "Di mana"
+    everywhere: "Seluruh Taiwan"
+    usually: "biasanya %{span}"
+    announced: "Hari pastinya diumumkan lagi setiap kali."
+    source: "Data dari Biro Warisan Budaya Taiwan (文化部文化資產局). Tanggalnya sudah dikonversi dari kalender lunar."
+  related:
+    title: "Masih soal ini"
+    word: "Di mana lagi kata ini muncul"
+  page_help:
+    festivals_html: "<p>Inilah festival dan ritual yang dilindungi Taiwan sebagai warisan takbenda, diurutkan dari yang terdekat. Banyak yang mengikuti kalender lunar, jadi tanggalnya berubah setiap tahun: di sini sudah dikonversi.</p><p>Ketuk tempatnya untuk membukanya di peta, atau ketuk katanya untuk membukanya di kamus.</p>"

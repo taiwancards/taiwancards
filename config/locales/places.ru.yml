@@ -14,6 +14,18 @@ ru:
       few: "%{kind}: %{count} места с таким названием"
       many: "%{kind}: %{count} мест с таким названием"
       other: "%{kind}: %{count} места с таким названием"
+    population: "Население"
+    people:
+      one: "%{number} житель"
+      few: "%{number} жителя"
+      many: "%{number} жителей"
+      other: "%{number} жителя"
+    households:
+      one: "%{number} семья"
+      few: "%{number} семьи"
+      many: "%{number} семей"
+      other: "%{number} семьи"
+    counted_by: "По данным Министерства внутренних дел Тайваня на конец %{month} года"
     parts: "Слова в названии"
     search_title: "Места в Тайване"
     towns:

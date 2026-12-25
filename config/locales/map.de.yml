@@ -1,0 +1,39 @@
+de:
+  map:
+    title: "Karte von Taiwan"
+    search: "Ort, Straße oder Berg"
+    filter: "Anzeigen"
+    islands: "Inseln"
+    translation: "Übersetzung"
+    zoom_in: "Zoome näher heran, um einzelne Läden und Lokale zu sehen"
+    failed: "Die Karte konnte nicht geladen werden. Bitte lade die Seite neu."
+    close: "Schließen"
+    open_entry: "Im Wörterbuch öffnen"
+    show: "Auf der Karte zeigen"
+    elevation: "%{meters} m"
+    disputed: "Die Inseln werden von Japan verwaltet. Auch Taiwan und China beanspruchen sie."
+    groups:
+      nature: "Natur"
+      culture: "Kultur"
+      transit: "Verkehr"
+      food: "Essen"
+      shop: "Läden"
+      service: "Service"
+    controls:
+      zoom_in: "Vergrößern"
+      zoom_out: "Verkleinern"
+      north: "Nach Norden ausrichten"
+      locate: "Mein Standort"
+      unlocated: "Standort nicht verfügbar"
+      fullscreen: "Vollbild"
+      leave_fullscreen: "Vollbild beenden"
+      nothing: "Nichts gefunden"
+  page_help:
+    map_html: "<p>Ganz Taiwan auf einer Karte: die Hauptinsel, Penghu, Kinmen, Matsu und die abgelegenen Inseln. Du kannst sie verschieben, zoomen, drehen und neigen wie die Karte auf deinem Handy.</p><p>Tippe auf einen Landkreis, einen Bezirk, ein Dorf, eine Straße oder einen Punkt: Der Ort wird hervorgehoben, und eine Infokarte zeigt Zhuyin, Pinyin und den Link zum Wörterbuch. Suchen kannst du mit Schriftzeichen, Pinyin oder auf Englisch. Die Adresse der Seite merkt sich den Ausschnitt, du kannst den Link also weitergeben.</p>"
+  licenses:
+    items:
+      base_map: "Die Karte von Taiwan: Straßen, Gebäude, Küsten, Läden und ein Teil der Koordinaten."
+      nutrition: "Kalorien und Nährwerte von Gerichten, Getränken und Lebensmitteln."
+      festivals: "Feste und Rituale: wo, wann und wie sie stattfinden."
+      population: "Einwohner und Haushalte in Landkreisen, Gemeinden und Dörfern."
+      boundaries: "Die Grenzen der Landkreise, Gemeinden und Dörfer auf der Karte von Taiwan."

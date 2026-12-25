@@ -8,6 +8,12 @@ ja:
       other: "同じ名前の場所が台湾に%{count}か所あります"
     namesakes_of_kind:
       other: "%{kind}：同じ名前の場所が%{count}か所あります"
+    population: "人口"
+    people:
+      other: "人口%{number}人"
+    households:
+      other: "%{number}世帯"
+    counted_by: "台湾内政部の統計、%{year}年%{number}月"
     parts: "名前に含まれる単語"
     search_title: "台湾の地名"
     towns:

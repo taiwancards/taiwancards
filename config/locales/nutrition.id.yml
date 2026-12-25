@@ -1,0 +1,39 @@
+id:
+  nutrition:
+    per_100: "Per 100 gram"
+    item: "Menu"
+    names:
+      kcal: "Kalori"
+      protein: "Protein"
+      fat: "Lemak"
+      carbs: "Karbohidrat"
+      sugar: "Gula"
+      sodium: "Natrium"
+    units:
+      kcal: "%{number} kkal"
+      protein: "%{number} g"
+      fat: "%{number} g"
+      carbs: "%{number} g"
+      sugar: "%{number} g"
+      sodium: "%{number} mg"
+    tables:
+      drinks: "Berapa banyak gula di minumanmu"
+      food: "Berapa kalori jajanan kaki lima"
+    notes:
+      drinks: "Per 100 gram minuman; gelas besar di kedai teh berisi sekitar 700 ml. Pada sampel teh susu boba, yang diukur hanya cairannya, tanpa bobanya."
+      food: "Per 100 gram makanan jadi. Ukuran porsinya beda-beda, jadi pakai angka ini untuk membandingkan antarmenu."
+    groups:
+      bubble_tea: "Teh susu boba"
+      oolong_milk_tea: "Teh susu oolong"
+      oolong_tea: "Teh oolong"
+      tea_shop: "Kedai teh"
+      coffee: "Kopi"
+      convenience_store: "Minimarket"
+      breakfast_shop: "Sarapan"
+      night_market: "Pasar malam"
+      small_eateries: "Warung makan"
+      breakfast: "Sarapan"
+      sweets: "Makanan manis"
+    market: "Namanya di pasar"
+    market_note: "Label harga sering memakai nama setempat, bukan nama di kamus, dan banyak di antaranya berasal dari Hokkien Taiwan."
+    source: "Data dari Badan Pengawas Obat dan Makanan Taiwan (食品藥物管理署)"

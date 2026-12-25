@@ -1,0 +1,10 @@
+- links = word_connections(local_assigns.fetch(:lexeme))
+- if links.any?
+  section.space-y-2 data-connections=links.size
+    h2.text-sm.font-semibold.uppercase.tracking-wide.text-muted-foreground = t("related.word")
+    ul.grid.gap-2 class="sm:grid-cols-2 lg:grid-cols-3"
+      - links.each do |link|
+        li
+          = link_to link.path, class: "flex h-full min-h-11 flex-col justify-center rounded-xl border border-border bg-card px-3 py-2 transition-colors hover:border-primary/50 hover:bg-muted" do
+            span.text-xs.text-muted-foreground = link.section
+            span.text-sm.font-medium = link.label

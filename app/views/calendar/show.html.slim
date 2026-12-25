@@ -136,3 +136,5 @@
     ul.space-y-1.text-xs.text-muted-foreground
       - Huayu::Holidays.source.each do |source|
         li = source
+
+  = render("shared/related", key: "calendar")

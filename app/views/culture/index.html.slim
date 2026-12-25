@@ -52,3 +52,5 @@
             article.min-w-0.scroll-mt-28.space-y-2.rounded-xl.border.border-border.bg-card.p-4 id=note.slug
               h3.text-base.font-semibold.leading-snug = note.title(I18n.locale)
               p.text-sm.leading-relaxed = note.body(I18n.locale)
+
+  = render("shared/related", key: "culture")

@@ -22,6 +22,9 @@ RSpec.describe "Guest access", :no_auth do
     /everyday
     /phrases
     /calendar
+    /calendar/festivals
+    /laws
+    /map
     /metro
     /menu
     /notices

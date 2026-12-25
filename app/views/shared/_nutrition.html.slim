@@ -1,0 +1,13 @@
+- row = Huayu::Nutrition.for(local_assigns.fetch(:text))
+- if row
+  section.space-y-2
+    h2.text-sm.font-semibold.uppercase.tracking-wide.text-muted-foreground = t("nutrition.per_100")
+    dl.flex.flex-wrap.gap-x-5.gap-y-2.rounded-xl.border.border-border.bg-card.px-4.py-3
+      - Huayu::Nutrition::VALUES.each do |key|
+        - next if row.value(key).nil?
+        div
+          dt.text-xs.text-muted-foreground = t("nutrition.names.#{key}")
+          dd.text-base.font-medium.tabular-nums = nutrition_value(row, key)
+    p.text-xs.text-muted-foreground
+      span lang="zh-TW" = [row.name, row.state].compact.join(" · ")
+      = " · #{t("nutrition.source")}"

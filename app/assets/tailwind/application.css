@@ -2387,3 +2387,39 @@ abbr.glossary {
     }
   }
 }
+
+.taiwan-map {
+  height: calc(100dvh - 15rem);
+  min-height: 26rem;
+}
+
+.taiwan-map:fullscreen {
+  height: 100dvh;
+}
+
+.taiwan-map .maplibregl-canvas-container {
+  font: inherit;
+}
+
+@media (pointer: coarse) {
+  .taiwan-map .maplibregl-ctrl-group button {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+}
+
+.taiwan-map-tooltip {
+  pointer-events: none;
+}
+
+.taiwan-map-tooltip .maplibregl-popup-content {
+  border-radius: 0.5rem;
+  padding: 0.4rem 0.65rem;
+  font-family: inherit;
+  line-height: 1.35;
+}
+
+.taiwan-map-tooltip .name {
+  font-size: 1rem;
+  font-weight: 600;
+}

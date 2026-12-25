@@ -335,6 +335,9 @@ id:
       everyday: Sehari-hari
       phrases: Frasa
       notices: Dokumen
+      calendar-festivals: "Festival"
+      laws: "Hukum"
+      map: "Peta Taiwan"
       metro: MRT
       calendar: Kalender
       medicine: Medis
@@ -410,6 +413,9 @@ id:
     everyday: Kehidupan sehari-hari
     variants: Perbedaan kosakata
     names: Nama Taiwan
+    festivals: "Festival kelenteng dan ritual"
+    laws: "Hukum sehari-hari"
+    map: "Peta Taiwan"
     metro: MRT di Taiwan
     calendar: Festival dan kalender
     medicine: Medis dan rumah sakit
@@ -470,6 +476,9 @@ id:
       everyday: "Kosakata per situasi: makanan, minuman, transportasi, urusan dokumen, cuaca, bahasa gaul."
       phrases: 186 pola dalam 17 situasi, termasuk separuh yang cukup kamu pahami saja.
       notices: Kantong obat, slip gaji, tagihan, kontrak sewa, buku penghubung, dan pengumuman gedung, dibaca kolom demi kolom.
+      calendar-festivals: "Festival rakyat terdekat: tanggalnya, lokasinya di peta, dan kata-kata yang akan kamu dengar."
+      laws: "Hukum Taiwan menurut situasi: teks resmi, arti, dan kosakatanya."
+      map: "Peta lengkap semua pulau: ketuk kota, jalan, atau gunung untuk melihat nama dan cara bacanya."
       metro: Peta MRT dan LRT di Taipei, Taoyuan, Taichung, dan Kaohsiung, lengkap dengan cara baca setiap stasiun.
       calendar: Kalender lunar, festival, kata-kata musiman, dan dua pengonversi tanggal.
       medicine: Cara menyampaikan keluhanmu di apotek dan rumah sakit.
@@ -2483,6 +2492,7 @@ id:
     exam:
       title: Ujian TOCFL
       lede: Tes kemahiran Taiwan untuk pelajar bahasa Mandarin, diselenggarakan oleh SC-TOP, Steering Committee for the Test of Proficiency-Huayu (國家華語測驗推動工作委員會). Bagaimana jalannya hari ujian, bagaimana penilaiannya, dan apa gunanya sertifikat setiap level.
+      sittings: "Pada 2025 ada 213.882 pendaftaran TOCFL: 117.334 di Taiwan, 56.320 di Vietnam, 12.198 di Indonesia, dan 5.536 di Jepang. Jumlahnya naik hampir 40% dari tahun sebelumnya. Data dari Kementerian Pendidikan Taiwan."
       tests_title: Empat tes
       tests_body: Mendengarkan dan membaca dikerjakan bersama di komputer sebagai satu tes (聽讀測驗). Berbicara (口語) dan menulis (寫作) adalah tes terpisah, dan pendaftarannya per band. Anak-anak punya tes sendiri, yaitu CCCC.
       adaptive_title: Satu kali tes mencakup semua level

@@ -8,6 +8,12 @@ vi:
       other: "%{count} địa điểm ở Đài Loan mang tên này"
     namesakes_of_kind:
       other: "%{kind}: %{count} nơi mang tên này"
+    population: "Dân số"
+    people:
+      other: "%{number} người"
+    households:
+      other: "%{number} hộ"
+    counted_by: "Theo Bộ Nội chính Đài Loan, tháng %{number}/%{year}"
     parts: "Các từ trong tên"
     search_title: "Địa danh Đài Loan"
     towns:

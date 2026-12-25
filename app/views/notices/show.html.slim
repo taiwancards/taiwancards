@@ -24,12 +24,17 @@
 
   .space-y-6[
     data-controller="analyzer" *analyzer_attributes ]
-    - @notices.each do |notice|
-      = render(notice.form? ? "notices/form" : "notices/sheet", notice: notice, tokens: @tokens)
+    .grid.items-start.gap-4 class="lg:grid-cols-[minmax(0,1fr)_17rem]"
+      .min-w-0.space-y-6
+        - @notices.each do |notice|
+          = render(notice.form? ? "notices/form" : "notices/sheet", notice: notice, tokens: @tokens)
 
-    .fixed.z-50.hidden.w-72.rounded-xl.border.border-border.bg-card.p-3.text-base.shadow-xl[
-      data-analyzer-target="popover" class="max-w-[85vw]" ]
+      = render("shared/analyzer_panel")
+
+    = render("shared/analyzer_popover")
 
   = render("word_pairs/links", pairs: @notices.flat_map { |notice| Huayu::WordPairs.for_link("notices", notice.id) }.uniq)
 
   p.text-xs.text-muted-foreground = t("notices.disclaimer")
+
+  = render("shared/related", key: "notices/#{@situation}")

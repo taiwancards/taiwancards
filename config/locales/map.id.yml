@@ -1,0 +1,39 @@
+id:
+  map:
+    title: "Peta Taiwan"
+    search: "Tempat, jalan, atau gunung"
+    filter: "Tampilkan"
+    islands: "Pulau"
+    translation: "Terjemahan"
+    zoom_in: "Perbesar peta untuk melihat toko dan tempat makan"
+    failed: "Peta gagal dimuat. Coba muat ulang halaman."
+    close: "Tutup"
+    open_entry: "Buka di kamus"
+    show: "Lihat di peta"
+    elevation: "%{meters} m"
+    disputed: "Kepulauan ini dikelola Jepang. Taiwan dan Tiongkok juga mengklaim kedaulatan atasnya."
+    groups:
+      nature: "Alam"
+      culture: "Budaya"
+      transit: "Transportasi"
+      food: "Makanan"
+      shop: "Toko"
+      service: "Layanan"
+    controls:
+      zoom_in: "Perbesar"
+      zoom_out: "Perkecil"
+      north: "Hadapkan ke utara"
+      locate: "Lokasi saya"
+      unlocated: "Lokasi tidak tersedia"
+      fullscreen: "Layar penuh"
+      leave_fullscreen: "Keluar dari layar penuh"
+      nothing: "Tidak ditemukan"
+  page_help:
+    map_html: "<p>Seluruh Taiwan dalam satu peta: pulau utama, Penghu, Kinmen, Matsu, dan pulau-pulau terpencil. Geser, perbesar, putar, dan miringkan seperti peta di ponselmu.</p><p>Ketuk sebuah kabupaten, distrik, desa, jalan, atau titik: tempat itu akan disorot, dan kartunya menampilkan zhuyin, pinyin, serta tautan ke kamus. Kamu bisa mencari dengan aksara Han, pinyin, atau bahasa Inggris. Alamat halaman menyimpan posisi peta, jadi tautannya bisa kamu bagikan.</p>"
+  licenses:
+    items:
+      base_map: "Peta Taiwan: jalan, bangunan, garis pantai, toko, dan sebagian koordinat."
+      nutrition: "Kalori dan kandungan gizi makanan, minuman, dan bahan pangan."
+      festivals: "Festival dan ritual: di mana, kapan, dan bagaimana digelar."
+      population: "Jumlah penduduk dan rumah tangga di kabupaten, kecamatan, dan desa."
+      boundaries: "Batas kabupaten, kecamatan, dan desa di peta Taiwan."

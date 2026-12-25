@@ -13,6 +13,7 @@ const KEYS = [
   "course-lesson-return",
   "exams.history",
   "exams.outbox",
+  "map.translation",
 ];
 
 const PREFIXES = [

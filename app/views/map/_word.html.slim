@@ -1,0 +1,7 @@
+- word = local_assigns.fetch(:word)
+= link_to lexeme_page_path(word), class: "flex flex-wrap items-baseline gap-x-2 py-1 text-sm hover:underline", target: "_blank", rel: "noopener" do
+  span.text-base.font-semibold lang="zh-TW" = word.text
+  - if (zhuyin = word.spoken_set.first&.dig("zhuyin")).present?
+    span.zhuyin.text-xs lang="zh-TW" = zhuyin
+  span.pinyin.text-xs = word.spelled_pinyin
+  span.text-muted-foreground = shown_gloss(word.page_meaning, word)

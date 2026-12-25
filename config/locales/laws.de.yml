@@ -1,0 +1,34 @@
+de:
+  laws:
+    title: "Gesetze im Alltag"
+    lede: "Was Taiwans Gesetze zu Arbeit, Miete, Visum und Polizei sagen: der offizielle Text, seine Bedeutung in einfachen Worten und die wichtigen Wörter dazu."
+    topics:
+      work:
+        name: "Arbeit"
+        lede: "Arbeitszeit, Überstunden, Urlaub, Kündigung, Arbeitserlaubnis."
+      housing:
+        name: "Wohnung mieten"
+        lede: "Kaution, Reparaturen, Ende des Mietvertrags."
+      residence:
+        name: "Aufenthalt und Staatsbürgerschaft"
+        lede: "ARC und APRC, neue Adresse, überzogener Aufenthalt, Staatsbürgerschaft."
+      rights:
+        name: "Polizei und deine Rechte"
+        lede: "Ausweiskontrolle, Anwalt und Dolmetscher, persönliche Daten, Diskriminierung."
+      street:
+        name: "Straße und Verkehr"
+        lede: "Fußgänger, Handy am Steuer, Alkohol, Essen in der MRT, Rauchen, Müll."
+      family:
+        name: "Familie und Gesundheit"
+        lede: "Heirat, gleichgeschlechtliche Ehe, Schutzanordnung, Krankenversicherung."
+      money:
+        name: "Einkaufen und Geld"
+        lede: "Rückgabe innerhalb von 7 Tagen und fremde Bankkonten."
+    phones: "Telefonnummern"
+    forms: "So liest man ein Gesetz"
+    forms_note: "Rund fünfzehn Wörter tragen fast jeden Paragrafen. Wenn du sie kennst, weißt du, was erlaubt ist, was Pflicht ist und was es kostet."
+    words: "Schlüsselwörter"
+    amended: "Gesetz geändert am %{date}"
+    source: "Gesetzestexte: Taiwans Justizministerium (法務部), Stand %{date}. Offiziell ist der Text auf Mandarin."
+  page_help:
+    laws_html: "<p>Vierzig Artikel, mit denen fast alle in Taiwan zu tun bekommen. Zuerst steht die Bedeutung in einfachen Worten, darunter der Artikel genau so, wie er im Gesetz steht.</p><p>Tippe auf ein Wort im Gesetzestext und du siehst Lesung und Bedeutung. Der Name des Gesetzes führt zur offiziellen Seite.</p>"

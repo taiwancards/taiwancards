@@ -1,0 +1,30 @@
+en:
+  festivals:
+    title: "Temple festivals and rites"
+    lede: "More than a hundred folk festivals of Taiwan you can see for yourself: when the next one is, where, and what happens there."
+    month: "%{month} %{year}"
+    months:
+      [
+        "January",
+        "February",
+        "March",
+        "April",
+        "May",
+        "June",
+        "July",
+        "August",
+        "September",
+        "October",
+        "November",
+        "December",
+      ]
+    where: "Where"
+    everywhere: "All of Taiwan"
+    usually: "usually %{span}"
+    announced: "The exact day is announced anew each time."
+    source: "Data from Taiwan's Bureau of Cultural Heritage (文化部文化資產局). Dates converted from the lunar calendar."
+  related:
+    title: "More on this topic"
+    word: "Where else you will meet it"
+  page_help:
+    festivals_html: "<p>These are the festivals and rites Taiwan protects as intangible heritage, the nearest ones first. Many follow the lunar calendar, so their date moves every year: here it is already converted.</p><p>Tap a place to open it on the map, or a word to open it in the dictionary.</p>"

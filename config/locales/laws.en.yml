@@ -1,0 +1,34 @@
+en:
+  laws:
+    title: "The law in daily life"
+    lede: "What Taiwan's law says about work, rent, visas and the police: the official text, what it means in plain words, and the words worth knowing."
+    topics:
+      work:
+        name: "Work"
+        lede: "Working hours, overtime, leave, dismissal, work permits."
+      housing:
+        name: "Renting a home"
+        lede: "The deposit, repairs, ending a lease."
+      residence:
+        name: "Residence and citizenship"
+        lede: "ARC and APRC, a change of address, overstaying, citizenship."
+      rights:
+        name: "Police and your rights"
+        lede: "ID checks, a lawyer and an interpreter, personal data, discrimination."
+      street:
+        name: "Streets and transport"
+        lede: "Pedestrians, phones at the wheel, alcohol, food on the metro, smoking, litter."
+      family:
+        name: "Family and health"
+        lede: "Marriage, same-sex marriage, protection orders, health insurance."
+      money:
+        name: "Shopping and money"
+        lede: "Seven-day returns and other people's bank accounts."
+    phones: "Phone numbers"
+    forms: "How to read a law"
+    forms_note: "About fifteen words carry almost every article. Know them, and you know what is allowed, what is required and what it costs."
+    words: "Key words"
+    amended: "law amended %{date}"
+    source: "Law texts: Taiwan's Ministry of Justice (法務部), as of %{date}. The Mandarin text is the official one."
+  page_help:
+    laws_html: "<p>Forty articles that almost everyone in Taiwan runs into. First the meaning in plain words, and below it the article exactly as the law puts it.</p><p>Tap any word in the law to see its reading and meaning. The name of the law opens its official page.</p>"

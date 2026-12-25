@@ -1,0 +1,45 @@
+- name = t("laws.topics.#{@topic}.name")
+- content_for(:title, "#{name} · #{t("laws.title")}")
+- content_for(:meta_description, t("laws.topics.#{@topic}.lede"))
+- chip = "inline-flex min-h-11 shrink-0 items-center whitespace-nowrap rounded-md border border-border px-2 text-xs text-muted-foreground transition-colors hover:bg-muted md:min-h-7"
+.py-6.space-y-5
+  header.space-y-1
+    p.text-sm = link_to t("laws.title"), laws_path, class: "text-muted-foreground hover:text-foreground hover:underline"
+    h1.text-2xl.font-bold.tracking-tight = name
+    p.max-w-2xl.text-sm.text-muted-foreground = t("laws.topics.#{@topic}.lede")
+
+  nav.flex.flex-wrap.items-center.gap-1 aria-label=t("laws.title")
+    - @topics.each_key do |topic|
+      = link_to t("laws.topics.#{topic}.name"), law_topic_path(topic:), "aria-current": ("page" if topic == @topic), class: class_names(chip, "border-primary bg-primary/10 font-medium text-foreground": topic == @topic)
+
+  .space-y-4 data-controller="analyzer" *analyzer_attributes
+    .grid.items-start.gap-4 class="lg:grid-cols-[minmax(0,1fr)_17rem]"
+      .min-w-0.space-y-4
+        - @articles.each do |article|
+          article.min-w-0.space-y-3.rounded-xl.border.border-border.bg-card.p-4.scroll-mt-28 id=article.slug
+            p.text-base.font-medium.leading-relaxed = article.meaning
+            .space-y-1.border-l-2.border-border.pl-3.text-base.leading-loose lang="zh-TW"
+              - article.lines.each do |line|
+                p = render("laws/line", text: line, tokens: @tokens[line])
+            - words = article.words.filter_map { |text| @words[text] }
+            - if words.any?
+              ul.flex.flex-wrap.gap-x-4.gap-y-1.text-sm aria-label=t("laws.words")
+                - words.each do |word|
+                  li
+                    = link_to dict_entry_path(word.text), class: "inline-flex min-h-11 flex-wrap items-baseline gap-x-1.5 hover:underline md:min-h-0", target: "_blank", rel: "noopener" do
+                      span.font-semibold lang="zh-TW" = word.text
+                      span.zhuyin.text-xs lang="zh-TW" = word.spoken_set.first&.dig("zhuyin")
+                      span.pinyin.text-xs = word.spelled_pinyin
+                      span.text-muted-foreground = shown_gloss(word.page_meaning, word)
+            p.text-xs.text-muted-foreground
+              = link_to article.url, target: "_blank", rel: "noopener", class: "inline-flex min-h-11 items-center underline underline-offset-2 hover:text-foreground md:min-h-0"
+                span lang="zh-TW" = "#{article.law} 第#{article.number.sub("-", "條之")}#{"條" unless article.number.include?("-")}"
+              = " · #{article.english} · #{t("laws.amended", date: l(article.amended_on, format: :long))}"
+
+      = render("shared/analyzer_panel")
+
+    = render("shared/analyzer_popover")
+
+  = render("laws/foot")
+
+  = render("shared/related", key: "laws/#{@topic}")

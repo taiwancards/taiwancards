@@ -1,0 +1,39 @@
+vi:
+  map:
+    title: "Bản đồ Đài Loan"
+    search: "Địa điểm, đường phố hoặc núi"
+    filter: "Hiển thị"
+    islands: "Các đảo"
+    translation: "Bản dịch"
+    zoom_in: "Phóng to để xem từng cửa hàng, quán ăn"
+    failed: "Không tải được bản đồ. Bạn hãy tải lại trang."
+    close: "Đóng"
+    open_entry: "Mở trong từ điển"
+    show: "Xem trên bản đồ"
+    elevation: "%{meters} m"
+    disputed: "Quần đảo do Nhật Bản quản lý. Đài Loan và Trung Quốc cũng tuyên bố chủ quyền."
+    groups:
+      nature: "Thiên nhiên"
+      culture: "Văn hóa"
+      transit: "Giao thông"
+      food: "Ăn uống"
+      shop: "Cửa hàng"
+      service: "Dịch vụ"
+    controls:
+      zoom_in: "Phóng to"
+      zoom_out: "Thu nhỏ"
+      north: "Xoay về hướng bắc"
+      locate: "Vị trí của tôi"
+      unlocated: "Không xác định được vị trí"
+      fullscreen: "Toàn màn hình"
+      leave_fullscreen: "Thoát toàn màn hình"
+      nothing: "Không tìm thấy gì"
+  page_help:
+    map_html: "<p>Toàn bộ Đài Loan trên một bản đồ: đảo chính, Bành Hồ, Kim Môn, Mã Tổ và các đảo xa. Bạn có thể kéo, phóng to, xoay và nghiêng như bản đồ trên điện thoại.</p><p>Chạm vào một huyện, quận, thôn, con đường hay một điểm: nơi đó sẽ sáng lên, còn thẻ thông tin hiện chú âm, bính âm và liên kết tới từ điển. Có thể tìm bằng chữ Hán, bính âm hoặc tiếng Anh. Địa chỉ trang ghi nhớ vị trí bạn đang xem, nên bạn có thể gửi liên kết cho người khác.</p>"
+  licenses:
+    items:
+      base_map: "Bản đồ Đài Loan: đường sá, nhà cửa, đường bờ biển, cửa hàng và một phần tọa độ."
+      nutrition: "Calo và thành phần dinh dưỡng của món ăn, đồ uống và thực phẩm."
+      festivals: "Lễ hội và nghi lễ: tổ chức ở đâu, khi nào và ra sao."
+      population: "Số dân và số hộ của các huyện, hương trấn và thôn."
+      boundaries: "Ranh giới huyện, hương trấn và thôn trên bản đồ Đài Loan."

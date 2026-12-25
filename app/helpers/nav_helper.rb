@@ -194,9 +194,12 @@ module NavHelper
       nav_item(:sentences, t("nav.everyday"), everyday_path),
       nav_item(:book, t("nav.phrases"), phrases_path),
       nav_item(:book, t("nav.notices"), notices_path),
+      nav_item(:book, t("nav.laws"), laws_path),
       nav_item(:book, t("nav.naturalization"), naturalization_path),
+      nav_item(:map, t("nav.map"), map_path),
       nav_item(:desk, t("nav.metro"), metro_path),
       nav_item(:book, t("nav.calendar"), calendar_path),
+      nav_item(:book, t("nav.festivals"), festivals_path),
       nav_item(:health, t("nav.medicine"), medicine_path),
       nav_item(:book, t("nav.culture"), culture_path),
       nav_item(:desk, t("nav.games"), games_path)

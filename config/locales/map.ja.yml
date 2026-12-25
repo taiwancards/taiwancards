@@ -1,0 +1,39 @@
+ja:
+  map:
+    title: "台湾の地図"
+    search: "場所・通り・山を検索"
+    filter: "表示する項目"
+    islands: "島"
+    translation: "日本語"
+    zoom_in: "お店を見るには、地図を拡大してください"
+    failed: "地図を読み込めませんでした。ページを再読み込みしてください。"
+    close: "閉じる"
+    open_entry: "辞書で開く"
+    show: "地図で見る"
+    elevation: "%{meters} m"
+    disputed: "日本が管理する島々。台湾と中国も領有権を主張しています。"
+    groups:
+      nature: "自然"
+      culture: "文化"
+      transit: "交通"
+      food: "グルメ"
+      shop: "お店"
+      service: "サービス"
+    controls:
+      zoom_in: "拡大"
+      zoom_out: "縮小"
+      north: "北を上にする"
+      locate: "現在地"
+      unlocated: "現在地を取得できません"
+      fullscreen: "全画面表示"
+      leave_fullscreen: "全画面表示を終了"
+      nothing: "見つかりませんでした"
+  page_help:
+    map_html: "<p>台湾本島、澎湖、金門、馬祖、そして遠くの島々まで、台湾のすべてを1枚の地図に収めました。スマホの地図と同じように、動かす、拡大する、回す、傾けることができます。</p><p>県、区、村、通り、地点をタップすると、その場所が色づき、カードに注音、ピンイン、辞書へのリンクが表示されます。漢字、ピンイン、英語で検索できます。ページのアドレスには表示中の場所が残るので、リンクをそのまま共有できます。</p>"
+  licenses:
+    items:
+      base_map: "台湾の地図の道路、建物、海岸線、お店と、一部の座標。"
+      nutrition: "料理、飲み物、食品のカロリーと栄養成分。"
+      festivals: "お祭りと儀式の場所、時期、内容。"
+      population: "県・郷鎮・村ごとの人口と世帯数。"
+      boundaries: "台湾の地図の県・郷鎮・村の境界。"

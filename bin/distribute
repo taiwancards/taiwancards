@@ -149,6 +149,16 @@ do_assets() {
     done
   fi
 
+  if [ -d storage/map ]; then
+    echo "   map"
+    for kind in pmtiles:application/vnd.pmtiles pbf:application/x-protobuf json:application/json png:image/png; do
+      r2 sync storage/map "s3://$R2_ASSETS_BUCKET/map" \
+        --content-type "${kind#*:}" --cache-control "$IMMUTABLE" \
+        --exclude '*' --include "*.${kind%%:*}" \
+        --no-progress ${DRY[@]+"${DRY[@]}"}
+    done
+  fi
+
   if [ -f storage/packs/manifest.json ]; then
     echo "   packs"
     do_packs

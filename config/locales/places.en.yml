@@ -10,6 +10,14 @@ en:
     namesakes_of_kind:
       one: "%{kind}: %{count} place with this name"
       other: "%{kind}: %{count} places with this name"
+    population: "Population"
+    people:
+      one: "%{number} resident"
+      other: "%{number} residents"
+    households:
+      one: "%{number} household"
+      other: "%{number} households"
+    counted_by: "Taiwan's Ministry of the Interior, %{month}"
     parts: "Words in the name"
     search_title: "Places in Taiwan"
     towns:
