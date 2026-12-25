@@ -198,6 +198,7 @@ RSpec.describe "Taiwan everyday vocabulary" do
     path.write([entries.second.merge("domain" => "intimacy")].to_json)
     import
     user = sign_in(create(:user))
+    user.confirm_adult!
 
     get(everyday_path(area: "intimacy"))
 

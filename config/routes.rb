@@ -235,6 +235,7 @@ Rails.application.routes.draw do
       constraints: {text: /[^\/]+/}
     )
     get("everyday", to: "everyday#index", as: :everyday)
+    post("everyday/age", to: "age_confirmations#create", as: :age_confirmation)
     get("phrases", to: "phrases#index", as: :phrases)
     get("phrases/:scene/dialogue", to: "phrases#dialogue", as: :phrase_dialogue, constraints: {scene: /[a-z_]+/})
     get("laws", to: "laws#index", as: :laws)

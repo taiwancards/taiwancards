@@ -1,6 +1,8 @@
 # frozen_string_literal: true
 
 class EverydayController < ApplicationController
+  include AgeConfirmation
+
   allow_unauthenticated_access
   publicly_cacheable
   SORTS = %w[category freq difficulty].freeze
@@ -11,8 +13,16 @@ class EverydayController < ApplicationController
     freq: "(lexemes.data->>'freq_rank')::int NULLS LAST"
   }.freeze
   PLACEMENTS_SQL = "lexemes.data->'placements'"
+  ONLY_INTIMATE_SQL = <<~SQL
+    #{PLACEMENTS_SQL} @> '[{"domain": "#{Lexeme::INTIMATE_TOPIC}"}]' AND jsonb_array_length(#{PLACEMENTS_SQL}) = 1
+  SQL
+    .squish
+    .freeze
 
   def index
+    return ask_age if intimate_area? && !adult?
+
+    remember_adult_guest if intimate_area? && !authenticated?
     @collection = Collection.curated.find_by(kind: :everyday)
     @domains = Huayu::TaiwanEverydayImporter::DOMAINS
     @origins = Huayu::TaiwanEverydayImporter::ORIGINS
@@ -39,6 +49,16 @@ class EverydayController < ApplicationController
 
   private
 
+  def intimate_area? = params[:area] == Lexeme::INTIMATE_TOPIC
+
+  def publicly_cacheable? = super && !intimate_area?
+
+  def ask_age
+    @under_age = params[:age] == "under"
+    response.headers["X-Robots-Tag"] = "noindex"
+    render(:age)
+  end
+
   def base_scope
     return Lexeme.none if @collection.nil?
 
@@ -60,7 +80,12 @@ class EverydayController < ApplicationController
 
   def filtered
     scope = base_scope
-    scope = scope.where("lexemes.data->'placements' @> ?", [{domain: @area}].to_json) if @area
+    scope = if @area
+      scope.where("lexemes.data->'placements' @> ?", [{domain: @area}].to_json)
+    else
+      scope.where.not(ONLY_INTIMATE_SQL)
+    end
+
     scope = scope.where("#{Lexeme::PAGE_ORIGIN_SQL} = ?", @origin) if @origin
     if @tag
       scope = scope.where("lexemes.data->'placements' @> ?", [{tag: @tag}.merge(@area ? {domain: @area} : {})].to_json)
@@ -122,7 +147,7 @@ class EverydayController < ApplicationController
       .reorder(Arel.sql("collection_items.position"))
       .pluck(:text, Arel.sql(PLACEMENTS_SQL))
       .each_with_object(Hash.new { |hash, key| hash[key] = [] }) do |(text, placements), index|
-        domains_in(placements).each { |domain| index[domain] << text }
+        (domains_in(placements) - [Lexeme::INTIMATE_TOPIC]).each { |domain| index[domain] << text }
       end
       .transform_values { |texts| texts.first(3) }
   end

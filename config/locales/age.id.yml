@@ -1,0 +1,9 @@
+id:
+  age:
+    question: "Umurmu sudah 18 tahun?"
+    body: "Bagian “%{section}” berisi kata-kata vulgar dan kasar, jadi khusus untuk orang dewasa. Kami hanya bertanya sekali, dan jawabannya jadi tanggung jawabmu."
+    "yes": "Ya, sudah 18 tahun"
+    "no": "Belum"
+    under:
+      title: "Bagian ini terbuka saat umurmu 18 tahun"
+      body: "Sementara itu, lihat topik di sebelahnya: di sana juga ada bahasa sehari-hari Taiwan."

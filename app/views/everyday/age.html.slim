@@ -1,0 +1,17 @@
+- content_for(:title, t("everyday.scenarios.intimacy"))
+.py-6.space-y-8
+  p.text-sm = link_to t("everyday.title"), everyday_path, class: "text-muted-foreground hover:text-foreground hover:underline"
+  section.mx-auto.max-w-md.space-y-4.rounded-2xl.border.border-border.bg-card.p-5.text-center class="sm:p-6"
+    - if @under_age
+      h1.text-xl.font-bold.leading-snug.text-balance = t("age.under.title")
+      p.text-sm.leading-relaxed.text-muted-foreground.text-pretty = t("age.under.body")
+    - else
+      h1.text-xl.font-bold.leading-snug.text-balance = t("age.question")
+      p.text-sm.leading-relaxed.text-muted-foreground.text-pretty = t("age.body", section: t("everyday.scenarios.intimacy"))
+      .grid.gap-2 class="sm:grid-cols-2"
+        = button_to t("age.yes"), age_confirmation_path, form: {class: "contents"},
+          class: "min-h-11 w-full cursor-pointer rounded-xl bg-primary px-4 text-sm font-semibold text-primary-foreground hover:opacity-90"
+        = link_to t("age.no"), everyday_path(area: Lexeme::INTIMATE_TOPIC, age: "under"), rel: "nofollow",
+          class: "inline-flex min-h-11 items-center justify-center rounded-xl border border-border px-4 text-sm font-semibold hover:bg-muted"
+  - if @under_age
+    = render("shared/related", key: "age")

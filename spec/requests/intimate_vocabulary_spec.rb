@@ -75,6 +75,7 @@ RSpec.describe "Sex, dating and LGBT vocabulary" do
   end
 
   it "opens each group and names it in every language" do
+    post(age_confirmation_path)
     get(everyday_path(area: "intimacy"))
     expect(response.body).to(include("約砲", "打手槍", I18n.t("everyday.domains.intimacy")))
 

@@ -217,11 +217,21 @@ class User < ApplicationRecord
   preference :goal, one_of: GOALS, allow_nil: true
   preference :signup_from
   preference :language_chosen
+  preference :adult_confirmed_at
   preference :entry_door, one_of: Onboarding::Entry::DOORS, allow_nil: true
   preference :door_reached_at
   preference :starter_skipped_at
 
   def language_chosen? = language_chosen.present?
+
+  def adult? = adult_confirmed_at.present?
+
+  def confirm_adult!
+    return if adult?
+
+    self.adult_confirmed_at = Time.current.iso8601
+    update_columns(prefs:)
+  end
 
   def reach_door!(door)
     return if entry_door.nil? || entry_door != door.to_s || door_reached_at.present?

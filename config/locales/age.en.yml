@@ -1,0 +1,9 @@
+en:
+  age:
+    question: "Are you 18 or older?"
+    body: "“%{section}” has explicit and crude words, so it's for adults only. We ask once, and the answer is your responsibility."
+    "yes": "Yes, I'm 18 or older"
+    "no": "Not yet"
+    under:
+      title: "This section opens when you turn 18"
+      body: "Until then, try the topics next door: that's the living language of Taiwan too."

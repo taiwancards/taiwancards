@@ -44,6 +44,7 @@ module RelatedHelper
     "everyday/faith" => %w[festivals calendar culture map],
     "everyday/intimacy" => %w[laws/family everyday/lgbt medicine],
     "everyday/lgbt" => %w[laws/family everyday/intimacy culture],
+    "age" => %w[everyday/people everyday/health everyday/lgbt phrases],
     "calendar" => %w[festivals culture map everyday/faith],
     "festivals" => %w[calendar map everyday/faith culture],
     "metro" => %w[map everyday/transport laws/street everyday/places],
