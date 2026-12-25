@@ -4,6 +4,7 @@ module Fonts
   module Registry
     SOURCE = Rails.root.join("config/han_fonts.yml")
     BUILDS = Rails.root.join("config/han_font_builds.json")
+    PAGE_CHARACTERS = Rails.root.join("config/han_page_characters.txt")
     DEFAULT = "tw_kai"
     CATEGORIES = %w[reading beauty].freeze
 
@@ -22,6 +23,8 @@ module Fonts
     def resolve(id) = find(id) || default
 
     def in_category(category) = all.select { |typeface| typeface.category == category }
+
+    def page_characters = PAGE_CHARACTERS.read.strip.chars
 
     def builds
       @builds ||= BUILDS.exist? ? JSON.parse(BUILDS.read).freeze : {}.freeze

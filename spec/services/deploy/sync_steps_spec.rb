@@ -55,6 +55,13 @@ RSpec.describe Deploy::SyncSteps do
     expect(step("sentence_meanings").paths).to(include("huayu/ru_glosses.json"))
   end
 
+  it "adds the picked corpus sentences before their translations are filled and rejected ones are pruned" do
+    names = described_class::STEPS.map(&:name)
+
+    expect(names.index("corpus_sentences")).to(be < names.index("sentence_meanings"))
+    expect(names.index("corpus_sentences")).to(be < names.index("pruned_rejected_sentences"))
+  end
+
   it "rebuilds the drill phrase links after every textbook import that appends to them" do
     names = described_class::STEPS.map(&:name)
 

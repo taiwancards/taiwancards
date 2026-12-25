@@ -12,7 +12,13 @@ module Fonts
       @workspace = workspace
       @directory = directory
       @toolbox = Toolbox.new(workspace)
-      @slicer = Slicer.new(@toolbox, hinting: typeface.hinting, zhuyin: typeface.zhuyin)
+      @slicer = Slicer.new(
+        @toolbox,
+        hinting: typeface.hinting,
+        zhuyin: typeface.zhuyin,
+        slice_size: typeface.slice_size,
+        leading: typeface.page_order ? Registry.page_characters : []
+      )
     end
 
     def call

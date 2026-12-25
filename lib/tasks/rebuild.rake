@@ -291,6 +291,15 @@ namespace(:huayu) do
     Huayu::SentenceWordLinker.new.call
   end
 
+  desc("Add the corpus sentences picked by hand and link them to their words when any are new")
+  task(sync_corpus_sentences: :environment) do
+    stats = Huayu::SentenceImporter.new(root: AppData.path("huayu/corpus_sentences")).call
+    next unless stats.any? { |name, count| name.end_with?("_new") && count.positive? }
+
+    Huayu::SentenceProfiler.new(scope: Huayu::SentenceProfiler.stale).call
+    Huayu::SentenceWordLinker.new.call
+  end
+
   desc("Rebuild derived content, keeping characters, words and user progress")
   task(refresh: :environment) do
     unless ENV["CONFIRM"] == "yes"

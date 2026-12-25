@@ -51,6 +51,7 @@ RSpec.describe Fonts::Registry do
     iansui = described_class.find("iansui")
 
     expect(iansui.built_file?("iansui-core-1a2b3c4d.woff2")).to(be(true))
+    expect(described_class.default.built_file?("tw-kai-198-1a2b3c4d.woff2")).to(be(true))
     expect(iansui.built_file?("iansui-round-core-1a2b3c4d.woff2")).to(be(false))
     expect(described_class.find("taipei_sans").built_file?("taipei-sans-700-01-1a2b3c4d.woff2")).to(be(true))
     expect(described_class.find("moe_li").built_file?("moe-li-1a2b3c4d.ttf")).to(be(true))

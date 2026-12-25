@@ -20,12 +20,25 @@ module Fonts
     :renamed,
     :hinting,
     :zhuyin,
+    :slice_size,
+    :page_order,
     :seen,
     :suits,
     :reason,
     :note
   ) do
-    def initialize(download: nil, archive: nil, renamed: false, hinting: true, zhuyin: true, reason: {}, note: {}, **) = super
+    def initialize(
+      download: nil,
+      archive: nil,
+      renamed: false,
+      hinting: true,
+      zhuyin: true,
+      slice_size: Slicer::SLICE_SIZE,
+      page_order: false,
+      reason: {},
+      note: {},
+      **
+    ) = super
 
     def default? = id == Registry::DEFAULT
 
@@ -56,7 +69,7 @@ module Fonts
     end
 
     def built_file?(name)
-      pattern = sliced? ? /(?:\d{3}-)?(?:core|\d{2})-\h{8}\.woff2/ : /\h{8}\.(?:ttf|otf)/
+      pattern = sliced? ? /(?:\d{3}-)?(?:core|\d{2,3})-\h{8}\.woff2/ : /\h{8}\.(?:ttf|otf)/
       name.match?(/\A#{Regexp.escape(prefix)}-#{pattern}\z/)
     end
 

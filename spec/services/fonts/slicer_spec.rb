@@ -18,6 +18,38 @@ RSpec.describe Fonts::Slicer do
     expect(slices.flatten).to(contain_exactly("麒".ord, "麟".ord))
   end
 
+  it "puts the characters that pages show most before the frequent ones" do
+    create(:lexeme, :character, text: "好", data: {"freq_rank" => 1})
+    create(:lexeme, :character, text: "丹", data: {"freq_rank" => 900})
+    create(:lexeme, text: "麒麟")
+    stub_const("#{described_class}::CORE_SIZE", 1)
+
+    core, slices = described_class.new(instance_double(Fonts::Toolbox), slice_size: 1, leading: ["丹"]).plan
+
+    expect(core).to(include("丹".ord))
+    expect(slices).to(eq([["好".ord], ["麒".ord], ["麟".ord]]))
+  end
+
+  it "numbers the slices so that their names sort in order" do
+    toolbox = instance_double(Fonts::Toolbox, coverage: (0x4E00..0x4E64).to_a)
+    allow(toolbox).to(receive(:subset) { |_source, points, target, **| target.binwrite(points.join) })
+
+    Dir.mktmpdir do |directory|
+      names = described_class
+        .new(toolbox)
+        .slice(
+          source: "font.ttf",
+          plan: [[0x4E00], (0x4E01..0x4E64).map { |point| [point] }],
+          prefix: "f",
+          directory: Pathname(directory)
+        )
+        .map { |path, _points| path.basename.to_s }
+
+      expect(names.drop(1)).to(eq(names.drop(1).sort))
+      expect(names.second).to(start_with("f-001-"))
+    end
+  end
+
   it "declares a face whose unicode range joins neighboring code points" do
     css = slicer.face(
       family: "Taipei Sans TC",

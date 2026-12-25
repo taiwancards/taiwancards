@@ -10,10 +10,12 @@ module Fonts
 
     FORMATS = {".woff2" => "woff2", ".ttf" => "truetype", ".otf" => "opentype"}.freeze
 
-    def initialize(toolbox, hinting: true, zhuyin: true)
+    def initialize(toolbox, hinting: true, zhuyin: true, slice_size: SLICE_SIZE, leading: [])
       @toolbox = toolbox
       @hinting = hinting
       @zhuyin = zhuyin
+      @slice_size = slice_size
+      @leading = leading
     end
 
     def plan
@@ -21,7 +23,7 @@ module Fonts
       characters = ordered_characters
       core = (pinned + characters.first(CORE_SIZE).map(&:ord)).uniq.sort
       rest = characters.drop(CORE_SIZE).map(&:ord).uniq - core
-      [core, rest.each_slice(SLICE_SIZE).map(&:sort)]
+      [core, rest.each_slice(@slice_size).map(&:sort)]
     end
 
     def slice(source:, plan:, prefix:, directory:)
@@ -29,7 +31,8 @@ module Fonts
       covered -= expand(ZHUYIN) unless @zhuyin
       core, slices = plan
       parts = [["#{prefix}-core", core]]
-      slices.each.with_index(1) { |points, index| parts << [format("%s-%02d", prefix, index), points] }
+      digits = [2, slices.size.digits.size].max
+      slices.each.with_index(1) { |points, index| parts << ["#{prefix}-#{index.to_s.rjust(digits, "0")}", points] }
 
       parts.filter_map do |name, points|
         present = points.select { |point| covered.include?(point) }
@@ -53,11 +56,14 @@ module Fonts
 
     def ordered_characters
       ranks = rank_map
+      places = @leading.each_with_index.to_h
       rendered_text
         .flat_map(&:chars)
         .uniq
         .select { |char| han?(char) }
-        .sort_by { |char| ranks.fetch(char, [Float::INFINITY, Float::INFINITY]) + [char.ord] }
+        .sort_by { |char|
+          [places.fetch(char, Float::INFINITY), *ranks.fetch(char, [Float::INFINITY, Float::INFINITY]), char.ord]
+        }
     end
 
     def rendered_text

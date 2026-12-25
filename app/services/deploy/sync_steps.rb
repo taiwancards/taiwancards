@@ -307,6 +307,12 @@ module Deploy
         code: %w[app/services/huayu/locale_gloss_enricher.rb app/services/huayu/curated_glosses.rb]
       ),
       Step.new(
+        name: "corpus_sentences",
+        task: "huayu:sync_corpus_sentences",
+        paths: %w[huayu/corpus_sentences],
+        code: %w[app/services/huayu/sentence_importer.rb]
+      ),
+      Step.new(
         name: "sentence_meanings",
         task: "huayu:fill_sentence_meanings",
         paths: %w[huayu/sentence_glosses.jsonl huayu/ru_glosses.json],

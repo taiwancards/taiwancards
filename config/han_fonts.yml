@@ -9,6 +9,8 @@
   category: reading
   recommended: true
   delivery: sliced
+  slice_size: 100
+  page_order: true
   stylesheet: kai_faces
   download: CNS11643_KAI_FONT_URL
   archive: kai.zip
