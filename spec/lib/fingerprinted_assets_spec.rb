@@ -20,7 +20,8 @@ RSpec.describe FingerprintedAssets do
     end
   end
 
-  it "never makes a missing asset immutable" do
-    expect(answer("/assets/gone-8e4a0a75.css", status: 404)).to(eq("public, max-age=3600, s-maxage=31536000"))
+  it "lets nobody remember that an asset was missing, since the next instance may have it" do
+    expect(answer("/assets/gone-8e4a0a75.css", status: 404)).to(eq("no-store"))
+    expect(answer("/assets/gone-8e4a0a75.js", status: 500)).to(eq("no-store"))
   end
 end
