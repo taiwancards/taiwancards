@@ -1,0 +1,18 @@
+section.space-y-3 data-controller="cangjie-devices"
+  .flex.flex-wrap.gap-2 role="group" aria-label=t("cangjie_lessons.devices")
+    - block["rows"].each_with_index do |row, index|
+      button.cj-tab.min-h-11.rounded-lg.border.border-border.px-3.text-sm.font-medium[
+        type="button" aria-pressed=(index.zero? ? "true" : "false") data-platform=row["id"]
+        data-cangjie-devices-target="tab" data-action="cangjie-devices#pick" ]
+        = cangjie_html(row["name"])
+  .cj-stack.rounded-2xl.border.border-border.bg-card.p-4.text-sm.leading-relaxed
+    - block["rows"].each_with_index do |row, index|
+      .space-y-3 data-open=(index.zero? || nil) data-platform=row["id"] data-cangjie-devices-target="device"
+        p.font-medium = cangjie_html(row["name"])
+        ol.list-decimal.space-y-1.pl-5
+          - row["steps"].each do |step|
+            li = cangjie_html(step)
+        - if row["punctuation"]
+          p
+            span.font-medium = "#{t("cangjie_lessons.punctuation")} "
+            = cangjie_html(row["punctuation"])

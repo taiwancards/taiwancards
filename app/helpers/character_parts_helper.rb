@@ -18,7 +18,7 @@ module CharacterPartsHelper
 
   def parts_tab_classes(active)
     class_names(
-      "inline-flex min-h-11 md:min-h-8 shrink-0 whitespace-nowrap items-center gap-1.5 rounded-full border px-3 text-sm font-medium transition-colors",
+      "hit-area inline-flex min-h-9 md:min-h-8 shrink-0 whitespace-nowrap items-center gap-1.5 rounded-full border px-3 text-sm font-medium transition-colors",
       active ? "border-primary bg-primary/10 text-primary" : "border-border hover:bg-muted"
     )
   end

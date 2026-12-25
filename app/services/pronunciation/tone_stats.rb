@@ -3,8 +3,6 @@
 module Pronunciation
   class ToneStats
     TONES = [1, 2, 3, 4, 5].freeze
-    MIN_SAMPLES = 20
-
     def initialize(user)
       @user = user
     end
@@ -45,20 +43,6 @@ module Pronunciation
       end
 
       totals.keys.sort.map { |initial| {initial:, total: totals[initial], correct: correct[initial]} }
-    end
-
-    def weakest_components(limit: 3)
-      SyllableSkill::PARTS
-        .filter_map { |part|
-          rows = skills.filter_map { |s| [s.send(:"ewma_#{part}"), s.n] if s.send(:"ewma_#{part}") }
-          n = rows.sum { |(_, count)| count }
-          next if n < MIN_SAMPLES
-
-          weighted = rows.sum { |(value, count)| value * count } / n
-          {component: part, average: weighted.round(1), n: n}
-        }
-        .sort_by { |row| row[:average] }
-        .first(limit)
     end
 
     private

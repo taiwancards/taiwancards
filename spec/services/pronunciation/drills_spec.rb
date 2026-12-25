@@ -47,9 +47,8 @@ RSpec.describe Pronunciation::Drills do
 
   subject(:drills) { described_class.new(root) }
 
-  it "separates solid sections from thin ones so the UI can say which is which" do
+  it "leaves thin sections out of the solid ones" do
     expect(drills.solid_sections.map { |s| s["id"] }).to(eq(["aspiration"]))
-    expect(drills.thin_sections.map { |s| s["id"] }).to(contain_exactly("coda_e", "vowel_a"))
   end
 
   it "approves only syllables that appear in some section" do
@@ -63,11 +62,6 @@ RSpec.describe Pronunciation::Drills do
     expect(drills.keys_for("aspiration")).to(include("gao1", "kao1", "bi4"))
     expect(drills.keys_for("vowel_a")).to(eq(%w[mao2 hao3 tiao2]))
     expect(drills.keys_for("nope")).to(eq([]))
-  end
-
-  it "returns pairs as pairs and list entries as singletons" do
-    expect(drills.items_for("aspiration").first).to(eq(%w[gao1 kao1]))
-    expect(drills.items_for("vowel_a").first).to(eq(["mao2"]))
   end
 
   it "reports itself unavailable when no drill file was deployed" do

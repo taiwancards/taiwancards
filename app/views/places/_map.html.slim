@@ -1,6 +1,6 @@
 - located = local_assigns.fetch(:places).select(&:latitude).uniq { |place| [place.kind, *place.locality] }
 - if located.any?
-  - content_for(:head) { stylesheet_link_tag("maplibre-gl") } unless content_for?(:map_styles)
+  - content_for(:head) { stylesheet_link_tag("maplibre-gl", "noto_faces") } unless content_for?(:map_styles)
   - content_for(:map_styles, "true")
   - target = located.one? ? map_link_path(located.first) : map_path(q: located.first.text)
   - pins = located.map { |place| map_result(place) }

@@ -19,8 +19,6 @@ module Huayu
 
       def size = table.length
 
-      def starred_count = table.count(&:starred?)
-
       def available? = table.any?
 
       def reset!

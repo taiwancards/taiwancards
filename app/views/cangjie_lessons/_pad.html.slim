@@ -1,12 +1,24 @@
-- scope = local_assigns.fetch(:scope)
-.flex.items-center.justify-center.gap-3
-  span.font-mono.text-2xl.uppercase.tracking-widest data={"#{scope}-target" => "typed"} —
-.space-y-1.select-none
-  = render("shared/cangjie_keys", action: "#{scope}#press", key_class: "h-11 w-8 hover:bg-muted active:bg-primary/20 sm:h-12 sm:w-12")
-  .flex.justify-center.gap-2.pt-1
-    button.rounded-lg.border.border-border.px-4.py-2.text-sm.transition-colors[
-      type="button" class="hover:bg-muted" data-action="#{scope}#erase" aria-label=t("search.backspace") ] ⌫
-    button.rounded-lg.border.border-border.px-4.py-2.text-sm.font-medium.transition-colors[
-      type="button" class="hover:bg-muted" data-action="#{scope}#check"
-      data={"#{scope}-target" => "check"} ]
-      = t("cangjie_lessons.drills.check")
+- taught = local_assigns.fetch(:taught, nil)
+- press = "pointerdown->cangjie-pad#hold touchend->cangjie-pad#quiet click->cangjie-pad#tap"
+div data-cangjie-pad-target="home"
+  .cj-pad role="group" aria-label=t("cangjie_lessons.pad.label") data-cangjie-pad-target="pad"
+    .cj-strip-row
+      .cj-strip aria-label=t("cangjie_lessons.pad.candidates") role="group" data-cangjie-pad-target="strip"
+      button.cj-fold.flex.items-center.justify-center.text-muted-foreground.size-11.shrink-0[
+        type="button" aria-label=t("cangjie_lessons.pad.fold") data-action="cangjie-pad#fold" ]
+        = icon(:chevron_down, css: "size-5")
+    .cj-keys
+      = render("shared/cangjie_keys", action: press, taught: taught, attrs: {"data-cangjie-pad-target" => "key"})
+      .cj-row
+        button.cj-key.cj-key-side.text-sm[
+          type="button" tabindex="-1" aria-label=t("cangjie_lessons.pad.marks") aria-pressed="false"
+          data-cangjie-pad-target="marks" data-action="cangjie-pad#toggleMarks" ]
+          span lang="zh-TW" ，。
+        button.cj-key.cj-key-wide.text-sm[
+          type="button" tabindex="-1" data-cangjie-pad-target="space" data-action=press ]
+          = t("cangjie_lessons.pad.space")
+        button.cj-key.cj-key-side.text-lg[
+          type="button" tabindex="-1" aria-label=t("search.backspace") data-cangjie-pad-target="erase" data-action=press ] ⌫
+        button.cj-key.cj-key-side.text-lg[
+          type="button" tabindex="-1" aria-label=t("cangjie_lessons.pad.next") disabled=true
+          data-cangjie-pad-target="next" data-action="cangjie-pad#next" ] →

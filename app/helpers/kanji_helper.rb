@@ -14,7 +14,6 @@ module KanjiHelper
     "r" => %w[ㄖ r],
     "zcs" => %w[ㄗㄘㄙ z\ c\ s]
   }.freeze
-  CODAS = {"n" => %w[ㄢㄣ -n], "ng" => %w[ㄤㄥ -ng], "open" => [nil, nil], "er" => %w[ㄦ er]}.freeze
   SUBROWS = {"ジ…" => "subrow_ji", "ニ…" => "subrow_ni"}.freeze
   WORD_BADGES = {
     "same" => "bg-emerald-500/10 text-emerald-700",
@@ -71,18 +70,6 @@ module KanjiHelper
         tag.span(zhuyin, lang: "zh-TW", class: "zhuyin zhuyin-locked"),
         (tag.span(pinyin, class: "pinyin pinyin-locked ml-1 text-muted-foreground") if pinyin)
       ].compact
-    )
-  end
-
-  def kanji_coda_label(coda)
-    zhuyin, latin = CODAS.fetch(coda, [nil, nil])
-    return t("kanji_bridge.readings.open") if zhuyin.nil?
-
-    safe_join(
-      [
-        tag.span(latin, class: "pinyin pinyin-locked"),
-        tag.span(zhuyin, lang: "zh-TW", class: "zhuyin zhuyin-locked ml-1 text-muted-foreground")
-      ]
     )
   end
 

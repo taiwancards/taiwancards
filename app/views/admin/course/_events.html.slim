@@ -1,0 +1,13 @@
+- pages = visited_pages(events.map { |event| [event.path, event.verb] })
+
+section.space-y-2
+  h2.text-sm.font-semibold = t("admin.course.moves", days: ActivityEvent::RETENTION.in_days.to_i)
+  - if events.empty?
+    p.text-sm.text-muted-foreground = t("admin.activity_empty")
+  - else
+    .divide-y.divide-border.rounded-xl.border.border-border
+      - events.each do |event|
+        .flex.flex-wrap.items-baseline.gap-x-3.gap-y-1.px-3.py-2.text-sm
+          span.shrink-0.text-xs.tabular-nums.text-muted-foreground = l(event.created_at, format: :short)
+          = link_to event.user.display_name, admin_course_path(user: event.user_id), class: "min-w-0 flex-1 truncate font-medium underline underline-offset-2"
+          = visited_page_link(pages.fetch(event.path, event.verb), class: "min-w-0 truncate text-xs text-muted-foreground basis-full sm:basis-auto")

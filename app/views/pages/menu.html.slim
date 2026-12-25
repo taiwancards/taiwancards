@@ -1,6 +1,6 @@
 - content_for(:title, t("nav.more"))
+- nav = language_nav
 - item_classes = "flex min-h-12 items-start gap-2.5 rounded-lg border border-border bg-card px-3 py-2.5 text-sm font-medium transition-colors hover:bg-muted"
-- settings_entries, group_entries = language_nav.partition { |entry| entry[:key] == :settings }
 
 .py-6.space-y-5 data-controller="filter"
   h1.text-2xl.font-bold.tracking-tight = t("nav.more")
@@ -15,38 +15,39 @@
   .flex.min-h-12.scroll-mt-28.items-center.justify-center.rounded-xl.border.border-border.bg-card.px-3.py-2#language
     = render "shared/script_prefs", language_anchor: "language"
 
-  - (settings_entries + group_entries).each do |entry|
-    section.space-y-2 data-filter-target="section"
-      h2.text-xs.font-semibold.uppercase.tracking-wide.text-muted-foreground = entry[:label]
-      .grid class="gap-1.5 min-[420px]:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4"
-        - entry[:items].each do |item|
-          - if item.tabs.empty?
-            = link_to item.path, data: {filter_target: "item", filter_text: nav_item_filter_text(item)}, class: item_classes do
-              = icon(item.icon, css: "mt-0.5 size-4 shrink-0 text-muted-foreground")
-              span.min-w-0.flex-1 class="[overflow-wrap:anywhere]" = item.label
-              - if nav_item_recommended?(item)
-                = render "shared/for_you"
-          - else
-            .flex.flex-col.gap-1.rounded-lg.border.border-border.bg-card.px-3.py-2 data-filter-target="item" data-filter-text=nav_item_filter_text(item)
-              = link_to item.path, class: "flex min-h-8 items-start gap-2.5 text-sm font-medium hover:text-primary" do
+  nav.flex.flex-wrap.gap-2 aria-label=t("nav.sections")
+    - nav.each do |entry|
+      = link_to entry[:label], (entry[:type] == :link ? entry[:path] : "#menu-#{entry[:id]}"), class: "inline-flex min-h-11 items-center rounded-full border border-border bg-card px-3 text-sm font-medium hover:bg-muted md:min-h-9"
+
+  - nav.each do |entry|
+    - next if entry[:type] == :link
+    section.space-y-3.scroll-mt-28 id="menu-#{entry[:id]}" data-filter-target="section"
+      h2.flex.items-center.gap-2.text-lg.font-semibold
+        = icon(entry[:key], css: "size-5 text-muted-foreground")
+        = entry[:label]
+      - entry[:sections].each do |section|
+        .space-y-1.5 data-filter-target="section"
+          - if section.label
+            h3.text-sm.font-medium.text-muted-foreground = section.label
+          .grid class="gap-1.5 min-[420px]:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4"
+            - section.items.each do |item|
+              = link_to item.path, data: {filter_target: "item", filter_text: nav_item_filter_text(item)}, class: item_classes do
                 = icon(item.icon, css: "mt-0.5 size-4 shrink-0 text-muted-foreground")
                 span.min-w-0.flex-1 class="[overflow-wrap:anywhere]" = item.label
                 - if nav_item_recommended?(item)
                   = render "shared/for_you"
-              nav.flex.flex-wrap.gap-1.pl-6 aria-label=item.label
-                - item.tabs.each do |tab|
-                  = link_to tab.label, tab.path, class: "inline-flex min-h-9 items-center rounded-full border border-border px-2.5 text-xs font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground md:min-h-7"
-        - if entry[:key] == :settings
-          = link_to changelog_path, data: {filter_target: "item", filter_text: t("changelog.link").downcase}, class: item_classes do
-            = icon(:news, css: "mt-0.5 size-4 shrink-0 text-muted-foreground")
-            span.min-w-0.flex-1 class="[overflow-wrap:anywhere]" = t("changelog.link")
-            - if changelog_dot?
-              span.mt-1.5.size-2.shrink-0.rounded-full.bg-primary aria-hidden="true"
-              span.sr-only = t("changelog.unseen")
-        - if entry[:key] == :settings && current_user&.admin?
-          = link_to admin_users_path, data: {filter_target: "item", filter_text: t("admin.title").downcase}, class: item_classes do
-            = icon(:settings, css: "mt-0.5 size-4 shrink-0 text-muted-foreground")
-            span.min-w-0.flex-1 class="[overflow-wrap:anywhere]" = t("admin.title")
+
+  .grid data-filter-target="section" class="gap-1.5 min-[420px]:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4"
+    = link_to changelog_path, data: {filter_target: "item", filter_text: t("changelog.link").downcase}, class: item_classes do
+      = icon(:news, css: "mt-0.5 size-4 shrink-0 text-muted-foreground")
+      span.min-w-0.flex-1 class="[overflow-wrap:anywhere]" = t("changelog.link")
+      - if changelog_dot?
+        span.mt-1.5.size-2.shrink-0.rounded-full.bg-primary aria-hidden="true"
+        span.sr-only = t("changelog.unseen")
+    - if current_user&.admin?
+      = link_to admin_users_path, data: {filter_target: "item", filter_text: t("admin.title").downcase}, class: item_classes do
+        = icon(:settings, css: "mt-0.5 size-4 shrink-0 text-muted-foreground")
+        span.min-w-0.flex-1 class="[overflow-wrap:anywhere]" = t("admin.title")
 
   p.hidden.rounded-xl.border.border-dashed.border-border.px-4.py-8.text-center.text-sm.text-muted-foreground[
     data-filter-target="empty" ]

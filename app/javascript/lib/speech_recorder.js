@@ -54,8 +54,14 @@ export function encodeWav(audioBuffer) {
 export class SpeechRecorder {
   async open() {
     this.prime();
+    const request = (this.request = {});
     try {
-      this.stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      if (this.request !== request) {
+        stream.getTracks().forEach((track) => track.stop());
+        return false;
+      }
+      this.stream = stream;
       return true;
     } catch (error) {
       this.error = error;
@@ -147,6 +153,7 @@ export class SpeechRecorder {
   }
 
   release() {
+    this.request = null;
     this.unwatch();
     this.stream?.getTracks().forEach((track) => track.stop());
     this.stream = null;

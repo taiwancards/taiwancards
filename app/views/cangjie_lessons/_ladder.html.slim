@@ -1,0 +1,15 @@
+- lesson = local_assigns.fetch(:lesson)
+- bands = Huayu::CangjieLessons.top.each_slice(CangjieHelper::LADDER_BAND).to_a
+section.space-y-3[
+  data-controller="cangjie-ladder" data-action="cangjie-tasks:finish->cangjie-ladder#finish"
+  data-cangjie-ladder-top-value=Huayu::CangjieLessons.top.to_json data-cangjie-ladder-size-value=CangjieHelper::LADDER_BAND
+  data-cangjie-ladder-slug-value=lesson.slug ]
+  h2.text-lg.font-semibold = t("cangjie_lessons.ladder.title")
+  p.max-w-3xl.text-sm.leading-relaxed.text-muted-foreground = t("cangjie_lessons.ladder.lede")
+  .grid.grid-cols-2.gap-2 class="sm:grid-cols-3 lg:grid-cols-6"
+    - bands.each_with_index do |band, index|
+      button.cj-tab.flex.min-h-14.flex-col.items-center.justify-center.rounded-xl.border.border-border.bg-card.px-2.py-2[
+        type="button" aria-pressed="false" data-band=index data-cangjie-ladder-target="band" data-action="cangjie-ladder#start" ]
+        span.text-sm.font-semibold.tabular-nums = "#{(index * CangjieHelper::LADDER_BAND) + 1}–#{(index * CangjieHelper::LADDER_BAND) + band.size}"
+        span.text-xs.tabular-nums.text-muted-foreground data-cangjie-ladder-target="count" = "0 / #{band.size}"
+  = render("cangjie_lessons/bench", mode: "ladder", source: "cangjie-ladder", hidden: true, target: {"cangjie-ladder-target" => "bench"})

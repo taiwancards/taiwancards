@@ -1,0 +1,93 @@
+ru:
+  nav:
+    menu:
+      groups:
+        study: Курс и карточки
+        study_guest: Курс и уровень
+        dictionary: Словарь и грамматика
+        speech: Слух и речь
+        reading: Чтение
+        writing: Письмо
+        exams: Экзамены
+        taiwan: Тайвань
+      headings:
+        learn: Учиться
+        goal: Уровень и цель
+        account: Настройки
+        find: Найти
+        grammar: Грамматика
+        collections: Подборки
+        listen_speak: Практика
+        tones: Тоны
+        zhuyin: Чжуинь ㄅㄆㄇ
+        by_hand: От руки
+        structure: Строение
+        keyboard: На клавиатуре
+        tocfl: TOCFL
+        word_lists: Списки слов
+        citizenship: Гражданство
+        talk: Язык на каждый день
+        papers: Документы и законы
+        maps: Карты
+        culture: Культура
+      items:
+        today: Сегодня
+        course: Учебник с нуля
+        decks: Мои колоды
+        triage: Отметить знакомые слова
+        progress: Мой прогресс
+        placement: Узнать свой уровень
+        plan: План к экзамену
+        profile: Аккаунт и вид сайта
+        settings: Настройки повторения
+        dict: Слова и сочетания
+        characters: Иероглифы
+        handwriting: Поиск по рисунку
+        sentences: Примеры предложений
+        radicals: 214 ключей
+        grammar: Грамматика по уровням
+        liangci: Счётные слова 量詞
+        zhuci: Частицы 吧, 啊, 呢
+        word_pairs: Слова, которые путают
+        chengyu: Идиомы 成語
+        kanji: Сравнение с кандзи
+        pronunciation: Проверить произношение
+        listening: Понимание на слух
+        dictation: Диктант
+        numbers: Числа, деньги, даты
+        tones: Как устроены тоны
+        tones_drill: Тоны на слух
+        zhuyin: Как читать чжуинь
+        zhuyin_trainer: Чжуинь на слух
+        sounds_drill: Чжуинь ↔ пиньинь
+        syllables: Таблица слогов
+        graded: Тексты по уровням
+        reader: Разобрать свой текст
+        scan: Слова с фото
+        copybook_sheet: Прописи для печати
+        writing: Писать по памяти
+        calligraphy: Каллиграфия
+        hanzi: Как устроен иероглиф
+        copybook: 31 вид черт
+        character_parts: "Игра: собрать иероглиф"
+        typing: Клавиатура чжуинь
+        cangjie_lessons: "Цанцзе: уроки"
+        cangjie: "Цанцзе: тренажёр"
+        exams: Пробные тесты TOCFL
+        tocfl_exam: Как проходит TOCFL
+        tocfl: Слова TOCFL по уровням
+        tbcl: Слова TBCL, 7 ступеней
+        naturalization: Тест на гражданство
+        phrases: Разговорник
+        everyday: Слова по ситуациям
+        medicine: У врача и в аптеке
+        names: Тайваньские имена
+        variants: Отличия от Китая
+        notices: Счета, договоры, объявления
+        laws: Законы в жизни
+        map: Карта Тайваня
+        metro: Схемы метро
+        culture: Как живут в Тайване
+        calendar: Праздники и календарь
+        festivals: Храмовые праздники
+        games: Настольные игры

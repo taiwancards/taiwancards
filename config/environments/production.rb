@@ -49,6 +49,13 @@ Rails.application.configure do
   config.hosts << ENV["RENDER_EXTERNAL_HOSTNAME"] if ENV["RENDER_EXTERNAL_HOSTNAME"].present?
   config.host_authorization = {exclude: -> (request) { request.path == "/up" }}
 
+  config.solid_errors.send_emails = MailSettings.smtp?
+  config.solid_errors.email_from = MailSettings.from_address
+  config.solid_errors.email_to = ENV["ADMIN_EMAIL"].presence
+  config.solid_errors.email_subject_prefix = "[TaiwanCards]"
+  config.solid_errors.email_every_occurrence = false
+  config.solid_errors.destroy_after = 30.days
+
   config.action_mailer.delivery_method = :smtp
   config.action_mailer.smtp_settings = MailSettings.smtp
   config.action_mailer.raise_delivery_errors = true

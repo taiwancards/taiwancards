@@ -9,8 +9,6 @@ module HistoryHelper
     new: "bg-zinc-400"
   }.freeze
 
-  RATING_LABEL = {1 => "again", 2 => "hard", 3 => "good", 4 => "easy"}.freeze
-
   def strength_dot_class(strength)
     STRENGTH_DOT.fetch(strength.to_sym, "bg-zinc-400")
   end

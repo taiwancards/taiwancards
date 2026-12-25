@@ -1,11 +1,13 @@
 import { Controller } from "@hotwired/stimulus";
 import { positionKey } from "lib/hotkeys";
+import { QuickPress } from "lib/quick_press";
 
 export default class extends Controller {
   static targets = ["output", "code", "radicals", "candidates", "key"];
   static values = { url: String };
 
   connect() {
+    this.quick = new QuickPress();
     this.buffer = "";
     this.lookup = {};
     this.codes = [];
@@ -28,10 +30,7 @@ export default class extends Controller {
 
   get radicals() {
     return (this.radicalMap ??= Object.fromEntries(
-      this.keyTargets.map((key) => [
-        key.dataset.key,
-        key.firstElementChild.textContent,
-      ]),
+      this.keyTargets.map((key) => [key.dataset.key, key.dataset.radical]),
     ));
   }
 
@@ -74,16 +73,22 @@ export default class extends Controller {
     }
   }
 
-  press(event) {
-    this.type(event.currentTarget.dataset.key);
+  hold(event) {
+    this.quick.hold(event, (button) => this.run(button));
   }
 
-  space() {
-    if (this.buffer) this.pick(0);
+  quiet(event) {
+    this.quick.quiet(event);
   }
 
-  backspace() {
-    this.erase();
+  tap(event) {
+    this.quick.tap(event, (button) => this.run(button));
+  }
+
+  run(button) {
+    if (button.dataset.key) this.type(button.dataset.key);
+    else if (button.dataset.role === "erase") this.erase();
+    else if (this.buffer) this.pick(0);
   }
 
   clear() {
@@ -165,8 +170,7 @@ export default class extends Controller {
         chip.lang = "zh-TW";
         chip.dataset.index = index;
         chip.dataset.action = "cangjie#choose";
-        chip.className =
-          "flex items-center gap-1 rounded-lg border border-border px-2 py-1 text-xl hover:bg-primary/10";
+        chip.className = "cj-strip-button";
         const badge = document.createElement("span");
         badge.className = "text-xs text-muted-foreground";
         badge.textContent = index + 1;
@@ -178,10 +182,7 @@ export default class extends Controller {
   flash(letter) {
     const key = this.keyTargets.find((k) => k.dataset.key === letter);
     if (!key) return;
-    key.classList.add("bg-primary", "text-primary-foreground");
-    setTimeout(
-      () => key.classList.remove("bg-primary", "text-primary-foreground"),
-      150,
-    );
+    key.dataset.lit = "true";
+    setTimeout(() => delete key.dataset.lit, 150);
   }
 }

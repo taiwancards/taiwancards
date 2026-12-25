@@ -1,0 +1,71 @@
+- tasks = local_assigns.fetch(:tasks, [])
+- mode = local_assigns.fetch(:mode, "practice")
+- slug = local_assigns.fetch(:slug, nil)
+- source = local_assigns.fetch(:source, nil)
+- target = local_assigns.fetch(:target, nil)
+- hidden = local_assigns.fetch(:hidden, false)
+- types = tasks.all? { |task| task["kind"] == "type" }
+- keyed = tasks.empty? || tasks.any? { |task| %w[type line].include?(task["kind"]) }
+- first = tasks.first.to_h
+.cj-bench.rounded-2xl.border.border-border.bg-card[
+  class="p-3 sm:p-4" hidden=hidden data-controller="cangjie-tasks" data=target
+  data-action=("#{source}:open->cangjie-tasks#load" if source)
+  data-cangjie-tasks-tasks-value=tasks.to_json data-cangjie-tasks-mode-value=mode data-cangjie-tasks-slug-value=slug ]
+  .min-w-0.space-y-3
+    - if mode == "practice" && types && tasks.size > 1
+      .flex.flex-wrap.gap-2
+        - tasks.each_with_index do |task, index|
+          button.cj-tab.inline-flex.min-h-11.min-w-11.items-center.justify-center.rounded-lg.border.border-border.px-2.text-xl[
+            type="button" lang="zh-TW" aria-pressed=(index.zero? ? "true" : "false") data-index=index
+            data-cangjie-tasks-target="chip" data-action="cangjie-tasks#jump" ]
+            = task["char"]
+    - if mode == "quiz"
+      p.min-h-4.text-xs.tabular-nums.text-emerald-700 data-cangjie-tasks-target="best"
+    .cj-stage[
+      tabindex="0" role="group" data-cangjie-tasks-target="stage"
+      data-action="click->cangjie-tasks#activate focusin->cangjie-tasks#activate" ]
+      .flex.items-baseline.justify-between.gap-3.text-sm
+        p.min-h-5.text-muted-foreground data-cangjie-tasks-target="question" = cangjie_question(first)
+        span.shrink-0.text-xs.tabular-nums.text-muted-foreground data-cangjie-tasks-target="tally" = cangjie_tally(tasks, mode)
+      .cj-visual data-cangjie-tasks-target="visual"
+        - if first["shape"]
+          = cangjie_shape(first["shape"]["from"], first["shape"]["strokes"], css: "")
+        - elsif first["char"]
+          span.cj-plain lang="zh-TW" = first["char"]
+        - elsif first["text"]
+          p.cj-line lang="zh-TW" = first["text"]
+      - if Locales.kanji_bridge?
+        .cj-japan data-cangjie-tasks-target="japan"
+          - cangjie_japan_notes(tasks).each do |char, note|
+            p data-char=char data-open=((char == first["char"]) || nil)
+              span.cj-japan-label = t("cangjie_lessons.tasks.japan")
+              span.cj-japan-glyph lang="ja" = note["jp"]
+              span = note["note"]
+      .cj-typed data-cangjie-tasks-target="typed" hidden=first["options"].present?
+      .cj-options data-cangjie-tasks-target="options" hidden=first["options"].blank?
+        - first["options"].to_a.each do |option|
+          .cj-option
+            span class=("cj-option-glyph" if option["cut"])
+    .cj-feedback data-tone="none" data-cangjie-tasks-target="feedback"
+    .sr-only aria-live="polite" data-cangjie-tasks-target="live"
+    .flex.min-h-11.flex-wrap.gap-2.text-sm
+      - if keyed
+        button.cj-begin-inline.inline-flex.min-h-11.items-center.gap-2.rounded-lg.border.border-border.px-3[
+          type="button" data-action="cangjie-tasks#activate" ]
+          = icon(:keyboard, css: "size-5")
+          = t("cangjie_lessons.type_here")
+      button.min-h-11.rounded-lg.border.border-border.px-4.text-muted-foreground[
+        type="button" hidden=!keyed data-cangjie-tasks-target="help" data-action="cangjie-tasks#reveal" ]
+        = t("cangjie_lessons.show_me")
+      button.min-h-11.rounded-lg.bg-primary.px-5.font-medium.text-primary-foreground[
+        type="button" hidden=true data-cangjie-tasks-target="next" data-action="cangjie-tasks#next" ]
+        = t("cangjie_lessons.next")
+      button.min-h-11.rounded-lg.border.border-border.px-4[
+        type="button" hidden=true data-cangjie-tasks-target="again" data-action="cangjie-tasks#again" ]
+        = t("cangjie_lessons.again")
+  - if keyed
+    .cj-slot data-cangjie-tasks-target="slot"
+      button.cj-begin.flex.items-center.justify-center.gap-2.rounded-xl.border.border-dashed.border-border.text-sm.text-muted-foreground[
+        type="button" data-action="cangjie-tasks#activate" ]
+        = icon(:keyboard, css: "size-5")
+        = t("cangjie_lessons.type_here")

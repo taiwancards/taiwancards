@@ -3,6 +3,7 @@
 @import "../../../vendor/javascript/tw-animate-css.css";
 @import "../stylesheets/fonts.css";
 @import "./calligraphy.css";
+@import "./cangjie.css";
 
 @font-face {
   font-family: "Han TC";
@@ -121,6 +122,19 @@
   --color-success-foreground: var(--success-foreground);
   --color-brand: var(--brand);
   --color-brand-soft: var(--brand-soft);
+}
+
+@utility paint-later-* {
+  content-visibility: auto;
+  contain-intrinsic-size: auto calc(var(--spacing) * --value(integer));
+}
+
+@utility scroll-quiet {
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
 }
 
 @utility hit-area {
@@ -1862,7 +1876,7 @@ abbr.glossary {
     --u: calc(100cqw / 190);
     display: flex;
     flex-direction: column;
-    height: calc(276 * var(--u));
+    height: calc(280 * var(--u));
     color: #000;
     background: #fff;
   }
@@ -1904,6 +1918,30 @@ abbr.glossary {
     font-size: calc(2.3 * var(--u));
     line-height: 1.1;
     color: #555;
+  }
+
+  .print-mark {
+    max-width: none;
+    text-align: center;
+    font-family: var(--font-sans);
+    font-size: 7pt;
+    line-height: 1;
+    color: #000;
+    opacity: 0.35;
+  }
+
+  .copy-page > .print-mark {
+    display: flex;
+    flex: none;
+    align-items: flex-end;
+    justify-content: center;
+    height: calc(4 * var(--u));
+    font-size: calc(2.3 * var(--u));
+  }
+
+  .print-mark-fixed,
+  .print-mark-space {
+    display: none;
   }
 
   .copy-measure,
@@ -2314,6 +2352,22 @@ abbr.glossary {
       padding: 0 !important;
     }
 
+    .print-mark-fixed {
+      display: block;
+      position: fixed;
+      inset: auto 0 0;
+    }
+
+    .print-mark-space {
+      display: table-footer-group;
+    }
+
+    .print-mark-space td {
+      height: 8mm;
+      padding: 0 !important;
+      border: 0;
+    }
+
     .copy-pages {
       container-type: normal;
       max-width: none;
@@ -2395,6 +2449,21 @@ abbr.glossary {
 
 .taiwan-map:fullscreen {
   height: 100dvh;
+}
+
+.map-poster[hidden] {
+  display: none;
+}
+
+@media (hover: hover) {
+  .map-poster > button {
+    display: none;
+  }
+}
+
+.map-poster[aria-busy] > button {
+  opacity: 0.6;
+  pointer-events: none;
 }
 
 .taiwan-map .maplibregl-canvas-container {

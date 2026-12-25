@@ -488,10 +488,6 @@ module Pronunciation
         (value - stat["median"]) / sigma_of(stat, field)
       end
 
-      def score_from_z(z)
-        (100.0 * Math.exp(-(z.abs ** 2) / 8.0)).round
-      end
-
       AXIS_WEIGHT = {
         "tone" => 3.0,
         "initial" => 2.0,

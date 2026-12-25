@@ -12,7 +12,7 @@
     data: {controller: "filters", action: "change->filters#submit"} do
     .flex.items-center.gap-2
       .w-24.shrink-0.text-xs.font-medium.uppercase.tracking-wide.text-muted-foreground = t("phrase_drills.level")
-      .flex.flex-1.gap-1.overflow-x-auto class="py-0.5"
+      .flex.flex-1.gap-1.scroll-quiet.overflow-x-auto class="py-0.5"
         - PhraseDrillsController::LEVELS.each do |level|
           label class=chip
             = radio_button_tag(:level, level, @level == level, class: "sr-only")

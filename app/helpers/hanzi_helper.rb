@@ -71,56 +71,6 @@ module HanziHelper
     )
   end
 
-  def linked_text(text, words:, skip: nil, max_word: 8)
-    return "" if text.blank?
-
-    chars = text.chars
-    out = []
-    index = 0
-    while index < chars.length
-      char = chars[index]
-      unless char.match?(HAN)
-        out << char
-        index += 1
-        next
-      end
-
-      matched = nil
-      [max_word, chars.length - index].min.downto(2) do |length|
-        candidate = chars[index, length].join
-        if words.include?(candidate) && candidate != skip
-          matched = candidate
-          break
-        end
-      end
-
-      if matched
-        out <<
-          link_to(
-            matched,
-            dict_entry_path(matched),
-            class: "rounded transition-colors hover:bg-primary/15 hover:text-primary",
-            data: {turbo_frame: "_top"}
-          )
-        index += matched.length
-      elsif char == skip
-        out << char
-        index += 1
-      else
-        out <<
-          link_to(
-            char,
-            character_path(char),
-            class: "rounded transition-colors hover:bg-primary/15 hover:text-primary",
-            data: {turbo_frame: "_top"}
-          )
-        index += 1
-      end
-    end
-
-    safe_join(out)
-  end
-
   def decomposition_html(text, skip: nil)
     return "" if text.blank?
 

@@ -65,7 +65,7 @@
         .flex.items-center.gap-2
           .w-20.shrink-0.text-xs.font-medium.uppercase.tracking-wide.text-muted-foreground
             = t("sentences.schemes.#{scheme}")
-          .flex.flex-1.gap-1.overflow-x-auto class="py-0.5"
+          .flex.flex-1.gap-1.scroll-quiet.overflow-x-auto class="py-0.5"
             - config[:levels].each do |level|
               - selected = corpus.levels[scheme] == level
               label.relative.inline-flex.shrink-0.cursor-pointer.items-center.whitespace-nowrap.rounded-md.border class=("min-h-11 px-2 text-xs md:min-h-7 #{selected ? "border-primary bg-primary/10 font-medium" : "border-border text-muted-foreground hover:bg-muted"}")

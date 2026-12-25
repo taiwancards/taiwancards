@@ -6,8 +6,6 @@ class LiangciController < ApplicationController
   NOUN_LIMIT = 60
   KINDS_PER_TEXT = 3
   EXAMPLE_LIMIT = 12
-  GAME_OPTIONS = 4
-
   def index
     @entries = Lexeme.where(kind: :measure_word).order(:score).to_a
     @category = params[:category].presence_in(Liangci::CATEGORIES)

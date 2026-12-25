@@ -324,6 +324,12 @@ en:
       male: male
       female: female
   nav:
+    names: "Taiwanese names"
+    festivals: "Temple festivals and rites"
+    metro: "Metro in Taiwan"
+    calendar: "Festivals & calendar"
+    medicine: "Medicine & hospitals"
+    games: "Board games"
     for_you: for you
     filter_placeholder: "Find a section"
     filter_empty: "Nothing matched. Try another word."
@@ -387,23 +393,14 @@ en:
     pages: "Pages"
     neighbors: "Previous and next"
     up: "Back to section"
-    radicals: Radicals
     today: Today
-    typing: Zhuyin typing trainer
-    dictation: Dictation
     group_taiwan: Taiwan
-    group_sounds: Sounds
-    group_characters: Writing
-    group_tocfl: TOCFL
     section_tab:
       theory: Theory
       by_ear: By ear
       practice: Practice
       lessons: Lessons
       trainer: Trainer
-    progress: Progress
-    settings: Settings
-    language: Language
     interface_language: >-
       The language of the interface and of everything in it. It switches more than buttons and menus: word
       meanings, notes, grammar explanations and breakdowns are all written in every language and move with
@@ -420,63 +417,32 @@ en:
       Taiwan's own set of signs for sounds. Pinyin, in Latin letters, is not read as in English, so it never comes
       alone. Zhuyin alone by default, and whatever you pick holds on every page until you change it. Where a tone
       changes in speech, you see the spoken tone, with the dictionary tone small beside it.
-    locale_switch: EN
     textbook: Book lessons
     phrase_drills: Phrases
     stories: Reading room
-    course: Course
     exams: "TOCFL exam hall"
     my_desks: My decks
     reader: Read texts
     graded: Graded reader
-    songs: Songs
-    placement: Level test
-    numbers: Numbers
-    triage: Quick sweep
-    plan: Exam plan
     hanzi: How a character is built
     characters: Characters
     study: Study now
-    handwriting: Look up by drawing
     writing: Character writing
     pronunciation: Pronunciation check
-    tocfl: TOCFL word lists
-    tbcl: TBCL word lists
     grammar: Grammar
-    chengyu: Idioms 成語
-    word_pairs: Confusable words
     dict: Words & phrases
-    cangjie: Cangjie trainer
     cangjie_book: Cangjie
-    sentences: Sentences
-    liangci: Measure words 量詞
-    zhuci: Mood particles 語氣詞
     phrases: "Phrasebook"
     notices: Taiwan on paper
     everyday: Everyday life
-    variants: Vocabulary differences
-    names: Taiwanese names
-    festivals: "Temple festivals and rites"
     laws: "The law in daily life"
     map: "Map of Taiwan"
-    metro: Metro in Taiwan
-    calendar: Festivals & calendar
-    medicine: Medicine & hospitals
     culture: Taiwan culture notes
-    games: Board games
     sounds_drill: Zhuyin ↔ pinyin
-    group_learn: My study
-    group_learn_guest: Course and tests
-    group_dictionary: Dictionary
-    group_basics: Basics
-    pinyin: Pinyin
     syllables: Syllable chart
     tones: Tones
     zhuyin_trainer: Zhuyin by ear
     zhuyin: Zhuyin (bopomofo)
-    tones_sounds: Tones & sounds
-    practice_progress: My progress in sounds
-    group_settings: Settings
     item_lede:
       course: 'One story from "hello" to B1: dialogues, how people really say it, words, grammar, exercises.'
       desk: "The day's screen — how much is due, how much is new, and one button to the right place."
@@ -503,7 +469,7 @@ en:
       syllables: "The full Mandarin syllable chart: which combinations actually exist."
       tones: "Four tones and the neutral one, what Taiwan does differently, and the sandhi rules."
       hanzi: "How a character is built: 六書, components, phonetic series, stroke order."
-      cangjie-lessons: "The Cangjie textbook — forty lessons, from single keys to the splitting rules, with drills and character lists."
+      cangjie-lessons: "The Cangjie course: forty-two lessons, from the first key to whole sentences, typed right on the page."
       practice-numbers: "Numbers, money, dates, Minguo years, and the traps around 零 and 兩."
       grammar: "582 patterns by level, each with a breakdown, corpus examples and neighboring topics."
       zhuci: "語氣詞 particles: what 吧, 啊, 呢 and 嘛 do to a sentence."
@@ -531,7 +497,6 @@ en:
       progress: "The summary, review history, memory strength by facet, and the leech list."
       settings-edit: "Your own FSRS parameters — retention, maximum interval, learning steps."
     tones_drill: Tones by ear
-    profile: Profile
   phrase_drills:
     title: Phrases
     subtitle:
@@ -2496,62 +2461,49 @@ en:
     how_body: "This is the layout printed on every keyboard sold in Taiwan, and it is how most people here type. You do not need to install anything to practice: press the same keys you would press on a Taiwanese keyboard and the zhuyin appears. The tone keys sit on the number row: 6 for the second tone, 3 for the third, 4 for the fourth and 7 for the neutral tone; the first tone needs no key. Once the layout is in your fingers, typing Mandarin stops being a lookup exercise and becomes muscle memory — and because you type the sound, it drills the reading at the same time."
   cangjie:
     title: Cangjie input
-    subtitle: Cangjie 5 (五代) — type Latin keys to compose Taiwan's traditional characters. Every character's card also shows its Cangjie code.
     data_missing: "Cangjie data isn't built yet. Run: rake huayu:import_cangjie"
     output_placeholder: Type Cangjie codes here…
     code: Code
     hint: Type letters to build a code, then Space (or a number) to pick a character. Backspace edits the code, Esc clears it.
   cangjie_lessons:
     title: Cangjie
-    map: The layout
-    map_lede: >-
-      Twenty-four letters in four families: nature, strokes, the body, shapes. Press a key to open
-      its lesson.
-    empty: The Cangjie textbook isn't built yet.
+    map: The keyboard
+    map_lede: Every key carries one character and the shapes related to it. Tap a key to open its lesson.
+    empty: The Cangjie course isn't built yet.
     trainer_cta: Practice on the Cangjie keyboard
-    bank: Characters in this lesson
+    words: Words from this lesson
+    quiz_title: Check yourself
+    quiz_lede: Type each code and finish with Space. Whatever goes wrong comes back once at the end.
     index_title: Every character on this key
-    index_lede: >-
-      The standard 常用國字 list (4807 characters with a Cangjie code) filtered by the key a code
-      opens with — the way the manual's own 日部…卜部 sections are built. Ordered by corpus
-      frequency first, then by TBCL grade. The badge on the right is the TOCFL level.
-    walkthrough: Walkthrough
-    compare: Right and wrong
-    drills:
-      title: Practice
-      shape: Shape
-      shape_question: Which key does this shape live on?
-      first: First key
-      first_question: Which key does the code start with?
-      split: Split
-      split_question: How does this character break into pieces?
-      which: Recognition
-      which_question: Which of these characters uses this shape?
-      code: Typing
-      code_question: Type the code for this character.
-      right: Correct
-      wrong: "The answer is:"
-      done: Done
-      check: Check
+    index_lede: Characters whose code starts with this key, the most frequent first. The badge shows the TOCFL level.
+    type_here: Type here
+    show_me: Show me
+    next: Next
+    again: Once more
+    mark_done: Mark as done
+    passed: Done
+    returns: lesson %{number}
+    devices: Devices
+    punctuation: "Punctuation:"
+    resume:
+      start: Start here
+      back: Continue where you stopped
+    pad:
+      label: Cangjie keyboard
+      candidates: Candidates and punctuation
+      fold: Hide the keyboard
+      marks: Punctuation
+      space: Space
       next: Next
-      restart: Start over
-      best: "Best score:"
+    ladder:
+      title: The ladder
+      lede: Pick a step of fifty characters. The ones you know least come first.
     speed:
       title: Speed typing
-      lede: >-
-        The characters almost every sentence is made of: 的, 是, 在, 我, 不, 了 and friends. Type
-        each code as fast as you can — the trainer serves the most frequent, least practiced
-        characters and tracks your pace from round to round.
+      lede: Twenty characters a round, the least practiced first. Type the code and press Space. Your pace is counted from round to round.
       mode_core: Most frequent
       mode_exam: Novice 1–2 and A1
       start: Start a round
-      again: Another round
-      wrong: "The code is:"
-      done: Round finished
-      pace: Pace
-      pace_unit: chars/min
-      rounds: Rounds
-      delta: vs earlier rounds
     progress:
       title: Your progress
       lessons: Lessons
@@ -2559,6 +2511,38 @@ en:
       chars: Characters typed
       pace: Pace, chars/min
       device: Progress lives in this browser, on this device.
+    tasks:
+      type_question: Type this character, then press Space.
+      line_question: Type character by character, Space after each.
+      ask_cut: Where is the cut?
+      ask_reading: Which code is right?
+      ask_key: Which key holds this shape?
+      not_this: "Not this:"
+      cut_none: This character cannot be cut. Read its pieces in order.
+      cut_head: head
+      cut_body: body
+      type_again: Now type it yourself.
+      code_is: "The code is:"
+      candidate: Space takes %{other}. For %{char} press %{place}.
+      mark_next: Next comes %{mark}. It sits in the punctuation row and needs no Space.
+      mistake_order: The right keys in another order. Outside goes before inside, top before bottom, left before right.
+      mistake_letter: A key's own character takes one key.
+      mistake_pair: This shape is a fixed pair. It always takes the same two keys.
+      mistake_long: Too many keys. A head gives two at most, a body three.
+      mistake_long_head: Too many keys for the head. It gives its first and its last.
+      mistake_long_body: Too many keys for the body. It gives its first, its second and its last.
+      mistake_long_whole: Too many keys. A character that cannot be cut gives its first, second, third and last.
+      mistake_short: "A piece is missing: %{name}."
+      mistake_short_plain: A piece is missing.
+      mistake_other: Look at the pieces once more.
+      returning: "Once more: the ones that went wrong."
+      done: Done
+      best: "Best score: %{right} / %{total}"
+      another_round: Another round
+      pace: Pace
+      pace_unit: chars/min
+      rounds: Rounds
+      delta: vs earlier rounds
   tocfl:
     approximate: "≈TOCFL %{n}"
     approximate_hint_tbcl: "Not on the TOCFL list. Carried over from TBCL grade %{grade}: its words usually turn up at %{n}."
@@ -3382,12 +3366,28 @@ en:
         due_cards: Cards waiting (2 days)
         still_due: Cards waiting (7 days)
         scheduled: On the learner's schedule
+    course:
+      title: "Course"
+      lede: "Who is working through the course and how: feedback, lessons, answers and moves between pages. Admins are left out of the counts."
+      learners: "Learners"
+      learner: "Learner"
+      finished: "Finished"
+      started: "Started"
+      right: "Correct"
+      last: "Last seen"
+      feedback: "Feedback"
+      lessons: "Lessons"
+      lesson: "Lesson"
+      opened: "Opened"
+      guest_views: "Guest views"
+      hard: "Most missed exercises"
+      task: "Exercise"
+      wrong: "Missed"
+      answers: "%{right} of %{total} correct"
+      moves: "Moves in the last %{days} days"
+      exam: "Exam"
     reviews:
       title: Card reviews
-      lessons:
-        title: Lesson ratings
-        lesson: Lesson
-        reports: Reported mistakes
       lede: "Which cards each learner swiped, by the learner's own calendar day. Only days with at least one review are listed; every card shows how it went that day."
       from: From
       to: To
@@ -3424,6 +3424,8 @@ en:
         measure_word: Measure words
         grammar: Grammar
         particle: Particles
+    errors:
+      title: Errors
     traffic:
       title: Traffic
       lede: "%{count} page views over %{days} days, counted in the browser: bots without JavaScript are not included. Paths starting with site: are the static site."
@@ -4339,15 +4341,7 @@ en:
       day does not break the plan — it just nudges the quota up.</p><p>When the quota comes out
       unmanageable it is highlighted amber: the level will not close by that date, so either move the date
       or aim a level lower.</p>
-    cangjie_lessons_html: >-
-      <p>Cangjie is the Taiwanese way of typing traditional characters by shape rather than by sound:
-      a character is cut into visible pieces, and each piece is one Latin key. This textbook covers
-      the fifth generation of the method (倉頡五代) only — not Cangjie 3, and not Simplified Cangjie.</p><p>The
-      order runs like this: four lessons on how a code is built, then one lesson per key for all
-      twenty-six, then the splitting rules and the closed lists of exceptions. It ends with Taiwan's
-      own characters and the whole of Novice 1–2.</p><p>Every lesson carries its own practice: name
-      the key from a shape, name a character's first key, pick the right split, and type a full code.
-      Free typing lives separately, in the <strong>Cangjie trainer</strong> under Practice.</p>
+    cangjie_lessons_html: "<p>Cangjie is a way of typing characters by shape, not by sound: a character is cut into visible pieces, and each piece is one key. A code has five keys at most, and Space finishes it.</p><p>The course starts from zero. You type the first characters within a minute, then every lesson adds one key or one rule, the most useful ones first. Words and sentences come as soon as the keys for them are known.</p><p>You can type everywhere on the page: with your own keyboard, or with the keys on the screen. Free typing lives in the <strong>Cangjie trainer</strong>.</p>"
     names_html: >-
       <p>This section explains how a Taiwanese name is built and shows what Taiwan actually uses, counted.
       Surnames come from the household register; given names come from a separate list of about eighteen thousand real people. It does not invent names for you: choosing one is personal, and usually done with

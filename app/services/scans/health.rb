@@ -20,8 +20,6 @@ module Scans
       ].compact
     end
 
-    def healthy? = issues.empty?
-
     def headline = issues.first
 
     def status = @status ||= credential.status

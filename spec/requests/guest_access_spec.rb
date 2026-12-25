@@ -127,12 +127,11 @@ RSpec.describe "Guest access", :no_auth do
     get("/dict")
 
     expect(response.body).to(include(login_path))
-    expect(response.body).not_to(include(I18n.t("nav.group_learn")))
-    expect(response.body).to(include(I18n.t("nav.group_learn_guest")))
-    expect(response.body).not_to(include(I18n.t("nav.group_settings")))
-    expect(response.body).to(
-      include(I18n.t("nav.group_sounds"), I18n.t("nav.group_characters"), I18n.t("nav.group_tocfl"))
+    groups = Nokogiri::HTML(response.body).css("nav.sticky button").map { |button| button.text.strip }
+    expect(groups).to(
+      eq(%w[study_guest dictionary speech reading writing exams taiwan].map { |id| I18n.t("nav.menu.groups.#{id}") })
     )
+    expect(response.body).not_to(include("href=\"#{desks_path}\""))
   end
 
   it "asks crawlers not to index a single example sentence" do

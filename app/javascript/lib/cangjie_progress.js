@@ -1,9 +1,11 @@
 const KEY = "cangjie.progress";
 const RUNS = 60;
 const TIMES = 8;
+export const PASS = 0.8;
+const STEADY = 3;
 
 function empty() {
-  return { lessons: {}, chars: {}, runs: [] };
+  return { lessons: {}, chars: {}, runs: [], done: {}, last: null };
 }
 
 export function load() {
@@ -12,6 +14,10 @@ export function load() {
   } catch {
     return empty();
   }
+}
+
+function share(row) {
+  return row?.total > 0 ? row.best / row.total : 0;
 }
 
 function save(state) {
@@ -36,9 +42,24 @@ export function recordChar(char, correct, ms = null) {
 export function recordLesson(slug, right, total) {
   const state = load();
   const row = (state.lessons[slug] ||= { best: 0, total, runs: 0 });
-  row.total = total;
   row.runs += 1;
-  if (right > row.best) row.best = right;
+  if (right / total >= share(row)) {
+    row.best = right;
+    row.total = total;
+  }
+  if (share(row) >= PASS) state.done[slug] = true;
+  save(state);
+}
+
+export function recordDone(slug) {
+  const state = load();
+  state.done[slug] = true;
+  save(state);
+}
+
+export function recordVisit(slug) {
+  const state = load();
+  state.last = slug;
   save(state);
 }
 
@@ -55,8 +76,16 @@ export function lessonScore(slug) {
   return load().lessons[slug] || null;
 }
 
-export function passed(row) {
-  return Boolean(row && row.total > 0 && row.best / row.total >= 0.8);
+export function passed(slug, state = load()) {
+  return Boolean(state.done[slug] || share(state.lessons[slug]) >= PASS);
+}
+
+export function strength(char, state = load()) {
+  const row = state.chars[char];
+  if (!row?.right) return 0;
+  return (
+    (row.right / (row.right + row.wrong)) * Math.min(1, row.right / STEADY)
+  );
 }
 
 export function typedChars(state = load()) {

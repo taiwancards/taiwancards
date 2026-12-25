@@ -22,7 +22,7 @@ RSpec.describe "Interface locale" do
     raw_get("/desk")
     expect(response).to(redirect_to("/ru/desk"))
     follow_redirect!
-    expect(response.body).to(include(I18n.t("nav.progress", locale: :ru)))
+    expect(response.body).to(include(I18n.t("nav.menu.items.progress", locale: :ru)))
   end
 
   it "falls back to English when the browser asks for a language we do not have", :no_auth do
@@ -72,7 +72,7 @@ RSpec.describe "Interface locale" do
     expect(user.reload.locale).to(eq("ru"))
     raw_get("/desk")
     follow_redirect!
-    expect(response.body).to(include(I18n.t("nav.progress", locale: :ru)))
+    expect(response.body).to(include(I18n.t("nav.menu.items.progress", locale: :ru)))
   end
 
   it "sends a guest to the login in the language they were reading", :no_auth do

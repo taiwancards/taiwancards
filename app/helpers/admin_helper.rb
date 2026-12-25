@@ -56,6 +56,27 @@ module AdminHelper
     [place, user.time_zone.presence].compact.join(" · ")
   end
 
+  def course_task_text(task)
+    source = case task
+    when Huayu::CourseLessons::Retelling
+      task.lines.first.zh
+    when Huayu::CourseLessons::Exercise
+      task.zh.presence || task.chunks.presence&.join || task.right_option || Array(task.pairs).first&.fetch("zh", nil)
+    else
+      task.zh
+    end
+
+    Huayu::CoursePersona
+      .plain(source.to_s, Huayu::CoursePersona::MANDARIN)
+      .delete(Textbook::Cloze::OPEN + Textbook::Cloze::CLOSE)
+  end
+
+  def course_visit_title(visit)
+    return "#{course_lesson_number(visit.lesson)} · #{visit.lesson.heading(I18n.locale)}" if visit.lesson
+
+    "#{t("admin.course.exam")} · #{visit.stage.title(I18n.locale)}"
+  end
+
   def visited_pages(addresses) = Admin::VisitedPages.new(addresses)
 
   def visited_page_link(page, **options)

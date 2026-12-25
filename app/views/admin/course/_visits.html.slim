@@ -1,0 +1,25 @@
+section.space-y-2
+  h2.text-sm.font-semibold = t("admin.course.lessons")
+  - if visits.empty?
+    p.text-sm.text-muted-foreground = t("admin.activity_empty")
+  - else
+    .divide-y.divide-border.rounded-xl.border.border-border
+      - visits.each do |visit|
+        - row = visit.row
+        .space-y-2.px-3.py-3
+          .flex.flex-wrap.items-baseline.gap-x-3.gap-y-1.text-sm
+            = link_to course_visit_title(visit), (visit.lesson ? course_lesson_path(visit.lesson) : course_exam_path(visit.stage)), class: "font-medium underline underline-offset-2"
+            span.text-xs.text-muted-foreground = "#{l(row.created_at, format: :short)} → #{l(row.updated_at, format: :short)}"
+            - if row.finished?
+              span.tabular-nums = "✓ #{row.score}/#{row.total} · #{percent.(Admin::CourseLog.percent(row.score, row.total))}"
+            - else
+              span.text-muted-foreground = [t("admin.course.started"), (course_tab_title(visit.lesson, row.tab) if visit.lesson && row.tab)].compact.join(" · ")
+          - if visit.marks.any?
+            details
+              summary.min-h-8.cursor-pointer.content-center.text-xs.text-muted-foreground.hover:text-foreground
+                = t("admin.course.answers", right: visit.marks.count { |_task, right| right }, total: visit.marks.size)
+              ul.space-y-1.pt-1.text-sm
+                - visit.marks.each do |task, right|
+                  li.flex.gap-2
+                    span.shrink-0 class=(right ? "text-emerald-600" : "text-destructive") = right ? "✓" : "✗"
+                    span.min-w-0.break-words lang="zh-TW" = course_task_text(task)

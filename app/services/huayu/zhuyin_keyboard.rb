@@ -58,9 +58,5 @@ module Huayu
         row.map { |key| {key:, symbol: KEYS[key], tone: TONE_KEYS[key]}.compact }
       end
     end
-
-    def symbol_for(key)
-      KEYS[key.to_s.downcase]
-    end
   end
 end

@@ -1,0 +1,4 @@
+section.space-y-2
+  - if block["title"]
+    h2.text-lg.font-semibold = cangjie_html(block["title"])
+  = render("cangjie_lessons/bench", tasks: cangjie_steps([block]))

@@ -2,6 +2,7 @@
 
 class ActivityEvent < ApplicationRecord
   SKIPPED_CONTROLLERS = %w[rails/health sessions admin/activity admin/impersonations].freeze
+  PATHWISE_CONTROLLERS = %w[course].freeze
   RETENTION = 30.days
   WINDOW = 30.minutes
   TRACKED_KEYS = 16_384
@@ -18,7 +19,7 @@ class ActivityEvent < ApplicationRecord
   class << self
     def record(user:, controller:, action:, verb:, path:)
       return if user.nil? || SKIPPED_CONTROLLERS.include?(controller)
-      return unless fresh?(user, controller, action)
+      return unless fresh?(user, controller, action, path)
 
       event = create!(
         user:,
@@ -63,8 +64,9 @@ class ActivityEvent < ApplicationRecord
       Rails.logger.info("activity: pruned #{removed} event(s)") if removed.positive?
     end
 
-    def fresh?(user, controller, action)
-      seen.once("#{user.id}/#{controller}/#{action}")
+    def fresh?(user, controller, action, path)
+      place = path if PATHWISE_CONTROLLERS.include?(controller)
+      seen.once([user.id, controller, action, place].compact.join("/"))
     end
 
     def seen

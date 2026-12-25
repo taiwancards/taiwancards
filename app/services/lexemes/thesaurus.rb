@@ -4,7 +4,6 @@ module Lexemes
   class Thesaurus
     GROUPS = %w[synonyms antonyms related collocates].freeze
     LEXICAL = %w[synonyms antonyms].freeze
-    DISTRIBUTIONAL = %w[related collocates].freeze
     KINDS = %i[word collocation character].freeze
     KIND_ORDER = {"word" => 0, "collocation" => 1, "character" => 2}.freeze
     LIMIT = 12
@@ -12,8 +11,6 @@ module Lexemes
 
     Result = Data.define(:groups, :evidence) do
       def any? = groups.any? { |_name, entries| entries.any? }
-
-      def distributional? = DISTRIBUTIONAL.any? { |group| groups[group].present? }
     end
 
     EMPTY = Result.new(groups: GROUPS.index_with { [] }, evidence: 0)

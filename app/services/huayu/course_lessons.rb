@@ -18,8 +18,6 @@ module Huayu
     TABS = %w[text culture words grammar exercises].freeze
     SECONDS_PER_TASK = 50
     MINUTES_STEP = 5
-    DRILL_KINDS = %w[cloze order].freeze
-
     def self.task_key(prefix, *parts)
       key = "#{prefix}#{Zlib.crc32(parts.to_json).to_s(36)}"
       TASK_KEYS.value.fetch(key, key)

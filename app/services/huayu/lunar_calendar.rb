@@ -110,10 +110,6 @@ module Huayu
         nil
       end
 
-      def leap_years
-        years.values.select { |y| y.leap_month.positive? }
-      end
-
       def day_label(day)
         return "#{DAY_PREFIXES[(day - 1) / 10]}#{DAY_DIGITS[(day - 1) % 10]}" unless (day % 10).zero?
 

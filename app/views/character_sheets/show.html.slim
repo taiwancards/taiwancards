@@ -33,6 +33,7 @@
       button.min-h-11.rounded-md.border.border-border.px-3.font-medium.hover:bg-muted.md:min-h-0 type="button" data-action="character-sheet#print"
         = t("character_sheet.print")
 
+  = render("shared/print_mark", css: "print-mark-fixed")
   .overflow-x-auto.print:overflow-visible
     table.sheet-table
       thead
@@ -108,3 +109,6 @@
               td data-column="sentence"
               td data-column="source"
               td data-column="frequency"
+      tfoot.print-mark-space aria-hidden="true"
+        tr
+          td colspan="100"

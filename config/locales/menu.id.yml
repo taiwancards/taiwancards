@@ -1,0 +1,93 @@
+id:
+  nav:
+    menu:
+      groups:
+        study: Kursus & kartu
+        study_guest: Kursus & level
+        dictionary: Kamus & tata bahasa
+        speech: Dengar & bicara
+        reading: Membaca
+        writing: Menulis
+        exams: Ujian
+        taiwan: Taiwan
+      headings:
+        learn: Belajar
+        goal: Level dan target
+        account: Pengaturan
+        find: Cari
+        grammar: Tata bahasa
+        collections: Koleksi
+        listen_speak: Latihan
+        tones: Nada
+        zhuyin: Zhuyin ㄅㄆㄇ
+        by_hand: Tulis tangan
+        structure: Struktur
+        keyboard: Di papan ketik
+        tocfl: TOCFL
+        word_lists: Daftar kata
+        citizenship: Kewarganegaraan
+        talk: Bahasa sehari-hari
+        papers: Dokumen dan hukum
+        maps: Peta
+        culture: Budaya
+      items:
+        today: Hari ini
+        course: Kursus dari nol
+        decks: Dekku
+        triage: Tandai kata yang sudah kukenal
+        progress: Progresku
+        placement: Cek levelku
+        plan: Rencana ujian
+        profile: Akun dan tampilan
+        settings: Pengaturan pengulangan
+        dict: Kata dan frasa
+        characters: Hanzi
+        handwriting: Cari dengan menggambar
+        sentences: Contoh kalimat
+        radicals: 214 radikal
+        grammar: Tata bahasa per level
+        liangci: Kata penggolong 量詞
+        zhuci: Partikel 吧, 啊, 呢
+        word_pairs: Kata yang mudah tertukar
+        chengyu: Idiom 成語
+        kanji: Dibanding kanji
+        pronunciation: Cek pelafalan
+        listening: Menyimak
+        dictation: Dikte
+        numbers: Angka, uang, tanggal
+        tones: Mengenal nada
+        tones_drill: Nada lewat pendengaran
+        zhuyin: Cara membaca zhuyin
+        zhuyin_trainer: Zhuyin lewat pendengaran
+        sounds_drill: Zhuyin ↔ pinyin
+        syllables: Tabel suku kata
+        graded: Bacaan per level
+        reader: Baca teksku sendiri
+        scan: Kata dari foto
+        copybook_sheet: Lembar menulis siap cetak
+        writing: Menulis dari ingatan
+        calligraphy: Kaligrafi
+        hanzi: Struktur hanzi
+        copybook: 31 jenis goresan
+        character_parts: "Permainan: susun hanzi"
+        typing: Papan ketik zhuyin
+        cangjie_lessons: "Cangjie: pelajaran"
+        cangjie: "Cangjie: latihan"
+        exams: Latihan soal TOCFL
+        tocfl_exam: Seperti apa ujian TOCFL
+        tocfl: Kata TOCFL per level
+        tbcl: Kata TBCL, 7 tingkat
+        naturalization: Tes kewarganegaraan
+        phrases: Buku frasa
+        everyday: Kata menurut situasi
+        medicine: Dokter dan apotek
+        names: Nama orang Taiwan
+        variants: Beda dengan Tiongkok
+        notices: Tagihan, kontrak, pengumuman
+        laws: Hukum sehari-hari
+        map: Peta Taiwan
+        metro: Peta MRT
+        culture: Kehidupan di Taiwan
+        calendar: Hari raya dan kalender
+        festivals: Festival kelenteng
+        games: Permainan papan

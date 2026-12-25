@@ -8,3 +8,4 @@
             input.mt-1.size-4.shrink-0 type="checkbox" autocomplete="off"
             span.min-w-0 = mark_script(item)
   button class="#{CalligraphyHelper::BUTTON} print:hidden noscript:hidden" type="button" data-action="print#print" = t("character_sheet.print")
+  = render("shared/print_mark", css: "print-mark-fixed")

@@ -28,7 +28,7 @@ module Study
 
       Placement::Seeder.new(@user, now: @now).respread
       pull_forward if grade.positive? && struggling?
-      @user.update_columns(prefs: @user.prefs.merge(PREF => today.iso8601))
+      @user.store_prefs(PREF => today.iso8601)
     end
 
     def struggling?

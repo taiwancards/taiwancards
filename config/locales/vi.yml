@@ -318,6 +318,12 @@ vi:
       male: nam
       female: nữ
   nav:
+    names: "Tên người Đài Loan"
+    festivals: "Lễ hội đền miếu và nghi lễ"
+    metro: "Tàu điện ở Đài Loan"
+    calendar: "Lễ tết và lịch"
+    medicine: "Thuốc men và bệnh viện"
+    games: "Board game"
     for_you: dành cho bạn
     filter_placeholder: "Tìm mục"
     filter_empty: "Không tìm thấy gì. Hãy thử từ khác."
@@ -381,23 +387,14 @@ vi:
     pages: "Trang"
     neighbors: "Trước và sau"
     up: "Quay lại mục"
-    radicals: Bộ thủ
     today: Hôm nay
-    typing: Luyện gõ chú âm
-    dictation: Nghe chép
     group_taiwan: Đài Loan
-    group_sounds: Phát âm
-    group_characters: Chữ viết
-    group_tocfl: TOCFL
     section_tab:
       theory: Lý thuyết
       by_ear: Luyện nghe
       practice: Luyện viết
       lessons: Bài học
       trainer: Luyện gõ
-    progress: Tiến độ
-    settings: Cài đặt
-    language: Ngôn ngữ
     interface_language: >-
       Ngôn ngữ của giao diện và mọi nội dung bên trong. Không chỉ nút bấm và menu thay đổi: nghĩa của từ,
       ghi chú, giải thích ngữ pháp và phần phân tích cũng chuyển theo. Phần nào chưa có bản tiếng Việt sẽ
@@ -413,63 +410,32 @@ vi:
       Cách đọc phía trên chữ Hán, ba mức: chỉ chú âm, chú âm kèm bính âm, và không hiện gì. Bính âm không bao giờ hiện một mình mà luôn kèm chú âm — người Đài Loan đọc bằng chú âm. Mặc định chỉ có chú âm, và lựa chọn của bạn giữ
       nguyên trên mọi trang cho tới khi bạn đổi. Khi thanh điệu đổi lúc nói, trang hiện thanh thực tế khi đọc, còn thanh gốc
       trong từ điển ghi nhỏ bên cạnh.
-    locale_switch: VI
     textbook: Bài trong giáo trình
     phrase_drills: Mẫu câu
     stories: Phòng đọc
-    course: Khóa học
     exams: "Phòng thi TOCFL"
     my_desks: Bộ thẻ của tôi
     reader: Đọc văn bản
     graded: Truyện đọc theo cấp độ
-    songs: Bài hát
-    placement: Kiểm tra trình độ
-    numbers: Số đếm
-    triage: Lọc nhanh
-    plan: Kế hoạch ôn thi
     hanzi: Cấu tạo chữ Hán
     characters: Chữ Hán
     study: Học ngay
-    handwriting: Tra bằng cách vẽ
     writing: Viết chữ Hán
     pronunciation: Kiểm tra phát âm
-    tocfl: Danh sách từ TOCFL
-    tbcl: Danh sách từ TBCL
     grammar: Ngữ pháp
-    chengyu: Thành ngữ 成語
-    word_pairs: Cặp từ dễ nhầm
     dict: Từ và cụm từ
-    cangjie: Luyện gõ Thương Hiệt
     cangjie_book: Thương Hiệt
-    sentences: Câu
-    liangci: Lượng từ 量詞
-    zhuci: Trợ từ ngữ khí 語氣詞
     phrases: "Sổ tay mẫu câu"
     notices: Giấy tờ ở Đài Loan
     everyday: Đời sống hằng ngày
-    variants: Khác biệt từ vựng
-    names: Tên người Đài Loan
-    festivals: "Lễ hội đền miếu và nghi lễ"
     laws: "Luật trong đời sống"
     map: "Bản đồ Đài Loan"
-    metro: Tàu điện ở Đài Loan
-    calendar: Lễ tết và lịch
-    medicine: Thuốc men và bệnh viện
     culture: Ghi chú văn hóa Đài Loan
-    games: Board game
     sounds_drill: Chú âm ↔ bính âm
-    group_learn: Việc học của tôi
-    group_learn_guest: Khóa học và bài kiểm tra
-    group_dictionary: Từ điển
-    group_basics: Cơ bản
-    pinyin: Bính âm
     syllables: Bảng âm tiết
     tones: Thanh điệu
     zhuyin_trainer: Nghe chú âm
     zhuyin: Chú âm (bopomofo)
-    tones_sounds: Thanh điệu và âm
-    practice_progress: Tiến độ luyện âm của tôi
-    group_settings: Cài đặt
     item_lede:
       course: "Một câu chuyện từ “xin chào” đến B1 — hội thoại, cách nói thật, từ vựng, ngữ pháp, bài tập."
       desk: "Tổng quan hôm nay — bao nhiêu thẻ đến hạn, bao nhiêu thẻ mới, và một nút đưa bạn tới đúng chỗ."
@@ -496,7 +462,7 @@ vi:
       syllables: "Bảng âm tiết tiếng Quan thoại đầy đủ: những tổ hợp nào thực sự tồn tại."
       tones: "Bốn thanh và thanh nhẹ, nhìn từ sáu thanh của tiếng Hà Nội, cùng quy tắc biến điệu."
       hanzi: "Cấu tạo chữ Hán: lục thư 六書, bộ phận, dãy chữ hình thanh, thứ tự nét."
-      cangjie-lessons: "Giáo trình Thương Hiệt — bốn mươi bài, từ từng phím đến quy tắc tách chữ, có bài luyện và danh sách chữ."
+      cangjie-lessons: "Khóa học Thương Hiệt: bốn mươi hai bài, từ phím đầu tiên đến cả câu, gõ ngay trên trang."
       practice-numbers: "Số đếm, tiền, ngày tháng, năm Dân Quốc và những bẫy quanh 零 và 兩."
       grammar: "582 mẫu ngữ pháp theo cấp độ, mỗi mẫu có phân tích, ví dụ từ kho ngữ liệu và chủ đề liên quan."
       zhuci: "Trợ từ ngữ khí 語氣詞: 吧, 啊, 呢 và 嘛 làm gì với câu nói."
@@ -524,7 +490,6 @@ vi:
       progress: "Tổng quan, lịch sử ôn tập, độ bền trí nhớ theo kỹ năng và danh sách thẻ khó nhớ."
       settings-edit: "Thông số FSRS của riêng bạn — tỷ lệ ghi nhớ, khoảng cách tối đa, các bước học."
     tones_drill: Nghe thanh điệu
-    profile: Hồ sơ
   phrase_drills:
     title: Mẫu câu
     subtitle:
@@ -2431,61 +2396,49 @@ vi:
     how_body: "Đây là bố cục được in trên mọi bàn phím bán ở Đài Loan, và phần lớn người Đài Loan gõ chữ theo cách này. Bạn không cần cài gì để luyện: nhấn đúng các phím như trên bàn phím Đài Loan, chú âm sẽ hiện ra. Dấu thanh nằm ở hàng phím số: 6 là thanh 2, 3 là thanh 3, 4 là thanh 4 và 7 là thanh nhẹ; thanh 1 không có phím số riêng: ở đây bạn không phải nhấn gì, còn khi gõ thật ở Đài Loan thì nhấn phím cách. Giống như bạn gõ tiếng Việt bằng Telex mà không cần nghĩ, khi bố cục này đã vào tay, gõ tiếng Quan thoại không còn là việc tra cứu mà trở thành phản xạ — và vì bạn gõ theo âm, cách đọc cũng được luyện cùng lúc."
   cangjie:
     title: Gõ Thương Hiệt
-    subtitle: Thương Hiệt 5 (五代) — gõ các phím Latinh để ghép thành chữ phồn thể của Đài Loan. Thẻ của mỗi chữ cũng hiện mã Thương Hiệt của chữ đó.
     data_missing: "Dữ liệu Thương Hiệt chưa được tạo. Hãy chạy: rake huayu:import_cangjie"
     output_placeholder: Gõ mã Thương Hiệt vào đây…
     code: Mã
     hint: Gõ chữ cái để tạo mã, rồi nhấn phím cách (hoặc một phím số) để chọn chữ. Backspace để sửa mã, Esc để xóa.
   cangjie_lessons:
     title: Thương Hiệt
-    map: Bố cục bàn phím
-    map_lede: >-
-      Hai mươi bốn chữ cái chia thành bốn nhóm: thiên nhiên, nét, cơ thể, hình dạng. Nhấn một phím để mở bài
-      học của phím đó.
-    empty: Giáo trình Thương Hiệt chưa được tạo.
+    map: Bàn phím
+    map_lede: Mỗi phím mang một chữ và những hình liên quan đến chữ đó. Bấm vào một phím để mở bài học của phím ấy.
+    empty: Khóa học Thương Hiệt chưa được tạo.
     trainer_cta: Luyện trên bàn phím Thương Hiệt
-    bank: Chữ trong bài này
+    words: Từ trong bài này
+    quiz_title: Tự kiểm tra
+    quiz_lede: Gõ từng mã rồi bấm phím cách. Chữ nào gõ sai sẽ quay lại một lần ở cuối.
     index_title: Mọi chữ thuộc phím này
-    index_lede: >-
-      Danh sách chuẩn 常用國字 (4807 chữ có mã Thương Hiệt) lọc theo phím mở đầu mã — đúng như cách sách hướng dẫn gốc chia các phần 日部…卜部. Sắp xếp trước hết theo tần suất trong kho ngữ liệu,
-      sau đó theo cấp TBCL. Nhãn bên phải là cấp TOCFL.
-    walkthrough: Phân tích từng bước
-    compare: Đúng và sai
-    drills:
-      title: Luyện tập
-      shape: Hình dạng
-      shape_question: Hình dạng này nằm ở phím nào?
-      first: Phím đầu
-      first_question: Mã bắt đầu bằng phím nào?
-      split: Tách
-      split_question: Chữ này tách thành những phần nào?
-      which: Nhận diện
-      which_question: Chữ nào trong số này dùng hình dạng này?
-      code: Gõ mã
-      code_question: Gõ mã của chữ này.
-      right: Đúng
-      wrong: "Đáp án là:"
-      done: Xong
-      check: Kiểm tra
+    index_lede: Những chữ có mã bắt đầu bằng phím này, chữ thông dụng nhất đứng trước. Nhãn cho biết cấp TOCFL.
+    type_here: Gõ ở đây
+    show_me: Xem cách gõ
+    next: Tiếp
+    again: Làm lại
+    mark_done: Đánh dấu đã học
+    passed: Đã học
+    returns: bài %{number}
+    devices: Thiết bị
+    punctuation: "Dấu câu:"
+    resume:
+      start: Bắt đầu từ đây
+      back: Tiếp tục từ chỗ đã dừng
+    pad:
+      label: Bàn phím Thương Hiệt
+      candidates: Chữ gợi ý và dấu câu
+      fold: Ẩn bàn phím
+      marks: Dấu câu
+      space: Phím cách
       next: Tiếp
-      restart: Làm lại từ đầu
-      best: "Điểm cao nhất:"
+    ladder:
+      title: Bậc thang
+      lede: Chọn một bậc, mỗi bậc năm mươi chữ. Những chữ bạn còn yếu nhất sẽ ra trước.
     speed:
       title: Gõ nhanh
-      lede: >-
-        Những chữ mà hầu như câu nào cũng có: 的, 是, 在, 我, 不, 了 và các chữ tương tự. Gõ mã của từng chữ nhanh
-        nhất có thể — bài luyện đưa ra những chữ thông dụng nhất mà bạn ít luyện nhất và theo dõi tốc độ của
-        bạn qua từng lượt.
+      lede: Mỗi lượt hai mươi chữ, chữ ít luyện nhất ra trước. Gõ mã rồi bấm phím cách. Tốc độ của bạn được tính qua từng lượt.
       mode_core: Thông dụng nhất
       mode_exam: Novice 1–2 và A1
       start: Bắt đầu một lượt
-      again: Lượt khác
-      wrong: "Mã là:"
-      done: Đã xong lượt
-      pace: Tốc độ
-      pace_unit: chữ/phút
-      rounds: Lượt
-      delta: so với các lượt trước
     progress:
       title: Tiến độ của bạn
       lessons: Bài
@@ -2493,6 +2446,38 @@ vi:
       chars: Số chữ đã gõ
       pace: Tốc độ, chữ/phút
       device: Tiến độ được lưu trong trình duyệt này, trên thiết bị này.
+    tasks:
+      type_question: Gõ chữ này rồi bấm phím cách.
+      line_question: Gõ từng chữ một, sau mỗi chữ bấm phím cách.
+      ask_cut: Cắt ở đâu?
+      ask_reading: Mã nào đúng?
+      ask_key: Hình này nằm ở phím nào?
+      not_this: "Không phải:"
+      cut_none: Chữ này không cắt được. Hãy đọc các mảnh theo thứ tự.
+      cut_head: đầu chữ
+      cut_body: thân chữ
+      type_again: Giờ bạn tự gõ nhé.
+      code_is: "Mã đúng là:"
+      candidate: Phím cách chọn %{other}. Muốn gõ %{char} thì bấm %{place}.
+      mark_next: Tiếp theo là dấu %{mark} ở hàng dấu câu. Không cần bấm phím cách.
+      mistake_order: Đúng phím nhưng sai thứ tự. Ngoài trước, trong sau; trên trước, dưới sau; trái trước, phải sau.
+      mistake_letter: Chữ in trên phím chỉ cần một phím.
+      mistake_pair: Hình này là một cặp cố định, lúc nào cũng gõ bằng đúng hai phím đó.
+      mistake_long: Thừa phím rồi. Đầu chữ cho nhiều nhất hai phím, thân chữ ba phím.
+      mistake_long_head: Đầu chữ bị thừa phím. Đầu chữ chỉ cho mảnh đầu và mảnh cuối.
+      mistake_long_body: Thân chữ bị thừa phím. Thân chữ chỉ cho mảnh thứ nhất, thứ hai và mảnh cuối.
+      mistake_long_whole: Thừa phím rồi. Chữ không cắt được thì cho mảnh thứ nhất, thứ hai, thứ ba và mảnh cuối.
+      mistake_short: "Còn thiếu một mảnh: %{name}."
+      mistake_short_plain: Còn thiếu một mảnh.
+      mistake_other: Hãy nhìn lại các mảnh.
+      returning: Gõ lại những chữ vừa sai.
+      done: Xong
+      best: "Điểm cao nhất: %{right} / %{total}"
+      another_round: Thêm một lượt
+      pace: Tốc độ
+      pace_unit: chữ/phút
+      rounds: Số lượt
+      delta: so với các lượt trước
   tocfl:
     approximate: "≈TOCFL %{n}"
     approximate_hint_tbcl: "Không có trong danh sách TOCFL. Ước tính từ cấp TBCL %{grade}: các từ ở cấp đó thường xuất hiện ở %{n}."
@@ -3309,12 +3294,28 @@ vi:
         due_cards: Thẻ đang chờ (2 ngày)
         still_due: Thẻ đang chờ (7 ngày)
         scheduled: Theo lịch của người học
+    course:
+      title: "Giáo trình"
+      lede: "Ai đang học giáo trình và học ra sao: phản hồi, bài học, câu trả lời và các trang đã mở. Không tính quản trị viên."
+      learners: "Người học"
+      learner: "Người học"
+      finished: "Đã xong"
+      started: "Đang học"
+      right: "Đúng"
+      last: "Lần cuối"
+      feedback: "Phản hồi"
+      lessons: "Bài học"
+      lesson: "Bài"
+      opened: "Đã mở"
+      guest_views: "Lượt xem của khách"
+      hard: "Bài tập hay sai nhất"
+      task: "Bài tập"
+      wrong: "Sai"
+      answers: "Đúng %{right}/%{total}"
+      moves: "Các trang đã mở trong %{days} ngày qua"
+      exam: "Bài thi"
     reviews:
       title: Lượt ôn thẻ
-      lessons:
-        title: Đánh giá bài học
-        lesson: Bài
-        reports: Lỗi được báo
       lede: "Mỗi người học đã lướt những thẻ nào, theo ngày lịch của chính người học. Chỉ liệt kê những ngày có ít nhất một lượt ôn; mỗi thẻ cho biết hôm đó thẻ được trả lời ra sao."
       from: Từ
       to: Đến
@@ -3351,6 +3352,8 @@ vi:
         measure_word: Lượng từ
         grammar: Ngữ pháp
         particle: Trợ từ
+    errors:
+      title: Lỗi
     traffic:
       title: Lưu lượng
       lede: "%{count} lượt xem trang trong %{days} ngày, đếm trong trình duyệt: không tính robot không chạy JavaScript. Đường dẫn bắt đầu bằng site: là trang tĩnh."
@@ -4240,14 +4243,7 @@ vi:
       <p>Chọn cấp TOCFL mục tiêu và ngày thi, ứng dụng sẽ tính mỗi ngày cần học bao nhiêu mục mới để hoàn
       thành cấp đó kịp lúc. Hạn mức được tính lại mỗi ngày từ những gì đã học, nên bỏ lỡ một ngày không làm hỏng
       kế hoạch — chỉ đẩy hạn mức lên một chút.</p><p>Khi hạn mức trở nên quá sức, nó được tô màu vàng: bạn sẽ không học xong cấp đó kịp ngày thi, nên hãy lùi ngày hoặc nhắm thấp hơn một cấp.</p>
-    cangjie_lessons_html: >-
-      <p>Thương Hiệt là cách người Đài Loan gõ chữ phồn thể theo hình dạng chứ không theo âm: một chữ được cắt
-      thành những mảnh nhìn thấy được, và mỗi mảnh là một phím Latinh. Giáo trình này chỉ dạy thế hệ thứ năm
-      của phương pháp (倉頡五代) — không phải Thương Hiệt 3, cũng không phải Thương Hiệt giản lược.</p><p>Trình tự
-      như sau: bốn bài về cách tạo mã, rồi mỗi phím một bài cho cả hai mươi sáu phím, rồi quy tắc tách và các
-      danh sách ngoại lệ khép kín. Cuối cùng là những chữ riêng của Đài Loan và toàn bộ Novice 1–2.</p><p>Mỗi
-      bài đều có phần luyện riêng: gọi tên phím từ một hình dạng, gọi tên phím đầu của một chữ, chọn cách tách
-      đúng và gõ mã đầy đủ. Gõ tự do nằm riêng, trong <strong>Luyện gõ Thương Hiệt</strong> ở mục Luyện tập.</p>
+    cangjie_lessons_html: "<p>Thương Hiệt là cách gõ chữ theo hình chứ không theo âm: một chữ được cắt thành những mảnh nhìn thấy được, mỗi mảnh là một phím. Một mã có nhiều nhất năm phím và kết thúc bằng phím cách.</p><p>Khóa học bắt đầu từ con số không. Trong vòng một phút, bạn đã gõ được những chữ đầu tiên. Sau đó mỗi bài thêm một phím hoặc một quy tắc, cái nào hữu ích nhất thì học trước. Khi bạn đã biết đủ phím, từ và câu sẽ xuất hiện ngay.</p><p>Bạn có thể gõ ở mọi chỗ trên trang, bằng bàn phím của mình hoặc bằng các phím trên màn hình. Muốn gõ tự do, hãy vào <strong>Luyện gõ Thương Hiệt</strong>.</p>"
     names_html: >-
       <p>Mục này giải thích tên người Đài Loan được cấu tạo thế nào và cho thấy người Đài Loan thực sự dùng
       những gì, có số liệu kèm theo. Họ lấy từ sổ hộ tịch, còn tên riêng lấy từ một danh sách khác gồm khoảng

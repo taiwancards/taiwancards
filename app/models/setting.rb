@@ -10,11 +10,6 @@ class Setting < ApplicationRecord
     "pron_auto_silence_ms" => 900,
     "pron_auto_max_ms" => 6000
   }.freeze
-
-  DISPLAY_DEFAULTS = {"front" => "target", "reading" => "zhuyin", "examples" => true}.freeze
-  FRONT_MODES = %w[target reading translation].freeze
-  READING_MODES = %w[zhuyin pinyin].freeze
-
   CACHE = ProcessCache.new(ttl: 60, limit: 1)
 
   def self.instance
@@ -54,14 +49,6 @@ class Setting < ApplicationRecord
       desired_retention:,
       weights: data["fsrs_weights"].presence || Fsrs::DEFAULT_WEIGHTS
     )
-  end
-
-  def study_display
-    DISPLAY_DEFAULTS.merge(data["study_display"] || {})
-  end
-
-  def update_study_display!(config)
-    update!(data: data.merge("study_display" => study_display.merge(config)))
   end
 
   def reminders_paused_at = data["reminders_paused_at"].presence&.then { |at| Time.zone.parse(at) }

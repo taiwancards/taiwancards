@@ -43,6 +43,8 @@ module Taiwancards
     config.active_record.encryption.deterministic_key = ENV["ACTIVE_RECORD_ENCRYPTION_DETERMINISTIC_KEY"]
     config.active_record.encryption.key_derivation_salt = ENV["ACTIVE_RECORD_ENCRYPTION_KEY_DERIVATION_SALT"]
 
+    config.solid_errors.enabled = Rails.env.production?
+
     config.generators.system_tests = nil
 
     config.time_zone = "Asia/Taipei"

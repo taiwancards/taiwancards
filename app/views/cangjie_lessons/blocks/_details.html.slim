@@ -1,0 +1,5 @@
+details.rounded-2xl.border.border-border
+  summary.flex.min-h-11.cursor-pointer.items-center.px-4.py-2.font-medium = cangjie_html(block["title"])
+  .space-y-4.px-3.pb-3
+    - block["blocks"].each do |inner|
+      = render("cangjie_lessons/blocks/#{inner["kind"]}", block: inner, lesson: lesson)

@@ -30,6 +30,8 @@ vendor/licenses/.
   Source: https://github.com/gugray/HanziLookupJS
   Hanzi Writer, by David Chanin — MIT License.
   Floating UI — MIT License.
+  MapLibre GL JS — BSD 3-Clause License.
+  PMTiles and Protomaps Basemaps, by Protomaps — BSD 3-Clause License.
   Turbo and Stimulus, by 37signals — MIT License.
   Tailwind CSS, by Tailwind Labs — MIT License.
   tw-animate-css — MIT License.

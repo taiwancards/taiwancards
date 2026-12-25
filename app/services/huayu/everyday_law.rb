@@ -70,8 +70,6 @@ module Huayu
           .reject { |_, rows| rows.empty? }
       end
 
-      def in_topic(topic) = by_topic.fetch(topic, [])
-
       def forms
         raw["forms"].map do |row|
           Form.new(

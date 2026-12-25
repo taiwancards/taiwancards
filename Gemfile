@@ -28,6 +28,7 @@ gem "rexml", require: false
 gem "roo", require: false
 gem "slim-rails"
 gem "solid_cache"
+gem "solid_errors"
 gem "stimulus-rails"
 gem "tailwindcss-rails"
 gem "turbo-rails"

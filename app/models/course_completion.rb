@@ -46,13 +46,12 @@ class CourseCompletion < ApplicationRecord
 
     self.tab = tab.to_s.presence_in(Huayu::CourseLessons::TABS) || self.tab()
     self.score = kept.count { |_key, right| right }
+    self.answers = kept
     if lesson.counts?(kept)
       self.total = kept.size
       self.completed_at = Time.current
-      self.answers = {}
     else
       self.total = lesson.task_count
-      self.answers = kept
     end
 
     changed? ? save! : touch

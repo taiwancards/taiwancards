@@ -290,6 +290,12 @@ de:
       male: männlich
       female: weiblich
   nav:
+    names: "Taiwanische Namen"
+    festivals: "Tempelfeste und Rituale"
+    metro: "MRT in Taiwan"
+    calendar: "Feste und Kalender"
+    medicine: "Medizin und Krankenhaus"
+    games: "Brettspiele"
     for_you: für dich
     filter_placeholder: Bereich suchen
     filter_empty: Nichts gefunden. Versuch es mit einem anderen Wort.
@@ -353,23 +359,14 @@ de:
     pages: "Seiten"
     neighbors: "Zurück und weiter"
     up: "Zurück zum Bereich"
-    radicals: Radikale
     today: Heute
-    typing: Zhuyin-Tipptrainer
-    dictation: Diktat
     group_taiwan: Taiwan
-    group_sounds: Laute
-    group_characters: Schrift
-    group_tocfl: TOCFL
     section_tab:
       theory: Theorie
       by_ear: Nach Gehör
       practice: Üben
       lessons: Lektionen
       trainer: Trainer
-    progress: Fortschritt
-    settings: Einstellungen
-    language: Sprache
     interface_language: "Die Sprache der Oberfläche und aller Inhalte darin. Umgestellt werden nicht nur Buttons und Menüs: Wortbedeutungen, Anmerkungen, Grammatikerklärungen und Analysen sind in jeder Sprache eigens geschrieben und wechseln mit."
     han_font: Schrift der Zeichen
     readings_toggle: Zhuyin und Pinyin
@@ -377,63 +374,32 @@ de:
     audio_rate_hint: "Wiedergabetempo in drei Stufen: normal, ¾ und ½. Beim Verlangsamen wird der Klang gedehnt, ohne dass sich die Tonhöhe ändert – die Töne bleiben also, wo sie sind. Das Tempo gilt für jeden Abspielbutton, bis du es änderst."
     script_setup_hint: "Wie die Sprache angezeigt wird: Zhuyin und Pinyin – und die Sprache, in der du die Website liest."
     readings_hint: "Lesungen über den Zeichen, in drei Stufen: nur Zhuyin, Zhuyin mit Pinyin und gar nichts. Pinyin gibt es nie ohne Zhuyin – in Taiwan liest man mit Zhuyin. Standardmäßig nur Zhuyin; was du wählst, gilt auf jeder Seite, bis du es änderst. Ändert sich ein Ton beim Sprechen, steht der gesprochene da und der Wörterbuchton klein daneben."
-    locale_switch: DE
     textbook: Lehrbuchlektionen
     phrase_drills: Sprechsätze
     stories: Lesesaal
-    course: Kurs
     exams: "TOCFL-Prüfungssaal"
     my_desks: Meine Stapel
     reader: Texte lesen
     graded: Stufenlektüre
-    songs: Lieder
-    placement: Einstufungstest
-    numbers: Zahlen
-    triage: Schnell sichten
-    plan: Prüfungsplan
     hanzi: Wie ein Zeichen aufgebaut ist
     characters: Zeichen
     study: Jetzt lernen
-    handwriting: Durch Zeichnen suchen
     writing: Zeichen schreiben
     pronunciation: Aussprache prüfen
-    tocfl: TOCFL-Wortlisten
-    tbcl: TBCL-Wortlisten
     grammar: Grammatik
-    chengyu: Redewendungen 成語
-    word_pairs: Verwechselbare Wörter
     dict: Wörter und Wendungen
-    cangjie: Cangjie-Trainer
     cangjie_book: Cangjie
-    sentences: Sätze
-    liangci: Zählwörter 量詞
-    zhuci: Modalpartikeln 語氣詞
     phrases: Sprachführer
     notices: Taiwan schwarz auf weiß
     everyday: Alltag
-    variants: Wortschatzunterschiede
-    names: Taiwanische Namen
-    festivals: "Tempelfeste und Rituale"
     laws: "Gesetze im Alltag"
     map: "Karte von Taiwan"
-    metro: MRT in Taiwan
-    calendar: Feste und Kalender
-    medicine: Medizin und Krankenhaus
     culture: Kulturnotizen zu Taiwan
-    games: Brettspiele
     sounds_drill: Zhuyin ↔ Pinyin
-    group_learn: Mein Lernen
-    group_learn_guest: Kurs und Tests
-    group_dictionary: Wörterbuch
-    group_basics: Grundlagen
-    pinyin: Pinyin
     syllables: Silbentabelle
     tones: Töne
     zhuyin_trainer: Zhuyin nach Gehör
     zhuyin: Zhuyin (Bopomofo)
-    tones_sounds: Töne und Laute
-    practice_progress: Mein Fortschritt bei den Lauten
-    group_settings: Einstellungen
     item_lede:
       course: "Eine Geschichte von „Hallo“ bis B1 – Dialoge, echte Umgangssprache, Wörter, Grammatik, Übungen."
       desk: Die Tagesübersicht – wie viel fällig ist, wie viel neu ist, und ein Button, der dich an die richtige Stelle bringt.
@@ -460,7 +426,7 @@ de:
       syllables: "Die vollständige Silbentabelle des Mandarin: welche Kombinationen es wirklich gibt."
       tones: Die vier Töne und der neutrale Ton, was Taiwan anders macht, die Regeln des Tonsandhi.
       hanzi: "Wie ein Zeichen aufgebaut ist: 六書, Komponenten, Lautträger-Reihen, Strichfolge."
-      cangjie-lessons: Das Cangjie-Lehrbuch – vierzig Lektionen von einzelnen Tasten bis zu den Zerlegungsregeln, mit Übungen und Zeichenlisten.
+      cangjie-lessons: "Der Cangjie-Kurs: zweiundvierzig Lektionen, von der ersten Taste bis zu ganzen Sätzen, direkt auf der Seite getippt."
       practice-numbers: Zahlen, Geld, Datumsangaben, Minguo-Jahre und die Fallen rund um 零 und 兩.
       grammar: 582 Satzmuster nach Stufe, jedes mit Analyse, Korpusbeispielen und verwandten Themen.
       zhuci: "Modalpartikeln (語氣詞): was 吧, 啊, 呢 und 嘛 mit einem Satz machen."
@@ -488,7 +454,6 @@ de:
       progress: Die Übersicht, der Wiederholungsverlauf, die Gedächtnisstärke je Fertigkeit und die Liste der Problemkarten.
       settings-edit: Deine eigenen FSRS-Parameter – Behaltensrate, maximales Intervall, Lernschritte.
     tones_drill: Töne nach Gehör
-    profile: Profil
   phrase_drills:
     title: Sprechsätze
     subtitle:
@@ -1153,7 +1118,7 @@ de:
     current: Aktueller Modus
     profile:
       title: Modus und Stufe
-      lede: Der Modus bestimmt die Startseite und die Reihenfolge im Menü „Mein Lernen“; die Stufe bestimmt, wo neue Karten beginnen. Beim Wechseln geht kein Fortschritt verloren.
+      lede: Der Modus bestimmt die Startseite und die Reihenfolge im Menü „Kurs & Karten“; die Stufe bestimmt, wo neue Karten beginnen. Beim Wechseln geht kein Fortschritt verloren.
     options:
       tocfl:
         title: Ich bereite mich auf den TOCFL vor
@@ -2429,54 +2394,49 @@ de:
     how_body: "Diese Belegung ist auf jede Tastatur gedruckt, die in Taiwan verkauft wird, und so tippen die meisten Leute hier. Zum Üben musst du nichts installieren: Drück dieselben Tasten wie auf einer taiwanischen Tastatur, und das Zhuyin erscheint. Es zählt die Position der Taste, nicht ihr Aufdruck: Auf einer deutschen Tastatur liegen deshalb ㄗ auf der Z-Taste und ㄈ auf der Y-Taste, ㄤ auf Ö, ㄦ auf ß und ㄥ auf der Minus-Taste neben der rechten Umschalttaste. Die Töne liegen in der Ziffernreihe: 6 für den 2. Ton, 3 für den 3. Ton, 4 für den 4. Ton und 7 für den neutralen Ton. Der 1. Ton braucht keine eigene Taste. Sobald die Belegung in den Fingern sitzt, ist Mandarin-Tippen keine Sucherei mehr, sondern Muskelgedächtnis – und weil du den Klang tippst, übst du nebenbei die Lesung."
   cangjie:
     title: Cangjie-Eingabe
-    subtitle: Cangjie 5 (五代) – tipp lateinische Tasten und setz daraus die Langzeichen zusammen, wie sie in Taiwan geschrieben werden. Auf der Karte jedes Zeichens steht auch sein Cangjie-Code.
     data_missing: "Die Cangjie-Daten sind noch nicht erzeugt. Ausführen: rake huayu:import_cangjie"
     output_placeholder: Cangjie-Codes hier tippen …
     code: Code
     hint: Tipp Buchstaben, um einen Code zu bilden, dann die Leertaste (oder eine Zahl), um ein Zeichen zu wählen. Die Rücktaste ändert den Code, Esc löscht ihn.
   cangjie_lessons:
     title: Cangjie
-    map: Die Belegung
-    map_lede: "Vierundzwanzig Buchstaben in vier Familien: Natur, Striche, Körper, Formen. Drück eine Taste, um ihre Lektion zu öffnen."
-    empty: Das Cangjie-Lehrbuch ist noch nicht erzeugt.
+    map: Die Tastatur
+    map_lede: Auf jeder Taste liegen ein Zeichen und die Formen, die mit ihm verwandt sind. Tipp auf eine Taste, um ihre Lektion zu öffnen.
+    empty: Der Cangjie-Kurs ist noch nicht erzeugt.
     trainer_cta: Auf der Cangjie-Tastatur üben
-    bank: Zeichen dieser Lektion
+    words: Wörter aus dieser Lektion
+    quiz_title: Teste dich
+    quiz_lede: Tipp jeden Code und schließ ihn mit der Leertaste ab. Was danebengeht, kommt am Ende noch einmal dran.
     index_title: Alle Zeichen auf dieser Taste
-    index_lede: Die Standardliste 常用國字 (4807 Zeichen mit Cangjie-Code), gefiltert nach der Taste, mit der ein Code beginnt – genau wie die Abschnitte 日部…卜部 im Handbuch selbst. Sortiert zuerst nach Häufigkeit im Korpus, dann nach TBCL-Stufe. Die Markierung rechts zeigt die TOCFL-Stufe.
-    walkthrough: Schritt für Schritt
-    compare: Richtig und falsch
-    drills:
-      title: Üben
-      shape: Form
-      shape_question: Auf welcher Taste liegt diese Form?
-      first: Erste Taste
-      first_question: Mit welcher Taste beginnt der Code?
-      split: Zerlegen
-      split_question: Wie zerfällt dieses Zeichen in Teile?
-      which: Erkennen
-      which_question: Welches dieser Zeichen enthält diese Form?
-      code: Tippen
-      code_question: Tipp den Code für dieses Zeichen.
-      right: Richtig
-      wrong: "Die Antwort lautet:"
-      done: Fertig
-      check: Prüfen
+    index_lede: Zeichen, deren Code mit dieser Taste beginnt, die häufigsten zuerst. Die Markierung zeigt die TOCFL-Stufe.
+    type_here: Hier tippen
+    show_me: Zeig’s mir
+    next: Weiter
+    again: Noch einmal
+    mark_done: Abhaken
+    passed: Erledigt
+    returns: Lektion %{number}
+    devices: Geräte
+    punctuation: "Satzzeichen:"
+    resume:
+      start: Fang hier an
+      back: Weitermachen, wo du aufgehört hast
+    pad:
+      label: Cangjie-Tastatur
+      candidates: Vorschläge und Satzzeichen
+      fold: Tastatur ausblenden
+      marks: Satzzeichen
+      space: Leertaste
       next: Weiter
-      restart: Von vorn
-      best: "Bestes Ergebnis:"
+    ladder:
+      title: Die Leiter
+      lede: Wähl eine Stufe mit fünfzig Zeichen. Die, die du am wenigsten kannst, kommen zuerst.
     speed:
       title: Schnelltippen
-      lede: "Die Zeichen, aus denen fast jeder Satz besteht: 的, 是, 在, 我, 不, 了 und Co. Tipp jeden Code, so schnell du kannst – der Trainer bringt die häufigsten, am wenigsten geübten Zeichen und verfolgt dein Tempo von Runde zu Runde."
+      lede: Zwanzig Zeichen pro Runde, die am wenigsten geübten zuerst. Tipp den Code und drück die Leertaste. Dein Tempo wird von Runde zu Runde gemessen.
       mode_core: Die häufigsten
       mode_exam: Novice 1–2 und A1
       start: Runde starten
-      again: Noch eine Runde
-      wrong: "Der Code lautet:"
-      done: Runde geschafft
-      pace: Tempo
-      pace_unit: Zeichen/min
-      rounds: Runden
-      delta: im Vergleich zu früheren Runden
     progress:
       title: Dein Fortschritt
       lessons: Lektionen
@@ -2484,6 +2444,38 @@ de:
       chars: Getippte Zeichen
       pace: Tempo, Zeichen/min
       device: Der Fortschritt wird in diesem Browser auf diesem Gerät gespeichert.
+    tasks:
+      type_question: Tipp dieses Zeichen, dann die Leertaste.
+      line_question: Tipp Zeichen für Zeichen, nach jedem die Leertaste.
+      ask_cut: Wo ist der Schnitt?
+      ask_reading: Welcher Code stimmt?
+      ask_key: Auf welcher Taste liegt diese Form?
+      not_this: "Nicht so:"
+      cut_none: Dieses Zeichen ist unteilbar. Lies seine Stücke der Reihe nach.
+      cut_head: Kopf
+      cut_body: Rumpf
+      type_again: Jetzt tippst du es selbst.
+      code_is: "Der Code lautet:"
+      candidate: Die Leertaste nimmt %{other}. Für %{char} drück %{place}.
+      mark_next: Jetzt kommt %{mark} aus der Reihe mit den Satzzeichen. Die Leertaste brauchst du dafür nicht.
+      mistake_order: Die richtigen Tasten, aber in anderer Reihenfolge. Außen kommt vor innen, oben vor unten, links vor rechts.
+      mistake_letter: Das Zeichen einer Taste braucht nur eine Taste.
+      mistake_pair: Diese Form ist ein festes Paar. Sie braucht immer dieselben zwei Tasten.
+      mistake_long: Zu viele Tasten. Ein Kopf gibt höchstens zwei, ein Rumpf drei.
+      mistake_long_head: Zu viele Tasten für den Kopf. Er gibt sein erstes und sein letztes Stück.
+      mistake_long_body: Zu viele Tasten für den Rumpf. Er gibt sein erstes, sein zweites und sein letztes Stück.
+      mistake_long_whole: Zu viele Tasten. Ein unteilbares Zeichen gibt sein erstes, zweites, drittes und letztes Stück.
+      mistake_short: "Ein Stück fehlt: %{name}."
+      mistake_short_plain: Ein Stück fehlt.
+      mistake_other: Schau dir die Stücke noch einmal an.
+      returning: Noch einmal, was danebenging.
+      done: Fertig
+      best: "Bestes Ergebnis: %{right} / %{total}"
+      another_round: Noch eine Runde
+      pace: Tempo
+      pace_unit: Zeichen/min
+      rounds: Runden
+      delta: im Vergleich zu früheren Runden
   tocfl:
     approximate: "≈TOCFL %{n}"
     approximate_hint_tbcl: Steht nicht auf der TOCFL-Liste. Übernommen aus TBCL-Stufe %{grade}, deren Wörter meist auf %{n} vorkommen.
@@ -3298,12 +3290,28 @@ de:
         due_cards: Karten warten (2 Tage)
         still_due: Karten warten (7 Tage)
         scheduled: Nach eigenem Zeitplan
+    course:
+      title: "Lehrbuch"
+      lede: "Wer das Lehrbuch wie durcharbeitet: Rückmeldungen, Lektionen, Antworten und Seitenwechsel. Admins sind nicht mitgezählt."
+      learners: "Lernende"
+      learner: "Lernende"
+      finished: "Abgeschlossen"
+      started: "Begonnen"
+      right: "Richtig"
+      last: "Zuletzt"
+      feedback: "Rückmeldungen"
+      lessons: "Lektionen"
+      lesson: "Lektion"
+      opened: "Geöffnet"
+      guest_views: "Aufrufe von Gästen"
+      hard: "Häufigste Fehler"
+      task: "Aufgabe"
+      wrong: "Falsch"
+      answers: "%{right} von %{total} richtig"
+      moves: "Seitenwechsel der letzten %{days} Tage"
+      exam: "Prüfung"
     reviews:
       title: Kartenwiederholungen
-      lessons:
-        title: Bewertungen der Lektionen
-        lesson: Lektion
-        reports: Gemeldete Fehler
       lede: "Welche Karten jede lernende Person gewischt hat, nach ihrem eigenen Kalendertag. Aufgeführt sind nur Tage mit mindestens einer Wiederholung; jede Karte zeigt, wie sie an diesem Tag lief."
       from: Von
       to: Bis
@@ -3340,6 +3348,8 @@ de:
         measure_word: Zählwörter
         grammar: Grammatik
         particle: Partikeln
+    errors:
+      title: Fehler
     traffic:
       title: Zugriffe
       lede: "%{count} Seitenaufrufe in %{days} Tagen, im Browser gezählt: Bots ohne JavaScript sind nicht dabei. Pfade, die mit site: beginnen, gehören zur statischen Website."
@@ -4188,7 +4198,7 @@ de:
     desk_html: "<p>Die Startseite richtet sich nach dem Modus, den du gewählt hast. <strong>TOCFL</strong> zeigt den Countdown bis zur Prüfung, deinen Stand pro Stufe, die offiziellen TOCFL-Prüfungen und die Grammatik der Stufe. <strong>Eigene Wörter</strong> zeigt die Wiederholungen deiner eigenen Stapel und einen schnellen Weg, Wörter aus dem Unterricht hinzuzufügen. <strong>Unsere Methode</strong> zeigt deine nächste Lektion (zuerst die ersten Schritte mit Lauten und Zhuyin, dann den Kurs) und dazu die Karten des Tages. Den Modus wechselst du im Profil oder über den Link „ändern“ neben der Überschrift.</p><p>Die Zähler: <strong>fällig</strong> heißt, wie viele Karten heute laut FSRS-Plan dran sind, <strong>neu</strong>, wie viele neue Wörter du heute noch dazunehmen kannst (das Tagespensum kommt aus deinem Prüfungsplan, ohne Plan aus den Einstellungen), und <strong>im Stapel</strong>, wie viele Wörter überhaupt im Spiel sind. Der große Button startet immer eine Runde mit deinen Karten: erst die Wiederholungen, dann neue Wörter.</p>"
     progress_html: "<p>Die <strong>Serie</strong> zählt, an wie vielen Tagen in Folge du wiederholt hast. Ein Tag geht von Mitternacht bis Mitternacht in der Zeitzone deines Geräts; wenn du verreist, bleiben die schon gezählten Tage, wie sie sind. Nach 30 Tagen in Folge beendet eine Pause von bis zu 2 Tagen die Serie nicht mehr, nach 90 Tagen in Folge ohne Ruhetag eine Pause von bis zu 4 Tagen. Ruhetage werden nicht mitgezählt, und nach einem Ruhetag beginnt die Zählung bis zum nächsten von vorn. Die <strong>Behaltensrate</strong> ist der Anteil von „Gewusst“ oder besser unter den Karten, die laut FSRS fällig waren: Liegt sie deutlich unter dem Zielwert in den Einstellungen, sind die Abstände zu lang.</p><p>Zustände: <strong>Neu</strong> wurde noch nie gezeigt, <strong>Wird gelernt</strong> steckt noch in den Lernschritten, <strong>Jung</strong> hat einen Abstand unter drei Wochen, <strong>Gefestigt</strong> darüber. <strong>Problemkarten</strong> sind die, die du immer wieder vergisst; sie gezielt neu zu lernen ist günstiger, als sie weiter durch den Plan laufen zu lassen.</p>"
     plan_html: "<p>Nenne eine TOCFL-Zielstufe und ein Datum, und die App rechnet aus, wie viel neuer Stoff pro Tag nötig ist, um die Stufe bis dahin abzuschließen. Das Pensum wird täglich aus dem bereits Gelernten neu berechnet; ein ausgelassener Tag wirft den Plan also nicht um, er hebt das Pensum nur etwas an.</p><p>Ist das Pensum nicht zu schaffen, wird es orange markiert: Bis zu diesem Datum lässt sich die Stufe nicht abschließen. Verschieb dann das Datum oder nimm dir eine niedrigere Stufe vor.</p>"
-    cangjie_lessons_html: "<p>Cangjie ist die taiwanische Art, Langzeichen nach ihrer Form statt nach ihrem Klang zu tippen: Ein Zeichen wird in sichtbare Teile zerlegt, und jedem Teil entspricht eine Buchstabentaste. Dieses Lehrbuch behandelt nur die fünfte Generation der Methode (倉頡五代) – nicht Cangjie 3 und nicht das vereinfachte Cangjie.</p><p>Die Reihenfolge: zuerst vier Lektionen dazu, wie ein Code aufgebaut ist, dann je eine Lektion für jede der sechsundzwanzig Tasten, dann die Zerlegungsregeln und die geschlossenen Ausnahmelisten. Am Ende stehen Taiwans eigene Zeichen und der gesamte Stoff von Novice 1–2.</p><p>Jede Lektion hat ihre eigenen Übungen: die Taste zu einer Form nennen, die erste Taste eines Zeichens nennen, die richtige Zerlegung wählen und einen vollständigen Code tippen. Freies Tippen gibt es getrennt davon im <strong>Cangjie-Trainer</strong> unter „Üben“.</p>"
+    cangjie_lessons_html: "<p>Mit Cangjie tippst du Zeichen nach ihrer Form, nicht nach ihrem Klang: Ein Zeichen wird in sichtbare Stücke geschnitten, und jedes Stück ist eine Taste. Ein Code hat höchstens fünf Tasten, die Leertaste schließt ihn ab.</p><p>Der Kurs fängt bei null an. Die ersten Zeichen tippst du schon in der ersten Minute, danach bringt jede Lektion eine neue Taste oder eine neue Regel, die nützlichsten zuerst. Wörter und Sätze kommen, sobald du die Tasten dafür kennst.</p><p>Tippen kannst du überall auf der Seite: auf deiner eigenen Tastatur oder mit den Tasten auf dem Bildschirm. Frei tippen kannst du im <strong>Cangjie-Trainer</strong>.</p>"
     names_html: "<p>Dieser Bereich erklärt, wie ein taiwanischer Name aufgebaut ist, und zeigt, was in Taiwan tatsächlich verwendet wird – mit Zahlen. Die Familiennamen stammen aus dem Haushaltsregister, die Vornamen aus einer eigenen Liste von rund achtzehntausend realen Personen. Einen Namen denkt er sich nicht für dich aus: Die Wahl ist persönlich und wird meist mit einem taiwanischen Freund oder einer Lehrkraft getroffen.</p><p>Der <strong>Familienname</strong> besteht aus einem Zeichen, wird vererbt und steht vor dem Vornamen; Familiennamen aus zwei Zeichen gibt es, sie sind aber selten. Der <strong>Vorname</strong> hat ein oder zwei Zeichen, die die Familie aussucht, meist zwei. Die Reihenfolge ändert sich nie: Auf Mandarin steht der Familienname immer vorn, egal, was im Pass steht, und du sprichst jemanden mit Familienname und Titel an, bis er dir etwas anderes anbietet.</p><p>Im Tab „Namen finden“ werden die Zeichen nach denselben Zahlen bewertet, die der zweite Tab zeigt: Häufigkeit nach Generation, Tonmuster, wie fest ein Paar zusammengehört, und Strichzahl. Heraus kommen fünf Vorschläge mit Begründung – eine Auswahl, über die man wirklich reden kann.</p>"
     desks_html: "<p>Ein Stapel entsteht aus allem, was du einfügst: einer Liste mit einem Wort pro Zeile, einer Liste mit Kommas oder einfach Fließtext – das System erkennt es selbst. Du kannst auch eine Datei hochladen oder die Wörter aus einem Lied übernehmen.</p><p>Der entscheidende Unterschied zu Anki: <strong>Du tippst nie Übersetzungen ein</strong>. Lesung, Bedeutung, Zerlegung der Zeichen und Audio kommen alle aus unserem Wörterbuch. Du lieferst nur die Wörter.</p><p>Bevor der Stapel angelegt wird, siehst du eine Vorschau: wie viele Karten entstehen, was doppelt war und was nicht im Wörterbuch steht. Die Einträge sind nach Schwierigkeit sortiert, die leichtesten zuerst. Kennst du die ganze Liste schon, schickt ein Button sie in die Langzeitwiederholung statt in die Warteschlange für neue Karten.</p>"
     hanzi_html: Diese Seite nimmt ein Zeichen auseinander und zeigt, was du mit den Teilen anfangen kannst. Der Bedeutungsträger verweist auf ein Bedeutungsfeld, der Lautträger auf eine ungefähre Lesung. In unseren eigenen Daten trifft der Lautträger den Reim etwa in vier von fünf Fällen, ein unbekanntes Zeichen lässt sich also oft schon beim ersten Versuch lesen. Öffne die Abschnitte einzeln.

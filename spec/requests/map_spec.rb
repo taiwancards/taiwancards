@@ -33,6 +33,15 @@ RSpec.describe "Map of Taiwan" do
     )
   end
 
+  it "shows a picture with its credit until the map is opened" do
+    get(map_path)
+
+    poster = Nokogiri::HTML(response.body).at_css("[data-map-target=poster]")
+    expect(poster.at_css("img")["src"]).to(match(%r{map/taiwan-\h{8}\.webp}))
+    expect(poster.at_css("button").text.strip).to(eq(I18n.t("map.open")))
+    expect(poster.at_css("a")["href"]).to(eq("https://www.openstreetmap.org/copyright"))
+  end
+
   it "finds places with coordinates by characters, pinyin and English" do
     place(
       "九份",

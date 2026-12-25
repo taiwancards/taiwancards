@@ -33,6 +33,13 @@ RSpec.describe ActivityEvent do
     expect(described_class.count).to(eq(2))
   end
 
+  it "records every course page, each one once in the window" do
+    2.times { track(controller: "course", action: "show", path: "/course/one") }
+    track(controller: "course", action: "show", path: "/course/two")
+
+    expect(described_class.pluck(:path)).to(contain_exactly("/course/one", "/course/two"))
+  end
+
   it "keeps users apart" do
     other = create(:user)
     track

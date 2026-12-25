@@ -31,23 +31,27 @@ RSpec.describe "Section tabs" do
     end
   end
 
-  it "marks the parent item and its group in the header on a page that is only a tab" do
+  it "marks the open page and its group in the header" do
     {
-      zhuyin_training_path => [I18n.t("nav.group_sounds"), practice_zhuyin_path],
-      tones_drill_path => [I18n.t("nav.group_sounds"), tones_path],
-      hanzi_path => [I18n.t("nav.group_characters"), writing_path],
-      cangjie_path => [I18n.t("nav.group_characters"), cangjie_lessons_path]
-    }.each do |path, (group_label, item_path)|
+      zhuyin_training_path => "speech",
+      tones_drill_path => "speech",
+      hanzi_path => "writing",
+      cangjie_path => "writing",
+      study_plan_path => "study"
+    }.each do |path, group|
       get(path)
+      follow_redirect! if response.redirect?
 
       header = page.at_css("nav.sticky")
-      active_groups = header.css("button").select { |button| button["class"].include?("border-primary") }
-      expect(active_groups.map { |button| button.text.strip }).to(eq([group_label]), path)
-      active_items = header.css("[data-menu-target='panel'] a").select { |link|
-        link["class"].include?("bg-muted text-foreground")
-      }
-      expect(active_items.pluck("href")).to(eq([item_path]), path)
+      active = header.css("button").select { |button| button["class"].include?("border-primary") }
+      expect(active.map { |button| button.text.strip }).to(eq([I18n.t("nav.menu.groups.#{group}")]), path)
     end
+
+    get(cangjie_path)
+    current = page.css("nav.sticky [data-menu-target='panel'] a").select { |link|
+      link["class"].include?("bg-muted text")
+    }
+    expect(current.pluck("href")).to(eq([cangjie_path]))
   end
 
   it "keeps the strip off pages that are not part of a section" do
@@ -67,11 +71,9 @@ RSpec.describe "Section tabs" do
     expect(page.css("main a[href='#{cangjie_path}']").size).to(eq(1))
   end
 
-  it "lists every tab under its item on the More screen" do
+  it "lists every page of a section on the More screen" do
     get(menu_path)
 
-    sections.each do |label, paths|
-      expect(strip(label).css("a").pluck("href")).to(eq(paths))
-    end
+    expect(page.css("main a").pluck("href")).to(include(*sections.values.flatten))
   end
 end

@@ -764,13 +764,6 @@ module Pronunciation
         values.empty? ? nil : DTW::Statistics.median(values)
       end
 
-      def window_median(curve, range)
-        return nil if curve.nil? || curve.length < 8
-
-        values = range.filter_map { |i| curve[i] }.select { |v| v.to_f > 0.0 }
-        values.empty? ? nil : DTW::Statistics.median(values)
-      end
-
       def over(value, base)
         return nil if value.nil? || base.nil? || base <= 0.0
 

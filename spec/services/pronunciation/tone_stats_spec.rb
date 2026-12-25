@@ -30,14 +30,6 @@ RSpec.describe Pronunciation::ToneStats do
     expect(rows.find { |r| r[:initial] == "j" }).to(eq({initial: "j", total: 1, correct: 0}))
   end
 
-  it "reports the weakest components once there is enough data" do
-    25.times { practice("xue2", parts: {"tone" => 40, "final" => 90}) }
-
-    weakest = described_class.new(user).weakest_components
-    expect(weakest.first[:component]).to(eq("tone"))
-    expect(weakest.first[:average]).to(eq(40.0))
-  end
-
   it "does not read other users' skills" do
     practice("xue1", level: "red", heard: "xue4")
     expect(described_class.new(create(:user)).confusions).to(be_empty)

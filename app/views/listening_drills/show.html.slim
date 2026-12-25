@@ -5,7 +5,7 @@
     h1.text-2xl.font-bold.tracking-tight = t("listening_drill.title")
     p.mt-1.max-w-3xl.text-sm.text-muted-foreground = t("listening_drill.lede")
 
-  nav.-mx-4.flex.gap-1.overflow-x-auto.px-4 class="md:mx-0 md:flex-wrap md:px-0" aria-label=t("listening_drill.sets_label")
+  nav.-mx-4.flex.gap-1.scroll-quiet.overflow-x-auto.px-4 class="md:mx-0 md:flex-wrap md:px-0" aria-label=t("listening_drill.sets_label")
     - @sets.each_with_index do |set, index|
       - active = set == @set
       = link_to practice_listening_path(set:), aria: {current: (active ? "page" : nil)},

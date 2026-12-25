@@ -36,17 +36,11 @@ module Huayu
       :cohorts,
       :lean
     ) do
-      def leans_male? = lean && lean > 0.65
-
-      def leans_female? = lean && lean < 0.35
-
       def per_mille(cohort) = cohorts[cohort].to_f
 
       def meaning(locale) = Locales.pick(Locales::STORED.to_h { |key| [key, public_send(key)] }, locale)
 
       def leans = first == second ? "any" : (first > second ? "first" : "second")
-
-      def share_first = count.zero? ? 0 : (first.to_f / count)
     end
 
     Pair = Data.define(:text, :count, :pmi)

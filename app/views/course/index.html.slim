@@ -40,7 +40,7 @@
       data-tabs-active-class="border-primary bg-primary text-primary-foreground shadow-sm"
       data-tabs-inactive-class="border-border bg-card text-foreground hover:bg-muted"
       data-action="hashchange@window->tabs#follow" ]
-      nav.overflow-x-auto aria-label=t("course.title")
+      nav.scroll-quiet.overflow-x-auto aria-label=t("course.title")
         .flex.flex-wrap.gap-1.5 class="sm:flex-nowrap sm:gap-2" role="tablist"
           - if Huayu::StarterTrack.available?
             = render("course/starter_tab", starter: @starter)

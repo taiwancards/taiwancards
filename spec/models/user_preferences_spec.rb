@@ -68,6 +68,39 @@ RSpec.describe User do
     end
   end
 
+  describe "two requests of one learner that overlap" do
+    before { user.save! }
+
+    let(:earlier) { described_class.find(user.id) }
+
+    it "keeps what the other request saved in the meantime" do
+      earlier
+      user.record_character_parts_round!("radical", 1, [3, 5])
+      earlier.record_practice_run!(:tones)
+
+      expect(user.reload.character_parts_results).to(eq("radical" => {"1" => [3, 5]}))
+      expect(user.practice_runs).to(eq("tones" => 1))
+    end
+
+    it "removes only the keys the reset took away" do
+      user.update!(prefs: {"level" => "3", "goal" => "exam"})
+      earlier
+      user.record_practice_run!(:tones)
+      earlier.update!(prefs: earlier.prefs.slice("goal"))
+
+      expect(user.reload.prefs).to(eq("goal" => "exam", "practice_runs" => {"tones" => 1}))
+    end
+
+    it "keeps newer values when one preference is stored without validations" do
+      earlier
+      user.record_practice_run!(:tones)
+      earlier.confirm_adult!
+
+      expect(user.reload.practice_runs).to(eq("tones" => 1))
+      expect(user).to(be_adult)
+    end
+  end
+
   describe "counters kept in prefs" do
     it "accumulates phonetic misses and drops the ones that fall to zero" do
       user.save!

@@ -71,10 +71,6 @@ class ContentSource < ApplicationRecord
     publishable? && (enabled? || enabled_for_admins?)
   end
 
-  def total_items
-    sentences_count + collocations_count + audio_count + translations_count
-  end
-
   private
 
   def forget_visibility_cache

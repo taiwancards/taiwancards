@@ -1,0 +1,4 @@
+section.space-y-2
+  - if block["lead"]
+    p.max-w-3xl.font-medium.leading-relaxed = cangjie_html(block["lead"])
+  = render("cangjie_lessons/bench", tasks: block["chars"].map { |char| {"kind" => "type", "char" => char} })

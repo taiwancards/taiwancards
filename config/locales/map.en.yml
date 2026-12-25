@@ -9,6 +9,7 @@ en:
     failed: "The map could not be loaded. Please refresh the page."
     close: "Close"
     open_entry: "Open in the dictionary"
+    open: "Open the map"
     show: "Show on the map"
     elevation: "%{meters} m"
     disputed: "Administered by Japan. Taiwan and China also claim sovereignty over the islands."

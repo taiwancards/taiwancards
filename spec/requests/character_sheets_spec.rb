@@ -94,6 +94,14 @@ RSpec.describe "Level character table", :no_auth do
     expect(response).to(have_http_status(:not_found))
   end
 
+  it "carries the name and the address of the site for the printed pages" do
+    get("/ru/tbcl/1/characters")
+
+    page = Nokogiri::HTML(response.body)
+    expect(page.at_css(".print-mark-fixed a").text).to(start_with("TaiwanCards · "))
+    expect(page.at_css("tfoot.print-mark-space")).to(be_present)
+  end
+
   it "renders every interface language" do
     Locales::ALL.each do |locale|
       get("/#{locale}/tbcl/1/characters")

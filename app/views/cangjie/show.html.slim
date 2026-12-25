@@ -16,28 +16,22 @@
 
       textarea.w-full.rounded-xl.border.border-border.bg-card.px-4.py-3.text-2xl.leading-relaxed[
         lang="zh-TW" rows="3" placeholder=t("cangjie.output_placeholder") aria-label=t("cangjie.output_placeholder")
-        autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false"
+        inputmode="none" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false"
         data-cangjie-target="output" data-action="keydown->cangjie#keydown beforeinput->cangjie#beforeinput" ]
 
-      .flex.items-center.gap-3.text-sm
-        span.text-muted-foreground = t("cangjie.code") + ":"
-        span.font-mono.text-lg.uppercase.tracking-widest.min-w-16 data-cangjie-target="code"
-        span.text-lg lang="zh-TW" data-cangjie-target="radicals"
-      .flex.flex-wrap.gap-1.min-h-9 data-cangjie-target="candidates"
-
-      .space-y-1.select-none
-        = render("shared/cangjie_keys", action: "cangjie#press", glyph_class: "text-lg",
-          key_class: "h-12 w-8 hover:bg-muted active:bg-primary/20 sm:h-14 sm:w-14",
-          attrs: {"data-cangjie-target" => "key"})
-        .flex.justify-center.pt-1 class="gap-0.5 sm:gap-1"
-          button.flex.items-center.justify-center.rounded-lg.border.border-border.bg-card.text-lg.transition-colors[
-            type="button" class="h-12 w-14 hover:bg-muted active:bg-primary/20 sm:h-12 sm:w-20"
-            aria-label=t("search.backspace") data-action="cangjie#backspace" ] ⌫
-          button.flex.h-12.flex-1.items-center.justify-center.rounded-lg.border.border-border.bg-card.text-lg.transition-colors[
-            type="button" class="max-w-72 hover:bg-muted active:bg-primary/20"
-            aria-label=t("search.space") data-action="cangjie#space" ] ␣
-          button.flex.items-center.justify-center.rounded-lg.border.border-border.bg-card.text-lg.transition-colors[
-            type="button" class="h-12 w-14 hover:bg-muted active:bg-primary/20 sm:h-12 sm:w-20"
-            aria-label=t("search.clear_field") data-action="cangjie#clear" ] ✕
+      .sticky.z-20.-mx-4.space-y-1.border-t.border-border.bg-background.pt-1[
+        class="px-1.5 pb-1.5 bottom-[calc(3.5rem+env(safe-area-inset-bottom))] md:static md:mx-0 md:border-0 md:p-0" ]
+        .flex.h-8.items-center.gap-3.text-sm
+          span.text-muted-foreground = t("cangjie.code") + ":"
+          span.font-mono.text-lg.uppercase.tracking-widest.min-w-16 data-cangjie-target="code"
+          span.text-lg lang="zh-TW" data-cangjie-target="radicals"
+        .cj-strip data-cangjie-target="candidates"
+        - press = "pointerdown->cangjie#hold touchend->cangjie#quiet click->cangjie#tap"
+        .cj-keys.mx-auto.max-w-2xl
+          = render("shared/cangjie_keys", action: press, attrs: {"data-cangjie-target" => "key"})
+          .cj-row
+            button.cj-key.cj-key-side.text-lg type="button" aria-label=t("search.clear_field") data-action="cangjie#clear" ✕
+            button.cj-key.cj-key-wide.text-lg type="button" aria-label=t("search.space") data-action=press ␣
+            button.cj-key.cj-key-side.text-lg type="button" aria-label=t("search.backspace") data-role="erase" data-action=press ⌫
 
       p.text-center.text-xs.text-muted-foreground = t("cangjie.hint")

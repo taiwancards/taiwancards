@@ -229,15 +229,13 @@ class User < ApplicationRecord
   def confirm_adult!
     return if adult?
 
-    self.adult_confirmed_at = Time.current.iso8601
-    update_columns(prefs:)
+    store_prefs(adult_confirmed_at: Time.current.iso8601)
   end
 
   def reach_door!(door)
     return if entry_door.nil? || entry_door != door.to_s || door_reached_at.present?
 
-    self.door_reached_at = Time.current.iso8601
-    update_columns(prefs:)
+    store_prefs(door_reached_at: Time.current.iso8601)
   end
 
   def language_step? = !language_chosen? && !start_chosen?
@@ -245,8 +243,7 @@ class User < ApplicationRecord
   def setup_pending? = !goal_chosen? || (!start_chosen? && Onboarding::Start::OPTIONAL_FOR.exclude?(goal))
 
   def choose_language!(code)
-    self.language_chosen = true
-    update_columns(locale: code, prefs:)
+    store_prefs({language_chosen: true}, {locale: code})
   end
 
   def goal_chosen?
@@ -357,10 +354,6 @@ class User < ApplicationRecord
 
   def beginner?
     level_grade.zero? && %w[characters experienced].exclude?(start_level)
-  end
-
-  def knows_phonetics?
-    level != "zero"
   end
 
   def start_chosen?

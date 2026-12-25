@@ -3,10 +3,11 @@
 module Huayu
   class CopybookLayout
     WIDTH = 190
-    HEIGHT = 276
+    HEIGHT = 280
     HEAD = 8
     FOOT = 8
-    BODY = HEIGHT - HEAD - FOOT
+    MARK = 4
+    BODY = HEIGHT - HEAD - FOOT - MARK
     PEN_WIDTH = 168
     BORDER = 0.4
     RULER = 100

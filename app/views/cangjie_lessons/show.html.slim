@@ -1,6 +1,8 @@
-- content_for(:title, @lesson.title_for(I18n.locale))
+- content_for(:title, HanScript.plain(@lesson.title_for(I18n.locale)))
 
-.py-6.space-y-6.pinyin-locked.zhuyin-locked data-controller="cangjie-progress"
+.cj-course.py-6.space-y-6.pinyin-locked.zhuyin-locked[
+  data-controller="cangjie-progress cangjie-pad" data-cangjie-progress-slug-value=@lesson.slug
+  data-action="cangjie-tasks:activate->cangjie-pad#attach cangjie-tasks:change->cangjie-pad#update keydown@document->cangjie-pad#keydown turbo:before-cache@document->cangjie-pad#park" ]
   nav.flex.flex-wrap.items-center.justify-between.gap-3.text-sm aria-label=t("nav.up")
     = link_to "← #{t("cangjie_lessons.title")}", cangjie_lessons_path, class: "inline-flex min-h-11 items-center text-muted-foreground hover:text-foreground md:min-h-0"
     span.rounded-full.border.border-border.px-2.text-xs.text-muted-foreground class="py-0.5"
@@ -10,27 +12,36 @@
     .flex.flex-wrap.items-center.gap-4
       - if @lesson.letter?
         .flex.size-16.shrink-0.flex-col.items-center.justify-center.rounded-2xl[
-          lang="zh-TW" class=cangjie_group_tint(cangjie_group_for(@lesson.key)&.id) ]
-          span.text-3xl.font-semibold.leading-none = @lesson.letter
+          class=cangjie_group_tint(cangjie_group_for(@lesson.key)&.id) ]
+          span.text-3xl.font-semibold.leading-none lang="zh-TW" = @lesson.letter
           span.font-mono.uppercase.leading-none class="mt-1 text-xs" = @lesson.key
-      h1.text-2xl.font-bold.tracking-tight = @lesson.title_for(I18n.locale)
-    p.max-w-3xl.text-sm.leading-relaxed.text-muted-foreground = @lesson.lede_for(I18n.locale)
+      h1.min-w-0.flex-1.text-2xl.font-bold.tracking-tight = cangjie_html(@lesson.title)
+    p.max-w-3xl.leading-relaxed.text-muted-foreground = cangjie_html(@lesson.lede)
+
+  = render("cangjie_lessons/data", chars: cangjie_lesson_chars(@lesson))
 
   - @lesson.blocks.each do |block|
     = render("cangjie_lessons/blocks/#{block["kind"]}", block: block, lesson: @lesson)
 
-  - if @lesson.bank.any?
-    section.space-y-2
-      h2.text-sm.font-semibold.uppercase.tracking-wide.text-muted-foreground = t("cangjie_lessons.bank")
-      .flex.flex-wrap.gap-2
-        - @lesson.bank.each do |entry|
-          = render("cangjie_lessons/chip", entry: entry, size: "text-xl")
+  - if @lesson.ladder?
+    = render("cangjie_lessons/ladder", lesson: @lesson)
+
+  - if @lesson.words.any?
+    section.space-y-3
+      h2.text-lg.font-semibold = t("cangjie_lessons.words")
+      = render("cangjie_lessons/bench", tasks: cangjie_steps([{"kind" => "line", "items" => @lesson.words}]))
+
+  - if @lesson.quiz.any?
+    = render("cangjie_lessons/quiz", lesson: @lesson)
+  - elsif !@lesson.ladder?
+    .flex.min-h-11.items-center
+      button.min-h-11.rounded-lg.bg-primary.px-5.text-sm.font-medium.text-primary-foreground[
+        type="button" data-cangjie-progress-target="finish" data-action="cangjie-progress#finish" ]
+        = t("cangjie_lessons.mark_done")
+      p.font-medium.text-emerald-700 hidden=true data-cangjie-progress-target="done" = "✓ #{t("cangjie_lessons.passed")}"
 
   - if @lesson.index.any?
     = render("cangjie_lessons/index", lesson: @lesson)
-
-  - if @lesson.drills.any?
-    = render("cangjie_lessons/drills", lesson: @lesson)
 
   = link_to cangjie_path, class: "flex items-center justify-between gap-3 rounded-xl border border-border bg-card px-4 py-3 text-sm transition-colors hover:bg-muted" do
     span.flex.items-center.gap-2
@@ -40,8 +51,14 @@
 
   nav.flex.justify-between.gap-3.text-sm aria-label=t("nav.neighbors")
     - if @previous
-      = link_to "← #{@previous.title_for(I18n.locale)}", cangjie_lesson_path(@previous), class: "inline-flex min-h-11 items-center text-muted-foreground hover:text-foreground md:min-h-0"
+      = link_to cangjie_lesson_path(@previous), class: "inline-flex min-h-11 items-center gap-1 text-muted-foreground hover:text-foreground md:min-h-0" do
+        span aria-hidden="true" ←
+        span = cangjie_html(@previous.title)
     - else
       span
     - if @next
-      = link_to "#{@next.title_for(I18n.locale)} →", cangjie_lesson_path(@next), class: "inline-flex min-h-11 items-center text-right text-muted-foreground hover:text-foreground md:min-h-0"
+      = link_to cangjie_lesson_path(@next), class: "inline-flex min-h-11 items-center gap-1 text-right text-muted-foreground hover:text-foreground md:min-h-0" do
+        span = cangjie_html(@next.title)
+        span aria-hidden="true" →
+
+  = render("cangjie_lessons/pad", taught: @lesson.taught)

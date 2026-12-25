@@ -2,6 +2,6 @@
 - marks = "after:absolute after:right-1.5 after:top-1 after:text-sm after:font-bold data-[state=right]:after:text-emerald-600 data-[state=right]:after:content-['✓'] data-[state=wrong]:after:text-red-600 data-[state=wrong]:after:content-['✕']"
 .grid.gap-2 class=columns
   - count.times do
-    button.relative.min-h-16.min-w-0.items-center.justify-center.rounded-2xl.border.border-border.bg-background.text-4xl.leading-none.transition-colors[
-      type="button" lang="zh-TW" hidden=true class="flex [&[hidden]]:hidden #{colors} #{marks}"
+    button.relative.min-w-0.items-center.justify-center.rounded-2xl.border.border-border.bg-background.text-3xl.leading-none.transition-colors.sm:text-4xl[
+      type="button" lang="zh-TW" hidden=true class="flex min-h-14 md:min-h-16 [&[hidden]]:hidden #{colors} #{marks}"
       data=({"#{name}-target": "tile", action: "#{name}#choose"}) ]

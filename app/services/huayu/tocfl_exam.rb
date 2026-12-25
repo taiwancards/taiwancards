@@ -87,8 +87,6 @@ module Huayu
       )
     ].freeze
 
-    MAX_SCORE = 700
-
     OFFICIAL = {
       registration: "https://tocfl.edu.tw/TW/",
       schedule: "https://tocfl.edu.tw/tocfl/index.php/sign_up/tw/list/1",

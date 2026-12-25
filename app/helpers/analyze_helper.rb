@@ -1,18 +1,6 @@
 # frozen_string_literal: true
 
 module AnalyzeHelper
-  POS_COLORS = {
-    "n" => "text-sky-600",
-    "v" => "text-rose-600",
-    "vs" => "text-amber-600",
-    "a" => "text-amber-600",
-    "adv" => "text-violet-600",
-    "m" => "text-teal-600",
-    "prep" => "text-cyan-600",
-    "conj" => "text-indigo-600",
-    "ph" => "text-emerald-600"
-  }.freeze
-
   def analyzer_attributes
     {
       "data-analyzer-activate-url-value": (reader_activate_path if authenticated?),
@@ -22,13 +10,6 @@ module AnalyzeHelper
       "data-analyzer-add-value": t("reader.add"),
       "data-analyzer-parts-value": t("places.parts")
     }
-  end
-
-  def pos_color(pos)
-    return "text-foreground" if pos.blank?
-
-    key = pos.to_s.downcase
-    POS_COLORS[key] || POS_COLORS[key[0]] || "text-foreground"
   end
 
   def analyze_token_payload(token)

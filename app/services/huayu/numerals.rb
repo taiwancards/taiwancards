@@ -39,10 +39,6 @@ module Huayu
         out
       end
 
-      def group_names
-        GROUP_UNITS
-      end
-
       def split_groups(number)
         out = []
         while number.positive?

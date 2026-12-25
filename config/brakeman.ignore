@@ -81,7 +81,7 @@
       "note": "Raw SQL is built from enum integers, column names and constants defined in this codebase; every user-supplied value goes through sanitize_sql_array or a bind."
     },
     {
-      "fingerprint": "bc4565806e2f52ac3fc4dafd1b4c59f0426b0558904621ac12e21e76f073c50e",
+      "fingerprint": "895f288a80a913a224c1a994ab9c4bb7324fc38304b57a54e3581a13a7191115",
       "note": "Marshal reads only from a pipe this process forked and wrote itself; no external input reaches it."
     },
     {

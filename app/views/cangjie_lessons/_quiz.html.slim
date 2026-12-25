@@ -1,0 +1,5 @@
+- lesson = local_assigns.fetch(:lesson)
+section.space-y-3
+  h2.text-lg.font-semibold = t("cangjie_lessons.quiz_title")
+  p.max-w-3xl.text-sm.leading-relaxed.text-muted-foreground = t("cangjie_lessons.quiz_lede")
+  = render("cangjie_lessons/bench", tasks: cangjie_steps(lesson.quiz), mode: "quiz", slug: lesson.slug)

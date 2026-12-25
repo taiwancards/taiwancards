@@ -35,16 +35,14 @@ RSpec.describe "Study goals" do
     User::GOALS.each { |goal| expect(response.body).to(include("value=\"#{goal}\"")) }
   end
 
-  it "opens the study menu with the day's screen for an exam candidate and keeps the exam tools in the TOCFL group" do
+  it "starts the menu with the day's screen and keeps the exam tools in one group" do
     sign_in(create(:user, prefs: {"goal" => "tocfl"}))
 
     get("/menu")
 
     expect(response.body.index("href=\"#{desk_path}\"")).to(be < response.body.index("href=\"#{course_path}\""))
-    tocfl = Nokogiri::HTML(response.body).css("section").find { |section|
-      section.at_css("h2")&.text == I18n.t("nav.group_tocfl")
-    }
-    expect(tocfl.css("a").pluck("href")).to(include(study_plan_path, exams_path))
+    exams = Nokogiri::HTML(response.body).at_css("#menu-exams")
+    expect(exams.css("a").pluck("href")).to(include(study_plan_path, exams_path))
   end
 
   it "puts the course first for a guided learner and the decks first for a class-goer" do

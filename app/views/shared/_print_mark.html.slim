@@ -1,0 +1,3 @@
+- address = Site.url || root_url(locale: nil).chomp("/")
+p.print-mark class=local_assigns[:css] lang="en"
+  = link_to "TaiwanCards · #{address.sub(%r{\Ahttps?://}, "")}", address

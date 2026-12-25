@@ -38,10 +38,6 @@ class StatsReport
     recalled.to_i.fdiv(total)
   end
 
-  def average_answer_ms(days: 30)
-    language_reviews.where(reviewed_at: (@now - days.days)..).average(:elapsed_ms)&.round
-  end
-
   def memory_breakdown
     states = LexemeMemory.states
     unseen, learning, young, mature = language_memories.pick(

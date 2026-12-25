@@ -1,0 +1,21 @@
+section.space-y-2
+  h2.text-sm.font-semibold = t("admin.course.learners")
+  .overflow-x-auto.rounded-xl.border.border-border
+    table.w-full.text-sm
+      thead.bg-muted.text-xs.text-muted-foreground
+        tr
+          th.px-3.py-2.text-left = t("admin.course.learner")
+          - %i[finished started right].each do |key|
+            th class=cell = t("admin.course.#{key}")
+          th class=cell = t("admin.course.last")
+      tbody.divide-y.divide-border
+        - learners.each do |row|
+          tr
+            td.px-3.py-2
+              = link_to row.user.display_name, admin_course_path(user: row.user.id), class: "font-medium underline underline-offset-2"
+              - if row.user.country.present?
+                span.ms-2.text-xs.text-muted-foreground = "#{country_flag(row.user.country)} #{row.user.country}"
+            td class=cell = row.finished
+            td class=cell = row.started
+            td class=cell = percent.(row.percent)
+            td.whitespace-nowrap class=cell = l(row.last_at, format: :short)

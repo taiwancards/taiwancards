@@ -1,0 +1,93 @@
+de:
+  nav:
+    menu:
+      groups:
+        study: Kurs & Karten
+        study_guest: Kurs & Niveau
+        dictionary: Wörterbuch & Grammatik
+        speech: Hören & Sprechen
+        reading: Lesen
+        writing: Schreiben
+        exams: Prüfungen
+        taiwan: Taiwan
+      headings:
+        learn: Lernen
+        goal: Niveau und Ziel
+        account: Einstellungen
+        find: Nachschlagen
+        grammar: Grammatik
+        collections: Sammlungen
+        listen_speak: Üben
+        tones: Töne
+        zhuyin: Zhuyin ㄅㄆㄇ
+        by_hand: Von Hand
+        structure: Aufbau
+        keyboard: Auf der Tastatur
+        tocfl: TOCFL
+        word_lists: Wortlisten
+        citizenship: Staatsbürgerschaft
+        talk: Sprache im Alltag
+        papers: Papiere und Gesetze
+        maps: Karten und Pläne
+        culture: Kultur
+      items:
+        today: Heute
+        course: Kurs von null an
+        decks: Meine Stapel
+        triage: Bekannte Wörter markieren
+        progress: Mein Fortschritt
+        placement: Mein Niveau testen
+        plan: Prüfungsplan
+        profile: Konto und Anzeige
+        settings: Wiederholung einstellen
+        dict: Wörter und Wendungen
+        characters: Schriftzeichen
+        handwriting: Durch Zeichnen suchen
+        sentences: Beispielsätze
+        radicals: 214 Radikale
+        grammar: Grammatik nach Niveau
+        liangci: Zählwörter 量詞
+        zhuci: Partikeln 吧, 啊, 呢
+        word_pairs: Leicht zu verwechseln
+        chengyu: Redewendungen 成語
+        kanji: Vergleich mit Kanji
+        pronunciation: Aussprache prüfen
+        listening: Hörverstehen
+        dictation: Diktat
+        numbers: Zahlen, Geld, Datum
+        tones: So funktionieren Töne
+        tones_drill: Töne nach Gehör
+        zhuyin: Zhuyin lesen
+        zhuyin_trainer: Zhuyin nach Gehör
+        sounds_drill: Zhuyin ↔ Pinyin
+        syllables: Silbentabelle
+        graded: Texte nach Niveau
+        reader: Eigenen Text lesen
+        scan: Wörter aus einem Foto
+        copybook_sheet: Übungsblätter zum Drucken
+        writing: Aus dem Gedächtnis schreiben
+        calligraphy: Kalligrafie
+        hanzi: Wie ein Zeichen aufgebaut ist
+        copybook: Die 31 Striche
+        character_parts: "Spiel: Zeichen bauen"
+        typing: Zhuyin-Tastatur
+        cangjie_lessons: "Cangjie: Lektionen"
+        cangjie: "Cangjie: Trainer"
+        exams: TOCFL-Übungstests
+        tocfl_exam: So läuft der TOCFL ab
+        tocfl: TOCFL-Wörter nach Niveau
+        tbcl: TBCL-Wörter, 7 Stufen
+        naturalization: Einbürgerungstest
+        phrases: Sprachführer
+        everyday: Wörter nach Situation
+        medicine: Arzt und Apotheke
+        names: Taiwanische Namen
+        variants: Unterschiede zu China
+        notices: Rechnungen, Verträge, Aushänge
+        laws: Gesetze im Alltag
+        map: Karte von Taiwan
+        metro: MRT-Pläne
+        culture: So lebt man in Taiwan
+        calendar: Feste und Kalender
+        festivals: Tempelfeste
+        games: Brettspiele

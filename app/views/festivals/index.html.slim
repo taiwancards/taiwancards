@@ -7,7 +7,7 @@
     = render("shared/page_help", key: "festivals", title: t("festivals.title"))
     p.max-w-2xl.text-sm.text-muted-foreground = t("festivals.lede")
 
-  nav.flex.gap-1.overflow-x-auto.pb-1 aria-label=t("festivals.where") class="-mx-4 px-4 md:mx-0 md:flex-wrap md:px-0"
+  nav.flex.gap-1.scroll-quiet.overflow-x-auto.pb-1 aria-label=t("festivals.where") class="-mx-4 px-4 md:mx-0 md:flex-wrap md:px-0"
     = link_to t("festivals.everywhere"), festivals_path, "aria-current": ("page" if @county.nil?), class: class_names(chip, "border-primary bg-primary/10 font-medium text-foreground": @county.nil?)
     - @counties.each do |county, count|
       = link_to festivals_path(county:), "aria-current": ("page" if county == @county), class: class_names(chip, "border-primary bg-primary/10 font-medium text-foreground": county == @county) do
@@ -19,7 +19,7 @@
       h2.text-lg.font-semibold = festival_month(month)
       .grid.gap-3 class="lg:grid-cols-2"
         - rows.each do |festival, span|
-          article.min-w-0.space-y-2.rounded-xl.border.border-border.bg-card.p-4.scroll-mt-28 id=festival.slug
+          article.paint-later-150.min-w-0.space-y-2.rounded-xl.border.border-border.bg-card.p-4.scroll-mt-28 id=festival.slug
             p.text-sm.font-semibold.text-brand = festival_when(span)
             div
               h3.text-xl.font-semibold.leading-snug lang="zh-TW" = festival.text

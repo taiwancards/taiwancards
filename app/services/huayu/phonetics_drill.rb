@@ -41,10 +41,6 @@ module Huayu
       end
     end
 
-    def stage_counts
-      STAGES.index_with { |stage| items(stage).size }
-    end
-
     private
 
     def consonants

@@ -18,10 +18,6 @@ class ChinaMarker < ApplicationRecord
     Huayu::ChinaGuard.reset!
   end
 
-  def self.detect(text)
-    words.select { |word| text.include?(word) }
-  end
-
   def self.rejects?(text)
     words.any? { |word| text.include?(word) }
   end

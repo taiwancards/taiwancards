@@ -12,6 +12,7 @@ import {
   supported,
   writeJson,
 } from "lib/offline_store";
+import { modules } from "lib/module_warmup";
 
 const BATCH = 200;
 const WARN_BYTES = 50 * 1048576;
@@ -300,7 +301,7 @@ export default class extends Controller {
       .filter(
         (name) => /\/(assets|fonts|json)\//.test(name) || /\.woff2$/.test(name),
       )
-      .concat(["/manifest"]);
+      .concat(modules(), ["/manifest"]);
 
     await Promise.all(
       [...new Set(wanted)].map((name) => cache.add(name).catch(() => {})),

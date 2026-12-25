@@ -90,8 +90,6 @@ module Pronunciation
 
     def solid_sections = sections.reject { |s| s["thin"] }
 
-    def thin_sections = sections.select { |s| s["thin"] }
-
     def approved_keys
       @approved_keys ||= sections.flat_map { |s| (s["pairs"] || s["sets"] || [s["keys"]]).flatten }.compact.uniq.to_set
     end
@@ -103,13 +101,6 @@ module Pronunciation
       return [] unless s
 
       (s["pairs"] || s["sets"] || [s["keys"]]).flatten.compact
-    end
-
-    def items_for(id)
-      s = section(id)
-      return [] unless s
-
-      s["pairs"] || s["sets"] || Array(s["keys"]).map { |k| [k] }
     end
   end
 end

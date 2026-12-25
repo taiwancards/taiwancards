@@ -99,7 +99,7 @@ RSpec.describe "The progress section" do
   it "offers one menu entry instead of two" do
     get(desk_path)
 
-    expect(response.body).to(include(I18n.t("nav.progress")))
+    expect(response.body).to(include(I18n.t("nav.menu.items.progress")))
     expect(response.body).to(include("href=\"#{progress_path}\""))
   end
 

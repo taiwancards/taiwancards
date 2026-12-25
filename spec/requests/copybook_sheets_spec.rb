@@ -128,6 +128,16 @@ RSpec.describe "Practice sheets" do
     expect(page.at_css(".copy-foot").text).to(include(I18n.t("copybook.contest_note")))
   end
 
+  it "signs every page with the name and the address of the site" do
+    chars = ("一".."龥").first(Huayu::CopybookLayout.new.per_page + 1).join
+    get(copybook_sheet_path(text: chars))
+
+    pages = page.css(".copy-page")
+    expect(pages.size).to(eq(2))
+    expect(pages.map { |sheet| sheet.css("> .print-mark a").size }).to(eq([1, 1]))
+    expect(page.at_css(".print-mark a").text).to(start_with("TaiwanCards · "))
+  end
+
   it "prints one row of every size and a page with the line alone" do
     get(copybook_sheet_path(preset: "sizes"))
     expect(page.css(".copy-size").map(&:text)).to(eq(Huayu::CopybookLayout::SIZES.map { |size| "#{size} mm" }))

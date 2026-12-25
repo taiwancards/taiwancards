@@ -18,11 +18,6 @@ module PhraseDrillsHelper
       .join(" ")
   end
 
-  def drill_level(lexeme)
-    difficulty = lexeme.data["difficulty"].to_i
-    (difficulty / PhraseDrillsController::LEVEL_SPAN).clamp(0, 4) + 1
-  end
-
   def drill_book(lexeme)
     lexeme.data.key?("drill") ? "GL" : "DA"
   end

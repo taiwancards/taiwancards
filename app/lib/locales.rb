@@ -10,7 +10,6 @@ module Locales
   DEFAULT = "en"
   PATTERN = Regexp.union(ALL)
   OPEN_GRAPH = {"en" => "en_US", "ru" => "ru_RU", "vi" => "vi_VN", "de" => "de_DE", "id" => "id_ID", "ja" => "ja_JP"}.freeze
-  SEGMENT = /\A(#{ALL.join("|")})\z/
   HAN_PROSE = %w[ja].freeze
   OWN_SENTENCES_ONLY = %w[ja].freeze
   KANJI_READERS = %w[ja].freeze

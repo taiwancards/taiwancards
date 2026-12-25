@@ -59,6 +59,7 @@ Rails.application.routes.draw do
     constraints: {token: /[^\/]+/}
   )
   post("unsubscribe/:token", to: "newsletter_unsubscribes#create", constraints: {token: /[^\/]+/})
+  mount(SolidErrors::Engine, at: "/admin/errors", as: :solid_errors, constraints: AdminSession)
   get("newsletter_images/:id", to: "admin/newsletter_images#show", as: :newsletter_image, constraints: {id: /\d+/})
   mount(LetterOpenerWeb::Engine, at: "/letter_opener") if Rails.env.development?
   get("tones/refill", to: "tones#refill", as: :tones_refill, defaults: {format: :json})
@@ -147,6 +148,7 @@ Rails.application.routes.draw do
       patch("reminders", to: "reminders#update")
       get("mail", to: "mail#index")
       get("reviews", to: "reviews#index")
+      get("course", to: "course#index")
       get("traffic", to: "traffic#index")
       get("scans", to: "scans#index")
       get("scans/texts", to: "scans#texts", as: :scan_texts)

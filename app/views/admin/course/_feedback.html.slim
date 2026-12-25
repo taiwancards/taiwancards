@@ -1,0 +1,19 @@
+section.space-y-3.rounded-xl.border.border-border.p-4
+  h2.text-lg.font-semibold = t("admin.course.feedback")
+  - if entries.empty?
+    p.text-sm.text-muted-foreground = t("admin.activity_empty")
+  - else
+    ul.divide-y.divide-border
+      - entries.each do |entry, lesson|
+        li.space-y-1.py-2
+          .flex.flex-wrap.items-baseline.gap-x-3.gap-y-1.text-sm
+            span.text-xs.tabular-nums.text-muted-foreground = l(entry.updated_at, format: :short)
+            = link_to entry.user.display_name, admin_course_path(user: entry.user_id), class: "min-w-0 truncate font-medium underline underline-offset-2"
+            - if lesson
+              = link_to "#{course_lesson_number(lesson)} · #{lesson.heading(I18n.locale)}", course_lesson_path(lesson), class: "min-w-0 underline underline-offset-2"
+            - else
+              span = entry.slug
+            - if entry.rating
+              span.rounded.bg-muted.px-2.text-xs class=("text-destructive" if entry.unclear?) = t("course.feedback.#{entry.rating}")
+          - if entry.report
+            p.whitespace-pre-line.break-words.text-sm = entry.report

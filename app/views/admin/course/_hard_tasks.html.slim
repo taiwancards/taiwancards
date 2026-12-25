@@ -1,0 +1,16 @@
+- if tasks.any?
+  section.space-y-2
+    h2.text-sm.font-semibold = t("admin.course.hard")
+    .overflow-x-auto.rounded-xl.border.border-border
+      table.w-full.text-sm
+        thead.bg-muted.text-xs.text-muted-foreground
+          tr
+            th.px-3.py-2.text-left = t("admin.course.task")
+            th.px-3.py-2.text-left = t("admin.course.lesson")
+            th class=cell = t("admin.course.wrong")
+        tbody.divide-y.divide-border
+          - tasks.each do |row|
+            tr
+              td.px-3.py-2.text-base lang="zh-TW" = course_task_text(row.task)
+              td.px-3.py-2 = lesson_link.(row.lesson)
+              td.whitespace-nowrap class=cell = "#{row.wrong}/#{row.answered} · #{percent.(row.percent)}"

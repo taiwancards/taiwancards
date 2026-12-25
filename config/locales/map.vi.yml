@@ -9,6 +9,7 @@ vi:
     failed: "Không tải được bản đồ. Bạn hãy tải lại trang."
     close: "Đóng"
     open_entry: "Mở trong từ điển"
+    open: "Mở bản đồ"
     show: "Xem trên bản đồ"
     elevation: "%{meters} m"
     disputed: "Quần đảo do Nhật Bản quản lý. Đài Loan và Trung Quốc cũng tuyên bố chủ quyền."

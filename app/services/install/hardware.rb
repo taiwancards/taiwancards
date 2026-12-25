@@ -25,10 +25,6 @@ module Install
       fast.positive? ? fast : cores
     end
 
-    def efficiency_cores
-      perflevels.select { |name, _| name.casecmp?("Efficiency") }.sum { |_, count| count }
-    end
-
     def memory_bytes
       return sysctl("hw.memsize").to_i if macos?
 

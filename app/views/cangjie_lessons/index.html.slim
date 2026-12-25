@@ -1,5 +1,7 @@
 - content_for(:title, t("cangjie_lessons.title"))
-.py-6.space-y-8.pinyin-locked.zhuyin-locked data-controller="cangjie-progress"
+.cj-course.py-6.space-y-8.pinyin-locked.zhuyin-locked[
+  data-controller="cangjie-progress cangjie-pad"
+  data-action="cangjie-tasks:activate->cangjie-pad#attach cangjie-tasks:change->cangjie-pad#update keydown@document->cangjie-pad#keydown turbo:before-cache@document->cangjie-pad#park" ]
   = render("shared/section_tabs")
 
   header
@@ -10,36 +12,49 @@
       = t("cangjie_lessons.empty")
 
   - else
-    section.space-y-3 hidden=true data-cangjie-progress-target="panel"
+    - opening = Huayu::CangjieLessons.all.first
+    = link_to cangjie_lesson_path(opening), class: "flex min-h-16 items-center justify-between gap-3 rounded-2xl border border-brand bg-brand/5 px-4 py-3",
+      data: {cangjie_progress_target: "resume"} do
+      span.min-w-0
+        span.cj-resume-new.text-sm.text-muted-foreground = t("cangjie_lessons.resume.start")
+        span.cj-resume-back.text-sm.text-muted-foreground = t("cangjie_lessons.resume.back")
+        span.block.truncate.font-semibold data-cangjie-progress-target="resumeTitle" = cangjie_html(opening.title)
+      span.text-xl aria-hidden="true" →
+
+    section.space-y-3 data-cangjie-progress-target="panel"
       h2.text-lg.font-semibold = t("cangjie_lessons.progress.title")
       .grid.gap-2.text-center class="grid-cols-2 sm:grid-cols-4"
         - %w[lessons keys chars pace].each do |stat|
           .rounded-xl.border.border-border.bg-card.px-3.py-2
             .text-xs.text-muted-foreground = t("cangjie_lessons.progress.#{stat}")
-            .text-lg.font-semibold.tabular-nums data={"cangjie-progress-target" => stat}
+            .text-lg.font-semibold.tabular-nums data={"cangjie-progress-target" => stat} —
       p.text-xs.text-muted-foreground = t("cangjie_lessons.progress.device")
-
-    section.space-y-3
-      h2.text-lg.font-semibold = t("cangjie_lessons.map")
-      p.max-w-3xl.text-sm.leading-relaxed.text-muted-foreground = t("cangjie_lessons.map_lede")
-      = render("cangjie_lessons/keyboard")
-
-    = render("cangjie_lessons/speed")
 
     - @stages.each do |stage|
       - lessons = @by_stage.fetch(stage["id"], [])
       - next if lessons.empty?
       section.space-y-3
-        h2.flex.items-baseline.gap-2.text-sm.font-semibold.uppercase.tracking-wide.text-muted-foreground
+        h2.flex.items-baseline.gap-2.text-lg.font-semibold
           = cangjie_stage_label(stage["id"])
-          span.text-xs.font-normal.tabular-nums = "· #{lessons.size}"
+          span.text-xs.font-normal.tabular-nums.text-muted-foreground data-stage=stage["id"] data-cangjie-progress-target="stage"
+            = "0 / #{lessons.size}"
         .grid.gap-3 class="sm:grid-cols-2 lg:grid-cols-3"
           - lessons.each do |lesson|
-            = link_to cangjie_lesson_path(lesson), class: "flex h-full min-w-0 items-center gap-3 rounded-xl border border-border bg-card p-3 transition-colors hover:bg-muted",
-              data: {cangjie_progress_target: "card", slug: lesson.slug, key: lesson.key} do
+            = link_to cangjie_lesson_path(lesson), class: "cj-tile flex h-full min-w-0 items-center gap-3 rounded-xl border border-border bg-card p-3 transition-colors hover:bg-muted",
+              data: {cangjie_progress_target: "card", slug: lesson.slug, key: lesson.key, stage: lesson.stage, title: HanScript.plain(lesson.title_for(I18n.locale))} do
               span.flex.size-12.shrink-0.items-center.justify-center.rounded-lg.text-2xl.font-semibold[
-                lang="zh-TW" class=cangjie_group_tint(cangjie_group_for(lesson.key)&.id) ]
+                lang=("zh-TW" if lesson.letter?) class=cangjie_group_tint(cangjie_group_for(lesson.key)&.id) ]
                 = cangjie_lesson_badge(lesson)
               .min-w-0.flex-1.space-y-1
-                .text-sm.font-semibold.leading-snug class="line-clamp-2" = lesson.title_for(I18n.locale)
-                .text-xs.leading-snug.text-muted-foreground class="line-clamp-2" = lesson.lede_for(I18n.locale)
+                .text-sm.font-semibold.leading-snug class="line-clamp-2" = cangjie_html(lesson.title)
+                .text-xs.leading-snug.text-muted-foreground class="line-clamp-2" = cangjie_html(lesson.lede)
+              span.cj-pass.shrink-0 role="img" aria-label=t("cangjie_lessons.passed") ✓
+
+    section.space-y-3
+      h2.text-lg.font-semibold = t("cangjie_lessons.map")
+      p.max-w-3xl.text-sm.leading-relaxed.text-muted-foreground = t("cangjie_lessons.map_lede")
+      = render("cangjie_lessons/keyboard", linked: true)
+
+    = render("cangjie_lessons/data", chars: cangjie_speed_chars)
+    = render("cangjie_lessons/speed")
+    = render("cangjie_lessons/pad")

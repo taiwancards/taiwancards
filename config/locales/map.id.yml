@@ -9,6 +9,7 @@ id:
     failed: "Peta gagal dimuat. Coba muat ulang halaman."
     close: "Tutup"
     open_entry: "Buka di kamus"
+    open: "Buka peta"
     show: "Lihat di peta"
     elevation: "%{meters} m"
     disputed: "Kepulauan ini dikelola Jepang. Taiwan dan Tiongkok juga mengklaim kedaulatan atasnya."

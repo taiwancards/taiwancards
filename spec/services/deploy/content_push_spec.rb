@@ -47,7 +47,7 @@ RSpec.describe Deploy::ContentPush do
         INSERT INTO sentence_profiles (lexeme_id, difficulty, created_at, updated_at) VALUES (#{sentence_id}, 3, now(), now());
         INSERT INTO sentence_words (sentence_id, lexeme_id, gdex) VALUES (#{sentence_id}, #{word_id}, 7);
         INSERT INTO settings (data, created_at, updated_at)
-          VALUES ('{"study_display": {"front": "prod"}, "sync_fingerprints": {"x": "1"}}', now(), now());
+          VALUES ('{"local_choice": {"front": "prod"}, "sync_fingerprints": {"x": "1"}}', now(), now());
       SQL
     )
   end
@@ -118,7 +118,7 @@ RSpec.describe Deploy::ContentPush do
         UPDATE lexemes SET score = 42 WHERE id = #{word_id};
         INSERT INTO lexemes (id, kind, text, created_at, updated_at) VALUES (#{new_word_id}, 1, 'push-spec-new', now(), now());
         DELETE FROM sentence_words WHERE sentence_id = #{sentence_id};
-        UPDATE settings SET data = '{"study_display": {"front": "mirror"}, "sync_fingerprints": {"x": "2"}, "profile_vocabulary": "v2"}';
+        UPDATE settings SET data = '{"local_choice": {"front": "mirror"}, "sync_fingerprints": {"x": "2"}, "profile_vocabulary": "v2"}';
       SQL
     )
 
@@ -128,7 +128,7 @@ RSpec.describe Deploy::ContentPush do
     expect(count(prod, "lexemes")).to(eq(3))
     expect(count(prod, "sentence_words")).to(eq(0))
     expect(settings(prod)).to(
-      eq("study_display" => {"front" => "prod"}, "sync_fingerprints" => {"x" => "2"}, "profile_vocabulary" => "v2")
+      eq("local_choice" => {"front" => "prod"}, "sync_fingerprints" => {"x" => "2"}, "profile_vocabulary" => "v2")
     )
     expect(push.plan).to(be_empty)
   end

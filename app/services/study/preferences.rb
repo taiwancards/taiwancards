@@ -41,7 +41,7 @@ module Study
 
     attr_reader :settings
 
-    delegate :pron_auto, :study_display, to: :settings
+    delegate :pron_auto, to: :settings
 
     def desired_retention = resolve("desired_retention")
 
@@ -54,8 +54,6 @@ module Study
     def overrides
       @overrides ||= @user.is_a?(User) ? (@user.prefs[PREFS_KEY] || {}) : {}
     end
-
-    def customized?(key) = overrides.key?(key.to_s)
 
     def fsrs_parameters
       Fsrs::Parameters.default(

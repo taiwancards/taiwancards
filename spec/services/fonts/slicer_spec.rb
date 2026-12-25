@@ -18,8 +18,9 @@ RSpec.describe Fonts::Slicer do
     expect(slices.flatten).to(contain_exactly("麒".ord, "麟".ord))
   end
 
-  it "puts the characters that pages show most before the frequent ones" do
+  it "puts the characters that pages show first and the rest by code point" do
     create(:lexeme, :character, text: "好", data: {"freq_rank" => 1})
+    create(:lexeme, :character, text: "一", data: {"freq_rank" => 5000})
     create(:lexeme, :character, text: "丹", data: {"freq_rank" => 900})
     create(:lexeme, text: "麒麟")
     stub_const("#{described_class}::CORE_SIZE", 1)
@@ -27,7 +28,7 @@ RSpec.describe Fonts::Slicer do
     core, slices = described_class.new(instance_double(Fonts::Toolbox), slice_size: 1, leading: ["丹"]).plan
 
     expect(core).to(include("丹".ord))
-    expect(slices).to(eq([["好".ord], ["麒".ord], ["麟".ord]]))
+    expect(slices).to(eq([["一".ord], ["好".ord], ["麒".ord], ["麟".ord]]))
   end
 
   it "numbers the slices so that their names sort in order" do

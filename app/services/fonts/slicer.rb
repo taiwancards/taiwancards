@@ -7,6 +7,7 @@ module Fonts
     UI_GLYPHS = "U+81FA"
     CORE_SIZE = 300
     SLICE_SIZE = 1200
+    UNRANKED = [Float::INFINITY, Float::INFINITY].freeze
 
     FORMATS = {".woff2" => "woff2", ".ttf" => "truetype", ".otf" => "opentype"}.freeze
 
@@ -55,15 +56,13 @@ module Fonts
     private
 
     def ordered_characters
-      ranks = rank_map
+      ranks = @leading.empty? ? rank_map : {}
       places = @leading.each_with_index.to_h
       rendered_text
         .flat_map(&:chars)
         .uniq
         .select { |char| han?(char) }
-        .sort_by { |char|
-          [places.fetch(char, Float::INFINITY), *ranks.fetch(char, [Float::INFINITY, Float::INFINITY]), char.ord]
-        }
+        .sort_by { |char| [places.fetch(char, Float::INFINITY), *ranks.fetch(char, UNRANKED), char.ord] }
     end
 
     def rendered_text

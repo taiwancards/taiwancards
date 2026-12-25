@@ -1,6 +1,5 @@
 ja:
   kanji_bridge:
-    nav: 日本語との対応
     title: 日本語との対応
     lede: 字形・読み・意味のそれぞれについて、日本語の知識がどこまでそのまま使えるかをまとめました。順番に学ぶページではなく、必要なところを引くための一覧です。
     sections:
@@ -53,7 +52,6 @@ ja:
       share: "%{hits}／%{total}字・%{percent}"
       examples: 例
       exceptions: 例外
-      open: 鼻音なし
       nasals_title: "-n か -ng か"
       nasals_lede: 華語の読みが鼻音で終わる字なら、音読みの語尾で -n と -ng を見分けられます。「案内（あんない）」の「ん」が -n、「案外（あんがい）」の「ん」が -ng の位置です。
       nasal_n: 音読みが「ン」で終わる → -n
@@ -109,3 +107,6 @@ ja:
       counts: "（台湾%{taiwan}画・日本%{japan}画）"
       guide: 筆順の違いの一覧へ
       source: レベル1〜3の、日本と同じ形の字を比べました。台湾の筆順は教育部の標準、日本の筆順はKanjiVGのデータによります。
+  cangjie_lessons:
+    tasks:
+      japan: 日本の字との違い

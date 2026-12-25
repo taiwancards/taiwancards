@@ -3,7 +3,6 @@
 class ScanCredential < ApplicationRecord
   ID = 1
   STATES = %w[unchecked ok rejected].freeze
-  STATUSES = (%w[missing] + STATES).freeze
   ENVIRONMENT = "ANTHROPIC_API_KEY"
 
   encrypts :secret

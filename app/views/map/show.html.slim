@@ -1,8 +1,8 @@
 - content_for(:title) { t("map.title") }
-- content_for(:head) { stylesheet_link_tag("maplibre-gl") }
+- content_for(:head) { stylesheet_link_tag("maplibre-gl", "noto_faces") }
 .space-y-3.py-4 data-controller="map" data-map-settings-value=map_settings.to_json data-map-query-value=@query.presence data-map-place-value=(map_result(@chosen).to_json if @chosen)
   = render("shared/page_help", key: "map", title: t("map.title"))
-  .flex.gap-2.overflow-x-auto.pb-1 role="group" aria-label=t("map.islands") class="-mx-4 px-4 md:mx-0 md:flex-wrap md:px-0"
+  .flex.gap-2.scroll-quiet.overflow-x-auto.pb-1 role="group" aria-label=t("map.islands") class="-mx-4 px-4 md:mx-0 md:flex-wrap md:px-0"
     - Huayu::TaiwanMap::ISLANDS.each do |name, box|
       button.shrink-0.rounded-full.border.border-border.bg-card.px-3.text-sm[
         type="button" lang="zh-TW" class="min-h-11 hover:bg-muted md:min-h-9"
@@ -11,6 +11,14 @@
   .taiwan-map.relative.overflow-hidden.border-y.border-border.bg-muted data-map-target="frame" class="-mx-4 md:mx-0 md:rounded-2xl md:border-x"
     .absolute.inset-0
       .size-full data-map-target="canvas"
+    .map-poster.absolute.inset-0 data-map-target="poster" data-action="click->map#open"
+      = image_tag("map/taiwan.webp", alt: "", class: "size-full object-cover", fetchpriority: "high", width: 2200, height: 1240)
+      button.absolute.inline-flex.items-center.gap-2.rounded-full.bg-primary.px-5.text-sm.font-semibold.text-primary-foreground.shadow-lg[
+        type="button" class="bottom-16 left-1/2 min-h-12 -translate-x-1/2" ]
+        = icon(:map, css: "size-5")
+        = t("map.open")
+      = link_to "© OpenStreetMap", "https://www.openstreetmap.org/copyright", target: "_blank", rel: "noopener",
+        data: {action: "click->map#credit"}, class: "absolute bottom-0 right-0 bg-card/80 px-2 py-1 text-xs hover:underline"
     .pointer-events-none.absolute.inset-x-0.top-0.z-10.space-y-2.p-3 class="md:max-w-md"
       form.pointer-events-auto.relative role="search" data-action="submit->map#submit"
         input.w-full.rounded-xl.border.border-border.bg-card.px-4.text-base.shadow-md[
@@ -19,7 +27,7 @@
           data-map-target="input" data-action="input->map#type keydown->map#move" ]
         ul.absolute.inset-x-0.mt-1.hidden.overflow-y-auto.rounded-xl.border.border-border.bg-card.shadow-lg[
           class="top-full max-h-72" data-map-target="results" ]
-      .pointer-events-auto.flex.gap-1.5.overflow-x-auto.pb-1 role="group" aria-label=t("map.filter") class="md:flex-wrap"
+      .pointer-events-auto.flex.gap-1.5.scroll-quiet.overflow-x-auto.pb-1 role="group" aria-label=t("map.filter") class="md:flex-wrap"
         - MapHelper::GROUPS.each do |group|
           button.shrink-0.rounded-full.border.border-border.bg-card.px-3.text-xs.font-medium.shadow-sm[
             type="button" aria-pressed="false" data-map-target="group" data-group=group data-action="map#filter"

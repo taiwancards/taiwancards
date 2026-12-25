@@ -1,0 +1,11 @@
+- code = Huayu::CangjieLessons.code_of(char)
+- if lesson.teaches?(code)
+  button.inline-flex.size-12.items-center.justify-center.rounded-lg.border.border-brand.bg-card.text-2xl[
+    type="button" lang="zh-TW" data-cangjie-shapes-char-param=char data-action="cangjie-shapes#open" ]
+    = char
+- else
+  - later = Huayu::CangjieLessons.lesson_for_code(code)
+  .inline-flex.h-12.min-w-12.flex-col.items-center.justify-center.rounded-lg.border.border-dashed.border-border.px-1.text-muted-foreground
+    span.text-xl.leading-tight lang="zh-TW" = char
+    - if later
+      span.text-xs.leading-tight = t("cangjie_lessons.returns", number: later.id)

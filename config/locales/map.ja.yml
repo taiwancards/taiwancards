@@ -9,6 +9,7 @@ ja:
     failed: "地図を読み込めませんでした。ページを再読み込みしてください。"
     close: "閉じる"
     open_entry: "辞書で開く"
+    open: "地図を開く"
     show: "地図で見る"
     elevation: "%{meters} m"
     disputed: "日本が管理する島々。台湾と中国も領有権を主張しています。"

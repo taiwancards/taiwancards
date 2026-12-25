@@ -99,8 +99,6 @@ module Huayu
 
       def dialogue(scene) = payload[:dialogues][scene.to_s]
 
-      def for_lexeme(text) = Array(payload[:index][text.to_s])
-
       def available? = payload[:patterns].any?
 
       def size = payload[:patterns].length
@@ -132,7 +130,6 @@ module Huayu
           patterns: patterns.freeze,
           grouped: grouped.freeze,
           counts: grouped.transform_values(&:length).tap { |row| row.default = 0 }.freeze,
-          index: index_for(patterns, slots).freeze,
           dialogues: Array(raw["dialogues"]).to_h { |row| [row["scene"], dialogue_from(row)] }.freeze
         }
       end
@@ -215,17 +212,6 @@ module Huayu
         return nil if cleaned.blank?
 
         Zhuyin.from_pinyin(cleaned)
-      end
-
-      def index_for(patterns, slots)
-        index = {}
-        patterns.each do |pattern|
-          keys = pattern.links.dup
-          pattern.slots.each { |name| keys.concat(Array(slots[name]&.options).map(&:text)) }
-          keys.uniq.each { |key| (index[key] ||= []) << pattern }
-        end
-
-        index.transform_values(&:freeze)
       end
     end
   end

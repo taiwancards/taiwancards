@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_24_190000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_25_170000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension("pg_catalog.plpgsql")
   enable_extension("pg_trgm")
@@ -817,6 +817,28 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_24_190000) do
     t.index(["key_hash"], name: "index_solid_cache_entries_on_key_hash", unique: true)
   end
 
+  create_table("solid_errors", force: :cascade) do |t|
+    t.text("exception_class", null: false)
+    t.text("message", null: false)
+    t.text("severity", null: false)
+    t.text("source")
+    t.datetime("resolved_at")
+    t.string("fingerprint", limit: 64, null: false)
+    t.datetime("created_at", null: false)
+    t.datetime("updated_at", null: false)
+    t.index(["fingerprint"], name: "index_solid_errors_on_fingerprint", unique: true)
+    t.index(["resolved_at"], name: "index_solid_errors_on_resolved_at")
+  end
+
+  create_table("solid_errors_occurrences", force: :cascade) do |t|
+    t.bigint("error_id", null: false)
+    t.text("backtrace")
+    t.json("context")
+    t.datetime("created_at", null: false)
+    t.datetime("updated_at", null: false)
+    t.index(["error_id"], name: "index_solid_errors_occurrences_on_error_id")
+  end
+
   create_table("study_plans", force: :cascade) do |t|
     t.datetime("created_at", null: false)
     t.date("target_date", null: false)
@@ -976,6 +998,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_24_190000) do
   add_foreign_key("sentence_profiles", "lexemes")
   add_foreign_key("sentence_words", "lexemes", column: "sentence_id", on_delete: :cascade)
   add_foreign_key("sentence_words", "lexemes", on_delete: :cascade)
+  add_foreign_key("solid_errors_occurrences", "solid_errors", column: "error_id")
   add_foreign_key("study_plans", "users")
   add_foreign_key("syllable_skills", "users")
   add_foreign_key("user_days", "users", on_delete: :cascade)

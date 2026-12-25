@@ -7,7 +7,6 @@ class CangjieLessonsController < ApplicationController
   def index
     @stages = Huayu::CangjieLessons.stages
     @by_stage = Huayu::CangjieLessons.by_stage
-    @groups = Huayu::CangjieLessons.groups
   end
 
   def show

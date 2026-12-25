@@ -1,0 +1,93 @@
+vi:
+  nav:
+    menu:
+      groups:
+        study: Khóa học và thẻ từ
+        study_guest: Khóa học và trình độ
+        dictionary: Từ điển và ngữ pháp
+        speech: Nghe và nói
+        reading: Đọc
+        writing: Viết
+        exams: Kỳ thi
+        taiwan: Đài Loan
+      headings:
+        learn: Học
+        goal: Trình độ và mục tiêu
+        account: Cài đặt
+        find: Tra cứu
+        grammar: Ngữ pháp
+        collections: Theo chủ đề
+        listen_speak: Luyện nghe nói
+        tones: Thanh điệu
+        zhuyin: Chú âm ㄅㄆㄇ
+        by_hand: Viết tay
+        structure: Cấu tạo
+        keyboard: Gõ bàn phím
+        tocfl: TOCFL
+        word_lists: Danh sách từ vựng
+        citizenship: Quốc tịch
+        talk: Giao tiếp hằng ngày
+        papers: Giấy tờ và luật
+        maps: Bản đồ
+        culture: Văn hóa
+      items:
+        today: Hôm nay
+        course: Khóa học từ số 0
+        decks: Bộ thẻ của tôi
+        triage: Đánh dấu từ đã biết
+        progress: Tiến độ của tôi
+        placement: Kiểm tra trình độ
+        plan: Kế hoạch ôn thi
+        profile: Tài khoản và hiển thị
+        settings: Cài đặt ôn tập
+        dict: Từ và cụm từ
+        characters: Chữ Hán
+        handwriting: Tra bằng cách vẽ
+        sentences: Câu ví dụ
+        radicals: 214 bộ thủ
+        grammar: Ngữ pháp theo cấp độ
+        liangci: Lượng từ 量詞
+        zhuci: Trợ từ 吧, 啊, 呢
+        word_pairs: Từ dễ nhầm
+        chengyu: Thành ngữ 成語
+        kanji: So với kanji
+        pronunciation: Kiểm tra phát âm
+        listening: Nghe hiểu
+        dictation: Nghe chép
+        numbers: Số, tiền, ngày tháng
+        tones: Tìm hiểu thanh điệu
+        tones_drill: Nghe thanh điệu
+        zhuyin: Cách đọc chú âm
+        zhuyin_trainer: Nghe chú âm
+        sounds_drill: Chú âm ↔ bính âm
+        syllables: Bảng âm tiết
+        graded: Bài đọc theo cấp độ
+        reader: Đọc văn bản của tôi
+        scan: Từ vựng trong ảnh
+        copybook_sheet: Vở tập viết để in
+        writing: Viết theo trí nhớ
+        calligraphy: Thư pháp
+        hanzi: Cấu tạo chữ Hán
+        copybook: 31 loại nét
+        character_parts: "Trò chơi: ghép chữ"
+        typing: Bàn phím chú âm
+        cangjie_lessons: "Thương Hiệt: bài học"
+        cangjie: "Thương Hiệt: luyện gõ"
+        exams: Đề thi thử TOCFL
+        tocfl_exam: Kỳ thi TOCFL diễn ra thế nào
+        tocfl: Từ vựng TOCFL theo cấp độ
+        tbcl: Từ vựng TBCL, 7 bậc
+        naturalization: Bài thi nhập quốc tịch
+        phrases: Sổ tay mẫu câu
+        everyday: Từ vựng theo tình huống
+        medicine: Đi khám và mua thuốc
+        names: Tên người Đài Loan
+        variants: Khác với Trung Quốc
+        notices: Hóa đơn, hợp đồng, thông báo
+        laws: Luật trong đời sống
+        map: Bản đồ Đài Loan
+        metro: Sơ đồ tàu điện
+        culture: Cuộc sống ở Đài Loan
+        calendar: Lễ tết và lịch
+        festivals: Lễ hội đền miếu
+        games: Board game

@@ -10,18 +10,6 @@ module Pronunciation
         @profiles = {}
       end
 
-      def distances(features, key, norm)
-        profiles(key, norm)
-          .filter_map do |part, profile|
-            template = @store.template(key, norm) || @store.template(key)
-            next if template.nil?
-
-            distance = Contrasts.weighted_distance(features, template, profile)
-            [part, distance] if distance
-          end
-          .to_h
-      end
-
       def profiles(key, norm)
         @profiles[[key, norm]] ||= build_profiles(key, norm)
       end

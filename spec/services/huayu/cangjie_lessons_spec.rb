@@ -3,152 +3,91 @@
 require "rails_helper"
 
 RSpec.describe Huayu::CangjieLessons do
-  it "carries a lesson for every Cangjie key" do
+  KINDS = %w[prose note keyboard shapes try choose line devices details].freeze
+  TASKS = %w[type key choose line].freeze
+
+  def blocks_of(rows) = rows.flat_map { |block| [block, *blocks_of(block["blocks"].to_a)] }
+
+  let(:chars) { described_class.chars }
+
+  it "gives every key of the course one lesson" do
     keys = described_class.all.filter_map(&:key)
 
-    expect(keys).to(match_array(Huayu::Cangjie::KEYS.keys))
+    expect(keys).to(eq(keys.uniq))
+    expect(Huayu::Cangjie::KEYS.keys - ["z"]).to(match_array(keys))
   end
 
-  it "spells every code the same way the keyboard does" do
-    rows = described_class.all.flat_map { |lesson| lesson.bank + walk_rows(lesson) }
+  it "uses only blocks and tasks the pages can draw" do
+    blocks = described_class.all.flat_map { |lesson| blocks_of(lesson.blocks) }
 
-    wrong = rows.reject { |row| Huayu::Cangjie.radicals(row["code"]) == row["parts"].join }
-
-    expect(wrong.map { |row| row["char"] }).to(be_empty)
+    expect(blocks.pluck("kind") - KINDS).to(be_empty)
+    expect(described_class.all.flat_map(&:quiz).pluck("kind") - TASKS).to(be_empty)
   end
 
-  it "never shows a letter lesson an example that skips its own key" do
-    stray = described_class.all.select(&:letter?).flat_map do |lesson|
-      next [] if lesson.key == "z"
-
-      lesson.bank.reject { |row| row["code"].include?(lesson.key) }.map { |row| "#{lesson.slug}:#{row["char"]}" }
-    end
-
-    expect(stray).to(be_empty)
-  end
-
-  it "never teaches a code the fifth generation replaced" do
-    third = %w[
-      aimlu
-      pkf
-      bnui
-      hdhn
-      hhj
-      hxe
-      hxysf
-      igb
-      ighaf
-      igp
-      itwc
-      lwlv
-      lmyyy
-      lmmm
-      mbrrm
-      mdylm
-      mldh
-      mwyl
-      nui
-      nomrn
-      olhb
-      olhd
-      olhf
-      olhh
-      olhk
-      omrt
-      xomrt
-      xhs
-      syyq
-      syyi
-      xthjd
-      twc
-      ttj
-      neu
-      yrbbn
-      yrbvn
-    ]
-    codes = described_class.all.flat_map { |lesson| lesson.bank.map { |row| row["code"] } }
-
-    expect(codes & third).to(be_empty)
-  end
-
-  it "keeps every code inside the five-key ceiling" do
-    codes = described_class.all.flat_map { |lesson| lesson.bank.map { |row| row["code"] } }
+  it "stays inside five keys and lists the taught code first" do
+    codes = chars.values.flat_map { |row| row["codes"] }
 
     expect(codes.map(&:length).max).to(be <= 5)
+    expect(chars.reject { |char, row| row["codes"].first == described_class.code_of(char) }).to(be_empty)
   end
 
-  it "gives every drill a reachable answer" do
-    tasks = described_class.all.flat_map(&:drills)
+  it "gives every explained character one part per key and every stroke one place" do
+    broken = chars.select do |_, row|
+      next false if row["parts"].blank?
 
-    choices = tasks.reject { |task| task["kind"] == "code" }
+      strokes = row["parts"].reject { |part| part["shared"] }.flat_map { |part| part["strokes"] } +
+        row["dropped"].to_a
+      row["parts"].pluck("key").join != row["codes"].first || strokes.sort != (1..row["strokes"].size).to_a
+    end
+
+    expect(broken.keys).to(be_empty)
+  end
+
+  it "lists a character among the ones that share its code" do
+    strays = chars.reject { |char, row| row["mates"].include?(char) }
+
+    expect(strays.keys).to(be_empty)
+  end
+
+  it "has a reachable answer in every choice" do
+    tasks = described_class.all.flat_map { |lesson| blocks_of(lesson.blocks) + lesson.quiz }
+    choices = tasks.select { |task| task["options"] }
+
     expect(choices).to(all(satisfy { |task| task["options"][task["answer"]].present? }))
-    typing = tasks.select { |task| task["kind"] == "code" }
-    expect(typing).to(all(satisfy { |task| task["code"].present? }))
   end
 
-  it "files the whole 4808 list under the key each code opens with" do
-    index = described_class.all.filter_map { |lesson| lesson.index.presence }
+  it "knows which characters a lesson needs" do
+    lesson = described_class.find("n")
+    needed = described_class.characters_in(lesson)
 
-    expect(index.size).to(eq(24))
-    expect(index.sum(&:size)).to(be >= 4_800)
-    expect(index.flatten).to(all(satisfy { |row| row["code"].present? && row["char"].present? }))
+    expect(needed).to(eq(needed.uniq))
+    expect(needed).to(include(*lesson.quiz.select { |task| task["kind"] == "type" }.pluck("char")))
   end
 
-  it "types every character the canonical table settles the way it settles it" do
-    index = described_class.all.flat_map(&:index).to_h { |row| [row["char"], row["code"]] }
-    listed = Huayu::Cangjie::CANONICAL.select { |char, _| index.key?(char) }
-
-    expect(Huayu::Cangjie::PREFERRED.keys - index.keys).to(be_empty)
-    expect(listed.reject { |char, code| index[char] == code }).to(be_empty)
+  it "gives the ladder every top character" do
+    expect(described_class.characters_in(described_class.find("novice"))).to(include(*described_class.top))
   end
 
-  it "opens every key index with its most frequent characters" do
-    lesson = described_class.find("a")
+  it "says from which lesson a code can be typed" do
+    first = described_class.all.first
 
-    expect(lesson.index.first(3).map { |row| row["char"] }).to(eq(%w[是 時 開]))
-  end
-
-  it "files every Novice and A1 character under a key, badge and all" do
-    levels = described_class.all.flat_map(&:index).group_by { |row| row["level"] }
-
-    expect(levels["Novice1"].size).to(eq(77))
-    expect(levels["Novice2"].size).to(eq(88))
-    expect(levels["A1"].size).to(eq(100))
+    expect(described_class.lesson_for_code(first.taught[0])).to(eq(first))
+    expect(first.teaches?("")).to(be(false))
+    expect(described_class.lesson_for_code("z")).to(be_nil)
   end
 
   it "finds a lesson by slug and walks to its neighbors" do
-    lesson = described_class.find("a")
+    lesson = described_class.all.second
     previous, following = described_class.neighbors(lesson)
 
-    expect(lesson.letter).to(eq("日"))
-    expect(previous.slug).to(eq("count"))
-    expect(following.slug).to(eq("b"))
-  end
-
-  it "returns nothing for a slug it does not know" do
+    expect(described_class.find(lesson.slug)).to(eq(lesson))
+    expect([previous, following]).to(eq([described_class.all.first, described_class.all.third]))
     expect(described_class.find("nope")).to(be_nil)
   end
 
-  it "builds the frequency core for the speed trainer" do
-    core = described_class.core
+  it "keeps a code for every character of the speed rounds" do
+    pool = described_class.core + described_class.exam
 
-    expect(core.size).to(eq(120))
-    expect(core.first(6).map { |row| row["char"] }).to(eq(%w[的 一 是 不 我 有]))
-    expect(core).to(all(satisfy { |row| Huayu::Cangjie.radicals(row["code"]).present? }))
-  end
-
-  it "puts every Novice and A1 character into the exam pool" do
-    exam = described_class.exam
-    listed = described_class
-      .all
-      .flat_map(&:index)
-      .select { |row| %w[Novice1 Novice2 A1].include?(row["level"]) }
-
-    expect(exam.map { |row| row["char"] }).to(match_array(listed.map { |row| row["char"] }))
-    expect(exam).to(all(satisfy { |row| Huayu::Cangjie.radicals(row["code"]).present? }))
-  end
-
-  def walk_rows(lesson)
-    lesson.blocks.flat_map { |block| Array(block["rows"]) }.select { |row| row["char"] && row["code"] }
+    expect(pool).to(all(satisfy { |row| row["char"].present? && row["codes"].present? }))
   end
 end

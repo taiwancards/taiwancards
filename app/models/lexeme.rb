@@ -362,10 +362,6 @@ class Lexeme < ApplicationRecord
     senses.select { |sense| sense.reading.blank? || sense.reading == main }.presence || senses.to_a
   end
 
-  def words_for_reading(pinyin)
-    Lexeme.where(kind: :word).where(id: parent_links.where(reading: pinyin).select(:parent_id))
-  end
-
   def add_source(tag)
     return if sources.include?(tag)
 

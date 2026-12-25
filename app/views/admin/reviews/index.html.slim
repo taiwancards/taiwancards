@@ -25,9 +25,6 @@
     - if filters.any?
       = link_to t("admin.reviews.reset"), admin_reviews_path, class: "min-h-10 content-center px-2 text-sm text-muted-foreground underline underline-offset-2 hover:text-foreground"
 
-  - if @lesson_feedback.any?
-    = render "admin/reviews/lessons", feedback: @lesson_feedback
-
   - if @result.summary
     = render "admin/reviews/summary", summary: @result.summary, log: @log, filters:
 

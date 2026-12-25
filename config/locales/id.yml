@@ -290,6 +290,12 @@ id:
       male: laki-laki
       female: perempuan
   nav:
+    names: "Nama Taiwan"
+    festivals: "Festival kelenteng dan ritual"
+    metro: "MRT di Taiwan"
+    calendar: "Festival dan kalender"
+    medicine: "Medis dan rumah sakit"
+    games: "Permainan papan"
     for_you: untukmu
     filter_placeholder: Cari bagian
     filter_empty: Tidak ada yang cocok. Coba kata lain.
@@ -353,23 +359,14 @@ id:
     pages: "Halaman"
     neighbors: "Sebelumnya dan berikutnya"
     up: "Kembali ke bagian"
-    radicals: Radikal
     today: Hari ini
-    typing: Latihan mengetik zhuyin
-    dictation: Dikte
     group_taiwan: Taiwan
-    group_sounds: Bunyi
-    group_characters: Tulisan
-    group_tocfl: TOCFL
     section_tab:
       theory: Teori
       by_ear: Latihan dengar
       practice: Latihan
       lessons: Pelajaran
       trainer: Latihan ketik
-    progress: Progres
-    settings: Pengaturan
-    language: Bahasa
     interface_language: "Bahasa antarmuka dan seluruh isinya. Yang berganti bukan hanya tombol dan menu: arti kata, catatan, penjelasan tata bahasa, dan uraian ditulis dalam setiap bahasa dan ikut berganti."
     han_font: Fon hanzi
     readings_toggle: Zhuyin dan pinyin
@@ -377,63 +374,32 @@ id:
     audio_rate_hint: "Kecepatan putar dalam tiga tingkat: normal, ¾, dan ½. Saat diperlambat, bunyi direntangkan tanpa mengubah tinggi nada, jadi nadanya tetap utuh. Berlaku untuk semua tombol dengar sampai kamu mengubahnya."
     script_setup_hint: "Cara bahasa ditampilkan: zhuyin dan pinyin — dan bahasa yang kamu pakai untuk membaca situs ini."
     readings_hint: "Bacaan di atas hanzi, dalam tiga pilihan: zhuyin saja, zhuyin dengan pinyin, atau tidak ada sama sekali. Pinyin tidak pernah tampil tanpa zhuyin — Taiwan membaca dengan zhuyin. Bawaannya zhuyin saja, dan pilihanmu berlaku di semua halaman sampai kamu mengubahnya. Kalau nadanya berubah saat diucapkan, yang tampil nada ucapannya, dan nada kamus ditulis kecil di sampingnya."
-    locale_switch: ID
     textbook: Pelajaran buku
     phrase_drills: Latihan frasa
     stories: Ruang baca
-    course: Kursus
     exams: "Ruang ujian TOCFL"
     my_desks: Dekku
     reader: Baca teks
     graded: Bacaan bertingkat
-    songs: Lagu
-    placement: Tes penempatan
-    numbers: Angka
-    triage: Sortir cepat
-    plan: Rencana ujian
     hanzi: Struktur hanzi
     characters: Hanzi
     study: Belajar sekarang
-    handwriting: Cari dengan menggambar
     writing: Menulis hanzi
     pronunciation: Cek pelafalan
-    tocfl: Daftar kata TOCFL
-    tbcl: Daftar kata TBCL
     grammar: Tata bahasa
-    chengyu: Idiom 成語
-    word_pairs: Kata yang mudah tertukar
     dict: Kata dan frasa
-    cangjie: Latihan Cangjie
     cangjie_book: Cangjie
-    sentences: Kalimat
-    liangci: Kata penggolong 量詞
-    zhuci: Partikel nuansa 語氣詞
     phrases: Buku frasa
     notices: Dokumen sehari-hari
     everyday: Kehidupan sehari-hari
-    variants: Perbedaan kosakata
-    names: Nama Taiwan
-    festivals: "Festival kelenteng dan ritual"
     laws: "Hukum sehari-hari"
     map: "Peta Taiwan"
-    metro: MRT di Taiwan
-    calendar: Festival dan kalender
-    medicine: Medis dan rumah sakit
     culture: Catatan budaya Taiwan
-    games: Permainan papan
     sounds_drill: Zhuyin ↔ pinyin
-    group_learn: Belajarku
-    group_learn_guest: Kursus dan tes
-    group_dictionary: Kamus
-    group_basics: Dasar
-    pinyin: Pinyin
     syllables: Tabel suku kata
     tones: Nada
     zhuyin_trainer: Zhuyin lewat pendengaran
     zhuyin: Zhuyin (bopomofo)
-    tones_sounds: Nada dan bunyi
-    practice_progress: Progres bunyiku
-    group_settings: Pengaturan
     item_lede:
       course: "Satu cerita dari “halo” sampai B1 — dialog, cara orang benar-benar bicara, kata, tata bahasa, latihan."
       desk: Layar harian — berapa yang perlu diulang, berapa yang baru, dan satu tombol ke tempat yang tepat.
@@ -460,7 +426,7 @@ id:
       syllables: "Tabel lengkap suku kata Mandarin: kombinasi mana yang benar-benar ada."
       tones: Empat nada dan nada netral, apa yang berbeda di Taiwan, dan aturan perubahan nada.
       hanzi: "Bagaimana hanzi disusun: 六書, komponen, deret komponen bunyi, urutan goresan."
-      cangjie-lessons: Buku pelajaran Cangjie — empat puluh pelajaran, dari tombol tunggal sampai aturan pemecahan, dengan latihan dan daftar hanzi.
+      cangjie-lessons: "Kursus Cangjie: empat puluh dua pelajaran, dari tombol pertama sampai kalimat utuh, diketik langsung di halaman."
       practice-numbers: Angka, uang, tanggal, tahun Minguo, dan jebakan seputar 零 dan 兩.
       grammar: 582 pola menurut level, masing-masing dengan uraian, contoh dari korpus, dan topik terkait.
       zhuci: "Partikel 語氣詞: apa yang dilakukan 吧, 啊, 呢, dan 嘛 pada kalimat — mirip kan, dong, dan sih."
@@ -488,7 +454,6 @@ id:
       progress: Ringkasan, riwayat pengulangan, kekuatan ingatan per aspek, dan daftar kartu bandel.
       settings-edit: Parameter FSRS-mu sendiri — retensi, interval maksimum, langkah belajar.
     tones_drill: Nada lewat pendengaran
-    profile: Profil
   phrase_drills:
     title: Latihan frasa
     subtitle:
@@ -1151,7 +1116,7 @@ id:
     current: Mode saat ini
     profile:
       title: Mode dan level
-      lede: Mode menentukan halaman utama dan urutan menu Belajar; level menentukan dari mana kartu baru dimulai. Berganti mode tidak pernah menghapus progres.
+      lede: Mode menentukan halaman utama dan urutan menu Kursus & kartu; level menentukan dari mana kartu baru dimulai. Berganti mode tidak pernah menghapus progres.
     options:
       tocfl:
         title: Persiapan TOCFL
@@ -2419,54 +2384,49 @@ id:
     how_body: "Inilah tata letak yang tercetak di setiap papan ketik yang dijual di Taiwan, dan begitulah kebanyakan orang di sini mengetik. Kamu tidak perlu memasang apa pun untuk berlatih: tekan tombol yang sama seperti di papan ketik Taiwan, maka zhuyin akan muncul. Tombol nada ada di baris angka: 6 untuk nada 2, 3 untuk nada 3, 4 untuk nada 4, dan 7 untuk nada netral; nada 1 tidak perlu tombol. Setelah tata letaknya hafal di jari, mengetik bahasa Mandarin tidak lagi berarti mencari-cari tombol, tetapi jadi gerak refleks — dan karena yang kamu ketik adalah bunyinya, bacaannya ikut terlatih."
   cangjie:
     title: Input Cangjie
-    subtitle: Cangjie 5 (五代) — ketik huruf Latin untuk menyusun hanzi tradisional Taiwan. Kartu setiap hanzi juga menampilkan kode Cangjie-nya.
     data_missing: "Data Cangjie belum dibangun. Jalankan: rake huayu:import_cangjie"
     output_placeholder: Ketik kode Cangjie di sini…
     code: Kode
     hint: Ketik huruf untuk menyusun kode, lalu Spasi (atau angka) untuk memilih hanzi. Backspace untuk mengedit kode, Esc untuk mengosongkannya.
   cangjie_lessons:
     title: Cangjie
-    map: Tata letak
-    map_lede: "Dua puluh empat huruf dalam empat keluarga: alam, goresan, tubuh, bentuk. Tekan satu tombol untuk membuka pelajarannya."
-    empty: Buku pelajaran Cangjie belum dibangun.
+    map: Papan ketik
+    map_lede: Setiap tombol memuat satu hanzi dan bentuk-bentuk yang berkerabat dengannya. Ketuk satu tombol untuk membuka pelajarannya.
+    empty: Kursus Cangjie belum dibangun.
     trainer_cta: Berlatih di papan ketik Cangjie
-    bank: Hanzi dalam pelajaran ini
+    words: Kata dari pelajaran ini
+    quiz_title: Uji dirimu
+    quiz_lede: Ketik setiap kode, lalu akhiri dengan Spasi. Yang salah akan muncul sekali lagi di akhir.
     index_title: Semua hanzi di tombol ini
-    index_lede: Daftar baku 常用國字 (4807 hanzi yang punya kode Cangjie), disaring menurut tombol pembuka kodenya — persis seperti bagian 日部…卜部 dalam buku panduannya sendiri. Diurutkan menurut frekuensi korpus dulu, lalu menurut tingkat TBCL. Lencana di kanan adalah level TOCFL.
-    walkthrough: Langkah demi langkah
-    compare: Benar dan salah
-    drills:
-      title: Latihan
-      shape: Bentuk
-      shape_question: Bentuk ini ada di tombol mana?
-      first: Tombol pertama
-      first_question: Kodenya dimulai dengan tombol apa?
-      split: Pemecahan
-      split_question: Hanzi ini dipecah menjadi bagian apa saja?
-      which: Mengenali
-      which_question: Hanzi mana yang memakai bentuk ini?
-      code: Mengetik
-      code_question: Ketik kode hanzi ini.
-      right: Benar
-      wrong: "Jawabannya:"
-      done: Selesai
-      check: Periksa
-      next: Berikutnya
-      restart: Mulai lagi
-      best: "Skor terbaik:"
+    index_lede: Hanzi yang kodenya diawali tombol ini, dari yang paling sering dipakai. Lencananya menunjukkan level TOCFL.
+    type_here: Ketik di sini
+    show_me: Tunjukkan
+    next: Lanjut
+    again: Sekali lagi
+    mark_done: Tandai selesai
+    passed: Selesai
+    returns: pelajaran %{number}
+    devices: Perangkat
+    punctuation: "Tanda baca:"
+    resume:
+      start: Mulai di sini
+      back: Lanjutkan dari terakhir kali
+    pad:
+      label: Papan ketik Cangjie
+      candidates: Kandidat dan tanda baca
+      fold: Sembunyikan papan ketik
+      marks: Tanda baca
+      space: Spasi
+      next: Lanjut
+    ladder:
+      title: Tangga
+      lede: Pilih satu anak tangga berisi lima puluh hanzi. Yang paling belum kamu kuasai muncul lebih dulu.
     speed:
       title: Mengetik cepat
-      lede: "Hanzi yang menyusun hampir setiap kalimat: 的, 是, 在, 我, 不, 了, dan kawan-kawannya. Ketik setiap kode secepat mungkin — latihan ini menyajikan hanzi yang paling sering muncul dan paling jarang kamu latih, lalu mencatat kecepatanmu dari putaran ke putaran."
+      lede: Dua puluh hanzi per putaran, yang paling jarang dilatih muncul lebih dulu. Ketik kodenya, lalu tekan Spasi. Kecepatanmu dihitung dari putaran ke putaran.
       mode_core: Paling sering
       mode_exam: Novice 1–2 dan A1
       start: Mulai putaran
-      again: Putaran lagi
-      wrong: "Kodenya:"
-      done: Putaran selesai
-      pace: Kecepatan
-      pace_unit: hanzi/menit
-      rounds: Putaran
-      delta: dibanding putaran sebelumnya
     progress:
       title: Progresmu
       lessons: Pelajaran
@@ -2474,6 +2434,38 @@ id:
       chars: Hanzi yang diketik
       pace: Kecepatan, hanzi/menit
       device: Progres disimpan di browser ini, di perangkat ini.
+    tasks:
+      type_question: Ketik hanzi ini, lalu tekan Spasi.
+      line_question: Ketik hanzi satu per satu, tekan Spasi setelah masing-masing.
+      ask_cut: Dibelah di mana?
+      ask_reading: Kode mana yang benar?
+      ask_key: Bentuk ini ada di tombol mana?
+      not_this: "Bukan ini:"
+      cut_none: Hanzi ini tidak bisa dibelah. Baca potongannya secara berurutan.
+      cut_head: kepala
+      cut_body: badan
+      type_again: Sekarang ketik sendiri.
+      code_is: "Kodenya:"
+      candidate: Spasi memilih %{other}. Untuk %{char}, tekan %{place}.
+      mark_next: Berikutnya %{mark}. Tandanya ada di baris tanda baca dan tidak perlu Spasi.
+      mistake_order: Tombolnya benar, urutannya yang keliru. Luar sebelum dalam, atas sebelum bawah, kiri sebelum kanan.
+      mistake_letter: Hanzi tombol cukup satu tombol.
+      mistake_pair: Bentuk ini pasangan tetap. Tombolnya selalu dua dan selalu sama.
+      mistake_long: Tombolnya kebanyakan. Kepala paling banyak dua, badan tiga.
+      mistake_long_head: Tombol untuk kepala kebanyakan. Ambil yang pertama dan yang terakhir saja.
+      mistake_long_body: Tombol untuk badan kebanyakan. Ambil yang pertama, kedua, dan terakhir saja.
+      mistake_long_whole: Tombolnya kebanyakan. Dari hanzi yang tidak bisa dibelah, ambil yang pertama, kedua, ketiga, dan terakhir.
+      mistake_short: "Ada potongan yang kurang: %{name}."
+      mistake_short_plain: Ada potongan yang kurang.
+      mistake_other: Perhatikan lagi potongan-potongannya.
+      returning: Ulangi yang tadi salah.
+      done: Selesai
+      best: "Skor terbaik: %{right} / %{total}"
+      another_round: Putaran lagi
+      pace: Kecepatan
+      pace_unit: hanzi/menit
+      rounds: Putaran
+      delta: dibanding putaran sebelumnya
   tocfl:
     approximate: "≈TOCFL %{n}"
     approximate_hint_tbcl: "Tidak ada di daftar TOCFL. Diambil dari tingkat TBCL %{grade}: kata-kata di tingkat itu biasanya muncul di %{n}."
@@ -3288,12 +3280,28 @@ id:
         due_cards: Kartu menunggu (2 hari)
         still_due: Kartu menunggu (7 hari)
         scheduled: Sesuai jadwal pelajar
+    course:
+      title: "Buku pelajaran"
+      lede: "Siapa yang mempelajari buku ini dan bagaimana: masukan, pelajaran, jawaban, dan perpindahan halaman. Admin tidak dihitung."
+      learners: "Pelajar"
+      learner: "Pelajar"
+      finished: "Selesai"
+      started: "Dimulai"
+      right: "Benar"
+      last: "Terakhir"
+      feedback: "Masukan"
+      lessons: "Pelajaran"
+      lesson: "Pelajaran"
+      opened: "Dibuka"
+      guest_views: "Kunjungan tamu"
+      hard: "Soal yang paling sering salah"
+      task: "Soal"
+      wrong: "Salah"
+      answers: "%{right} dari %{total} benar"
+      moves: "Perpindahan halaman %{days} hari terakhir"
+      exam: "Ujian"
     reviews:
       title: Pengulangan kartu
-      lessons:
-        title: Penilaian pelajaran
-        lesson: Pelajaran
-        reports: Laporan kesalahan
       lede: "Kartu mana saja yang digeser setiap pelajar, menurut hari kalender pelajar itu sendiri. Hanya hari dengan setidaknya satu pengulangan yang ditampilkan; setiap kartu menunjukkan hasilnya pada hari itu."
       from: Dari
       to: Sampai
@@ -3330,6 +3338,8 @@ id:
         measure_word: Kata penggolong
         grammar: Tata bahasa
         particle: Partikel
+    errors:
+      title: Error
     traffic:
       title: Lalu lintas
       lede: "%{count} tayangan halaman selama %{days} hari, dihitung di browser: bot tanpa JavaScript tidak termasuk. Path yang diawali site: adalah situs statis."
@@ -4178,7 +4188,7 @@ id:
     desk_html: "<p>Layar beranda mengikuti mode yang kamu pilih. <strong>TOCFL</strong> menampilkan hitung mundur ke ujian, kesiapan per level, soal TOCFL resmi, dan tata bahasa level itu. <strong>Kata-katamu</strong> menampilkan pengulangan dek milikmu sendiri dan cara cepat menambahkan kata dari kelas. <strong>Metode kami</strong> menampilkan pelajaranmu berikutnya (mula-mula langkah pertama tentang bunyi dan zhuyin, lalu kursus), ditambah kartu hari ini. Ganti mode di profilmu atau lewat tautan “ubah” di sebelah judul.</p><p>Penghitung: <strong>perlu diulang</strong> adalah jumlah kartu yang jatuh tempo hari ini menurut jadwal FSRS, <strong>baru</strong> adalah berapa kata baru yang masih bisa kamu ambil hari ini (jatah hariannya dari rencanamu, atau dari pengaturan kalau tidak punya rencana), dan <strong>antrean</strong> adalah jumlah semua kata yang sedang berjalan. Tombol besar selalu membuka sesi kartumu: pengulangan dulu, lalu kata baru.</p>"
     progress_html: "<p><strong>Runtunan</strong> adalah jumlah hari berturut-turut yang ada pengulangannya. Satu hari dihitung dari tengah malam ke tengah malam menurut zona waktu perangkatmu; kalau kamu bepergian, hari yang sudah terhitung tidak berubah. Setelah 30 hari berturut-turut, jeda sampai 2 hari tidak lagi memutus runtunan, dan setelah 90 hari berturut-turut tanpa istirahat, jeda sampai 4 hari. Hari istirahat tidak ditambahkan ke hitungan, dan setelah istirahat, hitungan menuju hari istirahat berikutnya mulai dari awal. <strong>Retensi</strong> adalah persentase jawaban “Tahu” atau lebih di antara kartu yang menurut FSRS sudah waktunya: kalau angkanya jauh di bawah target di pengaturan, intervalnya terlalu panjang.</p><p>Status: <strong>belum dilihat</strong> berarti belum pernah muncul, <strong>sedang dipelajari</strong> masih dalam langkah belajar, <strong>muda</strong> punya interval di bawah tiga minggu, <strong>matang</strong> di atasnya. <strong>Kartu bandel</strong> adalah kartu yang kamu lupakan berulang kali; mempelajarinya ulang secara manual lebih hemat daripada terus memutarnya lewat jadwal.</p>"
     plan_html: "<p>Tentukan target level TOCFL dan tanggalnya, lalu aplikasi menghitung berapa banyak materi baru per hari yang dibutuhkan untuk menuntaskan level itu tepat waktu. Kuotanya dihitung ulang setiap hari dari apa yang sudah dipelajari, jadi satu hari terlewat tidak merusak rencana — kuotanya hanya naik sedikit.</p><p>Kalau kuotanya terlalu berat, angkanya ditandai kuning: level itu tidak akan tuntas sebelum tanggal tersebut, jadi mundurkan tanggalnya atau turunkan targetnya satu level.</p>"
-    cangjie_lessons_html: "<p>Cangjie adalah cara orang Taiwan mengetik hanzi tradisional berdasarkan bentuk, bukan bunyi: satu hanzi dipotong menjadi bagian-bagian yang terlihat, dan tiap bagian adalah satu tombol huruf Latin. Buku pelajaran ini hanya membahas generasi kelima metode ini (倉頡五代) — bukan Cangjie 3, dan bukan Cangjie versi sederhana.</p><p>Urutannya begini: empat pelajaran tentang cara kode disusun, lalu satu pelajaran per tombol untuk kedua puluh enam tombol, lalu aturan pemotongan dan daftar tertutup pengecualiannya. Bukunya ditutup dengan hanzi khas Taiwan dan seluruh Novice 1–2.</p><p>Setiap pelajaran punya latihannya sendiri: sebutkan tombol dari suatu bentuk, sebutkan tombol pertama sebuah hanzi, pilih potongan yang benar, dan ketik kode lengkapnya. Mengetik bebas ada di tempat terpisah, di <strong>Latihan Cangjie</strong> pada menu Latihan.</p>"
+    cangjie_lessons_html: "<p>Cangjie adalah cara mengetik hanzi berdasarkan bentuk, bukan bunyi: satu hanzi dibelah menjadi potongan-potongan yang terlihat, dan setiap potongan adalah satu tombol. Satu kode paling banyak lima tombol, lalu diakhiri dengan Spasi.</p><p>Kursus ini mulai dari nol. Dalam satu menit kamu sudah mengetik hanzi pertamamu, lalu setiap pelajaran menambah satu tombol atau satu aturan, mulai dari yang paling berguna. Kata dan kalimat muncul begitu tombol-tombolnya sudah kamu kenal.</p><p>Kamu bisa mengetik di mana saja di halaman ini: dengan papan ketikmu sendiri atau dengan tombol di layar. Untuk mengetik bebas, buka <strong>Latihan Cangjie</strong>.</p>"
     names_html: "<p>Bagian ini menjelaskan cara nama Taiwan disusun dan menunjukkan nama yang benar-benar dipakai di Taiwan, lengkap dengan angkanya. Nama keluarga diambil dari catatan kependudukan, sedangkan nama diri dari daftar lain berisi sekitar delapan belas ribu orang sungguhan. Bagian ini tidak mengarang nama untukmu: memilih nama itu urusan pribadi, dan biasanya dilakukan bersama teman atau guru orang Taiwan.</p><p><strong>Nama keluarga</strong> terdiri dari satu hanzi, diwariskan, dan ditulis sebelum nama diri; nama keluarga dua hanzi memang ada, tetapi jarang. <strong>Nama diri</strong> terdiri dari satu atau dua hanzi yang dipilih keluarga, dan dua hanzi yang paling umum. Urutannya tidak pernah berubah: dalam bahasa Mandarin nama keluarga tetap di depan, apa pun yang tercetak di paspor, dan kamu menyapa orang dengan nama keluarga ditambah sebutan sampai ia mempersilakan cara lain.</p><p>Di tab “Pilih nama”, hanzi diperingkat berdasarkan angka-angka yang sama dengan yang ada di tab kedua: frekuensi per generasi, pola nada, seberapa erat dua hanzi biasa berpasangan, dan jumlah goresan. Hasilnya lima kandidat beserta alasannya, jadi daftar pendek itu benar-benar bisa kamu diskusikan.</p>"
     desks_html: "<p>Dek dibuat dari apa pun yang kamu tempelkan: daftar satu kata per baris, kata yang dipisahkan koma, atau teks biasa — sistem akan memilahnya sendiri. Kamu juga bisa mengunggah file, atau mengambil kata-kata dari sebuah lagu.</p><p>Perbedaan utamanya dengan Anki: <strong>kamu tidak pernah mengetik terjemahan</strong>. Cara baca, arti, uraian hanzi, dan audio semuanya diambil dari kamus kami. Kamu cukup memberikan katanya.</p><p>Sebelum dek dibuat, kamu mendapat pratinjau: berapa kartu yang akan jadi, mana yang duplikat, dan mana yang tidak ada di kamus. Entri diurutkan dari yang paling mudah. Kalau kamu sudah menguasai seluruh daftar, satu tombol mengirimnya ke pengulangan jangka panjang, bukan ke antrean kartu baru.</p>"
     hanzi_html: Halaman ini mengurai sebuah hanzi dan menunjukkan apa gunanya tiap bagian. Komponen makna menunjuk ke suatu bidang arti, komponen bunyi ke perkiraan cara baca. Dalam data kami sendiri, komponen bunyi menebak bagian akhir suku kata dengan benar sekitar empat dari lima kali, jadi hanzi yang belum dikenal sering bisa dibaca pada percobaan pertama. Buka bagian-bagiannya satu per satu.

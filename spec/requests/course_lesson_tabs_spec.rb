@@ -189,7 +189,7 @@ RSpec.describe "The tabbed course lesson" do
       expect(row).to(have_attributes(tab: "grammar", answers: {first => false, second => true}, score: 1, total: 6))
     end
 
-    it "completes the lesson once the exercises are answered, counts what was answered and forgets the answers" do
+    it "completes the lesson once the exercises are answered, counts what was answered and keeps the answers" do
       place(tab: "text", answers: {lesson.checks.first.key => true})
       place(tab: "exercises", answers: lesson.counted_keys.drop(1).index_with(false))
       expect(row.completed_at).to(be_nil)
@@ -197,7 +197,8 @@ RSpec.describe "The tabbed course lesson" do
       place(tab: "exercises", answers: {lesson.counted_keys.first => true})
 
       expect(response.parsed_body).to(eq("score" => 2, "total" => 4, "completed" => true))
-      expect(row).to(have_attributes(score: 2, total: 4, answers: {}))
+      expect(row).to(have_attributes(score: 2, total: 4))
+      expect(row.answers.values.tally).to(eq(true => 2, false => 2))
       expect(row.completed_at).to(be_present)
 
       get("/course")

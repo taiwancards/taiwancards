@@ -7,8 +7,6 @@ module Pronunciation
     class ThresholdsBuilder < SplitAnalysis
       CELLS = %w[overall initial medial final tone].freeze
 
-      CELL_DIMENSION = {"initial" => :initial, "medial" => :medial, "final" => :rime, "tone" => :tone}.freeze
-
       PER_KEY = 6
       RED_TOUCHES = 0.05
 

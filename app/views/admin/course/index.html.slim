@@ -1,0 +1,38 @@
+- content_for(:title) { t("admin.course.title") }
+- percent = -> (value) { value ? "#{value}%" : "—" }
+- cell = "px-3 py-2 text-right tabular-nums"
+- lesson_link = -> (lesson) { link_to("#{course_lesson_number(lesson)} · #{lesson.heading(I18n.locale)}", course_lesson_path(lesson), class: "underline underline-offset-2") }
+
+.py-6.space-y-6
+  header.space-y-2
+    = render "admin/nav"
+    h1.text-2xl.font-bold.tracking-tight = t("admin.course.title")
+    - if @learner
+      .flex.flex-wrap.items-baseline.gap-x-3.gap-y-1.text-sm
+        = link_to @learner.display_name, admin_user_path(@learner), class: "min-w-0 truncate font-semibold underline underline-offset-2"
+        span.text-muted-foreground = whereabouts(@learner)
+        = link_to t("admin.reviews.everyone"), admin_course_path, class: "text-muted-foreground underline underline-offset-2 hover:text-foreground"
+    - else
+      p.max-w-3xl.text-sm.text-muted-foreground = t("admin.course.lede")
+
+  .grid.gap-3 class="grid-cols-2 sm:grid-cols-3"
+    - tiles = []
+    - tiles << [t("admin.course.learners"), @log.learner_count] unless @learner
+    - tiles << [t("admin.course.finished"), @log.finished_count]
+    - tiles << [t("admin.course.started"), @log.started_count]
+    - tiles.each do |label, value|
+      .rounded-xl.border.border-border.p-4
+        .text-xs.text-muted-foreground = label
+        .text-lg.font-semibold.tabular-nums = number_with_delimiter(value)
+
+  = render("admin/course/feedback", entries: @log.feedback)
+
+  - if @learner
+    = render("admin/course/visits", visits: @log.visits, percent:)
+  - else
+    = render("admin/course/learners", learners: @log.learners, percent:, cell:)
+    = render("admin/course/hard_tasks", tasks: @log.hard_tasks, lesson_link:, percent:, cell:)
+    = render("admin/course/lessons", lessons: @log.lessons, lesson_link:, percent:, cell:)
+
+  = render("admin/course/events", events: @events)
+  = render("shared/pager", page: @page, pages: @pages, path: -> (n) { admin_course_path({user: @learner&.id, page: n}.compact) })

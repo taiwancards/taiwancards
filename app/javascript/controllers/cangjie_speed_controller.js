@@ -1,153 +1,60 @@
 import { Controller } from "@hotwired/stimulus";
-import { load, pace, recordChar, recordRun } from "lib/cangjie_progress";
-import { positionKey, typingElsewhere } from "lib/hotkeys";
+import { cangjiePage } from "lib/cangjie_page";
+import { load, pace, recordRun } from "lib/cangjie_progress";
+import { element } from "lib/cangjie_tasks";
 
 const ROUND = 20;
 
 export default class extends Controller {
-  static targets = [
-    "prompt",
-    "typed",
-    "tally",
-    "feedback",
-    "pad",
-    "stats",
-    "start",
-    "check",
-    "mode",
-    "resume",
-  ];
-  static values = { core: Array, exam: Array, labels: Object };
+  static targets = ["bench", "mode", "stats", "start"];
+  static values = { core: Array, exam: Array };
 
   connect() {
+    this.page = cangjiePage();
     this.mode = "core";
-    this.running = false;
     this.paintModes();
     this.paintStats();
   }
 
-  label(key) {
-    return this.labelsValue[key] || "";
-  }
-
   pick(event) {
-    if (this.running) return;
     this.mode = event.currentTarget.dataset.mode;
     this.paintModes();
   }
 
   paintModes() {
-    this.modeTargets.forEach((button) => {
-      const active = button.dataset.mode === this.mode;
-      button.classList.toggle("border-brand", active);
-      button.classList.toggle("bg-brand/10", active);
-    });
-  }
-
-  pool() {
-    return this.mode === "exam" ? this.examValue : this.coreValue;
+    this.modeTargets.forEach((button) =>
+      button.setAttribute(
+        "aria-pressed",
+        String(button.dataset.mode === this.mode),
+      ),
+    );
   }
 
   start() {
+    const pool = this.mode === "exam" ? this.examValue : this.coreValue;
     const seen = load().chars;
-    this.round = this.pool()
-      .map((row, order) => ({ ...row, order }))
-      .sort(
-        (a, b) =>
-          (seen[a.char]?.right || 0) - (seen[b.char]?.right || 0) ||
-          a.order - b.order,
-      )
-      .slice(0, ROUND);
-    for (let i = this.round.length - 1; i > 0; i -= 1) {
+    const round = pool
+      .map((char, order) => ({ char, order, right: seen[char]?.right || 0 }))
+      .sort((a, b) => a.right - b.right || a.order - b.order)
+      .slice(0, ROUND)
+      .map(({ char }) => ({ kind: "type", char }));
+    for (let i = round.length - 1; i > 0; i -= 1) {
       const j = Math.floor(Math.random() * (i + 1));
-      [this.round[i], this.round[j]] = [this.round[j], this.round[i]];
+      [round[i], round[j]] = [round[j], round[i]];
     }
-    this.index = 0;
-    this.right = 0;
-    this.spent = 0;
-    this.running = true;
-    this.padTarget.hidden = false;
-    this.statsTarget.hidden = true;
+
+    this.benchTarget.hidden = false;
     this.startTarget.hidden = true;
-    this.render();
+    this.dispatch("open", {
+      target: this.benchTarget,
+      bubbles: false,
+      detail: { tasks: round },
+    });
   }
 
-  get task() {
-    return this.round[this.index];
-  }
-
-  render() {
-    if (this.index >= this.round.length) return this.finish();
-
-    this.settled = false;
-    this.buffer = "";
-    this.startedAt = performance.now();
-    this.promptTarget.textContent = this.task.char;
-    this.feedbackTarget.textContent = "";
-    this.feedbackTarget.className = "min-h-5 text-center text-sm";
-    this.resumeTarget.hidden = true;
-    this.checkTarget.disabled = false;
-    this.tallyTarget.textContent = `${this.index + 1} / ${this.round.length} · ${this.right}`;
-    this.paint();
-  }
-
-  press(event) {
-    this.type(event.currentTarget.dataset.key);
-  }
-
-  type(letter) {
-    if (!this.running || this.settled || this.buffer.length >= 5) return;
-    this.buffer += letter;
-    this.paint();
-    if (this.buffer.length === this.task.code.length) this.check();
-  }
-
-  erase() {
-    if (this.settled) return;
-    this.buffer = this.buffer.slice(0, -1);
-    this.paint();
-  }
-
-  paint() {
-    this.typedTarget.textContent = this.buffer.toUpperCase() || "—";
-  }
-
-  check() {
-    if (!this.running || this.settled || !this.buffer) return;
-    const elapsed = performance.now() - this.startedAt;
-    const correct = this.buffer === this.task.code;
-    this.settled = true;
-    this.spent += elapsed;
-    this.checkTarget.disabled = true;
-    recordChar(this.task.char, correct, correct ? elapsed : null);
-
-    if (correct) {
-      this.right += 1;
-      this.next();
-      return;
-    }
-
-    this.feedbackTarget.textContent = `${this.label("wrong")} ${this.task.code.toUpperCase()}`;
-    this.feedbackTarget.className = "min-h-5 text-center text-sm text-red-500";
-    this.resumeTarget.hidden = false;
-    this.resumeTarget.focus({ preventScroll: true });
-  }
-
-  next() {
-    if (!this.settled) return;
-    this.index += 1;
-    this.render();
-  }
-
-  finish() {
-    this.running = false;
-    recordRun("speed", this.right, this.round.length, this.spent);
-    this.feedbackTarget.textContent = "";
-    this.resumeTarget.hidden = true;
-    this.promptTarget.textContent = `${this.right} / ${this.round.length}`;
-    this.tallyTarget.textContent = this.label("done");
-    this.padTarget.hidden = true;
-    this.startTarget.textContent = this.label("again");
+  finish({ detail: { right, total, ms } }) {
+    recordRun("speed", right, total, ms);
+    this.startTarget.textContent = this.page.label("another_round");
     this.startTarget.hidden = false;
     this.paintStats();
   }
@@ -158,57 +65,29 @@ export default class extends Controller {
 
     const cells = [
       [
-        this.label("pace"),
-        `${Math.round(rates.current)} ${this.label("pace_unit")}`,
+        this.page.label("pace"),
+        `${Math.round(rates.current)} ${this.page.label("pace_unit")}`,
       ],
-      [this.label("rounds"), rates.runs],
+      [this.page.label("rounds"), rates.runs],
     ];
     if (rates.earlier > 0) {
       const delta = Math.round(
         ((rates.current - rates.earlier) / rates.earlier) * 100,
       );
-      cells.push([this.label("delta"), `${delta > 0 ? "+" : ""}${delta}%`]);
+      cells.push([
+        this.page.label("delta"),
+        `${delta > 0 ? "+" : ""}${delta}%`,
+      ]);
     }
 
     this.statsTarget.replaceChildren(
-      ...cells.map(([title, value]) => {
-        const cell = document.createElement("div");
-        cell.className = "rounded-xl border border-border px-3 py-2";
-        const heading = document.createElement("div");
-        heading.className = "text-xs text-muted-foreground";
-        heading.textContent = title;
-        const body = document.createElement("div");
-        body.className = "text-lg font-semibold tabular-nums";
-        body.textContent = value;
-        cell.append(heading, body);
-        return cell;
-      }),
+      ...cells.map(([title, value]) =>
+        element("div", "rounded-xl border border-border px-3 py-2", [
+          element("div", "text-xs text-muted-foreground", title),
+          element("div", "text-lg font-semibold tabular-nums", String(value)),
+        ]),
+      ),
     );
     this.statsTarget.hidden = false;
-  }
-
-  keydown(event) {
-    if (!this.running) return;
-    if (typingElsewhere(event)) return;
-    if (!this.element.checkVisibility?.()) return;
-
-    if (this.settled) {
-      if (event.key === "Enter" || event.key === " ") {
-        event.preventDefault();
-        this.next();
-      }
-      return;
-    }
-
-    if (/^[a-zA-Z]$/.test(positionKey(event))) {
-      event.preventDefault();
-      this.type(positionKey(event).toLowerCase());
-    } else if (event.key === "Backspace") {
-      event.preventDefault();
-      this.erase();
-    } else if (event.key === "Enter") {
-      event.preventDefault();
-      this.check();
-    }
   }
 }

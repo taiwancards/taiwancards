@@ -1,18 +1,20 @@
-- current = local_assigns.fetch(:current, nil)
-.space-y-3
-  - Huayu::CangjieLessons.groups.each do |group|
-    .space-y-1.5
-      .flex.flex-wrap.items-baseline.gap-x-2
-        span.text-base.font-semibold lang="zh-TW" = group.zh
-        span.text-xs.text-muted-foreground = group.name(I18n.locale)
-      .flex.flex-wrap class="gap-1.5"
-        - group.keys.each do |key|
-          - lesson = Huayu::CangjieLessons.for_key(key)
-          - next if lesson.nil?
-          - active = current == key
-          = link_to cangjie_lesson_path(lesson), title: lesson.title_for(I18n.locale),
-            class: class_names("flex h-14 w-12 flex-col items-center justify-center gap-0.5 rounded-lg border transition-colors",
-              active ? "border-brand bg-brand/10" : "border-border bg-card hover:bg-muted"),
-            data: {cangjie_progress_target: "cap", slug: lesson.slug} do
-            span.text-xl.font-medium.leading-none lang="zh-TW" = lesson.letter
-            span.font-mono.text-xs.uppercase.leading-none.text-muted-foreground = key
+- linked = local_assigns.fetch(:linked, false)
+.space-y-4
+  .cj-keys.mx-auto.max-w-2xl
+    - Huayu::Cangjie::ROWS.each do |row|
+      .cj-row
+        - row.each do |letter|
+          - group = cangjie_group_for(letter)
+          - lesson = Huayu::CangjieLessons.for_key(letter) if linked
+          = content_tag(lesson ? :a : :span, class: "cj-key cj-tile cj-family-#{group&.id}",
+            href: (cangjie_lesson_path(lesson) if lesson), "aria-label": (HanScript.plain(lesson.title_for(I18n.locale)) if lesson),
+            data: (lesson ? {cangjie_progress_target: "cap", slug: lesson.slug} : {untaught: group.nil? || nil})) do
+            span.cj-key-main lang="zh-TW" = Huayu::Cangjie::KEYS[letter]
+            span.cj-key-latin.uppercase = letter
+  ul.mx-auto.grid.max-w-2xl.text-sm class="gap-x-6 gap-y-1.5 sm:grid-cols-2"
+    - Huayu::CangjieLessons.groups.each do |group|
+      li.flex.items-baseline.gap-2
+        span.cj-swatch class="cj-family-#{group.id}" aria-hidden="true"
+        span
+          span.font-medium> lang="zh-TW" = group.keys.map { |key| Huayu::Cangjie::KEYS[key] }.join(" ")
+          span.text-muted-foreground = cangjie_html(group.names)

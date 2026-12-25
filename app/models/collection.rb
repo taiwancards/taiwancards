@@ -60,47 +60,6 @@ class Collection < ApplicationRecord
     removed
   end
 
-  def replace_lexemes(lexeme_ids)
-    ids = normalize(lexeme_ids)
-    ceiling = capacity
-    ids = ids.first(ceiling) if ceiling
-    transaction do
-      collection_items.delete_all
-      next if ids.empty?
-
-      CollectionItem.insert_all(
-        ids.each_with_index.map { |lexeme_id, index| {collection_id: id, lexeme_id:, position: index} }
-      )
-    end
-
-    update_column(:items_count, ids.size)
-    ids.size
-  end
-
-  def duplicate_for(owner, name: nil)
-    copy = Collection.create!(
-      user: owner,
-      kind: :manual,
-      name: name.presence || self.name(),
-      settings: settings,
-      last_used_at: Time.current
-    )
-    self.class.connection.exec_update(
-      self.class.sanitize_sql_array(
-        [
-          "INSERT INTO collection_items (collection_id, lexeme_id, position) " \
-            "SELECT ?, lexeme_id, position FROM collection_items " \
-            "WHERE collection_id = ? ORDER BY position LIMIT ? ON CONFLICT DO NOTHING",
-          copy.id,
-          id,
-          MAX_ITEMS
-        ]
-      )
-    )
-    copy.sync_items_count!
-    copy
-  end
-
   def ordered_lexeme_ids(limit: nil, offset: nil)
     collection_items.order(:position).limit(limit).offset(offset).pluck(:lexeme_id)
   end
@@ -119,10 +78,6 @@ class Collection < ApplicationRecord
 
   def touch_used!
     update_column(:last_used_at, Time.current)
-  end
-
-  def sync_items_count!
-    update_column(:items_count, collection_items.count)
   end
 
   def room_left

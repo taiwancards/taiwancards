@@ -26,6 +26,7 @@ export default class extends Controller {
   static targets = [
     "frame",
     "canvas",
+    "poster",
     "input",
     "results",
     "group",
@@ -36,11 +37,30 @@ export default class extends Controller {
   ];
   static values = { settings: Object, query: String, place: Object };
 
-  async connect() {
+  connect() {
     this.active = true;
     this.found = [];
     this.translated = this.storedTranslation();
     this.paintTranslation();
+    if (this.wanted) this.open();
+  }
+
+  get wanted() {
+    return (
+      this.placeValue.text ||
+      this.queryValue ||
+      window.location.hash.startsWith("#map=") ||
+      window.matchMedia("(hover: hover)").matches
+    );
+  }
+
+  open() {
+    this.opened ||= this.draw();
+    return this.opened;
+  }
+
+  async draw() {
+    this.posterTarget.setAttribute("aria-busy", "true");
     try {
       const opened = await openMap(
         { ...this.settingsValue, translated: this.translated },
@@ -56,14 +76,19 @@ export default class extends Controller {
         },
         () => this.active,
       );
-      if (!opened) return;
+      if (!opened) return false;
       this.maplibre = opened.maplibre;
       this.map = opened.map;
-      this.start();
+      return await this.start();
     } catch (error) {
       console.error(error);
       this.fail();
+      return false;
     }
+  }
+
+  credit(event) {
+    event.stopPropagation();
   }
 
   storedTranslation() {
@@ -101,9 +126,13 @@ export default class extends Controller {
     this.opening?.abort();
     this.map?.remove();
     this.map = null;
+    this.opened = null;
+    this.posterTarget.hidden = false;
+    this.posterTarget.removeAttribute("aria-busy");
   }
 
   fail() {
+    this.posterTarget.hidden = true;
     this.failureTarget.classList.replace("hidden", "grid");
   }
 
@@ -148,10 +177,14 @@ export default class extends Controller {
     this.map.on("mousemove", (event) => this.hover(event));
     this.map.on("mouseout", () => this.leave());
     this.map.on("zoomend", () => this.explain());
-    this.map.once("load", () => {
-      this.element.dataset.ready = "true";
-      if (this.placeValue.text) this.show(this.placeValue);
-      else if (this.queryValue) this.openQuery();
+    return new Promise((resolve) => {
+      this.map.once("load", () => {
+        this.element.dataset.ready = "true";
+        this.posterTarget.hidden = true;
+        resolve(true);
+        if (this.placeValue.text) this.show(this.placeValue);
+        else if (this.queryValue) this.openQuery();
+      });
     });
   }
 
@@ -246,7 +279,7 @@ export default class extends Controller {
       this.marker.remove();
     }
     if (feature.sourceLayer === "roads") this.point(lngLat);
-    this.open(subject);
+    this.describeCard(subject);
   }
 
   point(coordinates) {
@@ -320,7 +353,7 @@ export default class extends Controller {
     this.map.setFilter("road-chosen", roadFilter(""));
   }
 
-  async open(subject) {
+  async describeCard(subject) {
     this.opening?.abort();
     this.opening = new AbortController();
     const query = new URLSearchParams();
@@ -348,9 +381,10 @@ export default class extends Controller {
     this.forget();
   }
 
-  fly({ params: { box } }) {
-    this.map?.fitBounds(box, { padding: 30, maxZoom: 16 });
+  async fly({ params: { box } }) {
     this.frameTarget.scrollIntoView({ block: "nearest" });
+    if (await this.open())
+      this.map.fitBounds(box, { padding: 30, maxZoom: 16 });
   }
 
   filter({ currentTarget }) {
@@ -365,8 +399,8 @@ export default class extends Controller {
     this.applyGroup();
   }
 
-  applyGroup() {
-    if (!this.map) return;
+  async applyGroup() {
+    if (!(await this.open())) return;
     LABEL_LAYERS.forEach((layer) => {
       const own = layer.startsWith("detail-")
         ? ["==", ["get", "m"], Number(layer.slice("detail-".length))]
@@ -474,9 +508,10 @@ export default class extends Controller {
     this.show(this.found[index]);
   }
 
-  show(place) {
+  async show(place) {
     this.hideResults();
     this.inputTarget.value = place.text;
+    if (!(await this.open())) return;
     const subject = {
       name: place.text,
       kind: place.kind,
@@ -491,6 +526,6 @@ export default class extends Controller {
       this.map.flyTo({ center: [place.lng, place.lat], zoom: 15.5 });
     }
     this.map.once("idle", () => this.choose(subject));
-    this.open(subject);
+    this.describeCard(subject);
   }
 }

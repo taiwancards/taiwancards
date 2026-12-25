@@ -7,17 +7,17 @@
   data-part-radical-level-value=@level
   data-part-radical-url-value=practice_characters_path ]
 
-  .space-y-3.scroll-mt-16.scroll-mb-24 data-part-radical-target="round"
-    .flex.flex-col.items-center.gap-2.rounded-3xl.border.border-border.bg-card.px-4.py-3.text-center.shadow-sm
+  .space-y-2.scroll-mt-16.scroll-mb-24 data-part-radical-target="round"
+    .flex.flex-col.items-center.gap-1.rounded-3xl.border.border-border.bg-card.px-4.py-2.text-center.shadow-sm
       p.text-xs.text-muted-foreground.tabular-nums data-part-radical-target="progress"
-      .size-36.text-foreground[
+      .size-28.text-foreground[
         role="img" lang="zh-TW" aria-label=t("character_parts.drawing")
         data-part-radical-target="canvas" data-label=t("character_parts.drawing")
-        class="flex items-center justify-center text-[8rem] leading-none md:size-44" ]
+        class="flex items-center justify-center text-[6.5rem] leading-none md:size-44 md:text-[8rem]" ]
       = render("cue", name: "part-radical")
 
     p.text-center.text-sm.text-muted-foreground = t("character_parts.radical_hint")
-    = render("tiles", name: "part-radical", count: Huayu::CharacterParts::OPTIONS, columns: "grid-cols-2 sm:grid-cols-4")
+    = render("tiles", name: "part-radical", count: Huayu::CharacterParts::OPTIONS, columns: "grid-cols-[repeat(auto-fit,minmax(4rem,1fr))]")
     = render("feedback", name: "part-radical")
 
   = render("done", name: "part-radical")

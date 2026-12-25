@@ -9,6 +9,7 @@ de:
     failed: "Die Karte konnte nicht geladen werden. Bitte lade die Seite neu."
     close: "Schließen"
     open_entry: "Im Wörterbuch öffnen"
+    open: "Karte öffnen"
     show: "Auf der Karte zeigen"
     elevation: "%{meters} m"
     disputed: "Die Inseln werden von Japan verwaltet. Auch Taiwan und China beanspruchen sie."

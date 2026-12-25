@@ -41,12 +41,6 @@ RSpec.describe Huayu::TaiwanPhrases do
     expect(pattern.parts.flat_map(&:last).compact).to(eq(pattern.slots))
   end
 
-  it "indexes patterns by their linked words and slot options" do
-    expect(described_class.for_lexeme("載具").map(&:id)).to(include("store.carrier"))
-    expect(described_class.for_lexeme("去冰").map(&:id)).to(include("drinks.answer"))
-    expect(described_class.for_lexeme("沒有這個詞")).to(be_empty)
-  end
-
   it "resolves every placeholder to a slot" do
     unresolved = described_class.patterns.flat_map(&:slots).uniq.reject { |name| described_class.slot(name) }
 

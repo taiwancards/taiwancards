@@ -7,6 +7,9 @@ below are published in bulk, each under the license named with it. Crawling page
 gives you a slower, partial, HTML-wrapped copy of what is one file away — and it costs a
 one-person project real money.
 
+Everything here has a license. Name the source, follow its terms, and do not republish what
+the terms do not allow. Collecting pages by script leads to a block; the downloads never do.
+
 ## Datasets
 
 - [twngrams](https://huggingface.co/datasets/taiwan-corpora/twngrams): Taiwanese Mandarin web n-grams, 1 to 4 words, counted by independent sites. CC BY 4.0.

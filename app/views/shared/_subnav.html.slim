@@ -1,24 +1,30 @@
+- nav = language_nav
+- current = active_nav_entry(nav)
 nav.sticky.z-30.hidden.border-b.border-border.md:block style="top: 3.5rem" aria-label=t("nav.sections") class="bg-background/85 backdrop-blur supports-[backdrop-filter]:bg-background/70"
   .mx-auto.flex.flex-wrap.items-stretch.justify-center.gap-0.px-2 class=page_width_class
-    - language_nav.each do |entry|
-      - active = nav_entry_active?(entry)
+    - nav.each_with_index do |entry, index|
+      - active = entry.equal?(current)
       - if entry[:type] == :link
         = link_to entry[:path], class: nav_top_classes(active) do
-          = icon(entry[:key], css: "size-4", stroke: active ? 2 : 1.6)
-          span.hidden class="min-[420px]:inline" = entry[:label]
+          = icon(entry[:key], css: "size-4 max-xl:hidden", stroke: active ? 2 : 1.6)
+          span = entry[:label]
       - else
-        .relative data-controller="menu"
+        div class="xl:relative" data-controller="menu"
           button type="button" data-action="menu#toggle" class=nav_top_classes(active)
-            = icon(entry[:key], css: "size-4", stroke: active ? 2 : 1.6)
+            = icon(entry[:key], css: "size-4 max-xl:hidden", stroke: active ? 2 : 1.6)
             span = entry[:label]
             - if recommended_group?(entry)
               span.size-1.5.rounded-full.bg-brand aria-hidden="true"
-            = icon(:chevron_down, css: "size-3.5 opacity-60 max-lg:hidden")
-          .absolute.left-0.top-full.z-50.hidden.mt-1.w-56.rounded-xl.border.border-border.bg-background.p-1.shadow-xl data-menu-target="panel"
-            - entry[:items].each do |item|
-              - item_active = nav_item_active?(item)
-              = link_to item.path, class: nav_menu_item_classes(item_active) do
-                = icon(item.icon, css: "size-4", stroke: item_active ? 2 : 1.6)
-                span.flex-1 = item.label
-                - if nav_item_recommended?(item)
-                  = render "shared/for_you"
+            = icon(:chevron_down, css: "size-3.5 opacity-60 max-xl:hidden")
+          .absolute.top-full.z-50.hidden.mt-1.w-max.rounded-xl.border.border-border.bg-background.p-3.shadow-xl[
+            class=nav_panel_position(index, nav.size) data-menu-target="panel" ]
+            .grid.gap-x-4.gap-y-3 class=("grid-cols-2" if entry[:sections].many?)
+              - entry[:sections].each do |section|
+                div class="w-64"
+                  - if section.label
+                    p.px-2.pb-1.text-xs.font-semibold.text-muted-foreground = section.label
+                  - section.items.each do |item|
+                    = link_to item.path, class: nav_menu_item_classes(nav_item_active?(item)) do
+                      span.flex-1 = item.label
+                      - if nav_item_recommended?(item)
+                        = render "shared/for_you"

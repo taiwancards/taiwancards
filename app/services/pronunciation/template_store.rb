@@ -70,8 +70,6 @@ module Pronunciation
       end
     end
 
-    def max_cached = MAX_CACHED_TEMPLATES
-
     def norm_for(position:, total:)
       total <= 1 ? CITATION : WORD
     end

@@ -55,6 +55,8 @@ module Deploy
       graded_completions
       deck_shares
       deck_share_acceptances
+      solid_errors
+      solid_errors_occurrences
     ]
       .freeze
 
