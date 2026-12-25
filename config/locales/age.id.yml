@@ -5,5 +5,5 @@ id:
     "yes": "Ya, sudah 18 tahun"
     "no": "Belum"
     under:
-      title: "Bagian ini terbuka saat umurmu 18 tahun"
+      title: "Bagian ini bisa dibuka kalau umurmu sudah 18 tahun"
       body: "Sementara itu, lihat topik di sebelahnya: di sana juga ada bahasa sehari-hari Taiwan."

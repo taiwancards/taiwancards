@@ -56,7 +56,7 @@ class EverydayController < ApplicationController
   def ask_age
     @under_age = params[:age] == "under"
     response.headers["X-Robots-Tag"] = "noindex"
-    render(:age)
+    render(:age, formats: :html)
   end
 
   def base_scope
@@ -158,7 +158,7 @@ class EverydayController < ApplicationController
 
     groups = Hash.new { |hash, key| hash[key] = [] }
     @lexemes.each do |lexeme|
-      keys = @area ? placement_tags(lexeme) : placement_domains(lexeme)
+      keys = @area ? placement_tags(lexeme) : placement_domains(lexeme) - [Lexeme::INTIMATE_TOPIC]
       keys = [nil] if keys.empty?
       keys.each { |key| groups[key] << lexeme }
     end

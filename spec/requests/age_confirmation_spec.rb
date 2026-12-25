@@ -49,12 +49,22 @@ RSpec.describe "Age question before the intimate words" do
       expect(response.body).to(include(I18n.t("age.question")))
     end
 
+    it "answers the question to an address with a format too" do
+      get("/en/everyday.json?area=intimacy")
+
+      expect(response).to(have_http_status(:ok))
+      expect(response.body).to(include(I18n.t("age.question")))
+    end
+
     it "leaves the intimate words out of the open pages" do
       [everyday_path, everyday_path(origin: "hokkien")].each do |path|
         get(path)
         expect(response).to(have_http_status(:ok))
         expect(response.body).not_to(match(/做愛|懶叫/), path)
       end
+
+      expect(response.body).to(include("奶頭"))
+      expect(response.body).not_to(include(I18n.t("everyday.domains.intimacy")))
 
       get(everyday_path(area: "lgbt"))
       expect(response.body).to(include("同志"))

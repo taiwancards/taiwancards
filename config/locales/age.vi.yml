@@ -2,8 +2,8 @@ vi:
   age:
     question: "Bạn đã đủ 18 tuổi chưa?"
     body: "Mục “%{section}” có những từ nhạy cảm và thô tục nên chỉ dành cho người lớn. Chúng tôi chỉ hỏi một lần, bạn tự chịu trách nhiệm về câu trả lời."
-    "yes": "Rồi, tôi đủ 18 tuổi"
+    "yes": "Rồi, tôi đã đủ 18 tuổi"
     "no": "Chưa"
     under:
       title: "Mục này sẽ mở khi bạn đủ 18 tuổi"
-      body: "Trong lúc chờ, hãy ghé các chủ đề bên cạnh: ở đó cũng là tiếng Đài Loan đời thường."
+      body: "Trong lúc chờ, hãy ghé các chủ đề bên cạnh: ở đó cũng toàn những từ người Đài Loan dùng hằng ngày."
