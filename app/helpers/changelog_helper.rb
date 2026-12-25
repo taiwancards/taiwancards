@@ -31,6 +31,7 @@ module ChangelogHelper
     .freeze
 
   SETTLING_IN = 1.day
+  SHORT_TAIL = /(?<=\p{L})-(?=\p{L}{1,3}(?!\p{L}))/
   ITEM_LINK = "font-medium text-primary underline underline-offset-2 hover:opacity-80"
 
   def changelog_announcement?
@@ -58,7 +59,7 @@ module ChangelogHelper
 
   def changelog_plain(text) = changelog_spacing(ChangelogItem.new(text).plain)
 
-  def changelog_spacing(text) = text.gsub(/ (?=[—–] )/, "\u00A0")
+  def changelog_spacing(text) = text.gsub(/ (?=[—–] )/, "\u00A0").gsub(SHORT_TAIL, "\u2060-\u2060")
 
   def changelog_dateline(release)
     safe_join(

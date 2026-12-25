@@ -12,8 +12,8 @@
       type="search" class="min-h-11" placeholder=t("nav.filter_placeholder") aria-label=t("nav.filter_placeholder")
       autocomplete="off" data-filter-target="query" data-action="input->filter#run search->filter#run" ]
 
-  .flex.min-h-12.items-center.justify-center.rounded-xl.border.border-border.bg-card.px-3.py-2
-    = render "shared/script_prefs"
+  .flex.min-h-12.scroll-mt-28.items-center.justify-center.rounded-xl.border.border-border.bg-card.px-3.py-2#language
+    = render "shared/script_prefs", language_anchor: "language"
 
   - (settings_entries + group_entries).each do |entry|
     section.space-y-2 data-filter-target="section"

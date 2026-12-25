@@ -103,6 +103,19 @@ module Huayu
       def more = readings.drop(1)
     end
 
+    Candidate = Data.define(:id, :text, :zhuyin, :english, :chengyu, :tbcl_grade, :freq_rank)
+    CANDIDATE_COLUMNS = [
+      "parent.id",
+      "parent.text",
+      "parent.readings ->> 'zhuyin'",
+      "parent.meanings ->> 'en'",
+      "COALESCE(parent.data ->> 'chengyu', 'false') <> 'false'",
+      "parent.tbcl_grade",
+      "parent.freq_rank"
+    ]
+      .map { |column| Arel.sql(column) }
+      .freeze
+
     class << self
       def levels = DATA.value.fetch("levels", {}).keys.map(&:to_i).sort
 
@@ -153,7 +166,7 @@ module Huayu
     def rows
       chars = characters
       lexemes = character_lexemes(chars)
-      groups = reading_groups(chars, lexemes)
+      groups = with_lexemes(level_groups)
       sentences = chosen_sentences(chars, lexemes, groups)
       components = component_lexemes(lexemes.values)
       chars.each_with_index.map do |char, index|
@@ -161,8 +174,16 @@ module Huayu
       end
     end
 
+    def level_groups
+      return picked_groups(characters, character_lexemes(characters)) if @list
+
+      ContentCache.fetch("character_sheet", "groups", @level) {
+        picked_groups(characters, character_lexemes(characters))
+      }
+    end
+
     def main_readings(chars, inside: characters)
-      reading_groups(chars, character_lexemes(chars), inside:).transform_values { |groups| groups.dig(0, 0, "zhuyin") }
+      picked_groups(chars, character_lexemes(chars), inside:).transform_values { |groups| groups.dig(0, 0, "zhuyin") }
     end
 
     def sentence_candidates(limit)
@@ -314,20 +335,41 @@ module Huayu
 
     def marker_words = @marker_words ||= ChinaMarker.active.pluck(:word).to_set
 
-    def reading_groups(chars, lexemes, inside: chars)
+    def reading_groups(chars, lexemes) = with_lexemes(picked_groups(chars, lexemes))
+
+    def picked_groups(chars, lexemes, inside: chars)
       @inside = inside.to_set
-      links = LexemeLink
-        .where(child_id: lexemes.values.map(&:id))
+      candidates = candidate_words(lexemes.values.map(&:id))
+      chars.to_h do |char|
+        lexeme = lexemes[char]
+        pool = Array(candidates[lexeme.id]).select { |word| fit_word?(word) && syllable(word, char) }
+        groups = groups_for(char, lexeme, pool.sort_by { |word| example_order(word) })
+        [char, groups.map { |reading, *lists| [reading, *lists.map { |words| ids_of(words) }] }]
+      end
+    end
+
+    def ids_of(words) = words.map { |word| word.is_a?(Candidate) ? word.id : word }
+
+    def candidate_words(ids)
+      words = {}
+      LexemeLink
+        .where(child_id: ids)
         .joins(:parent)
         .where(parent: {kind: Lexeme.kinds[:word], restricted: false})
         .where("char_length(parent.text) BETWEEN ? AND ?", WORD_LENGTH.min, WORD_LENGTH.max)
-        .includes(:parent)
-        .to_a
-        .group_by(&:child_id)
-      chars.to_h do |char|
-        lexeme = lexemes[char]
-        pool = Array(links[lexeme.id]).map(&:parent).uniq.select { |word| fit_word?(word) && syllable(word, char) }
-        [char, groups_for(char, lexeme, pool.sort_by { |word| example_order(word) })]
+        .pluck(:child_id, *CANDIDATE_COLUMNS)
+        .group_by(&:first)
+        .transform_values { |rows|
+          rows.map { |_, id, *fields| words[id] ||= Candidate.new(id, *fields) }.uniq(&:id)
+        }
+    end
+
+    def with_lexemes(groups)
+      found = Lexeme.where(id: groups.values.flatten.grep(Integer).uniq).index_by(&:id)
+      groups.transform_values do |rows|
+        rows.map do |reading, *lists|
+          [reading, *lists.map { |words| words.filter_map { |word| word.is_a?(Integer) ? found[word] : word } }]
+        end
       end
     end
 
@@ -409,7 +451,7 @@ module Huayu
     def fit_word?(word)
       text = word.text
       return false if ChinaGuard.marker?(text) || marker_words.include?(text) || unfit_words.include?(text)
-      return false if word.data["chengyu"] || excluded_words.include?(text) || text.match?(TAI_FOR_TAIWAN)
+      return false if word.chengyu || excluded_words.include?(text) || text.match?(TAI_FOR_TAIWAN)
 
       !(named?(word) && !text.include?(TAIWAN) && grade(word) > NAMED_LEVEL)
     end
@@ -446,7 +488,7 @@ module Huayu
     end
 
     def syllable(word, char)
-      syllables = (DATA.value.dig("word_readings", word.text, "zhuyin") || first(word.readings["zhuyin"])).split
+      syllables = (DATA.value.dig("word_readings", word.text, "zhuyin") || first(word.zhuyin)).split
       syllables[word.text.index(char)] if syllables.size == word.text.length
     end
 
@@ -459,7 +501,7 @@ module Huayu
     def reading_of(value) = {"zhuyin" => first(value.to_h["zhuyin"]), "pinyin" => first(value.to_h["pinyin"])}
 
     def named?(word)
-      english = word.meanings["en"].to_s
+      english = word.english.to_s
       english.match?(NAMED) && !english.match?(ACRONYMS)
     end
 

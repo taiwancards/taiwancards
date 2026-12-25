@@ -2,6 +2,7 @@ import { Controller } from "@hotwired/stimulus";
 
 export default class extends Controller {
   static targets = ["panel"];
+  static values = { anchor: String };
 
   connect() {
     this.onDocClick = (event) => {
@@ -12,6 +13,8 @@ export default class extends Controller {
     };
     document.addEventListener("click", this.onDocClick);
     document.addEventListener("keydown", this.onKey);
+    if (this.anchorValue && window.location.hash === `#${this.anchorValue}`)
+      this.panelTarget.classList.remove("hidden");
   }
 
   disconnect() {

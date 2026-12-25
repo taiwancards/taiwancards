@@ -4,4 +4,4 @@
 
 .flex.items-center.rounded-lg.border.border-border title=t("nav.script_setup_hint")
   = render "shared/prefs/readings", class: button_classes
-  = render "shared/prefs/language", class: language_classes
+  = render "shared/prefs/language", class: language_classes, anchor: local_assigns[:language_anchor]

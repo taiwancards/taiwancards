@@ -8,7 +8,10 @@ module Content
       "segmentation_vocabulary" => -> { Huayu::SegmentationVocabulary.words },
       "text_analyzer_vocabulary" => -> { Huayu::TextAnalyzer.vocabulary },
       "stroke_data" => -> { [Huayu::StrokeData.has?("一"), Huayu::StrokeData.version] },
-      "character_tiers" => -> { Huayu::CharacterTiers.instance }
+      "character_tiers" => -> { Huayu::CharacterTiers.instance },
+      "character_sheets" => -> {
+        Huayu::CharacterSheet.levels.each { |level| Huayu::CharacterSheet.new(level:).level_groups }
+      }
     }.freeze
 
     Result = Data.define(:warmed, :failed) do
