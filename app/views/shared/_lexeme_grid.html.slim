@@ -1,11 +1,7 @@
+- cards = lexeme_cards(lexemes, shared: local_assigns.fetch(:shared, false))
 .grid.gap-2 style="grid-template-columns: repeat(auto-fill, minmax(7rem, 1fr))"
-  - lexemes.each do |lexeme|
+  - lexemes.zip(cards) do |lexeme, (path, card)|
     - state = known_ids.include?(lexeme.id) ? "known" : (started_ids.include?(lexeme.id) ? "started" : "new")
-    = link_to lexeme_page_path(lexeme), class: class_names("paint-later-15 block rounded-xl border px-3 py-2 transition-colors hover:border-primary/60",
+    = link_to path, class: class_names("paint-later-15 block rounded-xl border px-3 py-2 transition-colors hover:border-primary/60",
         state == "known" ? "border-primary/60 bg-primary/10" : (state == "started" ? "border-amber-400/60 bg-amber-400/10" : "border-border")) do
-      .flex.items-baseline.justify-between.gap-1
-        span.text-lg.font-medium lang="zh-TW" = lexeme.text
-        = render("shared/speak", lexeme:, size: :sm)
-      - reading, reading_css = headline_reading(lexeme.spoken_set.first)
-      - if reading
-        .text-xs.text-muted-foreground class=reading_css = reading
+      == card

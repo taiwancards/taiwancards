@@ -1,0 +1,20 @@
+- Huayu::SyllableChart.groups.each do |group|
+  section.paint-later-100.space-y-2
+    h2.text-xs.font-semibold.uppercase.tracking-widest.text-muted-foreground = group.initial
+    .grid.gap-2 class="grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5"
+      - group.syllables.each do |syllable|
+        .rounded-xl.border.border-border.p-2.space-y-1
+          .flex.items-baseline.justify-between.gap-1
+            span.text-sm.font-medium.text-foreground = syllable.base
+            span.text-base.leading-none.text-muted-foreground lang="zh-TW" = syllable.zhuyin
+          .flex.gap-1
+            - Huayu::SyllableChart::TONES.each do |tone|
+              - key = syllable.clip(tone)
+              - if key
+                button.inline-flex.items-center.justify-center.rounded-lg.border.border-border.text-xs.font-semibold[
+                  type="button" data-key=key data-action="click->syllable-chart#play"
+                  aria-label=t("syllables.play", syllable: syllable.base, tone: tone)
+                  class="h-9 flex-1 hover:bg-primary hover:text-primary-foreground sm:h-8"]
+                  = tone == 5 ? "˙" : tone
+              - else
+                span.inline-flex.items-center.justify-center.text-xs class="h-9 flex-1 text-muted-foreground/30 sm:h-8" ·

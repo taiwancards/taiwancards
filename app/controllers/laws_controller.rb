@@ -1,14 +1,21 @@
 # frozen_string_literal: true
 
 class LawsController < ApplicationController
+  include SharedMarkup
+
   allow_unauthenticated_access
   publicly_cacheable
 
   def index
     @topics = Huayu::EverydayLaw.by_topic
-    @forms = Huayu::EverydayLaw.forms
-    @phones = Huayu::EverydayLaw.phones
-    analyze([*@forms.map(&:example), *@phones.map(&:name)])
+    @forms = shared_partial("laws/forms") do
+      @token_keys = true
+      analyze(listed_lines) && {forms: Huayu::EverydayLaw.forms, phones: Huayu::EverydayLaw.phones}
+    end
+  end
+
+  def tokens
+    render(json: shared_tokens("laws") { analyze(listed_lines).values })
   end
 
   def show
@@ -28,6 +35,8 @@ class LawsController < ApplicationController
   end
 
   private
+
+  def listed_lines = [*Huayu::EverydayLaw.forms.map(&:example), *Huayu::EverydayLaw.phones.map(&:name)]
 
   def analyze(lines)
     @tokens = Huayu::TextAnalyzer.new(locale: I18n.locale).analyze_map(lines)

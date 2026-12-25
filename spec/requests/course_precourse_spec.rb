@@ -54,13 +54,14 @@ RSpec.describe "Course index: stage tabs and the pre-course" do
     end
 
     it "keeps each stage's lessons and exam inside its own panel" do
-      get("/course")
+      shelf = opened("/course")
+      first, second = %w[novice1 novice2].map { |slug| shelf.at_css("[role='tabpanel']#stage-#{slug}") }
 
-      expect(panel("novice1").css("a[href^='/en/course/']").map { |link| link["href"] }).to(
+      expect(first.css("a[href^='/en/course/']").map { |link| link["href"] }).to(
         include("/en/course/hello", "/en/course/where-from")
       )
-      expect(panel("novice1").to_html).not_to(include("/en/course/scooters"))
-      expect(panel("novice2").to_html).to(include("/en/course/scooters"))
+      expect(first.to_html).not_to(include("/en/course/scooters"))
+      expect(second.to_html).to(include("/en/course/scooters"))
     end
 
     it "opens a guest on Novice 1 and syncs the choice with the address fragment", :no_auth do

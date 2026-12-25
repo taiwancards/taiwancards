@@ -31,10 +31,13 @@ RSpec.describe "Level word lists", :no_auth do
     lexeme
   end
 
-  it "hands a grade over as a spreadsheet anybody can open" do
-    graded_word!
+  let(:reader) { create(:user) }
 
-    get("/tbcl/2.csv")
+  it "hands a grade over as a spreadsheet to a signed-in reader" do
+    graded_word!
+    sign_in(reader)
+
+    get("/downloads/tbcl/2")
 
     expect(response).to(have_http_status(:ok))
     expect(response.media_type).to(eq("text/csv"))
@@ -44,18 +47,18 @@ RSpec.describe "Level word lists", :no_auth do
 
   it "names every license the file was built from, so the download can be reused honestly" do
     graded_word!
+    sign_in(reader)
 
-    get("/tbcl/2.csv")
+    get("/downloads/tbcl/2")
 
     expect(response.body).to(include("CC BY-ND 3.0 TW"))
     expect(response.body).to(include("Ministry of Education, Taiwan"))
   end
 
-  it "lets the shared cache hold the file and asks no session of the reader" do
-    get("/tbcl/2.csv")
+  it "keeps the file out of the shared cache" do
+    sign_in(reader)
+    get("/downloads/tbcl/2")
 
-    expect(response.headers["Cache-Control"]).to(include("public"))
-    expect(response.headers["Vary"]).to(eq("Accept-Encoding"))
-    expect(response.headers["Set-Cookie"]).to(be_nil)
+    expect(response.headers["Cache-Control"].to_s).not_to(include("public"))
   end
 end

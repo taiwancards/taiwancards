@@ -17,11 +17,10 @@ RSpec.describe "Course" do
   def slots(scope = page) = scope.css("[data-persona-target='slot']")
 
   it "lists the stages and the lessons inside them" do
-    get("/course")
+    shelf = opened("/course")
 
-    expect(response).to(have_http_status(:ok))
-    expect(page.text).to(include("First weeks", "Your first evening in the flat."))
-    expect(response.body).to(include("/course/hello", "/course/scooters"))
+    expect(shelf.text).to(include("First weeks", "Your first evening in the flat."))
+    expect(shelf.css("a").pluck("href")).to(include("/en/course/hello", "/en/course/scooters"))
   end
 
   it "shows a lesson with its text, words, grammar and tasks" do

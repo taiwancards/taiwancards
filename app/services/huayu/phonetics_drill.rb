@@ -73,13 +73,10 @@ module Huayu
           id: "#{row["pinyin"]}|#{row["zhuyin"]}",
           zhuyin: row["zhuyin"].to_s,
           pinyin: row["pinyin"].to_s,
-          ipa: row["ipa"].to_s,
-          hint: localized(row),
           hanzi: example["hanzi"].to_s,
           hanziZhuyin: example["zhuyin"].to_s.presence || zhuyin_for(example["pinyin"]),
           hanziPinyin: example["pinyin"].to_s,
           hanziGloss: localized(example),
-          note: row["note"].to_s,
           distractors: distractors(pool, row["zhuyin"].to_s, rows)
         }
       end
@@ -116,6 +113,13 @@ module Huayu
     end
 
     def syllable_rows
+      hard, plain = syllable_pool.partition { |row| row[:hard] }
+      (hard + plain.sample(SYLLABLE_KEEP - hard.size).to_a).first(SYLLABLE_KEEP)
+    end
+
+    def syllable_pool = ContentCache.fetch("phonetics_drill/syllables", @locale) { distinct_syllables }
+
+    def distinct_syllables
       scope = Lexeme
         .unrestricted
         .where(kind: :character)
@@ -124,9 +128,7 @@ module Huayu
         .limit(SYLLABLE_POOL)
 
       seen = Set.new
-      rows = scope.filter_map { |lexeme| syllable_row(lexeme, seen) }
-      hard, plain = rows.partition { |row| row[:hard] }
-      (hard + plain.sample(SYLLABLE_KEEP - hard.size).to_a).first(SYLLABLE_KEEP)
+      scope.filter_map { |lexeme| syllable_row(lexeme, seen) }
     end
 
     def syllable_row(lexeme, seen)
@@ -142,13 +144,10 @@ module Huayu
         id: zhuyin,
         zhuyin:,
         pinyin:,
-        ipa: "",
-        hint: "",
         hanzi: lexeme.text,
         hanziZhuyin: zhuyin,
         hanziPinyin: pinyin,
         hanziGloss: Locales.pick(lexeme.meanings, @locale).to_s,
-        note: "",
         hard: hard_case(plain),
         bare:,
         base: ReadingForms.marked_pinyin(pinyin, nil),

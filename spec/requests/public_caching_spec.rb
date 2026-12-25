@@ -172,16 +172,6 @@ RSpec.describe "Public caching" do
       expect(response.headers["Cache-Control"].to_s).not_to(include("public"))
     end
 
-    it "still shares the spreadsheet a guest asked for by its address" do
-      collection = Collection.create!(kind: :tocfl, name: "TOCFL Band A · A1", level_tag: "A1", position: 2)
-
-      get("/en/tocfl/#{collection.id}.csv")
-
-      expect(response.media_type).to(eq("text/csv"))
-      expect(response.headers["Cache-Control"]).to(include("public"))
-      expect(response.headers["Set-Cookie"]).to(be_blank)
-    end
-
     it "lets the shared cache hold the festival calendar for an hour only, since it marks today" do
       get("/en/calendar")
 
@@ -207,15 +197,6 @@ RSpec.describe "Public caching" do
 
         expect(response.headers["Cache-Control"].to_s).not_to(include("public"), "#{path} was offered to a cache")
       end
-    end
-
-    it "keeps a reader's spreadsheet private" do
-      collection = Collection.create!(kind: :tocfl, name: "TOCFL Band A · A1", level_tag: "A1", position: 2)
-
-      get("/en/tocfl/#{collection.id}.csv")
-
-      expect(response.media_type).to(eq("text/csv"))
-      expect(response.headers["Cache-Control"].to_s).not_to(include("public"))
     end
 
     it "keeps the request token, so the study controls still submit" do

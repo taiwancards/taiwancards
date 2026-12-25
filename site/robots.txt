@@ -186,6 +186,9 @@ Disallow: /*school=
 Disallow: /*sort=
 Disallow: /*/login
 Disallow: /*/logout
+Disallow: /*/downloads
+Disallow: /*/characters/rows/
+Disallow: /*all=1
 Disallow: /*/start
 Disallow: /*/desk
 Disallow: /*/desks

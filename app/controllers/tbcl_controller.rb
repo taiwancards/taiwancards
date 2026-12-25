@@ -1,7 +1,6 @@
 # frozen_string_literal: true
 
 class TbclController < ApplicationController
-  include LevelLists
   allow_unauthenticated_access
   publicly_cacheable
   include Paginated
@@ -20,8 +19,6 @@ class TbclController < ApplicationController
     raise ActiveRecord::RecordNotFound unless Huayu::TbclReadiness::GRADES.include?(@grade)
 
     readiness = Huayu::TbclReadiness.new(user: current_user)
-    return send_level_list(readiness.scope(@grade).curriculum_order, "TBCL #{@grade}") if addressed_format?(:csv)
-
     @stat = readiness.stat(@grade)
     ordered = readiness.scope(@grade).curriculum_order
     page, = paginate(bridge_filtered(ordered), per_page: PER_PAGE, total: (@stat.total unless bridge_kind))

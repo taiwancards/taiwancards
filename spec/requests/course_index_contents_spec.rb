@@ -34,7 +34,7 @@ RSpec.describe "The course index as a table of contents" do
 
   it "marks a started lesson only once a task is answered, muted, and a completed one in green" do
     CourseCompletion.progress(user: current_user, lesson: hello, tab: "text", answers: {})
-    get("/course")
+    get("/course/stages/novice1")
     expect(card("hello").text).not_to(include("0/3"))
 
     CourseCompletion.progress(
@@ -43,13 +43,13 @@ RSpec.describe "The course index as a table of contents" do
       tab: "text",
       answers: [hello.checks.first.key, *hello.counted_keys.first(2)].index_with(true)
     )
-    get("/course")
+    get("/course/stages/novice1")
     mark = card("hello").css("span").find { |span| span.text == "2/3" }
     expect(mark["class"]).to(include("text-muted-foreground"))
     expect(mark["class"]).not_to(include("emerald"))
 
     CourseCompletion.record(user: current_user, slug: "where-from", score: 1, total: 1)
-    get("/course")
+    get("/course/stages/novice1")
     expect(card("where-from").at_css(".text-emerald-600").text).to(eq("✓ 1/1"))
   end
 end

@@ -26,7 +26,7 @@ de:
         - "Konto. Deine E-Mail-Adresse, dein Name und deine Google-Konto-ID, die wir bei der Anmeldung von Google erhalten; deine Oberflächensprache und deine Einstellungen; deine Zeitzone, die dein Browser übermittelt; das Land, aus dem deine Verbindung kommt, wie es unser Netzwerkanbieter meldet. Daraus besteht ein Konto."
         - "Lernen. Deine Stapel und die Texte, die du einfügst; jede Wiederholung mit Datum und Dauer; die Tage, an denen du gelernt hast; deine Antworten und Ergebnisse im Kurs, in der Stufenlektüre, in den TOCFL-Prüfungen und im Einstufungstest; dein Prüfungsplan. Damit werden deine Wiederholungen geplant und dein Fortschritt angezeigt."
         - "Stimme. Wenn du deine Aussprache prüfen lässt, geht deine Aufnahme an unseren eigenen Server, wird dort vermessen und danach verworfen. Gespeichert bleiben die Ergebnisse und ein Stimmprofil, also dein Tonhöhenumfang und Messwerte deiner Vokale, damit spätere Versuche an deiner eigenen Stimme gemessen werden. Die App misst selbst, ein externer Sprachdienst ist nicht beteiligt. Ergebnisse und Stimmprofil dienen nur der Bewertung deiner Aussprache, nie dazu, dich zu identifizieren. Bei den wenigen Testkonten, die der Betreiber anlegt, um die Bewertung zu überprüfen, werden Aufnahmen aufbewahrt, damit er sie anhören kann; sie werden entfernt, wenn der Fortschritt zurückgesetzt oder das Konto gelöscht wird."
-        - "Aktivität. Welche Seiten ein angemeldetes Konto geöffnet hat, 30 Tage lang; außerdem, solange das Konto besteht, das Datum deines letzten Besuchs, die Zahl deiner Besuche und die Seite, von der aus du dein Konto angelegt hast. Daran sieht der Betreiber, welche Teile der App genutzt werden."
+        - "Aktivität. Welche Seiten ein angemeldetes Konto geöffnet und welche Dateien es mit welchen Einstellungen heruntergeladen oder gedruckt hat, 30 Tage lang; außerdem, solange das Konto besteht, das Datum deines letzten Besuchs, die Zahl deiner Besuche und die Seite, von der aus du dein Konto angelegt hast. Daran sieht der Betreiber, welche Teile der App genutzt werden."
         - "Server-Protokolle. Unsere Hosting- und Netzwerkanbieter protokollieren jede Anfrage mit der IP-Adresse und der aufgerufenen Adresse, Suchbegriffe eingeschlossen – für einen zuverlässigen Betrieb und zur Abwehr von Missbrauch."
         - "Besuchszählung. Tagessummen nach Seite, verweisender Website, Gerätetyp, Land, Oberflächensprache und danach, ob der Besucher angemeldet war. Die App zählt sie selbst, ohne Cookie und ohne IP-Adresse, und sie sind mit keinem Konto verknüpft."
         - "Ohne Konto. Ein Einstufungstest, den du als Gast machst, wird einen Tag lang aufbewahrt. Alles andere, was ein Gast tut, bleibt im Browser."
@@ -1833,6 +1833,7 @@ de:
     interface_language: Sprache der Oberfläche
     login_title: Anmelden
     login_subtitle: Melde dich an, um weiterzulernen.
+    login_download: "Melde dich an, um die Datei herunterzuladen. Es kostet nichts."
     examples_title: "Melde dich an, um die Beispielsätze zu sehen"
     examples_reason: "Bots haben Hunderttausende solcher Seiten heruntergeladen, und der Server wurde dadurch zu teuer. Für dich bleibt alles kostenlos: Nach der Anmeldung landest du direkt auf der Seite, die du öffnen wolltest."
     login_open_title: "Ohne Konto"
@@ -2136,6 +2137,7 @@ de:
       medium: Mittel
       hard: Schwerer
   character_sheet:
+    all: Ganze Tabelle anzeigen
     title: Schriftzeichen der Stufe %{n}
     link: Zeichentabelle
     lede: "%{count} Schriftzeichen: alle Zeichen aus den Wörtern der TBCL-Stufe %{n}. Sortiert nach Häufigkeit."
@@ -3406,6 +3408,7 @@ de:
     activity: Aktivität
     activity_intro: "%{count} Ereignisse in den letzten %{days} Tagen. Das Protokoll wird %{retention} Tage aufbewahrt."
     activity_empty: Noch nichts aufgezeichnet.
+    downloads: Downloads und Druck
     window: Zeitraum
     days: "%{count} T."
     clear_filter: Gefiltert nach %{email} – alle anzeigen

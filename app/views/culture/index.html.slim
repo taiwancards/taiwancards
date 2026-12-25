@@ -27,7 +27,7 @@
         .grid.gap-3 class="md:grid-cols-2"
           - @notes[stage.slug].each do |note|
             - first, *others = @lessons[note]
-            article.min-w-0.scroll-mt-28.space-y-2.rounded-xl.border.border-border.bg-card.p-4 id=note.slug
+            article.paint-later-75.min-w-0.scroll-mt-28.space-y-2.rounded-xl.border.border-border.bg-card.p-4 id=note.slug
               h3.text-base.font-semibold.leading-snug = note.title(I18n.locale)
               p.text-sm.leading-relaxed = note.body(I18n.locale)
               .flex.flex-wrap.items-center.gap-x-3
@@ -49,7 +49,7 @@
         h2.text-lg.font-semibold = t("culture.more")
         .grid.gap-3 class="md:grid-cols-2"
           - @unlinked.each do |note|
-            article.min-w-0.scroll-mt-28.space-y-2.rounded-xl.border.border-border.bg-card.p-4 id=note.slug
+            article.paint-later-75.min-w-0.scroll-mt-28.space-y-2.rounded-xl.border.border-border.bg-card.p-4 id=note.slug
               h3.text-base.font-semibold.leading-snug = note.title(I18n.locale)
               p.text-sm.leading-relaxed = note.body(I18n.locale)
 

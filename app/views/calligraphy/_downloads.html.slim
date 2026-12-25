@@ -12,7 +12,7 @@
             p.text-muted-foreground = t("calligraphy.download_size", pages: download.pages, size: file_size(download.megabytes))
           .flex.flex-wrap.gap-2
             - if download.taken?
-              - download.file_urls.each.with_index(1) do |url, number|
-                = link_to [t("calligraphy.download"), (number if download.files.many?)].compact.join(" "), url, class: CalligraphyHelper::BUTTON, target: "_blank", rel: "noopener"
+              - (1..download.files.size).each do |number|
+                = link_to [t("calligraphy.download"), (number if download.files.many?)].compact.join(" "), download_calligraphy_path(id: download.id, number:), class: CalligraphyHelper::BUTTON, rel: "nofollow", data: {turbo: false}
             - else
               = link_to t("calligraphy.open_page"), download.url, class: CalligraphyHelper::BUTTON, rel: "noopener"

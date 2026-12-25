@@ -46,6 +46,15 @@
               .h-1.w-full.overflow-hidden.rounded-full.bg-muted
                 .h-full.rounded-full.bg-primary style="width: #{(count * 100.0 / top).round}%"
 
+  - if @digest.downloads.any?
+    section.rounded-xl.border.border-border.p-4.space-y-2
+      h2.text-sm.font-semibold = t("admin.downloads")
+      ul.space-y-1
+        - @digest.downloads.each do |details, count|
+          li.flex.items-baseline.justify-between.gap-2.text-sm
+            span.min-w-0.break-words = activity_details_line(details)
+            span.shrink-0.tabular-nums.text-muted-foreground = count
+
   - if @digest.per_day.any?
     section.rounded-xl.border.border-border.p-4.space-y-2
       h2.text-sm.font-semibold = t("admin.by_day")
@@ -74,4 +83,6 @@
               span.min-w-0.flex-1.truncate.font-medium = "—"
             span.shrink-0.rounded.bg-muted.px-1.text-xs.text-muted-foreground = event.verb
             = visited_page_link(pages.fetch(event.path, event.verb), class: "min-w-0 truncate text-xs text-muted-foreground basis-full sm:basis-auto")
+            - if event.details.present?
+              span.min-w-0.basis-full.break-words.text-xs.text-muted-foreground = activity_details_line(event.details)
       = render("shared/pager", page: @page, pages: @pages, path: -> (n) { base.call(page: n) })

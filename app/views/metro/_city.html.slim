@@ -1,0 +1,7 @@
+.space-y-4 data-controller="metro-map" data-metro-map-cards-value=cards.to_json
+  = render("metro/card")
+  = render("metro/map", city:)
+
+  .space-y-5
+    - city.lines.each do |line|
+      = render("metro/line", line:)

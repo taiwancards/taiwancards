@@ -8,9 +8,12 @@ module ContentCache
   module_function
 
   def fetch(*key, &)
-    id = key.flatten.compact.join("/")
-    process.fetch(id) { Rails.cache.fetch(id, expires_in: TTL, &) }
+    process.fetch(id_of(key)) { fetch_large(*key, &) }
   end
+
+  def fetch_large(*key, &) = Rails.cache.fetch(id_of(key), expires_in: TTL, &)
+
+  def id_of(key) = key.flatten.compact.join("/")
 
   def clear
     Rails.cache.clear

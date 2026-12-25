@@ -1,5 +1,5 @@
-- content_for(:title) { t("metro.title") }
-.group.py-6.space-y-4 data-controller="tabs" data-tabs-fragment-value="true" data-action="hashchange@window->tabs#follow"
+- content_for(:title) { [(t("metro.cities.#{@city.key}") if @city), t("metro.title")].compact.join(" · ") }
+.group.py-6.space-y-4 data-controller="tabs" data-tabs-fragment-value="true" data-tabs-active-value=@city&.key data-action="hashchange@window->tabs#follow"
   div
     = render("shared/page_help", key: "metro", title: t("metro.title"))
 
@@ -8,16 +8,11 @@
   - @cities.each do |city|
     section.space-y-4[
       role="tabpanel" id="lesson-#{city.key}" aria-labelledby="lesson-tab-#{city.key}" tabindex="-1"
-      data-tabs-target="panel" data-tab-name=city.key
-      data-controller="metro-map" data-metro-map-cards-value=@cards[city.key].to_json ]
+      data-tabs-target="panel" data-tab-name=city.key ]
       h2.text-lg.font-semibold class="group-data-[tabs-ready]:sr-only" = t("metro.cities.#{city.key}")
 
-      = render("metro/card")
-      = render("metro/map", city: city)
-
-      .space-y-5
-        - city.lines.each do |line|
-          = render("metro/line", line: line)
+      = deferred_part("metro-#{city.key}", page: metro_city_path(city: city.key), part: metro_part_path(city: city.key), label: t("metro.cities.#{city.key}"), ready: city == (@city || @cities.first)) do
+        = city_map(city)
 
   p.text-xs.leading-relaxed.text-muted-foreground = t("metro.attribution")
 

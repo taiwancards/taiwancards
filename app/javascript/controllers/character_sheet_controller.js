@@ -1,14 +1,44 @@
 import { Controller } from "@hotwired/stimulus";
+import { logPrint } from "lib/print_log";
 import { readyFile } from "lib/ready_sheet";
+import { fetchPart, partAddresses } from "lib/sheet_rows";
 
 const KEY = "character-sheet";
 const YEAR = 60 * 60 * 24 * 365;
 const MARGIN = "9mm 10mm 7mm";
+const AHEAD = "1500px";
 const PAGES = { a4: "A4 landscape", letter: "letter landscape" };
 
+function loadStylesheet(address) {
+  return new Promise((done, failed) => {
+    const link = document.createElement("link");
+    link.rel = "stylesheet";
+    link.href = address;
+    link.addEventListener("load", done, { once: true });
+    link.addEventListener("error", failed, { once: true });
+    document.head.append(link);
+  });
+}
+
 export default class extends Controller {
-  static targets = ["column", "pinyin", "paper", "page", "print", "download"];
-  static values = { ready: Array, pdfs: Object };
+  static targets = [
+    "column",
+    "pinyin",
+    "paper",
+    "page",
+    "print",
+    "download",
+    "rest",
+  ];
+  static values = {
+    ready: Array,
+    pdfs: Object,
+    parts: Number,
+    rows: String,
+    level: Number,
+    log: String,
+    faces: Array,
+  };
 
   connect() {
     const saved = this.load();
@@ -22,11 +52,72 @@ export default class extends Controller {
     this.observer.observe(document.documentElement, {
       attributeFilter: ["class"],
     });
+    this.waiting = partAddresses(this.rowsValue, this.partsValue);
     this.element.dataset.ready = "true";
   }
 
   disconnect() {
     this.observer.disconnect();
+    this.scrolling?.disconnect();
+  }
+
+  async loadFaces() {
+    const addresses = this.facesValue;
+    this.facesValue = [];
+    await Promise.all(addresses.map(loadStylesheet));
+  }
+
+  restTargetConnected(rest) {
+    this.scrolling = new IntersectionObserver(
+      ([entry]) => {
+        this.near = entry.isIntersecting;
+        if (this.near) this.follow();
+      },
+      { rootMargin: AHEAD },
+    );
+    this.scrolling.observe(rest);
+  }
+
+  async follow() {
+    if (this.following) return;
+
+    this.following = true;
+    try {
+      while (this.near && this.waiting.length) {
+        await this.addPart();
+        await new Promise((done) => requestAnimationFrame(() => done()));
+        this.near = this.closeToEnd();
+      }
+    } catch {
+      this.near = false;
+    } finally {
+      this.following = false;
+    }
+  }
+
+  closeToEnd() {
+    if (!this.hasRestTarget) return false;
+
+    const { top } = this.restTarget.getBoundingClientRect();
+    return top < window.innerHeight + parseInt(AHEAD, 10);
+  }
+
+  addPart() {
+    this.adding ||= this.placePart().finally(() => {
+      this.adding = null;
+    });
+    return this.adding;
+  }
+
+  async placePart() {
+    const html = await fetchPart(this.waiting[0]);
+    if (!this.element.isConnected) return;
+
+    this.element
+      .querySelector(".sheet-table > tfoot")
+      .insertAdjacentHTML("beforebegin", html);
+    this.waiting.shift();
+    if (!this.waiting.length) this.restTarget.remove();
   }
 
   change() {
@@ -89,8 +180,36 @@ export default class extends Controller {
       );
   }
 
-  print() {
-    window.print();
+  async print() {
+    this.printTarget.disabled = true;
+    try {
+      await this.loadFaces();
+      while (this.waiting.length) await this.addPart();
+      document.body.getBoundingClientRect();
+      await document.fonts.ready;
+      window.print();
+      logPrint(this.logValue, "characters", {
+        level: String(this.levelValue),
+        columns: this.columns().join(","),
+        paper: this.paperTarget.value,
+        readings: this.readings(),
+      });
+    } catch {
+      if (this.hasRestTarget)
+        window.location.assign(this.restTarget.querySelector("a").href);
+      else window.print();
+    } finally {
+      this.printTarget.disabled = false;
+    }
+  }
+
+  shortcut(event) {
+    if (event.key.toLowerCase() !== "p") return;
+    if (!event.metaKey && !event.ctrlKey) return;
+
+    event.preventDefault();
+    if (this.logValue) this.print();
+    else this.printTarget.click();
   }
 
   load() {

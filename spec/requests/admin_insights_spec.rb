@@ -207,7 +207,7 @@ RSpec.describe "Admin insights" do
       expect(response).to(have_http_status(:ok))
       expect(large.count).to(be <= small.count)
       expect(large.to_s).not_to(match(/SELECT COUNT\(\*\) FROM "activity_events"\s*$/))
-      expect(large.to_s.scan(/FROM "activity_events"/).length).to(be <= 4)
+      expect(large.to_s.scan(/FROM "activity_events"/).length).to(be <= 5)
     end
 
     it "keeps the feed inside the chosen window" do

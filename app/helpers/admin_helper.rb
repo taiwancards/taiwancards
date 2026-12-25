@@ -8,6 +8,10 @@ module AdminHelper
     "passed" => "border-border"
   }.freeze
 
+  def activity_details_line(details)
+    details.to_h.map { |name, value| "#{name}: #{value}" }.join(" · ")
+  end
+
   def review_card_path(card)
     return grammar_lesson_path(card[:lesson]) if card.grammar? && card[:lesson].present?
 

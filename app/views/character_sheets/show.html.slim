@@ -1,14 +1,18 @@
 - content_for(:title, t("character_sheet.title", n: @level))
-- content_for(:head, stylesheet_link_tag("sans_faces", "noto_faces"))
+- faces = %w[sans_faces noto_faces]
+- content_for(:head, stylesheet_link_tag(*faces)) if @whole
 - bridged = @rows.any?(&:bridge)
 - bridge_shown = @rows.count(&:bridge) * 2 >= @rows.size
 - lede = @rows.any? { |row| row.source == :life } ? "lede_extended" : "lede"
 - optional = [*("bridge" if bridged), *%w[cangjie radical structure word3 sentence source frequency]]
 - ready = [*("bridge" if bridge_shown), *Huayu::CharacterSheetPdfs::COLUMNS]
-- pdfs = Huayu::CharacterSheetPdfs.urls(@level)
+- pdfs = Huayu::CharacterSheetPdfs.readings(@level).index_with { |readings| download_characters_path(level: @level, readings:) }
 .char-sheet.han-model.py-6.space-y-5[
-  class=(ready.map { |column| "show-#{column}" }) data-controller="character-sheet"
-  data-character-sheet-ready-value=ready.to_json data-character-sheet-pdfs-value=pdfs.to_json ]
+  class=(ready.map { |column| "show-#{column}" }) data-controller="character-sheet" data-action="keydown@window->character-sheet#shortcut"
+  data-character-sheet-ready-value=ready.to_json data-character-sheet-pdfs-value=pdfs.to_json
+  data-character-sheet-parts-value=@parts data-character-sheet-rows-value=tbcl_character_rows_path(id: @level, part: 1).delete_suffix("1")
+  data-character-sheet-level-value=@level data-character-sheet-log-value=(download_print_path if current_user)
+  data-character-sheet-faces-value=(@whole ? [] : faces.map { |name| stylesheet_path(name) }).to_json ]
   style data-character-sheet-target="page" = "@page { size: A4 landscape; margin: 9mm 10mm 7mm; }"
   = link_to tbcl_level_path(@level), class: "inline-flex min-h-11 items-center gap-1 text-sm text-muted-foreground hover:text-foreground md:min-h-0 print:hidden" do
     span ←
@@ -41,12 +45,17 @@
           option value="a4" A4
           option value="letter" Letter
       - if pdfs.any?
-        = link_to t("character_sheet.download"), pdfs.values.first, download: "", hidden: true,
+        = link_to t("character_sheet.download"), pdfs.values.first, hidden: true, rel: "nofollow",
           class: "inline-flex min-h-11 items-center rounded-md border border-border px-3 font-medium hover:bg-muted md:min-h-0",
           data: {turbo: false, character_sheet_target: "download"}
-      button.min-h-11.rounded-md.border.border-border.px-3.font-medium.hover:bg-muted.md:min-h-0[
-        type="button" data-character-sheet-target="print" data-action="character-sheet#print" ]
-        = t("character_sheet.print")
+      - if current_user
+        button.min-h-11.rounded-md.border.border-border.px-3.font-medium.hover:bg-muted.disabled:opacity-50.md:min-h-0[
+          type="button" data-character-sheet-target="print" data-action="character-sheet#print" ]
+          = t("character_sheet.print")
+      - else
+        = link_to t("character_sheet.print"), login_path(return_to: tbcl_characters_path(id: @level), reason: "download"), rel: "nofollow",
+          class: "inline-flex min-h-11 items-center rounded-md border border-border px-3 font-medium hover:bg-muted md:min-h-0",
+          data: {turbo: false, character_sheet_target: "print"}
 
   = render("shared/print_mark", css: "print-mark-fixed")
   .overflow-x-auto.print:overflow-visible
@@ -66,65 +75,13 @@
           th data-column="sentence" = t("character_sheet.sentence")
           th data-column="source" = t("character_sheet.source")
           th data-column="frequency" = t("character_sheet.frequency")
-      - @rows.each do |row|
-        tbody.sheet-group
-          tr
-            td.sheet-num = row.position
-            td.sheet-char-cell
-              span.sheet-char lang="zh-TW" = row.text
-            td.sheet-cangjie data-column="cangjie" data-label=t("character_sheet.cangjie")
-              - row.cangjie_parts.each do |part, letter|
-                .sheet-cj
-                  span.sheet-zh lang="zh-TW" = part
-                  span.sheet-cj-key = letter
-            = render("character_sheets/reading_cell", reading: row.main)
-            - if bridged
-              td.sheet-bridge data-column="bridge"
-                - if row.bridge&.form
-                  div lang=own_text_lang = row.bridge.form
-                - if row.bridge&.note
-                  .text-muted-foreground = row.bridge.note
-            td.sheet-radical data-column="radical" data-label=t("character_sheet.radical")
-              span.sheet-zh lang="zh-TW" = row.radical
-            td.sheet-structure data-column="structure" data-label=t("character_sheet.structure")
-              - if row.kind
-                .text-muted-foreground = t("characters.etymology_types.#{row.kind}", default: "")
-              - if row.semantic
-                div
-                  span.sheet-zh.mr-1 lang="zh-TW" = row.semantic
-                  span.text-muted-foreground = t("character_sheet.semantic")
-                  - if row.semantic_meaning
-                    = " · #{row.semantic_meaning}"
-              - if row.phonetic
-                div
-                  span.sheet-zh.mr-1 lang="zh-TW" = row.phonetic
-                  span.text-muted-foreground = t("character_sheet.phonetic")
-                  - if row.phonetic_zhuyin
-                    span.zhuyin.sheet-small.ml-1 lang="zh-TW" = row.phonetic_zhuyin
-            = render("character_sheets/sense_cells", reading: row.main)
-            td.sheet-sentence data-column="sentence" data-label=t("character_sheet.sentence")
-              - if row.sentence
-                .sheet-zh lang="zh-TW" = mandarin_text(row.sentence.text)
-                - if row.sentence.meaning
-                  .text-muted-foreground lang=own_text_lang = row.sentence.meaning
-            td data-column="source" data-label=t("character_sheet.source") = t("character_sheet.source_#{row.source}")
-            td data-column="frequency" data-label=t("character_sheet.frequency") = row.frequency
-          - row.more.each do |reading|
-            tr.sheet-more
-              td.sheet-num
-                = icon(:further, css: "size-4 print:size-3", stroke: 1.5)
-              td.sheet-char-cell
-                span.sheet-char-small lang="zh-TW" = row.text
-              td data-column="cangjie"
-              = render("character_sheets/reading_cell", reading:)
-              - if bridged
-                td data-column="bridge"
-              td data-column="radical"
-              td data-column="structure"
-              = render("character_sheets/sense_cells", reading:)
-              td data-column="sentence"
-              td data-column="source"
-              td data-column="frequency"
+      - if @whole
+        = render("character_sheets/rows", rows: @rows, bridged:)
+      - else
+        = sheet_part(0)
       tfoot.print-mark-space aria-hidden="true"
         tr
           td colspan="100"
+  - if @parts.positive?
+    p.py-4.text-center.text-sm.print:hidden data-character-sheet-target="rest"
+      = link_to t("character_sheet.all"), tbcl_characters_path(id: @level, all: 1), class: "underline underline-offset-2", rel: "nofollow"

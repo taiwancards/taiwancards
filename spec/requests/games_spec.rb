@@ -38,14 +38,13 @@ RSpec.describe "Board games" do
       ]
     )
 
-    get(games_path)
+    page = opened(games_path)
 
-    expect(response).to(have_http_status(:ok))
-    expect(response.body).to(include(I18n.t("games.leads.mahjong.title")))
-    expect(response.body).to(include(I18n.t("games.categories.call")))
-    expect(response.body).to(include(I18n.t("games.categories.pattern")))
-    expect(response.body).to(include(dict_entry_path(text: "屁胡")))
-    expect(response.body).not_to(include("楚河漢界"))
+    expect(page.text).to(
+      include(I18n.t("games.leads.mahjong.title"), I18n.t("games.categories.call"), I18n.t("games.categories.pattern"))
+    )
+    expect(page.css("a").pluck("href")).to(include(dict_entry_path(text: "屁胡")))
+    expect(page.text).not_to(include("楚河漢界"))
   end
 
   it "switches boards by a real link and keeps the tabs addressable" do

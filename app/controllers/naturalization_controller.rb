@@ -1,11 +1,21 @@
 # frozen_string_literal: true
 
 class NaturalizationController < ApplicationController
+  include SharedMarkup
+
   allow_unauthenticated_access
-  publicly_cacheable only: %i[show bank]
+  publicly_cacheable only: %i[show tokens bank]
 
   def show
-    @tokens = Huayu::Naturalization.tokens(Huayu::Naturalization.route_texts)
+    @routes = shared_partial("naturalization/routes", helpers.zhuyin_position_for(:text)) do
+      @token_keys = true
+      @tokens = route_tokens
+      {}
+    end
+  end
+
+  def tokens
+    render(json: shared_tokens("naturalization") { route_tokens.values })
   end
 
   def bank
@@ -30,6 +40,8 @@ class NaturalizationController < ApplicationController
   end
 
   private
+
+  def route_tokens = Huayu::Naturalization.tokens(Huayu::Naturalization.route_texts)
 
   def submitted
     raw = params[:answers]

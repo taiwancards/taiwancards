@@ -23,6 +23,12 @@ class CopybookSheetsController < ApplicationController
 
   private
 
+  def activity_details
+    request.query_parameters.slice(*DownloadsController::PRINTED.fetch("copybook")).transform_values { |value|
+      value.to_s.first(DownloadsController::SETTING_LIMIT)
+    }
+  end
+
   def settings
     params.slice(:tool, :script, :grid, :cell, :gray, :traced, :empty, :preset).to_unsafe_h
   end

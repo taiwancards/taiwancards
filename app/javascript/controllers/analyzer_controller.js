@@ -13,6 +13,7 @@ export default class extends Controller {
   static targets = ["popover", "panel", "panelEmpty", "panelBody", "word"];
   static values = {
     activateUrl: String,
+    tokensUrl: String,
     add: String,
     added: String,
     parts: String,
@@ -35,6 +36,7 @@ export default class extends Controller {
     window.addEventListener("scroll", this.onScroll, true);
     this.escHandler = (e) => e.key === "Escape" && this.close();
     document.addEventListener("keydown", this.escHandler);
+    if (this.tokensUrlValue) this.whenQuiet(() => this.loadTokens());
   }
 
   disconnect() {
@@ -45,14 +47,43 @@ export default class extends Controller {
     this.sound = null;
   }
 
-  open(event) {
+  async open(event) {
     const anchor = event.currentTarget;
     if (anchor.closest(".place-name")) return;
-    this.present(
-      event,
-      anchor,
-      this.render(JSON.parse(anchor.dataset.token), anchor),
-    );
+    const token = anchor.dataset.token
+      ? JSON.parse(anchor.dataset.token)
+      : await this.lookUp(anchor);
+    if (token) this.present(event, anchor, this.render(token, anchor));
+  }
+
+  async lookUp(anchor) {
+    this.asked = anchor;
+    const tokens = await this.loadTokens();
+    return this.asked === anchor && this.element.isConnected
+      ? tokens?.[anchor.dataset.tokenKey]
+      : null;
+  }
+
+  loadTokens() {
+    this.tokens ??= fetch(this.tokensUrlValue)
+      .then((response) => {
+        if (!response.ok) throw new Error(response.status);
+        return response.json();
+      })
+      .catch(() => {
+        this.tokens = null;
+        return null;
+      });
+    return this.tokens;
+  }
+
+  whenQuiet(task) {
+    const wait = () =>
+      window.requestIdleCallback
+        ? window.requestIdleCallback(task)
+        : setTimeout(task, 200);
+    if (document.readyState === "complete") wait();
+    else window.addEventListener("load", wait, { once: true });
   }
 
   openPlace(event) {

@@ -241,10 +241,12 @@ Rails.application.routes.draw do
     get("phrases", to: "phrases#index", as: :phrases)
     get("phrases/:scene/dialogue", to: "phrases#dialogue", as: :phrase_dialogue, constraints: {scene: /[a-z_]+/})
     get("laws", to: "laws#index", as: :laws)
+    get("laws/tokens", to: "laws#tokens", as: :laws_tokens, constraints: {format: "json"})
     get("laws/:topic", to: "laws#show", as: :law_topic, constraints: {topic: /[a-z]+/})
     get("notices", to: "notices#index", as: :notices)
     get("notices/:situation", to: "notices#show", as: :notices_situation, constraints: {situation: /[a-z]+/})
     get("naturalization", to: "naturalization#show", as: :naturalization)
+    get("naturalization/tokens", to: "naturalization#tokens", as: :naturalization_tokens, constraints: {format: "json"})
     get("naturalization/test", to: "naturalization#test", as: :naturalization_test)
     get("naturalization/test/result", to: "naturalization#result", as: :naturalization_test_result)
     get(
@@ -255,11 +257,27 @@ Rails.application.routes.draw do
     )
     get("calendar", to: "calendar#show", as: :calendar)
     get("medicine", to: "medicine#show", as: :medicine)
+    get("medicine/:section", to: "medicine#show", as: :medicine_section, constraints: {section: /[a-z]+/})
+    get("medicine/:section/part", to: "medicine#part", as: :medicine_part, constraints: {section: /[a-z]+/})
     get("culture", to: "culture#index", as: :culture)
     get("games", to: "games#show", as: :games)
+    get(
+      "games/:game/:section",
+      to: "games#show",
+      as: :games_section,
+      constraints: {game: /[a-z_]+/, section: /[a-z_]+/}
+    )
+    get(
+      "games/:game/:section/part",
+      to: "games#part",
+      as: :games_part,
+      constraints: {game: /[a-z_]+/, section: /[a-z_]+/}
+    )
     get("variants", to: "variants#show", as: :variants)
     get("kanji", to: "kanji#show", as: :kanji)
     get("metro", to: "metro#show", as: :metro)
+    get("metro/:city", to: "metro#show", as: :metro_city, constraints: {city: /[a-z]+/})
+    get("metro/:city/part", to: "metro#part", as: :metro_part, constraints: {city: /[a-z]+/})
     get("calendar/festivals", to: "festivals#index", as: :festivals)
     get("map", to: "map#show", as: :map)
     get("map/card", to: "map#card", as: :map_card)
@@ -350,6 +368,20 @@ Rails.application.routes.draw do
     get("tbcl", to: "tbcl#index", as: :tbcl_levels)
     get("tbcl/:id", to: "tbcl#show", as: :tbcl_level, constraints: {id: /[1-7]/})
     get("tbcl/:id/characters", to: "character_sheets#show", as: :tbcl_characters, constraints: {id: /[1-7]/})
+    get(
+      "tbcl/:id/characters/rows/:part",
+      to: "character_sheets#rows",
+      as: :tbcl_character_rows,
+      constraints: {id: /[1-7]/, part: /[1-9]\d?/}
+    )
+    scope("downloads", controller: :downloads, as: :download) do
+      get("characters/:level/:readings", action: :characters, as: :characters, constraints: {level: /[1-7]/})
+      get("tbcl/:level", action: :tbcl, as: :tbcl, constraints: {level: /[1-7]/})
+      get("tocfl/:id", action: :tocfl, as: :tocfl, constraints: {id: /\d+/})
+      get("calligraphy/:id/:number", action: :calligraphy, as: :calligraphy, constraints: {number: /[1-9]\d?/})
+      post("print", action: :print, as: :print)
+    end
+
     get("desks", to: "collections#index", as: :desks)
     get("desks/new", to: "collections#new", as: :new_desk)
     post("desks/song", to: "collections#song", as: :desk_song)
@@ -438,6 +470,8 @@ Rails.application.routes.draw do
 
     scope("course", constraints: {slug: /[a-z0-9-]+/, stage: /[a-z0-9]+/}) do
       get("", to: "course#index", as: :course)
+      get("stages/:stage", to: "course#index", as: :course_stage)
+      get("stages/:stage/part", to: "course#stage", as: :course_stage_part)
       get("progress", to: "course#progress_report", as: :course_progress)
       get("exam/:stage", to: "course#exam", as: :course_exam)
       post("exam/:stage", to: "course#complete_exam", as: :course_exam_done)

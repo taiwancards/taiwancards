@@ -1801,6 +1801,12 @@ abbr.glossary {
     margin-top: 2rem;
   }
 
+  @media screen {
+    .copy-page {
+      content-visibility: auto;
+    }
+  }
+
   .copy-head,
   .copy-foot {
     display: flex;

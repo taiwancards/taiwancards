@@ -26,7 +26,7 @@ vi:
         - "Tài khoản. Địa chỉ email, tên và ID tài khoản Google của bạn, nhận từ Google khi bạn đăng nhập; ngôn ngữ giao diện và các cài đặt của bạn; múi giờ do trình duyệt của bạn gửi; quốc gia nơi kết nối của bạn xuất phát, theo thông tin từ nhà cung cấp mạng của chúng tôi. Đó là những gì tạo nên một tài khoản."
         - "Học tập. Bộ thẻ của bạn và các văn bản bạn dán vào; mọi lượt ôn cùng thời điểm và thời gian trả lời; những ngày bạn học; câu trả lời và kết quả của bạn trong khóa học, truyện đọc theo cấp độ, đề thi và bài kiểm tra trình độ; kế hoạch ôn thi của bạn. Những dữ liệu này dùng để xếp lịch ôn và cho bạn thấy tiến độ."
         - "Giọng nói. Khi bạn dùng tính năng kiểm tra phát âm, bản ghi âm của bạn được gửi tới máy chủ của chính chúng tôi, được đo tại đó rồi xóa bỏ. Những gì được giữ lại là điểm số và hồ sơ giọng nói, tức là quãng cao độ và các số đo nguyên âm của bạn, để những lần thử sau được chấm theo chính giọng của bạn. Ứng dụng tự đo các số liệu này, không dùng dịch vụ xử lý giọng nói nào bên ngoài. Chúng chỉ được dùng để chấm phát âm, không bao giờ dùng để nhận dạng bạn. Trên một vài tài khoản thử nghiệm mà tác giả lập ra để kiểm tra cách chấm điểm, bản ghi âm được giữ lại để tác giả nghe; chúng bị xóa khi tiến độ được đặt lại hoặc tài khoản bị xóa."
-        - "Hoạt động. Những trang mà một tài khoản đã đăng nhập mở ra, lưu trong 30 ngày; và, chừng nào tài khoản còn tồn tại, ngày bạn truy cập lần cuối, số lần truy cập và trang mà từ đó bạn đăng ký. Những dữ liệu này cho tác giả biết phần nào của ứng dụng được dùng."
+        - "Hoạt động. Những trang mà một tài khoản đã đăng nhập mở ra, cùng những tệp đã tải hoặc in và các tùy chọn đi kèm, lưu trong 30 ngày; và, chừng nào tài khoản còn tồn tại, ngày bạn truy cập lần cuối, số lần truy cập và trang mà từ đó bạn đăng ký. Những dữ liệu này cho tác giả biết phần nào của ứng dụng được dùng."
         - "Nhật ký máy chủ. Các nhà cung cấp dịch vụ lưu trữ và mạng của chúng tôi ghi lại mọi yêu cầu cùng địa chỉ IP và địa chỉ được yêu cầu, kể cả từ khóa tìm kiếm, để dịch vụ chạy ổn định và để chống lạm dụng."
         - "Số lượt truy cập. Tổng số theo ngày, chia theo trang, trang web dẫn tới, loại thiết bị, quốc gia, ngôn ngữ giao diện và việc người truy cập có đăng nhập hay không. Ứng dụng tự đếm, không dùng cookie và không dùng địa chỉ IP; các số này không gắn với tài khoản nào."
         - "Khi không có tài khoản. Bài kiểm tra trình độ làm khi chưa đăng nhập được giữ một ngày. Mọi thứ khác bạn làm khi chưa đăng nhập chỉ nằm trong trình duyệt."
@@ -1830,6 +1830,7 @@ vi:
     interface_language: Ngôn ngữ giao diện
     login_title: Đăng nhập
     login_subtitle: Đăng nhập để tiếp tục học.
+    login_download: "Đăng nhập để tải tệp. Hoàn toàn miễn phí."
     examples_title: "Đăng nhập để xem các câu ví dụ"
     examples_reason: "Bot đã tải về hàng trăm nghìn trang như thế này, khiến chi phí máy chủ tăng quá cao. Với bạn, mọi thứ vẫn miễn phí: chỉ cần đăng nhập là trang bạn muốn xem sẽ mở ra ngay."
     login_open_title: "Không cần đăng nhập"
@@ -2132,6 +2133,7 @@ vi:
       medium: Trung bình
       hard: Khó hơn
   character_sheet:
+    all: Hiện toàn bộ bảng
     title: Chữ Hán cấp %{n}
     link: Bảng chữ Hán
     lede: "%{count} chữ: toàn bộ chữ trong các từ TBCL cấp %{n}. Xếp từ thường gặp đến ít gặp."
@@ -3409,6 +3411,7 @@ vi:
     activity: Hoạt động
     activity_intro: "%{count} sự kiện trong %{days} ngày qua. Nhật ký lưu %{retention} ngày."
     activity_empty: Chưa ghi nhận gì.
+    downloads: Tải xuống và in
     window: Khoảng thời gian
     days: "%{count} ngày"
     clear_filter: "Đang lọc theo %{email} — hiện tất cả"

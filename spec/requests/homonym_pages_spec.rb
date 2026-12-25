@@ -78,7 +78,9 @@ RSpec.describe "Homonym entries on the curated pages" do
 
     get(metro_path)
 
-    cards = JSON.parse(Nokogiri::HTML(response.body).at("#lesson-taipei")["data-metro-map-cards-value"])
+    cards = JSON.parse(
+      Nokogiri::HTML(response.body).at("#lesson-taipei [data-controller=metro-map]")["data-metro-map-cards-value"]
+    )
     expect(cards["NTMC-Y19"]).to(include("text" => "幸福", "meaning" => "Xingfu (MRT station)"))
     expect_dictionary_side("幸福", "happiness", "Xingfu (MRT station)")
   end
@@ -90,10 +92,10 @@ RSpec.describe "Homonym entries on the curated pages" do
       [entry("開刀", "to have surgery", "category" => "treatment", "note_en" => "Colloquial.")]
     )
 
-    get(medicine_path)
+    page = opened(medicine_path).to_html
 
-    expect(response.body).to(include("to have surgery", "Colloquial."))
-    expect(response.body).not_to(include("to cut open"))
+    expect(page).to(include("to have surgery"))
+    expect(page).not_to(include("to cut open"))
     expect_dictionary_side("開刀", "to cut open", "to have surgery")
   end
 

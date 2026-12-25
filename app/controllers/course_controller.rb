@@ -2,14 +2,19 @@
 
 class CourseController < ApplicationController
   include ProgressMarks
+  include DeferredParts
+  include SharedMarkup
 
-  allow_unauthenticated_access only: %i[index show exam countries]
-  publicly_cacheable only: %i[index show exam countries]
+  allow_unauthenticated_access only: %i[index stage show exam countries]
+  publicly_cacheable only: %i[index stage show exam countries]
+  deferred_parts :stage
+  helper_method :stage_lessons
 
   before_action :set_lesson, only: %i[show deck place feedback]
   before_action :set_stage, only: %i[exam complete_exam]
 
   def index
+    @stage = listed_stage if params[:stage]
     @by_stage = Huayu::CourseLessons.by_stage
     @stages = Huayu::CourseLessons.stages.select { |stage| @by_stage[stage.slug].present? }
     @progress = learner_progress
@@ -17,7 +22,14 @@ class CourseController < ApplicationController
     @started = @progress&.started || {}
     @resume = @progress&.resume
     @starter = Learn::Starter.new(current_user)
-    @stage_tab = starter_first? ? "starter" : (@resume&.lesson&.stage || @stages.first&.slug)
+    @stage_tab = @stage&.slug || (starter_first? ? "starter" : (@resume&.lesson&.stage || @stages.first&.slug))
+  end
+
+  def stage
+    stage = listed_stage
+    @completions = completions
+    @started = learner_progress&.started || {}
+    render_part("stage-#{stage.slug}-lessons", stage_lessons(stage))
   end
 
   def show
@@ -104,6 +116,19 @@ class CourseController < ApplicationController
   def learner_progress = (progress if current_user)
 
   def completions = learner_progress&.completions || {}
+
+  def listed_stage
+    stage = Huayu::CourseLessons.stage(params[:stage])
+    raise ActiveRecord::RecordNotFound if stage.nil? || Huayu::CourseLessons.by_stage[stage.slug].blank?
+
+    stage
+  end
+
+  def stage_lessons(stage)
+    shared_partial("course/stage", stage.slug, shared: current_user.nil?) do
+      {stage:, lessons: Huayu::CourseLessons.by_stage[stage.slug]}
+    end
+  end
 
   def starter_first? = @starter.underway? && !@progress.lesson_finished?
 

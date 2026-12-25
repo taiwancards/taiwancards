@@ -34,17 +34,22 @@ RSpec.describe "Medicine and hospitals" do
       ]
     )
 
-    get(medicine_path)
+    page = opened(medicine_path)
 
-    expect(response).to(have_http_status(:ok))
-    expect(response.body).to(include(I18n.t("medicine.diagrams.hospital")))
-    expect(response.body).to(include(I18n.t("medicine.diagrams.organs")))
-    expect(response.body).to(include(I18n.t("medicine.categories.organs")))
-    expect(response.body).to(include("data-controller=\"diagram-map\""))
-    expect(response.body).to(include("data-diagram-map-cards-value"))
-    expect(response.body).to(include("data-station=\"心臟\""))
-    expect(response.body).to(include(dict_entry_path(text: "掛號")))
-    expect(response.body).to(include(I18n.t("medicine.folk_label")))
+    expect(page.text).to(
+      include(
+        I18n.t("medicine.diagrams.hospital"),
+        I18n.t("medicine.diagrams.organs"),
+        I18n.t("medicine.categories.organs"),
+        I18n.t("medicine.folk_label")
+      )
+    )
+    expect(page.at_css("[data-station='心臟']")).to(be_present)
+    expect(page.css("a").pluck("href")).to(include(dict_entry_path(text: "掛號")))
+
+    cards = JSON.parse(page.at_css("[data-controller='diagram-map']")["data-diagram-map-cards-value"])
+    expect(cards.keys).to(match_array(%w[心臟 掛號]))
+    expect(cards["心臟"]).to(include("text" => "心臟", "href" => dict_entry_path(text: "心臟")))
   end
 
   it "renders in Russian with translated categories" do
@@ -62,9 +67,9 @@ RSpec.describe "Medicine and hospitals" do
     import([entry("護理師", "people")])
     sign_in(create(:user))
 
-    get(medicine_path)
+    page = opened(medicine_path)
 
-    expect(response.body).to(include(I18n.t("everyday.make_deck_button")))
-    expect(response.body).to(include(quick_add_path))
+    expect(page.text).to(include(I18n.t("everyday.make_deck_button")))
+    expect(page.css("form").pluck("action")).to(include(quick_add_path))
   end
 end

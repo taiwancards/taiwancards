@@ -26,7 +26,7 @@ id:
         - "Akun. Alamat email, nama, dan ID akun Google-mu, yang kami terima dari Google saat kamu masuk; bahasa antarmuka dan pengaturanmu; zona waktumu, yang dikirim oleh browsermu; negara asal koneksimu, sebagaimana dilaporkan oleh penyedia jaringan kami. Itulah isi sebuah akun."
         - "Belajar. Dek dan teks yang kamu tempelkan; setiap pengulangan beserta tanggal dan durasinya; hari-hari kamu belajar; jawaban dan hasilmu di kursus, bacaan bertingkat, soal ujian, dan tes penempatan; rencana ujianmu. Data ini dipakai untuk menjadwalkan pengulanganmu dan menunjukkan progresmu."
         - "Suara. Saat kamu memakai cek pelafalan, rekamanmu dikirim ke server kami sendiri, diukur di sana, lalu dibuang. Yang disimpan hanyalah skor dan profil suara, yaitu rentang tinggi suaramu dan hasil pengukuran vokalmu, supaya percobaan berikutnya dinilai berdasarkan suaramu sendiri. Aplikasi mengukurnya sendiri: tidak ada layanan pengolahan suara dari luar yang terlibat. Data ini hanya dipakai untuk menilai pelafalan, tidak pernah untuk mengidentifikasi dirimu. Pada beberapa akun uji yang disiapkan pembuat aplikasi untuk memeriksa penilaian, rekaman disimpan agar bisa didengarkan oleh pembuat aplikasi; rekaman itu dihapus saat progres diatur ulang atau akun dihapus."
-        - "Aktivitas. Halaman mana saja yang dibuka oleh akun yang sedang masuk, disimpan selama 30 hari; serta, selama akun masih ada, tanggal kunjungan terakhirmu, jumlah kunjunganmu, dan halaman tempat kamu mendaftar. Dari sini pembuat aplikasi tahu bagian aplikasi mana yang dipakai."
+        - "Aktivitas. Halaman mana saja yang dibuka oleh akun yang sedang masuk, serta file mana yang diunduh atau dicetak dan dengan pengaturan apa, disimpan selama 30 hari; serta, selama akun masih ada, tanggal kunjungan terakhirmu, jumlah kunjunganmu, dan halaman tempat kamu mendaftar. Dari sini pembuat aplikasi tahu bagian aplikasi mana yang dipakai."
         - "Log server. Penyedia hosting dan jaringan kami mencatat setiap permintaan beserta alamat IP dan alamat yang diminta, termasuk kata pencarian, demi keandalan dan untuk mencegah penyalahgunaan."
         - "Hitungan kunjungan. Jumlah harian per halaman, situs perujuk, jenis perangkat, negara, bahasa antarmuka, dan apakah pengunjung sedang masuk. Aplikasi menghitungnya sendiri, tanpa cookie dan tanpa alamat IP, dan hitungan ini tidak dikaitkan dengan akun."
         - "Tanpa akun. Tes penempatan yang kamu ikuti sebagai tamu disimpan selama satu hari. Semua hal lain yang dilakukan tamu tetap berada di browser."
@@ -1825,6 +1825,7 @@ id:
     interface_language: Bahasa antarmuka
     login_title: Masuk
     login_subtitle: Masuk untuk lanjut belajar.
+    login_download: "Masuk dulu untuk mengunduh file. Gratis."
     examples_title: "Masuk untuk melihat contoh kalimat"
     examples_reason: "Bot sudah mengunduh ratusan ribu halaman seperti ini, sampai biaya server membengkak. Buatmu semuanya tetap gratis: cukup masuk, halaman yang kamu tuju langsung terbuka."
     login_open_title: "Tanpa akun"
@@ -2126,6 +2127,7 @@ id:
       medium: Sedang
       hard: Lebih sulit
   character_sheet:
+    all: Tampilkan seluruh tabel
     title: Hanzi tingkat %{n}
     link: Tabel hanzi
     lede: "%{count} hanzi: semua hanzi dari kata-kata TBCL tingkat %{n}. Diurutkan dari yang paling sering muncul."
@@ -3396,6 +3398,7 @@ id:
     activity: Aktivitas
     activity_intro: "%{count} peristiwa dalam %{days} hari terakhir. Log menyimpan %{retention} hari."
     activity_empty: Belum ada yang tercatat.
+    downloads: Unduhan dan cetak
     window: Rentang
     days: "%{count} hr"
     clear_filter: Difilter menurut %{email} — tampilkan semua

@@ -1,19 +1,42 @@
 # frozen_string_literal: true
 
 class MetroController < ApplicationController
+  include DeferredParts
+  include SharedMarkup
+
   allow_unauthenticated_access
   publicly_cacheable
+  deferred_parts :part
+  helper_method :city_map
+
+  before_action :load_cities
 
   def show
-    @cities = Huayu::MetroMap.cities
-    @words = Lexeme
-      .where(kind: Lexeme::DICTIONARY_KINDS, text: @cities.flat_map(&:stations).filter_map(&:word))
-      .visible_to(current_user)
-      .index_by(&:text)
-    @cards = @cities.to_h { |city| [city.key, city.stations.to_h { |station| [station.key, card_for(station)] }] }
+  end
+
+  def part
+    render_part("metro-#{@city.key}", city_map(@city))
   end
 
   private
+
+  def load_cities
+    @cities = Huayu::MetroMap.cities
+    @city = @cities.find { |city| city.key == params[:city] }
+    raise ActiveRecord::RecordNotFound if params[:city] && @city.nil?
+  end
+
+  def city_map(city)
+    shared_partial("metro/city", city.key, Lexeme.visibility_key(current_user)) { {city:, cards: cards_for(city)} }
+  end
+
+  def cards_for(city)
+    @words = Lexeme
+      .where(kind: Lexeme::DICTIONARY_KINDS, text: city.stations.filter_map(&:word))
+      .visible_to(current_user)
+      .index_by(&:text)
+    city.stations.to_h { |station| [station.key, card_for(station)] }
+  end
 
   def card_for(station)
     word = @words[station.word]

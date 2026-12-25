@@ -4,12 +4,12 @@ require "rails_helper"
 
 RSpec.describe "Metro map" do
   def page
-    get(metro_path)
-    expect(response).to(have_http_status(:ok))
-    Nokogiri::HTML(response.body)
+    opened(metro_path).tap { expect(response).to(have_http_status(:ok)) }
   end
 
-  def cards(document, city) = JSON.parse(document.at("#lesson-#{city}")["data-metro-map-cards-value"])
+  def cards(document, city) = JSON.parse(
+    document.at("#lesson-#{city} [data-controller=metro-map]")["data-metro-map-cards-value"]
+  )
 
   it "has a tab for every city" do
     document = page

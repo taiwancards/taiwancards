@@ -19,6 +19,8 @@ module Admin
 
     def per_day = digest[:per_day]
 
+    def downloads = digest[:downloads]
+
     def total = digest[:total]
 
     def events = scope.recent.includes(:user)
@@ -45,6 +47,12 @@ module Admin
         per_user: with_emails(ranked(scope.group(:user_id))),
         per_section: ranked(scope.group(:controller)),
         per_day: by_day,
+        downloads: scope
+          .where(controller: DownloadsController.controller_path)
+          .group(:details)
+          .order(Arel.sql("count(*) DESC"))
+          .limit(TOP)
+          .count,
         total: by_day.values.sum
       }
     end

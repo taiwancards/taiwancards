@@ -6,7 +6,7 @@ module PubliclyCacheable
   SHARED_TTL = ENV.fetch("PUBLIC_SHARED_TTL", 1.day.to_i).to_i
   STALE_TTL = ENV.fetch("PUBLIC_STALE_TTL", 7.days.to_i).to_i
   SHARED_VARY = "Accept-Encoding"
-  ADDRESSED_FORMATS = %w[html csv json].freeze
+  ADDRESSED_FORMATS = %w[html json].freeze
 
   PERSONAL = [ZhuyinHelper::READINGS_COOKIE].freeze
 
@@ -50,8 +50,6 @@ module PubliclyCacheable
 
     request.format.html? || request.format.to_s == Mime::ALL.to_s
   end
-
-  def addressed_format?(format) = params[:format].to_s == format.to_s
 
   def plain_reader? = PERSONAL.none? { |name| cookies[name].present? }
 

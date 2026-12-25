@@ -135,11 +135,10 @@ RSpec.describe "Level character table", :no_auth do
     end
 
     pages.each do |page|
-      urls = JSON.parse(page.at_css(".char-sheet")["data-character-sheet-pdfs-value"])
-      expect(urls.transform_values { |url| url[%r{/sheets/[^?]+}] }).to(
-        eq(ready_files.transform_values { |file| "/sheets/#{file}" })
-      )
-      link = page.at_css("a[data-character-sheet-target='download'][download]")
+      addresses = JSON.parse(page.at_css(".char-sheet")["data-character-sheet-pdfs-value"])
+      expect(addresses).to(eq(ready_files.keys.index_with { |readings| "/ru/downloads/characters/1/#{readings}" }))
+      expect(page.to_html).not_to(include("one.pdf", "two.pdf"))
+      link = page.at_css("a[data-character-sheet-target='download']")
       expect(link.text.strip).to(eq(I18n.t("character_sheet.download", locale: :ru)))
     end
   end
@@ -165,6 +164,28 @@ RSpec.describe "Level character table", :no_auth do
     expect(syllables).to(eq([["ㄋㄧˊ", "ní"], ["ㄏㄠˇ", "hǎo"]]))
     expect(Nokogiri::HTML5(response.body).css(".sheet-readings .zhuyin .tone-base").map(&:text)).to(eq(["ˇ", "ˇ"]))
     expect(Nokogiri::HTML5(response.body).css(".sheet-readings .pinyin .tone-base")).to(be_empty)
+  end
+
+  it "sends the first rows at once and the rest in parts, together the whole table" do
+    stub_const("CharacterSheetsController::FIRST_ROWS", 1)
+
+    get("/ru/tbcl/1/characters")
+    page = Nokogiri::HTML5(response.body)
+    expect(page.css(".sheet-char").map(&:text)).to(eq(["你"]))
+    expect(page.at_css(".char-sheet")["data-character-sheet-parts-value"]).to(eq("1"))
+    expect(page.at_css("[data-character-sheet-target='rest'] a")["href"]).to(eq("/ru/tbcl/1/characters?all=1"))
+
+    get("/ru/tbcl/1/characters/rows/1")
+    expect(response.body).to(start_with("<tbody").and(include(">好<")))
+    expect(response.headers["Cache-Control"]).to(include("public", "s-maxage="))
+
+    get("/ru/tbcl/1/characters/rows/2")
+    expect(response).to(have_http_status(:not_found))
+
+    get("/ru/tbcl/1/characters?all=1")
+    page = Nokogiri::HTML5(response.body)
+    expect(page.css(".sheet-char").map(&:text)).to(eq(%w[你 好]))
+    expect(page.at_css("[data-character-sheet-target='rest']")).to(be_nil)
   end
 
   it "answers not found for a level without a table" do

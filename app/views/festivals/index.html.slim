@@ -14,33 +14,7 @@
         span = Huayu::PlaceNames.label(county)
         span.tabular-nums = count
 
-  - @months.each do |month, rows|
-    section.space-y-3
-      h2.text-lg.font-semibold = festival_month(month)
-      .grid.gap-3 class="lg:grid-cols-2"
-        - rows.each do |festival, span|
-          article.paint-later-150.min-w-0.space-y-2.rounded-xl.border.border-border.bg-card.p-4.scroll-mt-28 id=festival.slug
-            p.text-sm.font-semibold.text-brand = festival_when(span)
-            div
-              h3.text-xl.font-semibold.leading-snug lang="zh-TW" = festival.text
-              p.zhuyin.text-sm.text-muted-foreground lang="zh-TW" = festival.zhuyin
-              p.pinyin.text-sm.text-muted-foreground = festival.pinyin
-              p.text-base.font-medium = festival.name
-            p.text-sm.leading-relaxed = festival.summary
-            - if (note = festival_note(festival))
-              p.text-xs.text-muted-foreground = note
-            = link_to festival_map_path(festival), class: "inline-flex min-h-11 flex-wrap items-center gap-x-1.5 text-sm font-medium text-primary hover:underline md:min-h-0", target: "_blank", rel: "noopener" do
-              = icon(:map, css: "size-4 shrink-0")
-              span lang="zh-TW" = festival.venue
-              span.text-muted-foreground = festival_place(festival)
-            - words = festival.words.filter_map { |text| @words[text] }
-            - if words.any?
-              ul.flex.flex-wrap.gap-x-4.gap-y-1.border-t.border-border.pt-2.text-sm
-                - words.each do |word|
-                  li
-                    = link_to dict_entry_path(word.text), class: "inline-flex min-h-11 flex-wrap items-center gap-x-1.5 hover:underline md:min-h-0" do
-                      span.font-semibold lang="zh-TW" = word.text
-                      span.text-muted-foreground = shown_gloss(word.page_meaning, word)
+  = @list
 
   p.text-xs.text-muted-foreground = t("festivals.source")
 

@@ -1,0 +1,59 @@
+- rows.each do |row|
+  tbody.sheet-group
+    tr
+      td.sheet-num = row.position
+      td.sheet-char-cell
+        span.sheet-char lang="zh-TW" = row.text
+      td.sheet-cangjie data-column="cangjie" data-label=t("character_sheet.cangjie")
+        - row.cangjie_parts.each do |part, letter|
+          .sheet-cj
+            span.sheet-zh lang="zh-TW" = part
+            span.sheet-cj-key = letter
+      = render("character_sheets/reading_cell", reading: row.main)
+      - if bridged
+        td.sheet-bridge data-column="bridge"
+          - if row.bridge&.form
+            div lang=own_text_lang = row.bridge.form
+          - if row.bridge&.note
+            .text-muted-foreground = row.bridge.note
+      td.sheet-radical data-column="radical" data-label=t("character_sheet.radical")
+        span.sheet-zh lang="zh-TW" = row.radical
+      td.sheet-structure data-column="structure" data-label=t("character_sheet.structure")
+        - if row.kind
+          .text-muted-foreground = t("characters.etymology_types.#{row.kind}", default: "")
+        - if row.semantic
+          div
+            span.sheet-zh.mr-1 lang="zh-TW" = row.semantic
+            span.text-muted-foreground = t("character_sheet.semantic")
+            - if row.semantic_meaning
+              = " · #{row.semantic_meaning}"
+        - if row.phonetic
+          div
+            span.sheet-zh.mr-1 lang="zh-TW" = row.phonetic
+            span.text-muted-foreground = t("character_sheet.phonetic")
+            - if row.phonetic_zhuyin
+              span.zhuyin.sheet-small.ml-1 lang="zh-TW" = row.phonetic_zhuyin
+      = render("character_sheets/sense_cells", reading: row.main)
+      td.sheet-sentence data-column="sentence" data-label=t("character_sheet.sentence")
+        - if row.sentence
+          .sheet-zh lang="zh-TW" = mandarin_text(row.sentence.text)
+          - if row.sentence.meaning
+            .text-muted-foreground lang=own_text_lang = row.sentence.meaning
+      td data-column="source" data-label=t("character_sheet.source") = t("character_sheet.source_#{row.source}")
+      td data-column="frequency" data-label=t("character_sheet.frequency") = row.frequency
+    - row.more.each do |reading|
+      tr.sheet-more
+        td.sheet-num
+          = icon(:further, css: "size-4 print:size-3", stroke: 1.5)
+        td.sheet-char-cell
+          span.sheet-char-small lang="zh-TW" = row.text
+        td data-column="cangjie"
+        = render("character_sheets/reading_cell", reading:)
+        - if bridged
+          td data-column="bridge"
+        td data-column="radical"
+        td data-column="structure"
+        = render("character_sheets/sense_cells", reading:)
+        td data-column="sentence"
+        td data-column="source"
+        td data-column="frequency"

@@ -27,7 +27,7 @@ en:
         - "Account. Your email address, your name and your Google account ID, received from Google when you sign in; your interface language and settings; your time zone, sent by your browser; the country your connection comes from, as our network provider reports it. This is what an account consists of."
         - "Study. Your decks and the texts you paste in; every review with its date and timing; the days you studied; your answers and results in the course, the graded texts, the mock tests and the level test; your study plan. This is what schedules your reviews and shows your progress."
         - "Voice. When you use the pronunciation check, your recording is sent to our own server, measured there and discarded. What stays is the scores and a voice profile, that is your pitch range and vowel measurements, so that later attempts are judged against your own voice. The app measures them itself: no outside speech service is involved. They are used only to score pronunciation, never to identify you. On the few test accounts that the author sets up to check the scoring, recordings are kept for the author to listen to; they are removed when the progress is reset or the account is deleted."
-        - "Activity. Which pages a signed-in account opened, kept for 30 days; and, for as long as the account exists, the date of your last visit, the number of visits and the page you signed up from. This shows the author which parts of the app are used."
+        - "Activity. Which pages a signed-in account opened, and which files it downloaded or printed and with which settings, kept for 30 days; and, for as long as the account exists, the date of your last visit, the number of visits and the page you signed up from. This shows the author which parts of the app are used."
         - "Server logs. Our hosting and network providers log every request with its IP address and the address requested, search words included, for reliability and against abuse."
         - "Visit counts. Daily totals by page, referring site, device type, country, interface language and whether the visitor was signed in. The app counts them itself, without a cookie and without an IP address, and they are not linked to an account."
         - "Without an account. A level test you take as a guest is kept for one day. Everything else a guest does stays in the browser."
@@ -1888,6 +1888,7 @@ en:
     interface_language: Interface language
     login_title: Sign in
     login_subtitle: Sign in to continue studying.
+    login_download: "Sign in to download the file. It's free."
     examples_title: "Sign in to see the example sentences"
     examples_reason: "Bots downloaded hundreds of thousands of these pages, and the server got too expensive to run. It's all still free: sign in, and the page you came for opens right away."
     login_open_title: "Without an account"
@@ -2195,6 +2196,7 @@ en:
       medium: Medium
       hard: Harder
   character_sheet:
+    all: Show the whole table
     title: Grade %{n} characters
     link: Character table
     lede: "%{count} characters: every character in TBCL grade %{n} words. Ordered from most to least frequent."
@@ -3482,6 +3484,7 @@ en:
     activity: Activity
     activity_intro: "%{count} events over the last %{days} days. The log keeps %{retention} days."
     activity_empty: Nothing recorded yet.
+    downloads: Downloads and printing
     window: Window
     days: "%{count} d"
     clear_filter: "Filtered by %{email} — show everyone"

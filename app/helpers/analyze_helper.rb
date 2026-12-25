@@ -1,8 +1,9 @@
 # frozen_string_literal: true
 
 module AnalyzeHelper
-  def analyzer_attributes
+  def analyzer_attributes(tokens_url: nil)
     {
+      "data-analyzer-tokens-url-value": tokens_url,
       "data-analyzer-activate-url-value": (reader_activate_path if authenticated?),
       "data-analyzer-login-url-value": login_path,
       "data-analyzer-sign-in-value": t("reader.sign_in_to_save"),
@@ -11,6 +12,14 @@ module AnalyzeHelper
       "data-analyzer-parts-value": t("places.parts")
     }
   end
+
+  def analyzer_word(token)
+    return {"data-token-key": analyze_token_key(token)} if @token_keys
+
+    {"data-token": analyze_token_payload(token).to_json}
+  end
+
+  def analyze_token_key(token) = [token.text, token.zhuyin].compact.join(" ")
 
   def analyze_token_payload(token)
     lexeme = token.lexeme

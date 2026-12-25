@@ -8,6 +8,7 @@ class ApplicationController < ActionController::Base
   include ReadOnlyImpersonation
   include PubliclyCacheable
   include MandarinLang
+  include FormTokens
 
   allow_browser versions: :modern, unless: :any_browser?
 
@@ -62,7 +63,7 @@ class ApplicationController < ActionController::Base
   def track_activity
     return if impersonating?
     return unless response.successful? || response.redirect?
-    return unless request.format.html?
+    return unless counted_format?
 
     current_user&.seen!(country: request.headers["CF-IPCountry"])
     ActivityEvent.record(
@@ -70,9 +71,14 @@ class ApplicationController < ActionController::Base
       controller: controller_path,
       action: action_name,
       verb: request.request_method,
-      path: Locales.strip(request.path)
+      path: Locales.strip(request.path),
+      details: activity_details
     )
   end
+
+  def counted_format? = request.format.html?
+
+  def activity_details = nil
 
   def switch_locale(&action)
     I18n.with_locale(

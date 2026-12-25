@@ -1,6 +1,7 @@
 import { Controller } from "@hotwired/stimulus";
 
 const KEYS = [
+  "sign-in-started",
   "hints.zhuyin",
   "hints.pinyin",
   "pron_prelisten",

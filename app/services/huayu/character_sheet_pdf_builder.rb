@@ -9,7 +9,7 @@ module Huayu
     end
 
     Sheet = Data.define(:level, :locale, :variant) do
-      def path = "/#{locale}/tbcl/#{level}/characters"
+      def path = "/#{locale}/tbcl/#{level}/characters?all=1"
 
       def name = "TaiwanCards_TBCL#{level}_#{variant}_#{locale}.pdf"
 
@@ -149,6 +149,7 @@ module Huayu
       raise Refused, "#{sheet}: the page answered #{response.code}" unless response.code == "200"
 
       page = Nokogiri::HTML5(response.body.dup.force_encoding(Encoding::UTF_8))
+      page.xpath("//comment()").remove
       parts = SOURCE.map { |selector| page.at_css(selector)&.to_html || raise(Refused, "#{sheet}: no #{selector}") }
       ready = page.at_css(".char-sheet")["data-character-sheet-ready-value"]
       Digest::SHA256.hexdigest([page.title, *parts, ready, styles, PRINT.to_json, *sheet.keys].join("\n"))

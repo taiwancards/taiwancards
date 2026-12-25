@@ -282,6 +282,11 @@ module Huayu
         DATA["downloads"].value.select { |row| row["page"] == page }.map { |row| build_download(row) }
       end
 
+      def find_download(id)
+        row = DATA["downloads"].value.find { |candidate| candidate["id"] == id }
+        build_download(row) if row
+      end
+
       def font(script)
         typeface = Fonts::Registry.find(FONTS[script])
         typeface if typeface&.whole? && Fonts::Registry.builds.key?(typeface.id)

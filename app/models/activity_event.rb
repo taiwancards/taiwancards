@@ -17,9 +17,9 @@ class ActivityEvent < ApplicationRecord
   scope :expired, -> (before = RETENTION.ago) { where(created_at: ...before) }
 
   class << self
-    def record(user:, controller:, action:, verb:, path:)
+    def record(user:, controller:, action:, verb:, path:, details: nil)
       return if user.nil? || SKIPPED_CONTROLLERS.include?(controller)
-      return unless fresh?(user, controller, action, path)
+      return unless fresh?(user, controller, action, path, details)
 
       event = create!(
         user:,
@@ -27,6 +27,7 @@ class ActivityEvent < ApplicationRecord
         action:,
         verb:,
         path: StoredPath.clip(path, PATH_LIMIT),
+        details: details.presence,
         created_at: Time.current
       )
       sweep
@@ -64,9 +65,9 @@ class ActivityEvent < ApplicationRecord
       Rails.logger.info("activity: pruned #{removed} event(s)") if removed.positive?
     end
 
-    def fresh?(user, controller, action, path)
+    def fresh?(user, controller, action, path, details)
       place = path if PATHWISE_CONTROLLERS.include?(controller)
-      seen.once([user.id, controller, action, place].compact.join("/"))
+      seen.once([user.id, controller, action, place, details&.to_json].compact.join("/"))
     end
 
     def seen

@@ -181,7 +181,7 @@ RSpec.describe "Calligraphy", :no_auth do
     it "offers a file with its use and size, or the page that has it" do
       open("hand")
       plan = page.at_css("[data-download=plan]")
-      expect(plan.css("a").pluck("href")).to(match([a_string_including("/calligraphy/plan-1a2b3c4d.pdf")]))
+      expect(plan.css("a").pluck("href")).to(eq(["/en/downloads/calligraphy/plan/1"]))
       expect(plan.text).to(include("0.4 MB", "A lesson plan."))
 
       open("clerical")

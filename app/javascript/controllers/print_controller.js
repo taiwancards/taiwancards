@@ -1,4 +1,5 @@
 import { Controller } from "@hotwired/stimulus";
+import { logPrint } from "lib/print_log";
 
 export default class extends Controller {
   static targets = ["button", "status"];
@@ -7,6 +8,8 @@ export default class extends Controller {
     text: String,
     loading: String,
     failed: String,
+    log: String,
+    settings: Object,
   };
 
   connect() {
@@ -15,6 +18,7 @@ export default class extends Controller {
 
   print() {
     window.print();
+    logPrint(this.logValue, "copybook", this.settingsValue);
   }
 
   async waitForFont() {

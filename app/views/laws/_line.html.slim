@@ -5,5 +5,5 @@
 - else
   = mandarin_tokens(tokens) do |token|
     span.cursor-pointer.rounded.transition-colors[
-      class="hover:bg-primary/10" data-analyzer-target="word" data-token=analyze_token_payload(token).to_json
+      class="hover:bg-primary/10" data-analyzer-target="word" *analyzer_word(token)
       data-action="click->analyzer#open" ] = token.text
