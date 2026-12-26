@@ -2,7 +2,7 @@ import { Controller } from "@hotwired/stimulus";
 import { drawCharacter } from "lib/character_drawing";
 import { loadFontFile } from "lib/font_file";
 import { drawGlyph, fontReady } from "lib/font_glyph";
-import { START, moved, pinched } from "lib/placement";
+import { moved, pinched, START } from "lib/placement";
 import { strokeData } from "lib/stroke_data";
 
 const HAN = /\p{Script=Han}/gu;
@@ -37,7 +37,7 @@ export default class extends Controller {
     this.placement = START;
     this.character = this.characterTarget.value;
     this.script = this.scriptTargets[0]?.dataset;
-    this.draw();
+    void this.draw();
   }
 
   disconnect() {
@@ -59,7 +59,8 @@ export default class extends Controller {
     if (!file) return;
 
     this.clear();
-    const address = (this.address = URL.createObjectURL(file));
+    const address = URL.createObjectURL(file);
+    this.address = address;
     this.photoTarget.src = address;
     try {
       await this.photoTarget.decode();
@@ -86,7 +87,7 @@ export default class extends Controller {
     if (character === this.character) return;
 
     this.character = character;
-    this.draw();
+    void this.draw();
   }
 
   choose({ currentTarget }) {
@@ -97,11 +98,12 @@ export default class extends Controller {
     this.labelTargets.forEach(
       (label) => (label.hidden = label.dataset.script !== this.script.script),
     );
-    this.draw();
+    void this.draw();
   }
 
   async draw() {
-    const drawing = (this.drawing = {});
+    const drawing = {};
+    this.drawing = drawing;
     if (this.loading?.family !== this.script?.family) this.stopLoading();
     this.modelTarget.replaceChildren();
     this.say("");

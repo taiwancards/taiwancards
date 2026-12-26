@@ -2,7 +2,7 @@
 
 module Pronunciation
   module Recording
-    CANONICAL_RATE = 22050
+    CANONICAL_RATE = 22_050
 
     module_function
 

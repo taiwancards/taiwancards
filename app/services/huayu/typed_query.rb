@@ -26,8 +26,7 @@ module Huayu
         Lexeme
           .where(kind: Lexeme::DICTIONARY_KINDS)
           .where("length(text) > 1")
-          .where("text LIKE ?", "%#{Lexeme.sanitize_sql_like(char)}%")
-          .exists?
+          .exists?(["text LIKE ?", "%#{Lexeme.sanitize_sql_like(char)}%"])
       end
     end
   end

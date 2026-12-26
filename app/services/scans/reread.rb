@@ -41,8 +41,8 @@ module Scans
       Scan.readable.find_each(batch_size: BATCH) do |scan|
         scan.analyze!(reader)
         count += 1
-      rescue StandardError => error
-        Rails.logger.error("scan #{scan.id} re-read failed: #{error.class.name}")
+      rescue StandardError => e
+        Rails.logger.error("scan #{scan.id} re-read failed: #{e.class.name}")
       end
 
       write("finished_at" => Time.current.iso8601(3), "scans" => count)

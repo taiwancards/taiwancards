@@ -116,7 +116,7 @@ module CourseFixture
             "kind" => "cloze",
             "zh" => "你好！你是安安＿＿？",
             "gloss" => {"en" => "Hi! Are you An-an?"},
-            "options" => ["呢", "嗎", "很", "也"],
+            "options" => %w[呢 嗎 很 也],
             "answer" => 1,
             "grammar" => "ma"
           }

@@ -16,7 +16,15 @@ RSpec.describe "Tappable examples" do
   end
 
   let!(:word) { create(:lexeme, kind: :word, text: "學校", meanings: {"en" => "school"}) }
-  let!(:companion) { create(:lexeme, kind: :word, text: "喜歡", meanings: {"en" => "to like"}) }
+  before {
+    create(:lexeme, kind: :word, text: "喜歡", meanings: {"en" => "to like"})
+    sense = word
+      .senses
+      .create!(position: 0, gloss_zh: "上課的地方", meanings: {"en" => "school"}, content_source: source)
+    sense.examples.create!(kind: :sentence, text: sentence.text, position: 0, content_source: source,
+                           lexeme: sentence)
+    SentenceWord.create!(sentence:, lexeme: word, gdex: 500)
+  }
 
   let!(:sentence) do
     lexeme = Lexeme.new(
@@ -28,14 +36,6 @@ RSpec.describe "Tappable examples" do
     lexeme.lexeme_content_sources.build(content_source: source)
     lexeme.save!
     lexeme
-  end
-
-  before do
-    sense = word
-      .senses
-      .create!(position: 0, gloss_zh: "上課的地方", meanings: {"en" => "school"}, content_source: source)
-    sense.examples.create!(kind: :sentence, text: sentence.text, position: 0, content_source: source, lexeme: sentence)
-    SentenceWord.create!(sentence:, lexeme: word, gdex: 500)
   end
 
   it "renders dictionary examples word by word with links" do

@@ -21,7 +21,7 @@ RSpec.describe "Reader" do
   end
 
   it "renders the text as tappable tokens" do
-    text = text_for(@authenticated_user)
+    text = text_for(current_user)
 
     get("/reader/#{text.id}")
 
@@ -31,7 +31,7 @@ RSpec.describe "Reader" do
   end
 
   it "turns a text into a desk" do
-    text = text_for(@authenticated_user)
+    text = text_for(current_user)
 
     expect { post("/reader/#{text.id}/desk") }.to(change(Collection.where(kind: :manual), :count).by(1))
 
@@ -57,7 +57,7 @@ RSpec.describe "Reader" do
   end
 
   it "deletes a text" do
-    text = text_for(@authenticated_user)
+    text = text_for(current_user)
 
     expect { delete("/reader/#{text.id}") }.to(change(ReadingText, :count).by(-1))
   end
@@ -66,10 +66,10 @@ RSpec.describe "Reader" do
     post("/reader/activate", params: {lexeme_id: word.id})
 
     expect(response).to(have_http_status(:no_content))
-    expect(LexemeMemory.owned_by(@authenticated_user).where(lexeme: word).count).to(
+    expect(LexemeMemory.owned_by(current_user).where(lexeme: word).count).to(
       eq(Lexemes::Facets.for(word).length)
     )
-    expect(LexemeMemory.where(lexeme: word).where.not(user: @authenticated_user)).to(be_empty)
+    expect(LexemeMemory.where(lexeme: word).where.not(user: current_user)).to(be_empty)
   end
 
   it "answers not found for a word that does not exist" do

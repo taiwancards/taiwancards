@@ -39,7 +39,7 @@ RSpec.describe Deploy::ContentPush do
     end
 
     prod.exec(
-      <<~SQL
+      <<~SQL.squish
         INSERT INTO content_sources (id, name, slug, created_at, updated_at) VALUES (900001, 'Push spec', 'push-spec', now(), now());
         INSERT INTO lexemes (id, kind, text, score, created_at, updated_at) VALUES
           (#{word_id}, 1, 'push-spec-word', 1.5, now(), now()),
@@ -54,7 +54,7 @@ RSpec.describe Deploy::ContentPush do
 
   after do
     prod.exec(
-      <<~SQL
+      <<~SQL.squish
         DELETE FROM lexeme_reviews WHERE user_id = #{user_id};
         DELETE FROM lexeme_memories WHERE user_id = #{user_id};
         DELETE FROM collections WHERE user_id = #{user_id};
@@ -95,7 +95,7 @@ RSpec.describe Deploy::ContentPush do
   it "plans exactly what the mirror changed" do
     push.refresh
     mirror.exec(
-      <<~SQL
+      <<~SQL.squish
         UPDATE lexemes SET score = 42 WHERE id = #{word_id};
         INSERT INTO lexemes (id, kind, text, created_at, updated_at) VALUES (#{new_word_id}, 1, 'push-spec-new', now(), now());
         DELETE FROM sentence_words WHERE sentence_id = #{sentence_id};
@@ -103,7 +103,7 @@ RSpec.describe Deploy::ContentPush do
     )
 
     report = push.plan
-    by_name = report.plans.to_h { |plan| [plan.table.name, plan] }
+    by_name = report.plans.index_by { |plan| plan.table.name }
 
     expect(by_name["lexemes"].updates).to(eq([[word_id]]))
     expect(by_name["lexemes"].inserts).to(eq([[new_word_id]]))
@@ -114,7 +114,7 @@ RSpec.describe Deploy::ContentPush do
   it "pushes the plan, merges the fingerprints and leaves the other production settings alone" do
     push.refresh
     mirror.exec(
-      <<~SQL
+      <<~SQL.squish
         UPDATE lexemes SET score = 42 WHERE id = #{word_id};
         INSERT INTO lexemes (id, kind, text, created_at, updated_at) VALUES (#{new_word_id}, 1, 'push-spec-new', now(), now());
         DELETE FROM sentence_words WHERE sentence_id = #{sentence_id};
@@ -133,10 +133,18 @@ RSpec.describe Deploy::ContentPush do
     expect(push.plan).to(be_empty)
   end
 
+  it "hands the fingerprints over even when the content is the same, so the release does not count it again" do
+    push.refresh
+    mirror.exec("UPDATE settings SET data = data || '{\"sync_fingerprints\": {\"x\": \"2\"}}'")
+
+    expect(push.push).to(be_empty)
+    expect(settings(prod)).to(eq("local_choice" => {"front" => "prod"}, "sync_fingerprints" => {"x" => "2"}))
+  end
+
   it "moves a row to its new parent before the old parent is deleted" do
     push.refresh
     mirror.exec(
-      <<~SQL
+      <<~SQL.squish
         INSERT INTO lexemes (id, kind, text, created_at, updated_at) VALUES (#{new_word_id}, 2, 'push-spec-new', now(), now());
         UPDATE sentence_profiles SET lexeme_id = #{new_word_id} WHERE lexeme_id = #{sentence_id};
         DELETE FROM sentence_words WHERE sentence_id = #{sentence_id};
@@ -205,7 +213,7 @@ RSpec.describe Deploy::ContentPush do
   it "drops a studied lexeme without a trace in study history or decks" do
     push.refresh
     prod.exec(
-      <<~SQL
+      <<~SQL.squish
         INSERT INTO users (id, email, password_digest, created_at, updated_at) VALUES (#{user_id}, 'push-spec@example.test', 'x', now(), now());
         INSERT INTO lexeme_memories (id, lexeme_id, user_id, created_at, updated_at) VALUES (900001, #{word_id}, #{user_id}, now(), now());
         INSERT INTO lexeme_reviews (lexeme_id, lexeme_memory_id, user_id, rating, reviewed_at, reviewed_on)
@@ -233,7 +241,7 @@ RSpec.describe Deploy::ContentPush do
   it "refuses to drop a lexeme users still study unless told to cascade, then removes their rows too" do
     push.refresh
     prod.exec(
-      <<~SQL
+      <<~SQL.squish
         INSERT INTO users (id, email, password_digest, created_at, updated_at) VALUES (#{user_id}, 'push-spec@example.test', 'x', now(), now());
         INSERT INTO lexeme_memories (lexeme_id, user_id, created_at, updated_at) VALUES (#{word_id}, #{user_id}, now(), now());
       SQL

@@ -76,8 +76,8 @@ module Scans
           stale: now - fresh
         )
         .update_all(state: "ok", checked_digest: key.digest, checked_at: now, rejected_at: nil, updated_at: now) == 1
-    rescue StandardError => error
-      Rails.logger.error("scan key success was not recorded: #{error.class.name}")
+    rescue StandardError => e
+      Rails.logger.error("scan key success was not recorded: #{e.class.name}")
       false
     end
 

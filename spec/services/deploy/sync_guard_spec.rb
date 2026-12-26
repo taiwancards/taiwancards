@@ -33,7 +33,7 @@ RSpec.describe Deploy::SyncGuard do
 
   context("when a sync is forced") do
     around do |example|
-      previous = ENV["FORCE_SYNC"]
+      previous = ENV.fetch("FORCE_SYNC", nil)
       ENV["FORCE_SYNC"] = "1"
       example.run
     ensure

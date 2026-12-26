@@ -4,7 +4,7 @@ require "rails_helper"
 
 RSpec.describe AppData do
   around do |example|
-    original = ENV["DATA_ROOT"]
+    original = ENV.fetch("DATA_ROOT", nil)
     example.run
     ENV["DATA_ROOT"] = original
   end

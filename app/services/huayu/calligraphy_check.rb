@@ -86,7 +86,7 @@ module Huayu
         node.except(*QUOTED).each { |key, value| walk("#{spot}.#{key}", value) }
       when Array
         node.each_with_index { |value, at|
-          walk("#{spot}[#{value.is_a?(Hash) && (value["key"] || value["id"]) || at}]", value)
+          walk("#{spot}[#{(value.is_a?(Hash) && (value["key"] || value["id"])) || at}]", value)
         }
       when String
         check_wording(spot, node)

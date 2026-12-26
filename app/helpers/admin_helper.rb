@@ -83,7 +83,7 @@ module AdminHelper
 
   def visited_pages(addresses) = Admin::VisitedPages.new(addresses)
 
-  def visited_page_link(page, **options)
+  def visited_page_link(page, **)
     content = safe_join(
       [
         (tag.span(page.short_label, class: "text-foreground") if page.label),
@@ -92,8 +92,8 @@ module AdminHelper
       " "
     )
     title = [page.title, (t("admin_pages.hidden_note") if page.hidden)].compact.join(" — ")
-    return tag.span(content, title:, **options) unless page.href
+    return tag.span(content, title:, **) unless page.href
 
-    link_to(content, page.href, title:, target: "_blank", rel: "noopener", **options)
+    link_to(content, page.href, title:, target: "_blank", rel: "noopener", **)
   end
 end

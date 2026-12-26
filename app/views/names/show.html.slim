@@ -50,7 +50,7 @@
             label.space-y-1
               span.text-xs.font-medium.uppercase.tracking-wide.text-muted-foreground = t("names.assistant.age")
               select.w-full.rounded-lg.border.border-border.bg-background.px-3.py-2.text-sm data-name-assistant-target="cohort"
-                - Huayu::TaiwanNames::COHORTS.reverse.each do |cohort|
+                - Huayu::TaiwanNames::COHORTS.reverse_each do |cohort|
                   option value=cohort = t("names.cohorts.#{cohort}")
             label.space-y-1
               span.text-xs.font-medium.uppercase.tracking-wide.text-muted-foreground = t("names.assistant.gender")

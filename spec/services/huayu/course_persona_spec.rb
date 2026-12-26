@@ -33,7 +33,7 @@ RSpec.describe Huayu::CoursePersona do
       expect(described_class.fallback(name, "zh")).to(eq("小華"))
       expect(described_class.fallback(age, "zh")).to(eq("二十五"))
       expected = {en: "美國", ru: "俄羅斯", vi: "越南", de: "德國", id: "印尼", ja: "日本"}
-      expect(expected.keys.to_h { |locale| [locale, described_class.fallback(country, "zh", locale:)] }).to(
+      expect(expected.keys.index_with { |locale| described_class.fallback(country, "zh", locale:) }).to(
         eq(expected)
       )
     end

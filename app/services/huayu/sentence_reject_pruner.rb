@@ -92,7 +92,7 @@ module Huayu
     end
 
     def protected_among(candidates, holders)
-      candidates.map(&:id).each_slice(LOOKUP).each_with_object(Set.new) do |slice, protected_ids|
+      candidates.map(&:id).each_slice(LOOKUP).with_object(Set.new) do |slice, protected_ids|
         holders.each do |model, columns|
           columns.each { |column| protected_ids.merge(model.where(column => slice).distinct.pluck(column)) }
         end
@@ -107,12 +107,9 @@ module Huayu
 
       candidates.each_with_object([[], []]) do |candidate, (removable, spared)|
         words = links.fetch(candidate.id, [])
-        if !visible.include?(candidate.id) || words.empty?
+        if visible.exclude?(candidate.id) || words.empty?
           removable << candidate.id
-        elsif candidate.unconditional
-          words.each { |word| release(tallies.fetch(word), candidate.languages) }
-          removable << candidate.id
-        elsif words.all? { |word| spareable?(tallies.fetch(word), candidate.languages) }
+        elsif candidate.unconditional || words.all? { |word| spareable?(tallies.fetch(word), candidate.languages) }
           words.each { |word| release(tallies.fetch(word), candidate.languages) }
           removable << candidate.id
         else
@@ -133,13 +130,13 @@ module Huayu
     def visible_sentences = Lexeme.where(kind: :sentence).visible_to(nil)
 
     def visible_among(ids)
-      ids.each_slice(LOOKUP).each_with_object(Set.new) do |slice, visible|
+      ids.each_slice(LOOKUP).with_object(Set.new) do |slice, visible|
         visible.merge(visible_sentences.where(id: slice).pluck(:id))
       end
     end
 
     def links_of(ids)
-      ids.each_slice(LOOKUP).each_with_object(Hash.new { |hash, key| hash[key] = [] }) do |slice, links|
+      ids.each_slice(LOOKUP).with_object(Hash.new { |hash, key| hash[key] = [] }) do |slice, links|
         SentenceWord.where(sentence_id: slice).pluck(:sentence_id, :lexeme_id).each do |sentence_id, lexeme_id|
           links[sentence_id] << lexeme_id
         end
@@ -148,7 +145,7 @@ module Huayu
 
     def tally(words)
       counts = Locales::STORED.map { |key| Arel.sql(format("COUNT(*) FILTER (WHERE #{PRESENT_SQL})", key)) }
-      words.each_slice(LOOKUP).each_with_object({}) do |slice, tallies|
+      words.each_slice(LOOKUP).with_object({}) do |slice, tallies|
         visible_sentences
           .joins("JOIN sentence_words ON sentence_words.sentence_id = lexemes.id")
           .where(sentence_words: {lexeme_id: slice})

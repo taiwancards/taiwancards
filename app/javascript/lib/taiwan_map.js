@@ -1,4 +1,4 @@
-import { GROUP_COLORS, DOT, mapStyle } from "lib/taiwan_map_style";
+import { DOT, GROUP_COLORS, mapStyle } from "lib/taiwan_map_style";
 
 const DOT_SIDE = 22;
 const HAN_FONTS =

@@ -138,7 +138,7 @@ de:
     related:
       heading: "Weitere Dokumente"
   glossary_labels:
-    fsrs: FSRS-6
+    fsrs: FSRS-7
     tocfl: TOCFL
     tbcl: TBCL
     zhuyin: Zhuyin
@@ -452,7 +452,7 @@ de:
       games: Brettspiele auf taiwanischem Mandarin – die Begriffe, die Regeln, die Sprüche am Spieltisch.
       profile: Sprache, Position des Zhuyin, Tabs auf dem Handy, Stufe, Export und Sicherung.
       progress: Die Übersicht, der Wiederholungsverlauf, die Gedächtnisstärke je Fertigkeit und die Liste der Problemkarten.
-      settings-edit: Deine eigenen FSRS-Parameter – Behaltensrate, maximales Intervall, Lernschritte.
+      settings-edit: "Lerntempo und Tageslimits: wie oft Wörter wiederkommen, wie viele Wiederholungen und neue Wörter pro Tag."
     tones_drill: Töne nach Gehör
   phrase_drills:
     title: Sprechsätze
@@ -1488,8 +1488,24 @@ de:
   settings:
     title: Einstellungen
     updated: Einstellungen gespeichert.
+    pace: "Lerntempo"
+    pace_note: "Das neue Tempo gilt für jede Karte ab ihrer nächsten Wiederholung."
+    paces:
+      calm:
+        name: "Entspannt"
+        hint: "Weniger Wiederholungen am Tag. Du vergisst etwas mehr, bleibst aber leichter dran."
+      steady:
+        name: "Normal"
+        hint: "Passt für die meisten."
+      exam:
+        name: "Vor einer Prüfung"
+        hint: "Wörter kommen öfter dran, damit am Prüfungstag mehr sitzt. Rechne mit deutlich mehr Wiederholungen."
+      exact:
+        name: "Eigener Wert"
+        hint: "Welchen Anteil der Karten du noch wissen willst, wenn sie an der Reihe sind: 0,7 bis 0,99."
+    daily_review_limit: "Wiederholungen pro Tag"
+    daily_review_limit_hint: "Ist diese Zahl erreicht, wartet der Rest bis morgen. Hat sich mehr angesammelt, bekommst du nur halb so viele neue Wörter, bis du aufgeholt hast."
     desired_retention: Gewünschte Behaltensrate
-    desired_retention_hint: "Erinnerungswahrscheinlichkeit, die FSRS zum Zeitpunkt der Wiederholung anstrebt. Höher = häufigere Wiederholungen. Standard: 0,9."
     daily_new_limit: Neue Wörter pro Tag
     daily_new_limit_hint: "Wie viele Wörter, Schriftzeichen oder Grammatikpunkte du pro Tag höchstens zum ersten Mal siehst – eine Obergrenze, kein Soll. Zu jedem kommen später von selbst weitere Karten dazu, etwa zur Lesung und zum Hören. 0 heißt: nichts Neues."
     session_size: Karten pro Runde
@@ -2041,7 +2057,13 @@ de:
       draw: Zeichnen
       pinyin_hint: Die Buchstaben tippst du selbst; die Tonzeichen holst du dir hier.
       done: Fertig
+  activerecord:
+    attributes:
+      study_plan:
+        target_date: Prüfungsdatum
   errors:
+    messages:
+      must_be_future: "muss nach dem heutigen Tag liegen"
     not_found:
       title: Seite nicht gefunden
       hint: Die Adresse sieht nach einem Tippfehler aus. Das Wörterbuch deckt den Kern des taiwanischen Mandarin ab – prüf die Schreibung und versuch es noch einmal.
@@ -3034,7 +3056,7 @@ de:
     today_title: Stapel für heute
     today_counts: "%{due} zur Wiederholung fällig · %{fresh} neu"
     today_button: Heutigen Stapel lernen
-    overload: Das sind %{count} Karten für heute – da hat sich einiges angesammelt. Verschieb im Plan deinen Zieltermin nach hinten, um es zu verteilen, oder zieh es einfach durch.
+    overload: "%{count} Karten warten, da hat sich einiges angesammelt. Du bekommst höchstens %{limit} Wiederholungen am Tag und nur halb so viele neue Wörter, bis du aufgeholt hast."
     stat:
       total: zu lernen
       known: bekannt
@@ -3147,6 +3169,7 @@ de:
     quota_title: Tagespensum erfüllt
     quota_title_more: Tagespensum %{multiple}-fach erfüllt
     quota_body: Heute %{count} neue Wörter – dein Ziel waren %{quota}.
+    reviews_body: "Wiederholungen heute: %{count}, dein Tageslimit: %{limit}. Der Rest wartet bis morgen."
     quota_warning: Kurze Einheiten jeden Tag bringen mehr als ein langer Durchgang. Mach ruhig weiter, wenn du willst – nichts hält dich auf.
     continue: Mit den nächsten %{count} weitermachen
     continue_anyway: Trotzdem weitermachen
@@ -3643,12 +3666,13 @@ de:
       unihan: "Die Unicode-Han-Datenbank: Strichzahlen, japanische Lesungen, neue Zeichenformen und die Jōyō- und Jinmeiyō-Listen, auf denen die japanische Ausgabe aufbaut. © 1991–2026 Unicode, Inc., unter der Unicode License V3."
       opencc: Die Tabelle STCharacters, mit der Kurzzeichen in Langzeichen umgewandelt werden, wenn du Text einfügst. Jede Ersetzung wird dir aufgelistet. Ihre japanischen Variantentabellen (JPVariants, JPShinjitaiCharacters) ordnen den taiwanischen Zeichen für die japanische Ausgabe ihre japanischen Formen zu.
       cangjie_table: "Die Cangjie-Codetabelle der fünften Generation, 單字碼表《五倉世紀》 von chinesecj.com. Wir übernehmen daraus die Zeichen des Big5-Satzes; mehrdeutige Codes haben wir durchgearbeitet und präzisiert."
-      fsrs: "FSRS, der Algorithmus für die verteilte Wiederholung. Unser Planer ist eine Portierung von py-fsrs nach Ruby, mit dessen Standardparametern."
+      fsrs: "FSRS-7, der Algorithmus für die verteilte Wiederholung. Unser Planer ist eine Portierung nach Ruby mit den offiziellen Standardparametern."
       g2pw: "Ein Modell für die Lesung von Zeichen mit mehreren Aussprachen. Lief bei uns offline: Es hat Lesungen für Begriffe vorgeschlagen, die in den Wörterbüchern des Bildungsministeriums keinen Eintrag haben, sowie die Reihenfolge der Lesungen in den Wörterbucheinträgen. Nicht Teil der App."
       ckip: "Erkennung von Eigennamen der Academia Sinica. Lief bei uns offline: Daraus ist die Namensliste entstanden, die beim Zerlegen von Texten in Wörter hilft. Nicht Teil der App."
       interface: "Darauf beruht die Oberfläche: Navigation ohne Neuladen der Seite, eingeblendete Hinweise, Symbole und die Gestaltung."
       roboto: Die Hauptschrift der Oberfläche, für lateinischen Text und Pinyin. Sie liegt auf unserem Server statt bei Google, deshalb geht beim Öffnen einer Seite keine Anfrage an Dritte.
       noto_sans_tc: Die Ersatzschrift für Langzeichen, die die Kaishu-Schrift nicht enthält. Ebenfalls auf unserem Server.
+      noto_sans_jp: Der japanische Text in der japanischen Ausgabe der druckbaren Zeichentabellen.
       tw_kai: "Taiwans eigene Kaishu-Pinselschrift aus der Zeichendatenbank CNS11643 全字庫, herausgegeben vom Digitalministerium (數位發展部). In ihr setzt die Seite ihre Zeichen, und das Logo ist nach ihrem 臺 gezeichnet. Wir liefern eine Teilmenge aus: Die Datei ist auf die Zeichen reduziert, die diese App tatsächlich verwendet, und das Logo enthält daraus entnommene Umrisse. Unsere Kopie ist also verändert, nicht original."
       taipei_sans: "Die serifenlose Schrift für die Zeichen, wählbar im Profil. Von JT Foundry auf Grundlage von Source Han Sans gestaltet. Wir liefern eine Teilmenge in normal und fett aus: Die Dateien sind auf die Zeichen reduziert, die diese App tatsächlich verwendet. Unsere Kopie ist also verändert, nicht original."
       font_sliced: "Eine Schrift für die Zeichen, wählbar im Profil. Wir liefern eine Teilmenge aus: Die Dateien sind auf die Zeichen reduziert, die diese App tatsächlich verwendet. Unsere Kopie ist also verändert, nicht original."
@@ -4550,7 +4574,7 @@ de:
         configurable: einstellbar
         built_in: eingebaut
         addons: Add-ons
-        fsrs6: FSRS-6
+        fsrs7: FSRS-7
         fsrs_builtin: FSRS eingebaut
         no_charge: kostenlos
         freemium: Freemium

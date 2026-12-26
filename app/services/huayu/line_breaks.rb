@@ -3,7 +3,7 @@
 module Huayu
   module LineBreaks
     OPENING = "「『（《〈〔【〖“‘(\\[{"
-    LITERAL = /[[:space:]]+|[#{OPENING}]+|[\p{L}\p{M}\p{N}＿$%&@#+=]+(?:[.:,\/'’-][\p{L}\p{N}]+)*|[^[:space:]\p{L}\p{M}\p{N}＿$%&@#+=#{OPENING}]+/
+    LITERAL = %r{[[:space:]]+|[#{OPENING}]+|[\p{L}\p{M}\p{N}＿$%&@#+=]+(?:[.:,/'’-][\p{L}\p{N}]+)*|[^[:space:]\p{L}\p{M}\p{N}＿$%&@#+=#{OPENING}]+}
     HALF = "半"
     CLASSIFIER = "個"
     COUNT = /[一二三四五六七八九十百千萬億兩幾\d]\z/
@@ -43,7 +43,7 @@ module Huayu
         case text[0]
         when /[[:space:]]/
           :space
-        when /[#{OPENING}]/
+        when /[#{OPENING}]/o
           :opening
         when /[\p{L}\p{M}\p{N}＿$%&@#+=]/
           :core

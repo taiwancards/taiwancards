@@ -25,8 +25,7 @@ module Collections
     def derivable?
       LexemeLink
         .joins(:child)
-        .where(parent_id: word_card_ids, lexemes: {kind: CHARACTER})
-        .exists?
+        .exists?(parent_id: word_card_ids, lexemes: {kind: CHARACTER})
     end
 
     private
@@ -62,7 +61,7 @@ module Collections
         .first(CAP)
     end
 
-    def own(id, character) = (character || @scope != StudySettings::CHARACTERS_ONLY) ? [id] : []
+    def own(id, character) = character || @scope != StudySettings::CHARACTERS_ONLY ? [id] : []
 
     def components_of(parent_ids)
       return {} if parent_ids.empty?

@@ -8,7 +8,7 @@ RSpec.describe Huayu::PhraseDrillsImporter do
   after { FileUtils.rm_f(file) }
 
   def write(rows)
-    File.write(file, rows.map { |row| row.join("\t") }.join("\n") + "\n")
+    File.write(file, rows.map { |row| "#{row.join("\t")}\n" }.join)
   end
 
   it "imports every row as a restricted phrase with both translations, in file order" do

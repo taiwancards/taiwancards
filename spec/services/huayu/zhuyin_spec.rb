@@ -50,7 +50,7 @@ RSpec.describe Huayu::Zhuyin do
     end
 
     it "handles spaced proper-name syllables" do
-      expect(described_class.syllabify("Chén Yuèměi").map { |s| s["pinyin"] }).to(eq(%w[chén yuè měi]))
+      expect(described_class.syllabify("Chén Yuèměi").pluck("pinyin")).to(eq(%w[chén yuè měi]))
     end
 
     it "returns nil when it cannot segment" do

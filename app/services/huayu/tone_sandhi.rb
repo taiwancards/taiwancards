@@ -45,7 +45,7 @@ module Huayu
         following = following_tone(i)
         case @chars[i]
         when YI
-          tones[i] = (following.nil? || plain_yi?(i)) ? 1 : shifted(i, following)
+          tones[i] = following.nil? || plain_yi?(i) ? 1 : shifted(i, following)
         when BU
           tones[i] = shifted(i, following)
         end
@@ -63,11 +63,11 @@ module Huayu
       return nil if @phrase_starts.include?(index + 1)
 
       tone = @base[index + 1]
-      (tone == NEUTRAL) ? UNDERLYING.fetch(@chars[index + 1], tone) : tone
+      tone == NEUTRAL ? UNDERLYING.fetch(@chars[index + 1], tone) : tone
     end
 
     def plain_yi?(index)
-      before = (index.zero? || @phrase_starts.include?(index)) ? nil : @chars[index - 1]
+      before = index.zero? || @phrase_starts.include?(index) ? nil : @chars[index - 1]
       after = @chars[index + 1]
       counted = before == ORDINAL || COUNTING.include?(before) || COUNTING.include?(after)
       dated = after == MONTH || (before == MONTH && DATE_DAYS.include?(after))
@@ -77,7 +77,7 @@ module Huayu
 
     def apply_third_tone(tones)
       run = []
-      flush = lambda do
+      flush = -> do
         run[0...-1].each { |index| tones[index] = 2 } if run.size >= 2
         run = []
       end

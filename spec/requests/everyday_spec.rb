@@ -102,7 +102,7 @@ RSpec.describe "Taiwan everyday vocabulary" do
 
     get(everyday_path(area: "food"))
 
-    readings = Nokogiri::HTML5(response.body).css("span.text-brand[lang='zh-TW']").select { |node|
+    readings = response.parsed_body.css("span.text-brand[lang='zh-TW']").select { |node|
       node.text == "ㄓㄣ ㄋㄞˇ"
     }
     expect(readings).not_to(be_empty)
@@ -138,7 +138,7 @@ RSpec.describe "Taiwan everyday vocabulary" do
   end
 
   it "draws the sugar and ice scales only in the drinks section" do
-    path.write((entries.first(2).map { |e| e.merge("domain" => "drinks") }).to_json)
+    path.write(entries.first(2).map { |e| e.merge("domain" => "drinks") }.to_json)
     import
     sign_in(create(:user))
 
@@ -167,7 +167,7 @@ RSpec.describe "Taiwan everyday vocabulary" do
   end
 
   it "mixes the top tier into the everyday study flow" do
-    path.write((entries.first(2).map { |e| e.merge("tier" => 1) }).to_json)
+    path.write(entries.first(2).map { |e| e.merge("tier" => 1) }.to_json)
     import
     user = sign_in(create(:user, prefs: {"level" => "1"}))
     Current.user = user
@@ -202,11 +202,11 @@ RSpec.describe "Taiwan everyday vocabulary" do
 
     get(everyday_path(area: "intimacy"))
 
-    menu = Nokogiri::HTML5(response.body).at("[data-controller='menu']:has(form[action$='#{desks_path}'])")
+    menu = response.parsed_body.at("[data-controller='menu']:has(form[action$='#{desks_path}'])")
     expect(menu.at("button[data-action='menu#toggle']").text).to(include(I18n.t("everyday.make_deck_button")))
 
     form = menu.at("[data-menu-target='panel'] form")
-    ids = form.css("input[name='lexeme_ids[]']").map { |field| field["value"] }
+    ids = form.css("input[name='lexeme_ids[]']").pluck("value")
     post(desks_path, params: {lexeme_ids: ids, name: form.at("input[name='name']")["value"]})
 
     expect(Collection.desks_for(user).sole.lexemes.map(&:text)).to(eq(%w[三小]))

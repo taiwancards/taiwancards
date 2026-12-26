@@ -50,7 +50,7 @@ RSpec.describe Lexemes::RegisterMix do
   end
 
   before do
-    @probe = 4.times.map { |i| sentence(talk, %w[甲 丙 的], i) }.first
+    @probe = Array.new(4) { |i| sentence(talk, %w[甲 丙 的], i) }.first
     2.times { |i| sentence(press, %w[甲 丁 的], i) }
     10.times { |i| sentence(dictionary, %w[甲], i) }
   end

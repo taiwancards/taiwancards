@@ -98,7 +98,7 @@ RSpec.describe Admin::VisitedPages do
 
   it "resolves each kind of record with one query for a whole page of rows" do
     sentences = create_list(:lexeme, 3, :sentence)
-    texts = 2.times.map { |n| ReadingText.create!(title: "故事#{n}", body: "故事", kind: :story) }
+    texts = Array.new(2) { |n| ReadingText.create!(title: "故事#{n}", body: "故事", kind: :story) }
     addresses = [
       *sentences.map { |sentence| "/sentences/#{sentence.public_id}" },
       *texts.map { |text| "/stories/#{text.id}" },
@@ -111,6 +111,6 @@ RSpec.describe Admin::VisitedPages do
     report = count_queries { addresses.each { |address| pages.fetch(address) } }
 
     expect(report.count).to(eq(2))
-    expect(addresses.map { |address| pages.fetch(address).label }.compact.length).to(eq(8))
+    expect(addresses.filter_map { |address| pages.fetch(address).label }.length).to(eq(8))
   end
 end

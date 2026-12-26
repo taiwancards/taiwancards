@@ -100,12 +100,12 @@ RSpec.describe "Restricted content gating" do
     end
   end
 
-  def helper_audio(lexeme, **options)
+  def helper_audio(lexeme, **)
     tester = Object.new
     tester.extend(AudioHelper)
     tester.extend(Rails.application.routes.url_helpers)
     tester.define_singleton_method(:current_user) { Current.user }
     tester.define_singleton_method(:url_options) { {} }
-    tester.audio_url_for(lexeme, **options)
+    tester.audio_url_for(lexeme, **)
   end
 end

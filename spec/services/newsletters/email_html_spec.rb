@@ -3,9 +3,11 @@
 require "rails_helper"
 
 RSpec.describe Newsletters::EmailHtml do
-  def render(html, images: {7 => "cid:seven"}) = described_class
-    .new(html, image_src: -> (id) { images[id] }, link: -> (url) { "tracked:#{url}" })
-    .call
+  def render(html, images: {7 => "cid:seven"})
+    described_class
+      .new(html, image_src: -> (id) { images[id] }, link: -> (url) { "tracked:#{url}" })
+      .call
+  end
 
   it "inlines styles, routes links through the tracker and swaps images for attachments" do
     html = render(
@@ -22,7 +24,7 @@ RSpec.describe Newsletters::EmailHtml do
         "<div><a href=\"/ru/desk\">Go</a></div><figure><img src=\"/newsletter_images/7\"></figure><a href=\"/ru/desk\">More</a>"
     )
 
-    styles = html.scan(/<a href="tracked:\/ru\/desk" style="([^"]+)"/).flatten.map { |style|
+    styles = html.scan(%r{<a href="tracked:/ru/desk" style="([^"]+)"}).flatten.map { |style|
       style.include?("background:#111111") ? :button : :link
     }
     expect(styles).to(eq(%i[button link button button]))

@@ -2,6 +2,8 @@
 
 module Study
   class CardSet
+    BEYOND_REVIEWS = "reviews"
+    BEYOND_ALL = "all"
     SWIPE_FACETS = %w[recognition production reading listening].freeze
     OPT_IN_FACETS = %w[tone writing].freeze
     SESSION_FACETS = (SWIPE_FACETS + OPT_IN_FACETS).freeze
@@ -16,6 +18,7 @@ module Study
     GRAMMAR_SHARE = 0.15
     SENTENCE_SHARE = 0.15
     PRODUCTION_STABILITY_DAYS = 5.0
+    PRODUCTION_AT_ONCE_DAYS = 14.0
     RECOMMENDED_MODES = %w[daily today].freeze
     DECK_MODES = %w[desk collection redo cram].freeze
     LEAST_OVERDUE_FIRST = <<~SQL
@@ -26,7 +29,7 @@ module Study
     SQL
       .squish
     CURRICULUM_SQL = "#{Lexeme::LEVEL_INDEX_SQL} NULLS LAST, #{Lexeme::FREQ_RANK_SQL} NULLS LAST, " \
-      "#{Lexeme::MOE_INDEX_SQL} NULLS LAST"
+      "#{Lexeme::MOE_INDEX_SQL} NULLS LAST".freeze
     STUDIED_SQL = <<~SQL
       EXISTS (
         SELECT 1 FROM lexeme_memories studied
@@ -65,7 +68,13 @@ module Study
           < array_position(ARRAY[:ladder]::integer[], lexeme_memories.facet)
         AND (
           earlier.activated_at IS NULL OR earlier.state <> :review
-          OR (lexeme_memories.facet = :production AND COALESCE(earlier.stability, 0) < :threshold)
+          OR (
+            lexeme_memories.facet = :production
+            AND (
+              COALESCE(earlier.stability, 0) < :threshold
+              OR (earlier.stability < :at_once AND earlier.last_reviewed_at >= :today)
+            )
+          )
         )
       )
     SQL
@@ -82,7 +91,7 @@ module Study
 
     attr_reader :facets, :deck
 
-    def sitting(mode:, size: nil, collection: nil, random: Random.new, beyond_limit: false)
+    def sitting(mode:, size: nil, collection: nil, random: Random.new, beyond_limit: nil)
       prepare(mode, collection)
       @members = collection ? collection.study_units.ids : [] if mode == "desk"
       @beyond_limit = beyond_limit
@@ -157,11 +166,28 @@ module Study
         .not(state: :unseen)
         .where(due_at: ..horizon)
       scope = scope.where(lexeme_id: @members) if @mode == "desk"
+      scope = scope.where.not(state: :review) if review_allowance.zero?
+      reviews = Set.new
       pairs = scope
         .order(Arel.sql(LEAST_OVERDUE_FIRST, now: @now))
         .limit(limit * DUE_OVERFETCH)
-        .pluck(:lexeme_id, :facet)
-      cards_for(pairs).first(limit)
+        .pluck(:lexeme_id, :facet, :state)
+        .map { |lexeme_id, facet, state|
+          reviews << [lexeme_id, facet] if state == "review"
+          [lexeme_id, facet]
+        }
+      within_allowance(cards_for(pairs), reviews).first(limit)
+    end
+
+    def within_allowance(cards, reviews)
+      left = review_allowance
+      cards.select { |card| reviews.exclude?([card.lexeme_id, card.facet]) || (left -= 1) >= 0 }
+    end
+
+    def review_allowance
+      return Float::INFINITY if !limited? || @beyond_limit == BEYOND_REVIEWS
+
+      daily_load.reviews_left
     end
 
     def cards_for(pairs)
@@ -184,17 +210,21 @@ module Study
       return [] if budget <= 0
       return desk_fresh_cards(budget) unless ladder?
 
-      deepening = deepening_cards(budget)
+      deepening = review_allowance.zero? ? [] : deepening_cards(budget)
       room = [budget - [deepening.size, (budget / 2.0).ceil].min, allowance].min
       fresh = new_item_cards(room)
       deepening.first(budget - fresh.size) + fresh
     end
 
     def allowance
-      return Float::INFINITY if @beyond_limit || !@recommended || !@user.is_a?(User)
+      return Float::INFINITY unless limited?
 
-      Study::DailyLoad.new(@user, now: @now, preferences: @settings).remaining
+      daily_load.remaining
     end
+
+    def limited? = @beyond_limit != BEYOND_ALL && @recommended && @user.is_a?(User)
+
+    def daily_load = @daily_load ||= Study::DailyLoad.new(@user, now: @now, preferences: @settings)
 
     def ladder_ints
       (Ordering::FACET_ORDER & @facets).map { |facet| LexemeMemory.facets.fetch(facet) }
@@ -213,7 +243,9 @@ module Study
           ladder:,
           review: LexemeMemory.states[:review],
           production: LexemeMemory.facets[:production],
-          threshold: PRODUCTION_STABILITY_DAYS
+          threshold: PRODUCTION_STABILITY_DAYS,
+          at_once: PRODUCTION_AT_ONCE_DAYS,
+          today: @now.in_time_zone.beginning_of_day
         )
       scope = scope.where(lexeme_id: own_deck_items.select(:lexeme_id)) if @mode == "decks"
       order = Arel.sql(
@@ -226,7 +258,7 @@ module Study
       pairs = scope.order(order).limit(limit).pluck(:lexeme_id, :facet)
       cards = cards_for(pairs)
       stale = pairs - cards.map { |card| [card.lexeme_id, card.facet] }
-      unseen_rows.where([:lexeme_id, :facet] => stale).delete_all if stale.any?
+      unseen_rows.where(%i[lexeme_id facet] => stale).delete_all if stale.any?
       cards
     end
 
@@ -373,7 +405,7 @@ module Study
 
     def dealable(ids)
       found = unmet.where(id: ids).index_by(&:id)
-      ids.select { |id| found.key?(id) && (Lexemes::Facets.for(found[id]) & @facets).any? }
+      ids.select { |id| found.key?(id) && Lexemes::Facets.for(found[id]).intersect?(@facets) }
     end
 
     def split_ids(count, except)
@@ -475,7 +507,7 @@ module Study
         )
         .pluck(:lexeme_id)
         .uniq
-      ids.each_slice(DECK_SLICE).each_with_object([]) do |slice, taken|
+      ids.each_slice(DECK_SLICE).with_object([]) do |slice, taken|
         taken.concat(dealable(slice).first(count - taken.size))
         break taken if taken.size >= count
       end
@@ -565,7 +597,7 @@ module Study
         .order(Arel.sql("#{SentenceProfile::LEVEL_SQL} NULLS LAST"), :id)
         .limit(count * 4)
         .select(:id, :kind, :text, :data)
-        .select { |sentence| (Lexemes::Facets.for(sentence) & @facets).any? }
+        .select { |sentence| Lexemes::Facets.for(sentence).intersect?(@facets) }
         .first(count)
         .map(&:id)
     end

@@ -28,7 +28,7 @@ RSpec.describe "Course lesson line on word, grammar and character pages" do
   end
 
   def course_line
-    Nokogiri::HTML(response.body).css("a").find do |link|
+    response.parsed_body.css("a").find do |link|
       link["href"].to_s.match?(%r{/course/[a-z-]+\z}) && link.text.include?(I18n.t("course.taught_in", number: ""))
     end
   end

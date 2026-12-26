@@ -12,7 +12,7 @@ RSpec.describe ReminderMailer do
       mail = described_class.nudge(delivery)
       html = mail.html_part.body.to_s
 
-      expect(mail.subject).to(be_present.and(satisfy { |subject| !subject.include?("translation missing") }))
+      expect(mail.subject).to(be_present.and(satisfy { |subject| subject.exclude?("translation missing") }))
       expect(html).not_to(include("translation missing"))
       expect(html).to(include("/l/", "/u/"))
       expect(mail.text_part.body.to_s).to(include("/u/", "/l/"))
@@ -36,7 +36,7 @@ RSpec.describe ReminderMailer do
         ["unsubscribe", ""]
       )
     )
-    expect(hrefs.join).not_to(include(delivery.id.to_s + "/", "user"))
+    expect(hrefs.join).not_to(include("#{delivery.id}/", "user"))
     expect(mail["List-Unsubscribe"].to_s).to(include("/u/"))
   end
 end

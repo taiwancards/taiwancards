@@ -3,10 +3,10 @@
 require "rails_helper"
 
 RSpec.describe Pronunciation::Verdict do
+  subject(:verdict) { described_class.new(store:) }
+
   let(:store) { instance_double(Pronunciation::TemplateStore, thresholds: thresholds) }
   let(:thresholds) { {"thresholds" => {}} }
-
-  subject(:verdict) { described_class.new(store:) }
 
   it "separates four levels rather than three" do
     expect(verdict.level("overall", 95)).to(eq("green"))

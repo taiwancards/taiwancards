@@ -49,8 +49,7 @@ module News
           summary: strip_html(node.elements["description"]&.text.to_s)
         }
       end
-
-    rescue => e
+    rescue StandardError => e
       Rails.logger.warn("PTS feed parse failed: #{e.class}: #{e.message}")
       []
     end
@@ -72,7 +71,7 @@ module News
 
       response = http.request(Net::HTTP::Get.new(uri))
       response.is_a?(Net::HTTPSuccess) ? response.body : nil
-    rescue => e
+    rescue StandardError => e
       Rails.logger.warn("PTS feed fetch failed: #{e.class}: #{e.message}")
       nil
     end

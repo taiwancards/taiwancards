@@ -21,7 +21,7 @@ module Google
 
     def upload(name:, content:, mime: "application/gzip")
       boundary = "taiwancards-#{SecureRandom.hex(8)}"
-      body = +"--#{boundary}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n"
+      body = "--#{boundary}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n"
       body << {name:}.to_json
       body << "\r\n--#{boundary}\r\nContent-Type: #{mime}\r\n\r\n"
       body << content
@@ -66,8 +66,8 @@ module Google
       req.set_form_data(
         "grant_type" => "refresh_token",
         "refresh_token" => @user.google_refresh_token,
-        "client_id" => ENV["GOOGLE_OAUTH_CLIENT_ID"],
-        "client_secret" => ENV["GOOGLE_OAUTH_CLIENT_SECRET"]
+        "client_id" => ENV.fetch("GOOGLE_OAUTH_CLIENT_ID", nil),
+        "client_secret" => ENV.fetch("GOOGLE_OAUTH_CLIENT_SECRET", nil)
       )
       data = parse(deliver(uri, req).body)
       raise Error, data["error_description"] || "Token refresh failed" if data["access_token"].blank?
@@ -81,7 +81,7 @@ module Google
 
     def request(method, url, body: nil, content_type: nil)
       uri = URI(url)
-      klass = (method == :post) ? Net::HTTP::Post : Net::HTTP::Get
+      klass = method == :post ? Net::HTTP::Post : Net::HTTP::Get
       req = klass.new(uri)
       req["Authorization"] = "Bearer #{access_token}"
       req["Content-Type"] = content_type if content_type

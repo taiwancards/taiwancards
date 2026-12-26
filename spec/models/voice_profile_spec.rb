@@ -10,6 +10,17 @@ RSpec.describe VoiceProfile do
     profile.save!
   end
 
+  it "forgets old pitch, so a wrong start or another microphone does not stay for good" do
+    hear(1, 300.0, frames: 3000)
+    hear(3, 150.0, frames: 100)
+    40.times { hear(1, 200.0, frames: 16) }
+
+    expect(profile.tone_anchor(1)).to(be_within(VoiceProfile::BIN_WIDTH).of(200))
+    expect(profile.tone_anchor(3)).to(be_within(VoiceProfile::BIN_WIDTH).of(150))
+    expect(profile.f0_by_tone["1"].sum).to(be_between(VoiceProfile::MIN_TONE_OBSERVATIONS, VoiceProfile::TONE_WINDOW))
+    expect(profile.f0_hist.sum).to(be <= VoiceProfile::VOICE_WINDOW)
+  end
+
   it "puts the reference at the center of every tone it has heard" do
     hear(1, 240.0)
     hear(2, 200.0)

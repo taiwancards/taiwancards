@@ -1,7 +1,7 @@
 import { Controller } from "@hotwired/stimulus";
 import { csrfToken } from "lib/csrf";
-import { readingHtml } from "lib/mandarin_reading";
 import { typingElsewhere } from "lib/hotkeys";
+import { readingHtml } from "lib/mandarin_reading";
 
 export default class extends Controller {
   static targets = [
@@ -25,7 +25,7 @@ export default class extends Controller {
 
   disconnect() {
     document.removeEventListener("keydown", this.keyHandler);
-    this.flush({ keepalive: true });
+    void this.flush({ keepalive: true });
   }
 
   begin() {
@@ -110,7 +110,7 @@ export default class extends Controller {
     this.current = null;
     this.boardTarget.classList.add("hidden");
     this.summaryTarget.classList.remove("hidden");
-    this.flush();
+    void this.flush();
   }
 
   async flush({ keepalive = false } = {}) {

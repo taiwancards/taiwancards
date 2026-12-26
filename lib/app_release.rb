@@ -1,7 +1,5 @@
 # frozen_string_literal: true
 
-require "pathname"
-
 module AppRelease
   FILE = Pathname.new(__dir__).join("..", "REVISION").expand_path
   LOCAL = "local"

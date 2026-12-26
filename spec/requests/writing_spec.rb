@@ -41,7 +41,7 @@ RSpec.describe "Writing trainer" do
 
     get("/ja/writing", params: {lexeme_id: lexeme.id})
 
-    expect(Nokogiri::HTML(response.body).at_css("[data-stroke-order]").text).to(include("横を先に書き"))
+    expect(response.parsed_body.at_css("[data-stroke-order]").text).to(include("横を先に書き"))
   end
 
   it "says so when nothing in the queue can be written" do

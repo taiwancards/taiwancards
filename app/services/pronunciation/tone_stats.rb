@@ -28,7 +28,7 @@ module Pronunciation
         correct[skill.tone] += skill.n_green
       end
 
-      TONES.to_h { |tone| [tone, {total: totals[tone], correct: correct[tone]}] }
+      TONES.index_with { |tone| {total: totals[tone], correct: correct[tone]} }
     end
 
     def accuracy_by_initial

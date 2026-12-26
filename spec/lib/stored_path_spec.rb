@@ -48,7 +48,7 @@ RSpec.describe StoredPath do
         clipped = described_class.clip(path, limit)
 
         expect(clipped.length).to(be <= limit)
-        expect(clipped).to(match(/\A\/c\/a(?:%E9%9B%B6)*\z/))
+        expect(clipped).to(match(%r{\A/c/a(?:%E9%9B%B6)*\z}))
         expect(Rack::Utils.unescape_path(clipped).force_encoding(Encoding::UTF_8)).to(be_valid_encoding)
       end
     end

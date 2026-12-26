@@ -39,7 +39,6 @@ module Huayu
         when "solar_term"
           solar_term_date(year)
         end
-
       rescue Date::Error
         nil
       end
@@ -114,7 +113,7 @@ module Huayu
 
       def raw = DATA.value
 
-      def localized(row, field) = Locales::STORED.to_h { |key| [key, row["#{field}_#{key}"]] }
+      def localized(row, field) = Locales::STORED.index_with { |key| row["#{field}_#{key}"] }
     end
   end
 end

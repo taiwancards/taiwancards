@@ -41,7 +41,7 @@ RSpec.describe Huayu::RegionalNotes do
   end
 
   it "attaches every block note to a block the chart shows" do
-    known = Huayu::ZhuyinTrainer::BLOCKS.map { |block| block[:key] } + %w[compound series_hard]
+    known = Huayu::ZhuyinTrainer::BLOCKS.pluck(:key) + %w[compound series_hard]
 
     described_class.data.each_value do |sections|
       expect(sections.fetch("blocks", {}).keys - known).to(be_empty)
@@ -63,7 +63,7 @@ RSpec.describe Huayu::RegionalNotes do
   end
 
   it "attaches every particle note to a particle the section lists" do
-    known = JSON.parse(AppData.path("huayu/particles.json").read).map { |row| row["text"] }
+    known = JSON.parse(AppData.path("huayu/particles.json").read).pluck("text")
 
     described_class.data.each_value do |sections|
       expect(sections.fetch("particles", {}).keys - known).to(be_empty)

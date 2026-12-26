@@ -7,10 +7,12 @@ module Huayu
     DATA = JsonData.new("huayu/grammar_lessons.json", default: [], watch: true)
 
     Example = Data.define(:zh, :en, :ru, :vi, :de, :ind, :ja, :zhuyin, :pinyin, :sentence, :segments) do
-      def translation(locale) = Locales.sentence(
-        Locales::STORED.to_h { |key| [key, public_send(key)] },
-        Locales.known?(locale) ? locale : Locales::DEFAULT
-      )
+      def translation(locale)
+        Locales.sentence(
+          Locales::STORED.index_with { |key| public_send(key) },
+          Locales.known?(locale) ? locale : Locales::DEFAULT
+        )
+      end
 
       def annotated? = zhuyin.present?
 

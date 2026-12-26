@@ -17,7 +17,7 @@ module Lexemes
     end
 
     def call(texts)
-      texts = Array(texts).map { |text| text.to_s.strip }.reject(&:blank?).uniq
+      texts = Array(texts).map { |text| text.to_s.strip }.compact_blank.uniq
       return nil if texts.length < 2
 
       lexemes = resolve(texts)
@@ -43,7 +43,7 @@ module Lexemes
 
     def pair_for(texts)
       concordance = ::Search::Concordance.new(user: @user)
-      result = concordance.call(groups: texts.map { |text| [text] }, order: :easy, page: 1)
+      result = concordance.call(groups: texts.zip, order: :easy, page: 1)
 
       Pair.new(
         texts: texts,
@@ -108,7 +108,7 @@ module Lexemes
         noun: noun,
         listed: match.present?,
         main: match&.dig("main").present?,
-        alternatives: rows.reject { |row| row["text"] == measure.text }.map { |row| row["text"] }.first(4)
+        alternatives: rows.reject { |row| row["text"] == measure.text }.pluck("text").first(4)
       )
     end
   end

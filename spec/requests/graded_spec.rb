@@ -47,18 +47,18 @@ RSpec.describe "Graded reader" do
 
     expect(response.body).to(include("data-layer=\"grammar\""))
     expect(response.body).to(include("/en/grammar/#{lesson.slug}"))
-    expect(Nokogiri::HTML(response.body).css(".layer-grammar")).not_to(be_empty)
+    expect(response.parsed_body.css(".layer-grammar")).not_to(be_empty)
   end
 
   describe "the Taiwan series" do
     let(:series) { Graded::Library.texts("taiwan") }
-    let(:page) { Nokogiri::HTML(response.body) }
+    let(:page) { response.parsed_body }
 
     it "stands below the levels, in series order, every text with its level" do
       get("/en/graded")
 
       rows = page.css("#taiwan ol a")
-      expect(rows.map { |row| row["href"] }).to(eq(series.map { |text| "/en/graded/taiwan/#{text.id}" }))
+      expect(rows.pluck("href")).to(eq(series.map { |text| "/en/graded/taiwan/#{text.id}" }))
       expect(rows.zip(series)).to(
         all(satisfy { |row, text| row.text.include?(I18n.t("graded.tiers.#{text.tier}", locale: :en)) })
       )
@@ -69,13 +69,10 @@ RSpec.describe "Graded reader" do
     end
 
     it "names the group in every language", :no_auth do
-      {en: "Taiwan", ru: "Тайвань", de: "Taiwan", vi: "Đài Loan", id: "Taiwan", ja: "台湾"}.each do |
-          locale,
-          name
-        |
+      {en: "Taiwan", ru: "Тайвань", de: "Taiwan", vi: "Đài Loan", id: "Taiwan", ja: "台湾"}.each do |locale, name|
         get("/#{locale}/graded")
 
-        shown = Nokogiri::HTML(response.body)
+        shown = response.parsed_body
         expect(shown.at_css("#taiwan h2").text).to(eq(name))
         expect(shown.at_css("#taiwan ol a").text).to(include(series.first.title(locale)))
 
@@ -89,7 +86,7 @@ RSpec.describe "Graded reader" do
     it "lists only the series beside an open text and leads to the next one", :no_auth do
       get("/en/graded/taiwan/#{series.first.id}")
 
-      shelf = page.css("[data-controller='ribbon'] a[href*='/graded/']").map { |link| link["href"] }
+      shelf = page.css("[data-controller='ribbon'] a[href*='/graded/']").pluck("href")
       expect(shelf).to(eq(series.map { |text| "/en/graded/taiwan/#{text.id}" }))
       expect(page.css("a").find { |link| link.text.strip == "Next text" }["href"])
         .to(eq("/en/graded/taiwan/#{series.second.id}"))
@@ -137,7 +134,7 @@ RSpec.describe "Graded reader" do
 
     after { Huayu::TextAnalyzer.reset_vocabulary! }
 
-    def page = Nokogiri::HTML(response.body)
+    def page = response.parsed_body
 
     it "puts the sentences ahead of the shelf of other texts" do
       get("/en/graded/#{tier}/#{text.id}")
@@ -231,7 +228,7 @@ RSpec.describe "Graded reader" do
     it "offers the quiz with its score wired to the finish form" do
       get("/en/graded/#{tier}/#{text.id}")
 
-      page = Nokogiri::HTML(response.body)
+      page = response.parsed_body
       expect(page.css("[data-controller='course-task']").size).to(be >= 3)
       expect(page.at_css("input[name='score']")["form"]).to(eq(page.at_css("form[action$='/done']")["id"]))
     end
@@ -241,7 +238,7 @@ RSpec.describe "Graded reader" do
 
       get("/en/graded/#{tier}/#{text.id}")
 
-      expect(Nokogiri::HTML(response.body).css("span").map { |span| span.text.strip }).to(include("Read"))
+      expect(response.parsed_body.css("span").map { |span| span.text.strip }).to(include("Read"))
       expect(response.body).to(include("Up next"))
       expect(response.body).to(include(following.zh))
     end

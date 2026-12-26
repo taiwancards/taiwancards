@@ -1,6 +1,6 @@
 import { Controller } from "@hotwired/stimulus";
-import { indexFor, installed, supported } from "lib/offline_store";
 import { readingHtml } from "lib/mandarin_reading";
+import { indexFor, installed, supported } from "lib/offline_store";
 
 const LIMIT = 200;
 const TONES = /[̄́̌̀]|\u2063[ˉˊˇˋ]/g;
@@ -23,7 +23,7 @@ export default class extends Controller {
     this.kind = "";
     this.pack = "";
     this.applyPreset();
-    this.load();
+    void this.load();
   }
 
   applyPreset() {

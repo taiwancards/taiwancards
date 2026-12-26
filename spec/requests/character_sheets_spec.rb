@@ -96,7 +96,7 @@ RSpec.describe "Level character table", :no_auth do
 
     get("/ru/tbcl/1/characters")
 
-    switch = Nokogiri::HTML(response.body).at_css(
+    switch = response.parsed_body.at_css(
       "header nav[aria-label='#{I18n.t("words.school_levels", locale: :ru)}']"
     )
     expect(switch.css("a").pluck("href")).to(eq(["/ru/tbcl/1/characters", "/ru/tbcl/3/characters"]))
@@ -108,7 +108,7 @@ RSpec.describe "Level character table", :no_auth do
   it "opens with the radical and the sentence shown, as the ready files are printed" do
     get("/ru/tbcl/1/characters")
 
-    page = Nokogiri::HTML5(response.body)
+    page = response.parsed_body
     expect(page.css("[data-character-sheet-target='column'][checked]").pluck("value")).to(eq(%w[radical sentence]))
     expect(page.at_css(".char-sheet")["class"]).to(include("show-radical", "show-sentence"))
     expect(page.at_css(".char-sheet")["data-character-sheet-ready-value"]).to(eq(%w[radical sentence].to_json))
@@ -119,7 +119,7 @@ RSpec.describe "Level character table", :no_auth do
 
     get("/ru/tbcl/1/characters")
 
-    page = Nokogiri::HTML5(response.body)
+    page = response.parsed_body
     expect(page.at_css("[data-character-sheet-target='download']")).to(be_nil)
     expect(page.at_css("[data-character-sheet-target='print']")["hidden"]).to(be_nil)
   end
@@ -131,7 +131,7 @@ RSpec.describe "Level character table", :no_auth do
     pages = %w[zhuyin pinyin].map do |readings|
       cookies[:readings] = readings
       get("/ru/tbcl/1/characters")
-      Nokogiri::HTML5(response.body)
+      response.parsed_body
     end
 
     pages.each do |page|
@@ -158,19 +158,19 @@ RSpec.describe "Level character table", :no_auth do
   it "sets each pinyin syllable under its own zhuyin syllable" do
     get("/ru/tbcl/1/characters")
 
-    syllables = Nokogiri::HTML5(response.body).at_css(".sheet-readings").css(".sheet-syllable").map { |pair|
+    syllables = response.parsed_body.at_css(".sheet-readings").css(".sheet-syllable").map { |pair|
       [pair.at_css(".zhuyin").children.first.text, pair.at_css(".pinyin").children.first.text]
     }
-    expect(syllables).to(eq([["ㄋㄧˊ", "ní"], ["ㄏㄠˇ", "hǎo"]]))
-    expect(Nokogiri::HTML5(response.body).css(".sheet-readings .zhuyin .tone-base").map(&:text)).to(eq(["ˇ", "ˇ"]))
-    expect(Nokogiri::HTML5(response.body).css(".sheet-readings .pinyin .tone-base")).to(be_empty)
+    expect(syllables).to(eq([%w[ㄋㄧˊ ní], %w[ㄏㄠˇ hǎo]]))
+    expect(response.parsed_body.css(".sheet-readings .zhuyin .tone-base").map(&:text)).to(eq(%w[ˇ ˇ]))
+    expect(response.parsed_body.css(".sheet-readings .pinyin .tone-base")).to(be_empty)
   end
 
   it "sends the first rows at once and the rest in parts, together the whole table" do
     stub_const("CharacterSheetsController::FIRST_ROWS", 1)
 
     get("/ru/tbcl/1/characters")
-    page = Nokogiri::HTML5(response.body)
+    page = response.parsed_body
     expect(page.css(".sheet-char").map(&:text)).to(eq(["你"]))
     expect(page.at_css(".char-sheet")["data-character-sheet-parts-value"]).to(eq("1"))
     expect(page.at_css("[data-character-sheet-target='rest'] a")["href"]).to(eq("/ru/tbcl/1/characters?all=1"))
@@ -183,7 +183,7 @@ RSpec.describe "Level character table", :no_auth do
     expect(response).to(have_http_status(:not_found))
 
     get("/ru/tbcl/1/characters?all=1")
-    page = Nokogiri::HTML5(response.body)
+    page = response.parsed_body
     expect(page.css(".sheet-char").map(&:text)).to(eq(%w[你 好]))
     expect(page.at_css("[data-character-sheet-target='rest']")).to(be_nil)
   end
@@ -197,7 +197,7 @@ RSpec.describe "Level character table", :no_auth do
   it "carries the name and the address of the site for the printed pages" do
     get("/ru/tbcl/1/characters")
 
-    page = Nokogiri::HTML(response.body)
+    page = response.parsed_body
     expect(page.at_css(".print-mark-fixed a").text).to(start_with("TaiwanCards · "))
     expect(page.at_css("tfoot.print-mark-space")).to(be_present)
   end

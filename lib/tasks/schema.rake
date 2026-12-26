@@ -1,11 +1,11 @@
 # frozen_string_literal: true
 
-namespace :schema do
-  SCHEMA = Rails.root.join("db/schema.rb")
-  CONFIG = Rails.root.join(".rubocop_schema.yml")
-  WIDTH = 120
-  CALL = /\A(\s*)([\w.]+)\((.*)\)\z/
+SCHEMA = Rails.root.join("db/schema.rb")
+CONFIG = Rails.root.join(".rubocop_schema.yml")
+WIDTH = 120
+CALL = /\A(\s*)([\w.]+)\((.*)\)\z/
 
+namespace :schema do
   def top_level_commas(arguments)
     depth = 0
     quote = nil
@@ -40,7 +40,10 @@ namespace :schema do
     return line if parts.length < 2
 
     ["#{indent}#{receiver}(", *parts.map { |part| "#{indent}  #{part}," }, "#{indent})"]
-      .then { |rows| rows[-2] = rows[-2].delete_suffix(","); rows }
+      .then { |rows|
+      rows[-2] = rows[-2].delete_suffix(",")
+      rows
+    }
       .join("\n")
   end
 

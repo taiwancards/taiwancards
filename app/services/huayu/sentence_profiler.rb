@@ -38,7 +38,7 @@ module Huayu
       Lexeme.connection.select_value(
         Lexeme.sanitize_sql_array(
           [
-            <<~SQL,
+            <<~SQL.squish,
               SELECT md5(string_agg(levels, ',' ORDER BY id))
               FROM (
                 SELECT
@@ -93,6 +93,7 @@ module Huayu
     private
 
     BATCH = 50_000
+    private_constant :BATCH
 
     PROFILE_COLUMNS = {
       "difficulty" => "integer",
@@ -109,6 +110,7 @@ module Huayu
       "created_at" => "timestamp",
       "updated_at" => "timestamp"
     }.freeze
+    private_constant :PROFILE_COLUMNS
 
     def composite = @scope || Lexeme.where(kind: %i[sentence collocation])
 

@@ -9,7 +9,7 @@ namespace(:textbook) do
     FileUtils.mkdir_p(dir)
 
     files = AppData
-      .glob("data/textbook/lessons/*.json")
+      .glob("textbook/lessons/*.json")
       .flat_map { |path| JSON.parse(path.read)["vocabulary"].filter_map { |entry| entry["audio"] } }
       .uniq
       .sort

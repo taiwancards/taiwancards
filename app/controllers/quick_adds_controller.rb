@@ -61,7 +61,7 @@ class QuickAddsController < ApplicationController
         render(turbo_stream: [*buttons(lexeme), sheet_row(lexeme, desk, inside), toast(message, alert)].compact)
       end
 
-      format.html { redirect_back(fallback_location: desks_path, flash: {(alert ? :alert : :notice) => message}) }
+      format.html { redirect_back_or_to(desks_path, flash: {(alert ? :alert : :notice) => message}) }
     end
   end
 

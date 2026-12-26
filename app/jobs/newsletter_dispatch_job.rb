@@ -23,8 +23,8 @@ class NewsletterDispatchJob < ApplicationJob
   def deliver(delivery)
     NewsletterMailer.issue(delivery).deliver_now
     log(delivery, "sent")
-  rescue StandardError => error
-    message = "#{error.class}: #{error.message}".first(250)
+  rescue StandardError => e
+    message = "#{e.class}: #{e.message}".first(250)
     delivery.update_columns(sent_at: nil, error: message)
     log(delivery, "failed", detail: message)
   end

@@ -41,8 +41,8 @@ RSpec.describe "Pronunciation" do
     warm_up!
     get("/pronunciation", params: {lexeme_id: word.id}, headers:)
 
-    expect(response.body.scan(/data-pronunciation-target="syllable"/).length).to(eq(2))
-    expect(response.body.scan(/data-role="parts"/).length).to(eq(2))
+    expect(response.body.scan('data-pronunciation-target="syllable"').length).to(eq(2))
+    expect(response.body.scan('data-role="parts"').length).to(eq(2))
     expect(response.body).not_to(include("- @syllables"))
   end
 
@@ -65,9 +65,9 @@ RSpec.describe "Pronunciation" do
     warm_up!
     get("/pronunciation", headers:)
 
-    tabs = response.body.scan(/data-drill-groups-target="tab"/).length
+    tabs = response.body.scan('data-drill-groups-target="tab"').length
     expect(tabs).to(be <= 4)
-    expect(response.body.scan(/data-drill-groups-target="group"/).length).to(eq(tabs))
+    expect(response.body.scan('data-drill-groups-target="group"').length).to(eq(tabs))
   end
 
   it "opens straight away and offers the warm-up as an option until the voice is known" do
@@ -104,7 +104,7 @@ RSpec.describe "Pronunciation" do
       get("/pronunciation/health", headers:)
 
       expect(response).to(have_http_status(:ok))
-      body = JSON.parse(response.body)
+      body = response.parsed_body
       expect(body).to(include("backend" => "acoustic"))
       expect(body).to(have_key("ok"))
     end

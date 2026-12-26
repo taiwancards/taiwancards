@@ -8,7 +8,7 @@ export default class extends Controller {
     window.addEventListener("offline", this.watch);
     this.mark();
     this.register();
-    if (!this.cached) this.keepAssets();
+    if (!this.cached) void this.keepAssets();
   }
 
   disconnect() {
@@ -23,7 +23,7 @@ export default class extends Controller {
   mark() {
     document.documentElement.classList.toggle(
       "offline",
-      this.cached || navigator.onLine === false,
+      this.cached || !navigator.onLine,
     );
   }
 

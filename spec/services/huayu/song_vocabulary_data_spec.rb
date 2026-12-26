@@ -23,10 +23,10 @@ RSpec.describe "song vocabulary data" do
   end
 
   it "gives the segmenter a prior for every word it ships" do
-    expect(entries.map { |entry| entry["text"] } - priors.keys).to(be_empty)
+    expect(entries.pluck("text") - priors.keys).to(be_empty)
   end
 
   it "keeps the priors free of words the vocabulary no longer carries" do
-    expect(priors.keys - entries.map { |entry| entry["text"] }).to(be_empty)
+    expect(priors.keys - entries.pluck("text")).to(be_empty)
   end
 end

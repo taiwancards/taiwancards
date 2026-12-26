@@ -14,7 +14,7 @@ RSpec.describe Huayu::StrokeRelease do
 
   before do
     source.write([one, two].map { |record| "#{JSON.generate(record)}\n" }.join)
-    list.write(JSON.generate([["二", "A00008"], ["一", nil]]))
+    list.write(JSON.generate([%w[二 A00008], ["一", nil]]))
   end
 
   after { FileUtils.rm_rf(root) }
@@ -52,7 +52,7 @@ RSpec.describe Huayu::StrokeRelease do
   end
 
   it "refuses a package that is not exactly the Ministry's list and writes nothing" do
-    list.write(JSON.generate([["二", "A00008"], ["三", "A00004"], ["三", "A00004"]]))
+    list.write(JSON.generate([%w[二 A00008], %w[三 A00004], %w[三 A00004]]))
 
     expect { release }.to(
       raise_error(

@@ -48,7 +48,7 @@ RSpec.describe Research::Items do
       expect(rows.select { |row| row.key?("expect") }.map(&:keys).uniq).to(eq([%w[key text expect]]))
       expect(items.checks("tw").length).to(eq(6))
       expect(items.checks("cn").length).to(eq(6))
-      expect(rows.map { |row| row["key"] }.uniq.length).to(eq(rows.length))
+      expect(rows.pluck("key").uniq.length).to(eq(rows.length))
       expect(checks.map(&:text)).to(all(satisfy { |text| text.length.between?(10, 20) }))
       expect(rows.flat_map(&:keys)).not_to(include("truth", "han", "id"))
 
@@ -69,7 +69,7 @@ RSpec.describe Research::Items do
     taiwan, mainland = %w[tw cn].map { |edition| JSON.parse(described_class::FILES.fetch(edition).path.read) }
     known = taiwan.index_by { |row| row["key"] }
 
-    expect(mainland.map { |row| row["key"] } - known.keys).to(be_empty)
+    expect(mainland.pluck("key") - known.keys).to(be_empty)
     expect(mainland.reject { |row| row.key?("expect") }.map { |row| row.slice("set", "group") }).to(
       eq(mainland.reject { |row| row.key?("expect") }.map { |row| known.fetch(row["key"]).slice("set", "group") })
     )

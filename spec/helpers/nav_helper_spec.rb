@@ -21,8 +21,8 @@ RSpec.describe NavHelper do
   it "lays the pages out in nine groups and leaves the day screen to the phone tabs" do
     groups = %w[study sounds dictionary grammar practice writing exams taiwan profile]
 
-    expect(as(learner).language_nav.map { |entry| entry[:id] }).to(eq(groups))
-    expect(as(nil).language_nav.map { |entry| entry[:id] }).to(eq(groups - ["profile"]))
+    expect(as(learner).language_nav.pluck(:id)).to(eq(groups))
+    expect(as(nil).language_nav.pluck(:id)).to(eq(groups - ["profile"]))
     expect(every_path(as(learner).language_nav)).not_to(include(desk_path))
   end
 

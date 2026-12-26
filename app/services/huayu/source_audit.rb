@@ -75,7 +75,7 @@ module Huayu
       corpora/moe_examples.json
       corpora/etymology.json
       dictionaries/sources/moe/hanzi_table_202209.xlsx
-      dictionaries/sources/moe/word_table_14452_202504.xlsx
+      dictionaries/sources/moe/word_table_13290_202611.xlsx
     ]
       .freeze
 
@@ -87,9 +87,8 @@ module Huayu
     ].freeze
 
     def entries
-      list = []
-      DATA.each { |name|
-        list << Entry.new(label: "data/#{name}", path: AppData.path(name), required: true, group: "data")
+      list = DATA.map { |name|
+        Entry.new(label: "data/#{name}", path: AppData.path(name), required: true, group: "data")
       }
       DATA_OPTIONAL.each { |name|
         list << Entry.new(label: "data/#{name}", path: AppData.path(name), required: false, group: "data")

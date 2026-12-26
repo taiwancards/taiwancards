@@ -5,7 +5,7 @@ require "rails_helper"
 RSpec.describe "The course index as a table of contents" do
   before { use_course_fixture(CourseTasksFixture::DATA) }
 
-  def page = Nokogiri::HTML(response.body)
+  def page = response.parsed_body
 
   def card(slug) = page.css("a[href$='/course/#{slug}']").first.ancestors(".relative").first
 

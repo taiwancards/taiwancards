@@ -4,7 +4,7 @@ require "rails_helper"
 
 RSpec.describe Decks::Preview do
   let(:owner) { create(:user) }
-  let(:open_words) { Array.new(14) { create(:lexeme) } }
+  let(:open_words) { create_list(:lexeme, 14) }
   let(:hidden) { create(:lexeme, restricted: true) }
   let(:payload) do
     deck = Collection.create!(kind: :manual, name: "Harbor", user: owner)

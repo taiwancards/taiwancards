@@ -254,7 +254,7 @@ module Huayu
     end
 
     def taiwan_positions(text)
-      text.to_enum(:scan, TAIWAN).map { Regexp.last_match.begin(0) }.to_set
+      text.to_enum(:scan, TAIWAN).map { Regexp.last_match.begin(0) }
     end
   end
 end

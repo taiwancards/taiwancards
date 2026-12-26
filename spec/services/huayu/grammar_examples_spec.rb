@@ -28,7 +28,7 @@ RSpec.describe "Grammar example sentences" do
   it "reads 和 as hàn wherever it joins or accompanies, never as hé" do
     conjunctions = examples
       .map { |lesson, example| [lesson, example] }
-      .select { |_, example| example.zh.include?("和") && !example.zh.include?("和平") }
+      .select { |_, example| example.zh.include?("和") && example.zh.exclude?("和平") }
 
     expect(conjunctions).not_to(be_empty)
     conjunctions.each do |lesson, example|
@@ -54,6 +54,6 @@ RSpec.describe "Grammar example sentences" do
     ids = examples.filter_map { |_, example| example.sentence.presence }.uniq
 
     expect(ids).not_to(be_empty)
-    expect(ids.reject { |id| id.match?(Lexeme::PUBLIC_ID_FORMAT) }).to(be_empty)
+    expect(ids.grep_v(Lexeme::PUBLIC_ID_FORMAT)).to(be_empty)
   end
 end

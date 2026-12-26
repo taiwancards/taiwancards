@@ -9,7 +9,7 @@
     select class=field_class data-field=field data-research-target="select" data-action="change->research#pick"
       option value="" = copy["choose"]
       - options.each do |value|
-        option value=value = label_for.(value)
+        option value=value = label_for.call(value)
 - else
   fieldset
     legend.mb-1.5.font-medium
@@ -17,4 +17,4 @@
       = mark
     .flex.flex-wrap.gap-2
       - options.each do |value|
-        button type="button" class=pill aria-pressed="false" data-field=field data-value=value data-research-target="choice" data-action="research#choose" = label_for.(value)
+        button type="button" class=pill aria-pressed="false" data-field=field data-value=value data-research-target="choice" data-action="research#choose" = label_for.call(value)

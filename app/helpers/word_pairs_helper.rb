@@ -41,7 +41,7 @@ module WordPairsHelper
     rest = pinyin
     parts = syllables.map do |syllable|
       spelled = syllable["pinyin"].to_s
-      return unless rest.downcase.start_with?(spelled)
+      return nil unless rest.downcase.start_with?(spelled)
 
       part = rest[0, spelled.length] + rest[spelled.length..][/\A#{Huayu::SpokenTones::MARKED}/o].to_s
       rest = rest[part.length..]

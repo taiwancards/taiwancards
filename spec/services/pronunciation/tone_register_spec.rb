@@ -76,7 +76,7 @@ RSpec.describe "Tone scoring and the speaker's register" do
     median = template.dig("f0_register", "median")
     right = strain(curve: center, register: median)
     flat = strain(curve: Array.new(16, 0.0), register: median)
-    rising = strain(curve: 16.times.map { |i| -4.0 + (8.0 * i / 15) }, register: median)
+    rising = strain(curve: Array.new(16) { |i| -4.0 + (8.0 * i / 15) }, register: median)
 
     expect(flat).to(be > right * 3)
     expect(rising).to(be > right * 3)

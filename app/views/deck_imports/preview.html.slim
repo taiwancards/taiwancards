@@ -62,7 +62,7 @@
                 span.text-base.font-semibold.line-through.decoration-amber-500 lang="zh-TW" = item.term
                 - if item.row.original != item.term
                   span.text-xs.text-muted-foreground lang="zh-TW" = item.row.original
-              - known = item.taiwan.select { |option| option.is_a?(Lexeme) }
+              - known = item.taiwan.grep(Lexeme)
               - if item.taiwan.any?
                 .flex.flex-wrap.gap-2
                   - item.taiwan.each do |option|

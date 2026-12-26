@@ -73,7 +73,7 @@ RSpec.describe "Regional notes" do
       get("/#{path}/liangci")
 
       text = Huayu::RegionalNotes.for("measure_words", "overview", locale)
-      expect(Nokogiri::HTML(response.body).at_css("[data-regional-note=measure_words]").text).to(eq(text))
+      expect(response.parsed_body.at_css("[data-regional-note=measure_words]").text).to(eq(text))
     end
   end
 

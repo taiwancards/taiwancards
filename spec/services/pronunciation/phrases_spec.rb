@@ -57,8 +57,8 @@ RSpec.describe Pronunciation::Phrases do
     line = sentence("我們吃飯吧", %w[我們 吃飯 吧])
 
     rows = Huayu::PronunciationTarget.new(line).syllables
-    expect(rows.map { |row| row["char"] }).to(eq(%w[我 們 吃 飯 吧]))
-    expect(rows.map { |row| row["key"] }).to(eq(%w[wo3 men5 chi1 fan4 ba5]))
+    expect(rows.pluck("char")).to(eq(%w[我 們 吃 飯 吧]))
+    expect(rows.pluck("key")).to(eq(%w[wo3 men5 chi1 fan4 ba5]))
   end
 
   it "spells nothing when a word of the sentence has no reading" do

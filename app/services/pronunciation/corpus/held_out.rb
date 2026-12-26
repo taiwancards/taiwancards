@@ -35,7 +35,7 @@ module Pronunciation
         parts = analyzer.part_scores(analyzer.score_axes(features, template, norm))
         return nil if parts.empty?
 
-        analyzer.weighted_overall(parts, Acoustic::Weights::BASE.slice(*parts.map { |part| part["id"] }))
+        analyzer.weighted_overall(parts, Acoustic::Weights::BASE.slice(*parts.pluck("id")))
       end
 
       private

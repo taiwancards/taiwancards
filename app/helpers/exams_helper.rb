@@ -53,9 +53,10 @@ module ExamsHelper
   def exam_part_title(title) = title.to_s.strip.match?(BARE_PART_TITLE) ? nil : title
 
   def exam_part_line(part, listening:)
-    line = [t("exams.player.part", n: part.id), exam_part_title(part.title), t("exams.questions", count: part.count)].compact.join(
-      " · "
-    )
+    line = [t("exams.player.part", n: part.id), exam_part_title(part.title),
+            t("exams.questions", count: part.count)].compact.join(
+              " · "
+            )
     listening ? "#{line} · #{exam_plays(part.plays)}" : line
   end
 end

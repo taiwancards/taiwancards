@@ -22,7 +22,7 @@ module Lexemes
 
     def for(lexeme)
       base = declared(lexeme.kind, lexeme.data["facets"])
-      return base if (base & AUDIO_ONLY).empty?
+      return base unless base.intersect?(AUDIO_ONLY)
       return base if voiced?(lexeme)
 
       base - AUDIO_ONLY

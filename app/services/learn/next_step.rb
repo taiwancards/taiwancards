@@ -70,12 +70,13 @@ module Learn
       Huayu::CourseProgress.new(user).resume&.lesson
     end
 
-    def lesson_done_today? = CourseCompletion
-      .owned_by(user)
-      .of_course
-      .finished
-      .where(completed_at: @now.beginning_of_day..)
-      .exists?
+    def lesson_done_today?
+      CourseCompletion
+        .owned_by(user)
+        .of_course
+        .finished
+        .exists?(completed_at: @now.beginning_of_day..)
+    end
 
     def fresh_in_decks?
       studied = LexemeMemory.active.owned_by(user).where.not(state: :unseen).select(:lexeme_id)

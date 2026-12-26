@@ -2,12 +2,6 @@
 
 Rails.application.configure do
   origins = -> (*names) { names.filter_map { |name| ENV[name].presence&.chomp("/") }.uniq }
-  hosts = -> (*names) do
-    names
-      .flat_map { |name| ENV[name].to_s.split(",") }
-      .filter_map { |value| value.strip[%r{\Ahttps?://[^/?#]+}] }
-      .uniq
-  end
 
   assets = origins.call("ASSETS_BASE_URL")
   media = origins.call("MEDIA_BASE_URL", "ASSETS_BASE_URL")

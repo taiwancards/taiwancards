@@ -25,7 +25,7 @@ RSpec.describe "Pointer entries" do
     get("/en/dict/#{CGI.escape("哪兒")}")
 
     expect(response).to(have_http_status(:ok))
-    page = Nokogiri::HTML(response.body)
+    page = response.parsed_body
     expect(page.at_css("h1").text).to(include("哪兒"))
     expect(page.at_css(".zhuyin").text).to(eq("ㄋㄚˇㄦ"))
     expect(page.text).to(include("哪兒 is rarely used in Taiwan."))
@@ -51,7 +51,7 @@ RSpec.describe "Pointer entries" do
     get("/ja/dict/#{CGI.escape("邊兒")}")
 
     expect(response).to(have_http_status(:ok))
-    expect(response.body).to(match(/<span lang="zh-TW">邊兒<\/span>は台湾ではほとんど使われません/))
+    expect(response.body).to(include('<span lang="zh-TW">邊兒</span>は台湾ではほとんど使われません'))
     expect(response.body).to(include("/ja/characters/#{CGI.escape("邊")}"))
   end
 

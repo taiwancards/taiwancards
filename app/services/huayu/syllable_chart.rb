@@ -23,8 +23,6 @@ module Huayu
 
       def templates = CnsVoice::VOICES.index_with { |voice| CnsVoice.clip_url_template(voice) }
 
-      def reset! = remove_instance_variable(:@build) if defined?(@build)
-
       private
 
       def build

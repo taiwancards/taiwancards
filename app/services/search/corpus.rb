@@ -27,7 +27,7 @@ module Search
 
     def zhuyin = @params[:zhuyin].to_s.strip
 
-    def fields = [text, pinyin, zhuyin].select(&:present?)
+    def fields = [text, pinyin, zhuyin].compact_blank
 
     def any_query? = fields.any?
 
@@ -129,7 +129,7 @@ module Search
       units = Huayu::TextAnalyzer.new.segment(text).presence || [text]
       return [concordance_service.expand(text)] if units.length == 1 && text.length == 1
 
-      units.map { |unit| [unit] }
+      units.zip
     end
 
     def reading_units(field)
@@ -149,12 +149,12 @@ module Search
       pages = fields.map { |field| searcher.call(field, limit: DEPTH, kinds: searched).results }
       return [] if pages.any?(&:empty?)
 
-      shared = pages.map { |results| results.map { |result| result.lexeme.id }.to_set }.reduce(:&)
+      shared = pages.map { |results| results.to_set { |result| result.lexeme.id } }.reduce(:&)
       pages.first.select { |result| shared.include?(result.lexeme.id) }
     end
 
     def filter_by_register(rows)
-      wanted = registers.map { |name| ContentSource.registers[name] }.compact.to_set
+      wanted = registers.filter_map { |name| ContentSource.registers[name] }.to_set
       rows.select do |result|
         mix = result.lexeme.data["register_mix"]
         next false if mix.blank?

@@ -12,10 +12,10 @@ module Huayu
       @marks ||= begin
         common = @words.map { |word| word.zh.chars.to_set }.reduce(:&)
         if common.any?
-          @words.map { |word| word.zh.chars.map { |char| (:form unless common.include?(char)) } }
+          @words.map { |word| word.zh.chars.map { |char| :form unless common.include?(char) } }
         elsif homophones?
           tones = syllables.transpose.map { |column| column.map { |syllable| tone(syllable) }.uniq.size > 1 }
-          @words.map { tones.map { |differs| (:tone if differs) } }
+          @words.map { tones.map { |differs| :tone if differs } }
         else
           @words.map { |word| Array.new(word.zh.length) }
         end

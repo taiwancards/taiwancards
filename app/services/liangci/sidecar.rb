@@ -28,7 +28,7 @@ module Liangci
     def entries(rows)
       return [] if rows.empty?
 
-      found = Lexeme.where(kind: :measure_word, text: rows.map { |row| row["text"] }).index_by(&:text)
+      found = Lexeme.where(kind: :measure_word, text: rows.pluck("text")).index_by(&:text)
       rows.filter_map do |row|
         entry = found[row["text"]]
         {entry:, main: row["main"]} if entry

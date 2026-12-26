@@ -21,7 +21,7 @@ module Huayu
         PAIRS.map { |open, close| /#{Regexp.escape(open)}#{FILLER}#{Regexp.escape(close)}/ }
       )
       .freeze
-    SQL_ANY = "[#{Regexp.escape(PAIRS.keys.join + PAIRS.values.join)}]"
+    SQL_ANY = "[#{Regexp.escape(PAIRS.keys.join + PAIRS.values.join)}]".freeze
     SEPARATORS = "，、"
     TRAILING = "。！？；："
 
@@ -83,7 +83,7 @@ module Huayu
           end
         end
 
-        stack.each { |_, index| doomed << index }
+        doomed.merge(stack.map(&:last))
         return text if doomed.empty?
 
         text.each_char.with_index.filter_map { |char, index| char unless doomed.include?(index) }.join

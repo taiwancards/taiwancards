@@ -1,15 +1,16 @@
+# frozen_string_literal: true
+
 unless ENV["COVERAGE"].to_s.empty?
   require "simplecov"
 
   SimpleCov.start("rails") do
     enable_coverage(:branch)
-    command_name("rspec#{ENV["TEST_ENV_NUMBER"]}")
+    command_name("rspec#{ENV.fetch("TEST_ENV_NUMBER", nil)}")
     merging(true)
     merge_timeout(3600)
     skip("/spec/")
     skip("/config/")
     group("Services", "app/services")
-    group("Components", "app/components")
   end
 end
 

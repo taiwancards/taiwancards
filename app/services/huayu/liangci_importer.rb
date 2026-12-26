@@ -28,11 +28,11 @@ module Huayu
       text = row["traditional"]
       lexeme = Lexeme.find_or_initialize_by(kind: Lexeme.kinds[:measure_word], text:)
       lexeme.readings = {"pinyin" => row["pinyin"], "zhuyin" => row["zhuyin"]}.compact_blank
-      lexeme.meanings = Locales::STORED.to_h { |key| [key, row["meaning_#{key}"]] }.compact_blank
+      lexeme.meanings = Locales::STORED.index_with { |key| row["meaning_#{key}"] }.compact_blank
       lexeme.data = lexeme.data.merge(
         {
           "category" => row["category"],
-          "notes" => Locales::STORED.to_h { |key| [key, row["notes_#{key}"]] }.compact_blank.presence,
+          "notes" => Locales::STORED.index_with { |key| row["notes_#{key}"] }.compact_blank.presence,
           "moe_gloss" => row["moe_gloss"].presence,
           "tocfl_pos" => row["tocfl_pos"].presence,
           "usage" => @pairs.dig(text, "usage").to_i
@@ -82,7 +82,7 @@ module Huayu
     end
 
     def weight(row)
-      row["seen"].to_i + ((row["sources"] & %w[moe cedict curated]).any? ? DICTIONARY_WEIGHT : 0)
+      row["seen"].to_i + (row["sources"].intersect?(%w[moe cedict curated]) ? DICTIONARY_WEIGHT : 0)
     end
 
     def usage(classifier)

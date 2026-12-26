@@ -4,21 +4,35 @@ module Study
   class DailyLoad
     SOFT_MULTIPLE = 2
 
-    def initialize(user = Current.user, now: Time.current, preferences: nil)
+    def initialize(user = Current.user, now: Time.current, preferences: nil, desk: nil)
       @user = user
       @now = now
+      @desk = desk
       @preferences = preferences || Study::Preferences.for(user)
     end
 
     def quota
       @quota ||= begin
         limit = @preferences.daily_new_limit
-        limit.zero? || plan.nil? ? limit : [Study::PlanCalculator.new(plan).daily_new_quota, limit].max
+        wanted = limit.zero? || plan.nil? ? limit : [Study::PlanCalculator.new(plan).daily_new_quota, limit].max
+        overloaded? ? wanted.ceildiv(2) : wanted
       end
     end
 
-    def reviews_today
-      @reviews_today ||= LexemeReview.where(user: @user, reviewed_at: today).count
+    def reviews_today = answered.first
+
+    def review_limit = @preferences.daily_review_limit
+
+    def repeats_today = answered.last
+
+    def reviews_left = [review_limit - repeats_today, 0].max
+
+    def reviews_reached? = reviews_left.zero?
+
+    def overloaded?
+      return @overloaded if defined?(@overloaded)
+
+      @overloaded = @user.is_a?(User) && desk.own_due_count > review_limit
     end
 
     def new_today
@@ -39,6 +53,15 @@ module Study
 
     private
 
+    def answered
+      @answered ||= LexemeReview.where(user: @user, reviewed_at: today).pick(
+        Arel.sql("COUNT(*)"),
+        Arel.sql("COUNT(*) FILTER (WHERE state_before = ?)", LexemeMemory.states.fetch("review"))
+      )
+    end
+
+    def desk = @desk ||= TodayDesk.new(@user, now: @now)
+
     def plan
       return @plan if defined?(@plan)
 
@@ -46,7 +69,7 @@ module Study
     end
 
     def today
-      @today ||= @now.in_time_zone.beginning_of_day..@now.in_time_zone.end_of_day
+      @today ||= @now.in_time_zone.all_day
     end
   end
 end

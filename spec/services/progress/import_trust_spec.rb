@@ -31,7 +31,7 @@ RSpec.describe Progress::Import, :aggregate_failures do
   end
 
   it "ignores a prefs section that is not an object" do
-    import("settings" => {"prefs" => ["level", "7"]})
+    import("settings" => {"prefs" => %w[level 7]})
 
     expect(user.reload.prefs).to(include("goal" => "guided"))
   end

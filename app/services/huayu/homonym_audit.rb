@@ -114,8 +114,7 @@ module Huayu
         .downcase
         .scan(/[[:alpha:]]+/)
         .reject { |token| token.length < 3 || STOPWORDS.include?(token) }
-        .map { |token| stem(token) }
-        .to_set
+        .to_set { |token| stem(token) }
     end
 
     def self.stem(token) = token.sub(/(?:ings?|ed|es|s)\z/, "").presence || token

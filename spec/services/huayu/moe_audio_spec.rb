@@ -5,7 +5,7 @@ require "rails_helper"
 RSpec.describe Huayu::MoeAudio do
   around do |example|
     dir = Pathname(Dir.mktmpdir)
-    original = ENV["DATA_ROOT"]
+    original = ENV.fetch("DATA_ROOT", nil)
     ENV["DATA_ROOT"] = dir.to_s
 
     chars = dir.join("moe_audio")

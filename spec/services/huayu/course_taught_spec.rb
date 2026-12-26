@@ -31,7 +31,7 @@ RSpec.describe "Huayu::CourseLessons reverse index" do
           rows << {kind: Lexeme.kinds[:word], text: zh} if zh.ord.even?
         else
           twin = Huayu::VariantForms.tai_twins(zh).first
-          rows << {kind: Lexeme.kinds[:word], text: (twin && index.odd?) ? twin : zh}
+          rows << {kind: Lexeme.kinds[:word], text: twin && index.odd? ? twin : zh}
         end
       end
 

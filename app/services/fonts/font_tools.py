@@ -1,4 +1,5 @@
 import json
+import pathlib
 import sys
 
 from fontTools.pens.boundsPen import BoundsPen
@@ -54,9 +55,7 @@ def outline(source, fallback, target, rows):
             glyphs = font.getGlyphSet()
             glyph = glyphs[font.getBestCmap()[ord(character)]]
             scale = row["size"] / font["head"].unitsPerEm
-            pen = SVGPathPen(
-                glyphs, ntos=lambda value: f"{value:.1f}".removesuffix(".0")
-            )
+            pen = SVGPathPen(glyphs, ntos=lambda value: f"{value:.1f}".removesuffix(".0"))
             glyph.draw(TransformPen(pen, (scale, 0, 0, -scale, cursor, baseline)))
             if pen.getCommands():
                 paths.append(pen.getCommands())
@@ -65,12 +64,12 @@ def outline(source, fallback, target, rows):
                 width = max(width, cursor + bounds.bounds[2] * scale)
             cursor += glyph.width * scale
     height = baseline + rows[-1]["size"] / 2
-    with open(target, "w", encoding="utf-8") as file:
-        file.write(
-            f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width:.0f} {height:.0f}" '
-            f'width="{width:.0f}" height="{height:.0f}">'
-            f'<path fill="#0a0a0a" d="{"".join(paths)}"/></svg>\n'
-        )
+    pathlib.Path(target).write_text(
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width:.0f} {height:.0f}" '
+        f'width="{width:.0f}" height="{height:.0f}">'
+        f'<path fill="#0a0a0a" d="{"".join(paths)}"/></svg>\n',
+        encoding="utf-8",
+    )
 
 
 command, *arguments = sys.argv[1:]

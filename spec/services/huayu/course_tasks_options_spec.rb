@@ -3,14 +3,16 @@
 require "rails_helper"
 
 RSpec.describe Huayu::CourseTasks do
-  def word(zh, en, zhuyin, ru: en) = {
-    "zh" => zh,
-    "pos" => "v.",
-    "tier" => "list",
-    "en" => en,
-    "ru" => ru,
-    "zhuyin" => zhuyin
-  }
+  def word(zh, en, zhuyin, ru: en)
+    {
+      "zh" => zh,
+      "pos" => "v.",
+      "tier" => "list",
+      "en" => en,
+      "ru" => ru,
+      "zhuyin" => zhuyin
+    }
+  end
 
   let(:answer) { word("加", "to add; plus", "ㄐㄧㄚ", ru: "добавлять") }
   let(:confusers) do

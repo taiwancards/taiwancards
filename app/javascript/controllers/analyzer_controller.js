@@ -1,5 +1,5 @@
+import { computePosition, flip, offset, shift } from "@floating-ui/dom";
 import { Controller } from "@hotwired/stimulus";
-import { computePosition, offset, flip, shift } from "@floating-ui/dom";
 import { applyAudioRate } from "lib/audio_rate";
 import { csrfToken } from "lib/csrf";
 import { escapeHtml } from "lib/html";
@@ -81,7 +81,7 @@ export default class extends Controller {
     const wait = () =>
       window.requestIdleCallback
         ? window.requestIdleCallback(task)
-        : setTimeout(task, 200);
+        : setTimeout(() => task(), 200);
     if (document.readyState === "complete") wait();
     else window.addEventListener("load", wait, { once: true });
   }
@@ -131,7 +131,7 @@ export default class extends Controller {
       width: "",
       maxWidth: "",
     });
-    computePosition(anchor, this.popoverTarget, {
+    void computePosition(anchor, this.popoverTarget, {
       placement: "top",
       strategy: "fixed",
       middleware: [offset(8), flip(), shift({ padding: 8 })],

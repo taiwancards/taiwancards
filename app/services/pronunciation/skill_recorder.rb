@@ -23,7 +23,7 @@ module Pronunciation
     private
 
     def junctions_by_syllable(flow)
-      Array(flow && flow["junctions"]).to_h { |junction| [junction["index"].to_i + 1, junction] }
+      Array(flow && flow["junctions"]).index_by { |junction| junction["index"].to_i + 1 }
     end
 
     def log(syllable, index, now)

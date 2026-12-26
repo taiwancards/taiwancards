@@ -3,7 +3,7 @@
 require "rails_helper"
 
 RSpec.describe "Idioms" do
-  let!(:classic) do
+  before do
     create(
       :lexeme,
       kind: :collocation,
@@ -21,9 +21,6 @@ RSpec.describe "Idioms" do
         "tbcl_grade" => "6"
       }
     )
-  end
-
-  let!(:colloquial) do
     create(
       :lexeme,
       kind: :collocation,
@@ -32,9 +29,7 @@ RSpec.describe "Idioms" do
       score: 900,
       data: {"chengyu" => true, "chengyu_kind" => "colloquial", "chengyu_tone" => "negative"}
     )
-  end
 
-  let!(:plain) do
     create(:lexeme, kind: :word, text: "學校", meanings: {"en" => "school"}, score: 10)
   end
 

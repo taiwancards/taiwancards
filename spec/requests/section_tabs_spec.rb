@@ -3,7 +3,7 @@
 require "rails_helper"
 
 RSpec.describe "Section tabs" do
-  def page = Nokogiri::HTML(response.body)
+  def page = response.parsed_body
 
   def strip(label) = page.at_css("main nav[aria-label='#{label}']")
 
@@ -82,7 +82,7 @@ RSpec.describe "Section tabs" do
   it "keeps the strip off pages that are not part of a section" do
     get(dict_path)
 
-    expect(page.css("main nav[aria-label]").map { |nav| nav["aria-label"] }).not_to(include(*sections.keys))
+    expect(page.css("main nav[aria-label]").pluck("aria-label")).not_to(include(*sections.keys))
   end
 
   it "drops the cross links the strip replaces" do

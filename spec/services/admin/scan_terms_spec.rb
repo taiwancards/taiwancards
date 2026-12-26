@@ -74,7 +74,7 @@ RSpec.describe Admin::ScanTerms do
 
     lines = described_class.new(days: 7).candidates_tsv.lines
 
-    expect(lines.first(2)).to(eq(["text\tkind\tscans\tlearners\texample\n", "湯屋\trun\t2\t1\t新湯屋開幕\n"]))
+    expect(lines.first(2)).to(eq(%W[text\tkind\tscans\tlearners\texample\n 湯屋\trun\t2\t1\t新湯屋開幕\n]))
     expect(lines.drop(2)).to(contain_exactly("㵘\tunknown\t1\t1\t請㵘\n", "分隔\trun\t1\t1\ta b c\n"))
   end
 

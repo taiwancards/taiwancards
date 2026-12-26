@@ -6,6 +6,11 @@ namespace(:content) do
     Deploy::ContentPush.from_env.refresh
   end
 
+  desc("Say whether the mirror and production agree on the content tables: same, ahead, stale or conflict")
+  task(schema: :environment) do
+    puts(Deploy::SchemaGap.from_env)
+  end
+
   desc("Show what a push would change in production, without touching it")
   task(plan: :environment) do
     push = Deploy::ContentPush.from_env

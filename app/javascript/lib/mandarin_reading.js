@@ -1,6 +1,6 @@
 import { escapeHtml } from "lib/html";
 
-const TONES = ["ˊ", "ˇ", "ˋ", "˪", "˫"];
+const TONES = new Set(["ˊ", "ˇ", "ˋ", "˪", "˫"]);
 const NEUTRAL = "˙";
 const BASE_TONE = /\u2063([ˉˊˇˋ])/g;
 const VOWEL_START = /^[aāáǎàoōóǒòeēéěè]/;
@@ -80,7 +80,7 @@ function rubyText(marked) {
   const neutral = syllable.startsWith(NEUTRAL);
   let letters = neutral ? syllable.slice(NEUTRAL.length) : syllable;
   const last = letters.slice(-1);
-  const tone = TONES.includes(last) ? last : "";
+  const tone = TONES.has(last) ? last : "";
   if (tone) letters = letters.slice(0, -1);
   const mark = neutral ? `<span class="t0">${NEUTRAL}</span>` : "";
   const toneMark = tone ? `<span class="t">${tone}</span>` : "";

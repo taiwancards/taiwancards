@@ -39,11 +39,11 @@ RSpec.describe "Doors for a newcomer", :no_auth do
       get("/desk")
 
       expect_shared_page
-      page = Nokogiri::HTML(response.body)
-      doors = page.css("[data-door]").to_h { |card| [card["data-door"], card] }
+      page = response.parsed_body
+      doors = page.css("[data-door]").index_by { |card| card["data-door"] }
       expect(doors.keys).to(eq(%w[exam words text lookup]))
       expect(doors["exam"].at("a")["href"]).to(eq("/en/exams"))
-      expect(doors["exam"].css("a").map { |link| link["href"] }).to(include("/en/tocfl"))
+      expect(doors["exam"].css("a").pluck("href")).to(include("/en/tocfl"))
       expect(doors["words"].at("a")["href"]).to(eq("/en/doors/words"))
       expect(doors["text"].at("a")["href"]).to(eq("/en/doors/text"))
       expect(doors["lookup"].at("form")["action"]).to(eq("/en/lookup"))
@@ -53,7 +53,7 @@ RSpec.describe "Doors for a newcomer", :no_auth do
     it "keeps the landing on its own introduction, without the doors" do
       get("/")
 
-      main = Nokogiri::HTML(response.body).at("main")
+      main = response.parsed_body.at("main")
       expect(main.css("[data-door]")).to(be_empty)
       expect(main.at("section").text).to(include(I18n.t("landing.hero.lede.variety").first))
     end
@@ -65,7 +65,7 @@ RSpec.describe "Doors for a newcomer", :no_auth do
         get("/doors/#{door}")
 
         expect_shared_page
-        page = Nokogiri::HTML(response.body)
+        page = response.parsed_body
         form = page.at("form[action='/en/doors/#{door}/continue']")
         expect(form["method"]).to(eq("get"))
         expect(form.css("input[name], textarea[name], select[name]")).to(be_empty)
@@ -168,7 +168,7 @@ RSpec.describe "Doors for a newcomer", :no_auth do
 
       post("/locale/ru", headers: {"HTTP_REFERER" => "http://www.example.com#{request.fullpath}"})
       follow_redirect!
-      page = Nokogiri::HTML(response.body)
+      page = response.parsed_body
       expect(page.at("[data-controller='door-handover']")["data-door-handover-fallback-value"]).to(eq("/ru/desks/new"))
       expect(page.at("form[action='/ru/doors/words'] textarea[name='handover[text]']")).to(be_present)
       expect(response.body).not_to(include("id=\"language-dialog\""))
@@ -272,7 +272,7 @@ RSpec.describe "Doors for a newcomer", :no_auth do
 
     it "offers a guest the save link and records the device attempt on the account after sign-in" do
       get("/exams/#{paper.slug}")
-      player = Nokogiri::HTML(response.body).at("[data-controller='exam-player']")
+      player = response.parsed_body.at("[data-controller='exam-player']")
       save = player["data-exam-player-save-value"]
       expect(save).to(eq("/en/doors/exam/continue?paper=#{paper.slug}"))
       expect(JSON.parse(player["data-exam-player-strings-value"])).to(include("door_save_cta", "door_saved"))
@@ -288,7 +288,7 @@ RSpec.describe "Doors for a newcomer", :no_auth do
       follow_redirect!
       expect(response).to(redirect_to(exam_path(paper)))
       follow_redirect!
-      player = Nokogiri::HTML(response.body).at("[data-controller='exam-player']")
+      player = response.parsed_body.at("[data-controller='exam-player']")
       expect(player["data-exam-player-record-value"]).to(eq("/en/exams/#{paper.slug}/result"))
       expect(player["data-exam-player-save-value"]).to(be_nil)
 

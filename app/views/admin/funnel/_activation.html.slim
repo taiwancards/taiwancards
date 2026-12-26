@@ -20,10 +20,10 @@ section#activation.space-y-6
             tr class=("bg-muted/50 font-semibold" unless row.week) data-week=(row.week&.iso8601 || "total")
               td.whitespace-nowrap.px-3.py-2 = row.week ? l(row.week, format: :short) : t("admin.funnel.activation.total")
               td class=cell = row.signups
-              td class=cell = share.(row.rated, row.signups)
-              td class=cell = share.(row.ten, row.signups)
-              td class=cell = share.(row.second_day, row.second_day_base)
-              td class=cell = share.(row.week_later, row.week_later_base)
+              td class=cell = share.call(row.rated, row.signups)
+              td class=cell = share.call(row.ten, row.signups)
+              td class=cell = share.call(row.second_day, row.second_day_base)
+              td class=cell = share.call(row.week_later, row.week_later_base)
 
   #reminder-outcomes.space-y-2
     h2.text-sm.font-semibold = t("admin.funnel.activation.reminders")
@@ -45,5 +45,5 @@ section#activation.space-y-6
               td.px-3.py-2 = row.trigger
               - [row.recent, row.previous].each do |period|
                 td class=cell = period.sent
-                td class=cell = share.(period.clicked, period.sent)
-                td class=cell = share.(period.studied, period.sent)
+                td class=cell = share.call(period.clicked, period.sent)
+                td class=cell = share.call(period.studied, period.sent)

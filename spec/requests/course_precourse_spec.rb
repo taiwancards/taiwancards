@@ -11,7 +11,7 @@ RSpec.describe "Course index: stage tabs and the pre-course" do
 
   after { Huayu::CourseProgress.forget_words! }
 
-  def page = Nokogiri::HTML(response.body)
+  def page = response.parsed_body
 
   def tabs = page.css("[role='tablist'] [role='tab']")
 
@@ -35,8 +35,8 @@ RSpec.describe "Course index: stage tabs and the pre-course" do
     it "puts the pre-course first and then one tab per stage, each a plain anchor to its panel with its lesson count" do
       get("/course")
 
-      expect(tabs.map { |tab| tab["href"] }).to(eq(%w[#stage-starter #stage-novice1 #stage-novice2]))
-      expect(tabs.map { |tab| tab["data-tab-name"] }).to(eq(%w[starter novice1 novice2]))
+      expect(tabs.pluck("href")).to(eq(%w[#stage-starter #stage-novice1 #stage-novice2]))
+      expect(tabs.pluck("data-tab-name")).to(eq(%w[starter novice1 novice2]))
       expect(tabs.map { |tab| tab.css("span").map(&:text).first(3) }).to(
         eq(
           [
@@ -46,7 +46,7 @@ RSpec.describe "Course index: stage tabs and the pre-course" do
           ]
         )
       )
-      expect(page.css("[role='tabpanel']").map { |node| node["id"] }).to(
+      expect(page.css("[role='tabpanel']").pluck("id")).to(
         eq(%w[stage-starter stage-novice1 stage-novice2])
       )
       expect(page.css("[role='tabpanel'].hidden")).to(be_empty)
@@ -57,7 +57,7 @@ RSpec.describe "Course index: stage tabs and the pre-course" do
       shelf = opened("/course")
       first, second = %w[novice1 novice2].map { |slug| shelf.at_css("[role='tabpanel']#stage-#{slug}") }
 
-      expect(first.css("a[href^='/en/course/']").map { |link| link["href"] }).to(
+      expect(first.css("a[href^='/en/course/']").pluck("href")).to(
         include("/en/course/hello", "/en/course/where-from")
       )
       expect(first.to_html).not_to(include("/en/course/scooters"))
@@ -79,7 +79,7 @@ RSpec.describe "Course index: stage tabs and the pre-course" do
       get("/course")
 
       expect(active_tab).to(eq("novice2"))
-      expect(stage_tabs.first.css("span[title]").map { |bar| bar["title"] }).to(eq(["2/2"]))
+      expect(stage_tabs.first.css("span[title]").pluck("title")).to(eq(["2/2"]))
     end
 
     it "sends a lesson's back link to its own stage" do
@@ -97,7 +97,7 @@ RSpec.describe "Course index: stage tabs and the pre-course" do
       counts = Huayu::CourseLessons.stages.to_h { |stage|
         [stage.slug, Huayu::CourseLessons.by_stage[stage.slug].size]
       }
-      expect(tabs.map { |tab| tab["data-tab-name"] }).to(eq(%w[starter novice1 novice2 a1 a2 b1]))
+      expect(tabs.pluck("data-tab-name")).to(eq(%w[starter novice1 novice2 a1 a2 b1]))
       stage_tabs.each do |tab|
         expect(tab.text).to(include(I18n.t("course.stage_lessons", count: counts.fetch(tab["data-tab-name"]))))
       end
@@ -128,7 +128,7 @@ RSpec.describe "Course index: stage tabs and the pre-course" do
           "Sign in to use these: they save your words"
         )
       )
-      expect(starter_panel.css("a").map { |link| link["href"] }).to(
+      expect(starter_panel.css("a").pluck("href")).to(
         eq(%w[/en/starter/hello /en/starter/goodbye /en/starter/again])
       )
       expect(starter_panel.text).not_to(include("✓"))
@@ -197,7 +197,7 @@ RSpec.describe "Course index: stage tabs and the pre-course" do
 
       expect(starter_tab).to(be_nil)
       expect(starter_panel).to(be_nil)
-      expect(tabs.map { |tab| tab["data-tab-name"] }).to(eq(%w[novice1 novice2]))
+      expect(tabs.pluck("data-tab-name")).to(eq(%w[novice1 novice2]))
     end
 
     it "never adds the pre-course to the course's numbers" do

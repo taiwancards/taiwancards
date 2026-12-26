@@ -17,6 +17,7 @@ RSpec.describe "Level word lists", :no_auth do
       enabled_for_admins: true
     )
   end
+  let(:reader) { create(:user) }
 
   def graded_word!
     lexeme = create(
@@ -30,8 +31,6 @@ RSpec.describe "Level word lists", :no_auth do
     lexeme.senses.create!(position: 0, content_source: source, meanings: {"en" => "hospital"})
     lexeme
   end
-
-  let(:reader) { create(:user) }
 
   it "hands a grade over as a spreadsheet to a signed-in reader" do
     graded_word!

@@ -13,8 +13,8 @@ module Scans
       client ||= Anthropic::Client.new(api_key: key.reveal, timeout: TIMEOUT, max_retries: 0)
       client.models.retrieve(model)
       :ok
-    rescue StandardError => error
-      outcome_for(error)
+    rescue StandardError => e
+      outcome_for(e)
     end
 
     def outcome_for(error)

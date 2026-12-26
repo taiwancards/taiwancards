@@ -3,9 +3,8 @@
 require "rails_helper"
 
 RSpec.describe "Textbook" do
-  before { sign_in(create(:user, restricted_content: true)) }
-
-  let!(:textbook_lesson) do
+  before {
+    sign_in(create(:user, restricted_content: true))
     TextbookLesson.create!(
       book: 1,
       lesson: 1,
@@ -26,9 +25,9 @@ RSpec.describe "Textbook" do
         }
       ]
     )
-  end
+  }
 
-  def page = Nokogiri::HTML(response.body)
+  def page = response.parsed_body
 
   it "lists books and lessons" do
     get("/textbook")
@@ -46,7 +45,7 @@ RSpec.describe "Textbook" do
     get("/textbook")
 
     tabs = page.css("[data-controller='tabs'] [role='tab']")
-    expect(tabs.map { |tab| tab["data-tab-name"] }).to(eq(%w[book-1 book-2]))
+    expect(tabs.pluck("data-tab-name")).to(eq(%w[book-1 book-2]))
     expect(page.at_css("[data-controller='tabs']")["data-tabs-fragment-value"]).to(eq("true"))
     expect(page.at_css("#book-2").text).to(
       include("Second book").and(include(I18n.t("textbook.words_count", count: 2)))
@@ -179,9 +178,7 @@ RSpec.describe "Textbook" do
       expect(page.css("[data-controller~='analyzer']").size).to(eq(1))
       expect(page.css("[data-analyzer-target='panel']").size).to(eq(1))
       expect(page.css("[data-analyzer-target='popover']").size).to(eq(1))
-      tabs = page.css("[data-tabs-fragment-value='true'] > [role='tablist'] [role='tab']").map { |tab|
-        tab["data-tab-name"]
-      }
+      tabs = page.css("[data-tabs-fragment-value='true'] > [role='tablist'] [role='tab']").pluck("data-tab-name")
       expect(tabs).to(eq(%w[texts words grammar characters exercises]))
       expect(page.text).not_to(include("Старый конспект"))
       expect(page.at_css("h1")).to(have_attributes(text: "Чай").and(satisfy { |h1| h1["lang"] == "ru" }))
@@ -224,7 +221,7 @@ RSpec.describe "Textbook" do
 
       cloze = page.at_css("[data-controller='cloze']")
       expect(JSON.parse(cloze["data-cloze-answers-value"])).to(eq(%w[喜歡 茶]))
-      expect(cloze.css("[data-cloze-target='gap'] button").map { |gap| gap["data-index"] }).to(eq(%w[0 1]))
+      expect(cloze.css("[data-cloze-target='gap'] button").pluck("data-index")).to(eq(%w[0 1]))
       expect(cloze.css("[data-cloze-target='gap'] template").size).to(eq(2))
       expect(cloze.css("[data-cloze-target='word']").map(&:text)).to(eq(%w[茶 喜歡 水]))
       expect(cloze.css("[data-cloze-target='reveal']")).to(all(satisfy { |node| node.key?("hidden") }))
@@ -239,10 +236,10 @@ RSpec.describe "Textbook" do
       expect(tiles.first(3)).not_to(eq(%w[他 明天 來]))
       expect(JSON.parse(order["data-course-task-accepts-value"])).to(eq(["明天他來"]))
       pair = page.at_css("[data-course-task-kind-value='pair']")
-      expect(pair.css("[data-course-task-target='right']").map { |button| button["data-slot"] }).not_to(eq(%w[0 1 2]))
+      expect(pair.css("[data-course-task-target='right']").pluck("data-slot")).not_to(eq(%w[0 1 2]))
       truth = page.at_css("[data-course-task-kind-value='truth']")
       expect(truth["data-course-task-answer-value"]).to(eq("1"))
-      expect(page.css("[data-controller='course-quiz']").map { |group| group["data-course-quiz-total-value"] }).to(
+      expect(page.css("[data-controller='course-quiz']").pluck("data-course-quiz-total-value")).to(
         eq(%w[3 1 0])
       )
     end
@@ -292,7 +289,7 @@ RSpec.describe "Textbook" do
       quoted = page.at_css("#lesson-texts li [data-analyzer-target='word']")
       expect(quoted.css("ruby")).to(be_empty)
       expect(quoted["class"]).not_to(include("mx-0.5"))
-      expect(page.css("#lesson-texts .reading-line [data-analyzer-target='word']").map { |token| token["class"] }).to(
+      expect(page.css("#lesson-texts .reading-line [data-analyzer-target='word']").pluck("class")).to(
         all(include("mx-0.5"))
       )
     end

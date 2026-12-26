@@ -84,7 +84,7 @@ module Pronunciation
 
           out[f] = {
             "d" => d.round(3),
-            "direction" => (target_tpl[f]["median"] >= other_tpl[f]["median"]) ? 1 : -1
+            "direction" => target_tpl[f]["median"] >= other_tpl[f]["median"] ? 1 : -1
           }
         end
 

@@ -57,7 +57,7 @@ module Pronunciation
 
       LEVEL_CEILING = 2.0
 
-      SIGMA_CEILING = ToneMarks::LEVELS.to_h { |field| [field, LEVEL_CEILING] }.freeze
+      SIGMA_CEILING = ToneMarks::LEVELS.index_with { |_field| LEVEL_CEILING }.freeze
 
       def initialize(store)
         @store = store
@@ -112,7 +112,7 @@ module Pronunciation
             )
         end
 
-        if st["medial"] && !st["medial"].empty? && tpl["f2_over_f1"] && formants?(f)
+        if st["medial"].present? && tpl["f2_over_f1"] && formants?(f)
           z = zscore(f["f2_over_f1"], tpl["f2_over_f1"], "f2_over_f1")
           medial_code = AxisNorms.typical?("medial", z) ? "medial.ok" : "medial.weak"
           axes << axis("medial", z, medial_code, {"medial" => st["medial"]})
@@ -134,7 +134,7 @@ module Pronunciation
             )
         end
 
-        if st["nasal_coda"] && tpl["nasal_ratio_tail"] && !MERGED_RIMES.include?(st["final"])
+        if st["nasal_coda"] && tpl["nasal_ratio_tail"] && MERGED_RIMES.exclude?(st["final"])
           coda_tpl = muffled(tpl, f)
           zn = zscore(f["nasal_ratio_tail"], coda_tpl["nasal_ratio_tail"], "nasal_ratio_tail")
           axes <<
@@ -238,6 +238,7 @@ module Pronunciation
             "slope" => f["tone_slope"].round(1),
             "register" => register_report(f, tpl),
             "marks" => zs.to_h { |field, value| [field, value.round(2)] },
+            "lift" => voice.round(2),
             "curve" => f["tone_curve"].map { |v| (v + voice).round(2) },
             "reference" => center.map { |v| (v + norm_voice).round(2) },
             "sigma" => band&.map { |low, high| ((high - low) / 2.0).round(2) },
@@ -289,13 +290,12 @@ module Pronunciation
           tpl = template(k, norm)
           next unless tpl
 
-          dist = if k == expected_key
-            prof = Contrasts.merged_profile(expected_key, candidate_templates(keys, norm))
-            Contrasts.weighted_distance(f, tpl, prof)
+          prof = if k == expected_key
+            Contrasts.merged_profile(expected_key, candidate_templates(keys, norm))
           else
-            prof = Contrasts.profile(target, tpl)
-            Contrasts.weighted_distance(f, tpl, prof)
+            Contrasts.profile(target, tpl)
           end
+          dist = Contrasts.weighted_distance(f, tpl, prof)
 
           next unless dist
 
@@ -310,7 +310,7 @@ module Pronunciation
 
         rows.sort_by! { |r| r["distance"] }
 
-        if rows.length >= 2 && rows[0]["distance"] > 0
+        if rows.length >= 2 && rows[0]["distance"].positive?
           margin = (rows[1]["distance"] - rows[0]["distance"]) / rows[0]["distance"]
           rows[0]["margin"] = margin.round(3)
           rows[0]["ambiguous"] = margin < 0.12
@@ -320,7 +320,7 @@ module Pronunciation
       end
 
       def candidate_templates(keys, norm)
-        keys.to_h { |k| [k, template(k, norm)] }.compact
+        keys.index_with { |k| template(k, norm) }.compact
       end
 
       CORE_REPORT = %w[duration_ms voiced_ms tone_range tone_slope f0_register].freeze

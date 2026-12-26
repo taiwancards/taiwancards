@@ -49,7 +49,7 @@ module Pronunciation
       key = if es == gs
         "tone_only"
       else
-        (et == gt) ? "segments_only" : "both"
+        et == gt ? "segments_only" : "both"
       end
 
       t("confusion.#{key}", syllable: gs, tone: gt, expected_syllable: es, expected_tone: et)

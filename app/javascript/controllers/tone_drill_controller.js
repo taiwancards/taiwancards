@@ -13,7 +13,7 @@ export default class extends Controller {
     this.queue = [...this.itemsValue];
     this.keyHandler = (event) => this.onKey(event);
     document.addEventListener("keydown", this.keyHandler);
-    this.next();
+    void this.next();
   }
 
   disconnect() {
@@ -123,8 +123,9 @@ export default class extends Controller {
     this.timer = setTimeout(() => this.next(), good ? 900 : 1900);
   }
 
-  more() {
-    this.refill().then(() => this.next());
+  async more() {
+    await this.refill();
+    void this.next();
   }
 
   async refill() {

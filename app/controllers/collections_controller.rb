@@ -31,6 +31,16 @@ class CollectionsController < ApplicationController
     @ungrouped = @decks.reject { |desk| grouped.include?(desk) }
   end
 
+  def show
+    @page = [params[:page].to_i, 1].max
+    @pages = [(@desk.items_count / PER_PAGE.to_f).ceil, 1].max
+    @lexemes = page_of_lexemes
+    @study = @desk.study_settings
+    @derivable = @desk.study_units.derivable?
+    @groups = CollectionGroup.owned_by(current_user).ordered.to_a
+    @share = DeckShare.current_for(@desk)
+  end
+
   def new
     @tab = params[:tab].presence_in(TABS) || TABS.first
     @query = params[:q].to_s.strip
@@ -42,9 +52,7 @@ class CollectionsController < ApplicationController
   def song
     row = Songs::LrclibClient.new.fetch(params[:lrclib_id])
     lyrics, = Huayu::SimpToTrad.convert(row.to_h["plain"].to_s)
-    if lyrics.blank?
-      return redirect_to(new_desk_path(tab: "song", q: params[:q]), alert: t("songs.error_network"))
-    end
+    return redirect_to(new_desk_path(tab: "song", q: params[:q]), alert: t("songs.error_network")) if lyrics.blank?
 
     build_preview(lyrics, [row["artist"], row["track"]].compact_blank.join(" — "))
     return redirect_to(new_desk_path(tab: "song", q: params[:q]), alert: t("desks.empty_text")) if @preview.empty?
@@ -75,16 +83,6 @@ class CollectionsController < ApplicationController
       facets: chosen_facets
     )
     redirect_to(my_desk_path(desk), notice: notice_for(desk, ids.size))
-  end
-
-  def show
-    @page = [params[:page].to_i, 1].max
-    @pages = [(@desk.items_count / PER_PAGE.to_f).ceil, 1].max
-    @lexemes = page_of_lexemes
-    @study = @desk.study_settings
-    @derivable = @desk.study_units.derivable?
-    @groups = CollectionGroup.owned_by(current_user).ordered.to_a
-    @share = DeckShare.current_for(@desk)
   end
 
   def update

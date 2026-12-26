@@ -25,7 +25,7 @@ module Huayu
         characters.each do |text|
           position += 1
           if existing.key?(text)
-            update(existing.fetch(text), text, position, tier, counts)
+            update(existing.fetch(text), position, tier, counts)
           else
             create(text, position, tier, counts)
           end
@@ -48,7 +48,7 @@ module Huayu
       counts[:"created_#{tier[:set]}"] += 1
     end
 
-    def update(id, text, position, tier, counts)
+    def update(id, position, tier, counts)
       lexeme = Lexeme.find(id)
       lexeme.data = lexeme.data.merge("moe_index" => position, "char_set" => tier[:set])
       lexeme.add_source(tier[:source])

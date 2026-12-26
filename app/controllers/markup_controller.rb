@@ -23,7 +23,7 @@ class MarkupController < ApplicationController
   def update
     sentence = sentences.find_by(id: numeric_id(params[:id])) || raise(ActiveRecord::RecordNotFound)
     following = markup_next_path(sentence)
-    edited = EDITED.to_h { |code| [code, params[code].to_s.strip] }.reject { |_, value| value.empty? }
+    edited = EDITED.index_with { |code| params[code].to_s.strip }.reject { |_, value| value.empty? }
     meanings = sentence.meanings.slice(*(Locales::STORED - EDITED)).merge(edited)
     sentence.update!(meanings: meanings)
     Huayu::SentenceGlossStore.put(sentence.text, **Locales::STORED.to_h { |key| [key.to_sym, meanings[key]] })

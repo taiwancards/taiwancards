@@ -77,6 +77,7 @@ class MandarinMarkup
     root.xpath(".//text()").each do |node|
       content = node.content
       next unless content.match?(HanScript::SCRIPT) || content.include?(HanScript::CLOSE)
+
       state = openness(node)
       next node.content = HanScript.plain(content) unless state
 
@@ -120,9 +121,13 @@ class MandarinMarkup
     return node.content = parsed.text if parsed.ranges.empty?
 
     parsed.pieces.each do |piece, mandarin|
-      sibling = mandarin ? node.document.create_element("span", piece, lang: LANG) : node
-        .document
-        .create_text_node(piece)
+      sibling = if mandarin
+        node.document.create_element("span", piece, lang: LANG)
+      else
+        node
+          .document
+          .create_text_node(piece)
+      end
       node.add_previous_sibling(sibling)
     end
 

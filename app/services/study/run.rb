@@ -17,7 +17,7 @@ module Study
         offset: 0,
         now: Time.current,
         random: Random.new,
-        beyond_limit: false
+        beyond_limit: nil
       )
         picker = CardSet.new(now:)
         state = if CardSet::SITTING_MODES.include?(mode)
@@ -128,7 +128,9 @@ module Study
     def collection
       return if collection_id.blank?
 
-      @collection ||= Collection.studyable_by(Current.user).find_by(id: collection_id)
+      return @collection if defined?(@collection)
+
+      @collection = Collection.studyable_by(Current.user).find_by(id: collection_id)
     end
 
     private

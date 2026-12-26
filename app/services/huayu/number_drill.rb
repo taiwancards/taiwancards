@@ -81,7 +81,7 @@ module Huayu
     end
 
     def reading_items(count)
-      count.times.map {
+      Array.new(count) {
         value = rng.rand(100..99_999_999)
         build(
           id: "reading:#{value}",
@@ -107,7 +107,7 @@ module Huayu
     end
 
     def roc_items(count)
-      count.times.map {
+      Array.new(count) {
         roc = rng.rand(60..120)
         build(
           id: "roc:#{roc}",
@@ -132,11 +132,7 @@ module Huayu
 
     def magnitude_neighbors(value)
       [value * 10, value / 10, value * 100]
-        .filter_map { |n|
-          next if n.zero? || n > Numerals::MAX
-
-          n
-        }
+        .reject { |n| n.zero? || n > Numerals::MAX }
         .uniq
         .first(CHOICES - 1)
     end

@@ -14,7 +14,7 @@ module Huayu
     LATIN = /\A[\p{Latin}\d' -]+\z/
     MARKS = "āáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜü"
     PLAIN = "aaaaeeeeiiiioooouuuuuuuuu"
-    SOUND = "translate(replace(places.pinyin, ' ', ''), '#{MARKS}', '#{PLAIN}')"
+    SOUND = "translate(replace(places.pinyin, ' ', ''), '#{MARKS}', '#{PLAIN}')".freeze
     DISPUTED = "釣魚臺列嶼"
     ORDER = %w[
       county

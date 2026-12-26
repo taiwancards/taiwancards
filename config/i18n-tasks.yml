@@ -1,0 +1,14 @@
+base_locale: en
+data:
+  read: ["config/locales/%{locale}.yml", "config/locales/*.%{locale}.yml"]
+search:
+  paths: [app/, lib/, config/]
+  exclude: ["*.svg", "*.opus", "*.png", "*.webp"]
+ignore_missing:
+  - "{number,date,errors}.*"
+  - "{kanji_bridge,han_viet}.*"
+  - "character_sheet.bridge*"
+  - cangjie_lessons.tasks.japan
+ignore_inconsistent_interpolations:
+  - "*.one"
+  - places.counted_by

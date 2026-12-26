@@ -189,7 +189,7 @@ module Huayu
       result = []
       chunks.each do |chunk|
         syllables = syllabify_chunk(chunk)
-        return if syllables.nil?
+        return nil if syllables.nil?
 
         result.concat(syllables)
       end
@@ -211,7 +211,7 @@ module Huayu
         length = syllable.length
         tone = (offset...(offset + length)).filter_map { |i| tones[i] }.first
         zhuyin = syllable_to_zhuyin(syllable)
-        return if zhuyin.nil?
+        return nil if zhuyin.nil?
 
         entry = {"pinyin" => chars[offset, length].join, "zhuyin" => apply_tone(zhuyin, tone)}
         offset += length
@@ -243,7 +243,7 @@ module Huayu
           tone = tones.find { |position, _| range.cover?(position) }&.last
           offset += syllable.length
           zhuyin = syllable_to_zhuyin(syllable)
-          return if zhuyin.nil?
+          return nil if zhuyin.nil?
 
           apply_tone(zhuyin, tone)
         }

@@ -119,7 +119,7 @@ export default class extends Controller {
 
     this.optionTargets.forEach((node, index) => {
       const option = options[index];
-      node.dataset.correct = String(Boolean(option && option.correct));
+      node.dataset.correct = String(Boolean(option?.correct));
       node.lang = asking ? "en" : "zh-TW";
       node.querySelector("[data-label]").textContent = option
         ? option.value
@@ -249,7 +249,7 @@ export default class extends Controller {
 
   setExample(item = this.current) {
     const c = item;
-    const has = Boolean(c && c.hanzi);
+    const has = Boolean(c?.hanzi);
     if (this.hasExampleHanziTarget)
       this.exampleHanziTarget.textContent = has ? c.hanzi : "";
     if (this.hasExampleZhuyinTarget)

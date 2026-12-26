@@ -2,7 +2,7 @@
   - copybook_rows(page, layout).each do |cells|
     .copy-band
       - cells.each do |entry, role|
-        .copy-square class=("copy-model" if role == :model || role == :alone)
+        .copy-square class=("copy-model" if %i[model alone].include?(role))
           = copybook_guide(layout.cell)
           - if entry
             = copybook_character(entry, layout, css: ("copy-trace" unless role == :model), label: (entry.text unless role == :traced))

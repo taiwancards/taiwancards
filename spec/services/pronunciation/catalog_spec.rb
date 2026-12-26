@@ -12,7 +12,7 @@ RSpec.describe Pronunciation::Catalog do
   end
 
   def clips(levels)
-    Class.new { define_method(:quality) { |text, zhuyin: nil| levels.fetch(text, Huayu::MoeAudio::ABSENT) } }.new
+    Class.new { define_method(:quality) { |text, **| levels.fetch(text, Huayu::MoeAudio::ABSENT) } }.new
   end
 
   it "lists words we grade reliably and can play back, the clean recordings first" do

@@ -15,7 +15,7 @@ export default class extends Controller {
       (entries) => {
         if (!entries.some(({ isIntersecting }) => isIntersecting)) return;
         this.observer.disconnect();
-        this.draw();
+        void this.draw();
       },
       { rootMargin: NEAR },
     );

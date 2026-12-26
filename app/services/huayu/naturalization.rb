@@ -110,8 +110,10 @@ module Huayu
 
       def words(text) = BANK.value.fetch("words")[text] || ROUTES.value.fetch("words").fetch(text)
 
-      def differs?(printed, said) = printed != said &&
-        (said.start_with?("˙") == printed.start_with?("˙") || said == "ㄇㄚˇ")
+      def differs?(printed, said)
+        printed != said &&
+          (said.start_with?("˙") == printed.start_with?("˙") || said == "ㄇㄚˇ")
+      end
 
       def read(text, cut, tokens)
         tones = SpokenTones.across(text, cut.map { |word, zhuyin| [word, {"zhuyin" => zhuyin}] })

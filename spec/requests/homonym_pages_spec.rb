@@ -79,7 +79,7 @@ RSpec.describe "Homonym entries on the curated pages" do
     get(metro_path)
 
     cards = JSON.parse(
-      Nokogiri::HTML(response.body).at("#lesson-taipei [data-controller=metro-map]")["data-metro-map-cards-value"]
+      response.parsed_body.at("#lesson-taipei [data-controller=metro-map]")["data-metro-map-cards-value"]
     )
     expect(cards["NTMC-Y19"]).to(include("text" => "幸福", "meaning" => "Xingfu (MRT station)"))
     expect_dictionary_side("幸福", "happiness", "Xingfu (MRT station)")

@@ -60,7 +60,7 @@ RSpec.describe "Dictionary pages" do
     create(:lexeme, kind: :word, text: "見面", meanings: {"en" => "to meet"}, data: {"pos" => "V-sep/N"})
 
     get("/dict/#{CGI.escape("見面")}")
-    page = Nokogiri::HTML(response.body)
+    page = response.parsed_body
     expect(page.css("header a[href='/en/grammar/separable-verbs']").map(&:text)).to(include("separable verb"))
     expect(page.css("header a").map(&:text)).not_to(include("noun"))
     expect(page.at_css("main header").text).to(include("noun"))
@@ -97,7 +97,7 @@ RSpec.describe "Dictionary pages" do
       word.update!(data: word.data.merge("register_mix" => [0.1, 0.5, nil, 0.3, 0.05, 0.05, nil], "register_n" => 40))
       get("/dict/#{CGI.escape("學校")}")
 
-      section = Nokogiri::HTML5(response.body)
+      section = response.parsed_body
         .css("section")
         .find { |node| node.at_css("h2")&.text&.strip == I18n.t("words.register_mix") }
       labels = section.css("[title]").map { |node| node["title"].split(":").first }
@@ -115,7 +115,7 @@ RSpec.describe "Dictionary pages" do
       SentenceWord.create!(lexeme: word, sentence_id: sentence.id, gdex: 500)
       get("/dict/#{CGI.escape("學校")}")
 
-      links = Nokogiri::HTML5(response.body).css("a[href='#{sentence_path(sentence)}']")
+      links = response.parsed_body.css("a[href='#{sentence_path(sentence)}']")
 
       expect(links.size).to(eq(1))
       expect(links.first.parent.text).to(include(sentence.text))
@@ -140,11 +140,10 @@ RSpec.describe "Dictionary pages" do
   end
 
   describe "the radical page" do
-    let!(:radical) do
+    before do
       create(:lexeme, kind: :radical, text: "子", meanings: {"en" => "child"}, data: {"number" => 39})
+      xue.update!(data: xue.data.merge("radical_number" => 39))
     end
-
-    before { xue.update!(data: xue.data.merge("radical_number" => 39)) }
 
     it "shows the whole character grid" do
       get("/radicals/#{CGI.escape("子")}")

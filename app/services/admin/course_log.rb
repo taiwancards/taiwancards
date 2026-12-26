@@ -128,7 +128,7 @@ module Admin
 
       answers = own.map { |row| row.lesson_answers(lesson) }
       lesson.tasks.uniq(&:key).filter_map do |task|
-        verdicts = answers.map { |given| given[task.key] }.compact
+        verdicts = answers.pluck(task.key).compact
         wrong = verdicts.count(false)
         HardTask.new(lesson:, task:, wrong:, answered: verdicts.size) if wrong.positive?
       end

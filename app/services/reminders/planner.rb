@@ -63,12 +63,15 @@ module Reminders
 
     def scheduled(user)
       there = local(user)
-      return nil if LexemeReview.where(user:, reviewed_on: there.to_date).exists?
-      return nil if ReminderDelivery.where(user:, trigger: Schedule::SCHEDULED, created_at: there.all_day).exists?
+      return nil if LexemeReview.exists?(user:, reviewed_on: there.to_date)
+      return nil if ReminderDelivery.exists?(user:, trigger: Schedule::SCHEDULED, created_at: there.all_day)
 
       desk = Study::TodayDesk.new(user, now: @now)
       waiting = desk.own_due_count + desk.summary[:new]
-      waiting.positive? ? Plan.new(user:, trigger: Schedule::SCHEDULED, count: Dose.new(user, now: @now).call(waiting)) : nil
+      return unless waiting.positive?
+
+      Plan.new(user:, trigger: Schedule::SCHEDULED,
+               count: Dose.new(user, now: @now).call(waiting))
     end
 
     def first_cards(user, deliveries, age)

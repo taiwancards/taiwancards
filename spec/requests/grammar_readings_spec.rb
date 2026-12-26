@@ -36,7 +36,7 @@ RSpec.describe "Reading hints on a grammar page" do
 end
 
 RSpec.describe "Chinese inside a grammar explanation" do
-  def blocks_of(text, lesson)
+  def blocks_of(text, _lesson)
     view = ActionView::Base.empty.tap { |base| base.extend(GrammarHelper) }
     view.send(:grammar_blocks, text)
   end
@@ -47,12 +47,12 @@ RSpec.describe "Chinese inside a grammar explanation" do
     kinds = blocks_of(lesson.body(:ru), lesson).map(&:first)
 
     expect(kinds).to(include(:example))
-    expect(blocks_of(lesson.body(:ru), lesson).select { |kind, _| kind == :example }.map { |_, zh| zh })
+    expect(blocks_of(lesson.body(:ru), lesson).filter_map { |kind, zh| zh if kind == :example })
       .to(include("你喜不喜歡咖啡？"))
   end
 
   it "leaves one, two and three characters inside the sentence" do
-    prose = blocks_of(lesson.body(:ru), lesson).select { |kind, _| kind == :prose }.map { |_, text| text }.join(" ")
+    prose = blocks_of(lesson.body(:ru), lesson).filter_map { |kind, text| text if kind == :prose }.join(" ")
 
     expect(prose).to(include("不"))
     expect(prose).to(include("嗎"))

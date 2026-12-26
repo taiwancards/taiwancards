@@ -120,10 +120,10 @@ function compareMarks(a, b) {
   return 0;
 }
 
-export function resumeIndex(steps, mark) {
-  if (!Array.isArray(mark)) return 0;
+export function resumeIndex(steps, reached) {
+  if (!Array.isArray(reached)) return 0;
   const index = steps.findIndex(
-    (step) => compareMarks(stepMark(step), mark) >= 0,
+    (step) => compareMarks(stepMark(step), reached) >= 0,
   );
   return index === -1 ? steps.length : index;
 }

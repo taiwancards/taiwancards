@@ -17,9 +17,10 @@ module ReaderHelper
     return (mark_unread ? UNREAD_CLASSES : "text-muted-foreground") if token.lexeme.nil?
     return "text-muted-foreground" if known_ids.include?(token.lexeme.id)
 
-    [LEVEL_COLORS[reader_level(token.lexeme)] || "text-foreground", "underline decoration-dotted underline-offset-4"].join(
-      " "
-    )
+    [LEVEL_COLORS[reader_level(token.lexeme)] || "text-foreground",
+     "underline decoration-dotted underline-offset-4"].join(
+       " "
+     )
   end
 
   def unread_token?(token) = WORD_KINDS.include?(token.kind) && token.lexeme.nil?

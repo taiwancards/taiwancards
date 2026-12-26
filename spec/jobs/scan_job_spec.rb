@@ -7,8 +7,8 @@ RSpec.describe ScanJob do
   let(:scan) { Scan.create!(user:, day: Scan.learner_day(user), bytes: 1, width: 800, height: 600) }
   let(:image) { Base64.strict_encode64(file_fixture("scans/page.jpg").binread) }
 
-  def answer(&respond)
-    fake = Scans::Recognizer.new(client: ScanHelpers::FakeClient.new(&respond))
+  def answer(&)
+    fake = Scans::Recognizer.new(client: ScanHelpers::FakeClient.new(&))
     described_class.recognizer = -> { fake }
   end
 

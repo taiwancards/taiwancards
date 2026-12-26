@@ -29,14 +29,12 @@ module DiscoveryHelper
   def discovery_title(suggestion)
     subject = suggestion.subject
     case suggestion.kind
-    when "grammar"
+    when "grammar", "culture"
       subject.title(I18n.locale)
     when "graded"
       mandarin_title(subject.titles["zh"], Locales.pick(subject.titles))
     when "phrases"
       mandarin_title(subject.zh, subject.name(I18n.locale))
-    when "culture"
-      subject.title(I18n.locale)
     else
       t("discovery.pronunciation.title")
     end

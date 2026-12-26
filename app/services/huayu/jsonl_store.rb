@@ -17,11 +17,11 @@ module Huayu
           next if line.empty?
 
           row = JSON.parse(line)
-          self::Entry.new(**fields.to_h { |field| [field, row[field.to_s]] })
+          self::Entry.new(**fields.index_with { |field| row[field.to_s] })
         end
       end
 
-      def index = read.each_with_object({}) { |entry, memo| memo[key(entry)] = entry }
+      def index = read.index_by { |entry| key(entry) }
 
       def append(entries)
         existing = index

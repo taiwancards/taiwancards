@@ -11,7 +11,7 @@ module Huayu
     end
 
     class << self
-      def texts = read.map(&:text).to_set
+      def texts = read.to_set(&:text)
 
       private
 

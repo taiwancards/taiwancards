@@ -6,7 +6,7 @@ RSpec.describe "Triage sweep" do
   let!(:known) { create(:lexeme, kind: :character, text: "水", meanings: {"en" => "water"}) }
   let!(:unsure) { create(:lexeme, kind: :character, text: "火", meanings: {"en" => "fire"}) }
 
-  def memories(lexeme) = LexemeMemory.owned_by(@authenticated_user).where(lexeme:)
+  def memories(lexeme) = LexemeMemory.owned_by(current_user).where(lexeme:)
 
   it "offers unsorted characters" do
     get("/triage")
@@ -38,7 +38,7 @@ RSpec.describe "Triage sweep" do
 
     post("/triage", params: {known: many.map(&:id)}, as: :json)
 
-    dates = LexemeMemory.owned_by(@authenticated_user).where(lexeme: many).pluck(:due_at).compact.map(&:to_date).uniq
+    dates = LexemeMemory.owned_by(current_user).where(lexeme: many).pluck(:due_at).compact.map(&:to_date).uniq
     expect(dates.size).to(be > 5)
   end
 

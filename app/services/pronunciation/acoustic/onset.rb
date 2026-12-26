@@ -106,9 +106,9 @@ module Pronunciation
 
         retreat = [peak - VOICE_BACKOFF_DB, base + 3.0].max
         start -= 1 while start > first &&
-          voice[start - 1] >= retreat &&
-          noise[start - 1] -
-          voice[start - 1] <= VOICE_OVER_NOISE_DB
+            voice[start - 1] >= retreat &&
+            noise[start - 1] -
+                voice[start - 1] <= VOICE_OVER_NOISE_DB
         start
       end
 
@@ -151,7 +151,7 @@ module Pronunciation
       def plausible?(vot_ms, from_edge: false)
         return false if vot_ms.nil? || vot_ms > MAX_VOT_MS
 
-        from_edge ? vot_ms >= 0.0 : vot_ms >= MIN_VOT_MS
+        vot_ms >= (from_edge ? 0.0 : MIN_VOT_MS)
       end
     end
   end

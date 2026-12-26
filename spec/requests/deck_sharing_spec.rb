@@ -271,7 +271,7 @@ RSpec.describe "Deck sharing" do
     let(:hidden) { create(:lexeme, kind: :word, text: "密燈", restricted: true) }
 
     it "sees what is shared, by whom, and a sample, but never restricted cards" do
-      lexemes = [hidden, cloud, lamp] + Array.new(12) { create(:lexeme) }
+      lexemes = [hidden, cloud, lamp] + create_list(:lexeme, 12)
       share = link_to_deck(deck_for(owner, "Harbor", lexemes))
 
       get(share_path_of(share))
@@ -319,7 +319,7 @@ RSpec.describe "Deck sharing" do
 
       expect(response.headers["Cache-Control"]).to(eq("no-store"))
       expect(response.headers["X-Robots-Tag"]).to(eq("noindex, nofollow"))
-      expect(response.body).to(match(/<meta content="noindex, nofollow" name="robots"/))
+      expect(response.body).to(include('<meta content="noindex, nofollow" name="robots"'))
     end
 
     it "sees the dead page too" do
@@ -370,7 +370,7 @@ RSpec.describe "Deck sharing" do
     end
 
     it "costs a handful of queries however big the group is" do
-      decks = Array.new(6) { |index| deck_for(owner, "Deck #{index}", Array.new(5) { create(:lexeme) }) }
+      decks = Array.new(6) { |index| deck_for(owner, "Deck #{index}", create_list(:lexeme, 5)) }
       share = Decks::Sharing.publish_group(group_for(owner, "Evening", decks), user: owner)
       get(share_path_of(share))
 

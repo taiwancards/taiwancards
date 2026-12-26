@@ -72,8 +72,8 @@ RSpec.describe "Tones" do
   end
 
   it "gives figures for both charts and prints the measured Taipei ones inside the Taipei block" do
-    expect(ToneChartHelper::CONTOURS["beijing"].values.map { |c| c[:label] }).to(all(be_present))
-    expect(ToneChartHelper::CONTOURS["taipei"].values.map { |c| c[:label] }).to(eq(%w[44 323 312 42]))
+    expect(ToneChartHelper::CONTOURS["beijing"].values.pluck(:label)).to(all(be_present))
+    expect(ToneChartHelper::CONTOURS["taipei"].values.pluck(:label)).to(eq(%w[44 323 312 42]))
 
     get("/tones")
 

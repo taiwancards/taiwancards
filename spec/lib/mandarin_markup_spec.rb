@@ -3,7 +3,9 @@
 require "rails_helper"
 
 RSpec.describe MandarinMarkup do
-  def page(body, lang: "ja") = "<!DOCTYPE html><html lang=\"#{lang}\" class=\"no-pinyin\"><head><title>骨</title></head><body>#{body}</body></html>"
+  def page(body, lang: "ja")
+    "<!DOCTYPE html><html lang=\"#{lang}\" class=\"no-pinyin\"><head><title>骨</title></head><body>#{body}</body></html>"
+  end
 
   it "marks the Mandarin the translator marked, leaves Japanese words Japanese and keeps the page attributes" do
     html = described_class.call(

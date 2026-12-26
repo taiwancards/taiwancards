@@ -8,10 +8,12 @@ RSpec.describe "A reminder that names the current lesson" do
 
   before { use_course_fixture(CourseTasksFixture::DATA) }
 
-  def deliver = Reminders::Dispatch
-    .new
-    .call([Reminders::Planner::Plan.new(user:, trigger: "due_cards", count: 5)])
-    .first
+  def deliver
+    Reminders::Dispatch
+      .new
+      .call([Reminders::Planner::Plan.new(user:, trigger: "due_cards", count: 5)])
+      .first
+  end
 
   it "leads with the lesson, counts the tasks left and opens it on the saved tab" do
     CourseCompletion.progress(user:, lesson: hello, tab: "grammar", answers: {hello.counted_keys.first => true})

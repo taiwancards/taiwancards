@@ -12,5 +12,5 @@
           - tasks.each do |row|
             tr
               td.px-3.py-2.text-base lang="zh-TW" = course_task_text(row.task)
-              td.px-3.py-2 = lesson_link.(row.lesson)
-              td.whitespace-nowrap class=cell = "#{row.wrong}/#{row.answered} · #{percent.(row.percent)}"
+              td.px-3.py-2 = lesson_link.call(row.lesson)
+              td.whitespace-nowrap class=cell = "#{row.wrong}/#{row.answered} · #{percent.call(row.percent)}"

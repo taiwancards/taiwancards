@@ -27,7 +27,7 @@ module Site
     end
 
     def files(base)
-      Site.files(base).map { |path| path.relative_path_from(base).to_s }.to_set
+      Site.files(base).to_set { |path| path.relative_path_from(base).to_s }
     end
 
     def identical?(left, right)

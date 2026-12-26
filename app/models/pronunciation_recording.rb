@@ -15,7 +15,7 @@ class PronunciationRecording < ApplicationRecord
   def rate!(verdict, rejected: [], note: nil)
     update!(
       verdict: verdict,
-      rejected_indices: (verdict.to_s == "rejected") ? rejected.map(&:to_i).uniq.sort : [],
+      rejected_indices: verdict.to_s == "rejected" ? rejected.map(&:to_i).uniq.sort : [],
       note: note.presence,
       rated_at: Time.current
     )

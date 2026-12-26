@@ -33,9 +33,9 @@ export default class extends Controller {
 
   connect() {
     this.ready = false;
-    this.locale = String(document.documentElement.lang || "").slice(0, 2);
+    this.locale = (document.documentElement.lang || "").slice(0, 2);
     this.copy = this.readCopy();
-    this.load();
+    void this.load();
   }
 
   readCopy() {

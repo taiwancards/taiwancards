@@ -1,5 +1,5 @@
 import { Controller } from "@hotwired/stimulus";
-import { RATES, audioRate, setAudioRate } from "lib/audio_rate";
+import { audioRate, RATES, setAudioRate } from "lib/audio_rate";
 
 const CHANGED = "audio-rate:changed";
 const LABELS = { 1: "1×", 0.75: "¾×", 0.5: "½×" };

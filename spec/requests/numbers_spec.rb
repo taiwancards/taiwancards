@@ -36,7 +36,7 @@ RSpec.describe "Numbers trainer" do
     post("/practice/numbers")
 
     expect(response).to(have_http_status(:no_content))
-    expect(@authenticated_user.reload.practice_runs["numbers"]).to(eq(1))
+    expect(current_user.reload.practice_runs["numbers"]).to(eq(1))
   end
 
   it "spells out the trailing-digit rule that makes 三百五 mean 350" do

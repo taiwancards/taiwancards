@@ -20,7 +20,9 @@ module Progress
     end
 
     def voice
-      @voice ||= VoiceProfile.find_by(user: @user)
+      return @voice if defined?(@voice)
+
+      @voice = VoiceProfile.find_by(user: @user)
     end
 
     def voice_summary

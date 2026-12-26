@@ -85,7 +85,7 @@ RSpec.describe "Mood particles" do
 
     get("/zhuci")
 
-    table = response.body[/<table.*?<\/table>/m]
+    table = response.body[%r{<table.*?</table>}m]
     expect(table).to(include("ㄇ", "咩", "R r"))
     expect(table).not_to(include("嚜"))
     expect(table).to(include("惹"))
@@ -143,7 +143,7 @@ RSpec.describe "Mood particles" do
 
     get("/zhuci/#{CGI.escape("啦")}")
 
-    expect(Nokogiri::HTML(response.body).text).to(include("好啦好啦"))
+    expect(response.parsed_body.text).to(include("好啦好啦"))
     expect(response.body).to(include("half exasperated"))
     expect(response.body).to(include("body of 啦"))
   end
@@ -249,7 +249,7 @@ RSpec.describe "Mood particles" do
 
     get("/zhuci/#{CGI.escape("罷了")}")
 
-    expect(Nokogiri::HTML(response.body).text).to(include("我只是說說罷了。"))
+    expect(response.parsed_body.text).to(include("我只是說說罷了。"))
     expect(response.body).not_to(include("Merely"))
   end
 
@@ -381,7 +381,7 @@ RSpec.describe "Mood particles" do
 
     def lines_of(text)
       get("/zhuci/#{CGI.escape(text)}")
-      page = Nokogiri::HTML(response.body)
+      page = response.parsed_body
       page.css(".zy-line").map(&:text).zip(page.css(".py-line").map(&:text))
     end
 

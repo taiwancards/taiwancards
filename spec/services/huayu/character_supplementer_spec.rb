@@ -6,15 +6,14 @@ RSpec.describe Huayu::CharacterSupplementer do
   let(:dir) { Pathname(Dir.mktmpdir) }
   let(:list) { dir.join("characters.json") }
   let(:io) { StringIO.new }
+  let(:filled) { [] }
 
   before do
     create(:lexeme, :character, text: "一", data: {"moe_index" => 40, "char_set" => "常用"})
-    list.write(JSON.generate([["一", "A00001"], ["硓", nil], ["广", "A00095"], ["𥑮", nil]]))
+    list.write(JSON.generate([%w[一 A00001], ["硓", nil], %w[广 A00095], ["𥑮", nil]]))
   end
 
   after { FileUtils.rm_rf(dir) }
-
-  let(:filled) { [] }
 
   def supplementer = described_class.new(io:, list:, readings: -> (scope) { filled.concat(scope.pluck(:text)) })
 

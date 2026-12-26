@@ -36,7 +36,7 @@ module Huayu
 
     def stretches(tokens)
       tokens.each_with_index.flat_map do |token, last|
-        next [] if token.kind == :literal || !PlaceTrust::ENDINGS.include?(token.text[-1])
+        next [] if token.kind == :literal || PlaceTrust::ENDINGS.exclude?(token.text[-1])
 
         extend_left(tokens, last)
       end

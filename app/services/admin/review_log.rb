@@ -24,7 +24,7 @@ module Admin
       User.where(reviewed).order(:email).to_a
     end
 
-    def self.deleted_reviews? = LexemeReview.where(user_id: nil).exists?
+    def self.deleted_reviews? = LexemeReview.exists?(user_id: nil)
 
     attr_reader :learner, :from, :to, :facet
 
@@ -59,8 +59,8 @@ module Admin
       blocks = dates.empty? ? [] : block_rows(dates)
       swipes = dates.empty? ? [] : swipe_rows(dates)
       summary = summary_rows if learner
-      cards = cards_for([*swipes.map { |row| row[:lexeme_id] }, *summary_card_ids(summary)])
-      users = users_for(blocks.map { |row| row[:user_id] })
+      cards = cards_for([*swipes.pluck(:lexeme_id), *summary_card_ids(summary)])
+      users = users_for(blocks.pluck(:user_id))
 
       Result.new(
         days: build_days(totals, blocks, swipes, cards, users),

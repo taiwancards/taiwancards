@@ -40,7 +40,7 @@
     label.block.min-w-0.space-y-1.text-sm
       span.font-medium = t("copybook.cell")
       select name="cell" class=field
-        - (Huayu::CopybookLayout::CELLS - Huayu::CopybookLayout::UNSOURCED_CELLS | [@layout.cell]).sort.each do |cell|
+        - ((Huayu::CopybookLayout::CELLS - Huayu::CopybookLayout::UNSOURCED_CELLS) | [@layout.cell]).sort.each do |cell|
           option value=cell selected=(cell == @layout.cell) = copybook_cell_option(cell)
     label.block.min-w-0.space-y-1.text-sm
       span.font-medium = t("copybook.grid")

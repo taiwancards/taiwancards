@@ -65,7 +65,7 @@ export default class extends PartsRound {
   explain(chosen) {
     const made = this.item.made[chosen.join("")];
     const { order, other, neither } = this.noteTarget.dataset;
-    const swapped = [...chosen].reverse().join("") === this.item.parts.join("");
+    const swapped = chosen.toReversed().join("") === this.item.parts.join("");
     this.noteTarget.textContent = made ? other : swapped ? order : neither;
     this.showMade(made);
     this.whyTarget.replaceChildren(this.item.parts.join(" + "));

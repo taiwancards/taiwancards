@@ -53,7 +53,7 @@ module Textbook
     end
 
     def clean_huayu(part)
-      cleaned = part.to_s.gsub(/[（(][^）)]*[）)]/, "").chars.select { |char| char.match?(KEEP) }.join
+      cleaned = part.to_s.gsub(/[（(][^）)]*[）)]/, "").chars.grep(KEEP).join
       han = cleaned.scan(HAN).size
       return nil if han < MIN_HAN || han > MAX_HAN
 

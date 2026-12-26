@@ -81,7 +81,6 @@ module Pronunciation
               out["all"][name] << value unless value.nil?
             end
           end
-
         rescue StandardError
           next
         end

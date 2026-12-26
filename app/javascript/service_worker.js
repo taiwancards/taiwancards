@@ -4,7 +4,7 @@ const ASSETS = "tc-assets";
 const META = "tc-meta";
 const FALLBACK = "tc-fallback";
 
-const KEPT = [FRAGMENTS, SHELLS, ASSETS, META, FALLBACK];
+const KEPT = new Set([FRAGMENTS, SHELLS, ASSETS, META, FALLBACK]);
 
 const RELEASE = "§RELEASE§";
 
@@ -15,7 +15,7 @@ const JS_SLOT = "§JS§";
 
 const LOCALES = ["en", "ru", "vi", "de", "id", "ja"];
 const LANG = LOCALES.join("|");
-const SHELL_KEYS = ["page", "narrow", "medium", "wide"];
+const SHELL_KEY = "page";
 
 const BROWSE_RULES = [
   [new RegExp(`^/(${LANG})/dict/?$`), () => "kind:word"],
@@ -67,7 +67,7 @@ self.addEventListener("activate", (event) => {
       .then((names) =>
         Promise.all(
           names
-            .filter((name) => !KEPT.includes(name))
+            .filter((name) => !KEPT.has(name))
             .map((name) => caches.delete(name)),
         ),
       )
@@ -118,7 +118,7 @@ async function asset(request) {
 }
 
 async function page(request, url) {
-  if (navigator.onLine === false) {
+  if (!navigator.onLine) {
     const stored = await stale(url);
     if (stored) return stored;
   }
@@ -149,9 +149,7 @@ async function keepFallbacks() {
           cache: "no-cache",
         });
         if (response.ok) await cache.put(fallbackPath(locale), response);
-      } catch (error) {
-        return;
-      }
+      } catch {}
     }),
   );
 }
@@ -202,7 +200,7 @@ async function storedLocale() {
     const pack = state.core || Object.values(state)[0];
 
     return pack && LOCALES.includes(pack.locale) ? pack.locale : null;
-  } catch (error) {
+  } catch {
     return null;
   }
 }
@@ -255,11 +253,9 @@ async function stale(url) {
 async function shellFor(locale) {
   const cache = await caches.open(SHELLS);
 
-  for (const wanted of SHELL_KEYS) {
-    for (const language of [locale, ...LOCALES]) {
-      const hit = await cache.match(`/__shell/${language}/${wanted}`);
-      if (hit) return hit.text();
-    }
+  for (const language of [locale, ...LOCALES]) {
+    const hit = await cache.match(`/__shell/${language}/${SHELL_KEY}`);
+    if (hit) return hit.text();
   }
 
   return null;

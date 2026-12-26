@@ -49,11 +49,11 @@ module Huayu
 
     def parts(block)
       PARTS.fetch(block["kind"].to_s, {}).flat_map do |key, role|
-        Array.wrap(block[key]).map { |part| labelled(part).merge("role" => role) }
+        Array.wrap(block[key]).map { |part| labeled(part).merge("role" => role) }
       end
     end
 
-    def labelled(part) = part.key?("label") ? part.except("label").merge("zh" => part["label"]) : part
+    def labeled(part) = part.key?("label") ? part.except("label").merge("zh" => part["label"]) : part
 
     def speech?(block) = SPEECH.include?(block["kind"].to_s)
 

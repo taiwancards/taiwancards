@@ -29,7 +29,7 @@ module Huayu
     end
 
     def call
-      stale.each { |lexeme, _readings| rewrite(lexeme) }
+      stale.map(&:first).each { |lexeme| rewrite(lexeme) }
       result = Result.new(examined: matching.size, rewritten: stale.size)
       @io.puts(result.to_s)
       result

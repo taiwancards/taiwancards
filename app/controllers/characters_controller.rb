@@ -6,6 +6,7 @@ class CharactersController < ApplicationController
   include Paginated
   include Filtered
   include ProgressMarks
+
   filtered_by :q
 
   PER_PAGE = 96

@@ -26,6 +26,17 @@ RSpec.describe "Sentence browsing" do
       attribution: "Press."
     )
   end
+  let!(:easy_spoken) { sentence("我很好", source: colloquial, difficulty: 100, tocfl: 3, freq: 2) }
+  let!(:mid_press) { sentence("今天天氣很好嗎", source: publicistic, difficulty: 400, tocfl: 4, freq: 4) }
+  let!(:hard_press) do
+    sentence(
+      "這個週末我打算去臺北車站附近逛逛",
+      source: publicistic,
+      difficulty: 900,
+      tocfl: 7,
+      freq: 8
+    )
+  end
 
   def sentence(text, source:, difficulty:, tocfl: nil, freq: nil)
     lexeme = Lexeme.new(kind: :sentence, text:, data: {"difficulty" => difficulty})
@@ -44,18 +55,6 @@ RSpec.describe "Sentence browsing" do
       source_ids: [source.id]
     )
     lexeme
-  end
-
-  let!(:easy_spoken) { sentence("我很好", source: colloquial, difficulty: 100, tocfl: 3, freq: 2) }
-  let!(:mid_press) { sentence("今天天氣很好嗎", source: publicistic, difficulty: 400, tocfl: 4, freq: 4) }
-  let!(:hard_press) do
-    sentence(
-      "這個週末我打算去臺北車站附近逛逛",
-      source: publicistic,
-      difficulty: 900,
-      tocfl: 7,
-      freq: 8
-    )
   end
 
   def shown

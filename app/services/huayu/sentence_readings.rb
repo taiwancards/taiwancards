@@ -11,7 +11,7 @@ module Huayu
     end
 
     def call(sentences, pins: {})
-      texts = Array(sentences).map(&:to_s).uniq.reject(&:blank?)
+      texts = Array(sentences).map(&:to_s).uniq.compact_blank
       return {} if texts.empty?
 
       chunks = texts.map { |text| SpokenReading.resplit(@analyzer.segment(text)) }
@@ -131,7 +131,7 @@ module Huayu
     def known?(text) = spoken(text).present?
 
     def preload(tokens)
-      wanted = (tokens + tokens.flat_map(&:chars)).uniq.select { |text| text.match?(HAN) }
+      wanted = (tokens + tokens.flat_map(&:chars)).uniq.grep(HAN)
       @lexemes = SpokenReading.lexemes_for(wanted)
       unknown = tokens.uniq.select { |token| token.length > 1 && token.match?(HAN) && !known?(token) }
       inside = unknown.flat_map { |token| SpokenReading.substrings(token) }.uniq - @lexemes.keys

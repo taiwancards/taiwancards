@@ -31,7 +31,7 @@ export default class extends Controller {
     }
     this.onlineHandler = () => this.drain();
     window.addEventListener("online", this.onlineHandler);
-    this.drain();
+    void this.drain();
   }
 
   disconnect() {

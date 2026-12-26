@@ -114,7 +114,11 @@ module Pronunciation
     def candidates
       weak = weak_ids
       ready = ready_entries(weak)
-      ordered = ready.length >= SIZE ? weak : (weak + fresh_ids).uniq.first(beginner? ? BEGINNER_POOL + SIZE : POOL)
+      ordered = if ready.length >= SIZE
+        weak
+      else
+        (weak + fresh_ids).uniq.first(beginner? ? BEGINNER_POOL + SIZE : POOL)
+      end
       loaded = entries_for(ordered, weak)
       known = loaded.to_set { |entry| entry[:id] }
 
@@ -250,6 +254,7 @@ module Pronunciation
     end
 
     RECENT = 4
+    private_constant :RECENT
 
     def diversify(entries, seeds)
       state = {used: Hash.new(0), recent: [], picked: [], turn: 0}

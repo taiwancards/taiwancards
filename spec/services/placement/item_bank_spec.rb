@@ -27,12 +27,12 @@ RSpec.describe Placement::ItemBank do
 
   def characters
     [
-      ["媽", "mother", "mā", "ㄇㄚ"],
-      ["麻", "hemp", "má", "ㄇㄚˊ"],
-      ["馬", "horse", "mǎ", "ㄇㄚˇ"],
-      ["罵", "scold", "mà", "ㄇㄚˋ"],
-      ["八", "eight", "bā", "ㄅㄚ"],
-      ["爸", "dad", "bà", "ㄅㄚˋ"]
+      %w[媽 mother mā ㄇㄚ],
+      %w[麻 hemp má ㄇㄚˊ],
+      %w[馬 horse mǎ ㄇㄚˇ],
+      %w[罵 scold mà ㄇㄚˋ],
+      %w[八 eight bā ㄅㄚ],
+      %w[爸 dad bà ㄅㄚˋ]
     ]
       .each_with_index
       .map { |(text, meaning, pinyin, zhuyin), i| character(text, meaning, pinyin, zhuyin, freq: i + 1) }
@@ -47,11 +47,13 @@ RSpec.describe Placement::ItemBank do
 
   def voices(clips = {}) = allow(Huayu::CnsVoice).to(receive(:table).and_return(clips))
 
-  def moe_clips = allow(Huayu::MoeAudio).to(
-    receive(:for).and_return(
-      Huayu::MoeAudio::Clip.new(scope: "words", id: "ABCD12", head_ms: 0, zhuyin: nil, pinyin: nil)
+  def moe_clips
+    allow(Huayu::MoeAudio).to(
+      receive(:for).and_return(
+        Huayu::MoeAudio::Clip.new(scope: "words", id: "ABCD12", head_ms: 0, zhuyin: nil, pinyin: nil)
+      )
     )
-  )
+  end
 
   def clips_for_every_text
     allow(Huayu::ListeningClips).to(receive(:for_text)) { |text|
@@ -90,7 +92,7 @@ RSpec.describe Placement::ItemBank do
     end
 
     it "samples across the level instead of always asking the same word first" do
-      expect(draws("lexis").map { |row| row["lexeme_id"] }.uniq.length).to(be > 3)
+      expect(draws("lexis").pluck("lexeme_id").uniq.length).to(be > 3)
     end
 
     it "never repeats an excluded lexeme or item" do
@@ -98,7 +100,7 @@ RSpec.describe Placement::ItemBank do
 
       again = draws("lexis", exclude_ids: [seen["lexeme_id"]], exclude_keys: [seen["id"]])
 
-      expect(again.map { |row| row["id"] }).not_to(include(seen["id"]))
+      expect(again.pluck("id")).not_to(include(seen["id"]))
     end
 
     it "falls back to a neighboring grade and returns nothing when none can build choices" do
@@ -143,7 +145,7 @@ RSpec.describe Placement::ItemBank do
     8.times { |i| word("詞#{i}", "meaning #{i}", freq: i + 1) }
     word("受限", "restricted", freq: 1, restricted: true)
 
-    expect(Lexeme.where(id: draws("lexis").map { |row| row["lexeme_id"] }).pluck(:restricted)).to(all(be(false)))
+    expect(Lexeme.where(id: draws("lexis").pluck("lexeme_id")).pluck(:restricted)).to(all(be(false)))
   end
 
   describe "listening to words" do
@@ -195,7 +197,7 @@ RSpec.describe Placement::ItemBank do
       loose = sentence("我們一起去吃晚飯吧。", {"en" => "Loose."}, level: 3, exact: false)
       allow(described_class).to(receive(:rejected).and_return(Set["我今天在家一次。"]))
 
-      ids = draws("sentences", 20, grade: 3).map { |row| row["lexeme_id"] }
+      ids = draws("sentences", 20, grade: 3).pluck("lexeme_id")
 
       expect(ids.length).to(eq(20))
       expect(ids).not_to(include(short.id, loose.id, Lexeme.find_by(text: "我今天在家一次。").id))

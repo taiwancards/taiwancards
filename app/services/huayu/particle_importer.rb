@@ -8,7 +8,8 @@ module Huayu
     OWNED = %w[rank corpus family sole_sense grammar by_head variants force body warning senses examples].freeze
 
     Result = Data.define(:imported, :skipped, :dropped)
-    Invalid = Class.new(StandardError)
+    class Invalid < StandardError
+    end
 
     def initialize(path: PATH)
       @path = path
@@ -51,17 +52,17 @@ module Huayu
         .visible_to(nil)
         .where(kind: :sentence, text: texts)
         .pluck(:text, :public_id)
-        .reject { |text, _| rejected.include?(text) }
+        .reject { |row| rejected.include?(row.first) }
         .to_h
     end
 
     def problems_in(entry, sentences)
-      keys = Array(entry["senses"]).map { |sense| sense["key"] }
+      keys = Array(entry["senses"]).pluck("key")
       problems = []
       problems << "#{entry["text"]}: a sense key is used twice" if keys.uniq.size != keys.size
       Array(entry["examples"]).each do |row|
         label = "#{entry["text"]}: #{row["zh"]}"
-        if (keys.any? || row["sense"].present?) && !keys.include?(row["sense"])
+        if (keys.any? || row["sense"].present?) && keys.exclude?(row["sense"])
           problems << "#{label}: no sense #{row["sense"].inspect}"
         end
 
@@ -114,7 +115,7 @@ module Huayu
     end
 
     def localized(entry, key)
-      Locales::STORED.to_h { |stored| [stored, entry["#{key}_#{stored}"]] }.compact_blank.presence
+      Locales::STORED.index_with { |stored| entry["#{key}_#{stored}"] }.compact_blank.presence
     end
   end
 end

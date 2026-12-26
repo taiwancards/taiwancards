@@ -21,11 +21,11 @@ class ScanJob < ApplicationJob
     finished = scan.finish!(text:, legibility: reading.legibility, changed:, usage: reading.usage)
     Scans::Credentials.succeeded(reader.key)
     analyze(scan) if finished
-  rescue Scans::Recognizer::Failure => failure
-    scan&.fail!(failure.code, usage: failure.usage)
-    Scans::Incidents.report(failure, reader&.key)
-  rescue StandardError => error
-    Rails.logger.error("scan #{scan_id} failed: #{error.class.name}")
+  rescue Scans::Recognizer::Failure => e
+    scan&.fail!(e.code, usage: e.usage)
+    Scans::Incidents.report(e, reader&.key)
+  rescue StandardError => e
+    Rails.logger.error("scan #{scan_id} failed: #{e.class.name}")
     scan&.fail!("unavailable")
   end
 
@@ -33,7 +33,7 @@ class ScanJob < ApplicationJob
 
   def analyze(scan)
     scan.analyze!
-  rescue StandardError => error
-    Rails.logger.error("scan #{scan.id} analysis failed: #{error.class.name}")
+  rescue StandardError => e
+    Rails.logger.error("scan #{scan.id} analysis failed: #{e.class.name}")
   end
 end

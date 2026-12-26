@@ -10,6 +10,7 @@ RSpec.describe "The answer rules of the course tasks" do
       File.executable?(path)
     }
   }
+  let(:chunks) { %w[安安 妳 也 是 臺中 人 嗎] }
 
   def evaluate(expression)
     skip("bun is not installed") unless bun
@@ -19,8 +20,6 @@ RSpec.describe "The answer rules of the course tasks" do
 
     JSON.parse(output.lines.last)
   end
-
-  let(:chunks) { %w[安安 妳 也 是 臺中 人 嗎] }
 
   def solved(placed) = evaluate("orderSolved(#{placed.to_json}, #{chunks.to_json})")
 

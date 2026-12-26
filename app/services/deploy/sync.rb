@@ -9,7 +9,7 @@ module Deploy
       end
     end
 
-    def initialize(scope: ENV["SYNC_SCOPE"], io: $stdout)
+    def initialize(scope: ENV.fetch("SYNC_SCOPE", nil), io: $stdout)
       @scope = scope
       @io = io
       @ran = []
@@ -70,7 +70,7 @@ module Deploy
 
     def attempt(name, recover: true)
       yield
-    rescue => e
+    rescue StandardError => e
       @failed << "#{name} (#{e.class})"
       warn("deploy:sync step #{name} failed: #{e.class}: #{e.message}")
       recover_connection if recover
@@ -89,7 +89,7 @@ module Deploy
     def recover_connection
       ActiveRecord::Base.connection.verify!
       MaintenanceWindow.open!
-    rescue => e
+    rescue StandardError => e
       warn("deploy:sync could not restore the database connection: #{e.class}: #{e.message}")
     end
   end

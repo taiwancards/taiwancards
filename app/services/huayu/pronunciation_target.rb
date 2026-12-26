@@ -29,7 +29,7 @@ module Huayu
     def segments
       @segments ||= begin
         stored = @lexeme.data["segments"]
-        (stored.is_a?(Array) && stored.any?) ? stored : Huayu::TextAnalyzer.new.segment(@lexeme.text)
+        stored.is_a?(Array) && stored.any? ? stored : Huayu::TextAnalyzer.new.segment(@lexeme.text)
       end
     end
 

@@ -44,7 +44,7 @@ module Huayu
           text = row["text"].to_s
           next if text.empty?
 
-          glosses = LOCALES.to_h { |key| [key, row[key].to_s.strip] }.compact_blank
+          glosses = LOCALES.index_with { |key| row[key].to_s.strip }.compact_blank
           all[text] = glosses.merge(all.fetch(text, {})) if glosses.any?
         end
       end
@@ -52,7 +52,7 @@ module Huayu
 
     def rows_in(path)
       parsed = JSON.parse(path.read)
-      return parsed.filter_map { |row| row if row.is_a?(Hash) } if parsed.is_a?(Array)
+      return parsed.grep(Hash) if parsed.is_a?(Array)
 
       parsed.filter_map { |text, data| data.merge("text" => text) if data.is_a?(Hash) }
     end

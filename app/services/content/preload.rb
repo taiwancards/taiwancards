@@ -15,7 +15,7 @@ module Content
     }.freeze
 
     Result = Data.define(:warmed, :failed) do
-      def to_s = "preload: #{warmed} caches warmed#{failed.zero? ? "" : ", #{failed} unavailable"}"
+      def to_s = "preload: #{warmed} caches warmed#{", #{failed} unavailable" unless failed.zero?}"
     end
 
     def call

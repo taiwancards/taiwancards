@@ -97,7 +97,7 @@ RSpec.describe "Official TOCFL practice sets" do
     Huayu::TocflPapers.reset!
   end
 
-  def page = Nokogiri::HTML(response.body)
+  def page = response.parsed_body
 
   context("as a guest", :no_auth) do
     it "keeps the mock tests first in a band and folds the sets by kind and question type" do

@@ -14,7 +14,7 @@ RSpec.describe "What a deck drills" do
       end
   end
 
-  def page = Nokogiri::HTML(response.body)
+  def page = response.parsed_body
 
   def settings(**collection) = patch(my_desk_path(deck), params: {collection:})
 
@@ -26,7 +26,7 @@ RSpec.describe "What a deck drills" do
 
       deck.add_lexemes([weather.id])
       get(my_desk_path(deck))
-      expect(page.css("input[name='collection[scope]']").map { |input| input["value"] })
+      expect(page.css("input[name='collection[scope]']").pluck("value"))
         .to(eq(%w[cards cards_and_characters characters]))
       expect(page.at_css("input[name='collection[scope]'][checked]")["value"]).to(eq("cards"))
     end
@@ -34,7 +34,7 @@ RSpec.describe "What a deck drills" do
     it "shows recognition and recall ticked and examples on for a deck never configured" do
       get(my_desk_path(deck))
 
-      ticked = page.css("input[name='collection[facets][]'][checked]").map { |input| input["value"] }
+      ticked = page.css("input[name='collection[facets][]'][checked]").pluck("value")
       expect(ticked).to(eq(%w[recognition production]))
       expect(page.at_css("input#desk-examples")["checked"]).to(be_present)
     end
@@ -72,14 +72,13 @@ RSpec.describe "What a deck drills" do
   end
 
   describe "the study cards" do
-    let!(:example) do
+    before do
       create(:lexeme, :sentence, text: "今天的天氣很好。", meanings: {"en" => "The weather is nice today."})
         .tap do |row|
           SentenceWord.create!(sentence: row, lexeme: weather, gdex: 5)
         end
+      deck.add_lexemes([weather.id])
     end
-
-    before { deck.add_lexemes([weather.id]) }
 
     it "shows the example and the gapped hint by default" do
       deck.update!(settings: {"facets" => %w[production]})

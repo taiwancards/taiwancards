@@ -45,7 +45,7 @@ module Study
     end
 
     def components_for(primary, ids)
-      return [] if (@facets & COMPONENT_FACETS).empty?
+      return [] unless @facets.intersect?(COMPONENT_FACETS)
 
       parents = primary.reject(&:character?).map(&:id)
       return [] if parents.empty?

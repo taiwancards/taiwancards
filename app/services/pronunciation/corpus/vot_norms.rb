@@ -40,7 +40,7 @@ module Pronunciation
 
         keys.each do |key|
           initial = initial_of(key)
-          next if initial.nil? || initial.empty?
+          next if initial.blank?
 
           Tokens.each(key, source) do |row|
             out[initial] << row["vot_ms"] if row["vot_ms"] && row["vot_reliable"] && ClipGate.good?(row)
@@ -57,9 +57,9 @@ module Pronunciation
 
       def for_rows(key, rows)
         initial = initial_of(key)
-        return :own if initial.nil? || initial.empty?
+        return :own if initial.blank?
 
-        blend(initial, Acoustic::Templates.stat(rows.select { |r| r["vot_reliable"] }.map { |r| r["vot_ms"] }))
+        blend(initial, Acoustic::Templates.stat(rows.select { |r| r["vot_reliable"] }.pluck("vot_ms")))
       end
 
       def blend(initial, own)

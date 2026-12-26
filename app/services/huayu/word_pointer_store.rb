@@ -7,7 +7,7 @@ module Huayu
     Entry = Data.define(:text, :zhuyin, :pinyin, :equivalents, :share)
 
     class << self
-      def texts = read.map(&:text).to_set
+      def texts = read.to_set(&:text)
     end
   end
 end

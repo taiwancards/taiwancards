@@ -179,9 +179,9 @@ RSpec.describe Textbook::LexemeImporter do
       described_class.new.call
 
       char = Lexeme.find_by!(kind: :character, text: "長")
-      expect(char.reading_set.map { |r| r["pinyin"] }).to(contain_exactly("zhǎng", "cháng"))
+      expect(char.reading_set.pluck("pinyin")).to(contain_exactly("zhǎng", "cháng"))
       expect(char.parent_links.map { |link| [link.reading, link.parent.text] })
-        .to(contain_exactly(["zhǎng", "長大"], ["cháng", "延長"]))
+        .to(contain_exactly(%w[zhǎng 長大], %w[cháng 延長]))
     end
   end
 end

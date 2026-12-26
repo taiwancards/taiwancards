@@ -7,6 +7,6 @@
       - radical = Huayu::Cangjie::KEYS[letter]
       button.cj-key[
         type="button" class="cj-family-#{cangjie_group_for(letter)&.id}" tabindex="-1" aria-label="#{radical} #{letter.upcase}"
-        data-key=letter data-radical=radical data-untaught=(taught && taught.exclude?(letter)) data-action=action *attrs ]
+        data-key=letter data-radical=radical data-untaught=taught&.exclude?(letter) data-action=action *attrs ]
         span.cj-key-main lang="zh-TW" = radical
         span.cj-key-latin.uppercase = letter

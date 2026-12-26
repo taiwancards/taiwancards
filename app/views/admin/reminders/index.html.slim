@@ -34,8 +34,8 @@
           tr
             td.px-3.py-2 = row.trigger
             td class=cell = row.sent
-            td class=cell = share.(row.clicked, row.sent)
-            td class=cell = share.(row.returned, row.sent)
+            td class=cell = share.call(row.clicked, row.sent)
+            td class=cell = share.call(row.returned, row.sent)
             td class=cell = row.click_hours ? row.click_hours.round(1) : "—"
             td class=cell = row.failed
 
@@ -55,5 +55,5 @@
               td.px-3.py-2.tabular-nums = delivery.count
               td.whitespace-nowrap.px-3.py-2
                 = delivery.sent_at ? l(delivery.sent_at, format: :short) : (delivery.error.presence || t("admin.reminders.pending"))
-              td.whitespace-nowrap.px-3.py-2 = hours.(delivery.sent_at, delivery.clicked_at)
+              td.whitespace-nowrap.px-3.py-2 = hours.call(delivery.sent_at, delivery.clicked_at)
               td.px-3.py-2 = @returned.include?(delivery.id) ? "✓" : "—"

@@ -47,7 +47,7 @@ class Scan < ApplicationRecord
   end
 
   def fail!(failure, usage: {})
-    settle(IN_FLIGHT, state: :failed, failure:, counted: !REFUNDED.include?(failure), **usage)
+    settle(IN_FLIGHT, state: :failed, failure:, counted: REFUNDED.exclude?(failure), **usage)
   end
 
   def pending? = IN_FLIGHT.include?(state)

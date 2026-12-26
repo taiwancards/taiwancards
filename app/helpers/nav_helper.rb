@@ -318,11 +318,15 @@ module NavHelper
     when "classes"
       [desks_path, triage_path, dict_path]
     when "guided"
-      current_user.level_grade.zero? ? [zhuyin_training_path, course_path, pronunciation_path] : [
-        course_path,
-        graded_path,
-        pronunciation_path
-      ]
+      if current_user.level_grade.zero?
+        [zhuyin_training_path, course_path, pronunciation_path]
+      else
+        [
+          course_path,
+          graded_path,
+          pronunciation_path
+        ]
+      end
     else
       []
     end

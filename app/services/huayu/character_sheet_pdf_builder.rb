@@ -117,7 +117,6 @@ module Huayu
               yield(shell, sheet)
             end
           end
-
         rescue StandardError
           queue.clear
           raise
@@ -211,7 +210,7 @@ module Huayu
     end
 
     def marked?(page)
-      words = page.css("word").map { |word| [word.text, *%w[xmin ymin ymax].map { |side| word[side].to_f }] }
+      words = page.css("word").map { |word| [word.text, word["xmin"].to_f, word["ymin"].to_f, word["ymax"].to_f] }
       *rest, first, second, third = words.sort_by { |_, _, top, _| top }
       foot = [first, second, third].compact.sort_by { |_, left, *| left }
       return false unless foot.map(&:first) == MARK.split

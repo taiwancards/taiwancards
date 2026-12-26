@@ -7,9 +7,11 @@ RSpec.describe "Links in newsletters sent before one-time links", :no_auth do
   let(:newsletter) { Newsletter.create!(subject_ru: "Новости", body_ru: "<div>x</div>") }
   let(:delivery) { NewsletterDelivery.create!(newsletter:, user: reader, locale: "ru", sent_at: Time.current) }
 
-  def legacy_click(url) = Newsletters::Tracking
-    .verifier
-    .generate([delivery.id, url], purpose: Newsletters::Tracking::PURPOSE)
+  def legacy_click(url)
+    Newsletters::Tracking
+      .verifier
+      .generate([delivery.id, url], purpose: Newsletters::Tracking::PURPOSE)
+  end
 
   it "counts a click and lands the reader in the app" do
     token = legacy_click("http://www.example.com/ru/pronunciation")

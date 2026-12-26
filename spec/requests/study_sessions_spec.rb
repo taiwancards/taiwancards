@@ -29,14 +29,14 @@ RSpec.describe "Study sessions" do
 
     get("/study", params: {mode: "cram", size: 1})
 
-    links = Nokogiri::HTML5(response.body).css("[data-swipe-card-target='back'] a[data-no-swipe]").pluck("href")
+    links = response.parsed_body.css("[data-swipe-card-target='back'] a[data-no-swipe]").pluck("href")
     expect(links).to(include(a_string_ending_with("/pairs/hui-neng-keyi")))
   end
 
   it "leaves the bottom tab bar off the study screen so the answer buttons stay free on a phone" do
     get("/study", params: {mode: "cram", size: 3})
 
-    expect(Nokogiri::HTML5(response.body).at_css("nav.fixed.bottom-0")).to(be_nil)
+    expect(response.parsed_body.at_css("nav.fixed.bottom-0")).to(be_nil)
   end
 
   it "grades the shown facet on review and advances the queue" do

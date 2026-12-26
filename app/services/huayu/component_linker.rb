@@ -66,6 +66,7 @@ module Huayu
     end
 
     WORD_POSITION_OFFSET = 1000
+    private_constant :WORD_POSITION_OFFSET
 
     def link_words(words)
       analyzer = TextAnalyzer.new

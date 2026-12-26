@@ -18,6 +18,14 @@ class ScansController < ApplicationController
   rate_limit(to: 30, within: 5.minutes, only: :words, name: "scan-words", with: -> { head(:too_many_requests) })
   rate_limit(to: 60, within: 5.minutes, only: :update, name: "scan-edit", with: -> { head(:too_many_requests) })
 
+  def show
+    scan = current_user.scans.find_by(id: numeric_id(params[:id]))
+    return head(:not_found) if scan.nil?
+
+    scan.fail!("interrupted") if scan.overdue?
+    render(json: Scans::Reply.new(scan).as_json)
+  end
+
   def new
     Scan.purge_expired
     @panel = Scans::Panel.new(current_user)
@@ -35,14 +43,6 @@ class ScansController < ApplicationController
       json: {poll: scan_path(result.scan, locale: nil), **Scans::Allowance.new(current_user).to_h},
       status: :accepted
     )
-  end
-
-  def show
-    scan = current_user.scans.find_by(id: numeric_id(params[:id]))
-    return head(:not_found) if scan.nil?
-
-    scan.fail!("interrupted") if scan.overdue?
-    render(json: Scans::Reply.new(scan).as_json)
   end
 
   def update

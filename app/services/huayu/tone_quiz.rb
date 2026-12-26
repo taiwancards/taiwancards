@@ -90,7 +90,7 @@ module Huayu
     end
 
     def bare(part)
-      part["zhuyin"].to_s.gsub(/[#{ReadingForms::ZHUYIN_TONES}]/, "")
+      part["zhuyin"].to_s.gsub(/[#{ReadingForms::ZHUYIN_TONES}]/o, "")
     end
 
     def digest(tones)

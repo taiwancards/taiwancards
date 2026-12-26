@@ -14,9 +14,11 @@ module Textbook
 
       def answers = lines.flat_map { |line| Textbook::Cloze.answers(line.zh) }
 
-      def offsets = lines.map { |line| Textbook::Cloze.answers(line.zh).size }.reduce([0]) { |sums, size|
-        sums << sums.last + size
-      }
+      def offsets
+        lines.map { |line| Textbook::Cloze.answers(line.zh).size }.reduce([0]) { |sums, size|
+          sums << (sums.last + size)
+        }
+      end
     end
 
     Order = Data.define(:prompt, :tiles, :decoys, :accept, :tail, :ru, :note, :seed) do

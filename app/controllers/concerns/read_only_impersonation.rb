@@ -36,7 +36,7 @@ module ReadOnlyImpersonation
   def refuse_impersonated_change
     message = t("admin.impersonation_read_only")
     if request.format.html? || request.format.turbo_stream?
-      redirect_back(fallback_location: root_path, alert: message, status: :see_other)
+      redirect_back_or_to(root_path, alert: message, status: :see_other)
     else
       render(json: {error: message}, status: :forbidden)
     end

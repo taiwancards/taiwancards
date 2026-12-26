@@ -85,7 +85,7 @@ module HanziHelper
             lang: I18n.locale
           )
         elsif char == skip || !char.match?(HAN)
-          char == "？" || char == "?" ? "".html_safe : char
+          ["？", "?"].include?(char) ? "".html_safe : char
         else
           link_to(
             char,

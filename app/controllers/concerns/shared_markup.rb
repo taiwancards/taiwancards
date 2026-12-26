@@ -4,7 +4,7 @@ module SharedMarkup
   private
 
   def shared_partial(partial, *key, shared: true)
-    draw = lambda do
+    draw = -> do
       locals = block_given? ? yield : {}
       view_context.render(partial:, locals:)
     end

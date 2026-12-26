@@ -14,7 +14,7 @@ async function download(url, bytes, signal, progress) {
   const file = new Uint8Array(bytes);
   let received = 0;
 
-  for (;;) {
+  while (true) {
     const { done, value } = await reader.read();
     if (done) break;
 

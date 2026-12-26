@@ -23,6 +23,7 @@ module Huayu
       "notice" => "items",
       "text" => "paragraphs"
     }.freeze
+    FORM_ROLES = %w[field row].freeze
     CAPTIONS = %w[about place].freeze
     SIDES = %w[me other].freeze
     LINK_TYPES = %w[culture everyday phrases notices metro calendar medicine].freeze
@@ -163,7 +164,7 @@ module Huayu
       parts = CourseBlocks.parts(block)
       if key && Array.wrap(block[key]).empty?
         problem("#{where}: no #{key}")
-      elsif block["kind"] == "form" && parts.none? { |part| %w[field row].include?(part["role"]) }
+      elsif block["kind"] == "form" && parts.none? { |part| part["role"].in?(FORM_ROLES) }
         problem("#{where}: a form needs fields or rows")
       end
 
@@ -180,7 +181,7 @@ module Huayu
     def check_row(part, spot)
       options = Array(part["options"])
       ticked = part["ticked"]
-      problem("#{spot}: options must be Mandarin strings") unless options.all? { |option| option.is_a?(String) }
+      problem("#{spot}: options must be Mandarin strings") unless options.all?(String)
       return if ticked.nil? || ticked == true || ticked == false || ticked.is_a?(Integer)
 
       problem("#{spot}: ticks #{ticked.inspect}, not one of its options") unless (Array(ticked) - options).empty?
@@ -256,7 +257,7 @@ module Huayu
             *Array(entry["also"]).map { |row| row.values_at("domain", "tag") }
           ]
         }
-        .select { |_area, tag| tag.present? }
+        .reject { |pair| pair.last.blank? }
         .to_set
     end
 

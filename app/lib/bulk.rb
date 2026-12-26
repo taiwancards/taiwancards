@@ -71,6 +71,7 @@ module Bulk
     end
 
     ESCAPES = {"\\" => "\\\\", "\t" => "\\t", "\n" => "\\n", "\r" => "\\r"}.freeze
+    private_constant :ESCAPES
 
     def encode(value)
       case value

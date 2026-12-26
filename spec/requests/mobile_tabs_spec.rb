@@ -13,7 +13,7 @@ RSpec.describe "Customizable bottom tabs" do
     get("/desk")
 
     expect(bottom_nav).to(include(desk_path, desks_path, pronunciation_path))
-    expect(bottom_nav.scan(/<a /).size).to(eq(NavHelper::MOBILE_TAB_SLOTS))
+    expect(bottom_nav.scan("<a ").size).to(eq(NavHelper::MOBILE_TAB_SLOTS))
     expect(response.body).to(include("href=\"#{menu_path}\""))
   end
 
@@ -28,7 +28,7 @@ RSpec.describe "Customizable bottom tabs" do
       get("/desk")
 
       expect(bottom_nav).to(include(desk_path, *paths))
-      expect(bottom_nav.scan(/<a /).size).to(eq(NavHelper::MOBILE_TAB_SLOTS))
+      expect(bottom_nav.scan("<a ").size).to(eq(NavHelper::MOBILE_TAB_SLOTS))
     end
   end
 
@@ -74,7 +74,7 @@ RSpec.describe "Customizable bottom tabs" do
     get("/desk")
 
     expect(bottom_nav).to(include(desk_path))
-    expect(bottom_nav.scan(/<a /).size).to(eq(NavHelper::MOBILE_TAB_SLOTS))
+    expect(bottom_nav.scan("<a ").size).to(eq(NavHelper::MOBILE_TAB_SLOTS))
   end
 
   it "never shows more than the available slots" do
@@ -83,7 +83,7 @@ RSpec.describe "Customizable bottom tabs" do
 
     get("/desk")
 
-    expect(bottom_nav.scan(/<a /).size).to(eq(NavHelper::MOBILE_TAB_SLOTS))
+    expect(bottom_nav.scan("<a ").size).to(eq(NavHelper::MOBILE_TAB_SLOTS))
   end
 
   it "saves the choice from the profile, capped at the slot count" do

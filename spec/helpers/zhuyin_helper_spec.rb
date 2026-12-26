@@ -51,8 +51,8 @@ RSpec.describe ZhuyinHelper do
     it "answers from the clips that exist in public/zhuyin" do
       on_disk = ZhuyinHelper::CLIP_DIR.glob("*.opus").map { |path| path.basename(".opus").to_s }
 
-      expect(ZhuyinHelper.clip_symbols).to(be_frozen)
-      expect(ZhuyinHelper.clip_symbols.to_a).to(match_array(on_disk))
+      expect(described_class.clip_symbols).to(be_frozen)
+      expect(described_class.clip_symbols.to_a).to(match_array(on_disk))
       expect(helper.zhuyin_clips("ㄅㄚˋ")).to(eq([["ㄅ", "/zhuyin/ㄅ.opus"], ["ㄚ", "/zhuyin/ㄚ.opus"]]))
     end
   end
@@ -76,6 +76,6 @@ RSpec.describe ZhuyinHelper do
     zhuyin = helper.said_text("眉角角", zhuyin: "ㄇㄟˊ ㄐㄧㄠˇ ㄐㄧㄠˇ")
 
     expect(Nokogiri::HTML.fragment(pinyin).css(".tone-base.tone-base-latin").map(&:text)).to(eq(["ˇ"]))
-    expect(Nokogiri::HTML.fragment(zhuyin).css(".tone-base").map { |mark| mark["class"] }).to(eq(["tone-base"]))
+    expect(Nokogiri::HTML.fragment(zhuyin).css(".tone-base").pluck("class")).to(eq(["tone-base"]))
   end
 end

@@ -1,7 +1,10 @@
-inherit_from: .rubocop.yml
-
 AllCops:
-  NewCops: disable
+  DisabledByDefault: true
+  SuggestExtensions: false
+
+Layout/SpaceInsideHashLiteralBraces:
+  Enabled: true
+  EnforcedStyle: no_space
 
 Style/MethodCallWithArgsParentheses:
   Enabled: true
@@ -13,13 +16,3 @@ Style/MethodCallWithArgsParentheses:
     - puts
     - raise
     - yield
-
-Layout/LineLength:
-  Max: 120
-
-Layout/SpaceInsideArrayLiteralBrackets:
-  Enabled: false
-Layout/SpaceInsideHashLiteralBraces:
-  Enabled: false
-Layout/SpaceInLambdaLiteral:
-  Enabled: false

@@ -219,7 +219,7 @@ module Huayu
     def sentence_level = [@level, SENTENCE_LEVEL].max
 
     def level_texts
-      @level_set ||= listed.filter_map { |row, grade| row["traditional"] if grade == @level }.to_set
+      @level_texts ||= listed.filter_map { |row, grade| row["traditional"] if grade == @level }.to_set
     end
 
     def listed
@@ -292,7 +292,7 @@ module Huayu
 
     def everyday_words
       everyday_rows
-        .select { |text, data, english| everyday_word?(data, english) }
+        .select { |_text, data, english| everyday_word?(data, english) }
         .map(&:first)
     end
 
@@ -300,7 +300,7 @@ module Huayu
       data["tier"].to_i == 1 &&
         data["lat"].nil? &&
         data["register"] == NEUTRAL &&
-        !FOREIGN_DOMAINS.include?(data["domain"]) &&
+        FOREIGN_DOMAINS.exclude?(data["domain"]) &&
         !intimate_or_rude?(data) &&
         (!english.to_s.match?(NAMED) || NAMED_DOMAINS.include?(data["domain"]))
     end
@@ -310,7 +310,7 @@ module Huayu
     end
 
     def notice_words
-      titles = TaiwanNotices.all.map(&:zh).compact
+      titles = TaiwanNotices.all.filter_map(&:zh)
       Lexeme.where(kind: :word, restricted: false, text: titles).distinct.pluck(:text)
     end
 
@@ -319,7 +319,7 @@ module Huayu
         tiers.cover?(data["tier"].to_i) &&
           data["lat"].nil? &&
           !intimate_or_rude?(data) &&
-          !LIFE_EXCLUDED_DOMAINS.include?(data["domain"])
+          LIFE_EXCLUDED_DOMAINS.exclude?(data["domain"])
       end
 
       (novice_words + sign_words + everyday.map(&:first)).to_set
@@ -396,7 +396,7 @@ module Huayu
 
       own = own_reading(lexeme, every, headline)
       readings = listed ? every : merged(every, own)
-      grouped = readings.to_h { |reading| [reading, []] }
+      grouped = readings.index_with { |_reading| [] }
       exact, loose = pool.partition { |word|
         readings.any? { |candidate| syllable(word, char) == candidate["zhuyin"] }
       }
@@ -465,7 +465,7 @@ module Huayu
       return false if ChinaGuard.marker?(text) || marker_words.include?(text) || unfit_words.include?(text)
       return false if word.chengyu || excluded_words.include?(text) || text.match?(TAI_FOR_TAIWAN)
 
-      !(named?(word) && !text.include?(TAIWAN) && grade(word) > NAMED_LEVEL)
+      !(named?(word) && text.exclude?(TAIWAN) && grade(word) > NAMED_LEVEL)
     end
 
     def usable?(word)
@@ -527,7 +527,7 @@ module Huayu
         life_first.include?(word.text) ? 1 : 2
       end
 
-      outside = word.text.scan(HAN).any? { |char| !@inside.include?(char) } ? 1 : 0
+      outside = word.text.scan(HAN).any? { |char| @inside.exclude?(char) } ? 1 : 0
       rank = word.freq_rank || colloquial_rank(word.text)&.+(COLLOQUIAL_OFFSET) || UNRANKED
       [bucket, outside, level || UNGRADED, rank, word.text]
     end
@@ -536,8 +536,8 @@ module Huayu
       choices = DATA.value.fetch("sentences", {})
       chosen = Lexeme.where(kind: :sentence, text: choices.values.compact).index_by(&:text)
       automatic = sentence_pools(chars.reject { |char| choices.key?(char) }, lexemes, words)
-      chars.to_h do |char|
-        [char, choices.key?(char) ? chosen[choices[char]] : automatic[char]&.first]
+      chars.index_with do |char|
+        choices.key?(char) ? chosen[choices[char]] : automatic[char]&.first
       end
     end
 
@@ -546,8 +546,8 @@ module Huayu
 
       inside = characters.to_set
       own = Lexeme.where(kind: :word, text: chars).group_by(&:text)
-      targets = chars.to_h { |char|
-        [char, [lexemes[char], *own[char], *words[char].flat_map { |group| group[1] }.grep(Lexeme)].map(&:id)]
+      targets = chars.index_with { |char|
+        [lexemes[char], *own[char], *words[char].flat_map { |group| group[1] }.grep(Lexeme)].map(&:id)
       }
       rejected = SentenceRejectStore.texts
       candidates = Lexeme
@@ -573,7 +573,7 @@ module Huayu
 
     def fit_sentence?(sentence, rejected)
       text = sentence.text
-      !rejected.include?(text) &&
+      rejected.exclude?(text) &&
         sentence.data["taiwan"] != false &&
         SENTENCE_LENGTH.cover?(text.scan(HAN).size) &&
         !ChinaGuard.marker?(text) &&
@@ -586,7 +586,7 @@ module Huayu
     def sentence_order(sentence, inside)
       han = sentence.text.scan(HAN)
       [
-        han.count { |char| !inside.include?(char) },
+        han.count { |char| inside.exclude?(char) },
         sentence.data.key?("audio") ? 0 : 1,
         (han.size - SENTENCE_CENTER).abs / 3,
         sentence.id
@@ -672,7 +672,7 @@ module Huayu
 
       text = DATA.value.dig("fragments", char)
       text = segment_around(char, sentence.text) unless text && sentence.text.include?(text)
-      return if text.nil? || text.scan(HAN).size < 2 || !sentence.text.include?(text)
+      return if text.nil? || text.scan(HAN).size < 2 || sentence.text.exclude?(text)
 
       line = SentenceReadings.new(analyzer:).call([text])[text]
       line &&

@@ -104,12 +104,14 @@ module Huayu
           symbols: Array(row["symbols"]).freeze,
           words: Array(row["words"]).map { |word| Word.new(zh: word["zh"].to_s, glosses: word.except("zh")) }.freeze,
           capsule: row["capsule"].to_h,
-          phrase: phrase["zh"].present? ? Phrase.new(
-            zh: phrase["zh"],
-            zhuyin: phrase["zhuyin"].to_s,
-            translations: phrase.except("zh", "zhuyin")
-          ) : nil
+          phrase: phrase_of(phrase)
         )
+      end
+
+      def phrase_of(row)
+        return if row["zh"].blank?
+
+        Phrase.new(zh: row["zh"], zhuyin: row["zhuyin"].to_s, translations: row.except("zh", "zhuyin"))
       end
     end
   end

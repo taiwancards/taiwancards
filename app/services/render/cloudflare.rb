@@ -34,14 +34,14 @@ module Render
     def post(body)
       return false unless self.class.configured?
 
-      uri = URI("#{ENDPOINT}/zones/#{ENV["CLOUDFLARE_ZONE_ID"]}/purge_cache")
+      uri = URI("#{ENDPOINT}/zones/#{ENV.fetch("CLOUDFLARE_ZONE_ID", nil)}/purge_cache")
       http = Net::HTTP.new(uri.host, uri.port)
       http.use_ssl = true
       http.open_timeout = OPEN_TIMEOUT
       http.read_timeout = READ_TIMEOUT
 
       request = Net::HTTP::Post.new(uri)
-      request["Authorization"] = "Bearer #{ENV["CLOUDFLARE_API_TOKEN"]}"
+      request["Authorization"] = "Bearer #{ENV.fetch("CLOUDFLARE_API_TOKEN", nil)}"
       request["Content-Type"] = "application/json"
       request.body = body.to_json
 
@@ -50,7 +50,7 @@ module Render
 
       Rails.logger.warn("Cloudflare purge refused: #{response.code}")
       false
-    rescue => e
+    rescue StandardError => e
       Rails.logger.warn("Cloudflare purge failed: #{e.class}: #{e.message}")
       false
     end

@@ -24,7 +24,7 @@ module Huayu
 
       rows = JSON.parse(@path.read)
       rows.each { |row| row["text"] = row["text"].to_s.tr("体", "體") }
-      texts = rows.map { |row| row["text"] }
+      texts = rows.pluck("text")
 
       mine = Lexeme.where(kind: :word, text: texts).where("sources @> ?", [SOURCE].to_json).index_by(&:text)
       taken = Lexeme.where(kind: %i[word collocation], text: texts).pluck(:text).to_set

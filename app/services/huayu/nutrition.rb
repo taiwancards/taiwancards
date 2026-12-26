@@ -44,18 +44,22 @@ module Huayu
         }
       end
 
-      def market = DATA.value["market"].group_by { |pair| pair["standard"] }.transform_values { |rows|
-        rows.pluck("market")
-      }
+      def market
+        DATA.value["market"].group_by { |pair| pair["standard"] }.transform_values { |rows|
+          rows.pluck("market")
+        }
+      end
 
       private
 
-      def row(found) = Row.new(
-        name: found["name"],
-        word: found["word"],
-        state: found["state"],
-        values: found.slice(*VALUES)
-      )
+      def row(found)
+        Row.new(
+          name: found["name"],
+          word: found["word"],
+          state: found["state"],
+          values: found.slice(*VALUES)
+        )
+      end
     end
   end
 end

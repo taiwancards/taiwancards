@@ -39,7 +39,7 @@ module Admin
 
     def at_quota
       Scan
-        .where(day: @now.to_date - 1..@now.to_date + 1)
+        .where(day: (@now.to_date - 1)..(@now.to_date + 1))
         .counted
         .group(:user_id, :day)
         .having("COUNT(*) >= ?", Scan::DAILY)

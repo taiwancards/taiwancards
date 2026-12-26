@@ -380,8 +380,8 @@ export function startLandingMotion(root) {
   once(root.querySelectorAll("[data-motion-count]"), countUp);
   once(root.querySelectorAll("[data-motion-tile]"), riseTile);
 
-  const card = root.querySelector("[data-motion-showcase]");
-  if (card) startShowcase(card);
+  const showcase = root.querySelector("[data-motion-showcase]");
+  if (showcase) startShowcase(showcase);
 
   return () => {
     listening.abort();

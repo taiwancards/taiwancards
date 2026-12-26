@@ -24,7 +24,7 @@ module Huayu
 
     def drift?
       scope = Lexeme.all
-      return true if scope.where.not(kind: :phrase).where(restricted: true).exists?
+      return true if scope.where.not(kind: :phrase).exists?(restricted: true)
 
       scope
         .where(kind: :phrase, restricted: false)
@@ -32,11 +32,8 @@ module Huayu
           "EXISTS (SELECT 1 FROM jsonb_array_elements_text(sources) s WHERE s LIKE ANY (ARRAY[?]))",
           patterns(RESTRICTED_PREFIXES)
         )
-        .where(
-          "NOT EXISTS (SELECT 1 FROM jsonb_array_elements_text(sources) s WHERE s LIKE ANY (ARRAY[?]))",
-          patterns(OPEN_PREFIXES)
-        )
-        .exists?
+        .exists?(["NOT EXISTS (SELECT 1 FROM jsonb_array_elements_text(sources) s WHERE s LIKE ANY (ARRAY[?]))",
+                  patterns(OPEN_PREFIXES)])
     end
 
     private

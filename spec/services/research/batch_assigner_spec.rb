@@ -6,9 +6,11 @@ RSpec.describe Research::BatchAssigner do
   let(:items) { research_items(origin: 40, web: 40) }
   let(:participant) { create(:research_participant) }
 
-  def assign(who = participant, seed: 1, from: items) = described_class
-    .new(who, items: from, random: Random.new(seed))
-    .call
+  def assign(who = participant, seed: 1, from: items)
+    described_class
+      .new(who, items: from, random: Random.new(seed))
+      .call
+  end
 
   def rate(who, key, verdict: 3) = create(:research_rating, participant: who, item_key: key, verdict:)
 
@@ -184,7 +186,7 @@ RSpec.describe Research::BatchAssigner do
 
       dealt = keys(assign(mainland, from: research_cn_items)).grep(/\Atw_lost-/)
 
-      expect(dealt).to(contain_exactly(*(14..20).map { |n| "tw_lost-#{n}" }))
+      expect(dealt).to(match_array((14..20).map { |n| "tw_lost-#{n}" }))
     end
 
     it "takes its items from the Mainland set by default" do
@@ -224,7 +226,7 @@ RSpec.describe Research::BatchAssigner do
 
     dealt = regular(assign)
 
-    expect(dealt & origin(39, 40)).to(contain_exactly(*origin(39, 40)))
+    expect(dealt & origin(39, 40)).to(match_array(origin(39, 40)))
     expect(dealt.grep(/\Ao/) - origin(39, 40)).to(all(satisfy { |key| key.delete_prefix("o").to_i.between?(21, 38) }))
     expect(dealt.grep(/\Aw/)).to(include(*web(*31..40)))
     expect(dealt.grep(/\Aw/) - web(*31..40)).to(all(satisfy { |key| key.delete_prefix("w").to_i.between?(1, 30) }))

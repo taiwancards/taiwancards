@@ -62,6 +62,6 @@ RSpec.describe Huayu::MetroMap do
   it "finds the lines a station leads to" do
     names = described_class.transfers_from(described_class.station("KRTC-R6")).map { |line, id| [line.name, id] }
 
-    expect(names).to(eq([["環狀輕軌", "KLRT-C3"]]))
+    expect(names).to(eq([%w[環狀輕軌 KLRT-C3]]))
   end
 end

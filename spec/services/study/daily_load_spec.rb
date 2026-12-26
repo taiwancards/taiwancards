@@ -118,4 +118,39 @@ RSpec.describe Study::DailyLoad do
     expect(load).not_to(be_reached)
     expect(load).not_to(be_overreaching)
   end
+
+  describe "the daily review limit" do
+    let(:reviewed) { LexemeMemory.states[:review] }
+
+    before do
+      user.write_prefs("study" => {"daily_new_limit" => 10, "daily_review_limit" => 10})
+      user.save!
+    end
+
+    def waiting(count)
+      count.times do |index|
+        lexeme = create(:lexeme, kind: :word, text: "待#{index}")
+        LexemeMemory.create!(lexeme:, user:, facet: :recognition, state: :review, stability: 5,
+                             activated_at: 9.days.ago, due_at: 1.day.ago)
+      end
+    end
+
+    it "counts only repeated cards against the limit" do
+      review(lexemes[0], at: Time.current)
+      review(lexemes[1], at: Time.current, state_before: reviewed)
+      review(lexemes[2], at: 2.days.ago, state_before: reviewed)
+
+      expect(described_class.new(user)).to(have_attributes(repeats_today: 1, reviews_left: 9, reviews_reached?: false))
+    end
+
+    it "halves the new words while more has piled up than fits into a day" do
+      waiting(10)
+      expect(described_class.new(user).quota).to(eq(10))
+
+      waiting_more = create(:lexeme, kind: :word, text: "再一")
+      LexemeMemory.create!(lexeme: waiting_more, user:, facet: :recognition, state: :review, stability: 5,
+                           activated_at: 9.days.ago, due_at: 1.day.ago)
+      expect(described_class.new(user).quota).to(eq(5))
+    end
+  end
 end

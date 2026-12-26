@@ -17,5 +17,5 @@ section.space-y-2
                 span.ms-2.text-xs.text-muted-foreground = "#{country_flag(row.user.country)} #{row.user.country}"
             td class=cell = row.finished
             td class=cell = row.started
-            td class=cell = percent.(row.percent)
+            td class=cell = percent.call(row.percent)
             td.whitespace-nowrap class=cell = l(row.last_at, format: :short)

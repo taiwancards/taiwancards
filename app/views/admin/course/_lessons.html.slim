@@ -12,10 +12,10 @@ section.space-y-2
       tbody.divide-y.divide-border
         - lessons.each do |row|
           tr id="lesson-#{row.lesson.slug}"
-            td.min-w-56.px-3.py-2 = lesson_link.(row.lesson)
+            td.min-w-56.px-3.py-2 = lesson_link.call(row.lesson)
             td class=cell = row.opened
             td class=cell = row.finished
-            td class=cell = percent.(row.percent)
+            td class=cell = percent.call(row.percent)
             td class=cell = row.views
             - CourseFeedback.ratings.each_key do |rating|
               td class=cell = row.ratings.fetch(rating, 0)

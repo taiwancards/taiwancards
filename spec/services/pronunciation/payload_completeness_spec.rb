@@ -14,9 +14,11 @@ RSpec.describe "Pronunciation::TemplateStore::PAYLOAD covers what the serving co
     "junction_norms.json" => "Pronunciation::Acoustic::Junctions"
   }.freeze
 
-  def covered?(name) = Pronunciation::TemplateStore::PAYLOAD.any? { |entry|
-    name == entry || name.start_with?("#{entry}/")
-  }
+  def covered?(name)
+    Pronunciation::TemplateStore::PAYLOAD.any? { |entry|
+      name == entry || name.start_with?("#{entry}/")
+    }
+  end
 
   SERVED.each do |name, reader|
     it "ships #{name}, which #{reader} reads" do

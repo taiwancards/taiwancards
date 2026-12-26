@@ -1,13 +1,378 @@
-inherit_gem: { rubocop-rails-omakase: rubocop.yml }
+plugins:
+  - rubocop-rails
+  - rubocop-performance
+  - rubocop-rspec
+  - rubocop-rspec_rails
+  - rubocop-factory_bot
+  - rubocop-thread_safety
+  - rubocop-rake
 
 AllCops:
+  NewCops: enable
+  TargetRubyVersion: 4.0
+  TargetRailsVersion: 8.1
+  SuggestExtensions: false
   Exclude:
-    - spec/spec_helper.rb
-    - spec/rails_helper.rb
+    - db/schema.rb
+    - db/cache_schema.rb
+    - db/migrate/20241113094358_installation.rb
+    - db/migrate/20261222120000_count_answered_course_lessons.rb
+    - vendor/**/*
+    - node_modules/**/*
+    - tmp/**/*
+    - corpora/**/*
+    - app/services/deploy/edge_refresh.rb
+    - spec/services/deploy/edge_refresh_spec.rb
 
-Layout/SpaceInsideArrayLiteralBrackets:
-  Enabled: false
+Layout/LineLength:
+  Max: 120
+  Exclude:
+    - app/services/huayu/line_breaks.rb
+    - spec/requests/admin/changelog_releases_spec.rb
+    - spec/requests/changelog_spec.rb
+  AllowHeredoc: true
+  AllowURI: true
+  AllowedPatterns:
+    - '^\s*(?:\w+(?::| =|\()\s*|\w+: \w+\(|"[^"]*" => )?"(?:[^"\\]|\\.)*"\)?(?:\.freeze)?(?:,| \\)?$'
 Layout/SpaceInsideHashLiteralBraces:
-  Enabled: false
+  EnforcedStyle: no_space
+Layout/SpaceAroundOperators:
+  EnforcedStyleForExponentOperator: space
 Layout/SpaceInLambdaLiteral:
+  EnforcedStyle: require_space
+Layout/MultilineMethodCallIndentation:
+  EnforcedStyle: indented
+Layout/MultilineOperationIndentation:
+  EnforcedStyle: indented
+Layout/LineEndStringConcatenationIndentation:
+  EnforcedStyle: indented
+Layout/EndAlignment:
+  EnforcedStyleAlignWith: variable
+Layout/CaseIndentation:
+  EnforcedStyle: end
+Layout/FirstHashElementIndentation:
+  EnforcedStyle: consistent
+Layout/FirstArrayElementIndentation:
+  EnforcedStyle: consistent
+Lint/UselessDefaultValueArgument:
+  AllowedReceivers: [ContentCache]
+Lint/HeredocMethodCallPosition:
   Enabled: false
+
+Style/StringLiterals:
+  EnforcedStyle: double_quotes
+Style/QuotedSymbols:
+  EnforcedStyle: double_quotes
+Style/StringLiteralsInInterpolation:
+  EnforcedStyle: double_quotes
+Style/Documentation:
+  Enabled: false
+Style/MethodCallWithArgsParentheses:
+  Enabled: false
+Style/Lambda:
+  EnforcedStyle: literal
+Style/BlockDelimiters:
+  Enabled: false
+Style/FormatStringToken:
+  Enabled: false
+Style/AsciiComments:
+  Enabled: false
+
+Style/ClassAndModuleChildren:
+  Enabled: true
+Style/DisableCopsWithinSourceCodeDirective:
+  Enabled: true
+Style/ExplicitBlockArgument:
+  Enabled: false
+Style/Send:
+  Enabled: false
+Style/DateTime:
+  Enabled: true
+Style/UnlessLogicalOperators:
+  Enabled: true
+
+Metrics:
+  Enabled: false
+Metrics/ParameterLists:
+  Enabled: true
+  Max: 6
+  CountKeywordArgs: false
+  Exclude: [app/services/huayu/sense_meaning_filler.rb, spec/services/deploy/content_diff_spec.rb]
+Metrics/BlockNesting:
+  Enabled: true
+  Max: 4
+  Exclude: [app/services/pronunciation/acoustic/alignment.rb]
+
+Performance/RedundantStringChars:
+  Enabled: false
+Performance/TimesMap:
+  Exclude: [app/services/pronunciation/acoustic/features.rb]
+
+Rails/SkipsModelValidations:
+  Enabled: false
+Rails/Delegate:
+  Enabled: false
+Rails/DynamicFindBy:
+  AllowedMethods: [find_by_token]
+Rails/RedundantActiveRecordAllMethod:
+  AllowedReceivers:
+    - described_class
+    - Fonts::Registry
+    - notices
+    - Graded::Library
+    - Huayu::CangjieLessons
+    - Huayu::Festivals
+    - Huayu::GrammarLessons
+    - Huayu::Holidays
+    - Huayu::TaiwanNotices
+Rails/HelperInstanceVariable:
+  Enabled: false
+Rails/OrderById:
+  Enabled: false
+Rails/I18nLocaleTexts:
+  Enabled: true
+Rails/DefaultScope:
+  Enabled: true
+Rails/SaveBang:
+  Enabled: true
+  AllowedReceivers:
+    - ActionDispatch::TestRequest
+    - connection
+  Exclude:
+    - app/controllers/admin/changelog_releases_controller.rb
+    - app/services/changelog_backfill.rb
+    - spec/services/huayu/concised_update_spec.rb
+    - spec/services/scans/credentials_spec.rb
+Rails/UnusedIgnoredColumns:
+  Enabled: true
+Rails/ResponseParsedBody:
+  Enabled: true
+  Exclude: [spec/requests/pwa_spec.rb]
+
+RSpec/ExampleLength:
+  Enabled: false
+RSpec/MultipleExpectations:
+  Enabled: false
+RSpec/MultipleMemoizedHelpers:
+  Enabled: false
+RSpec/NestedGroups:
+  Enabled: false
+RSpec/SpecFilePathFormat:
+  Enabled: false
+RSpec/DescribeClass:
+  Enabled: false
+RSpec/IdenticalEqualityAssertion:
+  Enabled: false
+
+Naming/MethodParameterName:
+  Enabled: false
+Naming/PredicateMethod:
+  Enabled: false
+Rails/ApplicationController:
+  Enabled: false
+Rails/ApplicationMailer:
+  Enabled: false
+Rails/Exit:
+  Enabled: false
+Rails/Output:
+  Enabled: false
+Rails/StrongParametersExpect:
+  Enabled: false
+Rake/MethodDefinitionInTask:
+  Enabled: false
+RSpec/BeforeAfterAll:
+  Enabled: false
+RSpec/ContextWording:
+  Enabled: false
+RSpec/MultipleDescribes:
+  Enabled: false
+ThreadSafety/ClassAndModuleAttributes:
+  Enabled: false
+ThreadSafety/ClassInstanceVariable:
+  Enabled: false
+ThreadSafety/NewThread:
+  Enabled: false
+
+Naming/AsciiIdentifiers:
+  Exclude: [spec/services/huayu/phrase_levels_spec.rb]
+Naming/VariableName:
+  Exclude: [spec/services/huayu/phrase_levels_spec.rb]
+Performance/CollectionLiteralInLoop:
+  Exclude: [spec/**/*]
+Rails/BulkChangeTable:
+  Exclude: [db/migrate/**/*]
+Rails/CreateTableWithTimestamps:
+  Exclude: [db/migrate/**/*]
+Rails/DangerousColumnNames:
+  Exclude: [db/migrate/**/*]
+Security/Open:
+  Exclude: [spec/**/*]
+Lint/ConstantDefinitionInBlock:
+  Exclude:
+    - spec/requests/authenticated_budget_spec.rb
+    - spec/requests/changelog_spec.rb
+    - spec/requests/placement_tests_spec.rb
+    - spec/requests/places_spec.rb
+    - spec/requests/practice_drill_spec.rb
+    - spec/services/graded/readings_spec.rb
+    - spec/services/huayu/cangjie_lessons_spec.rb
+    - spec/services/placement/accuracy_spec.rb
+    - spec/services/pronunciation/acoustic/utterance_bounds_spec.rb
+    - spec/services/pronunciation/focus_spec.rb
+    - spec/services/pronunciation/payload_completeness_spec.rb
+    - spec/services/pronunciation/weights_spec.rb
+    - spec/views/responsive_markup_spec.rb
+RSpec/LeakyConstantDeclaration:
+  Exclude:
+    - spec/requests/authenticated_budget_spec.rb
+    - spec/requests/changelog_spec.rb
+    - spec/requests/placement_tests_spec.rb
+    - spec/requests/places_spec.rb
+    - spec/requests/practice_drill_spec.rb
+    - spec/services/graded/readings_spec.rb
+    - spec/services/huayu/cangjie_lessons_spec.rb
+    - spec/services/placement/accuracy_spec.rb
+    - spec/services/pronunciation/acoustic/utterance_bounds_spec.rb
+    - spec/services/pronunciation/focus_spec.rb
+    - spec/services/pronunciation/payload_completeness_spec.rb
+    - spec/services/pronunciation/weights_spec.rb
+    - spec/views/responsive_markup_spec.rb
+Lint/DataDefineOverride:
+  Exclude:
+    - app/services/huayu/japanese_stroke_order.rb
+    - app/services/huayu/kanji_bridge.rb
+    - app/services/huayu/phonetic_series.rb
+Lint/StructNewOverride:
+  Exclude:
+    - app/services/offline/pool.rb
+Lint/DuplicateBranch:
+  IgnoreLiteralBranches: true
+  Exclude:
+    - app/services/pronunciation/acoustic/phonology.rb
+Rails/OutputSafety:
+  Exclude:
+    - app/controllers/character_sheets_controller.rb
+    - app/controllers/concerns/shared_markup.rb
+    - app/helpers/contact_helper.rb
+    - app/helpers/copybook_helper.rb
+    - app/helpers/han_fonts_helper.rb
+    - app/helpers/hanzi_helper.rb
+    - app/helpers/language_flag_helper.rb
+    - app/helpers/structured_data_helper.rb
+    - app/services/huayu/gloss_readings.rb
+    - app/services/huayu/stroke_data.rb
+    - app/services/pronunciation/acoustic/cepstra.rb
+Security/MarshalLoad:
+  Exclude:
+    - app/services/huayu/parallel_map.rb
+    - app/services/pronunciation/corpus/fan_out.rb
+Naming/MemoizedInstanceVariableName:
+  Exclude:
+    - app/controllers/course_controller.rb
+    - app/controllers/medicine_controller.rb
+    - app/services/huayu/calligraphy_check.rb
+    - app/services/liangci/game_round.rb
+    - app/services/zhuci/example_readings.rb
+Rails/ActionControllerFlashBeforeRender:
+  Exclude:
+    - app/controllers/admin/changelog_releases_controller.rb
+    - app/controllers/admin/scan_keys_controller.rb
+Rails/HasManyOrHasOneDependent:
+  Exclude:
+    - app/models/deck_share.rb
+Rails/WhereNotWithMultipleConditions:
+  Exclude:
+    - app/services/placement/seeder.rb
+ThreadSafety/MutableClassInstanceVariable:
+  Exclude:
+    - app/services/pronunciation/acoustic/weights.rb
+ThreadSafety/DirChdir:
+  Exclude:
+    - bin/setup
+Naming/AccessorMethodName:
+  Exclude:
+    - app/services/research/batch_assigner.rb
+Rails/RakeEnvironment:
+  Exclude:
+    - lib/tasks/pronunciation.rake
+    - lib/tasks/schema.rake
+Style/Sample:
+  Exclude:
+    - app/services/huayu/character_parts.rb
+    - app/services/huayu/course_tasks.rb
+    - app/services/huayu/tone_drill.rb
+    - app/services/huayu/zhuyin_trainer.rb
+Style/RedundantFetchBlock:
+  Exclude:
+    - spec/lib/process_cache_spec.rb
+Rails/I18nLocaleAssignment:
+  Exclude:
+    - spec/support/localized_paths.rb
+RSpec/ExpectOutput:
+  Exclude:
+    - spec/services/deploy/pruned_rejected_sentences_step_spec.rb
+    - spec/services/deploy/retired_off_taiwan_step_spec.rb
+    - spec/services/deploy/retired_words_step_spec.rb
+RSpec/LeakyLocalVariable:
+  Exclude:
+    - spec/services/huayu/twfilter_overlay_spec.rb
+    - spec/services/research/items_spec.rb
+RSpec/RepeatedExampleGroupDescription:
+  Exclude:
+    - spec/services/pronunciation/speaker_normalization_spec.rb
+    - spec/services/pronunciation/tone_shape_spec.rb
+RSpec/SubjectStub:
+  Exclude:
+    - spec/services/huayu/word_clip_builder_spec.rb
+    - spec/services/offline/renderer_spec.rb
+    - spec/services/pronunciation/corpus/style_factor_spec.rb
+RSpec/VerifiedDoubles:
+  Exclude:
+    - spec/requests/placement_tests_spec.rb
+    - spec/services/placement/accuracy_spec.rb
+    - spec/services/pronunciation/acoustic/second_pitch_pass_spec.rb
+RSpec/MessageSpies:
+  Exclude:
+    - spec/services/scans/recognizer_spec.rb
+Style/OptionHash:
+  Enabled: true
+  Exclude:
+    - spec/services/huayu/copybook_layout_spec.rb
+Lint/UnreachableLoop:
+  Exclude:
+    - spec/services/pronunciation/admission_spec.rb
+FactoryBot/ExcessiveCreateList:
+  MaxAmount: 20
+RSpec/AnyInstance:
+  Enabled: false
+RSpec/DescribeMethod:
+  Enabled: false
+RSpecRails/FileFixture:
+  Enabled: false
+Style/MultilineBlockChain:
+  Enabled: false
+Style/SafeNavigationChainLength:
+  Max: 3
+RSpec/InstanceVariable:
+  Exclude:
+    - spec/requests/desk_course_card_spec.rb
+    - spec/services/drive_client_errors_spec.rb
+    - spec/services/google/grant_revocation_spec.rb
+    - spec/services/huayu/character_sheet_spec.rb
+    - spec/services/huayu/sentence_reject_pruner_spec.rb
+    - spec/services/lexemes/register_mix_spec.rb
+    - spec/services/pronunciation/focus_spec.rb
+    - spec/services/pronunciation/syllables_inventory_spec.rb
+    - spec/services/pronunciation/weights_spec.rb
+    - spec/services/scans/recognizer_spec.rb
+    - spec/services/study/learner_journeys_spec.rb
+RSpec/ScatteredLet:
+  Exclude:
+    - spec/requests/tappable_examples_spec.rb
+    - spec/services/content/wipe_spec.rb
+    - spec/services/huayu/reading_linker_spec.rb
+    - spec/services/study/sitting_spec.rb
+Rails/FindEach:
+  Exclude: ["spec/**/*"]
+FactoryBot/SyntaxMethods:
+  Exclude: [spec/services/huayu/sentence_reject_pruner_spec.rb]

@@ -4,7 +4,7 @@ module Pronunciation
   module Parts
     INITIAL_CHARS = "ㄅㄆㄇㄈㄉㄊㄋㄌㄍㄎㄏㄐㄑㄒㄓㄔㄕㄖㄗㄘㄙ".chars.freeze
     MEDIAL_CHARS = "ㄧㄨㄩ".chars.freeze
-    TONE_CHARS = "ˉˊˇˋ˙".freeze
+    TONE_CHARS = "ˉˊˇˋ˙"
 
     ZHUYIN_TO_PINYIN = {
       "ㄅ" => "b",
@@ -96,7 +96,7 @@ module Pronunciation
     def split(zhuyin)
       chars = zhuyin.to_s.delete(TONE_CHARS).strip.chars
       initial = INITIAL_CHARS.include?(chars.first) ? chars.shift : nil
-      medial = (chars.length > 1 && MEDIAL_CHARS.include?(chars.first)) ? chars.shift : nil
+      medial = chars.length > 1 && MEDIAL_CHARS.include?(chars.first) ? chars.shift : nil
       [initial, medial, chars.join.presence]
     end
 

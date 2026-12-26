@@ -13,7 +13,7 @@ class StudySessionsController < ApplicationController
       size: params[:size],
       collection: find_collection,
       offset: params[:offset].to_i,
-      beyond_limit: params[:beyond_limit] == "1"
+      beyond_limit: params[:beyond_limit]
     )
     drop_legacy_queues
     session[:study] = @run.state

@@ -32,7 +32,7 @@ module Huayu
       def announced? = rule["type"] == "announced"
 
       def next_span(today)
-        (today.year - 1..Festivals.last_year).each do |year|
+        ((today.year - 1)..Festivals.last_year).each do |year|
           next unless held?(year)
 
           span = span_in(year)
@@ -96,11 +96,15 @@ module Huayu
       end
 
       def moment(part, year, system)
-        date = system == "gregorian" ? Date.new(year, part["month"], part["day"]) : LunarCalendar.to_gregorian(
-          year,
-          part["month"],
-          part["day"]
-        )
+        date = if system == "gregorian"
+          Date.new(year, part["month"], part["day"])
+        else
+          LunarCalendar.to_gregorian(
+            year,
+            part["month"],
+            part["day"]
+          )
+        end
         return if date.nil?
 
         date += part["offset"].to_i

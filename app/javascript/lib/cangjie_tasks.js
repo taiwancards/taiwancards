@@ -52,7 +52,8 @@ function answerChips(page, attempt, lit) {
     if (at < lit) chip.dataset.typed = "true";
     return chip;
   });
-  return [...answer, ...[...typed.slice(lit)].map((key) => keyChip(page, key))];
+  const rest = Array.from(typed.slice(lit), (key) => keyChip(page, key));
+  return [...answer, ...rest];
 }
 
 function cutLegend(page, entry) {

@@ -3,16 +3,16 @@
 require "rails_helper"
 
 RSpec.describe Pronunciation::Acoustic::Features do
-  QUIET = -95.0
-  LOUD = -30.0
-  MURMUR = -45.0
+  let(:quiet) { -95.0 }
+  let(:loud) { -30.0 }
+  let(:murmur) { -45.0 }
 
   def analysis(energy)
     {energy:, n: energy.length}
   end
 
-  def two_peaks(gap: QUIET)
-    Array.new(6, QUIET) + Array.new(14, LOUD) + Array.new(10, gap) + Array.new(14, LOUD) + Array.new(6, QUIET)
+  def two_peaks(gap: quiet)
+    Array.new(6, quiet) + Array.new(14, loud) + Array.new(10, gap) + Array.new(14, loud) + Array.new(6, quiet)
   end
 
   it "splits a two-peak utterance into two contiguous spans" do
@@ -25,11 +25,11 @@ RSpec.describe Pronunciation::Acoustic::Features do
   end
 
   it "keeps a low sonorant tail with the syllable it belongs to" do
-    energy = Array.new(6, QUIET) +
-      Array.new(14, LOUD) +
-      Array.new(12, MURMUR) +
-      Array.new(14, LOUD) +
-      Array.new(6, QUIET)
+    energy = Array.new(6, quiet) +
+      Array.new(14, loud) +
+      Array.new(12, murmur) +
+      Array.new(14, loud) +
+      Array.new(6, quiet)
     murmur_last = 6 + 14 + 12 - 1
 
     spans = described_class.syllable_spans(analysis(energy), 2)
@@ -39,7 +39,7 @@ RSpec.describe Pronunciation::Acoustic::Features do
   end
 
   it "cannot find peaks in a short fused utterance but forced spans still divide it" do
-    fused = Array.new(6, QUIET) + Array.new(12, LOUD) + Array.new(6, QUIET)
+    fused = Array.new(6, quiet) + Array.new(12, loud) + Array.new(6, quiet)
 
     expect(described_class.syllable_spans(analysis(fused), 2)).to(be_nil)
 
@@ -50,7 +50,7 @@ RSpec.describe Pronunciation::Acoustic::Features do
   end
 
   it "refuses forced spans when there is not enough speech to divide" do
-    tiny = Array.new(4, QUIET) + Array.new(4, LOUD) + Array.new(4, QUIET)
+    tiny = Array.new(4, quiet) + Array.new(4, loud) + Array.new(4, quiet)
 
     expect(described_class.forced_spans(analysis(tiny), 4)).to(be_nil)
   end

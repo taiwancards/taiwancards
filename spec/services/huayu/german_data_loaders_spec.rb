@@ -40,13 +40,13 @@ RSpec.describe "German in the data loaders" do
     end
 
     before do
-      Huayu::CourseLessons.reset!
+      described_class.reset!
       allow(Huayu::CourseLessons::DATA).to(receive(:value).and_return(data))
     end
 
     it "reads the German side of stages, lines, words and usage notes" do
-      stage = Huayu::CourseLessons.stage("novice1")
-      lesson = Huayu::CourseLessons.find("tea")
+      stage = described_class.stage("novice1")
+      lesson = described_class.find("tea")
 
       expect([stage.title(:de), stage.body(:de)]).to(eq(["Erste Schritte", "Grundlagen"]))
       expect(lesson.lines.first.translation(:de)).to(eq("Ich trinke Tee."))
@@ -73,12 +73,12 @@ RSpec.describe "German in the data loaders" do
     end
 
     before do
-      Huayu::GrammarLessons.reset!
+      described_class.reset!
       allow(Huayu::GrammarLessons::DATA).to(receive(:value).and_return(data))
     end
 
     it "reads German titles and examples, and falls back to English for the rest" do
-      lesson = Huayu::GrammarLessons.find("shi")
+      lesson = described_class.find("shi")
 
       expect(lesson.title(:de)).to(eq("Sein – Gleichsetzung"))
       expect(lesson.body(:de)).to(eq("body"))
@@ -86,7 +86,7 @@ RSpec.describe "German in the data loaders" do
     end
 
     it "finds a lesson by its German title" do
-      expect(Huayu::GrammarLessons.search("gleichsetzung").map(&:slug)).to(eq(["shi"]))
+      expect(described_class.search("gleichsetzung").map(&:slug)).to(eq(["shi"]))
     end
   end
 

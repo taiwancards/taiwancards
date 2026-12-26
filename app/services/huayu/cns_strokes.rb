@@ -11,7 +11,7 @@ module Huayu
 
       def sequence(char) = entry(char)&.at(1)
 
-      def strokes(char) = sequence(char).to_s.chars.map { |code| TYPES[code] }.compact
+      def strokes(char) = sequence(char).to_s.chars.filter_map { |code| TYPES[code] }
 
       def known?(char) = table.key?(char)
 

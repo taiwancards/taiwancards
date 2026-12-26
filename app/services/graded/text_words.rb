@@ -11,7 +11,7 @@ module Graded
 
     def total = @lexemes.size
 
-    def saved_ids = @saved_ids ||= memories.map(&:first).to_set
+    def saved_ids = @saved_ids ||= memories.to_set(&:first)
 
     def known_ids = @known_ids ||= memories.filter_map { |id, state| id if state == KNOWN }.to_set
 

@@ -4,7 +4,7 @@ class ScanWatchJob < ApplicationJob
   def perform
     Scan.purge_expired
     Scans::Credentials.watch
-  rescue StandardError => error
-    Rails.logger.error("scan key watch failed: #{error.class.name}")
+  rescue StandardError => e
+    Rails.logger.error("scan key watch failed: #{e.class.name}")
   end
 end

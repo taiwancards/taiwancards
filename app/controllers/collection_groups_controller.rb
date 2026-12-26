@@ -3,20 +3,6 @@
 class CollectionGroupsController < ApplicationController
   before_action :set_group, only: %i[show update destroy add_deck remove_deck reorder_decks]
 
-  def index
-    redirect_to(desks_path)
-  end
-
-  def create
-    if CollectionGroup.owned_by(current_user).count >= CollectionGroup::MAX_PER_USER
-      return redirect_to(desks_path, alert: t("groups.too_many"))
-    end
-
-    group = Collections::GroupBuilder.new(user: current_user).call(name: params[:name])
-    group.add_collections(owned_deck_ids(params[:deck_ids]))
-    redirect_to(group_path(group), notice: t("groups.created"))
-  end
-
   def show
     @decks = @group
       .collections
@@ -28,6 +14,16 @@ class CollectionGroupsController < ApplicationController
       .not(id: @group.collection_group_items.select(:collection_id))
       .arranged
     @share = DeckShare.current_for(@group)
+  end
+
+  def create
+    if CollectionGroup.owned_by(current_user).count >= CollectionGroup::MAX_PER_USER
+      return redirect_to(desks_path, alert: t("groups.too_many"))
+    end
+
+    group = Collections::GroupBuilder.new(user: current_user).call(name: params[:name])
+    group.add_collections(owned_deck_ids(params[:deck_ids]))
+    redirect_to(group_path(group), notice: t("groups.created"))
   end
 
   def update

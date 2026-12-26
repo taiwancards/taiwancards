@@ -3,7 +3,7 @@
 module Huayu
   module TraditionalOnly
     SPAN = /[\p{Han}《》〈〉「」『』〔〕・·]+/
-    DOUBLET = /(#{SPAN})[[:blank:]]*[／\/][[:blank:]]*(#{SPAN})/
+    DOUBLET = %r{(#{SPAN})[[:blank:]]*[／/][[:blank:]]*(#{SPAN})}
     RUN = /\p{Han}+/
     CLAUSE = /([，、])/
 
@@ -56,7 +56,7 @@ module Huayu
       parts = []
 
       text.split(CLAUSE).each_slice(2) do |segment, separator|
-        opening = segment[/\A#{RUN}/]
+        opening = segment[/\A#{RUN}/o]
         repeated = echoes?(opening, previous)
         kept = repeated ? segment.sub(opening, "") : segment
         previous = kept.scan(RUN).last

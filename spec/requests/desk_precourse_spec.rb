@@ -8,7 +8,7 @@ RSpec.describe "Pre-course on the home screen" do
     use_starter_fixture
   end
 
-  def page = Nokogiri::HTML(response.body)
+  def page = response.parsed_body
 
   def row = page.at_css("#precourse")
 

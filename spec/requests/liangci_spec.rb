@@ -15,11 +15,8 @@ RSpec.describe "Measure words" do
     )
   end
 
-  let!(:character) do
+  before do
     create(:lexeme, kind: :character, text: "隻", meanings: {"en" => "single"}, score: 90)
-  end
-
-  let!(:entry) do
     create(
       :lexeme,
       kind: :measure_word,
@@ -34,9 +31,7 @@ RSpec.describe "Measure words" do
         "moe_gloss" => "量詞。計算動物的單位。"
       }
     )
-  end
 
-  let!(:other) do
     create(
       :lexeme,
       kind: :measure_word,

@@ -1,5 +1,5 @@
 import { Controller } from "@hotwired/stimulus";
-import { PASS, load, recordDone, strength } from "lib/cangjie_progress";
+import { load, PASS, recordDone, strength } from "lib/cangjie_progress";
 
 export default class extends Controller {
   static targets = ["bench", "band", "count"];

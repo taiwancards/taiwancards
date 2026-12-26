@@ -5,7 +5,7 @@ require "rails_helper"
 RSpec.describe "Mandarin on Japanese pages", :no_auth do
   def stray_han(path)
     get(path)
-    document = Nokogiri::HTML5(response.body)
+    document = response.parsed_body
     document.css("script, style, title").each(&:remove)
     document.at_css("main").xpath(".//text()").select do |node|
       node.text.match?(/\p{Han}/) &&

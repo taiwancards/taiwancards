@@ -17,12 +17,12 @@ RSpec.describe Huayu::CourseLessons do
       slugs = described_class.stages.map(&:slug)
 
       expect(slugs.map { |slug| Huayu::GrammarLessons.level_for(slug) }).to(eq((1..slugs.size).to_a))
-      expect(Placement::ItemBank::STAGES).to(eq(slugs.to_h { |slug| [slug, Huayu::GrammarLessons.level_for(slug)] }))
+      expect(Placement::ItemBank::STAGES).to(eq(slugs.index_with { |slug| Huayu::GrammarLessons.level_for(slug) }))
       expect(Huayu::CourseProgress::BANDS.keys).to(eq(slugs))
     end
 
     it "numbers the lessons from one with no gaps, each in a stage that exists" do
-      known = described_class.stages.map(&:slug).to_set
+      known = described_class.stages.to_set(&:slug)
 
       expect(described_class.lessons.map(&:number)).to(eq((1..described_class.lessons.size).to_a))
       expect(described_class.lessons.map(&:stage).uniq).to(all(satisfy { |slug| known.include?(slug) }))
@@ -86,7 +86,7 @@ RSpec.describe Huayu::CourseLessons do
 
     it "gives every task a well formed answer of a kind the page can draw" do
       tasks.each do |task|
-        expect(%w[meaning word reading cloze reply situation street order pair]).to(include(task.kind))
+        expect(task.kind).to(be_in(%w[meaning word reading cloze reply situation street order pair]))
         case task.kind
         when "order"
           expect(task.order.sort).to(eq((0...task.tiles.size).to_a))

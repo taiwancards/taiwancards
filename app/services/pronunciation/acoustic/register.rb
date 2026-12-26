@@ -14,7 +14,7 @@ module Pronunciation
 
         center = DTW::Statistics.median(usable)
         lift = average(expected)
-        pitches.map { |hz| (hz.to_f > MIN_HZ) ? (12.0 * Math.log2(hz.to_f / center)) + lift : nil }
+        pitches.map { |hz| hz.to_f > MIN_HZ ? (12.0 * Math.log2(hz.to_f / center)) + lift : nil }
       end
 
       def average(values)

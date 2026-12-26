@@ -10,7 +10,7 @@ module Huayu
 
     def call
       rows = pending
-      Lexeme.where(id: rows.keys).each do |lexeme|
+      Lexeme.where(id: rows.keys).find_each do |lexeme|
         lexeme.update_column(:data, lexeme.data.merge("cangjie" => rows.fetch(lexeme.id)))
       end
 

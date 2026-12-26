@@ -18,8 +18,8 @@ module Huayu
 
       def reading
         parts = [spoken(name, pinyin), second && spoken(second["name"], second["pinyin"])].compact
-        %w[zhuyin pinyin].to_h { |kind|
-          [kind, parts.map { |part| part[kind] }.then { |main, aka| aka ? "#{main} (#{aka})" : main }]
+        %w[zhuyin pinyin].index_with { |kind|
+          parts.map { |part| part[kind] }.then { |main, aka| aka ? "#{main} (#{aka})" : main }
         }
       end
 
@@ -119,7 +119,7 @@ module Huayu
 
       def stations
         @stations ||= DATA.value["stations"].each_with_object({}) do |row, index|
-          station = Station.new(**Station.members.to_h { |member| [member, row[member.to_s]] })
+          station = Station.new(**Station.members.index_with { |member| row[member.to_s] })
           station.ids.each { |id| index[id] = station }
         end
       end

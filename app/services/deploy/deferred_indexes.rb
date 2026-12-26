@@ -8,8 +8,8 @@ module Deploy
       @saved = []
     end
 
-    def self.around(tables, io: $stdout, &block)
-      new(tables, io: io).call(&block)
+    def self.around(tables, io: $stdout, &)
+      new(tables, io: io).call(&)
     end
 
     def call
@@ -27,12 +27,12 @@ module Deploy
       @tables.flat_map do |table|
         next [] unless connection.table_exists?(table)
 
-        connection.indexes(table).reject { |index| index.unique }.map { |index| [table, index.name] }
+        connection.indexes(table).reject(&:unique).map { |index| [table, index.name] }
       end
     end
 
     def drop
-      droppable.each do |table, name|
+      droppable.map(&:last).each do |name|
         definition = connection.select_value(
           ActiveRecord::Base.sanitize_sql_array(["SELECT indexdef FROM pg_indexes WHERE indexname = ?", name])
         )
@@ -46,6 +46,7 @@ module Deploy
     end
 
     NAME = /CREATE (?:UNIQUE )?INDEX (\S+)/
+    private_constant :NAME
 
     def restore
       return if @saved.empty?

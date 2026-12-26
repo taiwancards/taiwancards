@@ -67,7 +67,7 @@ module Huayu
       return nil if senses.empty?
       return nil unless contradicted?(lexeme, senses)
 
-      replacement = LOCALES.to_h { |locale| [locale, headline(senses, locale)] }.compact_blank
+      replacement = LOCALES.index_with { |locale| headline(senses, locale) }.compact_blank
       return nil if replacement["en"].blank?
 
       replacement
@@ -78,7 +78,7 @@ module Huayu
       own = significant(lexeme.meanings["en"])
       return false if pool.empty? || own.empty?
 
-      own.intersection(pool).empty?
+      !own.intersect?(pool)
     end
 
     def significant(value)

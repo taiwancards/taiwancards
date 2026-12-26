@@ -5,7 +5,7 @@ module Huayu
     HAN = /\p{Han}/
 
     def self.writable?(text)
-      han = text.to_s.chars.select { |char| char.match?(HAN) }
+      han = text.to_s.chars.grep(HAN)
       han.any? && han.all? { |char| Huayu::StrokeData.has?(char) }
     end
 

@@ -3,21 +3,23 @@
 require "rails_helper"
 
 RSpec.describe "Public caching" do
-  REFERENCE_PAGES = %w[
-    /grammar
-    /tones
-    /hanzi
-    /copybook
-    /variants
-    /cangjie
-    /cangjie/lessons
-    /practice/numbers
-    /everyday
-    /laws
-    /map
-    /metro
-    /chengyu
-  ]
+  let(:reference_pages) do
+    %w[
+      /grammar
+      /tones
+      /hanzi
+      /copybook
+      /variants
+      /cangjie
+      /cangjie/lessons
+      /practice/numbers
+      /everyday
+      /laws
+      /map
+      /metro
+      /chengyu
+    ]
+  end
     .freeze
 
   def shareable_patterns
@@ -73,7 +75,7 @@ RSpec.describe "Public caching" do
 
   context("for a visitor with no account", :no_auth) do
     it "answers the reference sections without opening a session" do
-      REFERENCE_PAGES.each do |path|
+      reference_pages.each do |path|
         get(path)
 
         expect(response).to(have_http_status(:ok), path)
@@ -192,7 +194,7 @@ RSpec.describe "Public caching" do
     before { sign_in(create(:user)) }
 
     it "never lets a shared cache hold a page rendered for one person" do
-      REFERENCE_PAGES.each do |path|
+      reference_pages.each do |path|
         get(path)
 
         expect(response.headers["Cache-Control"].to_s).not_to(include("public"), "#{path} was offered to a cache")
@@ -210,7 +212,7 @@ RSpec.describe "Public caching" do
     pages = ["Mozilla/5.0", "TaiwanCards Turbo Native iOS"].map do |agent|
       get("/grammar", headers: {"User-Agent" => agent})
       expect(response.headers["Cache-Control"]).to(include("public"))
-      Nokogiri::HTML(response.body).at_css("body").to_html.gsub(/ nonce="[^"]*"/, "")
+      response.parsed_body.at_css("body").to_html.gsub(/ nonce="[^"]*"/, "")
     end
 
     expect(pages.last).to(eq(pages.first))

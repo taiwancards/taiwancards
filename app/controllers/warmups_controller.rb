@@ -26,7 +26,7 @@ class WarmupsController < ApplicationController
   end
 
   def destroy
-    profile.destroy
+    profile.destroy!
     redirect_to(pronunciation_warmup_path, notice: t("pron.ui.warmup_redo"))
   end
 

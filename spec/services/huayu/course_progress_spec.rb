@@ -40,7 +40,7 @@ RSpec.describe Huayu::CourseProgress do
   end
 
   it "works out a pace and a finishing date once two lessons are done" do
-    Huayu::CourseLessons.lessons.first(2).each_with_index { |lesson, index| finish(lesson, days_ago: 7 - index * 7) }
+    Huayu::CourseLessons.lessons.first(2).each_with_index { |lesson, index| finish(lesson, days_ago: 7 - (index * 7)) }
 
     pace = described_class.new(user).pace
 

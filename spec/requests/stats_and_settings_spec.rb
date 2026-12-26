@@ -24,6 +24,23 @@ RSpec.describe "Stats and settings" do
     expect(preferences.learn_ahead_minutes).to(eq(15))
   end
 
+  it "turns a study pace into the share of cards to keep" do
+    {"calm" => 0.87, "exam" => 0.95, "steady" => 0.9}.each do |pace, share|
+      current = Study::Preferences.for(current_user.reload).desired_retention
+      patch("/settings", params: {setting: {pace:, desired_retention: current.to_s}})
+
+      expect(Study::Preferences.for(current_user.reload)).to(have_attributes(desired_retention: share, pace:))
+    end
+  end
+
+  it "takes an exact share when the learner types one" do
+    patch("/settings", params: {setting: {pace: "steady", desired_retention: "0.92"}})
+
+    expect(Study::Preferences.for(current_user.reload)).to(have_attributes(desired_retention: 0.92, pace: "exact"))
+    get("/settings/edit")
+    expect(response.parsed_body.at_css("input[type=radio][checked]")["value"]).to(eq("exact"))
+  end
+
   it "keeps one person's study settings off everybody else's" do
     patch("/settings", params: {setting: {daily_new_limit: "77"}})
 

@@ -65,7 +65,7 @@ RSpec.describe Huayu::ZhuyinTrainer do
     mastery = {"ㄅ" => {"streak" => 3}}
     items = trainer(mastery).items(count: 12)
 
-    expect(items.map { |item| item[:symbol] }.uniq).to(match_array(%w[ㄆ ㄇ ㄈ]))
+    expect(items.pluck(:symbol).uniq).to(match_array(%w[ㄆ ㄇ ㄈ]))
   end
 
   it "reports completion only when every symbol is mastered" do
@@ -77,7 +77,7 @@ RSpec.describe Huayu::ZhuyinTrainer do
 
   it "points each item at a real audio clip" do
     described_class::ALL.each do |symbol|
-      path = Rails.root.join("public", "zhuyin", "#{symbol}.opus")
+      path = Rails.public_path.join("zhuyin", "#{symbol}.opus")
       expect(path).to(exist, symbol)
     end
   end

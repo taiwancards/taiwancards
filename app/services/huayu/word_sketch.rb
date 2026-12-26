@@ -37,7 +37,7 @@ module Huayu
         offset, length = index[text.to_s]
         return EMPTY if offset.nil?
 
-        payload = JSON.parse(IO.read(PATH, length, offset))
+        payload = JSON.parse(File.read(PATH, length, offset))
         Result.new(head: payload["h"], relations: relations_from(payload["r"], limit))
       rescue JSON::ParserError
         EMPTY

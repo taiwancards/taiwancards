@@ -16,7 +16,7 @@ RSpec.describe "Admin course" do
     )
   end
 
-  def rows(id) = Nokogiri::HTML(response.body).css("##{id} td.tabular-nums").map(&:text)
+  def rows(id) = response.parsed_body.css("##{id} td.tabular-nums").map(&:text)
 
   it "sends a visitor and a non-admin away" do
     get(admin_course_path)
@@ -78,7 +78,7 @@ RSpec.describe "Admin course" do
 
     get(admin_course_path(user: learner.id))
 
-    page = Nokogiri::HTML(response.body)
+    page = response.parsed_body
     marks = page.css("details li span:first-child").map(&:text)
     expect(marks.tally).to(eq("✓" => lesson.task_keys.uniq.size - 1, "✗" => 1))
     expect(page.at_css("main")&.text || page.text).to(include(lesson.heading(:en)))

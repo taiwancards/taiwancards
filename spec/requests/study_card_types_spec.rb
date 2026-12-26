@@ -71,7 +71,7 @@ RSpec.describe "Card types per facet" do
         data: {"readings" => readings}
       )
     }
-    let(:card) { Nokogiri::HTML(response.body) }
+    let(:card) { response.parsed_body }
 
     before do
       LexemeSense.create!(lexeme:, position: 0, reading: "chī", meanings: {"en" => "to chew and swallow"})
@@ -140,7 +140,7 @@ RSpec.describe "Card types per facet" do
 
       study
 
-      back = Nokogiri::HTML(response.body).at("[data-swipe-card-target='back']")
+      back = response.parsed_body.at("[data-swipe-card-target='back']")
       expect(back.text).to(include("happiness", I18n.t("words.page_use"), "Xingfu (MRT station)"))
     end
   end

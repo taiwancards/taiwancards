@@ -1,0 +1,9 @@
+extends: default
+rules:
+  document-start: disable
+  line-length: disable
+  truthy:
+    check-keys: true
+  key-duplicates: enable
+  octal-values: enable
+  comments: disable

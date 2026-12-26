@@ -82,7 +82,7 @@ module Pronunciation
 
       def obstruent?(initial)
         text = initial.to_s
-        INITIALS.include?(text) && !SONORANTS.include?(text)
+        INITIALS.include?(text) && SONORANTS.exclude?(text)
       end
 
       def expand(syl)
@@ -90,22 +90,20 @@ module Pronunciation
 
         s = case s
         when /\Ayu(.*)\z/
-          "v#{$1}"
+          "v#{::Regexp.last_match(1)}"
         when /\Ayi(.*)\z/
-          "i#{$1}"
+          "i#{::Regexp.last_match(1)}"
         when /\Ay(.+)\z/
-          "i#{$1}"
+          "i#{::Regexp.last_match(1)}"
         when /\Awu\z/
           "u"
         when /\Aw(.+)\z/
-          "u#{$1}"
+          "u#{::Regexp.last_match(1)}"
         else
           s
         end
 
-        s = s.sub(/\A(j|q|x)u/) { "#{$1}v" }
-
-        s
+        s.sub(/\A(j|q|x)u/) { "#{::Regexp.last_match(1)}v" }
       end
 
       def expand_final(final, has_initial)
@@ -189,20 +187,20 @@ module Pronunciation
         (SERIES_COUNTERPARTS[a[:initial]] || []).each { |c| out << (c + a[:final]) }
 
         if a[:coda] == "n"
-          out << (a[:initial] + a[:final] + "g")
+          out << "#{a[:initial]}#{a[:final]}g"
         elsif a[:coda] == "ng"
           out << (a[:initial] + a[:final][0...-1])
         end
 
         case a[:initial]
         when "n"
-          out << ("l" + a[:final])
+          out << "l#{a[:final]}"
         when "l"
-          out << ("n" + a[:final])
+          out << "n#{a[:final]}"
         when "f"
-          out << ("h" + a[:final])
+          out << "h#{a[:final]}"
         when "h"
-          out << ("f" + a[:final])
+          out << "f#{a[:final]}"
         end
 
         out
@@ -214,10 +212,9 @@ module Pronunciation
 
       def contract(s)
         t = s.dup
-        t = t.sub(/([a-z]+)iou\z/) { "#{$1}iu" }
-        t = t.sub(/([a-z]+)uei\z/) { "#{$1}ui" }
-        t = t.sub(/([a-z]+)uen\z/) { "#{$1}un" }
-        t
+        t = t.sub(/([a-z]+)iou\z/) { "#{::Regexp.last_match(1)}iu" }
+        t = t.sub(/([a-z]+)uei\z/) { "#{::Regexp.last_match(1)}ui" }
+        t.sub(/([a-z]+)uen\z/) { "#{::Regexp.last_match(1)}un" }
       end
     end
   end

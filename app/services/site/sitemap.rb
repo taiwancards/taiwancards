@@ -170,7 +170,7 @@ module Site
 
     def locales_for(path) = Locales::ALL.select { |code| Locales.serves?(path, code) }
 
-    def url(path, code) = "#{@origin}/#{code}#{path == "/" ? "" : path}"
+    def url(path, code) = "#{@origin}/#{code}#{path unless path == "/"}"
 
     def build(section)
       case section

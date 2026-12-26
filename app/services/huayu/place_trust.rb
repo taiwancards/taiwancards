@@ -64,12 +64,12 @@ module Huayu
 
     def owned?(name) = @words.include?(name) || @blocked.include?(name)
 
-    def ordinary?(text) = @words.include?(text) && !@places.include?(text)
+    def ordinary?(text) = @words.include?(text) && @places.exclude?(text)
 
     def word_tail?(name, suffix)
       (1..(name.length - 2)).any? do |start|
         tail = name[start..]
-        tail != suffix && !SUFFIXES.include?(tail) && ordinary?(tail)
+        tail != suffix && SUFFIXES.exclude?(tail) && ordinary?(tail)
       end
     end
   end

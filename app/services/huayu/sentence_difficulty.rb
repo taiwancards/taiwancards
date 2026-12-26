@@ -34,7 +34,11 @@ module Huayu
     public
 
     def call(text, tokens: nil)
-      units = tokens ? tokens.map { |t| t.respond_to?(:text) ? t.text : t.to_s } : @analyzer.segment(text)
+      units = if tokens
+        tokens.map { |t| t.respond_to?(:text) ? t.text : t.to_s }
+      else
+        @analyzer.segment(text)
+      end
       return 0 if units.empty?
 
       weighted = units.map { |unit| [score_for(unit), weight_for(unit)] }
@@ -63,11 +67,12 @@ module Huayu
       per_million = @frequency.per_million(text)
       return UNLEVELED_CEILING if per_million.zero?
 
-      position = 1.0 - ([Math.log10(per_million + 1) / 3.0, 1.0].min)
+      position = 1.0 - [Math.log10(per_million + 1) / 3.0, 1.0].min
       UNLEVELED_FLOOR + ((UNLEVELED_CEILING - UNLEVELED_FLOOR) * position)
     end
 
     LEVELS = {"Novice1" => 1, "Novice2" => 2, "A1" => 3, "A2" => 4, "B1" => 5, "B2" => 6, "C" => 7}.freeze
+    private_constant :LEVELS
 
     def weight_for(text)
       per_million = @frequency.per_million(text)

@@ -3,27 +3,27 @@
 require "rails_helper"
 
 RSpec.describe Pronunciation::Acoustic::Alignment do
-  SPEECH_DB = -30.0
-  BACKGROUND_DB = -85.0
-  DIP_DB = -60.0
+  let(:speech_db) { -30.0 }
+  let(:background_db) { -85.0 }
+  let(:dip_db) { -60.0 }
 
   def template(voiced_ms)
     {"voiced_ms" => {"median" => voiced_ms}}
   end
 
   def utterance(runs, total: 70)
-    energy = Array.new(total, BACKGROUND_DB)
+    energy = Array.new(total, background_db)
     mfcc = Array.new(total) { Array.new(13, 0.0) }
     f0 = Array.new(total, 0.0)
 
     runs.each_with_index do |(from, to), index|
       (from..to).each do |i|
-        energy[i] = SPEECH_DB
+        energy[i] = speech_db
         f0[i] = 120.0
         mfcc[i] = Array.new(13) { |d| (index + 1) * (d + 1) * 1.0 }
       end
 
-      energy[to + 1] = DIP_DB if to + 1 < total
+      energy[to + 1] = dip_db if to + 1 < total
     end
 
     {energy:, mfcc:, f0:, n: total, hop: 221, sr: 22_050}

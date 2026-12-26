@@ -32,7 +32,7 @@ RSpec.describe "Character parts" do
     )
   end
 
-  def trainer(mode) = Nokogiri::HTML(response.body).at("[data-controller='part-#{mode}']")
+  def trainer(mode) = response.parsed_body.at("[data-controller='part-#{mode}']")
 
   def items(mode) = JSON.parse(trainer(mode)["data-part-#{mode}-items-value"])
 
@@ -68,7 +68,7 @@ RSpec.describe "Character parts" do
     expect(item).to(
       include("zhuyin" => "ㄑㄧㄥˇ", "pinyin" => "qǐng", "cue" => "please", "strokes" => (0..6).to_a)
     )
-    expect(Nokogiri::HTML(response.body).at("main").text).not_to(include("請"))
+    expect(response.parsed_body.at("main").text).not_to(include("請"))
     expect(trainer("radical").at("[role='img']")["aria-label"]).to(eq(I18n.t("character_parts.drawing")))
   end
 
@@ -140,8 +140,8 @@ RSpec.describe "Character parts" do
     post(practice_characters_path, params: {mode: "build", level: 2, right: 9, total: 4})
 
     expect(response).to(have_http_status(:no_content))
-    expect(@authenticated_user.reload.character_parts_results).to(eq("build" => {"2" => [11, 14]}))
-    expect(@authenticated_user.practice_runs["character_parts"]).to(eq(2))
+    expect(current_user.reload.character_parts_results).to(eq("build" => {"2" => [11, 14]}))
+    expect(current_user.practice_runs["character_parts"]).to(eq(2))
   end
 
   it "refuses an unknown exercise, an unknown level and an impossible count" do

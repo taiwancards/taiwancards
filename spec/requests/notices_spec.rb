@@ -3,7 +3,7 @@
 require "rails_helper"
 
 RSpec.describe "Notices", :no_auth do
-  def html = Nokogiri::HTML5(response.body)
+  def html = response.parsed_body
 
   def sheets = html.css("article.notice-sheet, article.form-sheet")
 
@@ -26,7 +26,7 @@ RSpec.describe "Notices", :no_auth do
     get("/en/notices/building")
 
     expect(response).to(have_http_status(:ok))
-    expect(sheets.map { |sheet| sheet["id"] }).to(eq(notices.in_situation("building").map(&:id)))
+    expect(sheets.pluck("id")).to(eq(notices.in_situation("building").map(&:id)))
   end
 
   it "makes the words of a notice clickable" do
@@ -48,7 +48,7 @@ RSpec.describe "Notices", :no_auth do
 
     labels = html.css(".notice-label")
     expect(labels).not_to(be_empty)
-    expect(labels.map { |label| label["lang"] }.uniq).to(eq(["vi"]))
+    expect(labels.pluck("lang").uniq).to(eq(["vi"]))
   end
 
   it "carries the translation of every line for the reader" do
@@ -66,7 +66,7 @@ RSpec.describe "Notices", :no_auth do
 
     sheet = html.at_css("article.form-sheet##{form.id}")
     rows = sheet.css(".form-row")
-    expect(rows.size).to(eq(form.fields.reject(&:heading?).size))
+    expect(rows.size).to(eq(form.fields.count { |element| !element.heading? }))
     expect(sheet.css(".form-label [data-analyzer-target='word']")).not_to(be_empty)
     expect(sheet.css(".form-value [data-analyzer-target='word']")).not_to(be_empty)
     expect(sheet.text).to(include(form.fields.find(&:key?).note(:en)))
@@ -110,7 +110,7 @@ RSpec.describe "Notices", :no_auth do
       expect(response.body).not_to(include("#unsure"))
 
       get("/en/notices/health")
-      expect(sheets.map { |sheet| sheet["id"] }).to(eq(["ready"]))
+      expect(sheets.pluck("id")).to(eq(["ready"]))
 
       get("/en/notices/school")
       expect(response).to(have_http_status(:not_found))

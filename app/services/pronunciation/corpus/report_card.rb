@@ -135,7 +135,7 @@ module Pronunciation
       def coda_partners(st, tone)
         return [] unless %w[n ng].include?(st[:coda])
 
-        other = (st[:coda] == "n") ? "ng" : "n"
+        other = st[:coda] == "n" ? "ng" : "n"
         [["coda", "#{st[:nucleus]}n/#{st[:nucleus]}ng", "#{st[:initial]}#{st[:medial]}#{st[:nucleus]}#{other}#{tone}"]]
       end
 
@@ -155,7 +155,7 @@ module Pronunciation
       end
 
       def norm_of(features)
-        @store.norm_for(position: features["_index"].to_i, total: features["_n_syllables"].to_i)
+        @store.norm_for(features["_n_syllables"].to_i)
       end
 
       def rivals_for(key, norm)
@@ -167,7 +167,7 @@ module Pronunciation
         parts = analyzer.part_scores(analyzer.score_axes(features, template, norm))
         return nil if parts.empty?
 
-        weights = Acoustic::Weights::BASE.slice(*parts.map { |p| p["id"] })
+        weights = Acoustic::Weights::BASE.slice(*parts.pluck("id"))
         {overall: analyzer.weighted_overall(parts, weights), parts: parts.to_h { |p| [p["id"], p["score"]] }}
       end
 

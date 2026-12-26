@@ -22,7 +22,7 @@ export default class extends Controller {
     event.preventDefault();
     if (this.stateValue === "loading") return;
 
-    this.download();
+    void this.download();
   }
 
   async download() {

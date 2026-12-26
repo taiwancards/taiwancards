@@ -5,9 +5,9 @@ require "rails_helper"
 RSpec.describe Scans::Recognizer do
   let(:image) { Base64.strict_encode64(file_fixture("scans/page.jpg").binread) }
 
-  def recognizer(&respond) = described_class.new(client: client(&respond))
+  def recognizer(&) = described_class.new(client: client(&))
 
-  def client(&respond) = @client ||= ScanHelpers::FakeClient.new(&respond)
+  def client(&) = @client ||= ScanHelpers::FakeClient.new(&)
 
   it "sends only the image and a fixed instruction, with a fixed system prompt and a forced schema" do
     reading = recognizer { provider_reply(lines: ["你好"]) }.call(image)
@@ -18,7 +18,7 @@ RSpec.describe Scans::Recognizer do
     expect(request[:output_config]).to(eq(effort: :low, format_: {type: :json_schema, schema: described_class::SCHEMA}))
     expect(request[:fallbacks]).to(eq(:default))
     content = request[:messages].sole[:content]
-    expect(content.map { |block| block[:type] }).to(eq(%w[image text]))
+    expect(content.pluck(:type)).to(eq(%w[image text]))
     expect(content.first[:source]).to(eq(type: "base64", media_type: "image/jpeg", data: image))
     expect(content.last[:text]).to(eq(described_class::INSTRUCTION))
   end
@@ -98,7 +98,8 @@ RSpec.describe Scans::Recognizer do
     [Anthropic::Errors::BadRequestError, 400] => ["unavailable", nil, false]
   }.each do |(klass, status), (code, pause, rejected)|
     it(
-      "turns #{klass.name.demodulize} into #{code}#{" and a #{pause} pause" if pause}#{" and a rejected key" if rejected}"
+      "turns #{klass.name.demodulize} into #{code}#{" and a #{pause} pause" if pause}" \
+        "#{" and a rejected key" if rejected}"
     ) do
       expect { recognizer { raise provider_error(klass, status) }.call(image) }
         .to(

@@ -5,20 +5,15 @@ class PagesController < ApplicationController
   publicly_cacheable only: %i[menu support]
   before_action :send_to_the_site, only: %i[licenses privacy_policy terms_of_service]
 
-  def licenses
-  end
+  def licenses; end
 
-  def privacy_policy
-  end
+  def privacy_policy; end
 
-  def terms_of_service
-  end
+  def terms_of_service; end
 
-  def menu
-  end
+  def menu; end
 
-  def support
-  end
+  def support; end
 
   private
 

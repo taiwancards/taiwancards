@@ -4,6 +4,8 @@ require "rails_helper"
 
 RSpec.describe PronunciationRecording do
   let(:user) { create(:user) }
+  let(:one) { [{"key" => "hao3", "index" => 0, "char" => "好"}] }
+  let(:two) { one + [{"key" => "shi4", "index" => 1, "char" => "事"}] }
 
   def recording(syllables, **attributes)
     described_class.create!(
@@ -15,9 +17,6 @@ RSpec.describe PronunciationRecording do
       **attributes
     )
   end
-
-  let(:one) { [{"key" => "hao3", "index" => 0, "char" => "好"}] }
-  let(:two) { one + [{"key" => "shi4", "index" => 1, "char" => "事"}] }
 
   it "says nothing about a recording nobody has rated" do
     expect(recording(two).label_for(0)).to(be_nil)

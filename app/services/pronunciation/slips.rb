@@ -20,7 +20,7 @@ module Pronunciation
       bare = zhuyin.to_s.delete(Parts::TONE_CHARS).strip
       return nil if syllable.nil? || bare.empty?
 
-      parts = Parts.describe(bare).to_h { |part| [part["id"], part] }
+      parts = Parts.describe(bare).index_by { |part| part["id"] }
       {pinyin: spelled(syllable, bare), tone:, parts:}
     end
 

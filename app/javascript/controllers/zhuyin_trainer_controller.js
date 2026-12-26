@@ -26,7 +26,7 @@ export default class extends Controller {
     document.removeEventListener("keydown", this.keyHandler);
     clearTimeout(this.timer);
     this.stopAudio();
-    this.submit({ keepalive: true });
+    void this.submit({ keepalive: true });
   }
 
   begin() {
@@ -168,7 +168,7 @@ export default class extends Controller {
     this.correctTarget.textContent = this.correct;
     this.totalTarget.textContent = this.planned;
     this.unsent.push(...this.results);
-    this.submit();
+    void this.submit();
   }
 
   async submit({ keepalive = false } = {}) {

@@ -33,7 +33,7 @@ const COUNTY_READING_ZOOM = 8.5;
 const AREA_LINE = "#8b7f9e";
 const HIGHLIGHT = "#d9480f";
 const DETAIL_ZOOMS = [15, 16, 17];
-const HIDDEN_SOURCES = ["places", "pois", "boundaries", "earth"];
+const HIDDEN_SOURCES = new Set(["places", "pois", "boundaries", "earth"]);
 
 export const DOT = "dot-";
 export const GROUP_COLORS = COLORS;
@@ -213,7 +213,7 @@ function baseLayers({ layers, namedFlavor }) {
     { ...namedFlavor("light"), ...GROUND },
     { lang: "zh-Hant" },
   )
-    .filter((layer) => !HIDDEN_SOURCES.includes(layer["source-layer"]))
+    .filter((layer) => !HIDDEN_SOURCES.has(layer["source-layer"]))
     .map((layer) => {
       if (layer.type !== "symbol" || !layer.layout?.["text-field"])
         return layer;

@@ -33,7 +33,7 @@ RSpec.describe "Character readings" do
 
   around do |example|
     dir = Pathname(Dir.mktmpdir)
-    original = ENV["DATA_ROOT"]
+    original = ENV.fetch("DATA_ROOT", nil)
     ENV["DATA_ROOT"] = dir.to_s
 
     chars = dir.join("moe_audio")
@@ -58,7 +58,7 @@ RSpec.describe "Character readings" do
   def page
     get("/characters/#{CGI.escape("覺")}")
     expect(response).to(have_http_status(:ok))
-    Nokogiri::HTML5(response.body)
+    response.parsed_body
   end
 
   it "shows every reading of the character with its own pinyin" do
@@ -88,11 +88,11 @@ RSpec.describe "Character readings" do
   end
 
   it "never lends the recording of one reading to another, and leaves no reading silent" do
-    urls = page.css("button[data-controller=audio]").map { |node| node["data-audio-url-value"] }.uniq
+    urls = page.css("button[data-controller=audio]").pluck("data-audio-url-value").uniq
 
     expect(urls.size).to(eq(2))
     expect(urls.count { |url| url.include?("3485") }).to(eq(1))
-    expect(urls.find { |url| !url.include?("3485") }).to(include("jiao4"))
+    expect(urls.find { |url| url.exclude?("3485") }).to(include("jiao4"))
   end
 
   describe "a word read two ways" do
@@ -123,7 +123,7 @@ RSpec.describe "Character readings" do
       get("/dict/#{CGI.escape("東西")}")
       expect(response).to(have_http_status(:ok))
 
-      senses = Nokogiri::HTML5(response.body)
+      senses = response.parsed_body
         .css("section")
         .find { |node| node.at_css("h2")&.text&.strip == I18n.t("words.senses") }
         .css("ol > li")

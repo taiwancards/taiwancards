@@ -34,13 +34,13 @@ module Scans
 
     def ==(other) = other.is_a?(ApiKey) && other.digest == digest
 
-    alias_method :eql?, :==
+    alias eql? ==
 
     def hash = digest.hash
 
     def inspect = "#<#{self.class.name} #{source} …#{hint}>"
 
-    alias_method :to_s, :inspect
+    alias to_s inspect
 
     def as_json(*) = {source:, hint:}
 

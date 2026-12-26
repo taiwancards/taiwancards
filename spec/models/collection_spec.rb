@@ -9,7 +9,8 @@ RSpec.describe Collection do
   let!(:level) { described_class.create!(kind: :tocfl, name: "Novice 1") }
   let!(:lesson) { described_class.create!(kind: :lesson, name: "Textbook B1L01") }
   let!(:own) { described_class.create!(kind: :manual, name: "Mine", user: learner) }
-  let!(:foreign) { described_class.create!(kind: :manual, name: "Theirs", user: create(:user)) }
+
+  before { described_class.create!(kind: :manual, name: "Theirs", user: create(:user)) }
 
   describe ".curated" do
     it "holds the ownerless editorial collections and no learner's deck" do

@@ -17,7 +17,7 @@ class GradedCompletion < ApplicationRecord
 
   def keep_best(score, total)
     return unless total.to_i.positive?
-    return if quizzed? && score.to_i < self.score()
+    return if quizzed? && score.to_i < self.score
 
     update!(score: score.to_i.clamp(0, total.to_i), total: total.to_i)
   end

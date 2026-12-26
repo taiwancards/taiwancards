@@ -78,7 +78,7 @@ export default class extends Controller {
     if (this.stage !== "watch") return;
 
     this.run += 1;
-    this.animate();
+    void this.animate();
   }
 
   startTrace() {
@@ -107,7 +107,7 @@ export default class extends Controller {
     if (this.hasRevealTarget) this.revealTarget.hidden = stage !== "recall";
     this.setNote(this[`note${stage[0].toUpperCase()}${stage.slice(1)}Value`]);
     this.setStatus(stage === "watch" ? "" : `0/${this.writers.length}`);
-    if (stage === "watch") this.animate();
+    if (stage === "watch") void this.animate();
     else this.quiz(stage);
   }
 
@@ -154,7 +154,7 @@ export default class extends Controller {
   finish() {
     this.finished = true;
     const clean = this.mistakes.every((count) => count === 0);
-    this.grade(clean ? "good" : "hard");
+    void this.grade(clean ? "good" : "hard");
     this.showResult(clean ? this.labelGoodValue : this.labelHardValue, clean);
     this.advanceTimer = setTimeout(() => this.advance(), 1200);
   }
@@ -167,7 +167,7 @@ export default class extends Controller {
       w.showOutline();
       w.animateCharacter();
     });
-    this.grade("again");
+    void this.grade("again");
     this.showResult(this.labelAgainValue, false);
     if (this.hasRevealTarget) this.revealTarget.disabled = true;
   }

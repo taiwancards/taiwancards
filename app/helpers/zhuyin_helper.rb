@@ -93,7 +93,7 @@ module ZhuyinHelper
     vertical_text? ? "zh-vertical" : nil
   end
 
-  CLIP_DIR = Rails.root.join("public/zhuyin")
+  CLIP_DIR = Rails.public_path.join("zhuyin")
 
   def self.clip_symbols
     @clip_symbols ||= CLIP_DIR.glob("*.opus").to_set { |path| path.basename(".opus").to_s }.freeze

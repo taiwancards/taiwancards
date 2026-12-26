@@ -31,7 +31,7 @@
       h2.text-sm.font-semibold.uppercase.tracking-wide.text-muted-foreground = t("plan.today_title")
       - if @today[:overloaded]
         .rounded-lg.border.border-amber-500.px-3.py-2.text-sm.text-amber-700 class="bg-amber-500/10"
-          = t("plan.overload", count: @today[:due])
+          = t("plan.overload", count: @today[:waiting], limit: @today[:limit])
       p.text-sm.text-muted-foreground
         = t("plan.today_counts", due: @today[:due], fresh: @today[:new])
       = link_to t("plan.today_button"), study_path(mode: "today"), class: "inline-block rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground hover:opacity-90"

@@ -40,9 +40,9 @@ module Textbook
     def problem(id, rule) = @problems << Problem.new(id:, rule:)
 
     def check_ids
-      ids = Array(@data["texts"]).map { |text| text["id"] } +
-        Array(@data["grammar"]).map { |point| point["id"] } +
-        groups.map { |group| group["id"] }
+      ids = Array(@data["texts"]).pluck("id") +
+        Array(@data["grammar"]).pluck("id") +
+        groups.pluck("id")
       ids.each { |id| problem("lesson", "an id is missing") if id.blank? }
       ids.compact_blank.tally.each { |id, count| problem(id, "id is used #{count} times") if count > 1 }
     end
@@ -143,7 +143,7 @@ module Textbook
     end
 
     def pair(row, where)
-      row = row.is_a?(Hash) ? row : {}
+      row = {} unless row.is_a?(Hash)
       missing = %w[zh ru].reject { |key| row[key].is_a?(String) && row[key].strip.present? }
       problem(where, "#{missing.join(" and ")} is missing") if missing.any?
     end

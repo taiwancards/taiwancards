@@ -42,11 +42,15 @@ module Dictation
       units = []
       letters = +""
       neutral_next = false
-      close = lambda do |tone|
+      close = -> (tone) do
         pieces = split(letters, ZHUYIN_INVENTORY, orphans: false) || [letters]
         pieces.each_with_index do |piece, index|
           last = index == pieces.size - 1
-          own = last ? tone : (marked ? 1 : nil)
+          own = if last
+            tone
+          else
+            (marked ? 1 : nil)
+          end
           own = 5 if index.zero? && neutral_next
           units << zhuyin_unit(piece, own)
         end

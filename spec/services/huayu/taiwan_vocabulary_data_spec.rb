@@ -24,7 +24,7 @@ RSpec.describe "Taiwan vocabulary data" do
     entries = JSON.parse(Huayu::CommonWordsImporter::PATH.read)
     incomplete = entries.reject { |entry| %w[text pinyin zhuyin en ru].all? { |field| entry[field].to_s.present? } }
 
-    expect(incomplete.map { |entry| entry["text"] }).to(be_empty)
+    expect(incomplete.pluck("text")).to(be_empty)
   end
 
   it "names every origin, register and domain it ships" do

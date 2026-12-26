@@ -34,7 +34,7 @@ module Deploy
     private
 
     def forced?
-      ActiveModel::Type::Boolean.new.cast(ENV["FORCE_SYNC"]).present?
+      ActiveModel::Type::Boolean.new.cast(ENV.fetch("FORCE_SYNC", nil)).present?
     end
 
     def stored

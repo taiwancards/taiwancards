@@ -3,7 +3,7 @@
 require "rails_helper"
 
 RSpec.describe "The scan key in the admin" do
-  let!(:admin) { sign_in(create(:user, :admin)) }
+  before { sign_in(create(:user, :admin)) }
 
   around { |example| with_scan_key(&example) }
 
@@ -22,7 +22,7 @@ RSpec.describe "The scan key in the admin" do
       include(I18n.t("scan.admin.key.title"), "…real", I18n.t("scan.admin.key.sources.environment"))
     )
     expect(response.body).not_to(include("test-key-not-real"))
-    field = Nokogiri::HTML(response.body).at_css("input[name=secret]")
+    field = response.parsed_body.at_css("input[name=secret]")
     expect(field.attributes.transform_values(&:value)).to(include("type" => "password", "autocomplete" => "off"))
     expect(field["value"]).to(be_nil)
   end
@@ -103,7 +103,7 @@ RSpec.describe "The scan key in the admin" do
 
   it "switches the model from the admin after checking access, and lists only priced models" do
     get("/en/admin/scans")
-    options = Nokogiri::HTML(response.body).css("select[name=model] option").map { _1["value"] }
+    options = response.parsed_body.css("select[name=model] option").pluck("value")
     expect(options).to(eq(["", *Scans::Pricing::PER_MILLION.keys]))
 
     provider_answers(:ok)
@@ -112,7 +112,7 @@ RSpec.describe "The scan key in the admin" do
 
     expect(response.body).to(include(I18n.t("scan.admin.model_choice.saved.ok", model: "claude-opus-5-5")))
     expect(Scans::Settings.model).to(eq("claude-opus-5-5"))
-    expect(Nokogiri::HTML(response.body).at_css("select[name=model] option[selected]")["value"]).to(
+    expect(response.parsed_body.at_css("select[name=model] option[selected]")["value"]).to(
       eq("claude-opus-5-5")
     )
   end

@@ -27,12 +27,12 @@ class ZhuciController < ApplicationController
     @lesson = Huayu::GrammarLessons.find(@entry.data["grammar"]) if @entry.data["grammar"].present?
     @senses = Array(@entry.data["senses"])
     @examples = displayed_examples(@entry)
-    @lines = Zhuci::ExampleReadings.new(@entry, ordered).call(@examples.map { |row| row["zh"] })
+    @lines = Zhuci::ExampleReadings.new(@entry, ordered).call(@examples.pluck("zh"))
     @sense_lessons = sense_lessons(@senses)
     @neighbors = neighbors_of(@entry)
-    if @entry.data["sole_sense"]
-      @taught_in = Huayu::CourseLessons.taught_word([@entry.text], page: "word", kinds: %w[word])
-    end
+    return unless @entry.data["sole_sense"]
+
+    @taught_in = Huayu::CourseLessons.taught_word([@entry.text], page: "word", kinds: %w[word])
   end
 
   private

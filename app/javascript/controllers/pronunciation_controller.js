@@ -1,8 +1,8 @@
 import { Controller } from "@hotwired/stimulus";
-import { toWav } from "lib/speech_recorder";
-import { postGrade } from "lib/grade_request";
 import { csrfToken } from "lib/csrf";
+import { postGrade } from "lib/grade_request";
 import { scrollBehavior } from "lib/motion";
+import { toWav } from "lib/speech_recorder";
 
 const PRELISTEN_KEY = "pron_prelisten";
 const SPEECH_RMS = 0.02;
@@ -174,7 +174,7 @@ export default class extends Controller {
     this.mode = "word";
     this.prelisten = localStorage.getItem(PRELISTEN_KEY) === "1";
     if (this.hasPrelistenTarget) this.prelistenTarget.checked = this.prelisten;
-    this.checkHealth();
+    void this.checkHealth();
   }
 
   disconnect() {
@@ -218,7 +218,7 @@ export default class extends Controller {
 
   playModel() {
     this.silence();
-    this.playAudio();
+    void this.playAudio();
   }
 
   silence() {
@@ -252,16 +252,16 @@ export default class extends Controller {
     switch (error?.name) {
       case "NotAllowedError":
       case "SecurityError":
-        return window.isSecureContext === false
-          ? this.labelMicInsecureValue
-          : this.labelMicDeniedValue;
+        return window.isSecureContext
+          ? this.labelMicDeniedValue
+          : this.labelMicInsecureValue;
       case "NotFoundError":
       case "OverconstrainedError":
         return this.labelMicMissingValue;
       default:
-        return window.isSecureContext === false
-          ? this.labelMicInsecureValue
-          : this.labelMicDeniedValue;
+        return window.isSecureContext
+          ? this.labelMicDeniedValue
+          : this.labelMicInsecureValue;
     }
   }
 
@@ -305,8 +305,8 @@ export default class extends Controller {
         });
         this.clipTimer = setTimeout(done, stop + REFERENCE_GRACE_MS);
       }
-      audio.onended = done;
-      audio.onerror = done;
+      audio.addEventListener("ended", done);
+      audio.addEventListener("error", done);
       audio.play().catch(done);
     });
   }
@@ -498,7 +498,7 @@ export default class extends Controller {
     if (!this.analyzer) return;
     this.analyzer.getFloatTimeDomainData(this.buf);
     let sum = 0;
-    for (let i = 0; i < this.buf.length; i++) sum += this.buf[i] * this.buf[i];
+    for (const sample of this.buf) sum += sample * sample;
     const rms = Math.sqrt(sum / this.buf.length);
     const now = performance.now();
     const loud = rms > SPEECH_RMS;
@@ -623,7 +623,7 @@ export default class extends Controller {
   }
 
   heardNote(result) {
-    const heard = Number(result && result.takes);
+    const heard = Number(result?.takes);
     if (!(heard > 1) || !this.labelHeardTakesValue) return "";
 
     return this.labelHeardTakesValue.replace("%{count}", String(heard));
@@ -964,7 +964,7 @@ export default class extends Controller {
   }
 
   voiceLine(voice, n) {
-    if (!voice || !voice.calibrated) return "Ω 0";
+    if (!voice?.calibrated) return "Ω 0";
 
     const [low, mid, high] = voice.f0 || [];
     return (
@@ -994,10 +994,10 @@ export default class extends Controller {
     const head =
       `${syllable.char || ""}/${syllable.key} ⟦${syllable.overall ?? "—"}⟧${LEVEL_MARK[syllable.level] || "?"}` +
       `  Σ ${n(signal.duration_ms, 0)}/${n(signal.voiced_ms, 0)}/${n(signal.f0_ref_hz, 0)}${signal.f0_folded ? "^" : ""}` +
-      `${signal.register == null ? "" : `/${sgn(signal.register)}`}` +
+      (signal.register == null ? "" : `/${sgn(signal.register)}`) +
       `  q7${signal.vot_ms == null ? "—" : n(signal.vot_ms, 0)}${signal.vot_reliable ? "+" : "-"}` +
-      `${signal.lead_ms == null ? "" : `  q2 ${n(signal.lead_ms, 0)}`}` +
-      `${signal.takes > 1 ? `  ×${signal.takes}` : ""}` +
+      (signal.lead_ms == null ? "" : `  q2 ${n(signal.lead_ms, 0)}`) +
+      (signal.takes > 1 ? `  ×${signal.takes}` : "") +
       `  τ${STYLE_MARK[template.style] || "s?"}·${template.tokens}/${template.speakers}·${CONF_MARK[template.confidence] || "?"}`;
 
     const axisLine =
@@ -1023,7 +1023,7 @@ export default class extends Controller {
       syllable.contour &&
       this.sparkPair(syllable.contour.curve, syllable.contour.reference);
     if (curve) lines.push(`Κ ε${curve[0]}\n  ρ${curve[1]}`);
-    if (rows.length) lines.push("Φ " + rows.join("  "));
+    if (rows.length) lines.push(`Φ ${rows.join("  ")}`);
 
     return lines.join("\n");
   }
@@ -1220,22 +1220,17 @@ export default class extends Controller {
   }
 
   toneChart(syllable) {
-    const { sigma, register } = syllable.contour;
-    const spoken = register?.actual ?? 0;
-    const wanted = register?.norm ?? 0;
-    const curve = syllable.contour.curve.map((v) => v + spoken);
-    const reference = syllable.contour.reference.map((v) => v + wanted);
+    const { curve, reference, sigma, band, register } = syllable.contour;
     const w = 260;
     const h = 88;
     const pad = 6;
     const left = 16;
 
-    const band = syllable.contour.band;
     const lows = band
-      ? band.map((edge) => edge[0] + wanted)
+      ? band.map((edge) => edge[0])
       : reference.map((v, i) => v - (sigma[i] || 0));
     const highs = band
-      ? band.map((edge) => edge[1] + wanted)
+      ? band.map((edge) => edge[1])
       : reference.map((v, i) => v + (sigma[i] || 0));
     const min = Math.min(...curve, ...lows) - 0.5;
     const max = Math.max(...curve, ...highs) + 0.5;
@@ -1262,7 +1257,7 @@ export default class extends Controller {
       ),
       ...lows
         .map((v, i) => `${x(i, lows.length).toFixed(1)},${y(v).toFixed(1)}`)
-        .reverse(),
+        .toReversed(),
     ].join(" ");
 
     const step = span > 14 ? 4 : span > 7 ? 2 : 1;

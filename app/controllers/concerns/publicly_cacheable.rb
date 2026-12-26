@@ -62,6 +62,7 @@ module PubliclyCacheable
   def allow_shared_caching
     return unless sessionless?
     return unless response.status == 200
+    return if response.cache_control[:max_age].to_i.positive?
 
     cache_at_the_edge(ttl: public_cache_ttl, stale: public_cache_stale)
   end

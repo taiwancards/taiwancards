@@ -108,7 +108,9 @@ module Huayu
     def matched_length(usage, said) = forms_of(usage).select { |form| said.include?(form) }.map(&:length).max.to_i
 
     def forms_of(usage)
-      [usage.zh, usage.street].compact.flat_map { |text| text.split(FORM_BREAK) }.map { |form| normalize(form) }.compact_blank
+      [usage.zh, usage.street].compact.flat_map { |text|
+        text.split(FORM_BREAK)
+      }.map { |form| normalize(form) }.compact_blank
     end
 
     def words

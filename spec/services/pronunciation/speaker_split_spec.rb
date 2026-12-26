@@ -27,17 +27,17 @@ RSpec.describe Pronunciation::Corpus::Tokens do
   end
 
   it "keeps the held-out voices out of everything that is fitted" do
-    speakers = described_class.each("ma1").map { |row| row["_speaker"] }
+    speakers = described_class.each("ma1").pluck("_speaker")
     expect(speakers).to(eq(%w[moe_tw]))
   end
 
   it "hands the report exactly the voices no template was built from" do
-    speakers = described_class.each("ma1", speakers: :held_out).map { |row| row["_speaker"] }
+    speakers = described_class.each("ma1", speakers: :held_out).pluck("_speaker")
     expect(speakers).to(eq(%w[stranger]))
   end
 
   it "can be asked for an explicit set of voices" do
-    speakers = described_class.each("ma1", speakers: %w[stranger moe_tw]).map { |row| row["_speaker"] }
+    speakers = described_class.each("ma1", speakers: %w[stranger moe_tw]).pluck("_speaker")
     expect(speakers).to(contain_exactly("moe_tw", "stranger"))
   end
 
@@ -58,8 +58,8 @@ RSpec.describe Pronunciation::Corpus::Tokens do
     )
     described_class.reset!
 
-    expect(described_class.each("ma1").map { |row| row["_speaker"] }).to(eq(%w[moe_tw]))
-    expect(described_class.each("ma1", speakers: :held_out).map { |row| row["_speaker"] }).to(eq(%w[stranger]))
-    expect(described_class.each("ma1", speakers: :donor).map { |row| row["_speaker"] }).to(eq(%w[lender]))
+    expect(described_class.each("ma1").pluck("_speaker")).to(eq(%w[moe_tw]))
+    expect(described_class.each("ma1", speakers: :held_out).pluck("_speaker")).to(eq(%w[stranger]))
+    expect(described_class.each("ma1", speakers: :donor).pluck("_speaker")).to(eq(%w[lender]))
   end
 end

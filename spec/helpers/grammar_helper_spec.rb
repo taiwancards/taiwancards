@@ -8,15 +8,15 @@ RSpec.describe GrammarHelper do
   def chip(title, locale) = helper.grammar_chip(lesson.new(head: "的", titles: {locale => title}), locale)
 
   it "splits a chip title on the em dash" do
-    expect(chip("的 — possession", "en")).to(eq(["的", "possession"]))
+    expect(chip("的 — possession", "en")).to(eq(%w[的 possession]))
   end
 
   it "splits a German chip title on the en dash" do
-    expect(chip("的 – Besitz", "de")).to(eq(["的", "Besitz"]))
+    expect(chip("的 – Besitz", "de")).to(eq(%w[的 Besitz]))
   end
 
   it "keeps a hyphenated title whole and labels it with the head" do
-    expect(chip("Ja-Nein-Fragen", "de")).to(eq(["的", "Ja-Nein-Fragen"]))
+    expect(chip("Ja-Nein-Fragen", "de")).to(eq(%w[的 Ja-Nein-Fragen]))
   end
 
   it "quotes a German gloss with German quotation marks" do

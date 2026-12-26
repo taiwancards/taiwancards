@@ -83,7 +83,7 @@ RSpec.describe "Search" do
 
     get("/search", params: {q: "ci", frame: "1"})
 
-    rows = Nokogiri::HTML5(response.body).css("[data-search-target='row']")
+    rows = response.parsed_body.css("[data-search-target='row']")
     expect(rows.size).to(eq(10))
     expect(response.body).to(include(I18n.t("search.showing_best", count: 10)))
   end

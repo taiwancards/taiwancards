@@ -24,7 +24,10 @@ module Progress
         "reading_texts" => reading_texts,
         "study_plans" => study_plans,
         "placement_tests" => placement_tests,
-        "course_feedbacks" => course_feedbacks
+        "course_feedbacks" => course_feedbacks,
+        "course_completions" => course_completions,
+        "graded_completions" => graded_completions,
+        "collection_groups" => collection_groups
       }
     end
 
@@ -70,6 +73,8 @@ module Progress
           "facet" => memory.facet,
           "state" => memory.state,
           "stability" => memory.stability,
+          "slow_stability" => memory.slow_stability,
+          "fast_stability" => memory.fast_stability,
           "difficulty" => memory.difficulty,
           "due_at" => memory.due_at&.iso8601,
           "last_reviewed_at" => memory.last_reviewed_at&.iso8601,
@@ -90,6 +95,9 @@ module Progress
           "reviewed_on" => review.reviewed_on.iso8601,
           "elapsed_ms" => review.elapsed_ms,
           "state_before" => review.state_before,
+          "elapsed_days" => review.elapsed_days,
+          "stability_before" => review.stability_before,
+          "difficulty_before" => review.difficulty_before,
           "stability_after" => review.stability_after,
           "difficulty_after" => review.difficulty_after,
           "due_after" => review.due_after&.iso8601,
@@ -111,7 +119,8 @@ module Progress
           "best" => skill.best,
           "ewma" => SyllableSkill::PARTS
             .index_with { |part| skill.send(:"ewma_#{part}") }
-            .merge("overall" => skill.ewma_overall),
+            .merge("overall" => skill.ewma_overall, "flow" => skill.ewma_flow),
+          "n_flow" => skill.n_flow,
           "recent" => skill.recent,
           "z_sum" => skill.z_sum,
           "z_n" => skill.z_n,
@@ -138,7 +147,8 @@ module Progress
             "initial" => attempt.score_initial,
             "medial" => attempt.score_medial,
             "final" => attempt.score_final,
-            "tone" => attempt.score_tone
+            "tone" => attempt.score_tone,
+            "syllable" => attempt.score_syllable
           }.compact,
           "created_at" => attempt.created_at.iso8601
         )
@@ -213,6 +223,40 @@ module Progress
           "rating" => feedback.rating,
           "report" => feedback.report,
           "updated_at" => feedback.updated_at.iso8601
+        }
+      end
+    end
+
+    def course_completions
+      CourseCompletion.owned_by(@user).order(:slug).map do |row|
+        {
+          "slug" => row.slug,
+          "score" => row.score,
+          "total" => row.total,
+          "tab" => row.tab,
+          "answers" => row.answers,
+          "completed_at" => row.completed_at&.iso8601
+        }
+      end
+    end
+
+    def graded_completions
+      GradedCompletion.owned_by(@user).order(:text_id).map do |row|
+        {
+          "text_id" => row.text_id,
+          "score" => row.score,
+          "total" => row.total,
+          "completed_at" => row.completed_at.iso8601
+        }
+      end
+    end
+
+    def collection_groups
+      CollectionGroup.owned_by(@user).ordered.includes(collection_group_items: :collection).map do |group|
+        {
+          "name" => group.name,
+          "position" => group.position,
+          "decks" => group.collection_group_items.sort_by(&:position).map { |item| item.collection.name }
         }
       end
     end

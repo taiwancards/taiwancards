@@ -213,15 +213,13 @@ module Pronunciation
           backward[unit] = [backward[unit + 1][0] + limits[unit][0], backward[unit + 1][1] + limits[unit][1]]
         end
 
-        ranges = (0..count).map do |unit|
+        (0..count).map do |unit|
           low = [forward[unit][0], length - backward[unit][1]].max
           high = [forward[unit][1], length - backward[unit][0]].min
           return nil if low > high
 
           [low, high]
         end
-
-        ranges
       end
 
       def duration_table(target, low_bound, high_bound)

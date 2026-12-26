@@ -61,7 +61,7 @@ RSpec.describe Huayu::ReadingImporter do
 
     import
 
-    expect(lexeme.reload.reading_set.map { |reading| reading["zhuyin"] }).to(eq(%w[ㄐㄩㄝˊ ㄐㄧㄠˋ]))
+    expect(lexeme.reload.reading_set.pluck("zhuyin")).to(eq(%w[ㄐㄩㄝˊ ㄐㄧㄠˋ]))
   end
 
   it "keeps a sound reading the learner dictionary does not list, in front of the ones it does" do

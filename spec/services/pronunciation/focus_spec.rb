@@ -4,6 +4,15 @@ require "rails_helper"
 
 RSpec.describe Pronunciation::Focus do
   let(:user) { create(:user) }
+  let(:drills) do
+    instance_double(
+      Pronunciation::Drills,
+      section: nil
+    )
+      .tap do |double|
+        allow(double).to(receive(:section)) { |id| {"id" => id} if %w[aspiration tone_3 vowel_i].include?(id) }
+      end
+  end
 
   KEYS = {
     "qi1" => "ㄑㄧ",
@@ -25,16 +34,6 @@ RSpec.describe Pronunciation::Focus do
   after do
     FileUtils.remove_entry(@dir)
     Pronunciation::Acoustic::Syllables.load!
-  end
-
-  let(:drills) do
-    instance_double(
-      Pronunciation::Drills,
-      section: nil
-    )
-      .tap do |double|
-        allow(double).to(receive(:section)) { |id| {"id" => id} if %w[aspiration tone_3 vowel_i].include?(id) }
-      end
   end
 
   def focus_for(user, locale: :en)
@@ -91,7 +90,7 @@ RSpec.describe Pronunciation::Focus do
     %w[qi1 qu4 qian2].each { |key| practice(key, times: 8, initial: bounds.bounds("initial")["green"] - initial_gap) }
     practice("ma3", times: 4, tone: bounds.bounds("tone")["green"] - tone_gap)
 
-    parts = focus_for(user).weaknesses.map { |row| row["part"] }
+    parts = focus_for(user).weaknesses.pluck("part")
     expect(parts.first).to(eq("initial"))
   end
 

@@ -121,7 +121,7 @@ RSpec.describe "Onboarding" do
     sign_in(create(:user, :undecided))
 
     get("/en/start", headers: {"HTTP_REFERER" => "http://www.example.com/en/grammar?level=2"})
-    back = Nokogiri::HTML(response.body).at_css("form[action='/en/start'] input[name='back']")
+    back = response.parsed_body.at_css("form[action='/en/start'] input[name='back']")
     expect(back["value"]).to(eq("/en/grammar?level=2"))
 
     post(
@@ -155,12 +155,12 @@ RSpec.describe "Onboarding" do
     post("/practice/typing")
 
     expect(response).to(have_http_status(:no_content))
-    expect(@authenticated_user.reload.practice_runs["typing"]).to(eq(1))
+    expect(current_user.reload.practice_runs["typing"]).to(eq(1))
   end
 
   it "records a run of the tone drill" do
     expect { get(tones_drill_path) }.to(
-      change { @authenticated_user.reload.practice_runs["tones"].to_i }.from(0).to(1)
+      change { current_user.reload.practice_runs["tones"].to_i }.from(0).to(1)
     )
   end
 end

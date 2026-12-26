@@ -150,6 +150,28 @@ RSpec.describe "Progress export and restore", :aggregate_failures do
     expect(skill.tone_confusions).to(eq({3 => 1}))
   end
 
+  it "restores finished lessons, read texts, deck folders and the fluency of syllables" do
+    populate!
+    CourseCompletion.create!(user:, slug: "hello", score: 5, total: 6, completed_at: 1.day.ago, tab: "words",
+                             answers: {"a" => true})
+    GradedCompletion.record(user:, text_id: "text-1", score: 2, total: 3)
+    CollectionGroup.create!(user:, name: "Школа").add_collections(Collection.where(user:).pluck(:id))
+    SyllableSkill.find_by(user:).update!(ewma_flow: 61.5, n_flow: 4)
+    PronunciationAttempt.owned_by(user).update_all(score_syllable: 66)
+    payload = export_then_wipe
+    fresh = create(:user)
+
+    2.times { Progress::Import.new(fresh).call(payload) }
+
+    expect(CourseCompletion.owned_by(fresh).first).to(
+      have_attributes(slug: "hello", score: 5, total: 6, tab: "words", answers: {"a" => true}, finished?: true)
+    )
+    expect(GradedCompletion.owned_by(fresh).first).to(have_attributes(text_id: "text-1", score: 2, total: 3))
+    expect(CollectionGroup.owned_by(fresh).first.collections.pluck(:name)).to(eq(["Мои слова"]))
+    expect(SyllableSkill.find_by(user: fresh)).to(have_attributes(ewma_flow: 61.5, n_flow: 4))
+    expect(PronunciationAttempt.owned_by(fresh).pluck(:score_syllable)).to(eq([66]))
+  end
+
   it "restores the voice calibration so tone keeps its absolute reference" do
     populate!
     payload = export_then_wipe

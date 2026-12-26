@@ -51,7 +51,7 @@ module CourseHelper
   def course_grammar_chips(lesson)
     refs = lesson.taught_grammar
     repeated = refs.map { |ref| ref.lesson.head }.tally.select { |_head, count| count > 1 }.keys
-    plain = refs.to_h { |ref| [ref, ref.lesson.pattern.to_s.sub(/\d+\z/, "").presence || ref.lesson.head] }
+    plain = refs.index_with { |ref| ref.lesson.pattern.to_s.sub(/\d+\z/, "").presence || ref.lesson.head }
     clashing = plain.values.tally.select { |_label, count| count > 1 }.keys
     refs.map do |ref|
       point = ref.lesson

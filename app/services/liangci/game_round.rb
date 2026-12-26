@@ -30,7 +30,7 @@ module Liangci
     end
 
     def pick_noun
-      @noun ||= (started_nouns.sample || easiest_nouns.sample)
+      @noun ||= started_nouns.sample || easiest_nouns.sample
     end
 
     def nouns
@@ -56,7 +56,7 @@ module Liangci
     end
 
     def distractors(noun, correct)
-      taken = Array(noun.data["classifiers"]).map { |row| row["text"] } + [correct.text]
+      taken = Array(noun.data["classifiers"]).pluck("text") + [correct.text]
       measure_words
         .where
         .not(text: taken)

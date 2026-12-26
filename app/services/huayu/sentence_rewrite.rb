@@ -13,7 +13,7 @@ module Huayu
       replacements.each_slice(BATCH) do |slice|
         texts = slice.to_h
 
-        Lexeme.where(id: texts.keys).each do |lexeme|
+        Lexeme.where(id: texts.keys).find_each do |lexeme|
           text = texts[lexeme.id]
           next if text.blank?
 

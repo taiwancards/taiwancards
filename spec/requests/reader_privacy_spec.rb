@@ -3,7 +3,8 @@
 require "rails_helper"
 
 RSpec.describe "Reader privacy" do
-  let!(:word) { create(:lexeme, kind: :word, text: "學校", meanings: {"en" => "school"}) }
+  before { create(:lexeme, kind: :word, text: "學校", meanings: {"en" => "school"}) }
+
   let(:author) { create(:user) }
   let(:stranger) { create(:user) }
 

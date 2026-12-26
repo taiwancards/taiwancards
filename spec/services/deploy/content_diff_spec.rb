@@ -19,10 +19,17 @@ RSpec.describe Deploy::ContentDiff do
   let(:source) { described_class.connect(url).tap { |c| c.exec("SET search_path = #{schema}, public") } }
   let(:target) { described_class.connect(url).tap { |c| c.exec("SET client_min_messages = warning") } }
   let(:diff) { described_class.new(source:, target:) }
+  let(:base) do
+    [
+      [1, 10, 100, 1, 0.5, "{\"a\": 1}", "{1,2}", "plain"],
+      [2, 10, 101, 2, nil, "{}", "{}", "tab\there\nnewline\\slash"],
+      [3, 11, 100, 3, 1.0e-7, "{\"nested\": {\"b\": [1, 2]}}", "{3}", nil]
+    ]
+  end
 
   before do
     target.exec(
-      <<~SQL
+      <<~SQL.squish
         DROP SCHEMA IF EXISTS #{schema} CASCADE;
         DROP TABLE IF EXISTS public.#{probe};
         DROP TABLE IF EXISTS public.#{probe}_parent;
@@ -71,14 +78,6 @@ RSpec.describe Deploy::ContentDiff do
     connection
       .exec("SELECT id, sentence_id, lexeme_id, slot, score, data, tags, note, code FROM #{probe} ORDER BY id")
       .values
-  end
-
-  let(:base) do
-    [
-      [1, 10, 100, 1, 0.5, "{\"a\": 1}", "{1,2}", "plain"],
-      [2, 10, 101, 2, nil, "{}", "{}", "tab\there\nnewline\\slash"],
-      [3, 11, 100, 3, 1.0e-7, "{\"nested\": {\"b\": [1, 2]}}", "{3}", nil]
-    ]
   end
 
   it "finds nothing to do when both sides hold the same rows" do
@@ -174,7 +173,7 @@ RSpec.describe Deploy::ContentDiff do
       diff.verify!(natural)
     end
 
-    expect(target.exec("SELECT id, note FROM #{probe} ORDER BY id").values).to(eq([["1", "same"], ["2", "changed"]]))
+    expect(target.exec("SELECT id, note FROM #{probe} ORDER BY id").values).to(eq([%w[1 same], %w[2 changed]]))
   end
 
   it "parks colliding rows so a swap on a unique integer column still goes through" do
@@ -182,14 +181,14 @@ RSpec.describe Deploy::ContentDiff do
     seed(target, [[1, 10, 100, 1, nil, "{}", "{}", "a"], [2, 10, 101, 2, nil, "{}", "{}", "b"]])
 
     plan = diff.plan(table)
-    expect(plan.updates).to(match_array([[1], [2]]))
+    expect(plan.updates).to(contain_exactly([1], [2]))
 
     target.transaction do
       diff.apply(plan)
       diff.verify!(table)
     end
 
-    expect(target.exec("SELECT id, slot FROM #{probe} ORDER BY id").values).to(eq([["1", "2"], ["2", "1"]]))
+    expect(target.exec("SELECT id, slot FROM #{probe} ORDER BY id").values).to(eq([%w[1 2], %w[2 1]]))
   end
 
   it "parks colliding rows on a unique text column too" do
@@ -203,7 +202,7 @@ RSpec.describe Deploy::ContentDiff do
       diff.verify!(table)
     end
 
-    expect(target.exec("SELECT id, code FROM #{probe} ORDER BY id").values).to(eq([["1", "second"], ["2", "first"]]))
+    expect(target.exec("SELECT id, code FROM #{probe} ORDER BY id").values).to(eq([%w[1 second], %w[2 first]]))
   end
 
   it "never parks a foreign key column, so a swap under a referencing unique index still goes through" do
@@ -216,7 +215,7 @@ RSpec.describe Deploy::ContentDiff do
     end
 
     expect(target.exec("SELECT id, sentence_id, lexeme_id FROM #{probe} ORDER BY id").values).to(
-      eq([["1", "10", "101"], ["2", "10", "100"]])
+      eq([%w[1 10 101], %w[2 10 100]])
     )
   end
 
@@ -239,7 +238,7 @@ RSpec.describe Deploy::ContentDiff do
       diff.verify!(table)
     end
 
-    expect(target.exec("SELECT id, slot FROM #{probe} ORDER BY id").values).to(eq([["1", "2"], ["2", "1"], ["3", "3"]]))
+    expect(target.exec("SELECT id, slot FROM #{probe} ORDER BY id").values).to(eq([%w[1 2], %w[2 1], %w[3 3]]))
   end
 
   it "moves every updated row before inserting, so a new row may take a value an older row gives up" do
@@ -252,7 +251,7 @@ RSpec.describe Deploy::ContentDiff do
       diff.verify!(table)
     end
 
-    expect(target.exec("SELECT id, slot FROM #{probe} ORDER BY id").values).to(eq([["1", "9"], ["2", "1"]]))
+    expect(target.exec("SELECT id, slot FROM #{probe} ORDER BY id").values).to(eq([%w[1 9], %w[2 1]]))
   end
 
   it "opens every connection with enough temporary buffers for read-ahead to leave room for TOAST" do

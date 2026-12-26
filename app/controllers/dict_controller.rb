@@ -6,6 +6,7 @@ class DictController < ApplicationController
   include Paginated
   include ProgressMarks
   include Filtered
+
   filtered_by :q
 
   PER_PAGE = 60
@@ -23,9 +24,7 @@ class DictController < ApplicationController
     scope = Lexeme.where(kind: KINDS).visible_to(current_user)
     scope = scope.where(id: level_lexeme_ids(@level)) if @level
     scope = scope.where("lexemes.data ->> 'tbcl_grade' = ?", @school) if @school
-    if @q.present?
-      scope = scope.matching(@q)
-    end
+    scope = scope.matching(@q) if @q.present?
 
     scope = filter_progress(scope, @progress) if @progress
 
@@ -116,7 +115,8 @@ class DictController < ApplicationController
     return render(:missing, status: :not_found) if name.nil? || name.length != @text.strip.length
     return redirect_to(dict_entry_path(name)) if name != @text
 
-    @named, @places = @places.first.places, @places.drop(1)
+    @named = @places.first.places
+    @places = @places.drop(1)
     render(:place)
   end
 

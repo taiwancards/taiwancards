@@ -13,9 +13,7 @@ RSpec.describe Huayu::LineBreaks do
   def lines(text) = described_class.groups(described_class.units(text)).map { |group| group.flatten.map(&:text).join }
 
   it "covers the text without losing or adding a character" do
-    ["我要去捷運站。", " 你好 Amy，\n謝謝！", "「你好」，……LINE 02-1234", "。", ""].each do |
-        text
-      |
+    ["我要去捷運站。", " 你好 Amy，\n謝謝！", "「你好」，……LINE 02-1234", "。", ""].each do |text|
       expect(described_class.units(text).map(&:text).join).to(eq(text))
     end
   end

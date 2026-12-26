@@ -40,7 +40,7 @@ RSpec.describe Fonts::Slicer do
         .new(toolbox)
         .slice(
           source: "font.ttf",
-          plan: [[0x4E00], (0x4E01..0x4E64).map { |point| [point] }],
+          plan: [[0x4E00], (0x4E01..0x4E64).zip],
           prefix: "f",
           directory: Pathname(directory)
         )
@@ -65,7 +65,7 @@ RSpec.describe Fonts::Slicer do
   end
 
   it "leaves zhuyin out of a font that is told to borrow it" do
-    toolbox = instance_double(Fonts::Toolbox, coverage: ["好", "ㄅ", "ˊ"].map(&:ord))
+    toolbox = instance_double(Fonts::Toolbox, coverage: %w[好 ㄅ ˊ].map(&:ord))
     allow(toolbox).to(receive(:subset) { |_source, _points, target, **| target.binwrite("face") })
 
     Dir.mktmpdir do |directory|
@@ -73,7 +73,7 @@ RSpec.describe Fonts::Slicer do
         .new(toolbox, zhuyin: false)
         .slice(
           source: "font.ttf",
-          plan: [["好", "ㄅ", "ˊ"].map(&:ord), []],
+          plan: [%w[好 ㄅ ˊ].map(&:ord), []],
           prefix: "f",
           directory: Pathname(directory)
         )

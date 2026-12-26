@@ -34,7 +34,8 @@ module Deploy
       def summary = format("%-24s +%-7d ~%-7d -%d", table.name, inserts.length, updates.length, deletes.length)
     end
 
-    Mismatch = Class.new(StandardError)
+    class Mismatch < StandardError
+    end
 
     def self.connect(url)
       connection = PG.connect(url)
@@ -70,8 +71,8 @@ module Deploy
         FROM #{table.name} WHERE #{table.predicate} GROUP BY 1
       SQL
         .squish
-      connection.exec(sql).each_with_object({}) { |row, memo|
-        memo[row["bucket"].to_i] = [row["n"].to_i, row["digest"]]
+      connection.exec(sql).to_h { |row|
+        [row["bucket"].to_i, [row["n"].to_i, row["digest"]]]
       }
     end
 
@@ -82,7 +83,7 @@ module Deploy
     def plan(table)
       ours = buckets(@source, table)
       theirs = buckets(@target, table)
-      changed = (ours.keys | theirs.keys).select { |bucket| ours[bucket] != theirs[bucket] }
+      changed = (ours.keys | theirs.keys).reject { |bucket| ours[bucket] == theirs[bucket] }
       return Plan.new(table:, inserts: [], updates: [], deletes: []) if changed.empty?
 
       mine = hashes(@source, table, changed)
@@ -186,7 +187,9 @@ module Deploy
     def stream(table, keys)
       stage_keys(@source, table, keys)
       names = list(columns(table))
-      query = "SELECT #{qualified(columns(table), "t")} FROM #{table.name} t JOIN content_keys k ON #{join(table, "t", "k")}"
+      selected = qualified(columns(table), "t")
+      matched = join(table, "t", "k")
+      query = "SELECT #{selected} FROM #{table.name} t JOIN content_keys k ON #{matched}"
 
       @target.copy_data("COPY content_patch (#{names}) FROM STDIN") do
         @source.copy_data("COPY (#{query}) TO STDOUT") do
@@ -204,7 +207,8 @@ module Deploy
       return 0 if assignments.empty?
 
       changed = "#{row_digest(table, "t")} IS DISTINCT FROM #{row_digest(table, "p")}"
-      sql = "UPDATE #{table.name} t SET #{assignments} FROM content_patch p WHERE #{join(table, "t", "p")} AND #{changed}"
+      matched = join(table, "t", "p")
+      sql = "UPDATE #{table.name} t SET #{assignments} FROM content_patch p WHERE #{matched} AND #{changed}"
 
       begin
         @target.exec("SAVEPOINT content_update")
@@ -229,6 +233,7 @@ module Deploy
       "text" => -> (column) { "chr(1) || #{column}" },
       "character varying" => -> (column) { "chr(1) || #{column}" }
     }.freeze
+    private_constant :PARKING
 
     INDEX_COLUMNS_SQL = <<~SQL
       SELECT a.attname, format_type(a.atttypid, a.atttypmod)
@@ -239,6 +244,7 @@ module Deploy
       ORDER BY array_position(i.indkey, a.attnum)
     SQL
       .squish
+    private_constant :INDEX_COLUMNS_SQL
 
     FOREIGN_COLUMNS_SQL = <<~SQL
       SELECT a.attname
@@ -247,6 +253,7 @@ module Deploy
       WHERE c.contype = 'f' AND c.conrelid = $1::regclass
     SQL
       .squish
+    private_constant :FOREIGN_COLUMNS_SQL
 
     REFERENCES_SQL = <<~SQL
       SELECT a.attname, p.relname
@@ -257,6 +264,7 @@ module Deploy
       ORDER BY a.attname
     SQL
       .squish
+    private_constant :REFERENCES_SQL
 
     def referencing(table, gone)
       @target.exec_params(REFERENCES_SQL, [table.name]).values.flat_map do |column, parent|
@@ -271,7 +279,7 @@ module Deploy
     def park(table, index)
       fixed = @target.exec_params(FOREIGN_COLUMNS_SQL, [table.name]).column_values(0) + table.key
       column, type = @target.exec_params(INDEX_COLUMNS_SQL, [index]).values.find do |name, kind|
-        PARKING.key?(kind) && !fixed.include?(name)
+        PARKING.key?(kind) && fixed.exclude?(name)
       end
 
       raise Mismatch, "#{table.name}: rows collide on #{index} and no column of it can be parked" if column.nil?
@@ -283,9 +291,9 @@ module Deploy
         raise Mismatch, "#{table.name}: #{column} holds negative values, so it cannot be parked" if floor.to_i.negative?
       end
 
-      @target.exec(
-        "UPDATE #{table.name} t SET #{column} = #{PARKING.fetch(type).call("t.#{column}")} FROM content_plan p WHERE #{join(table, "t", "p")}"
-      )
+      parked = PARKING.fetch(type).call("t.#{column}")
+      matched = join(table, "t", "p")
+      @target.exec("UPDATE #{table.name} t SET #{column} = #{parked} FROM content_plan p WHERE #{matched}")
     end
 
     def hashes(connection, table, buckets)
@@ -295,8 +303,8 @@ module Deploy
       SQL
         .squish
       width = table.key.length
-      connection.exec_params(sql, ["{#{buckets.join(",")}}"]).values.each_with_object({}) do |row, memo|
-        memo[row.first(width).map(&:to_i)] = row.last
+      connection.exec_params(sql, ["{#{buckets.join(",")}}"]).values.to_h do |row|
+        [row.first(width).map(&:to_i), row.last]
       end
     end
 

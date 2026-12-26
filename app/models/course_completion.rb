@@ -44,7 +44,7 @@ class CourseCompletion < ApplicationRecord
       kept[key.to_s] = verdict if keys.include?(key.to_s) && !verdict.nil? && !kept.key?(key.to_s)
     end
 
-    self.tab = tab.to_s.presence_in(Huayu::CourseLessons::TABS) || self.tab()
+    self.tab = tab.to_s.presence_in(Huayu::CourseLessons::TABS) || self.tab
     self.score = kept.count { |_key, right| right }
     self.answers = kept
     if lesson.counts?(kept)

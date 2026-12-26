@@ -84,7 +84,7 @@ module Pronunciation
         after = of(placed, 0.0)
         return {} if before.nil? || after.nil?
 
-        DERIVED.to_h { |field| [field, after[field] - before[field]] }
+        DERIVED.index_with { |field| after[field] - before[field] }
       end
 
       def deviations(features, template, sigma_of, shifts = {})
@@ -112,7 +112,7 @@ module Pronunciation
       LENIENT = %w[tone_slope mark_early mark_late].freeze
 
       def overshoot?(field, value, base)
-        LENIENT.include?(field) && value * base > 0 && value.abs > base.abs
+        LENIENT.include?(field) && (value * base).positive? && value.abs > base.abs
       end
 
       REGISTER_SHARE = {2 => 0.5, 3 => 0.75}.freeze

@@ -11,8 +11,7 @@ class MetroController < ApplicationController
 
   before_action :load_cities
 
-  def show
-  end
+  def show; end
 
   def part
     render_part("metro-#{@city.key}", city_map(@city))

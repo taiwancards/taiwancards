@@ -30,7 +30,7 @@ RSpec.describe "Scanning a photo" do
     it "offers checking the words first, the deck second and another scan last, with the reader as a quiet link" do
       get("/en/scan")
 
-      page = Nokogiri::HTML(response.body)
+      page = response.parsed_body
       row = page.at_css("[data-scan-target=check]").parent
       labels = row.css("button").map { |button| button.text.strip }
       expect(labels).to(eq(["Check the words", "Edit the text", "Make a deck", "Scan another"]))
@@ -51,7 +51,7 @@ RSpec.describe "Scanning a photo" do
 
       get("/en/scan")
 
-      page = Nokogiri::HTML(response.body)
+      page = response.parsed_body
       expect(response.body).not_to(include("scans left today", I18n.t("scan.refusals.quota")))
       expect(page.at_css("[data-scan-target=remaining]")).to(be_nil)
       expect(page.at_css("[data-controller=scan]")["data-scan-remaining-value"]).to(be_nil)
@@ -251,7 +251,7 @@ RSpec.describe "Scanning a photo" do
     end
 
     it "returns the recognized text, the notes and the allowance" do
-      scan.update!(state: :done, text: "這裡", legibility: "partly_blurred", changed_chars: ["这", "里"])
+      scan.update!(state: :done, text: "這裡", legibility: "partly_blurred", changed_chars: %w[这 里])
 
       get("/scans/#{scan.id}", headers:)
 
@@ -431,7 +431,8 @@ RSpec.describe "Scanning a photo" do
 
   describe "checking the words" do
     let!(:word) { create(:lexeme, kind: :word, text: "溫泉", meanings: {"en" => "hot spring"}) }
-    let!(:char) { create(:lexeme, kind: :character, text: "湯", meanings: {"en" => "soup"}) }
+
+    before { create(:lexeme, kind: :character, text: "湯", meanings: {"en" => "soup"}) }
 
     def check(text, extra = {})
       post("/scans/words", params: {scan: {text:}}, headers: headers.merge("Accept" => "text/html").merge(extra))
@@ -460,7 +461,7 @@ RSpec.describe "Scanning a photo" do
       check("这里是药局 溫泉")
 
       page = Nokogiri::HTML.fragment(response.body)
-      expect(page.css("[data-analyzer-target=word]").map(&:text).map(&:strip)).to(eq(%w[這裡 是 藥局 溫泉]))
+      expect(page.css("[data-analyzer-target=word]").map { |node| node.text.strip }).to(eq(%w[這裡 是 藥局 溫泉]))
       expect(response.body).not_to(include(I18n.t("scan.words.unread_hint"), "decoration-amber-500"))
     end
 

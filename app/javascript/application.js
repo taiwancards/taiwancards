@@ -14,5 +14,5 @@ document.addEventListener("turbo:load", followSignIn);
 const warm = () =>
   import("lib/module_warmup").then(({ warmModules }) => warmModules());
 
-if (document.readyState === "complete") warm();
+if (document.readyState === "complete") void warm();
 else window.addEventListener("load", warm, { once: true });

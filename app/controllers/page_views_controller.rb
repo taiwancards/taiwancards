@@ -18,7 +18,7 @@ class PageViewsController < ApplicationController
     return head(:no_content) unless path && PageView.route?(path)
 
     PageView.count!(
-      path: "#{payload["site"] == true ? PageView::SITE : ""}#{Locales.strip(path)}",
+      path: "#{PageView::SITE if payload["site"] == true}#{Locales.strip(path)}",
       locale: Locales.prefix(path).to_s,
       referrer: payload["referrer"],
       host: request.host,

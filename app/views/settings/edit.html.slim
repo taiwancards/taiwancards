@@ -5,10 +5,21 @@
   p.mt-1.max-w-md.text-sm.text-muted-foreground = t("settings.scope_hint")
 
   = form_with url: settings_path, method: :patch, scope: :setting, class: "mt-5 max-w-md space-y-5" do |form|
+    fieldset.space-y-2
+      legend.text-sm.font-medium = t("settings.pace")
+      - [*Study::Preferences::PACES.keys, Study::Preferences::EXACT].each do |pace|
+        label class="flex cursor-pointer items-start gap-3 rounded-xl border border-border bg-card px-4 py-3 hover:bg-muted has-checked:border-primary"
+          = form.radio_button :pace, pace, checked: pace == @preferences.pace, class: "mt-0.5 size-4 shrink-0"
+          span.min-w-0.flex-1
+            span.block.text-sm.font-medium = t("settings.paces.#{pace}.name")
+            span.block.text-sm.text-muted-foreground = t("settings.paces.#{pace}.hint")
+            - if pace == Study::Preferences::EXACT
+              = form.number_field :desired_retention, value: @preferences.desired_retention, step: 0.01, min: 0.7, max: 0.99, class: "#{input_classes} mt-2 max-w-28", "aria-label": t("settings.desired_retention")
+      p.text-xs.text-muted-foreground = t("settings.pace_note")
     div class="space-y-1.5"
-      = form.label :desired_retention, t("settings.desired_retention"), class: "text-sm font-medium"
-      = form.number_field :desired_retention, value: @preferences.desired_retention, step: 0.01, min: 0.7, max: 0.99, class: input_classes
-      p.text-xs.text-muted-foreground = t("settings.desired_retention_hint")
+      = form.label :daily_review_limit, t("settings.daily_review_limit"), class: "text-sm font-medium"
+      = form.number_field :daily_review_limit, value: @preferences.daily_review_limit, min: 10, max: 1000, class: input_classes
+      p.text-xs.text-muted-foreground = t("settings.daily_review_limit_hint")
     div class="space-y-1.5"
       = form.label :daily_new_limit, t("settings.daily_new_limit"), class: "text-sm font-medium"
       = form.number_field :daily_new_limit, value: @preferences.daily_new_limit, min: 0, max: 500, class: input_classes

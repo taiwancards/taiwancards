@@ -39,7 +39,7 @@ module Admin
       by_resolver = routes.compact.uniq.group_by { |route| REGISTRY[route[:controller]] }.except(nil)
 
       by_resolver.each_with_object({}) do |(resolver, group), labels|
-        keys = group.to_h { |route| [route, key_of(resolver, route)] }.compact
+        keys = group.index_with { |route| key_of(resolver, route) }.compact
         found = send(resolver.lookup, keys.values.uniq)
         keys.each do |route, key|
           label = found[key]
@@ -142,9 +142,11 @@ module Admin
       end
     end
 
-    def own_groups(keys) = CollectionGroup.where(id: numbers(keys)).pluck(:id).to_h { |id|
-      [id.to_s, hidden(:own_group)]
-    }
+    def own_groups(keys)
+      CollectionGroup.where(id: numbers(keys)).pluck(:id).to_h { |id|
+        [id.to_s, hidden(:own_group)]
+      }
+    end
 
     def deck_shares(keys) = DeckShare.where(token: keys).pluck(:token, :name).to_h
 

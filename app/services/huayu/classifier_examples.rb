@@ -21,7 +21,7 @@ module Huayu
         .index_by(&:text)
       return [] if nouns.empty?
 
-      patterns = pairs.select { |_classifier, noun| nouns.key?(noun) }.uniq.to_h { |pair| [pair, pattern(*pair)] }
+      patterns = pairs.select { |_classifier, noun| nouns.key?(noun) }.uniq.index_with { |pair| pattern(*pair) }
       hits = []
       seen = Set.new
 
@@ -69,7 +69,8 @@ module Huayu
     end
 
     def candidates(noun_ids)
-      ContentCache.fetch("classifier/scan", Digest::SHA256.hexdigest(noun_ids.join(",")), Lexeme.visibility_key(@user)) do
+      ContentCache.fetch("classifier/scan", Digest::SHA256.hexdigest(noun_ids.join(",")),
+                         Lexeme.visibility_key(@user)) do
         ids = SentenceWord.where(lexeme_id: noun_ids).ranked.limit(SCAN_LIMIT).pluck(:sentence_id)
         next [] if ids.empty?
 

@@ -21,7 +21,7 @@ module Scans
 
     def purge(now: Time.current)
       Scan
-        .where(created_at: ...now - fingerprint_for)
+        .where(created_at: ...(now - fingerprint_for))
         .where
         .not(client_digest: nil)
         .update_all(client_digest: nil, updated_at: now)
@@ -32,7 +32,7 @@ module Scans
 
     def purge_texts(now)
       Scan
-        .where(created_at: ...now - text_for)
+        .where(created_at: ...(now - text_for))
         .where("scans.text IS NOT NULL OR scans.edited_text IS NOT NULL")
         .update_all(text: nil, edited_text: nil, changed_chars: [], updated_at: now)
     end

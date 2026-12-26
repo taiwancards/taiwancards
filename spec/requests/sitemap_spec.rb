@@ -78,7 +78,7 @@ RSpec.describe "Sitemap", :no_auth do
     with_cache do
       scans = 0
       counter = -> (*, payload) {
-        scans += 1 if payload[:sql].include?("lexeme_senses") && !payload[:sql].include?("COUNT")
+        scans += 1 if payload[:sql].include?("lexeme_senses") && payload[:sql].exclude?("COUNT")
       }
       ActiveSupport::Notifications.subscribed(counter, "sql.active_record") do
         2.times { |part| get("/sitemaps/characters-#{part + 1}.xml.gz") }

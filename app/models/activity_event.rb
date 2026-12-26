@@ -32,7 +32,7 @@ class ActivityEvent < ApplicationRecord
       )
       sweep
       event
-    rescue => e
+    rescue StandardError => e
       Rails.logger.warn("activity tracking failed: #{e.class}: #{e.message}")
     end
 

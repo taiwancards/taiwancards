@@ -33,7 +33,7 @@ module Huayu
       @readings.call(Lexeme.where(id: created.map(&:id))) if created.any?
 
       @io.puts(
-        "characters supplemented: #{missing.length}#{missing.any? ? " (#{missing.join})" : ""}"
+        "characters supplemented: #{missing.length}#{" (#{missing.join})" if missing.any?}"
       )
       @io.puts("from the Ministry stroke list: #{listed.length} (#{listed.join})") if listed.any?
       if rejected.any?
@@ -49,7 +49,7 @@ module Huayu
 
     private
 
-    ORPHANS = <<~SQL
+    ORPHANS = <<~SQL.squish
       SELECT DISTINCT c FROM (
         SELECT regexp_split_to_table(text, '') AS c
         FROM lexemes WHERE kind IN (:kinds)
@@ -57,6 +57,7 @@ module Huayu
       WHERE c ~ '[一-鿿㐀-䶿𠀀-𯨟]'
         AND NOT EXISTS (SELECT 1 FROM lexemes k WHERE k.kind = :character AND k.text = used.c)
     SQL
+    private_constant :ORPHANS
 
     def orphans
       @orphans ||= Lexeme.connection.select_values(
@@ -94,7 +95,7 @@ module Huayu
 
       trusted.each do |char|
         canonical = canonical_form(char)
-        missing << canonical if canonical && !known.include?(canonical)
+        missing << canonical if canonical && known.exclude?(canonical)
       end
 
       raw.each do |char|

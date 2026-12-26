@@ -46,7 +46,7 @@ RSpec.describe Pronunciation::Corpus::TemplateBuilder do
 
     builder.build("ma1")
 
-    only_dictionary = satisfy { |rows| rows.map { |row| row["_source"] }.uniq == ["moe_char"] }
+    only_dictionary = satisfy { |rows| rows.pluck("_source").uniq == ["moe_char"] }
     expect(Pronunciation::Acoustic::Templates).to(
       have_received(:build).with("ma1", only_dictionary, anything, any_args)
     )

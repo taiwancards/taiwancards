@@ -2,7 +2,8 @@
 
 module Huayu
   module ParallelMap
-    Error = Class.new(StandardError)
+    class Error < StandardError
+    end
 
     module_function
 
@@ -15,29 +16,29 @@ module Huayu
     def darwin? = RUBY_PLATFORM.include?("darwin")
 
     def workers(requested = nil)
-      value = (requested || ENV["WORKERS"]).to_i
+      value = (requested || ENV.fetch("WORKERS", nil)).to_i
       value.positive? ? value : cores
     end
 
-    def call(items, workers: nil, warmup: nil, &block)
+    def call(items, workers: nil, warmup: nil, &)
       pool = [workers(workers), items.length].min
-      return items.map(&block) if pool <= 1 || items.length < 256 || !forkable?
+      return items.map(&) if pool <= 1 || items.length < 256 || !forkable?
 
       warmup&.call
       release_connections
 
       slices = items.each_slice((items.length / pool.to_f).ceil).to_a
-      readers = slices.map { |slice| spawn_worker(slice, &block) }
+      readers = slices.map { |slice| spawn_worker(slice, &) }
 
       collect(readers)
     end
 
-    def spawn_worker(slice, &block)
+    def spawn_worker(slice, &)
       reader, writer = IO.pipe
 
       pid = fork do
         reader.close
-        work(writer, slice, &block)
+        work(writer, slice, &)
         exit!(0)
       end
 
@@ -45,9 +46,9 @@ module Huayu
       [pid, reader]
     end
 
-    def work(writer, slice, &block)
+    def work(writer, slice, &)
       writer.binmode
-      payload = Marshal.dump(slice.map(&block))
+      payload = Marshal.dump(slice.map(&))
       writer.write([payload.bytesize].pack("Q"))
       writer.write(payload)
       writer.close

@@ -16,9 +16,9 @@ RSpec.describe "Moving through a sitting" do
   let!(:water) { create(:lexeme, kind: :character, text: "水", meanings: {"en" => "water"}) }
 
   let!(:word) do
-    create(:lexeme, kind: :word, text: "水果", meanings: {"en" => "fruit"}).tap do |it|
-      LexemeLink.create!(parent: it, child: water, position: 0)
-      LexemeLink.create!(parent: it, child: fruit, position: 1)
+    create(:lexeme, kind: :word, text: "水果", meanings: {"en" => "fruit"}).tap do |made|
+      LexemeLink.create!(parent: made, child: water, position: 0)
+      LexemeLink.create!(parent: made, child: fruit, position: 1)
     end
   end
 

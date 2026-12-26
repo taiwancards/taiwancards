@@ -28,8 +28,6 @@ export default class extends Controller {
       const font = FONTS[localStorage.getItem(KEY)];
       localStorage.removeItem(KEY);
       return font;
-    } catch {
-      return undefined;
-    }
+    } catch {}
   }
 }

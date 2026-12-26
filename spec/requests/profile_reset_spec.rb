@@ -21,4 +21,13 @@ RSpec.describe "Profile reset", :no_auth do
     expect(SyllableSkill.where(user: me).count).to(eq(0))
     expect(other.lexeme_memories.count).to(eq(1))
   end
+
+  it "does not ask about the age again" do
+    me = sign_in(create(:user))
+    me.update!(prefs: me.prefs.merge("adult_confirmed_at" => Time.current.iso8601))
+
+    delete("/profile/reset")
+
+    expect(me.reload).to(be_adult)
+  end
 end

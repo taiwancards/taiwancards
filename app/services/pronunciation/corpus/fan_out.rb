@@ -13,13 +13,13 @@ module Pronunciation
         best.positive? ? best : [Etc.nprocessors - 2, 1].max
       end
 
-      def map(items, workers: self.workers(), io: nil, &block)
+      def map(items, workers: self.workers, io: nil, &)
         size = [(items.length / [workers, 1].max.to_f).ceil, 1].max
         chunks = items.each_slice(size).to_a
-        return [block.call(items)] if chunks.length <= 1
+        return [yield(items)] if chunks.length <= 1
 
         io&.puts("  computing on #{chunks.length} cores…")
-        collect(chunks, &block)
+        collect(chunks, &)
       end
 
       def plain(value)
@@ -33,7 +33,7 @@ module Pronunciation
         end
       end
 
-      def collect(chunks, &block)
+      def collect(chunks, &)
         pipes = chunks.map { IO.pipe }
 
         pids = chunks.each_with_index.map do |chunk, index|
@@ -43,7 +43,7 @@ module Pronunciation
               writer.close unless other == index
             end
 
-            Marshal.dump(plain(block.call(chunk)), pipes[index][1])
+            Marshal.dump(plain(yield(chunk)), pipes[index][1])
             pipes[index][1].close
             exit!(0)
           end

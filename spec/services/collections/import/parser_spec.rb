@@ -67,7 +67,7 @@ RSpec.describe Collections::Import::Parser do
   end
 
   it "refuses a file over the size limit" do
-    big = "學" * (described_class::MAX_BYTES / 3 + 10)
+    big = "學" * ((described_class::MAX_BYTES / 3) + 10)
 
     expect(described_class.call("pleco", big).unreadable).to(be(true))
   end

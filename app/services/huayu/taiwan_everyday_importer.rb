@@ -154,7 +154,7 @@ module Huayu
         "text" => text,
         "pinyin" => pinyin,
         "zhuyin" => (Zhuyin.from_pinyin(pinyin) if pinyin),
-        "meaning" => Locales::STORED.to_h { |key| [key, entry["capital_#{key}"]] }.compact_blank.presence
+        "meaning" => Locales::STORED.index_with { |key| entry["capital_#{key}"] }.compact_blank.presence
       }.compact
     end
 
@@ -167,7 +167,7 @@ module Huayu
         "text" => text,
         "pinyin" => pinyin,
         "zhuyin" => (Zhuyin.from_pinyin(pinyin) if pinyin),
-        "note" => Locales::STORED.to_h { |key| [key, entry["#{prefix}_note_#{key}"]] }.compact_blank.presence
+        "note" => Locales::STORED.index_with { |key| entry["#{prefix}_note_#{key}"] }.compact_blank.presence
       }.compact
     end
   end

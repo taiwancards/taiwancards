@@ -39,7 +39,7 @@ RSpec.describe RakeProgress do
     end
 
     it "numbers the steps continuously across a second phase" do
-      runner = -> (_name, _title) { }
+      runner = -> (_name, _title) {}
       _, output = silently do
         described_class.pipeline([%w[a one]], total: 3, &runner)
         described_class.pipeline([%w[b two], %w[c three]], offset: 1, total: 3, &runner)
@@ -49,7 +49,7 @@ RSpec.describe RakeProgress do
     end
 
     it "returns a timing for every step" do
-      result, = silently { described_class.pipeline([%w[a one], %w[b two]]) { |_, _| } }
+      result, = silently { described_class.pipeline([%w[a one], %w[b two]]) { |_, _| nil } }
 
       expect(result.map(&:first)).to(eq(%w[one two]))
       expect(result.map(&:last)).to(all(be_a(Float)))

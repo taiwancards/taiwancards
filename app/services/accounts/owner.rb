@@ -3,7 +3,7 @@
 module Accounts
   class Owner
     Result = Data.define(:status, :id, :unlinked, :demoted) do
-      def changed? = status != :kept && status != :unconfigured || unlinked.positive? || demoted.positive?
+      def changed? = (status != :kept && status != :unconfigured) || unlinked.positive? || demoted.positive?
 
       def to_s
         return "owner unconfigured: ADMIN_GOOGLE_EMAIL is unset, no administrator exists" if status == :unconfigured

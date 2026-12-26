@@ -105,7 +105,15 @@ module Huayu
     def chosen(choice, clues)
       found = SIDES.each_with_index.flat_map do |side, rank|
         known = choice[:evidence][side]
-        known ? clues.fetch(side, []).filter_map { |text| known[text]&.then { |share, said| [share, -rank, said] } } : []
+        if known
+          clues.fetch(side, []).filter_map { |text|
+            known[text]&.then { |share, said|
+              [share, -rank, said]
+            }
+          }
+        else
+          []
+        end
       end
 
       found.max_by { |share, rank, _| [share, rank] }&.last || choice[:usual]
@@ -123,8 +131,14 @@ module Huayu
         "starting" => [after[0]],
         "size" => [before.length.to_s]
       }
-      found.update("first_after" => [after], "first_starting" => [after[0]]) if before == PAUSE
-      found.update("last_before" => [before], "last_ending" => [before[-1]]) if after == PAUSE
+      if before == PAUSE
+        found["first_after"] = [after]
+        found["first_starting"] = [after[0]]
+      end
+      if after == PAUSE
+        found["last_before"] = [before]
+        found["last_ending"] = [before[-1]]
+      end
       return found if later.size < 2
 
       found.update("ahead" => later.drop(1), "closing" => [later.last], "closing_ending" => [later.last[-1]])
@@ -134,7 +148,7 @@ module Huayu
       found = []
       while (following = index + step).between?(0, units.size - 1)
         left, right = [index, following].minmax
-        gap = text[starts[left] + units[left].length...starts[right]]
+        gap = text[(starts[left] + units[left].length)...starts[right]]
         break unless units[following].match?(HAN) && beside?(gap, step)
 
         found << units[following]

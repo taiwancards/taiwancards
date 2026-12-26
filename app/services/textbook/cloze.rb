@@ -100,10 +100,10 @@ module Textbook
         out << gap unless out.any? { |piece| piece.equal?(gap) }
         inner_from = [range.begin, start].max
         inner_to = [range.end, stop].min
-        if range.cover?(start) && stop <= range.end
-          gap.inside << Piece.token(token)
+        gap.inside << if range.cover?(start) && stop <= range.end
+          Piece.token(token)
         else
-          gap.inside << Piece.text(token.text[(inner_from - start)...(inner_to - start)])
+          Piece.text(token.text[(inner_from - start)...(inner_to - start)])
         end
 
         cursor = inner_to

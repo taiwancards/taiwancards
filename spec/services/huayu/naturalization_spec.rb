@@ -48,7 +48,7 @@ RSpec.describe Huayu::Naturalization do
   it "says where the printed zhuyin edition differs from the reading in context" do
     bank = described_class.questions("written").find { |question| question.text.include?("銀行") }
 
-    expect(bank.print_differences).to(include(["行", "ㄒㄧㄥˊ", "ㄏㄤˊ"]))
+    expect(bank.print_differences).to(include(%w[行 ㄒㄧㄥˊ ㄏㄤˊ]))
   end
 
   it "marks twenty answers at five points and applies the three pass marks" do

@@ -1,6 +1,6 @@
 import { Controller } from "@hotwired/stimulus";
-import { csrfToken } from "lib/csrf";
 import { copyLink } from "lib/clipboard_link";
+import { csrfToken } from "lib/csrf";
 
 export default class extends Controller {
   async share(event) {

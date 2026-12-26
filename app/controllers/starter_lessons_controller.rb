@@ -27,12 +27,12 @@ class StarterLessonsController < ApplicationController
 
   def skip
     starter.skip!
-    params[:to] == "course" ? redirect_to(course_path) : redirect_back(fallback_location: course_path)
+    params[:to] == "course" ? redirect_to(course_path) : redirect_back_or_to(course_path)
   end
 
   def restore
     starter.restore!
-    redirect_back(fallback_location: course_path)
+    redirect_back_or_to(course_path)
   end
 
   private

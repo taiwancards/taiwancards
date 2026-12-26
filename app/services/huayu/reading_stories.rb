@@ -31,7 +31,7 @@ module Huayu
     end
 
     def prune
-      kept = texts.map { |text| text["slug"] }
+      kept = texts.pluck("slug")
       stale = ReadingText.where(source: SOURCE).where.not("body_data ->> 'slug' = ANY (ARRAY[?])", kept)
       stale.destroy_all.size
     end
@@ -44,14 +44,14 @@ module Huayu
         author: text["author"],
         level_tag: text["level_tag"],
         restricted: true,
-        body: lines.map { |line| line["zh"] }.join("\n"),
+        body: lines.pluck("zh").join("\n"),
         body_data: {
           "slug" => text["slug"],
           "category" => text["category"],
           "attribution" => text["attribution"],
           "translations" => {
-            "en" => lines.map { |line| line["en"] },
-            "ru" => lines.map { |line| line["ru"] }
+            "en" => lines.pluck("en"),
+            "ru" => lines.pluck("ru")
           }
         }.compact
       }

@@ -67,6 +67,7 @@ module Sentences
     end
 
     LEVELS = %w[Novice1 Novice2 A1 A2 B1 B2 C].freeze
+    private_constant :LEVELS
 
     def level_index(level)
       LEVELS.index(level) || 99

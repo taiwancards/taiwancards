@@ -7,7 +7,7 @@ RSpec.describe "Admin changelog releases" do
   let(:cloudflare) { instance_double(Render::Cloudflare, purge: true) }
 
   def texts(**overrides)
-    Locales::STORED.to_h { |key| [key, {"heading" => "", "items" => overrides.fetch(key.to_sym, "Line in #{key}")}] }
+    Locales::STORED.index_with { |key| {"heading" => "", "items" => overrides.fetch(key.to_sym, "Line in #{key}")} }
   end
 
   def form(version: "5.0", step: nil, **fields)
@@ -196,7 +196,7 @@ RSpec.describe "Admin changelog releases" do
       get(preview_admin_changelog_release_path(release, lang: "ru"))
 
       expect(response).to(have_http_status(:ok))
-      expect(Nokogiri::HTML(response.body).css("dialog[data-controller='changelog']").size).to(eq(1))
+      expect(response.parsed_body.css("dialog[data-controller='changelog']").size).to(eq(1))
       expect(response.body).to(
         include("Полтора года", "Второе", "Что нового", "href=\"/ru/changelog\"")
       )
@@ -214,7 +214,7 @@ RSpec.describe "Admin changelog releases" do
 
       get(preview_admin_changelog_release_path(release, lang: "ru"))
 
-      expect(response.body).to(match(%r{href="/ru/course">Учебник</a>: уроки}))
+      expect(response.body).to(include('href="/ru/course">Учебник</a>: уроки'))
       expect(response.body).not_to(include("[Учебник]"))
     end
 
@@ -223,13 +223,13 @@ RSpec.describe "Admin changelog releases" do
         :changelog_release,
         :published,
         version: "0.1",
-        texts: Locales::STORED.to_h { |key| [key, {"items" => "Old history line"}] }
+        texts: Locales::STORED.index_with { |_key| {"items" => "Old history line"} }
       )
       create(
         :changelog_release,
         :published,
         version: "99.0",
-        texts: Locales::STORED.to_h { |key| [key, {"items" => "Newer history line"}] }
+        texts: Locales::STORED.index_with { |_key| {"items" => "Newer history line"} }
       )
 
       get(preview_admin_changelog_release_path(release, lang: "en"))

@@ -8,8 +8,8 @@ class ReminderDeliveryJob < ApplicationJob
     ReminderMailer.nudge(delivery).deliver_now
     delivery.update_columns(sent_at: Time.current)
     log(delivery, "sent")
-  rescue StandardError => error
-    message = "#{error.class}: #{error.message}".first(250)
+  rescue StandardError => e
+    message = "#{e.class}: #{e.message}".first(250)
     delivery&.update_columns(error: message)
     log(delivery, "failed", detail: message) if delivery
   end

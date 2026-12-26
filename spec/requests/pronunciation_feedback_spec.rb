@@ -34,12 +34,9 @@ RSpec.describe "Pronunciation feedback", :aggregate_failures do
       [(value * envelope * 0.09 * 32_767).to_i, 32_767].min.clamp(-32_767, 32_767)
     }
 
-    header = "RIFF" +
-      [36 + (body.length * 2)].pack("V") +
-      "WAVEfmt " +
-      [16, 1, 1, rate, rate * 2, 2, 16].pack("VvvVVvv") +
-      "data" +
-      [body.length * 2].pack("V")
+    size = body.length * 2
+    layout = [16, 1, 1, rate, rate * 2, 2, 16].pack("VvvVVvv")
+    header = "RIFF#{[36 + size].pack("V")}WAVEfmt #{layout}data#{[size].pack("V")}"
     (header + body.pack("s<*")).b
   end
 
@@ -66,8 +63,8 @@ RSpec.describe "Pronunciation feedback", :aggregate_failures do
     result = grade(key: "ma3", zhuyin: "ㄇㄚˇ", tone: 3)
     syllable = result["syllables"].first
 
-    expect(syllable["parts"].map { |p| p["id"] }).to(eq(%w[initial medial final tone timbre]))
-    expect(syllable["parts"].map { |p| p["level"] }).to(all(be_in(%w[green amber red dark gray none])))
+    expect(syllable["parts"].pluck("id")).to(eq(%w[initial medial final tone timbre]))
+    expect(syllable["parts"].pluck("level")).to(all(be_in(%w[green amber red dark gray none])))
     expect(syllable["parts"].sum { |p| p["weight"] }).to(be_within(2).of(100))
   end
 
@@ -119,9 +116,9 @@ RSpec.describe "Pronunciation feedback", :aggregate_failures do
   it "carries the four-level legend so the colors can be explained in place" do
     legend = grade(key: "ma3", zhuyin: "ㄇㄚˇ", tone: 3)["legend"]
 
-    expect(legend.map { |row| row["level"] }).to(eq(%w[green amber red dark]))
-    expect(legend.map { |row| row["name"] }).to(all(be_present))
-    expect(legend.map { |row| row["note"] }).to(all(be_present))
+    expect(legend.pluck("level")).to(eq(%w[green amber red dark]))
+    expect(legend.pluck("name")).to(all(be_present))
+    expect(legend.pluck("note")).to(all(be_present))
   end
 
   it "hands the recorder everything it needs to accumulate a skill row" do

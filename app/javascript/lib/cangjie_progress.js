@@ -10,7 +10,7 @@ function empty() {
 
 export function load() {
   try {
-    return { ...empty(), ...(JSON.parse(localStorage.getItem(KEY)) || {}) };
+    return { ...empty(), ...JSON.parse(localStorage.getItem(KEY)) };
   } catch {
     return empty();
   }
@@ -28,7 +28,8 @@ function save(state) {
 
 export function recordChar(char, correct, ms = null) {
   const state = load();
-  const row = (state.chars[char] ||= { right: 0, wrong: 0, times: [] });
+  state.chars[char] ||= { right: 0, wrong: 0, times: [] };
+  const row = state.chars[char];
   if (correct) {
     row.right += 1;
     if (ms > 0)
@@ -41,7 +42,8 @@ export function recordChar(char, correct, ms = null) {
 
 export function recordLesson(slug, right, total) {
   const state = load();
-  const row = (state.lessons[slug] ||= { best: 0, total, runs: 0 });
+  state.lessons[slug] ||= { best: 0, total, runs: 0 };
+  const row = state.lessons[slug];
   row.runs += 1;
   if (right / total >= share(row)) {
     row.best = right;

@@ -17,7 +17,7 @@ export async function toWav(blob) {
   try {
     return encodeWav(await ctx.decodeAudioData(await blob.arrayBuffer()));
   } finally {
-    ctx.close();
+    void ctx.close();
   }
 }
 
@@ -26,8 +26,8 @@ export function encodeWav(audioBuffer) {
   const samples = audioBuffer.getChannelData(0);
   const out = new ArrayBuffer(44 + samples.length * 2);
   const view = new DataView(out);
-  const str = (off, s) => {
-    for (let i = 0; i < s.length; i++) view.setUint8(off + i, s.charCodeAt(i));
+  const str = (at, s) => {
+    for (let i = 0; i < s.length; i++) view.setUint8(at + i, s.charCodeAt(i));
   };
   str(0, "RIFF");
   view.setUint32(4, 36 + samples.length * 2, true);
@@ -43,8 +43,8 @@ export function encodeWav(audioBuffer) {
   str(36, "data");
   view.setUint32(40, samples.length * 2, true);
   let off = 44;
-  for (let i = 0; i < samples.length; i++) {
-    const s = Math.max(-1, Math.min(1, samples[i]));
+  for (const sample of samples) {
+    const s = Math.max(-1, Math.min(1, sample));
     view.setInt16(off, s < 0 ? s * 0x8000 : s * 0x7fff, true);
     off += 2;
   }
@@ -54,7 +54,8 @@ export function encodeWav(audioBuffer) {
 export class SpeechRecorder {
   async open() {
     this.prime();
-    const request = (this.request = {});
+    const request = {};
+    this.request = request;
     try {
       const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
       if (this.request !== request) {
@@ -92,17 +93,8 @@ export class SpeechRecorder {
     return new Promise((resolve) => {
       this.recorder.onstop = async () => {
         this.release();
-        try {
-          resolve(
-            await toWav(
-              new Blob(this.chunks, {
-                type: this.recorder.mimeType || "audio/webm",
-              }),
-            ),
-          );
-        } catch {
-          resolve(null);
-        }
+        const type = this.recorder.mimeType || "audio/webm";
+        resolve(await toWav(new Blob(this.chunks, { type })).catch(() => null));
       };
       this.recorder.stop();
     });

@@ -1,7 +1,8 @@
 # frozen_string_literal: true
 
 module Locales
-  Fallback = Class.new(String)
+  class Fallback < String
+  end
 
   ALL = %w[en ru vi de id ja].freeze
   KEYS = {"id" => "ind"}.freeze
@@ -9,7 +10,8 @@ module Locales
   LEGACY = {"in" => "id"}.freeze
   DEFAULT = "en"
   PATTERN = Regexp.union(ALL)
-  OPEN_GRAPH = {"en" => "en_US", "ru" => "ru_RU", "vi" => "vi_VN", "de" => "de_DE", "id" => "id_ID", "ja" => "ja_JP"}.freeze
+  OPEN_GRAPH = {"en" => "en_US", "ru" => "ru_RU", "vi" => "vi_VN", "de" => "de_DE", "id" => "id_ID",
+                "ja" => "ja_JP"}.freeze
   HAN_PROSE = %w[ja].freeze
   OWN_SENTENCES_ONLY = %w[ja].freeze
   KANJI_READERS = %w[ja].freeze
@@ -17,8 +19,8 @@ module Locales
   HAN_VIET_READERS = %w[vi].freeze
   COUNTRIES = {
     "VN" => "vi",
-    **%w[RU UA BY KZ KG UZ TJ TM AM AZ MD].to_h { |country| [country, "ru"] },
-    **%w[DE AT CH LI LU].to_h { |country| [country, "de"] },
+    **%w[RU UA BY KZ KG UZ TJ TM AM AZ MD].index_with { |_country| "ru" },
+    **%w[DE AT CH LI LU].index_with { |_country| "de" },
     "ID" => "id",
     "JP" => "ja"
   }.freeze
@@ -34,7 +36,7 @@ module Locales
 
   def han_viet?(locale = I18n.locale) = HAN_VIET_READERS.include?(locale.to_s)
 
-  def serves?(path, locale) = !KANJI_BRIDGE.include?(path) || kanji_bridge?(locale)
+  def serves?(path, locale) = KANJI_BRIDGE.exclude?(path) || kanji_bridge?(locale)
 
   def key(locale = I18n.locale) = KEYS.fetch(locale.to_s, locale.to_s)
 
@@ -105,11 +107,12 @@ module Locales
   end
 
   def alternates(url)
-    ALL.to_h { |code| [code, swap(url, code)] }
+    ALL.index_with { |code| swap(url, code) }
   end
 
   BARE = %r{\A/(?:up|auth|audio|manifest|\.well-known|configurations|assets|rails|locale|time_zone|sitemap|sitemaps|
-    textbook/audio|listening/clips|word_clips|export|tones/refill|n|l|u|hit|unsubscribe|reminders/run|newsletter_images|letter_opener|
+    textbook/audio|listening/clips|word_clips|export|tones/refill|n|l|u|hit|unsubscribe|reminders/run|
+    newsletter_images|letter_opener|
     characters/[^/]+/strokes|scans|course/countries|changelog/(?:news|seen)|
     pronunciation/(?:health|grade|thresholds|templates)|research_(?:tw|cn))(?:/|\.|\z|\?)}x
 

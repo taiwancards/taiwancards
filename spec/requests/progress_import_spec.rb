@@ -43,6 +43,18 @@ RSpec.describe "Progress import" do
     expect(current_user.lexeme_memories.count).to(eq(0))
   end
 
+  it "restores the rest of a file whose exam date has passed" do
+    plan = {"target_level" => "B1", "target_date" => "2020-01-01"}
+    lesson = {"slug" => "hello", "score" => 3, "total" => 4, "completed_at" => "2026-01-02T00:00:00Z"}
+
+    post("/profile/import",
+         params: {file: upload(JSON.generate("study_plans" => [plan], "course_completions" => [lesson]))})
+
+    expect(flash[:notice]).to(eq(I18n.t("auth.import_done", memories: 0, reviews: 0, skipped: 1)))
+    expect(StudyPlan.where(user: current_user)).to(be_empty)
+    expect(CourseCompletion.owned_by(current_user).finished.pluck(:slug, :score)).to(eq([["hello", 3]]))
+  end
+
   it "refuses a file larger than any real export without reading it" do
     stub_const("ProfilesController::MAX_IMPORT_BYTES", 64)
     payload = {"memories" => [{"kind" => "word", "text" => "學校", "facet" => "recognition"}], "padding" => "x" * 64}

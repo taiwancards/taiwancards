@@ -7,9 +7,9 @@ RSpec.describe Scans::KeyCheck do
 
   before { allow(described_class).to(receive(:call).and_call_original) }
 
-  def client(&answer)
+  def client(&)
     models = Object.new
-    models.define_singleton_method(:retrieve) { |model| answer.call(model) }
+    models.define_singleton_method(:retrieve) { |model| yield(model) }
     Struct.new(:models).new(models)
   end
 

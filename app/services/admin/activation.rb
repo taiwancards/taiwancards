@@ -11,7 +11,7 @@ module Admin
     Period = Data.define(:sent, :clicked, :studied)
     Reminder = Data.define(:trigger, :recent, :previous)
 
-    COHORTS = <<~SQL
+    COHORTS = <<~SQL.squish
       WITH weeks AS (
         SELECT GENERATE_SERIES(:first_week::date, :last_week::date, INTERVAL '1 week')::date AS week
       ),
@@ -62,7 +62,7 @@ module Admin
       ORDER BY w.week DESC
     SQL
 
-    REMINDERS = <<~SQL
+    REMINDERS = <<~SQL.squish
       WITH sent AS (
         SELECT d.trigger, d.user_id, d.sent_at, d.clicked_at,
                d.sent_at >= :recent AS recent,

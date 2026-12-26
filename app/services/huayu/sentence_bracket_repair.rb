@@ -11,7 +11,7 @@ module Huayu
 
       def to_s
         "sentence brackets: #{cleaned} cleaned, #{removed} removed of #{examined}" \
-          "#{studied.positive? ? " (#{studied} kept, in use)" : ""}"
+          "#{" (#{studied} kept, in use)" if studied.positive?}"
       end
     end
 
@@ -58,9 +58,8 @@ module Huayu
       rows.each do |id, text|
         cleaned = SentenceBrackets.clean(text)
 
-        if SentenceBrackets.beheaded?(text) || unusable?(cleaned) || dangled?(text, cleaned)
-          drop << [id, text, cleaned]
-        elsif taken.include?(cleaned)
+        broken = SentenceBrackets.beheaded?(text) || unusable?(cleaned) || dangled?(text, cleaned)
+        if broken || taken.include?(cleaned)
           drop << [id, text, cleaned]
         elsif cleaned != text
           taken << cleaned

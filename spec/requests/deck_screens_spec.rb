@@ -4,11 +4,11 @@ require "rails_helper"
 
 RSpec.describe "Deck screens" do
   let!(:school) { create(:lexeme, kind: :word, text: "學校", meanings: {"en" => "school"}, data: {"pos" => "N"}) }
-  let!(:go) { create(:lexeme, kind: :word, text: "去", meanings: {"en" => "to go"}, data: {"pos" => "Vi"}) }
-
   let(:deck) do
-    Collection.create!(kind: :manual, name: "Trip", user: current_user).tap { |it| it.add_lexemes([school.id]) }
+    Collection.create!(kind: :manual, name: "Trip", user: current_user).tap { |made| made.add_lexemes([school.id]) }
   end
+
+  before { create(:lexeme, kind: :word, text: "去", meanings: {"en" => "to go"}, data: {"pos" => "Vi"}) }
 
   it "renders My decks with its groups" do
     group = CollectionGroup.create!(user: current_user, name: "Reading")
@@ -63,7 +63,7 @@ RSpec.describe "Deck screens" do
     expect(response).to(have_http_status(:ok))
     expect(response.body).to(include(I18n.t("desks.panel_empty")))
     expect(response.body).to(include(I18n.t("desks.panel_score")))
-    expect(preview_payload["lines"].flatten.map { |token| token["t"] }.join).to(eq("我去學校"))
+    expect(preview_payload["lines"].flatten.pluck("t").join).to(eq("我去學校"))
   end
 
   it "carries reading, meaning, both level scales and our score for every candidate" do
@@ -91,13 +91,13 @@ RSpec.describe "Deck screens" do
 
     post("/desks/preview", params: {text: "課本老師"})
 
-    expect(preview_payload["candidates"].map { |row| row["l"] }).to(contain_exactly("A1", nil))
+    expect(preview_payload["candidates"].pluck("l")).to(contain_exactly("A1", nil))
   end
 
   it "keeps every foreign stretch of the text visible but unusable as a card" do
     post("/desks/preview", params: {text: "Hello 學校 привет"})
 
-    foreign = preview_payload["lines"].flatten.select { |token| token["k"].zero? }.map { |token| token["t"] }
+    foreign = preview_payload["lines"].flatten.select { |token| token["k"].zero? }.pluck("t")
     expect(foreign.join).to(include("Hello"))
     expect(foreign.join).to(include("привет"))
     expect(preview_candidates).to(eq(["學校"]))

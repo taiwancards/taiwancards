@@ -21,7 +21,7 @@ module Pronunciation
 
       def key_for(char)
         reading = table[char]
-        reading && reading.tr("u:", "v").gsub(/[^a-z0-9]/, "")
+        reading&.tr("u:", "v")&.gsub(/[^a-z0-9]/, "")
       end
 
       def build

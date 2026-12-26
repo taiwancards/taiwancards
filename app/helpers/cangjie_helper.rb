@@ -105,7 +105,7 @@ module CangjieHelper
 
   def cangjie_steps(tasks)
     cangjie_tasks(tasks).flat_map do |task|
-      task["kind"] == "line" ? task["items"].map { |item| {"kind" => "line"}.merge(item) } : [task]
+      task["kind"] == "line" ? task["items"].map { |item| {"kind" => "line", **item} } : [task]
     end
   end
 

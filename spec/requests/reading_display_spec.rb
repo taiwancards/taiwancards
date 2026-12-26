@@ -3,7 +3,7 @@
 require "rails_helper"
 
 RSpec.describe "Reading display" do
-  let!(:lexeme) do
+  before do
     create(
       :lexeme,
       kind: :character,
@@ -67,12 +67,12 @@ RSpec.describe "Reading display" do
     expect(stylesheet).to(match(/--font-hanzi:\s*var\(--font-han\)/))
 
     get(character_path(text: "和"))
-    plain = Nokogiri::HTML5(response.body).at_css("html")["class"]
+    plain = response.parsed_body.at_css("html")["class"]
 
     cookies[:hanzi_font] = "sans"
     get(character_path(text: "和"))
 
-    expect(Nokogiri::HTML5(response.body).at_css("html")["class"]).to(eq(plain))
+    expect(response.parsed_body.at_css("html")["class"]).to(eq(plain))
     expect(response.body).not_to(include("hanzi_font"))
     expect(response.body).not_to(include("display-pref"))
   end
@@ -90,6 +90,6 @@ RSpec.describe "Reading display" do
 
     expect(response).to(have_http_status(:ok))
     expect(response.body).to(include("<ruby"))
-    expect(Nokogiri::HTML5(response.body).css("ruby.zy rt").map(&:text)).to(include("ㄨㄛˇ"))
+    expect(response.parsed_body.css("ruby.zy rt").map(&:text)).to(include("ㄨㄛˇ"))
   end
 end

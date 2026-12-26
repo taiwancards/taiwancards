@@ -6,15 +6,18 @@ namespace(:changelog) do
     publish = ENV["DRAFTS"].blank?
     result = ChangelogBackfill.new(publish:, rewrite: ENV["REWRITE"].to_s.split(",")).call
 
-    puts("changelog: #{result.created.size} #{publish ? "published" : "saved as drafts"}: #{result.created.join(", ").presence || "none"}")
+    outcome = publish ? "published" : "saved as drafts"
+    puts("changelog: #{result.created.size} #{outcome}: #{result.created.join(", ").presence || "none"}")
     puts("changelog: links added to #{result.linked.join(", ")}") if result.linked.any?
     puts("changelog: reworded #{result.rewritten.join(", ")}") if result.rewritten.any?
-    puts("changelog: #{result.skipped.size} already in the table, left alone: #{result.skipped.join(", ")}") if result.skipped.any?
-    next unless (publish && result.created.any?) || result.linked.any? || result.rewritten.any?
+    if result.skipped.any?
+      puts("changelog: #{result.skipped.size} already in the table, left alone: #{result.skipped.join(", ")}")
+    end
+    next if result.linked.empty? && result.rewritten.empty? && !(publish && result.created.any?)
 
     if !Render::Cloudflare.configured?
       puts("changelog: edge purge unconfigured")
-    elsif ChangelogEdge.new(base: ENV["APP_URL"]).purge
+    elsif ChangelogEdge.new(base: ENV.fetch("APP_URL", nil)).purge
       puts("changelog: edge purged")
     else
       puts("changelog: the edge refused the purge, purge /changelog in Cloudflare by hand")

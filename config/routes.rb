@@ -15,7 +15,7 @@ Rails.application.routes.draw do
   )
   get("configurations/:platform", to: "configurations#show", as: :path_configuration, defaults: {format: :json})
   get("export", to: "llm_exports#show", as: :llm_export, defaults: {format: :json})
-  get("characters/:text/strokes", to: "characters#strokes", as: :character_strokes, constraints: {text: /[^\/]+/})
+  get("characters/:text/strokes", to: "characters#strokes", as: :character_strokes, constraints: {text: %r{[^/]+}})
   get("pronunciation/health", to: "pronunciation#health", defaults: {format: :json})
   post("pronunciation/grade", to: "pronunciation#grade", defaults: {format: :json})
   post("scans", to: "scans#create", as: :scans, defaults: {format: :json})
@@ -45,20 +45,20 @@ Rails.application.routes.draw do
   end
 
   get("word_clips/:id", to: "media_clips#show", defaults: {collection: "words"}, as: :word_clip)
-  get("n/:token", to: "newsletter_clicks#show", as: :newsletter_click, constraints: {token: /[^\/]+/})
-  get("l/:token", to: "mail_links#show", as: :mail_link, constraints: {token: /[^\/]+/})
-  post("l/:token", to: "mail_links#create", constraints: {token: /[^\/]+/})
-  get("u/:token", to: "mail_unsubscribes#show", as: :mail_unsubscribe, constraints: {token: /[^\/]+/})
-  post("u/:token", to: "mail_unsubscribes#create", constraints: {token: /[^\/]+/})
+  get("n/:token", to: "newsletter_clicks#show", as: :newsletter_click, constraints: {token: %r{[^/]+}})
+  get("l/:token", to: "mail_links#show", as: :mail_link, constraints: {token: %r{[^/]+}})
+  post("l/:token", to: "mail_links#create", constraints: {token: %r{[^/]+}})
+  get("u/:token", to: "mail_unsubscribes#show", as: :mail_unsubscribe, constraints: {token: %r{[^/]+}})
+  post("u/:token", to: "mail_unsubscribes#create", constraints: {token: %r{[^/]+}})
   post("reminders/run", to: "reminders#run", as: :reminders_run)
   post("hit", to: "page_views#create", as: :page_view)
   get(
     "unsubscribe/:token",
     to: "newsletter_unsubscribes#show",
     as: :newsletter_unsubscribe,
-    constraints: {token: /[^\/]+/}
+    constraints: {token: %r{[^/]+}}
   )
-  post("unsubscribe/:token", to: "newsletter_unsubscribes#create", constraints: {token: /[^\/]+/})
+  post("unsubscribe/:token", to: "newsletter_unsubscribes#create", constraints: {token: %r{[^/]+}})
   mount(SolidErrors::Engine, at: "/admin/errors", as: :solid_errors, constraints: AdminSession)
   get("newsletter_images/:id", to: "admin/newsletter_images#show", as: :newsletter_image, constraints: {id: /\d+/})
   mount(LetterOpenerWeb::Engine, at: "/letter_opener") if Rails.env.development?
@@ -115,7 +115,7 @@ Rails.application.routes.draw do
   end
 
   scope("(:locale)", locale: Locales::PATTERN) do
-    to_localized = lambda do |&suffix|
+    to_localized = -> (&suffix) do
       redirect do |params, _request|
         code = Locales.known?(params[:locale]) ? params[:locale] : Locales::DEFAULT
         "/#{code}#{suffix.call(params)}"
@@ -201,9 +201,9 @@ Rails.application.routes.draw do
     get("progress/history", to: "progress#history", as: :progress_history)
     get("progress/data", to: "progress#data", as: :progress_data)
     get("characters", to: "characters#index", as: :characters)
-    get("characters/:text", to: "characters#show", as: :character, constraints: {text: /[^\/]+/})
+    get("characters/:text", to: "characters#show", as: :character, constraints: {text: %r{[^/]+}})
     get("dict", to: "dict#index", as: :dict)
-    get("dict/:text", to: "dict#show", as: :dict_entry, constraints: {text: /[^\/]+/})
+    get("dict/:text", to: "dict#show", as: :dict_entry, constraints: {text: %r{[^/]+}})
     get("markup", to: "markup#show", as: :markup)
     get("markup/:id", to: "markup#show", as: :markup_sentence)
     patch("markup/:id", to: "markup#update")
@@ -216,25 +216,25 @@ Rails.application.routes.draw do
     entry_redirect = to_localized.call { |params| "/dict/#{ERB::Util.url_encode(params[:text])}" }
     get("words", to: to_localized.call { "/dict" })
     get("collocations", to: to_localized.call { "/dict" })
-    get("words/:text", to: entry_redirect, constraints: {text: /[^\/]+/})
-    get("collocations/:text", to: entry_redirect, constraints: {text: /[^\/]+/})
+    get("words/:text", to: entry_redirect, constraints: {text: %r{[^/]+}})
+    get("collocations/:text", to: entry_redirect, constraints: {text: %r{[^/]+}})
     get("liangci", to: "liangci#index", as: :liangci)
     get("liangci/game", to: "liangci#game", as: :liangci_game)
-    get("liangci/:text", to: "liangci#show", as: :liangci_entry, constraints: {text: /[^\/]+/})
+    get("liangci/:text", to: "liangci#show", as: :liangci_entry, constraints: {text: %r{[^/]+}})
     get("measure-words", to: to_localized.call { "/liangci" })
     get("measure-words/game", to: to_localized.call { "/liangci/game" })
     get(
       "measure-words/:text",
       to: to_localized.call { |params| "/liangci/#{ERB::Util.url_encode(params[:text])}" },
-      constraints: {text: /[^\/]+/}
+      constraints: {text: %r{[^/]+}}
     )
     get("zhuci", to: "zhuci#index", as: :zhuci)
-    get("zhuci/:text", to: "zhuci#show", as: :zhuci_entry, constraints: {text: /[^\/]+/})
+    get("zhuci/:text", to: "zhuci#show", as: :zhuci_entry, constraints: {text: %r{[^/]+}})
     get("particles", to: to_localized.call { "/zhuci" })
     get(
       "particles/:text",
       to: to_localized.call { |params| "/zhuci/#{ERB::Util.url_encode(params[:text])}" },
-      constraints: {text: /[^\/]+/}
+      constraints: {text: %r{[^/]+}}
     )
     get("everyday", to: "everyday#index", as: :everyday)
     post("everyday/age", to: "age_confirmations#create", as: :age_confirmation)
@@ -283,7 +283,7 @@ Rails.application.routes.draw do
     get("map/card", to: "map#card", as: :map_card)
     get("map/search", to: "map#search", as: :map_search)
     get("radicals", to: "radicals#index", as: :radicals)
-    get("radicals/:text", to: "radicals#show", as: :radical, constraints: {text: /[^\/]+/})
+    get("radicals/:text", to: "radicals#show", as: :radical, constraints: {text: %r{[^/]+}})
     get("handwriting", to: "handwriting#show", as: :handwriting)
     get("writing", to: "writing#show", as: :writing)
     post("writing/grade", to: "writing#grade", as: :writing_grade)

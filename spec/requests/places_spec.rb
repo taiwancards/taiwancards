@@ -53,12 +53,12 @@ RSpec.describe "Place names" do
         "vi" => "trấn (thị trấn) Ngọc Lý thuộc huyện Hoa Liên"
       }
     )
-    allow(Huayu::KanjiBridge).to(receive(:character) { |char| (char == "縣") ? double(jp: "県") : nil })
+    allow(Huayu::KanjiBridge).to(receive(:character) { |char| char == "縣" ? double(jp: "県") : nil })
   end
 
   def text!(body) = ReadingText.create!(user: current_user, kind: :article, title: "T", body:)
 
-  def payloads = Nokogiri::HTML(response.body).css(".place-name").map { |node| JSON.parse(node["data-place"]) }
+  def payloads = response.parsed_body.css(".place-name").map { |node| JSON.parse(node["data-place"]) }
 
   LINES.each do |locale, line|
     it "describes a place in the reader in #{locale}" do
@@ -130,7 +130,7 @@ RSpec.describe "Place names" do
   end
 
   it "still answers 404 for a name nobody knows, and for the start of a longer one" do
-    ["長橋", "沒這里"].each do |name|
+    %w[長橋 沒這里].each do |name|
       get("/en/dict/#{CGI.escape(name)}")
       expect(response).to(have_http_status(:not_found))
     end

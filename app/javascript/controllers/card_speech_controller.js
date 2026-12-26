@@ -1,7 +1,7 @@
 import { Controller } from "@hotwired/stimulus";
-import { SpeechRecorder } from "lib/speech_recorder";
-import { postGrade } from "lib/grade_request";
 import { csrfToken } from "lib/csrf";
+import { postGrade } from "lib/grade_request";
+import { SpeechRecorder } from "lib/speech_recorder";
 
 const QUIET_MS = 5000;
 const MISSES_BEFORE_QUIZ = 2;

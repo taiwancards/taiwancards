@@ -13,16 +13,22 @@ RSpec.describe Study::CardSet do
 
   after { Current.reset }
 
-  def picker(size: 12, limit: 500, at: now)
+  def picker(size: 12, limit: 500, reviews: 1_000, at: now)
     described_class.new(
       user:,
       now: at,
-      settings: instance_double(Study::Preferences, session_size: size, learn_ahead_minutes: 0, daily_new_limit: limit)
+      settings: instance_double(
+        Study::Preferences,
+        session_size: size,
+        learn_ahead_minutes: 0,
+        daily_new_limit: limit,
+        daily_review_limit: reviews
+      )
     )
   end
 
-  def sitting(mode = "daily", size: 12, limit: 500, at: now, **options)
-    picker(size:, limit:, at:).sitting(mode:, **options)
+  def sitting(mode = "daily", size: 12, limit: 500, reviews: 1_000, at: now, **)
+    picker(size:, limit:, reviews:, at:).sitting(mode:, **)
   end
 
   def word(text, rank = 100) = create(:lexeme, kind: :word, text:, data: {"freq_rank" => rank})
@@ -67,7 +73,7 @@ RSpec.describe Study::CardSet do
         user:,
         facet:,
         rating: Fsrs::Scheduler::RATINGS[:good],
-        reviewed_at: last_reviewed_at || now - 5.days,
+        reviewed_at: last_reviewed_at || (now - 5.days),
         state_before: LexemeMemory.states[:unseen]
       )
     end
@@ -167,8 +173,8 @@ RSpec.describe Study::CardSet do
       desk = Collection.create!(kind: :manual, name: "Mine", user:)
       desk.add_lexemes(words.map(&:id))
 
-      sizes = %w[daily today decks desk].to_h do |mode|
-        [mode, sitting(mode, size: 5, collection: (desk if mode == "desk")).size]
+      sizes = %w[daily today decks desk].index_with do |mode|
+        sitting(mode, size: 5, collection: (desk if mode == "desk")).size
       end
 
       expect(sizes).to(eq("daily" => 5, "today" => 5, "decks" => 5, "desk" => 5))
@@ -423,7 +429,7 @@ RSpec.describe Study::CardSet do
       expect(sitting(at: now + 22.minutes)).to(eq([token(water, "listening")]))
     end
 
-    it "keeps production shut after a first good and opens it after an easy or the next good review" do
+    it "keeps production shut on the day of a first good and opens it after an easy or on a later day" do
       calm = word("安靜", 1)
       bold = word("大膽", 2)
 
@@ -437,10 +443,7 @@ RSpec.describe Study::CardSet do
 
       expect(sitting(at: now + 1.hour)).to(eq([token(bold, "production")]))
 
-      later = LexemeMemory.owned_by(user).where(lexeme: calm, facet: %i[recognition reading]).maximum(:due_at)
-      %i[recognition reading].each { |facet| answer(calm, facet, "good", at: later) }
-
-      expect(sitting(at: later + 1.minute)).to(include(token(calm, "production")))
+      expect(sitting(at: now + 1.day)).to(include(token(calm, "production")))
     end
 
     it "keeps a placed word out of deepening until the learner has answered it, then behind the words learned here" do
@@ -505,6 +508,44 @@ RSpec.describe Study::CardSet do
     end
   end
 
+  describe "the daily limit of reviews" do
+    let!(:waiting) { backlog(6, facets: %w[recognition]) }
+
+    it "deals only what is left of the day and holds the rest until tomorrow" do
+      first = sitting(size: 12, limit: 0, reviews: 4)
+      expect(first.size).to(eq(4))
+
+      answer_all(first)
+      expect(sitting(size: 12, limit: 0, reviews: 4, at: now + 1.minute)).to(be_empty)
+      expect(facets_of(sitting(size: 12, limit: 0, reviews: 4, at: now + 1.day)).count("recognition")).to(eq(2))
+    end
+
+    it "still brings back a card forgotten today" do
+      answer(waiting.first, :recognition, "again")
+
+      expect(sitting(size: 12, limit: 0, reviews: 1, at: now + 11.minutes)).to(
+        eq([token(waiting.first, "recognition")])
+      )
+    end
+
+    it "steps aside when the learner asks to continue anyway" do
+      expect(sitting(size: 12, limit: 0, reviews: 4, beyond_limit: "all").size).to(eq(6))
+    end
+
+    it "lifts only the limit of reviews when the learner goes on with reviews" do
+      new_words(3)
+
+      expect(sitting(size: 12, limit: 0, reviews: 4, beyond_limit: "reviews").size).to(eq(6))
+    end
+
+    it "does not touch a sitting over a deck the learner opened" do
+      deck = Collection.create!(kind: :manual, name: "Mine", user:)
+      deck.add_lexemes(waiting.map(&:id))
+
+      expect(facets_of(sitting("desk", size: 12, collection: deck, reviews: 4)).count("recognition")).to(eq(6))
+    end
+  end
+
   describe "the daily allowance of new words" do
     it "stops new words at the limit while due and deepening cards keep coming" do
       fresh = new_words(5).map(&:id)
@@ -557,7 +598,7 @@ RSpec.describe Study::CardSet do
     it "lifts the limit for the one sitting the learner asks to continue anyway" do
       words = new_words(3)
 
-      expect(sitting(limit: 0, beyond_limit: true)).to(eq(words.map { |lexeme| token(lexeme, "recognition") }))
+      expect(sitting(limit: 0, beyond_limit: "all")).to(eq(words.map { |lexeme| token(lexeme, "recognition") }))
       expect(sitting(limit: 0)).to(be_empty)
     end
 
@@ -609,11 +650,8 @@ RSpec.describe Study::CardSet do
       let!(:drink) { word("飲料", 900) }
       let!(:coffee) { word("咖啡", 901) }
       let!(:tea) { word("紅茶", 902) }
-      let!(:later) { word("以後", 903) }
-      let!(:bye) { word("再見", 904) }
-      let!(:common) { word("常用", 1) }
-
-      before do
+      before {
+        word("以後", 903)
         use_course_fixture(
           CourseFixture::DATA.merge(
             "lessons" => [lesson("one", 1, "飲料", later: ["以後"]), lesson("two", 2, "咖啡", "紅茶", "學過")]
@@ -626,7 +664,10 @@ RSpec.describe Study::CardSet do
         CourseCompletion.create!(user:, slug: "#{Learn::Starter::PREFIX}goodbye", completed_at: 3.days.ago)
         CourseCompletion.create!(user:, slug: "one", completed_at: 2.days.ago)
         CourseCompletion.create!(user:, slug: "two", completed_at: 1.hour.ago)
-      end
+      }
+
+      let!(:bye) { word("再見", 904) }
+      let!(:common) { word("常用", 1) }
 
       it "takes the words of the most recently completed lesson first, in lesson order" do
         expect(sitting(size: 2)).to(contain_exactly(token(coffee, "recognition"), token(tea, "recognition")))
@@ -654,7 +695,7 @@ RSpec.describe Study::CardSet do
         )
       end
 
-      def grammar_served?(tokens) = Lexeme.where(id: ids(tokens), kind: :grammar).exists?
+      def grammar_served?(tokens) = Lexeme.exists?(id: ids(tokens), kind: :grammar)
 
       it "gives the pre-course words, in track order, half of the new slots and serves no grammar" do
         common = Lexeme.find_by!(text: "常用")
@@ -700,9 +741,11 @@ RSpec.describe Study::CardSet do
         )
       end
 
-      def leveled(count) = Array.new(count) { |index|
-        create(:lexeme, kind: :word, text: "級#{index}", data: {"tbcl_grade" => 1, "freq_rank" => index + 1})
-      }
+      def leveled(count)
+        Array.new(count) { |index|
+          create(:lexeme, kind: :word, text: "級#{index}", data: {"tbcl_grade" => 1, "freq_rank" => index + 1})
+        }
+      end
 
       it "gives the pre-course half of the new slots and the usual sources the other half" do
         pool = leveled(6)
@@ -788,12 +831,14 @@ RSpec.describe Study::CardSet do
   end
 
   describe "words the learner added by hand" do
-    def leveled(text, level, rank) = create(
-      :lexeme,
-      kind: :word,
-      text:,
-      data: {"tbcl_grade" => level, "freq_rank" => rank}
-    )
+    def leveled(text, level, rank)
+      create(
+        :lexeme,
+        kind: :word,
+        text:,
+        data: {"tbcl_grade" => level, "freq_rank" => rank}
+      )
+    end
 
     def add(lexeme, at:) = Lexemes::Activator.new(user:, now: at).call(lexeme)
 
@@ -902,7 +947,8 @@ RSpec.describe Study::CardSet do
         :lexeme,
         kind: :word,
         text:,
-        data: {"taiwan_only" => true, "tier" => 1, "tocfl_level" => (SentenceProfile::TOCFL_LEVELS[level - 1] if level)}.compact
+        data: {"taiwan_only" => true, "tier" => 1,
+               "tocfl_level" => (SentenceProfile::TOCFL_LEVELS[level - 1] if level)}.compact
       )
     end
 

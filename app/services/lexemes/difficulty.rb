@@ -99,7 +99,7 @@ module Lexemes
     end
 
     def raw_for(text, data, char_scores)
-      chars = text.chars.select { |c| c.match?(/\p{Han}/) }
+      chars = text.chars.grep(/\p{Han}/)
       return nil if chars.empty?
 
       values = chars.map { |c| char_scores[c] || UNKNOWN }

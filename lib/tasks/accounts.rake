@@ -9,9 +9,7 @@ namespace(:accounts) do
     keeper = User.find_by(google_email: owner_email)
     doomed = User.where.not(google_email: owner_email)
 
-    if keeper.nil?
-      abort("No account signs in as #{owner_email}. Sign in with it once, then run this again.")
-    end
+    abort("No account signs in as #{owner_email}. Sign in with it once, then run this again.") if keeper.nil?
 
     unless ENV["CONFIRM"] == "yes"
       abort(

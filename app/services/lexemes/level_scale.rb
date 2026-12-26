@@ -64,7 +64,7 @@ module Lexemes
         level = Huayu::VariantForms.lookup(@table, unit) unless unit == excluding
         next [level] if level
 
-        unit.chars.select { |char| char.match?(HAN) }.map { |char| @table[char] }
+        unit.chars.grep(HAN).map { |char| @table[char] }
       end
     end
   end

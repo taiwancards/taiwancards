@@ -12,7 +12,7 @@ module Zhuci
 
     def call(texts)
       texts = Array(texts)
-      Huayu::SentenceReadings.new.call(texts, pins: texts.to_h { |text| [text, pins(text)] })
+      Huayu::SentenceReadings.new.call(texts, pins: texts.index_with { |text| pins(text) })
     end
 
     def pins(text)

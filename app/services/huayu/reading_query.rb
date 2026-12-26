@@ -22,7 +22,7 @@ module Huayu
 
       def tones = syllables.map(&:tone)
 
-      def tones_given? = syllables.any? && syllables.all? { |syllable| syllable.tone }
+      def tones_given? = syllables.any? && syllables.all?(&:tone)
 
       def tones_partial? = syllables.any?(&:tone) && syllables.any? { |syllable| syllable.tone.nil? }
 
@@ -149,7 +149,7 @@ module Huayu
     end
 
     def parse_pinyin
-      text = @raw.downcase.gsub(/[[:space:]'’·\-]/, "")
+      text = @raw.downcase.gsub(/[[:space:]'’·-]/, "")
       return none if text.empty?
       return digit_pinyin(text) if text.match?(TONE_DIGIT)
       return marked_pinyin(text) if text.each_char.any? { |char| Zhuyin::TONED_VOWELS.key?(char) }

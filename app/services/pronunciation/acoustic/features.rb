@@ -432,7 +432,7 @@ module Pronunciation
           bounds << valley
         end
 
-        bounds << son.length - 1
+        bounds << (son.length - 1)
 
         (0...n_syllables).map { |i| [lo + bounds[i], lo + bounds[i + 1]] }
       end
@@ -452,7 +452,7 @@ module Pronunciation
           cuts << (a > b ? target.clamp(1, length - 2) : (a..b).min_by { |i| son[i] })
         end
 
-        cuts << length - 1
+        cuts << (length - 1)
 
         (0...n_syllables).map { |i| [lo + cuts[i], lo + cuts[i + 1]] }
       end
@@ -550,7 +550,7 @@ module Pronunciation
         lo, hi = span
         conf = an[:conf]
         voice_start = nil
-        (lo..hi - 1).each do |i|
+        (lo..(hi - 1)).each do |i|
           if conf[i] > 0.55 && conf[i + 1] > 0.55
             voice_start = i
             break
@@ -678,8 +678,14 @@ module Pronunciation
         f3m = mid_of(f3c)
 
         f3_valid = f3.select { |v| v > 1500.0 }
-        scale = f3_valid.length >= 3 ? DTW::Statistics.median(f3_valid) : (f3m && f3m > 1500.0 ? f3m : nil)
+        scale = if f3_valid.length >= 3
+          DTW::Statistics.median(f3_valid)
+        else
+          (f3m && f3m > 1500.0 ? f3m : nil)
+        end
 
+        vot_known = parts[:vot_valid] && duration_positive?(hi, lo)
+        vot_ratio = vot_known ? parts[:vot_ms] / ((hi - lo + 1) * HOP_MS) : nil
         f2_end = f2c[(FORMANT_POINTS * 0.85).floor]
         f1_end = f1c[(FORMANT_POINTS * 0.85).floor]
         f1_on = span_median(f1, GLIDE_SPAN) || f1c[ONSET_POINT]
@@ -688,7 +694,7 @@ module Pronunciation
         f1v = span_median(f1, nucleus)
         f2v = span_median(f2, nucleus)
         f3v = span_median(f3, nucleus)
-        vowel_ok = formants_reliable?(scale && f1v && f1v / scale, scale && f2v && f2v / scale)
+        vowel_ok = formants_reliable?(scale && f1v && (f1v / scale), scale && f2v && (f2v / scale))
         f1_ratio = scale ? f1m / scale : nil
         f2_ratio = scale ? f2m / scale : nil
 
@@ -714,7 +720,7 @@ module Pronunciation
           "f2_end_ratio" => scale ? f2_end / scale : nil,
           "f1_end_ratio" => scale ? f1_end / scale : nil,
           "f2_delta_ratio" => scale ? (f2_end - f2m) / scale : nil,
-          "centroid_ratio" => scale && centroid > 0 ? centroid / scale : nil,
+          "centroid_ratio" => scale && centroid.positive? ? centroid / scale : nil,
           "duration_ms" => (hi - lo + 1) * HOP_MS,
           "voiced_ms" => (ve - vs + 1) * HOP_MS,
           "voiced_ratio" => voiced_frames.to_f / total_frames,
@@ -727,7 +733,7 @@ module Pronunciation
           "f2" => DSP::Curve.resample(f2.empty? ? [0.0] : f2, FORMANT_POINTS),
           "f3" => DSP::Curve.resample(f3.empty? ? [0.0] : f3, FORMANT_POINTS),
           "vot_ms" => parts[:vot_ms],
-          "vot_ratio" => parts[:vot_valid] && duration_positive?(hi, lo) ? parts[:vot_ms] / ((hi - lo + 1) * HOP_MS) : nil,
+          "vot_ratio" => vot_ratio,
           "vot_reliable" => parts[:vot_clean],
           "fric_centroid" => centroid,
           "fric_spread" => spread,
@@ -750,13 +756,13 @@ module Pronunciation
       end
 
       def semitone_curve(voiced, ref)
-        return Array.new(TONE_POINTS, 0.0) unless ref > 0 && voiced.length >= MIN_CONTOUR_FRAMES
+        return Array.new(TONE_POINTS, 0.0) unless ref.positive? && voiced.length >= MIN_CONTOUR_FRAMES
 
         DSP::Curve.resample(voiced.map { |f| DSP::Scales.hz_to_semitones(f, reference: ref) }, TONE_POINTS)
       end
 
       def span_median(track, span)
-        return nil if track.nil? || track.empty?
+        return nil if track.blank?
 
         first = (track.length * span.begin).floor
         last = [(track.length * span.end).ceil, first + 1].max
@@ -825,7 +831,7 @@ module Pronunciation
       end
 
       def mid_of(curve)
-        return nil if curve.nil? || curve.empty?
+        return nil if curve.blank?
 
         curve[curve.length / 2]
       end
@@ -837,7 +843,7 @@ module Pronunciation
         k = 0
         while k < power.length
           f = k.to_f * sr / nfft
-          acc += power[k] if f >= lo_hz && f <= hi_hz
+          acc += power[k] if f.between?(lo_hz, hi_hz)
           k += 1
         end
 
@@ -883,7 +889,7 @@ module Pronunciation
       OCTAVE_TOLERANCE = 4.0
 
       def clean_f0_track(track)
-        voiced = track.each_with_index.select { |v, _i| v > 0 }
+        voiced = track.each_with_index.select { |v, _i| v.positive? }
         return track if voiced.length < 3
 
         out = track.dup
@@ -903,7 +909,7 @@ module Pronunciation
           end
         end
 
-        idx = out.each_with_index.select { |v, _i| v > 0 }.map(&:last)
+        idx = out.each_with_index.select { |v, _i| v.positive? }.map(&:last)
         return out if idx.length < 3
 
         anchor = idx[idx.length / 2]
@@ -931,9 +937,9 @@ module Pronunciation
           if out[i] <= 0
             j = i
             j += 1 while j < out.length && out[j] <= 0
-            left = i > 0 ? out[i - 1] : 0.0
+            left = i.positive? ? out[i - 1] : 0.0
             right = j < out.length ? out[j] : 0.0
-            if (j - i) <= max_gap && left > 0 && right > 0
+            if (j - i) <= max_gap && left.positive? && right.positive?
               (i...j).each do |k|
                 t = (k - i + 1).to_f / (j - i + 1)
                 out[k] = (left * (1 - t)) + (right * t)

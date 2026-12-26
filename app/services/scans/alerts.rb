@@ -9,8 +9,8 @@ module Scans
     def notify(kind, at: Time.current)
       ScanAlertJob.perform_later(KINDS.fetch(KINDS.index(kind)), at.iso8601)
       true
-    rescue StandardError => error
-      Rails.logger.error("scan alert #{kind} was not queued: #{error.class.name}")
+    rescue StandardError => e
+      Rails.logger.error("scan alert #{kind} was not queued: #{e.class.name}")
       false
     end
   end

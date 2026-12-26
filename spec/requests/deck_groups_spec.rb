@@ -4,7 +4,8 @@ require "rails_helper"
 
 RSpec.describe "Deck groups" do
   let!(:school) { create(:lexeme, kind: :word, text: "學校", meanings: {"en" => "school"}) }
-  let!(:book) { create(:lexeme, kind: :word, text: "課本", meanings: {"en" => "textbook"}) }
+
+  before { create(:lexeme, kind: :word, text: "課本", meanings: {"en" => "textbook"}) }
 
   def deck(name)
     Collection.create!(kind: :manual, name:, user: current_user)
@@ -59,7 +60,7 @@ RSpec.describe "Deck groups" do
 
     get("/groups/#{group.id}")
 
-    forms = Nokogiri::HTML5(response.body).css("form[action$='/groups/#{group.id}']")
+    forms = response.parsed_body.css("form[action$='/groups/#{group.id}']")
     methods = forms.map { |form| form.css("input[name='_method']").map { |input| input["value"] } }
 
     expect(methods).to(contain_exactly(["patch"], ["delete"]))

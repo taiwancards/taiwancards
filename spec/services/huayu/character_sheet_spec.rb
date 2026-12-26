@@ -132,8 +132,8 @@ RSpec.describe Huayu::CharacterSheet do
 
   it "gives the reader's own form and note only in an edition that has them" do
     sheet_data["bridges"] = {"你" => {"vi" => {"form" => "nễ", "note" => "你 = bạn"}}}
-    bridges = %i[vi ru].to_h { |locale|
-      [locale, described_class.new(level: 1, locale:).rows.find { |found| found.text == "你" }.bridge]
+    bridges = %i[vi ru].index_with { |locale|
+      described_class.new(level: 1, locale:).rows.find { |found| found.text == "你" }.bridge
     }
 
     expect(bridges[:vi]).to(have_attributes(form: "nễ", note: "你 = bạn"))

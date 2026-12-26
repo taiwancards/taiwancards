@@ -43,7 +43,7 @@ RSpec.describe Huayu::ParticleImporter do
     )
 
     particle = Lexeme.find_by!(kind: :particle, text: "啦")
-    expect(particle.data["senses"].map { |row| row["key"] }).to(eq(%w[la_news]))
+    expect(particle.data["senses"].pluck("key")).to(eq(%w[la_news]))
     expect(particle.data["examples"].first["sentence_id"]).to(eq(sentence.public_id))
   end
 
@@ -60,7 +60,7 @@ RSpec.describe Huayu::ParticleImporter do
 
     particle = Lexeme.find_by!(kind: :particle, text: "啦")
     expect(particle.data["by_head"]).to(be(false))
-    expect(particle.data["variants"].map { |row| row["where_en"] }).to(eq(%w[PTT comments]))
+    expect(particle.data["variants"].pluck("where_en")).to(eq(%w[PTT comments]))
     expect(Zhuci::Finder.call("吖")).to(eq(particle))
     expect(Zhuci::Finder.call("喇")).to(eq(particle))
     expect(Zhuci::Finder.for_heads(%w[啦])).to(be_empty)

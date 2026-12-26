@@ -61,6 +61,7 @@ module Pronunciation
       private
 
       TextReading = Huayu::TextReading
+      private_constant :TextReading
 
       def entry(clip, row, index, total)
         {
@@ -85,7 +86,7 @@ module Pronunciation
           length = text.scan(Huayu::TextReading::HAN).length
           next unless length.between?(MIN_SYLLABLES, MAX_SYLLABLES)
 
-          file = File.basename(meta["path"].to_s.presence || name, ".*") + ".wav"
+          file = "#{File.basename(meta["path"].to_s.presence || name, ".*")}.wav"
           next unless File.exist?(File.join(@store.root, DIR, "audio", file))
 
           {file: file, text: text, speaker: meta["speaker"], segments: analyzer.segment(text)}

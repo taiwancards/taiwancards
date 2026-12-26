@@ -46,7 +46,7 @@ export default class extends Controller {
   }
 
   flip(event) {
-    if (event && event.target.closest("button, a, [data-no-swipe]")) return;
+    if (event?.target.closest("button, a, [data-no-swipe]")) return;
     if (this.dragged) {
       this.dragged = false;
       return;

@@ -50,20 +50,16 @@ RSpec.describe Pronunciation::Corpus::CommonVoiceBuilder do
     end
 
     builder = described_class.new(base: base)
-    allow(builder).to(receive(:shards).and_return(["shard.tar"]))
-    allow(builder).to(receive(:download).and_return(tar))
     allow(builder).to(
-      receive(:rows).and_return(
-        [
-          {
-            "client_id" => "a",
-            "path" => "one.wav",
-            "sentence" => "你好",
-            "accents" => "出生地：臺北市",
-            "_bucket" => "train"
-          }
-        ]
-      )
+      receive_messages(shards: ["shard.tar"], download: tar, rows: [
+        {
+          "client_id" => "a",
+          "path" => "one.wav",
+          "sentence" => "你好",
+          "accents" => "出生地：臺北市",
+          "_bucket" => "train"
+        }
+      ])
     )
 
     builder.build!

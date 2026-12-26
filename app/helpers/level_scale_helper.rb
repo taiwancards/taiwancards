@@ -39,7 +39,7 @@ module LevelScaleHelper
     step = if count < 1_000
       50
     else
-      (count < 5_000) ? 100 : 500
+      count < 5_000 ? 100 : 500
     end
 
     [(count.to_f / step).round * step, step].max

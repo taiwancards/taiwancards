@@ -33,11 +33,11 @@ module Graded
         rate: cover.rate,
         outside: outside,
         unnoted: unnoted,
-        issues: faults(level, text, cover, unnoted)
+        issues: faults(text, cover, unnoted)
       )
     end
 
-    def faults(level, text, cover, unnoted)
+    def faults(text, cover, unnoted)
       issues = []
       issues << format("coverage %.1f%% below %d%%", cover.rate * 100, FLOOR * 100) if cover.rate < FLOOR
       issues << "no note for #{unnoted.join(" ")}" if unnoted.any?

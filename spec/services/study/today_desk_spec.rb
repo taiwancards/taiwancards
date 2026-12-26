@@ -42,10 +42,10 @@ RSpec.describe Study::TodayDesk do
   end
 
   it "flags a pile of due cards past the threshold" do
-    memories!(described_class::OVERLOAD)
+    memories!(Study::DailyLoad.new(user).review_limit)
     expect(described_class.new(user, now:).summary).to(include(overloaded: false))
 
     memories!(1)
-    expect(described_class.new(user, now:).summary).to(include(due: 151, overloaded: true))
+    expect(described_class.new(user, now:).summary).to(include(due: 150, waiting: 151, overloaded: true))
   end
 end

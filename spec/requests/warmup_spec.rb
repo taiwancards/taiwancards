@@ -63,7 +63,7 @@ RSpec.describe "Voice warm-up" do
     post("/pronunciation/warmup", params: {audio:, kind: "sustained"})
 
     expect(response).to(have_http_status(:ok))
-    expect(JSON.parse(response.body)).to(include("ok" => false))
+    expect(response.parsed_body).to(include("ok" => false))
     expect(VoiceProfile.where.not(calibrated_at: nil)).to(be_empty)
   end
 

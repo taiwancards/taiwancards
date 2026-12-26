@@ -10,7 +10,7 @@ RSpec.describe Lexemes::BulkUpserter do
   def statements
     count = 0
     subscriber = ActiveSupport::Notifications.subscribe("sql.active_record") do |*, payload|
-      count += 1 unless payload[:name].in?(["SCHEMA", "TRANSACTION"]) || payload[:cached]
+      count += 1 unless payload[:name].in?(%w[SCHEMA TRANSACTION]) || payload[:cached]
     end
 
     yield

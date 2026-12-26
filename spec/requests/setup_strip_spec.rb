@@ -3,7 +3,7 @@
 require "rails_helper"
 
 RSpec.describe "The setup strip" do
-  def strip = Nokogiri::HTML5(response.body).at_css("#setup-strip")
+  def strip = response.parsed_body.at_css("#setup-strip")
 
   def visit(path, user)
     sign_in(user)

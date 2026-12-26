@@ -9,7 +9,7 @@ RSpec.describe "Sections that arrive when they are opened" do
     end
   end
 
-  def page = Nokogiri::HTML5(response.body)
+  def page = response.parsed_body
 
   def frames(document = page) = document.css("main turbo-frame[loading=lazy]")
 

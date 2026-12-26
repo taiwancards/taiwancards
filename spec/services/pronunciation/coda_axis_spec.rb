@@ -26,7 +26,7 @@ RSpec.describe Pronunciation::Acoustic::Analyzer do
   end
 
   it "never claims which nasal it heard, because it cannot tell" do
-    template = store.template("ban1") or skip("no template corpus available")
+    store.template("ban1") or skip("no template corpus available")
     codes = [0.05, 0.3, 0.6, 0.9, 1.0].map { |value| coda_axis(value)&.fetch("code", nil) }
 
     expect(codes.compact).to(all(be_in(%w[coda.ok coda.weak coda.heavy])))

@@ -1,4 +1,4 @@
-- spellings = pointer.variants.map { |row| row["text"] }
+- spellings = pointer.variants.pluck("text")
 .scroll-mt-20.rounded-xl.border.border-dashed.border-border.px-4.py-3 id=pointer.anchor
   .flex.flex-wrap.items-baseline.gap-2
     span.text-3xl.font-semibold lang="zh-TW" = pointer.text

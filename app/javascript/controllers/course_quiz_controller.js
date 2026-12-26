@@ -2,8 +2,8 @@ import { Controller } from "@hotwired/stimulus";
 import {
   lessonAnswers,
   rememberTask,
-  storeRoot,
   storedTally,
+  storeRoot,
 } from "lib/lesson_store";
 
 export default class extends Controller {

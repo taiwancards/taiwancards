@@ -7,16 +7,16 @@ module Offline
     CSS_SLOT = "§CSS§"
     JS_SLOT = "§JS§"
 
-    STYLESHEET = %r{<link[^>]*rel="stylesheet"[^>]*>}
+    STYLESHEET = /<link[^>]*rel="stylesheet"[^>]*>/
     IMPORTMAP = %r{<script type="importmap"[^>]*>.*?</script>}m
-    MODULEPRELOAD = %r{<link rel="modulepreload"[^>]*>}
+    MODULEPRELOAD = /<link rel="modulepreload"[^>]*>/
     MODULE_SCRIPT = %r{<script type="module"[^>]*>.*?</script>}m
     DISCARDED = [
-      %r{<meta name="csrf-(param|token)"[^>]*>},
-      %r{<meta name="csp-nonce"[^>]*>},
-      %r{<link[^>]*rel="canonical"[^>]*>},
-      %r{<link[^>]*rel="alternate"[^>]*>},
-      %r{<meta[^>]*property="og:url"[^>]*>}
+      /<meta name="csrf-(param|token)"[^>]*>/,
+      /<meta name="csp-nonce"[^>]*>/,
+      /<link[^>]*rel="canonical"[^>]*>/,
+      /<link[^>]*rel="alternate"[^>]*>/,
+      /<meta[^>]*property="og:url"[^>]*>/
     ].freeze
 
     def initialize(html)

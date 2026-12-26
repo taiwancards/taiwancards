@@ -10,7 +10,7 @@ module Study
       "(coalesce(sentence_profiles.han_length, 0) >= :min_han) DESC, " \
       "#{SentenceProfile::LEVEL_SQL} ASC NULLS LAST, " \
       "sentence_words.gdex DESC, " \
-      "lexemes.id ASC"
+      "lexemes.id ASC".freeze
 
     module_function
 

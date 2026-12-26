@@ -25,11 +25,11 @@ function dayLabel(day) {
 }
 
 function monthLabel(month, leap) {
-  return (leap ? "閏" : "") + MONTH_NAMES[month - 1] + "月";
+  return `${leap ? "閏" : ""}${MONTH_NAMES[month - 1]}月`;
 }
 
 function parseDate(value) {
-  const parts = value.split("-").map((n) => parseInt(n, 10));
+  const parts = value.split("-").map((n) => Number.parseInt(n, 10));
   if (parts.length !== 3 || parts.some(Number.isNaN)) return null;
   return Date.UTC(parts[0], parts[1] - 1, parts[2]);
 }
@@ -64,7 +64,7 @@ export default class extends Controller {
   }
 
   buildMonths() {
-    const row = this.index.get(parseInt(this.yearTarget.value, 10));
+    const row = this.index.get(Number.parseInt(this.yearTarget.value, 10));
     if (!row) return;
     const previous = this.monthTarget.value;
     this.monthTarget.innerHTML = "";
@@ -82,14 +82,15 @@ export default class extends Controller {
   }
 
   buildDays() {
-    const row = this.index.get(parseInt(this.yearTarget.value, 10));
+    const row = this.index.get(Number.parseInt(this.yearTarget.value, 10));
     if (!row) return;
     const [number, leap] = this.monthTarget.value.split(":");
     const month = this.monthsOf(row).find(
-      (m) => m.number === parseInt(number, 10) && m.leap === (leap === "1"),
+      (m) =>
+        m.number === Number.parseInt(number, 10) && m.leap === (leap === "1"),
     );
     if (!month) return;
-    const previous = parseInt(this.dayTarget.value, 10);
+    const previous = Number.parseInt(this.dayTarget.value, 10);
     this.dayTarget.innerHTML = "";
     for (let d = 1; d <= month.length; d += 1) {
       const option = document.createElement("option");
@@ -113,15 +114,15 @@ export default class extends Controller {
   }
 
   toGregorian() {
-    const row = this.index.get(parseInt(this.yearTarget.value, 10));
+    const row = this.index.get(Number.parseInt(this.yearTarget.value, 10));
     if (!row) return;
     const [number, leap] = this.monthTarget.value.split(":");
-    const day = parseInt(this.dayTarget.value, 10);
+    const day = Number.parseInt(this.dayTarget.value, 10);
     const start = parseDate(row.n);
     let offset = 0;
     let found = null;
     this.monthsOf(row).forEach((m) => {
-      if (m.number === parseInt(number, 10) && m.leap === (leap === "1"))
+      if (m.number === Number.parseInt(number, 10) && m.leap === (leap === "1"))
         found = offset;
       if (found === null) offset += m.length;
     });
@@ -164,17 +165,17 @@ export default class extends Controller {
         this.lunarOutTarget.dataset.outOfRange || "";
       return;
     }
-    for (let i = 0; i < months.length; i += 1) {
-      if (offset < months[i].length) {
+    for (const month of months) {
+      if (offset < month.length) {
         const template =
           this.lunarOutTarget.dataset.template || "%{month}%{day}";
         this.lunarOutTarget.textContent = template
           .replace("%{year}", String(row.y))
-          .replace("%{month}", monthLabel(months[i].number, months[i].leap))
+          .replace("%{month}", monthLabel(month.number, month.leap))
           .replace("%{day}", dayLabel(offset + 1));
         return;
       }
-      offset -= months[i].length;
+      offset -= month.length;
     }
   }
 }

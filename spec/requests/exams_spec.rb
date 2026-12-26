@@ -59,7 +59,7 @@ RSpec.describe "Exams" do
       expect(response.body).to(include("Part 1 · 看圖回答 · 25 questions · heard twice"))
       expect(response.headers["Cache-Control"]).to(include("public", "s-maxage="))
       expect(response.headers["Set-Cookie"]).to(be_blank)
-      expect(Nokogiri::HTML(response.body).at("[data-controller='exam-history']")["data-exam-history-account-value"]).to(
+      expect(response.parsed_body.at("[data-controller='exam-history']")["data-exam-history-account-value"]).to(
         be_nil
       )
     end
@@ -70,7 +70,7 @@ RSpec.describe "Exams" do
       expect(response).to(have_http_status(:ok))
       expect(response.headers["Cache-Control"]).to(include("public", "s-maxage="))
       expect(response.headers["Set-Cookie"]).to(be_blank)
-      player = Nokogiri::HTML(response.body).at("[data-controller='exam-player']")
+      player = response.parsed_body.at("[data-controller='exam-player']")
       expect(player["data-exam-player-bundle-value"]).to(
         end_with("/tocfl_papers/#{paper.slug}/bundle.json?v=abc123def456")
       )
@@ -85,7 +85,7 @@ RSpec.describe "Exams" do
     it "offers exam mode under the paper's own time limit" do
       get("/exams/#{band_c.slug}")
 
-      page = Nokogiri::HTML(response.body)
+      page = response.parsed_body
       expect(page.at("input[name=mode][value=exam]")["disabled"]).to(be_nil)
       expect(response.body).to(include(I18n.t("exams.exam_hint_reading", minutes: 60)))
     end
@@ -96,7 +96,7 @@ RSpec.describe "Exams" do
 
       get("/exams/#{band_c.slug}")
 
-      page = Nokogiri::HTML(response.body)
+      page = response.parsed_body
       expect(page.css("input[name=mode]").pluck("value")).to(eq(%w[practice]))
     end
 
@@ -129,7 +129,7 @@ RSpec.describe "Exams" do
       get("/exams/#{paper.slug}")
 
       expect(response.headers["Cache-Control"]).not_to(include("public"))
-      player = Nokogiri::HTML(response.body).at("[data-controller='exam-player']")
+      player = response.parsed_body.at("[data-controller='exam-player']")
       expect(player["data-exam-player-record-value"]).to(end_with("/exams/#{paper.slug}/result"))
     end
 
@@ -152,14 +152,14 @@ RSpec.describe "Exams" do
     it "names the account on its private page, so a queued result is sent only for its owner" do
       get("/exams/#{paper.slug}")
 
-      player = Nokogiri::HTML(response.body).at("[data-controller='exam-player']")
+      player = response.parsed_body.at("[data-controller='exam-player']")
       expect(player["data-exam-player-account-value"]).to(eq(learner.id.to_s))
     end
 
     it "lets the hall send results kept on the device for this account only" do
       get("/exams")
 
-      hall = Nokogiri::HTML(response.body).at("[data-controller='exam-history']")
+      hall = response.parsed_body.at("[data-controller='exam-history']")
       expect(hall["data-exam-history-account-value"]).to(eq(learner.id.to_s))
       expect(hall["data-exam-history-exams-value"]).to(end_with("/exams"))
       expect(JSON.parse(hall["data-exam-history-strings-value"])).to(include("saved", "waiting", "rejected", "retry"))
@@ -177,7 +177,7 @@ RSpec.describe "Exams" do
       expect(response).to(have_http_status(:unprocessable_content))
 
       get("/exams/#{paper.slug}")
-      token = Nokogiri::HTML(response.body).at("meta[name='csrf-token']")["content"]
+      token = response.parsed_body.at("meta[name='csrf-token']")["content"]
       post(
         "/exams/#{paper.slug}/result",
         params: {answers: full_sheet}.to_json,

@@ -1,6 +1,17 @@
 # frozen_string_literal: true
 
 class Lexeme < ApplicationRecord
+  before_save(
+    :rebuild_search_text,
+    if: -> {
+      will_save_change_to_text? ||
+        will_save_change_to_readings? ||
+        will_save_change_to_meanings? ||
+        will_save_change_to_data?
+    }
+  )
+  before_save(:assign_tier, if: -> { will_save_change_to_text? || will_save_change_to_kind? })
+  before_create :assign_public_id
   before_destroy :remember_placements
   after_destroy :tidy_decks
 
@@ -71,8 +82,6 @@ class Lexeme < ApplicationRecord
 
   validates :text, presence: true, uniqueness: {scope: :kind}
   validate :attributed_material_has_a_source
-
-  before_create :assign_public_id
 
   def to_param
     public_id.presence || id&.to_s
@@ -226,18 +235,6 @@ class Lexeme < ApplicationRecord
   scope(:at_level, -> (grade) { where(level_index: grade.to_i) })
   scope(:up_to_level, -> (grade) { where(level_index: ..grade.to_i) })
 
-  before_save(
-    :rebuild_search_text,
-    if: -> {
-      will_save_change_to_text? ||
-        will_save_change_to_readings? ||
-        will_save_change_to_meanings? ||
-        will_save_change_to_data?
-    }
-  )
-
-  before_save(:assign_tier, if: -> { will_save_change_to_text? || will_save_change_to_kind? })
-
   UNGATED_KINDS = %w[radical].freeze
 
   def assign_tier
@@ -299,7 +296,7 @@ class Lexeme < ApplicationRecord
 
   def page_readings(rule: :surface)
     reading = page_side? ? data[PAGE_KEY].fetch("readings", {}) : readings
-    (rule == :yi_bu) ? Huayu::SpokenTones.yi_bu(text, reading) : spoken(reading)
+    rule == :yi_bu ? Huayu::SpokenTones.yi_bu(text, reading) : spoken(reading)
   end
 
   def page_value(key) = page_side? ? data[PAGE_KEY][key.to_s] : data[key.to_s]
@@ -313,7 +310,7 @@ class Lexeme < ApplicationRecord
   def page_insult? = page_value("insult") == true
 
   def page_topics
-    LABELED_TOPICS & [data["domain"], *Array(data["placements"]).map { |row| row["domain"] }]
+    LABELED_TOPICS & [data["domain"], *Array(data["placements"]).pluck("domain")]
   end
 
   def intimate_or_rude? = page_topics.include?(INTIMATE_TOPIC) || page_register == VULGAR || page_insult?

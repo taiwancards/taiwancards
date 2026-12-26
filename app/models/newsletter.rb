@@ -66,9 +66,11 @@ class Newsletter < ApplicationRecord
     found.presence&.uniq || LOCALES
   end
 
-  def complete? = audience_locales.all? { |locale|
-    subject(locale).present? && Newsletters::PlainText.call(body(locale)).present?
-  }
+  def complete?
+    audience_locales.all? { |locale|
+      subject(locale).present? && Newsletters::PlainText.call(body(locale)).present?
+    }
+  end
 
   def sent? = sent_at.present?
 

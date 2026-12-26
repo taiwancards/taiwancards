@@ -22,12 +22,14 @@ module Textbook
     end
 
     Note = Data.define(:zh, :ru, :extra, :examples) do
-      def self.from(row) = new(
-        zh: row["zh"].to_s,
-        ru: row["ru"].to_s,
-        extra: row["extra"] == true,
-        examples: Line.all(row["examples"])
-      )
+      def self.from(row)
+        new(
+          zh: row["zh"].to_s,
+          ru: row["ru"].to_s,
+          extra: row["extra"] == true,
+          examples: Line.all(row["examples"])
+        )
+      end
 
       def extra? = extra
     end

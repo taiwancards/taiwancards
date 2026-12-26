@@ -1,36 +1,39 @@
 # frozen_string_literal: true
 
+VERSION = "20260626"
+DICT_ZIP = "dict_concised_2014_#{VERSION}.zip".freeze
+NOTICE = "conciseddict_10312.pdf"
+BITRATE = "32k"
+SILENCE_DB = 35
+HEAD_PAD_MS = 120
+TAIL_PAD_MS = 400
+TAIL_SHARE = 0.6
+LEAD_SILENCE = 0.05
+MIN_HEAD = 0.15
+REPORT_EVERY = 250
+SCOPES = {
+  "chars" => {
+    id_length: 4,
+    dir: "word_wav",
+    parts: ["dict_concised_music_word_2014_#{VERSION}.zip"],
+    stage: "moe-stage",
+    pause: 0.12
+  },
+  "words" => {
+    id_length: nil,
+    dir: "www_wav",
+    parts: (1..5).map { |n| format("dict_concised_music_www_2014_#{VERSION}.zip.%03d", n) },
+    stage: "moe-stage-words",
+    pause: 0.5
+  }
+}.freeze
+FLOOR_FRAME = 441
+FLOOR_FRAMES = 4
+FLOOR_TAIL_MS = 100
+FLOOR_MIN_DB = -96
+
 namespace(:moe) do
   namespace(:audio) do
-    VERSION = "20260626"
-    DICT_ZIP = "dict_concised_2014_#{VERSION}.zip"
-    NOTICE = "conciseddict_10312.pdf"
-    BITRATE = "32k"
-    SILENCE_DB = 35
-    HEAD_PAD_MS = 120
-    TAIL_PAD_MS = 400
-    TAIL_SHARE = 0.6
-    LEAD_SILENCE = 0.05
-    MIN_HEAD = 0.15
-    REPORT_EVERY = 250
-
-    SCOPES = {
-      "chars" => {
-        id_length: 4,
-        dir: "word_wav",
-        parts: ["dict_concised_music_word_2014_#{VERSION}.zip"],
-        stage: "moe-stage",
-        pause: 0.12
-      },
-      "words" => {
-        id_length: nil,
-        dir: "www_wav",
-        parts: (1..5).map { |n| format("dict_concised_music_www_2014_#{VERSION}.zip.%03d", n) },
-        stage: "moe-stage-words",
-        pause: 0.5
-      }
-    }.freeze
-
     def base = Sources.url("MOE_AUDIO_BASE_URL")
 
     def work_dir = Pathname(ENV.fetch("MOE_WORK", "tmp/moe"))
@@ -81,7 +84,8 @@ namespace(:moe) do
     end
 
     def head_ms(wav, pause)
-      out = `ffmpeg -hide_banner -i #{Shellwords.escape(wav.to_s)} -af silencedetect=n=-#{SILENCE_DB}dB:d=#{pause} -f null - 2>&1`
+      detector = "silencedetect=n=-#{SILENCE_DB}dB:d=#{pause}"
+      out = `ffmpeg -hide_banner -i #{Shellwords.escape(wav.to_s)} -af #{detector} -f null - 2>&1`
       starts = out.scan(/silence_start: ([\d.]+)/).flatten.map(&:to_f)
       ends = out.scan(/silence_end: ([\d.]+)/).flatten.map(&:to_f)
       return nil if starts.empty?
@@ -92,7 +96,7 @@ namespace(:moe) do
 
       resume = ends.find { |value| value > cut }
       pause_ms = resume ? ((resume - cut) * 1000).round : TAIL_PAD_MS
-      pad = [HEAD_PAD_MS, [TAIL_PAD_MS, (pause_ms * TAIL_SHARE).round].min].max
+      pad = (pause_ms * TAIL_SHARE).round.clamp(HEAD_PAD_MS, TAIL_PAD_MS)
 
       ((cut * 1000) + pad).round
     end
@@ -160,10 +164,10 @@ namespace(:moe) do
       pool = Array.new(moe_workers) {
         Thread.new do
           while (row = begin
-              queue.pop(true)
-            rescue
-              nil
-            end)
+            queue.pop(true)
+          rescue StandardError
+            nil
+          end)
             source = source_root.join("#{prefix}#{scope[:dir]}", "#{row[:id]}.wav")
             unless source.exist?
               mutex.synchronize { skipped += 1 }
@@ -221,7 +225,7 @@ namespace(:moe) do
 
       scope = SCOPES.fetch(scope_name)
       stage = Pathname(ENV.fetch("MOE_STAGE", "tmp/#{scope[:stage]}"))
-      started = Time.now
+      started = Time.current
 
       abort("ffmpeg not found — brew install ffmpeg") unless system("which ffmpeg > /dev/null 2>&1")
 
@@ -262,8 +266,7 @@ namespace(:moe) do
           "CC BY-ND 3.0 TW  https://creativecommons.org/licenses/by-nd/3.0/tw/legalcode",
           "The recordings are converted from WAV to Opus and not cut. Playback is bounded to the headword by the application.",
           "使用說明: notice.pdf (retained in full as the license requires)"
-        ].join("\n") +
-          "\n"
+        ].join("\n").concat("\n")
       )
       index.each_value { |readings| readings.sort_by! { |reading| reading["id"] } }
       readings = index.values.sum(&:size)
@@ -274,7 +277,7 @@ namespace(:moe) do
       total = stage.join("audio").glob("*.opus").sum(&:size)
       folder = Huayu::MoeAudio::SCOPES.fetch(scope_name)
       puts("\n#{index.size} entries, #{readings} readings (#{multi} with more than one)")
-      puts("#{human(total)} staged in #{stage}, took #{(Time.now - started).round}s")
+      puts("#{human(total)} staged in #{stage}, took #{(Time.current - started).round}s")
       puts("next: copy it into media/#{folder}, then bin/distribute media and bin/distribute runtime")
     end
 
@@ -307,10 +310,10 @@ namespace(:moe) do
           .new(moe_workers) {
             Thread.new do
               while (pair = begin
-                  queue.pop(true)
-                rescue
-                  nil
-                end)
+                queue.pop(true)
+              rescue StandardError
+                nil
+              end)
                 _text, reading = pair
                 wav = root.join("#{reading["id"]}.wav")
                 reading["head_ms"] = head_ms(wav, scope[:pause]) if wav.exist?
@@ -332,11 +335,6 @@ namespace(:moe) do
 
       puts("\nre-upload only index.json for each scope")
     end
-
-    FLOOR_FRAME = 441
-    FLOOR_FRAMES = 4
-    FLOOR_TAIL_MS = 100
-    FLOOR_MIN_DB = -96
 
     def floor_db(clip, head_ms)
       limit = head_ms ? ["-t", format("%.3f", (head_ms + FLOOR_TAIL_MS) / 1000.0)] : []
@@ -390,10 +388,10 @@ namespace(:moe) do
           .new(moe_workers) {
             Thread.new do
               while (reading = begin
-                  pending.pop(true)
-                rescue ThreadError
-                  nil
-                end)
+                pending.pop(true)
+              rescue ThreadError
+                nil
+              end)
                 clip = root.join("audio", "#{reading["id"]}.opus")
                 reading["floor_db"] = floor_db(clip, reading["head_ms"]) if clip.exist?
                 mutex.synchronize do
@@ -408,9 +406,10 @@ namespace(:moe) do
         file.write(JSON.pretty_generate(data))
         floors = data["entries"].values.flatten.filter_map { |reading| reading["floor_db"] }.sort
         clean = floors.count { |floor| floor <= Huayu::MoeAudio::CLEAN_FLOOR_DB }
+        share = clean * 100.0 / [floors.size, 1].max
         puts(
           "  #{name}: #{floors.size} measured, median #{floors[floors.size / 2]} dB, " \
-            "p90 #{floors[(floors.size * 0.9).to_i]} dB, clean #{clean} (#{(clean * 100.0 / [floors.size, 1].max).round}%)"
+            "p90 #{floors[(floors.size * 0.9).to_i]} dB, clean #{clean} (#{share.round}%)"
         )
       end
 

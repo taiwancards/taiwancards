@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-PRONUNCIATION_INVOCATION = lambda do |task|
+PRONUNCIATION_INVOCATION = -> (task) do
   names = task.arg_names
   names.empty? ? "rake #{task.name}" : "rake #{task.name}[#{names.join(",")}]"
 end
@@ -8,7 +8,7 @@ end
 desc("List every pronunciation task")
 task(pronunciation: "pronunciation:help")
 
-VOICES = lambda { ENV["VOICES"].presence&.to_sym || :fitting }
+VOICES = -> { ENV["VOICES"].presence&.to_sym || :fitting }
 
 namespace(:pronunciation) do
   desc("Show all tasks in this namespace")
@@ -225,16 +225,7 @@ namespace(:pronunciation) do
 
     r = Pronunciation::Corpus::Ladder.new(part: ENV["SPLIT"].presence || "test", speakers: VOICES.call).call
     puts(
-      format(
-        "\n%-38s %7s %8s %6s %6s %8s %9s",
-        "condition",
-        "n",
-        "median",
-        "p25",
-        "p75",
-        "green",
-        "red+"
-      )
+      "\ncondition                                    n   median    p25    p75    green      red+"
     )
     r["rungs"].sort_by { |x| -x["median"] }.each do |x|
       puts(
@@ -386,7 +377,8 @@ namespace(:pronunciation) do
       next if summary.nil?
 
       puts(
-        "\n#{user.email}: #{summary["attempts"]} attempts over #{summary["syllables"]} syllables, mean #{summary["average"]}"
+        "\n#{user.email}: #{summary["attempts"]} attempts over #{summary["syllables"]} syllables, " \
+          "mean #{summary["average"]}"
       )
       focus.weaknesses.each do |row|
         puts(format("  %-10s %-4s %3d  n=%-4d %s", row["label"], row["zhuyin"], row["score"], row["n"], row["problem"]))
@@ -399,9 +391,7 @@ namespace(:pronunciation) do
     source = Rails.root.join("data/pronunciation")
     missing = Pronunciation::TemplateStore::PAYLOAD.reject { |e| File.exist?(source.join(e)) }
 
-    if missing.any?
-      abort("missing: #{missing.join(", ")}\nRebuild with: rake pronunciation:rebuild")
-    end
+    abort("missing: #{missing.join(", ")}\nRebuild with: rake pronunciation:rebuild") if missing.any?
 
     counts = {
       "taiwan" => Dir.glob(source.join("templates/taiwan/*.json")).length,

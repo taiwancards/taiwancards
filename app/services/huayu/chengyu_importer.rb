@@ -97,12 +97,12 @@ module Huayu
 
     def curated_meanings(row) = localized(row, "")
 
-    def localized(row, prefix) = Locales::STORED.to_h { |key| [key, row["#{prefix}#{key}"]] }.compact_blank
+    def localized(row, prefix) = Locales::STORED.index_with { |key| row["#{prefix}#{key}"] }.compact_blank
 
     def existing_index(texts)
       index = {}
       texts.each_slice(500) do |slice|
-        Lexeme.where(kind: Lexeme::DICTIONARY_KINDS, text: slice).each do |lexeme|
+        Lexeme.where(kind: Lexeme::DICTIONARY_KINDS, text: slice).find_each do |lexeme|
           index[lexeme.text] = lexeme unless index[lexeme.text]&.word?
         end
       end

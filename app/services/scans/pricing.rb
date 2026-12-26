@@ -19,7 +19,7 @@ module Scans
       input, output = PER_MILLION[model.to_s]
       return if input.nil?
 
-      (input_tokens.to_i * input + output_tokens.to_i * output) / 1_000_000.0
+      ((input_tokens.to_i * input) + (output_tokens.to_i * output)) / 1_000_000.0
     end
   end
 end

@@ -4,6 +4,7 @@ module Huayu
   class GlossOverrideEnricher
     PATH = AppData.path("huayu/gloss_overrides.json")
 
+    LANGUAGES = %w[en ru].freeze
     OWNED_ELSEWHERE = %i[measure_word radical particle grammar pointer].freeze
 
     def initialize(path: PATH, curated: CuratedGlosses.new)
@@ -23,7 +24,7 @@ module Huayu
           data = texts[lexeme.text]
           meanings = lexeme.meanings.dup
 
-          %w[en ru].each do |locale|
+          LANGUAGES.each do |locale|
             fresh = data[locale].to_s.strip
             next if fresh.empty?
             next if owned_by_a_page?(lexeme, locale)

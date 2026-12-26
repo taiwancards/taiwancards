@@ -64,8 +64,10 @@ module Placement
       overdue.update_all(
         [
           "due_at = CAST(:now AS timestamp) + CAST(CAST(:days AS jsonb) ->> CAST(lexeme_id AS text) AS numeric) * INTERVAL '1 day', updated_at = :now",
-          now: @now,
-          days: days.to_json
+          {
+            now: @now,
+            days: days.to_json
+          }
         ]
       )
     end

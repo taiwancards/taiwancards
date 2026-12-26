@@ -6,7 +6,7 @@ async function decode(file) {
   if ("createImageBitmap" in window) {
     try {
       return await createImageBitmap(file, { imageOrientation: "from-image" });
-    } catch (_) {}
+    } catch {}
   }
 
   const url = URL.createObjectURL(file);

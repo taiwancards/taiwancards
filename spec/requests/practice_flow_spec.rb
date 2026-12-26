@@ -52,7 +52,7 @@ RSpec.describe "Theory to practice and back" do
     get(tones_drill_path(from: "tones"))
 
     expect(response).to(have_http_status(:ok))
-    theory = Nokogiri::HTML(response.body).at_css("nav[aria-label='#{I18n.t("nav.tones")}'] a[href='#{tones_path}']")
+    theory = response.parsed_body.at_css("nav[aria-label='#{I18n.t("nav.tones")}'] a[href='#{tones_path}']")
     expect(theory&.text).to(eq(I18n.t("nav.section_tab.theory")))
   end
 

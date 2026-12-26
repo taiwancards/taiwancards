@@ -23,14 +23,14 @@ RSpec.describe Huayu::Phonetics do
       row = described_class.initials.find { |item| item["pinyin"] == pinyin }
 
       expect(row).to(be_present, pinyin)
-      expect(row["ru"]).to(match(/придых/), pinyin)
+      expect(row["ru"]).to(include("придых"), pinyin)
       expect(row["en"]).to(match(/aspirat/i), pinyin)
-      expect(row["vi"]).to(match(/bật hơi/), pinyin)
+      expect(row["vi"]).to(include("bật hơi"), pinyin)
     end
   end
 
   it "covers the finals whose spelling hides the sound" do
-    covered = described_class.rimes.map { |rime| rime["pinyin"] }
+    covered = described_class.rimes.pluck("pinyin")
 
     expect(covered).to(include("-ian", "-ui", "-iu", "-un", "-ong"))
     expect(described_class.rimes).to(be_present)

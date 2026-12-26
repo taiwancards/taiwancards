@@ -11,7 +11,7 @@ RSpec.describe "Calligraphy", :no_auth do
     ["/#{locale}/calligraphy", tail].compact.join("/")
   end
 
-  def page = Nokogiri::HTML5(response.body)
+  def page = response.parsed_body
 
   def open(name, locale = "en")
     get(address(name, locale))

@@ -21,7 +21,7 @@ RSpec.describe "Research annotation", :no_auth do
     )
   end
 
-  def body = JSON.parse(response.body)
+  def body = response.parsed_body
 
   before { use_research_items(origin: 40, web: 40) }
 
@@ -49,7 +49,7 @@ RSpec.describe "Research annotation", :no_auth do
         match(/data-research-target="annotate".*?<h1[^>]*>這句話，像臺灣人寫的嗎？/m)
       )
       expect(
-        response.body.scan(/<button[^>]*data-verdict[^>]*><span[^>]*>[^<]+<\/span><span[^>]*>臺灣人寫的</).size
+        response.body.scan(%r{<button[^>]*data-verdict[^>]*><span[^>]*>[^<]+</span><span[^>]*>臺灣人寫的<}).size
       )
         .to(eq(4))
       expect(response.body).not_to(include("csrf-token", "zh-Hans-CN", "大陆"))
@@ -141,7 +141,7 @@ RSpec.describe "Research annotation", :no_auth do
       )
       expect(response.body).to(match(/data-research-target="annotate".*?<h1[^>]*>这句话像大陆人写的吗？/m))
       expect(
-        response.body.scan(/<button[^>]*data-verdict[^>]*><span[^>]*>[^<]+<\/span><span[^>]*>大陆人写的</).size
+        response.body.scan(%r{<button[^>]*data-verdict[^>]*><span[^>]*>[^<]+</span><span[^>]*>大陆人写的<}).size
       )
         .to(eq(4))
       expect(response.body).not_to(include("zh-Hant-TW", "臺北市", "在中國住過多久", "小紅書"))
@@ -187,7 +187,7 @@ RSpec.describe "Research annotation", :no_auth do
 
       get("/research_cn/batch", params: {token: participant.token})
 
-      keys = body["items"].map { |item| item["key"] }
+      keys = body["items"].pluck("key")
       expect(keys.length).to(eq(30))
       expect(keys.map { |key| key.sub(/-\d+\z/, "") }.tally).to(
         eq(
@@ -202,8 +202,8 @@ RSpec.describe "Research annotation", :no_auth do
           "check-cn" => 1
         )
       )
-      expect(body["items"].map { |item| item["text"] }.join).to(include("这是"))
-      expect(body["items"].map { |item| item["text"] }.join).not_to(include("這是"))
+      expect(body["items"].pluck("text").join).to(include("这是"))
+      expect(body["items"].pluck("text").join).not_to(include("這是"))
     end
 
     it "keeps each token inside its own edition" do
@@ -374,7 +374,7 @@ RSpec.describe "Research annotation", :no_auth do
       expect(body["items"].length).to(eq(30))
       expect(body["items"].map(&:keys).uniq).to(eq([%w[key text]]))
       expect(body["items"].count { |item| item["key"].start_with?("check-") }).to(eq(2))
-      expect(body["items"].first(5).map { |item| item["key"] }.grep(/\Acheck-/)).to(be_empty)
+      expect(body["items"].first(5).pluck("key").grep(/\Acheck-/)).to(be_empty)
       expect(body["items"].map { |item| item["key"][0] }.tally).to(eq("o" => 4, "w" => 24, "c" => 2))
       expect(response.body).not_to(include("expect", "truth", "origin", "\"set\""))
       expect(response.headers["Cache-Control"]).to(eq("no-store"))
@@ -383,12 +383,12 @@ RSpec.describe "Research annotation", :no_auth do
 
     it "skips what the participant already rated when dealt again" do
       get("/research_tw/batch", params: {token: participant.token})
-      first = body["items"].map { |item| item["key"] }.grep_v(/\Acheck-/)
+      first = body["items"].pluck("key").grep_v(/\Acheck-/)
       first.each { |key| json(:put, "/research_tw/ratings", {token: participant.token, key:, verdict: 4, batch: 1}) }
 
       get("/research_tw/batch", params: {token: participant.token})
 
-      expect(body["items"].map { |item| item["key"] } & first).to(be_empty)
+      expect(body["items"].pluck("key") & first).to(be_empty)
     end
 
     it "deals in the participant's age group order" do
@@ -397,7 +397,7 @@ RSpec.describe "Research annotation", :no_auth do
 
       get("/research_tw/batch", params: {token: participant.token})
 
-      expect(body["items"].map { |item| item["key"] }).to(include("o0039", "o0040"))
+      expect(body["items"].pluck("key")).to(include("o0039", "o0040"))
     end
 
     it "deals nothing before consent" do
@@ -422,11 +422,13 @@ RSpec.describe "Research annotation", :no_auth do
   describe "ratings" do
     let(:participant) { create(:research_participant) }
 
-    def rate(**fields) = json(
-      :put,
-      "/research_tw/ratings",
-      {token: participant.token, key: "o0003", batch: 1, **fields}
-    )
+    def rate(**fields)
+      json(
+        :put,
+        "/research_tw/ratings",
+        {token: participant.token, key: "o0003", batch: 1, **fields}
+      )
+    end
 
     it "stores a rating, updates it in place, clears it, and repeats harmlessly" do
       rate(verdict: 2, note: "第一個字怪", elapsed_ms: 2400)
@@ -500,11 +502,13 @@ RSpec.describe "Research annotation", :no_auth do
   describe "leaving a name or an e-mail" do
     let(:participant) { create(:research_participant, batches_done: 1) }
 
-    def leave(who = participant, edition: "tw", **contact) = json(
-      :post,
-      "/research_#{edition}/participants/#{who.token}/contact",
-      {contact:}
-    )
+    def leave(who = participant, edition: "tw", **contact)
+      json(
+        :post,
+        "/research_#{edition}/participants/#{who.token}/contact",
+        {contact:}
+      )
+    end
 
     it "keeps the contact apart from the participant, once, with only the day it came" do
       travel_to(Time.zone.local(2026, 12, 20, 15, 30)) do

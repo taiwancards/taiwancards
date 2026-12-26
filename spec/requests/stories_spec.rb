@@ -3,7 +3,7 @@
 require "rails_helper"
 
 RSpec.describe "Stories" do
-  let!(:word) { create(:lexeme, kind: :word, text: "夜市", meanings: {"en" => "night market"}) }
+  before { create(:lexeme, kind: :word, text: "夜市", meanings: {"en" => "night market"}) }
 
   let!(:text) do
     ReadingText.create!(

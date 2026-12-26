@@ -27,7 +27,7 @@ class LocalesController < ApplicationController
 
   def welcome
     Reminders::Dispatch.welcome(current_user)
-  rescue => e
+  rescue StandardError => e
     Rails.logger.error("welcome email failed: #{e.class}: #{e.message}")
   end
 end

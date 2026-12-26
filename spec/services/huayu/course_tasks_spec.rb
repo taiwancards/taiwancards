@@ -3,14 +3,16 @@
 require "rails_helper"
 
 RSpec.describe Huayu::CourseTasks do
-  def word(zh, en, zhuyin, tier: "list") = {
-    "zh" => zh,
-    "pos" => "n.",
-    "tier" => tier,
-    "en" => en,
-    "ru" => en,
-    "zhuyin" => zhuyin
-  }
+  def word(zh, en, zhuyin, tier: "list")
+    {
+      "zh" => zh,
+      "pos" => "n.",
+      "tier" => tier,
+      "en" => en,
+      "ru" => en,
+      "zhuyin" => zhuyin
+    }
+  end
 
   def line(who, zh, en) = {"who" => who, "zh" => zh, "en" => en, "ru" => "ru: #{en}"}
 
@@ -128,7 +130,7 @@ RSpec.describe Huayu::CourseTasks do
   end
 
   it "fills the lesson up to exactly ten tasks with the generated kinds" do
-    kinds = tasks_for(first).map { |task| task["kind"] }
+    kinds = tasks_for(first).pluck("kind")
 
     expect(kinds.size).to(eq(10))
     expect(kinds).to(include("street", "order", "pair", "meaning", "word", "reading"))
@@ -399,7 +401,7 @@ RSpec.describe Huayu::CourseTasks do
     plain = first.merge("tasks" => [], "number" => 3, "slug" => "third")
     builder = described_class.new([first, second, plain], segment: -> (text) { text.chars })
 
-    kinds = builder.exercises(plain, Random.new(3)).map { |task| task["kind"] }
+    kinds = builder.exercises(plain, Random.new(3)).pluck("kind")
 
     expect(kinds).to(include("cloze", "reply"))
     expect(kinds.size).to(eq(10))
@@ -419,7 +421,7 @@ RSpec.describe Huayu::CourseTasks do
     exam = builder.exam({"order" => 1}, [first, second])
 
     expect(exam.size).to(be <= 20)
-    expect(exam.map { |task| task["kind"] }).not_to(include("street"))
+    expect(exam.pluck("kind")).not_to(include("street"))
   end
 
   describe "a review lesson with little vocabulary of its own" do
@@ -440,7 +442,7 @@ RSpec.describe Huayu::CourseTasks do
     def stage_lessons(count, tiers)
       (1..count).map do |number|
         words = tiers.each_with_index.map do |tier, offset|
-          zh = glyphs[(number - 1) * tiers.size + offset]
+          zh = glyphs[((number - 1) * tiers.size) + offset]
           word("#{zh}子", "#{tier} #{number}", "ㄅㄚ ㄗ˙", tier:)
         end
 

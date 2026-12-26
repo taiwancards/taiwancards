@@ -15,7 +15,7 @@ RSpec.describe "Desks (collections)" do
     end
       .to(change(Collection.where(kind: :manual), :count).by(1))
 
-    desk = Collection.desks_for(@authenticated_user).last
+    desk = Collection.desks_for(current_user).last
     expect(desk.name).to(eq("Trip"))
     expect(desk.lexemes).to(include(word))
     expect(response).to(redirect_to(my_desk_path(desk)))
@@ -27,7 +27,7 @@ RSpec.describe "Desks (collections)" do
   end
 
   it "renders a desk page with its words and facet toggles" do
-    desk = desk_for(@authenticated_user, "ShowMe")
+    desk = desk_for(current_user, "ShowMe")
     desk.add_lexeme(create(:lexeme, kind: :word, text: "課本", meanings: {"en" => "textbook"}))
 
     get("/desks/#{desk.id}")
@@ -51,12 +51,12 @@ RSpec.describe "Desks (collections)" do
     post("/desks/preview", params: {text: "小姐\nxiǎojiě\nN\nбарышня, госпожа\n\nㄋㄧˇ"})
     expect(response).to(have_http_status(:ok))
     expect(preview_candidates).to(eq(["小姐"]))
-    expect(preview_payload["lines"].flatten.select { |token| token["k"] == 2 }.map { |token| token["t"] })
+    expect(preview_payload["lines"].flatten.select { |token| token["k"] == 2 }.pluck("t"))
       .to(eq(["小姐"]))
   end
 
   it "lists only the current user's desks" do
-    desk_for(@authenticated_user, "MyTripDesk")
+    desk_for(current_user, "MyTripDesk")
     desk_for(create(:user), "OtherPersonDesk")
 
     get("/desks")
@@ -66,7 +66,7 @@ RSpec.describe "Desks (collections)" do
   end
 
   it "updates the facet toggles" do
-    desk = desk_for(@authenticated_user, "Facets")
+    desk = desk_for(current_user, "Facets")
 
     patch("/desks/#{desk.id}", params: {collection: {facets: %w[recognition writing]}})
 
@@ -74,7 +74,7 @@ RSpec.describe "Desks (collections)" do
   end
 
   it "adds and removes an item" do
-    desk = desk_for(@authenticated_user, "Items")
+    desk = desk_for(current_user, "Items")
     word = create(:lexeme, kind: :word, text: "書")
 
     post("/desks/#{desk.id}/items", params: {lexeme_id: word.id})

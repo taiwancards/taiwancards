@@ -51,7 +51,7 @@ module Pronunciation
       def estimate(tokens_by_key, min_speakers: 3)
         out = {}
 
-        FIELDS.each do |field, _kind|
+        FIELDS.each_key do |field|
           per_key = []
           tokens_by_key.each_value do |rows|
             by_spk = rows.group_by { |r| r["_speaker"] }

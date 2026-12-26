@@ -71,7 +71,7 @@ module Learn
     end
 
     def pronunciation_suggestion
-      practiced = PronunciationAttempt.owned_by(@user).where(created_at: (@now - FRESH_DAYS.days)..).exists?
+      practiced = PronunciationAttempt.owned_by(@user).exists?(created_at: (@now - FRESH_DAYS.days)..)
       practiced ? nil : Suggestion.new(kind: "pronunciation", subject: nil, level: nil)
     end
 

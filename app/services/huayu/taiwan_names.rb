@@ -38,9 +38,15 @@ module Huayu
     ) do
       def per_mille(cohort) = cohorts[cohort].to_f
 
-      def meaning(locale) = Locales.pick(Locales::STORED.to_h { |key| [key, public_send(key)] }, locale)
+      def meaning(locale) = Locales.pick(Locales::STORED.index_with { |key| public_send(key) }, locale)
 
-      def leans = first == second ? "any" : (first > second ? "first" : "second")
+      def leans
+        if first == second
+          "any"
+        else
+          (first > second ? "first" : "second")
+        end
+      end
     end
 
     Pair = Data.define(:text, :count, :pmi)
@@ -84,7 +90,7 @@ module Huayu
             ind: row["ind"],
             ja: row["ja"],
             fields: Array(row["fields"]),
-            cohorts: (row["cohorts"] || {}),
+            cohorts: row["cohorts"] || {},
             lean: row["lean"]
           )
         end

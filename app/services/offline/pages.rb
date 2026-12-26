@@ -7,16 +7,18 @@ module Offline
     Result = Data.define(:paths, :entries)
 
     Entry = Data.define(:text, :zhuyin, :pinyin, :en, :ru, :vi, :de, :ind, :ja, :path, :kind) do
-      def to_row = [
-        text,
-        zhuyin,
-        pinyin,
-        en,
-        ru,
-        path,
-        kind,
-        *[vi, de, ind, ja].map { |gloss| gloss == en ? "" : gloss }
-      ]
+      def to_row
+        [
+          text,
+          zhuyin,
+          pinyin,
+          en,
+          ru,
+          path,
+          kind,
+          *[vi, de, ind, ja].map { |gloss| gloss == en ? "" : gloss }
+        ]
+      end
     end
 
     CORE_PATHS = %w[

@@ -21,7 +21,7 @@ module Huayu
       from = 0
       parts = syllables.map do |syllable|
         size = size_at(letters, from, syllable)
-        return if size.nil?
+        return nil if size.nil?
 
         taken = letters[from, size]
         from += size
@@ -35,7 +35,7 @@ module Huayu
       apart = false
       pinyin.scan(/#{SpokenTones::MARKED}|./mo).each_with_object([]) do |piece, letters|
         if piece.match?(SpokenTones::MARKED)
-          return if letters.empty?
+          return nil if letters.empty?
 
           letters << letters.pop.then { |last| last.with(spelled: last.spelled + piece) }
         elsif piece.match?(LETTER)

@@ -101,8 +101,10 @@ module Textbook
       end
     end
 
-    def tokens = cards.flat_map { |card| [card.token, *card.lesson_words, *card.words, *card.lookalikes] } +
-      by_radical.flat_map(&:met)
+    def tokens
+      cards.flat_map { |card| [card.token, *card.lesson_words, *card.words, *card.lookalikes] } +
+        by_radical.flat_map(&:met)
+    end
 
     private
 
@@ -119,11 +121,15 @@ module Textbook
       return @met_by_radical if defined?(@met_by_radical)
 
       radicals = cards.filter_map(&:radical).uniq
-      @met_by_radical = radicals.empty? ? {} : Lexeme
-        .where(kind: :character)
-        .where(MET_SQL, **bounds, radicals:)
-        .order(:freq_rank, :text)
-        .group_by { |lexeme| lexeme.data["radical"] }
+      @met_by_radical = if radicals.empty?
+        {}
+      else
+        Lexeme
+          .where(kind: :character)
+          .where(MET_SQL, **bounds, radicals:)
+          .order(:freq_rank, :text)
+          .group_by { |lexeme| lexeme.data["radical"] }
+      end
     end
 
     def dictionary_words(lexemes)

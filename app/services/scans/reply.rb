@@ -24,7 +24,11 @@ module Scans
 
     def done
       text = @scan.text.to_s
-      note = text.empty? ? notice_for_empty : (text.include?(GAP) ? "gaps" : NOTES[@scan.legibility])
+      note = if text.empty?
+        notice_for_empty
+      else
+        (text.include?(GAP) ? "gaps" : NOTES[@scan.legibility])
+      end
       {
         state: "done",
         text:,

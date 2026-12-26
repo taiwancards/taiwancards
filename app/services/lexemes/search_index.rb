@@ -3,7 +3,7 @@
 module Lexemes
   class SearchIndex
     KEY = "hokkien"
-    CHANGING = "char_length(text) > 1 AND text ~ '#{Huayu::SpokenTones::CHANGING.source}'"
+    CHANGING = "char_length(text) > 1 AND text ~ '#{Huayu::SpokenTones::CHANGING.source}'".freeze
 
     Result = Data.define(:reindexed) do
       def to_s = "search index rebuilt: #{reindexed}"

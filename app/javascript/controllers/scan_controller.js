@@ -54,7 +54,7 @@ export default class extends Controller {
   pick(event) {
     const file = event.target.files?.[0];
     event.target.value = "";
-    if (file) this.start(file);
+    if (file) void this.start(file);
   }
 
   hover(event) {
@@ -72,7 +72,7 @@ export default class extends Controller {
     const file = [...(event.dataTransfer?.files || [])].find((item) =>
       item.type.startsWith("image/"),
     );
-    if (file) this.start(file);
+    if (file) void this.start(file);
     else this.fail(this.say("not_image"));
   }
 
@@ -83,7 +83,7 @@ export default class extends Controller {
     );
     if (!item) return;
     event.preventDefault();
-    this.start(item.getAsFile());
+    void this.start(item.getAsFile());
   }
 
   async start(file) {
@@ -130,7 +130,7 @@ export default class extends Controller {
         body,
       });
       reply = await response.json();
-    } catch (_) {
+    } catch {
       return this.fail(this.say(response ? "generic" : "offline"));
     }
 
@@ -157,7 +157,7 @@ export default class extends Controller {
         });
         if (!response.ok) return this.fail(this.say("generic"));
         reply = await response.json();
-      } catch (_) {
+      } catch {
         return this.poll(url, attempt + 1, started);
       }
 
@@ -215,7 +215,7 @@ export default class extends Controller {
       });
       if (!response.ok) throw new Error(String(response.status));
       html = await response.text();
-    } catch (_) {
+    } catch {
       this.reveal(this.errorTarget, this.say("generic"));
     } finally {
       this.checking = false;
@@ -288,7 +288,7 @@ export default class extends Controller {
       transfer.items.add(new File([text], "scan.txt", { type: "text/plain" }));
       input.files = transfer.files;
       return input.files.length === 1;
-    } catch (_) {
+    } catch {
       return false;
     }
   }

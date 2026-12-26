@@ -9,7 +9,7 @@ RSpec.describe "The content security policy", :no_auth do
   end
 
   it "lets the sign-in form hand the visitor over to Google" do
-    expect(policy).to(match(/form-action [^;]*https:\/\/accounts\.google\.com/))
+    expect(policy).to(match(%r{form-action [^;]*https://accounts\.google\.com}))
   end
 
   it "carries a usable nonce on the very first page a visitor sees" do
@@ -17,6 +17,6 @@ RSpec.describe "The content security policy", :no_auth do
   end
 
   it "keeps forms from posting anywhere else" do
-    expect(policy).to(match(/form-action 'self'/))
+    expect(policy).to(include("form-action 'self'"))
   end
 end

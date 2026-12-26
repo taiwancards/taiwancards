@@ -42,9 +42,13 @@ RSpec.describe Pronunciation::Coach do
   it "has a cue for every initial, medial, rime and tone in both languages" do
     %i[ru en].each do |locale|
       Pronunciation::Parts::ZHUYIN_TO_PINYIN.each_value do |name|
-        scope = Pronunciation::Parts::INITIAL_CHARS
-          .map { |c| Pronunciation::Parts::ZHUYIN_TO_PINYIN[c] }
-          .include?(name) ? "initials" : "rimes"
+        scope = if Pronunciation::Parts::INITIAL_CHARS
+            .map { |c| Pronunciation::Parts::ZHUYIN_TO_PINYIN[c] }
+            .include?(name)
+          "initials"
+        else
+          "rimes"
+        end
         expect(I18n.t("pron.#{scope}.#{name}", locale:, default: nil)).to(
           be_present,
           "missing pron.#{scope}.#{name} in #{locale}"

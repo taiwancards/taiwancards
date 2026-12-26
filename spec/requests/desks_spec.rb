@@ -12,7 +12,7 @@ RSpec.describe "Desks" do
 
   it "renders the Taiwanese home screen laid out for the learner's goal" do
     get("/desk")
-    page = Nokogiri::HTML(response.body)
+    page = response.parsed_body
 
     expect(response).to(have_http_status(:ok))
     expect(page.at_css("title").text).to(include(I18n.t("languages.zh-TW")))
@@ -115,7 +115,7 @@ RSpec.describe "Desks" do
       sign_in(user)
       get("/en/desk")
 
-      card = Nokogiri::HTML(response.body).at_css("#setup-offer")
+      card = response.parsed_body.at_css("#setup-offer")
       expect(card).to(be_present)
       expect(card.text).to(include(I18n.t("doors.setup.title"), I18n.t("doors.setup.body")))
       expect(card.css("a").pluck("href")).to(eq(%w[/en/start]))
@@ -127,7 +127,7 @@ RSpec.describe "Desks" do
   end
 
   def tiles
-    block = Nokogiri::HTML(response.body).at_css("#desk-start").ancestors("section").first
+    block = response.parsed_body.at_css("#desk-start").ancestors("section").first
     block.css(".text-3xl").to_h { |node| [node.next_element.text, node.text] }
   end
 
@@ -144,7 +144,7 @@ RSpec.describe "Desks" do
     get("/en/desk")
 
     expect(tiles).to(include(I18n.t("desk.due") => "2", I18n.t("desk.unseen") => "7"))
-    expect(Nokogiri::HTML(response.body).css("#desk-start span").map(&:text)).to(
+    expect(response.parsed_body.css("#desk-start span").map(&:text)).to(
       eq([I18n.t("desk.start"), I18n.t("desk.start_hint")])
     )
   end
@@ -206,7 +206,7 @@ RSpec.describe "Desks" do
 
     get("/en/desk")
 
-    row = Nokogiri::HTML(response.body).at_css("#placement-resume")
+    row = response.parsed_body.at_css("#placement-resume")
     expect(row["href"]).to(eq("/en/placement"))
     expect(row.text).to(
       include(I18n.t("desk.placement_resume"), I18n.t("placement.progress", n: 2, total: Placement::Plan::STAGE_ONE))
@@ -225,7 +225,7 @@ RSpec.describe "Desks" do
       get("/en/desk")
 
       expect(tiles).to(include(I18n.t("desk.due") => "0", I18n.t("desk.unseen") => "0"))
-      expect(Nokogiri::HTML(response.body).css("#desk-start span").map(&:text)).to(
+      expect(response.parsed_body.css("#desk-start span").map(&:text)).to(
         eq([I18n.t("desk.start"), I18n.t("desk.start_hint_more")])
       )
     end

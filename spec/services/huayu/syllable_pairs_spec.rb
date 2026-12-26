@@ -4,16 +4,16 @@ require "rails_helper"
 
 RSpec.describe Huayu::SyllablePairs do
   it "sets each pinyin syllable against its own zhuyin syllable, written together or apart" do
-    pairs = [["ㄇㄨˋ", "mù"], ["ㄉㄧˋ", "dì"]]
+    pairs = [%w[ㄇㄨˋ mù], %w[ㄉㄧˋ dì]]
 
     expect(described_class.call("ㄇㄨˋ ㄉㄧˋ", "mùdì")).to(eq(pairs))
     expect(described_class.call("ㄇㄨˋ ㄉㄧˋ", "mù dì")).to(eq(pairs))
   end
 
   it "takes the split the zhuyin asks for" do
-    expect(described_class.call("ㄒㄧ ㄢ", "xī'ān")).to(eq([["ㄒㄧ", "xī"], ["ㄢ", "ān"]]))
-    expect(described_class.call("ㄒㄧㄢ", "xiān")).to(eq([["ㄒㄧㄢ", "xiān"]]))
-    expect(described_class.call("ㄈㄤˇ ㄢˋ", "fǎngàn")).to(eq([["ㄈㄤˇ", "fǎng"], ["ㄢˋ", "àn"]]))
+    expect(described_class.call("ㄒㄧ ㄢ", "xī'ān")).to(eq([%w[ㄒㄧ xī], %w[ㄢ ān]]))
+    expect(described_class.call("ㄒㄧㄢ", "xiān")).to(eq([%w[ㄒㄧㄢ xiān]]))
+    expect(described_class.call("ㄈㄤˇ ㄢˋ", "fǎngàn")).to(eq([%w[ㄈㄤˇ fǎng], %w[ㄢˋ àn]]))
   end
 
   it "keeps capitals, written letters and the dictionary tone beside a changed one" do
@@ -21,7 +21,7 @@ RSpec.describe Huayu::SyllablePairs do
 
     expect(described_class.call(*spoken).map(&:last)).to(eq(["bú#{Huayu::SpokenTones.mark(4)}", "cuò"]))
     expect(described_class.call("ㄊㄞˊ ㄅㄟˇ", "Táiběi").map(&:last)).to(eq(%w[Tái běi]))
-    expect(described_class.call("Q ㄊㄢˊ", "Q tán")).to(eq([["Q", "Q"], ["ㄊㄢˊ", "tán"]]))
+    expect(described_class.call("Q ㄊㄢˊ", "Q tán")).to(eq([%w[Q Q], %w[ㄊㄢˊ tán]]))
   end
 
   it "refuses readings that do not say the same" do

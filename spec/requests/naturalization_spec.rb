@@ -3,7 +3,7 @@
 require "rails_helper"
 
 RSpec.describe "Naturalization", :no_auth do
-  def html = Nokogiri::HTML5(response.body)
+  def html = response.parsed_body
 
   it "shows the steps and links every fact to its official page in each language" do
     Locales::ALL.each do |locale|
@@ -49,7 +49,7 @@ RSpec.describe "Naturalization", :no_auth do
     numbers = html.css("input[type=hidden][name^=answers]").map { |input| input["name"][/\d+/].to_i }
     expect(numbers.uniq.size).to(eq(20))
 
-    answers = numbers.to_h { |number| [number, Huayu::Naturalization.find("written", number).key] }
+    answers = numbers.index_with { |number| Huayu::Naturalization.find("written", number).key }
     get("/en/naturalization/test/result", params: {answers:})
     expect(html.at_css("h2").text).to(eq("100 out of 100"))
 

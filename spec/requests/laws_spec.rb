@@ -6,7 +6,7 @@ RSpec.describe "Laws in daily life" do
   def page(path)
     get(path)
     expect(response).to(have_http_status(:ok))
-    Nokogiri::HTML(response.body)
+    response.parsed_body
   end
 
   it "leads from the list to every topic and shows the phones" do

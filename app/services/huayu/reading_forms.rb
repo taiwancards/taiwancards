@@ -61,7 +61,7 @@ module Huayu
         .map do |char|
           base, mark = Zhuyin::TONED_VOWELS[char]
           if base
-            tone = mark if mark && mark > 0
+            tone = mark if mark&.positive?
             base
           else
             char
@@ -106,7 +106,7 @@ module Huayu
       return false if counted.zero?
 
       accepted = [text.length]
-      accepted << text.length - 1 if text.end_with?(ERHUA)
+      accepted << (text.length - 1) if text.end_with?(ERHUA)
       accepted.exclude?(counted)
     end
 
@@ -163,7 +163,7 @@ module Huayu
       terms.concat(hokkien_terms(hokkien).map { |form| reading_token(form) })
 
       Array(meanings).each { |meaning| terms << meaning.to_s.downcase.gsub(%r{[;,/()\[\].!?]+}, " ") }
-      terms.map(&:strip).reject(&:blank?).uniq.join(" ")
+      terms.map(&:strip).compact_blank.uniq.join(" ")
     end
   end
 end

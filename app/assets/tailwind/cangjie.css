@@ -59,6 +59,7 @@
   }
 
   .cj-bench {
+    --cj-size: 9rem;
     display: grid;
     gap: 1.25rem;
   }
@@ -71,10 +72,6 @@
     padding: 0.5rem;
     border-radius: var(--radius-xl);
     outline-offset: 0;
-  }
-
-  .cj-bench {
-    --cj-size: 9rem;
   }
 
   .cj-visual {

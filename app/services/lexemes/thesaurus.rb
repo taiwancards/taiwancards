@@ -23,7 +23,7 @@ module Lexemes
     def call(lexeme)
       evidence = @frequency.adjusted(lexeme.text)
       names = evidence >= MIN_ADJUSTED_PER_MILLION ? GROUPS : LEXICAL
-      wanted = names.to_h { |group| [group, Array(lexeme.data[group])] }
+      wanted = names.index_with { |group| Array(lexeme.data[group]) }
       texts = wanted.values.flatten.uniq
       return EMPTY if texts.empty?
 

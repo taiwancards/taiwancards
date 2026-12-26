@@ -43,7 +43,7 @@ module Lexemes
       end
     end
 
-    def self.fill?(lexeme, source) = lexeme.page_headline? && !Lexeme::PAGE_SOURCES.include?(source)
+    def self.fill?(lexeme, source) = lexeme.page_headline? && Lexeme::PAGE_SOURCES.exclude?(source)
 
     private
 

@@ -3,16 +3,15 @@
 require "rails_helper"
 
 RSpec.describe Huayu::CourseCast do
-  syllable = /\A˙?[ㄅ-ㄯㆠ-ㆿ]+[ˊˇˋ]?\z/
+  let(:syllable) { /\A˙?[ㄅ-ㄯㆠ-ㆿ]+[ˊˇˋ]?\z/ }
+  let(:lessons) { Huayu::CourseLessons.lessons }
+  let(:speakers) { lessons.flat_map { |lesson| lesson.lines.map(&:who) }.compact_blank.uniq }
+  let(:learner) { speakers.select { |who| Huayu::CourseLessons.speaker(who)&.learner? } }
 
   before do
     Huayu::CourseLessons.reset!
     described_class.reset!
   end
-
-  let(:lessons) { Huayu::CourseLessons.lessons }
-  let(:speakers) { lessons.flat_map { |lesson| lesson.lines.map(&:who) }.compact_blank.uniq }
-  let(:learner) { speakers.select { |who| Huayu::CourseLessons.speaker(who)&.learner? } }
 
   it "reads every speaker of the course, one zhuyin syllable to a character" do
     expect(speakers.size).to(eq(72))
@@ -53,8 +52,8 @@ RSpec.describe Huayu::CourseCast do
 
   it "introduces each character once, in the lesson where they first speak" do
     introduced = lessons.flat_map { |lesson| described_class.newcomers(lesson).map { |who| [who, lesson.number] } }
-    first = speakers.to_h { |who|
-      [who, lessons.find { |lesson| lesson.lines.any? { |line| line.who == who } }.number]
+    first = speakers.index_with { |who|
+      lessons.find { |lesson| lesson.lines.any? { |line| line.who == who } }.number
     }
 
     expect(introduced.map(&:first)).to(match_array(speakers - learner))
@@ -114,7 +113,7 @@ RSpec.describe Huayu::CourseCast do
     end
 
     it "keeps every name of the cast whole in the lesson text, with no dictionary link" do
-      texts = lessons.flat_map(&:texts).select { |text| text.match?(described_class.pattern) }.uniq
+      texts = lessons.flat_map(&:texts).grep(described_class.pattern).uniq
       rows = Huayu::CourseText.new(analyzer: Huayu::TextAnalyzer.new(locale: :en)).token_map(texts)
 
       expect(texts.size).to(be >= 40)

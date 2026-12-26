@@ -1,8 +1,15 @@
 # frozen_string_literal: true
 
-namespace(:content) do
-  DUMP_PATH = -> { ENV["DUMP"].presence || Rails.root.join("tmp/content.dump").to_s }
+DUMP_PATH = -> { ENV["DUMP"].presence || Rails.root.join("tmp/content.dump").to_s }
+HEAVY_INDEXES = %w[
+  index_lexemes_on_text
+  index_lexemes_on_search_text
+  index_lexemes_on_search_tokens
+  index_lexemes_on_sentence_segments
+  index_lexemes_on_sources
+].freeze
 
+namespace(:content) do
   def content_tables = Deploy::ContentTables::ALL
 
   desc("Dump locally built content (no user data). Usage: rake content:dump")
@@ -29,14 +36,6 @@ namespace(:content) do
     puts(format("Done: %s (%.1f MB)", path, size / 1024.0 / 1024))
     Rake::Task["content:manifest"].invoke
   end
-
-  HEAVY_INDEXES = %w[
-    index_lexemes_on_text
-    index_lexemes_on_search_text
-    index_lexemes_on_search_tokens
-    index_lexemes_on_sentence_segments
-    index_lexemes_on_sources
-  ].freeze
 
   def drop_heavy_indexes
     connection = ActiveRecord::Base.connection

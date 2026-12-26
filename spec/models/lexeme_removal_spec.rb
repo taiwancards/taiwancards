@@ -46,12 +46,12 @@ RSpec.describe Lexeme do
       kind: :deck,
       name: "Mine",
       cards_count: 2,
-      payload: {"v" => 1, "decks" => [{"name" => "Mine", "items" => [["word", "相片兒"], ["word", "照片"]]}]}
+      payload: {"v" => 1, "decks" => [{"name" => "Mine", "items" => [%w[word 相片兒], %w[word 照片]]}]}
     )
 
     word.destroy!
 
-    expect(shared.reload.payload["decks"].first["items"]).to(eq([["word", "照片"]]))
+    expect(shared.reload.payload["decks"].first["items"]).to(eq([%w[word 照片]]))
     expect(shared.cards_count).to(eq(1))
   end
 end

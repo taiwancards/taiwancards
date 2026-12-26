@@ -60,7 +60,7 @@ export default class extends Controller {
 
     this.optionTargets.forEach((node, index) => {
       const option = options[index];
-      node.dataset.correct = String(Boolean(option && option.correct));
+      node.dataset.correct = String(Boolean(option?.correct));
       node.lang = this.current.answer_lang || "en";
       node.querySelector("[data-label]").textContent = option
         ? option.value

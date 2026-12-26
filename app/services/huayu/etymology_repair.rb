@@ -15,7 +15,7 @@ module Huayu
     def call
       ids = pending
       ids.each_slice(BATCH) do |slice|
-        Lexeme.where(id: slice).each do |lexeme|
+        Lexeme.where(id: slice).find_each do |lexeme|
           lexeme.update_column(:data, repaired(lexeme.data))
         end
       end

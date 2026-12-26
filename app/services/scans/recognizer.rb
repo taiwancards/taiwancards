@@ -79,7 +79,7 @@ module Scans
     end
 
     def call(images)
-      raise Failure.new("key") unless @client || @key
+      raise Failure, "key" unless @client || @key
 
       started = Process.clock_gettime(Process::CLOCK_MONOTONIC)
       message = request(Array(images))
@@ -87,8 +87,8 @@ module Scans
       read(message, usage)
     rescue Failure
       raise
-    rescue StandardError => error
-      raise translate(error)
+    rescue StandardError => e
+      raise translate(e)
     end
 
     private
@@ -161,9 +161,11 @@ module Scans
       end
     end
 
-    def spend_caps = [
-      Anthropic::Models::EnforcedSpendLimitReachedError,
-      Anthropic::Models::ContractSpendLimitReachedError
-    ]
+    def spend_caps
+      [
+        Anthropic::Models::EnforcedSpendLimitReachedError,
+        Anthropic::Models::ContractSpendLimitReachedError
+      ]
+    end
   end
 end

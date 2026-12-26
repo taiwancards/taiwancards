@@ -63,8 +63,8 @@ module ToneChartHelper
           y1: tone_y(level),
           y2: tone_y(level),
           stroke: "currentColor",
-          "stroke-width": level == 1 || level == 5 ? 1 : 0.5,
-          opacity: level == 1 || level == 5 ? 0.35 : 0.15
+          "stroke-width": [1, 5].include?(level) ? 1 : 0.5,
+          opacity: [1, 5].include?(level) ? 0.35 : 0.15
         )
       }
     )

@@ -1,18 +1,18 @@
 import { Controller } from "@hotwired/stimulus";
+import { modules } from "lib/module_warmup";
 import {
   ASSETS,
   FRAGMENTS,
-  META,
-  SHELLS,
   humanBytes,
   installed,
   json,
+  META,
   readJson,
+  SHELLS,
   saveInstalled,
   supported,
   writeJson,
 } from "lib/offline_store";
-import { modules } from "lib/module_warmup";
 
 const BATCH = 200;
 const WARN_BYTES = 50 * 1048576;
@@ -48,8 +48,8 @@ export default class extends Controller {
       this.absentTarget.classList.remove("hidden");
     this.catchInstall = (event) => this.offerInstall(event);
     window.addEventListener("beforeinstallprompt", this.catchInstall);
-    this.load();
-    this.showStorage();
+    void this.load();
+    void this.showStorage();
   }
 
   disconnect() {
@@ -101,7 +101,8 @@ export default class extends Controller {
     const groups = {};
 
     for (const pack of this.manifest.packs || []) {
-      (groups[pack.group] ||= []).push(pack);
+      groups[pack.group] ||= [];
+      groups[pack.group].push(pack);
     }
 
     for (const [group, packs] of Object.entries(groups)) {
@@ -137,7 +138,7 @@ export default class extends Controller {
   }
 
   sizeOf(pack) {
-    return (pack.bytes && pack.bytes[this.locale]) || 0;
+    return pack.bytes?.[this.locale] || 0;
   }
 
   status(pack) {
@@ -154,7 +155,7 @@ export default class extends Controller {
     const get = row.querySelector('[data-field="get"]');
     const remove = row.querySelector('[data-field="remove"]');
 
-    const reachable = navigator.onLine !== false;
+    const reachable = navigator.onLine;
 
     row.querySelector('[data-field="state"]').textContent =
       this.labelsValue.state[state];
@@ -203,13 +204,13 @@ export default class extends Controller {
     } finally {
       this.busy = null;
       this.draw();
-      this.showStorage();
+      void this.showStorage();
     }
   }
 
   async fetchPack(pack) {
     const row = this.rowFor(pack.id);
-    const chunks = (pack.chunks && pack.chunks[this.locale]) || [];
+    const chunks = pack.chunks?.[this.locale] || [];
     const cache = await caches.open(FRAGMENTS);
     const held = new Set(this.state[pack.id]?.paths || []);
     const paths = [];
@@ -301,9 +302,10 @@ export default class extends Controller {
       .getEntriesByType("resource")
       .map((entry) => entry.name)
       .filter(
-        (name) => /\/(assets|fonts|json)\//.test(name) || /\.woff2$/.test(name),
+        (name) =>
+          /\/(assets|fonts|json)\//.test(name) || name.endsWith(".woff2"),
       )
-      .concat(modules(), ["/manifest"]);
+      .concat(modules());
 
     await Promise.all(
       [...new Set(wanted)].map((name) => cache.add(name).catch(() => {})),
@@ -316,7 +318,7 @@ export default class extends Controller {
     delete this.state[pack.id];
     await saveInstalled(this.state);
     this.draw();
-    this.showStorage();
+    void this.showStorage();
   }
 
   async dropPack(id) {
@@ -334,7 +336,7 @@ export default class extends Controller {
   }
 
   async showStorage() {
-    if (!navigator.storage || !navigator.storage.estimate) return;
+    if (!navigator.storage?.estimate) return;
 
     try {
       await this.measureStorage();

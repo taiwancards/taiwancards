@@ -41,7 +41,7 @@ RSpec.describe "Typing modes" do
     studied = Lexeme.where(kind: :character).first(6)
     studied.each do |lexeme|
       Lexemes::Activator.new.call(lexeme)
-      LexemeMemory.owned_by(@authenticated_user).where(lexeme:).update_all(state: LexemeMemory.states[:review])
+      LexemeMemory.owned_by(current_user).where(lexeme:).update_all(state: LexemeMemory.states[:review])
     end
 
     get("/practice/typing", params: {mode: "hanzi"})
@@ -57,10 +57,10 @@ RSpec.describe "Typing modes" do
   end
 
   it "defaults someone with a level to characters" do
-    @authenticated_user.update!(prefs: {"level" => "3"})
+    current_user.update!(prefs: {"level" => "3"})
     Lexeme.where(kind: :character).each do |lexeme|
       Lexemes::Activator.new.call(lexeme)
-      LexemeMemory.owned_by(@authenticated_user).where(lexeme:).update_all(state: LexemeMemory.states[:review])
+      LexemeMemory.owned_by(current_user).where(lexeme:).update_all(state: LexemeMemory.states[:review])
     end
 
     get("/practice/typing")

@@ -8,7 +8,7 @@ RSpec.describe Huayu::CharacterReadings do
   let(:asked) { [] }
 
   let(:dictionaries) do
-    lambda do |scope|
+    -> (scope) do
       scope.each do |lexeme|
         reading = dictionary[lexeme.text]
         lexeme.update!(readings: reading, data: lexeme.data.merge("readings" => [reading])) if reading

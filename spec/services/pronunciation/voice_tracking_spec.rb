@@ -34,10 +34,10 @@ RSpec.describe "Tracking a voice" do
     Array.new((rate * ms / 1000.0).round) { ((rand * 2) - 1) * level }
   end
 
-  def measure(samples, **options)
+  def measure(samples, **)
     an = Pronunciation::Acoustic::Features.analyze(samples, rate)
     span = Pronunciation::Acoustic::Features.speech_bounds(an)
-    Pronunciation::Acoustic::Features.extract(an, span, **options)
+    Pronunciation::Acoustic::Features.extract(an, span, **)
   end
 
   describe "a close vowel from a low voice" do

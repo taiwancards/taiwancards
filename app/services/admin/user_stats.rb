@@ -24,7 +24,7 @@ module Admin
 
     def cards = @cards ||= tally(LexemeMemory.active)
 
-    def reviews = @reviews ||= tally(LexemeReview.where(reviewed_at: now - WINDOW..))
+    def reviews = @reviews ||= tally(LexemeReview.where(reviewed_at: (now - WINDOW)..))
 
     def decks = @decks ||= tally(Collection.where(kind: :manual))
 

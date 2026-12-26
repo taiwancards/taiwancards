@@ -14,7 +14,7 @@ module Huayu
     def parts(text)
       return [text] if cuts.empty?
 
-      text.split(/(#{BREAK}+)/).each_with_object([]) do |part, out|
+      text.split(/(#{BREAK}+)/o).each_with_object([]) do |part, out|
         tokens = part.match?(BREAK) ? nil : cut(part)
         if tokens
           out << tokens

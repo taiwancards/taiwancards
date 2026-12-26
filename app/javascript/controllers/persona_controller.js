@@ -1,14 +1,14 @@
 import { Controller } from "@hotwired/stimulus";
 import { escapeHtml } from "lib/html";
 import {
+  ageReading,
   HAN_NAME,
   PINYIN_SYLLABLE,
-  ZHUYIN_SYLLABLE,
-  ageReading,
   parseReadings,
   readingHtml,
   rubyHtml,
   suggestReading,
+  ZHUYIN_SYLLABLE,
 } from "lib/mandarin_reading";
 
 const STORAGE_KEY = "course-persona";
@@ -61,9 +61,7 @@ function storePersona(persona) {
   try {
     if (persona) localStorage.setItem(STORAGE_KEY, JSON.stringify(persona));
     else localStorage.removeItem(STORAGE_KEY);
-  } catch {
-    return;
-  }
+  } catch {}
 }
 
 function takeNameFromAddress() {
@@ -138,8 +136,8 @@ export default class extends Controller {
     };
     window.addEventListener("storage", this.onStorage);
     this.render();
-    if (this.persona?.country) this.loadCountries();
-    this.completeReading();
+    if (this.persona?.country) void this.loadCountries();
+    void this.completeReading();
   }
 
   disconnect() {
@@ -156,7 +154,7 @@ export default class extends Controller {
     if (event.currentTarget.dataset.personaState === "filled") return;
     event.preventDefault();
     this.fillForm();
-    this.loadCountries();
+    void this.loadCountries();
     this.stateValue = "editing";
   }
 
@@ -172,7 +170,7 @@ export default class extends Controller {
     storePersona(this.persona);
     this.stateValue = this.settledState();
     this.render();
-    this.completeReading();
+    void this.completeReading();
   }
 
   clear(event) {
@@ -190,7 +188,7 @@ export default class extends Controller {
 
   nameChanged() {
     this.draftReading = null;
-    this.showReadingChoice();
+    void this.showReadingChoice();
   }
 
   pickReading(event) {
@@ -331,7 +329,7 @@ export default class extends Controller {
     if (this.hasCountryTarget)
       this.countryTarget.value = this.persona?.country || "";
     this.draftReading = null;
-    this.showReadingChoice();
+    void this.showReadingChoice();
   }
 
   openPanel() {

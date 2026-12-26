@@ -46,7 +46,7 @@ RSpec.describe "The progress section" do
   end
 
   it "keeps a resting streak and marks the rest day on the activity map" do
-    user = @authenticated_user
+    user = current_user
     word = create(:lexeme, kind: :word, text: "休息")
     memory = LexemeMemory.create!(user:, lexeme: word, facet: :recognition, state: :review, due_at: 1.day.from_now)
     today = Time.zone.today
@@ -104,7 +104,7 @@ RSpec.describe "The progress section" do
   end
 
   it "closes with this week's mistakes and a session to redrill them" do
-    user = @authenticated_user
+    user = current_user
     word = create(:lexeme, kind: :word, text: "錯字")
     memory = LexemeMemory.create!(user:, lexeme: word, facet: :recognition, state: :review, due_at: 1.day.from_now)
     LexemeReview.create!(

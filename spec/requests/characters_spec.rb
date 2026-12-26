@@ -65,7 +65,7 @@ RSpec.describe "Characters" do
 
     get("/characters")
 
-    link = Nokogiri::HTML(response.body).at_css("header a[href='#{tbcl_characters_path(id: 1)}']")
+    link = response.parsed_body.at_css("header a[href='#{tbcl_characters_path(id: 1)}']")
     expect(link.text.strip).to(eq(I18n.t("nav.menu.items.character_sheets")))
   end
 

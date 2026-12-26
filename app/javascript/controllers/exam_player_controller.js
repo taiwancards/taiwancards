@@ -1,5 +1,6 @@
 import { Controller } from "@hotwired/stimulus";
 import { applyAudioRate } from "lib/audio_rate";
+import { drainOutbox, postResult } from "lib/exam_outbox";
 import {
   attemptKey,
   best,
@@ -10,9 +11,8 @@ import {
   listeningSchedule,
   mark,
   nextClipAfter,
-  queueResult,
-  withEdition,
   partTitle,
+  queueResult,
   readStore,
   remember,
   resumeIndex,
@@ -21,9 +21,9 @@ import {
   secondsLeft,
   stepMark,
   takePending,
+  withEdition,
   writeStore,
 } from "lib/exam_paper";
-import { drainOutbox, postResult } from "lib/exam_outbox";
 
 const RATE_CHANGED = "audio-rate:changed";
 const STALL_MS = 20000;
@@ -43,7 +43,7 @@ function h(tag, props = {}, ...children) {
     else if (key.startsWith("on")) node.addEventListener(key.slice(2), value);
     else node.setAttribute(key, value === true ? "" : value);
   }
-  for (const child of children.flat(Infinity))
+  for (const child of children.flat(Number.POSITIVE_INFINITY))
     if (child !== null && child !== undefined && child !== false)
       node.append(child);
   return node;
@@ -103,9 +103,9 @@ export default class extends Controller {
       this.toggle(node, false);
     }
     this.renderHistory();
-    this.handOver();
-    this.sendQueued();
-    this.load();
+    void this.handOver();
+    void this.sendQueued();
+    void this.load();
   }
 
   disconnect() {
@@ -169,7 +169,7 @@ export default class extends Controller {
   }
 
   retry() {
-    this.load();
+    void this.load();
   }
 
   toggle(node, visible) {
@@ -274,8 +274,8 @@ export default class extends Controller {
     this.stageTarget.scrollIntoView({ block: "start" });
 
     if (this.examListening()) {
-      this.holdWakeLock();
-      this.runFrom(stepIndex, from);
+      void this.holdWakeLock();
+      void this.runFrom(stepIndex, from);
     } else if (this.state.deadline) {
       this.ticker = setInterval(() => this.tick(), 1000);
       this.tick();
@@ -317,7 +317,7 @@ export default class extends Controller {
       return;
     }
     if (this.run && this.examListening() && !this.state.finished) {
-      this.holdWakeLock();
+      void this.holdWakeLock();
       this.clip?.check();
     }
   }
@@ -714,7 +714,7 @@ export default class extends Controller {
     this.renderResult();
     this.renderHistory();
     this.resultTarget.scrollIntoView({ block: "start" });
-    this.sendQueued();
+    void this.sendQueued();
   }
 
   async sendQueued() {
@@ -732,8 +732,8 @@ export default class extends Controller {
     let summary = await drainOutbox(options);
     const pending = (list) =>
       list?.some((entry) => entry.id === this.currentResult);
-    const tried = (summary) =>
-      [...summary.saved, ...summary.rejected, ...summary.failed].some(
+    const tried = (outcome) =>
+      [...outcome.saved, ...outcome.rejected, ...outcome.failed].some(
         (row) => row.entry.id === this.currentResult,
       );
     if (summary && pending(summary.waiting) && !tried(summary))
@@ -818,7 +818,7 @@ export default class extends Controller {
 
   recordState(state, payload) {
     const node = this.recordNode;
-    if (!node || !node.isConnected) return;
+    if (!node?.isConnected) return;
     node.dataset.examRecord = state;
     if (state === "sending") return;
     if (state === "saved") {
@@ -969,7 +969,7 @@ export default class extends Controller {
     if (numbers.length === 1) return this.t("question", { n: numbers[0] });
     return this.t("questions_range", {
       from: numbers[0],
-      to: numbers[numbers.length - 1],
+      to: numbers.at(-1),
     });
   }
 
@@ -1230,7 +1230,7 @@ export default class extends Controller {
     characters.forEach((character, index) => {
       if (character === "\n") rows.push([]);
       else
-        rows[rows.length - 1].push({
+        rows.at(-1).push({
           character,
           look: `${bold[index] ? "b" : ""}${underline[index] ? "u" : ""}`,
         });
@@ -1240,7 +1240,7 @@ export default class extends Controller {
       .map((row) => {
         const runs = [];
         for (const { character, look } of row) {
-          const last = runs[runs.length - 1];
+          const last = runs.at(-1);
           if (last && last.look === look) last.text += character;
           else runs.push({ text: character, look });
         }
@@ -1765,7 +1765,9 @@ export default class extends Controller {
     children.push(entry.group.items.map((item) => this.itemNode(item)));
 
     this.groupNode.className = "space-y-3";
-    this.groupNode.replaceChildren(...children.flat(Infinity).filter(Boolean));
+    this.groupNode.replaceChildren(
+      ...children.flat(Number.POSITIVE_INFINITY).filter(Boolean),
+    );
     this.renderChip();
     this.renderNav();
     this.warm(index + 1);

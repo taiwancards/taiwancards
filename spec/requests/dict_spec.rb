@@ -14,7 +14,7 @@ RSpec.describe "Dictionary" do
     )
   end
 
-  let!(:collocation) do
+  before do
     create(
       :lexeme,
       kind: :collocation,
@@ -70,7 +70,7 @@ RSpec.describe "Dictionary" do
 
   describe "a Taiwan word in either spelling" do
     def headline
-      Nokogiri::HTML(response.body).at_css("h1").text
+      response.parsed_body.at_css("h1").text
     end
 
     it "opens a word held only as 臺 from its 台 spelling" do
@@ -205,7 +205,8 @@ RSpec.describe "Dictionary" do
 
   describe "filters" do
     let!(:known) { create(:lexeme, kind: :word, text: "知道", meanings: {"en" => "to know"}) }
-    let!(:fresh) { create(:lexeme, kind: :word, text: "陌生", meanings: {"en" => "unfamiliar"}) }
+
+    before { create(:lexeme, kind: :word, text: "陌生", meanings: {"en" => "unfamiliar"}) }
 
     it "narrows the list to one TOCFL level" do
       level = Collection.create!(kind: :tocfl, name: "TOCFL Band A · A1", level_tag: "A1", position: 2)

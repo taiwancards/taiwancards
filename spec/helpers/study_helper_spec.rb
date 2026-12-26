@@ -4,10 +4,12 @@ require "rails_helper"
 
 RSpec.describe StudyHelper do
   describe "#leading_senses" do
-    def senses(meaning, limit) = helper.leading_senses(
-      Lexeme.new(text: "口", kind: :radical, meanings: {"en" => meaning}),
-      limit
-    )
+    def senses(meaning, limit)
+      helper.leading_senses(
+        Lexeme.new(text: "口", kind: :radical, meanings: {"en" => meaning}),
+        limit
+      )
+    end
 
     around { |example| I18n.with_locale(:en, &example) }
 

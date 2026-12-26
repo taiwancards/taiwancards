@@ -8,9 +8,7 @@ export const STATE = "/__meta/packs";
 export const supported = () => typeof caches !== "undefined";
 
 export function json(payload) {
-  return new Response(JSON.stringify(payload), {
-    headers: { "content-type": "application/json" },
-  });
+  return Response.json(payload);
 }
 
 export async function readJson(cacheName, key) {
@@ -35,7 +33,7 @@ export async function saveInstalled(state) {
   await writeJson(META, STATE, state);
 }
 
-export async function indexFor(id) {
+export function indexFor(id) {
   return readJson(META, `/__index/${id}`);
 }
 

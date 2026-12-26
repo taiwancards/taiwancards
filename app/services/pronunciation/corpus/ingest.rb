@@ -68,7 +68,7 @@ module Pronunciation
       def collect(spill)
         grouped = Hash.new { |hash, key| hash[key] = [] }
 
-        Dir.glob(File.join(spill, "*.jsonl")).sort.each do |path|
+        Dir.glob(File.join(spill, "*.jsonl")).each do |path|
           File.foreach(path) do |line|
             key = line[/"_key":"([^"]+)"/, 1]
             grouped[key] << line unless key.nil?
@@ -107,7 +107,7 @@ module Pronunciation
           key = by_index[index]&.fetch("_key", nil)
           next nil if key.nil?
 
-          norm = @store.norm_for(position: index, total: count)
+          norm = @store.norm_for(count)
           @store.template(key, norm) || @store.template(key)
         end
       end

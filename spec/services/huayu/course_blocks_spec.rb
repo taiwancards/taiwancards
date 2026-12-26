@@ -15,7 +15,7 @@ RSpec.describe Huayu::CourseBlocks do
     end
 
     it "keeps authored blocks in their order" do
-      expect(blocks.map { |block| block["kind"] }).to(eq(%w[dialogue notice sign message form announcement text form]))
+      expect(blocks.pluck("kind")).to(eq(%w[dialogue notice sign message form announcement text form]))
     end
 
     it "fills a block that names a notice from /notices, keeping what the lesson sets itself" do
@@ -58,7 +58,7 @@ RSpec.describe Huayu::CourseBlocks do
 
       expect(field.values_at("zh", "value")).to(eq(%w[桌號 5]))
       expect(described_class.texts(field)).to(eq(%w[桌號 5]))
-      expect(described_class.parts(blocks[4]).map { |part| part["role"] }.uniq).to(eq(%w[title field row handwriting]))
+      expect(described_class.parts(blocks[4]).pluck("role").uniq).to(eq(%w[title field row handwriting]))
     end
 
     it "gives the spoken lines of dialogues and chats, not the written parts" do

@@ -36,7 +36,7 @@ module Graded
       @tier ||= begin
         tiers = Library.tiers.filter_map { |id| Levels.find(id) }
         by_level = tiers.find { |entry| entry.id == TIER_FOR_GRADE.fetch(@user.level_grade.clamp(0, 7)) }
-        by_memory = tiers.select { |entry| entry.size <= known_count(entry.kind) }.last
+        by_memory = tiers.rfind { |entry| entry.size <= known_count(entry.kind) }
         [by_level, by_memory].compact.max_by { |entry| tiers.index(entry) } || tiers.first
       end
     end

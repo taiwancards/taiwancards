@@ -29,9 +29,10 @@ export default class extends Controller {
   }
 
   get radicals() {
-    return (this.radicalMap ??= Object.fromEntries(
+    this.radicalMap ??= Object.fromEntries(
       this.keyTargets.map((key) => [key.dataset.key, key.dataset.radical]),
-    ));
+    );
+    return this.radicalMap;
   }
 
   keydown(event) {

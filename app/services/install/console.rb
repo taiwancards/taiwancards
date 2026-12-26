@@ -61,13 +61,13 @@ module Install
     def line(text) = @io.puts("  #{text}")
 
     def progress(total, label)
-      return yield(-> (*) { }) if total.to_i.zero?
+      return yield(-> (*) {}) if total.to_i.zero?
 
       done = 0
       began = clock
       stride = @color ? 200 : [(total / 20.0).ceil, 200].max
 
-      tick = lambda do |count = 1|
+      tick = -> (count = 1) do
         done += count
         next unless (done % stride) < count || done >= total
 
@@ -82,7 +82,8 @@ module Install
 
     def table(rows, widths)
       rows.each do |row|
-        @io.puts("  " + row.each_with_index.map { |cell, i| cell.to_s.ljust(widths[i]) }.join(" ").rstrip)
+        cells = row.each_with_index.map { |cell, i| cell.to_s.ljust(widths[i]) }
+        @io.puts("  #{cells.join(" ").rstrip}")
       end
     end
 

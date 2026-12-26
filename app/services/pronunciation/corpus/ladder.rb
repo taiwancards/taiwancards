@@ -18,7 +18,7 @@ module Pronunciation
       PER_RUNG = 4
       SOURCES = {taiwan: Tokens::TAIWAN, china: Tokens::CHINA}.freeze
 
-      def speakers_for(source) = (source == Tokens::TAIWAN) ? @speakers : :all
+      def speakers_for(source) = source == Tokens::TAIWAN ? @speakers : :all
 
       def call
         keys = split_keys
@@ -57,7 +57,7 @@ module Pronunciation
 
             candidates(rung, syllable, tone, near, far, source).each do |candidate|
               Tokens.sample(candidate, PER_RUNG, source, speakers: speakers_for(source)).each do |features|
-                spoken = @store.norm_for(position: features["_index"].to_i, total: features["_n_syllables"].to_i)
+                spoken = @store.norm_for(features["_n_syllables"].to_i)
                 score = overall(analyzer, features, @store.template(key, spoken) || template, spoken)
                 next if score.nil?
 
@@ -104,7 +104,7 @@ module Pronunciation
         parts = analyzer.part_scores(analyzer.score_axes(features, template, norm))
         return nil if parts.empty?
 
-        analyzer.weighted_overall(parts, Acoustic::Weights::BASE.slice(*parts.map { |p| p["id"] }))
+        analyzer.weighted_overall(parts, Acoustic::Weights::BASE.slice(*parts.pluck("id")))
       end
 
       def summarize(rung, rows)

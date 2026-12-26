@@ -50,6 +50,27 @@ RSpec.describe "Pronunciation voice refinement" do
     )
   end
 
+  it "takes the register out of the curve, so the profile hears the pitch that was sung" do
+    voice = warm_up!
+    heard = nil
+    allow(Pronunciation::Calibration).to(receive(:refine!)) { |_profile, **kw| heard = kw[:f0_values] }
+
+    grade_with(
+      [
+        {
+          "level" => "green",
+          "overall" => 90,
+          "tone" => 1,
+          "contour" => {"curve" => [3.0, 3.0], "lift" => 3.0},
+          "features" => {"f0_ref_hz" => 200.0}
+        }
+      ]
+    )
+
+    expect(voice).to(be_calibrated)
+    expect(heard).to(eq([200.0, 200.0]))
+  end
+
   it "starts a voice profile silently and learns the register from every voiced syllable" do
     syllable = {
       "level" => "amber",
@@ -61,7 +82,7 @@ RSpec.describe "Pronunciation voice refinement" do
 
     expect { 7.times { grade_with([syllable]) } }.to(change(VoiceProfile, :count).by(1))
 
-    voice = VoiceProfile.find_by(user: @authenticated_user)
+    voice = VoiceProfile.find_by(user: current_user)
     expect(voice).to(be_calibrated)
     expect(voice.f0_median).to(be_within(VoiceProfile::BIN_WIDTH).of(120))
     expect(voice.f0_by_tone).to(be_empty)

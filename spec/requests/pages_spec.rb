@@ -4,7 +4,7 @@ require "rails_helper"
 
 RSpec.describe "Pages" do
   def shown
-    Nokogiri::HTML5(response.body).tap { |page| page.css(".hidden").each(&:remove) }.text
+    response.parsed_body.tap { |page| page.css(".hidden").each(&:remove) }.text
   end
 
   it "renders the footer with the developer link and a licenses link" do
@@ -37,7 +37,7 @@ RSpec.describe "Pages" do
   it "credits the TOCFL committee for every kind of exam material", :no_auth do
     get("/licenses")
 
-    links = Nokogiri::HTML5(response.body).css("[data-exam-credit]").to_h do |credit|
+    links = response.parsed_body.css("[data-exam-credit]").to_h do |credit|
       expect(credit.text).to(include("國家華語測驗推動工作委員會"))
       [credit["data-exam-credit"], credit.at("a")["href"]]
     end
@@ -79,7 +79,7 @@ RSpec.describe "Pages" do
     contacts.each do |locale, (name, place)|
       [privacy_path(locale:), terms_path(locale:)].each do |path|
         get(path)
-        paragraphs = Nokogiri::HTML5(response.body).css("#contact p")
+        paragraphs = response.parsed_body.css("#contact p")
         expect(paragraphs.size).to(eq(2))
         expect(paragraphs.last.text.strip).to(eq("#{name}中華民國臺灣臺北市 (#{place})"))
         expect(
@@ -95,7 +95,7 @@ RSpec.describe "Pages" do
     allow(Site).to(receive(:support_email).and_return("support@example.test"))
     get("/terms")
 
-    link = Nokogiri::HTML5(response.body).at_css("#contact a[data-controller=veil]")
+    link = response.parsed_body.at_css("#contact a[data-controller=veil]")
     expect(link["href"]).to(be_nil)
     expect(Base64.strict_decode64(link["data-veil-code-value"]).reverse).to(eq("support@example.test"))
     expect(response.body).not_to(include("mailto:"))
@@ -104,7 +104,7 @@ RSpec.describe "Pages" do
   it "links the Google data policy inside its sentence", :no_auth do
     get("/privacy")
 
-    sentence = Nokogiri::HTML5(response.body).at_css("#google-data a[href*=\"api-services-user-data-policy\"]").parent
+    sentence = response.parsed_body.at_css("#google-data a[href*=\"api-services-user-data-policy\"]").parent
     expect(sentence.text).to(
       include("will adhere to the Google API Services User Data Policy, including the Limited Use requirements")
     )
@@ -135,7 +135,7 @@ RSpec.describe "Pages" do
     )
     use_calligraphy(files)
     get(licenses_path)
-    document = Nokogiri::HTML5(response.body)
+    document = response.parsed_body
     credits = document.css("#calligraphy [data-credit]")
 
     expect(document.text).to(
@@ -154,14 +154,14 @@ RSpec.describe "Pages" do
     use_calligraphy({})
     get(licenses_path)
 
-    expect(Nokogiri::HTML5(response.body).at_css("#calligraphy")).to(be_nil)
+    expect(response.parsed_body.at_css("#calligraphy")).to(be_nil)
   end
 
   it "features every own open project with every place it is published", :no_auth do
     get(licenses_path)
 
-    featured = Nokogiri::HTML5(response.body).at_css("section[aria-labelledby='open-work']")
-    links = featured.css("a").map { |link| link["href"] }
+    featured = response.parsed_body.at_css("section[aria-labelledby='open-work']")
+    links = featured.css("a").pluck("href")
 
     expect(links).to(include(*Site::OpenWork.entries.flat_map { |entry| entry.homes.map(&:url) }))
     expect(links).to(
@@ -178,10 +178,11 @@ RSpec.describe "Pages" do
   it "names the license each third-party project really carries", :no_auth do
     get(licenses_path)
 
-    cards = Nokogiri::HTML5(response.body).css(".rounded-xl").to_h { |card| [card.at_css("a")&.text, card.text] }
+    cards = response.parsed_body.css(".rounded-xl").to_h { |card| [card.at_css("a")&.text, card.text] }
 
     expect(cards.fetch("HanziLookupJS")).to(include("GPL-3.0"))
     expect(cards.fetch("Make Me a Hanzi")).to(include("LGPL-3.0-or-later"))
+    expect(cards.fetch("FSRS · fsrs-rs")).to(include("BSD-3-Clause"))
     expect(cards.fetch("FSRS · py-fsrs")).to(include("MIT"))
     expect(response.body).to(include("#{Huayu::StrokeData::ATTRIBUTION} (CC BY-NC-ND 3.0 TW)"))
   end
@@ -196,7 +197,7 @@ RSpec.describe "Pages" do
   end
 
   it "names every Google permission the app actually asks for", :no_auth do
-    base = File.read(Rails.root.join("config/initializers/omniauth.rb"))[/scope: "([^"]+)"/, 1]
+    base = Rails.root.join("config/initializers/omniauth.rb").read[/scope: "([^"]+)"/, 1]
     requested = [base, User::DRIVE_CONSENT_SCOPE]
       .flat_map { |scope| scope.split(",") }
       .map { |scope| scope.split("/").last }

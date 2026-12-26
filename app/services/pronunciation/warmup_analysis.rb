@@ -7,13 +7,13 @@ module Pronunciation
 
     def call(audio, f0_low: nil)
       samples, rate = decode(audio)
-      return nil if samples.nil? || samples.empty?
+      return nil if samples.blank?
 
       analysis = Acoustic::Features.analyze(samples, rate, f0_floor: Acoustic::Features.floor_for(f0_low))
       low, high = Acoustic::Features.speech_bounds(analysis)
       return nil unless low && high && high > low
 
-      voiced = (low..high).filter_map { |i| analysis[:f0][i] if analysis[:f0][i].to_f > 0 }
+      voiced = (low..high).filter_map { |i| analysis[:f0][i] if analysis[:f0][i].to_f.positive? }
       return nil if voiced.length < MIN_VOICED_FRAMES
 
       {f0_voiced: voiced}.merge(formants(analysis, low, high, rate))
@@ -35,13 +35,13 @@ module Pronunciation
       (low..high).each do |i|
         start = i * hop
         break if start + win > analysis[:samples].length
-        next unless analysis[:f0][i].to_f > 0
+        next unless analysis[:f0][i].to_f.positive?
 
         values = extractor.call(
           DSP::Waveform.new(samples: analysis[:samples][start, win], sample_rate: rate)
         )
-        collected[:f1] << values[0] if values[0].to_f > 0
-        collected[:f2] << values[1] if values[1].to_f > 0
+        collected[:f1] << values[0] if values[0].to_f.positive?
+        collected[:f2] << values[1] if values[1].to_f.positive?
         collected[:f3] << values[2] if values[2].to_f > F3_FLOOR
       end
 

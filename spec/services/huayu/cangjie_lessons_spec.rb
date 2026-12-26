@@ -44,9 +44,9 @@ RSpec.describe Huayu::CangjieLessons do
   end
 
   it "lists a character among the ones that share its code" do
-    strays = chars.reject { |char, row| row["mates"].include?(char) }
+    strays = chars.filter_map { |char, row| char if row["mates"].exclude?(char) }
 
-    expect(strays.keys).to(be_empty)
+    expect(strays).to(be_empty)
   end
 
   it "has a reachable answer in every choice" do

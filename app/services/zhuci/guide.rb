@@ -17,7 +17,7 @@ module Zhuci
     ChatRow = Data.define(:text, :pointer, :zhuyin, :characters, :latin)
 
     def self.localized(row, key)
-      Locales.pick(Locales::STORED.to_h { |code| [code, row["#{key}_#{code}"]] }.compact_blank)
+      Locales.pick(Locales::STORED.index_with { |code| row["#{key}_#{code}"] }.compact_blank)
     end
 
     def self.pointer_for(text)

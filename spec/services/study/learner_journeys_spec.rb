@@ -116,7 +116,7 @@ RSpec.describe "Learner journeys across days" do
 
     served = (2..3).flat_map { |number| sit(user, at: day(number)) }
 
-    expect(served.map { |card| card[:lexeme_id] }).to(include(added.id))
+    expect(served.pluck(:lexeme_id)).to(include(added.id))
   end
 
   it "deepens only the words a placed learner has answered" do
@@ -137,7 +137,7 @@ RSpec.describe "Learner journeys across days" do
 
     served = (1..3).flat_map { |number| sit(user, mode: "decks", at: day(number)) }
 
-    expect(served.map { |card| card[:lexeme_id] }.uniq).to(all(be_in(@words.last(10).map(&:id))))
+    expect(served.pluck(:lexeme_id).uniq).to(all(be_in(@words.last(10).map(&:id))))
     expect(served.count { |card| card[:kind] == :new }).to(eq(10))
   end
 

@@ -13,7 +13,7 @@ RSpec.describe Huayu::LiangciImporter do
     expect(entry).to(be_present)
     expect(entry.data["nouns"]).to(include("貓"))
 
-    classifiers = noun.reload.data["classifiers"].map { |row| row["text"] }
+    classifiers = noun.reload.data["classifiers"].pluck("text")
     expect(classifiers).to(include("隻"))
     expect(noun.data["classifiers"].first["main"]).to(be(true))
   end

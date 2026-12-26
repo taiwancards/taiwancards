@@ -53,7 +53,7 @@ RSpec.describe "Kanji bridge for Japanese readers", :no_auth do
     it "sets out the stroke order rules with their characters" do
       get("/ja/kanji", params: {section: "strokes"})
 
-      page = Nokogiri::HTML(response.body)
+      page = response.parsed_body
       expect(page.css("article[id^=stroke-]").size).to(eq(Huayu::JapaneseStrokeOrder.rules.size))
       expect(page.at_css("#stroke-ma").text).to(include("馬", "騎"))
     end
@@ -95,7 +95,7 @@ RSpec.describe "Kanji bridge for Japanese readers", :no_auth do
       user = sign_in
       read_in("ja")
       get("/ja/kanji", params: {section: "meanings"})
-      form = Nokogiri::HTML(response.body).css("form").find { |node| node.text.include?(label) }
+      form = response.parsed_body.css("form").find { |node| node.text.include?(label) }
       post(form["action"], params: {lexeme_ids: form.css("[name='lexeme_ids[]']").pluck("value")})
 
       expect(Collection.desks_for(user).sole.ordered_lexeme_ids(limit: 5, offset: 0)).to(eq([word.id]))

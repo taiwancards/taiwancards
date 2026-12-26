@@ -101,7 +101,7 @@
 
   - everyday_examples = Array(lexeme.data["examples"]).select { |row| row.is_a?(Hash) && row["zh"].present? }
   - if everyday_examples.any?
-    - sentence_readings(everyday_examples.map { |example| example["zh"] })
+    - sentence_readings(everyday_examples.pluck("zh"))
     .space-y-3.rounded-xl.border.border-border.p-3
       - everyday_examples.each do |example|
         .space-y-1
@@ -191,7 +191,7 @@
         - lexeme.data["chengyu_examples"].each do |example|
           p.rounded-lg.border.border-border.px-3.py-2.text-sm lang="zh-TW" = hanzi(example, skip: lexeme.text)
 
-  - relations = %w[synonyms antonyms].to_h { |name| [name, lexeme.data["chengyu_#{name}"].presence] }.compact
+  - relations = %w[synonyms antonyms].index_with { |name| lexeme.data["chengyu_#{name}"].presence }.compact
   - preload_lexeme_links(relations.values.flatten) if relations.any?
   - relations.each do |relation, related|
     section.space-y-2

@@ -40,8 +40,8 @@ RSpec.describe "Study goals" do
 
     get("/menu")
 
-    expect(Nokogiri::HTML(response.body).css("main a").pluck("href")).not_to(include(desk_path))
-    exams = Nokogiri::HTML(response.body).at_css("#menu-exams")
+    expect(response.parsed_body.css("main a").pluck("href")).not_to(include(desk_path))
+    exams = response.parsed_body.at_css("#menu-exams")
     expect(exams.css("a").pluck("href")).to(include(study_plan_path, exams_path))
   end
 
@@ -49,7 +49,7 @@ RSpec.describe "Study goals" do
     orders = %w[guided classes].map do |goal|
       sign_in(create(:user, prefs: {"goal" => goal}))
       get("/menu")
-      Nokogiri::HTML(response.body).css("#menu-study a").pluck("href")
+      response.parsed_body.css("#menu-study a").pluck("href")
     end
 
     expect(orders.uniq).to(eq([[desks_path, course_path, placement_path, triage_path]]))

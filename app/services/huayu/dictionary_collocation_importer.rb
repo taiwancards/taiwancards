@@ -15,7 +15,7 @@ module Huayu
       existing = Lexeme.where(text: texts).pluck(:text, :id, :kind)
       known = existing.to_h { |text, id, _kind| [text, id] }
 
-      created = create_missing(texts - known.keys, source, known)
+      created = create_missing(texts - known.keys, known)
       linked = link_examples(known)
       attach_sources(source)
 
@@ -36,7 +36,7 @@ module Huayu
         .uniq
     end
 
-    def create_missing(texts, source, known)
+    def create_missing(texts, known)
       now = Time.current
       created = 0
 
@@ -83,7 +83,7 @@ module Huayu
 
     def attach_sources(source)
       LexemeContentSource.connection.exec_update(
-        <<~SQL,
+        <<~SQL.squish,
           INSERT INTO lexeme_content_sources (lexeme_id, content_source_id, created_at)
           SELECT DISTINCT e.lexeme_id, #{source.id}, now()
           FROM sense_examples e

@@ -91,7 +91,7 @@ module Huayu
 
     def names
       prior = Huayu::SegmentationVocabulary.name_prior
-      Huayu::SegmentationVocabulary.names.to_h { |text| [text, prior] }
+      Huayu::SegmentationVocabulary.names.index_with { |_text| prior }
     end
 
     def stated_priors

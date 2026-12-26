@@ -6,7 +6,7 @@ RSpec.describe "Quick add" do
   let!(:word) { create(:lexeme, kind: :word, text: "書", meanings: {"en" => "book"}) }
   let(:stream) { {"Accept" => "text/vnd.turbo-stream.html"} }
 
-  def desk(name, used: nil, owner: @authenticated_user)
+  def desk(name, used: nil, owner: current_user)
     Collection.create!(kind: :manual, name:, user: owner, last_used_at: used)
   end
 
@@ -14,9 +14,9 @@ RSpec.describe "Quick add" do
     expect do
       post("/quick_add", params: {lexeme_id: word.id})
     end
-      .to(change(Collection.desks_for(@authenticated_user), :count).by(1))
+      .to(change(Collection.desks_for(current_user), :count).by(1))
 
-    desk = Collection.desks_for(@authenticated_user).last
+    desk = Collection.desks_for(current_user).last
     expect(desk.lexemes).to(include(word))
   end
 
@@ -37,7 +37,7 @@ RSpec.describe "Quick add" do
     post("/quick_add", params: {lexeme_id: word.id, collection_id: target.id})
 
     expect(target.reload.lexemes).to(include(word))
-    expect(Collection.desks_for(@authenticated_user).recent.first).to(eq(target))
+    expect(Collection.desks_for(current_user).recent.first).to(eq(target))
   end
 
   it "activates the word for study" do
@@ -53,7 +53,7 @@ RSpec.describe "Quick add" do
 
     expect(other.reload.lexemes).not_to(include(word))
     expect(other.items_count).to(eq(0))
-    expect(Collection.desks_for(@authenticated_user).recent.first).to(eq(recent))
+    expect(Collection.desks_for(current_user).recent.first).to(eq(recent))
   end
 
   it "never touches another user's desk" do
@@ -71,9 +71,9 @@ RSpec.describe "Quick add" do
 
     post("/quick_add", params: {lexeme_id: word.id, new_desk: "  Menu words  "})
 
-    created = Collection.desks_for(@authenticated_user).find_by(name: "Menu words")
+    created = Collection.desks_for(current_user).find_by(name: "Menu words")
     expect(created.lexemes).to(contain_exactly(word))
-    expect(Collection.desks_for(@authenticated_user).recent.first).to(eq(created))
+    expect(Collection.desks_for(current_user).recent.first).to(eq(created))
   end
 
   it "puts a desk made from the sheet at the top of the open list" do
@@ -84,7 +84,7 @@ RSpec.describe "Quick add" do
 
   it "names a new desk automatically when the name is left empty" do
     expect { post("/quick_add", params: {lexeme_id: word.id, new_desk: ""}) }
-      .to(change(Collection.desks_for(@authenticated_user), :count).by(1))
+      .to(change(Collection.desks_for(current_user), :count).by(1))
   end
 
   it "reports a full desk instead of pretending the word was added" do

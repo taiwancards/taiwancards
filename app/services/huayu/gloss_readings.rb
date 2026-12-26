@@ -10,7 +10,7 @@ module Huayu
     HEADING = /\A(?<reading>\p{Latin}+):[[:space:]]*/
     HEADINGS = /((?:\A|(?<=; )|(?<=；))\p{Latin}+:[[:space:]]*)/
     WORD = /\p{Latin}+/
-    AFTER_HAN = /((?<=\p{Han})[[:space:]]*-?\p{Latin}+(?:[ '’\-]\p{Latin}+)*)/
+    AFTER_HAN = /((?<=\p{Han})[[:space:]]*-?\p{Latin}+(?:[ '’-]\p{Latin}+)*)/
     BOPOMOFO = /\A[\p{Bopomofo}ˊˇˋ˙ ]+\z/
     TONED = /[āáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜ]/
     TONED_ONLY_IN_PINYIN = /[āǎēěīǐōǒūǔǖǘǚǜ]/
@@ -50,7 +50,7 @@ module Huayu
           when Note
             "<span class=\"gloss-note\">#{html(piece.pieces)}</span>"
           when Reading
-            "<span class=\"gloss-zhuyin\" lang=\"zh-TW\">#{ERB::Util.html_escape(piece.zhuyin)}</span>" +
+            "<span class=\"gloss-zhuyin\" lang=\"zh-TW\">#{ERB::Util.html_escape(piece.zhuyin)}</span>" \
               "<span class=\"gloss-pinyin\" lang=\"zh-Latn\">#{ERB::Util.html_escape(piece.pinyin)}</span>"
           else
             ERB::Util.html_escape(piece)
@@ -126,7 +126,7 @@ module Huayu
 
     def toned_run
       word = /\p{Latin}*#{@toned}\p{Latin}*/
-      @toned_run ||= /((?<![\p{L}\-])#{word}(?:[ '’]#{word})*(?![\p{L}\-]))/
+      @toned_run ||= /((?<![\p{L}-])#{word}(?:[ '’]#{word})*(?![\p{L}-]))/
     end
 
     def reading_in_prose(run) = run.length > 1 ? reading_of(run) : known_reading(run)

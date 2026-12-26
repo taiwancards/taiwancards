@@ -72,7 +72,7 @@ RSpec.describe Huayu::StandardContrasts do
   end
 
   it "attaches every block contrast to a block the chart shows" do
-    known = Huayu::ZhuyinTrainer::BLOCKS.map { |block| block[:key] } + %w[compound series_hard]
+    known = Huayu::ZhuyinTrainer::BLOCKS.pluck(:key) + %w[compound series_hard]
 
     locales.each_value do |sections|
       expect(sections.fetch("blocks", {}).keys - known).to(be_empty)

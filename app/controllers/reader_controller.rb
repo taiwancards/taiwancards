@@ -19,6 +19,13 @@ class ReaderController < ApplicationController
     @texts = scope.limit(100).to_a
   end
 
+  def show
+    lines = @text.lines
+    @lines = lines.zip(analyzer.analyze_lines(lines, places: true))
+    @place_spans = analyzer.place_spans
+    @known_ids = known_lexeme_ids(token_lexeme_ids(@lines))
+  end
+
   def new
     @text = ReadingText.new(kind: :article)
   end
@@ -45,13 +52,6 @@ class ReaderController < ApplicationController
 
     Lexemes::Activator.new(user: current_user).call(lexeme)
     head(:no_content)
-  end
-
-  def show
-    lines = @text.lines
-    @lines = lines.zip(analyzer.analyze_lines(lines, places: true))
-    @place_spans = analyzer.place_spans
-    @known_ids = known_lexeme_ids(token_lexeme_ids(@lines))
   end
 
   def destroy

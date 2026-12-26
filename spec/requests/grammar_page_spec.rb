@@ -8,13 +8,13 @@ RSpec.describe "Grammar pages" do
 
     expect(response).to(have_http_status(:ok))
     (1..5).each { |level| expect(response.body).to(include("/grammar?level=#{level}")) }
-    expect(response.body.scan(/aria-current="page"/).size).to(eq(1))
+    expect(response.body.scan('aria-current="page"').size).to(eq(1))
   end
 
   it "marks the all-levels tab when no level is chosen" do
     get("/grammar")
 
-    expect(response.body.scan(/aria-current="page"/).size).to(eq(1))
+    expect(response.body.scan('aria-current="page"').size).to(eq(1))
     expect(response.body).to(include("/grammar?level=5"))
   end
 
@@ -39,7 +39,7 @@ RSpec.describe "Grammar pages" do
     read_in("vi")
     get("/vi/grammar/de-possessive")
 
-    chinese = Nokogiri::HTML5(response.body).css("[lang='zh-TW']").map(&:text).join
+    chinese = response.parsed_body.css("[lang='zh-TW']").map(&:text).join
     expect(chinese).not_to(match(/[ăâđêôơưĂÂĐÊÔƠƯ\u1EA0-\u1EF9]/))
     expect(response.body).to(include("người sở hữu + <span lang=\"zh-TW\">的</span> + vật"))
   end
@@ -61,7 +61,7 @@ RSpec.describe "Grammar pages" do
   it "teaches both number rules that trip learners up" do
     get("/grammar/numbers")
 
-    page = Nokogiri::HTML(response.body)
+    page = response.parsed_body
     page.css("rt, rp").each(&:remove)
     text = page.text
 
@@ -72,7 +72,7 @@ RSpec.describe "Grammar pages" do
   it "shows a reading once, where the word is introduced" do
     get("/grammar/shi")
 
-    page = Nokogiri::HTML(response.body)
+    page = response.parsed_body
     prose = page.css("section.grammar-prose").first
     expect(prose.css(".reading").size).to(be >= 3)
     expect(prose.css(".zy-reading").first.text).to(include("ㄕ"))
@@ -82,7 +82,7 @@ RSpec.describe "Grammar pages" do
   it "puts each example on its own line with a quoted translation" do
     get("/grammar/shi")
 
-    examples = Nokogiri::HTML(response.body).css("section.grammar-prose .grammar-example")
+    examples = response.parsed_body.css("section.grammar-prose .grammar-example")
     expect(examples.size).to(be >= 2)
     expect(examples.first.css(".zh-line").text).to(be_present)
     expect(examples.first.css(".grammar-gloss").text).to(start_with("“"))
@@ -91,7 +91,7 @@ RSpec.describe "Grammar pages" do
   it "gives a signed-out visitor zhuyin and holds the pinyin back", :no_auth do
     get("/grammar/shi")
 
-    classes = Nokogiri::HTML(response.body).at("html")["class"]
+    classes = response.parsed_body.at("html")["class"]
 
     expect(classes).to(include("no-pinyin"))
     expect(classes).not_to(include("no-zhuyin"))

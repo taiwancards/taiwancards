@@ -16,7 +16,7 @@ RSpec.describe "Telling a test account that its recordings are kept" do
     expect(page.at_css("[data-pronunciation-target='record']")).to(be_present)
   end
 
-  def page = Nokogiri::HTML5(response.body)
+  def page = response.parsed_body
 
   it "says so next to the record button on a keeping account" do
     practise_as(create(:user, restricted_content: true))

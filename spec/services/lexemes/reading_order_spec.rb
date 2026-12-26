@@ -30,7 +30,7 @@ RSpec.describe Lexemes::ReadingOrder do
 
     zhi.reload
     expect(zhi.readings["zhuyin"]).to(eq("ㄓˊ"))
-    expect(zhi.data["readings"].map { |reading| reading["zhuyin"] }).to(eq(%w[ㄓˊ ㄓˋ]))
+    expect(zhi.data["readings"].pluck("zhuyin")).to(eq(%w[ㄓˊ ㄓˋ]))
   end
 
   it "reports drift only while an order is still wrong" do
@@ -60,7 +60,7 @@ RSpec.describe Lexemes::ReadingOrder do
 
     he.reload
     expect(he.readings["pinyin"]).to(eq("hàn"))
-    expect(he.data["readings"].map { |reading| reading["pinyin"] }).to(eq(%w[hàn hé]))
+    expect(he.data["readings"].pluck("pinyin")).to(eq(%w[hàn hé]))
     expect(described_class.new(io: StringIO.new).drift?).to(be(false))
   end
 

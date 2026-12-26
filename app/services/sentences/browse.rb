@@ -47,7 +47,9 @@ module Sentences
     def word_lexeme
       return nil if word.nil?
 
-      @word_lexeme ||= Lexeme.find_by(kind: %i[word character collocation], text: word)
+      return @word_lexeme if defined?(@word_lexeme)
+
+      @word_lexeme = Lexeme.find_by(kind: %i[word character collocation], text: word)
     end
 
     def available_registers

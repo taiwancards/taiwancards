@@ -31,8 +31,7 @@ RSpec.describe "Dictation" do
 
     create(:lexeme, :sentence, text: row.text, segments: %w[我 也 不 知道])
 
-    allow(Huayu::ListeningClips).to(receive(:all).and_return([row, harder]))
-    allow(Huayu::ListeningClips).to(receive(:by_clip).and_return(nil))
+    allow(Huayu::ListeningClips).to(receive_messages(all: [row, harder], by_clip: nil))
     allow(Huayu::ListeningClips).to(receive(:by_clip).with(row.clip).and_return(row))
     allow(Huayu::ListeningClips).to(receive(:clip_url)) { |clip| "/listening/clips/#{clip}" }
   end

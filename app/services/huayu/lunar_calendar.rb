@@ -72,7 +72,7 @@ module Huayu
       def covers?(date)
         return false unless available?
 
-        date >= min_date && date <= max_date
+        date.between?(min_date, max_date)
       end
 
       def to_gregorian(year, month, day, leap: false)
@@ -124,7 +124,7 @@ module Huayu
       end
 
       def month_label(month, leap: false)
-        "#{leap ? "閏" : ""}#{MONTH_NAMES[month - 1]}月"
+        "#{"閏" if leap}#{MONTH_NAMES[month - 1]}月"
       end
 
       def payload

@@ -10,7 +10,7 @@ export default class extends Controller {
   }
 
   fromGregorian() {
-    const year = parseInt(this.gregorianTarget.value, 10);
+    const year = Number.parseInt(this.gregorianTarget.value, 10);
     if (Number.isNaN(year)) {
       this.minguoTarget.value = "";
       this.render(null);
@@ -21,7 +21,7 @@ export default class extends Controller {
   }
 
   fromMinguo() {
-    const year = parseInt(this.minguoTarget.value, 10);
+    const year = Number.parseInt(this.minguoTarget.value, 10);
     if (Number.isNaN(year)) {
       this.gregorianTarget.value = "";
       this.render(null);

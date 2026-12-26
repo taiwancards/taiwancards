@@ -63,7 +63,7 @@ RSpec.describe "Admin newsletters" do
 
   it "stores a screenshot and serves it to admins only" do
     newsletter = complete_newsletter
-    file = Rack::Test::UploadedFile.new(Rails.root.join("public/icon.png"), "image/png")
+    file = Rack::Test::UploadedFile.new(Rails.public_path.join("icon.png"), "image/png")
 
     post(admin_newsletter_images_path(newsletter), params: {file:})
     url = response.parsed_body["url"]

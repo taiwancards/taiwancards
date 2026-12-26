@@ -20,11 +20,13 @@ module ApplicationHelper
     I18n.available_locales.map { |code| [t("locales.#{code}", locale: code), code.to_s] }
   end
 
-  def remember_language(code) = {
-    controller: "language-memory",
-    language_memory_code_value: code,
-    action: "language-memory#remember"
-  }
+  def remember_language(code)
+    {
+      controller: "language-memory",
+      language_memory_code_value: code,
+      action: "language-memory#remember"
+    }
+  end
 
   def file_size(megabytes)
     "#{number_with_precision(megabytes, precision: 1, strip_insignificant_zeros: true)} #{t("offline.megabyte")}"

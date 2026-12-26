@@ -5,7 +5,7 @@ require "rails_helper"
 RSpec.describe "Reminders" do
   let(:delivery) do
     ReminderDelivery.create!(
-      user: @authenticated_user,
+      user: current_user,
       trigger: "due_cards",
       count: 23,
       path: "/en/study?mode=today",
@@ -17,7 +17,7 @@ RSpec.describe "Reminders" do
   around { |example| with_env("REMINDERS_TOKEN" => "secret-token") { example.run } }
 
   def with_env(values)
-    previous = values.keys.to_h { |key| [key, ENV[key]] }
+    previous = values.keys.index_with { |key| ENV.fetch(key, nil) }
     values.each { |key, value| ENV[key] = value }
     yield
   ensure
@@ -45,12 +45,12 @@ RSpec.describe "Reminders" do
   end
 
   it "offers to switch reminders back on at the end of a session" do
-    @authenticated_user.update!(reminders: false)
+    current_user.update!(reminders: false)
 
     post("/reminders", headers: {"HTTP_REFERER" => "http://www.example.com/en/study"})
 
     expect(response).to(redirect_to("/en/study"))
-    expect(@authenticated_user.reload.reminders?).to(be(true))
+    expect(current_user.reload.reminders?).to(be(true))
   end
 
   it "lets the admin stop every automatic letter, start them again, and logs both" do

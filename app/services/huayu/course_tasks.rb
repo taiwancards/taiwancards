@@ -82,8 +82,8 @@ module Huayu
 
     def exam(stage, lessons)
       order = stage["order"].to_i
-      rng = Random.new(order * 104_729 + 7)
-      pool = lessons.flat_map { |lesson| drawn(lesson, Random.new(lesson["number"] * 31 + order), street: false) }
+      rng = Random.new((order * 104_729) + 7)
+      pool = lessons.flat_map { |lesson| drawn(lesson, Random.new((lesson["number"] * 31) + order), street: false) }
 
       by_kind = pool.group_by { |task| task["kind"] }
       picked = EXAM_MIX.flat_map { |kind, count| Array(by_kind[kind]).shuffle(random: rng).first(count) }
@@ -220,7 +220,8 @@ module Huayu
       case kind
       when "meaning"
         others = pick(rng, pool, word, SAME_GLOSS)
-        others.size == WRONG ? choice(rng, kind, gloss(word), others.map { |other| gloss(other) }, "zh" => word["zh"]) : nil
+        wrong = others.map { |other| gloss(other) }
+        others.size == WRONG ? choice(rng, kind, gloss(word), wrong, "zh" => word["zh"]) : nil
       when "word"
         others = pick(rng, pool, word, SAME_WORD)
         others.size == WRONG ? choice(rng, kind, word["zh"], others.pluck("zh"), "gloss" => gloss(word)) : nil
@@ -367,7 +368,7 @@ module Huayu
 
       source = candidates[rng.rand(candidates.size)]
       clauses = clauses_of(source["zh"])
-      slots = [[clauses.sum(&:size), ORDER_CHUNKS.max].min, clauses.size].max
+      slots = clauses.sum(&:size).clamp(..ORDER_CHUNKS.max).clamp(clauses.size..)
       return nil unless ORDER_CHUNKS.cover?(slots)
 
       shuffled(rng, slots)
@@ -427,9 +428,11 @@ module Huayu
         .to_set
     end
 
-    def clauses_of(text) = text.split(CLAUSE_BREAK).filter_map { |clause|
-      @segment.call(clause).reject(&:blank?).presence
-    }
+    def clauses_of(text)
+      text.split(CLAUSE_BREAK).filter_map { |clause|
+        @segment.call(clause).compact_blank.presence
+      }
+    end
 
     def tiles_of(text)
       text.split(CLAUSE_BREAK).flat_map { |clause|
@@ -438,21 +441,21 @@ module Huayu
     end
 
     def segmented(clause)
-      return @segment.call(clause).reject(&:blank?) unless @forms
+      return @segment.call(clause).compact_blank unless @forms
 
       clause
         .split(/(#{@forms})/)
         .flat_map { |piece| piece.match?(/\A(?:#{@forms})\z/) ? [piece] : @segment.call(piece) }
-        .reject(&:blank?)
+        .compact_blank
     end
 
     def whole_units(clause, tokens)
       return tokens unless tokens.join == clause
 
-      bounds = tokens.each_with_object([0]) { |token, edges| edges << edges.last + token.length }
+      bounds = tokens.each_with_object([0]) { |token, edges| edges << (edges.last + token.length) }
       spans = clause.to_enum(:scan, @units).map { [Regexp.last_match.begin(0), Regexp.last_match.end(0)] }
       spans = spans.select { |from, to| bounds.include?(from) && bounds.include?(to) }
-      tokens.each_with_index.each_with_object([]) do |(token, index), tiles|
+      tokens.each_with_index.with_object([]) do |(token, index), tiles|
         span = spans.find { |from, to| bounds[index] >= from && bounds[index + 1] <= to }
         if span && bounds[index] > span.first
           tiles[-1] += token
@@ -480,9 +483,13 @@ module Huayu
 
     def pair_task(lesson, rng)
       lines = plain_lines(lesson).select { |line| PAIR_LENGTH.cover?(line["zh"].length) && line["en"].present? }
-      source = lines.size >= PAIRS ? lines : words_of(lesson).select { |word|
-        word["en"].present? && word["tier"] != "later"
-      }
+      source = if lines.size >= PAIRS
+        lines
+      else
+        words_of(lesson).select { |word|
+          word["en"].present? && word["tier"] != "later"
+        }
+      end
       return nil if source.size < PAIRS
 
       pairs = source.shuffle(random: rng).first(PAIRS).map { |row| row.slice("zh", *LANGS) }
@@ -572,7 +579,7 @@ module Huayu
     def choice(rng, kind, right, wrong, extra = {})
       options = [right, *wrong]
       order = shuffled(rng, options.size)
-      {"kind" => kind, "options" => order.map { |index| options[index] }, "answer" => order.index(0)}.merge(extra).compact
+      {"kind" => kind, "options" => options.values_at(*order), "answer" => order.index(0)}.merge(extra).compact
     end
   end
 end

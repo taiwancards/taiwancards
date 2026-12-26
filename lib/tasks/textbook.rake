@@ -11,7 +11,7 @@ namespace(:textbook) do
 
   desc("Ingest loaded Textbook lessons into the lexeme dictionary (characters/words/phrases + component graph)")
   task(import_lexemes: :environment) do
-    progress = lambda do |kind, value, total|
+    progress = -> (kind, value, total) do
       if kind == :lesson
         RakeProgress.tick(value, total, "lessons")
       else
@@ -35,8 +35,8 @@ namespace(:textbook) do
     contents = AppData.glob("textbook/content/book-*-lesson-*.json").sort.to_h do |path|
       content = begin
         JSON.parse(path.read)
-      rescue JSON::ParserError => error
-        abort("#{path}: not valid JSON (#{error.message})")
+      rescue JSON::ParserError => e
+        abort("#{path}: not valid JSON (#{e.message})")
       end
 
       problems = Textbook::ContentCheck.new(content).call

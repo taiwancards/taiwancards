@@ -4,7 +4,7 @@
 - bridged = @rows.any?(&:bridge)
 - bridge_shown = @rows.count(&:bridge) * 2 >= @rows.size
 - lede = @rows.any? { |row| row.source == :life } ? "lede_extended" : "lede"
-- optional = [*("bridge" if bridged), *%w[cangjie radical structure word3 sentence source frequency]]
+- optional = [*("bridge" if bridged), "cangjie", "radical", "structure", "word3", "sentence", "source", "frequency"]
 - ready = [*("bridge" if bridge_shown), *Huayu::CharacterSheetPdfs::COLUMNS]
 - pdfs = Huayu::CharacterSheetPdfs.readings(@level).index_with { |readings| download_characters_path(level: @level, readings:) }
 .char-sheet.han-model.py-6.space-y-5[

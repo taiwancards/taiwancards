@@ -89,7 +89,7 @@ RSpec.describe "Admin funnel" do
     get("/admin/funnel")
 
     expect(response).to(have_http_status(:ok))
-    page = Nokogiri::HTML(response.body)
+    page = response.parsed_body
     week = page.at("#activation tr[data-week='#{20.days.ago.to_date.beginning_of_week.iso8601}']")
     expect(week.css("td").map { |cell| cell.text.strip }.drop(1)).to(
       eq(["2", "1 · 50%", "1 · 50%", "1 · 50%", "1 · 50%"])
@@ -119,7 +119,7 @@ RSpec.describe "Admin funnel" do
     sign_in(create(:user, :admin))
     get("/admin/funnel")
 
-    page = Nokogiri::HTML(response.body)
+    page = response.parsed_body
     expect(page.at("#doors tr[data-door='words']").text).to(include(I18n.t("doors.words.door"), "2", "1 · 50%"))
   end
 end

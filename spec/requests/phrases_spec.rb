@@ -10,7 +10,7 @@ RSpec.describe "Phrases" do
     expect(response.body).to(include("不會"))
   end
 
-  def shown = Nokogiri::HTML(response.body).text
+  def shown = response.parsed_body.text
 
   it "filters by scene" do
     get(phrases_path(scene: "drinks"))
@@ -64,7 +64,7 @@ RSpec.describe "Phrases" do
 
   it "records the run" do
     expect { get(phrases_path) }
-      .to(change { @authenticated_user.reload.practice_runs["phrases"].to_i }.from(0).to(1))
+      .to(change { current_user.reload.practice_runs["phrases"].to_i }.from(0).to(1))
   end
 
   describe "playing a scene" do
@@ -79,7 +79,7 @@ RSpec.describe "Phrases" do
     it "lays out every step with its readings, hiding all but the first", :no_auth do
       get(phrase_dialogue_path(scene: "store"))
 
-      page = Nokogiri::HTML(response.body)
+      page = response.parsed_body
       steps = page.css("[data-dialogue-target='step']")
       expect(steps.size).to(eq(dialogue.steps.size))
       expect(steps.first["hidden"]).to(be_nil)
@@ -92,7 +92,7 @@ RSpec.describe "Phrases" do
     it "puts a say-it-aloud gate in front of the options of every question", :no_auth do
       get(phrase_dialogue_path(scene: "store"))
 
-      page = Nokogiri::HTML(response.body)
+      page = response.parsed_body
       questions = dialogue.steps.count(&:choice?)
       expect(page.css("[data-layer='aloud']").size).to(eq(1))
       expect(page.css(".aloud-gate [data-action='dialogue#reveal']").size).to(eq(questions))

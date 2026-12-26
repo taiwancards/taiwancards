@@ -5,7 +5,7 @@ class User < ApplicationRecord
   include ReminderSchedule
 
   DRIVE_SCOPE = "https://www.googleapis.com/auth/drive.file"
-  DRIVE_CONSENT_SCOPE = "email,profile,#{DRIVE_SCOPE}"
+  DRIVE_CONSENT_SCOPE = "email,profile,#{DRIVE_SCOPE}".freeze
 
   has_secure_password
 
@@ -97,7 +97,7 @@ class User < ApplicationRecord
     credentials = auth.credentials
     self.google_refresh_token = credentials.refresh_token if credentials.refresh_token.present?
     self.google_access_token = credentials.token
-    self.google_token_expires_at = credentials.expires_at ? Time.at(credentials.expires_at) : nil
+    self.google_token_expires_at = credentials.expires_at ? Time.zone.at(credentials.expires_at) : nil
     self.google_scopes = widened_google_scopes(credentials.scope)
   end
 
@@ -124,7 +124,7 @@ class User < ApplicationRecord
 
   def newsletter? = newsletter_unsubscribed_at.nil?
 
-  alias_method :newsletter, :newsletter?
+  alias newsletter newsletter?
 
   def newsletter=(value)
     wanted = ActiveModel::Type::Boolean.new.cast(value)
@@ -133,7 +133,7 @@ class User < ApplicationRecord
 
   def reminders? = reminders_off_at.nil?
 
-  alias_method :reminders, :reminders?
+  alias reminders reminders?
 
   def reminders=(value)
     wanted = ActiveModel::Type::Boolean.new.cast(value)
@@ -203,7 +203,7 @@ class User < ApplicationRecord
       ["last_seen_at = ?, visits_count = visits_count + ?, country = COALESCE(?, country)", now, visit, place]
     )
     UserDay.record(self, at: now)
-  rescue => e
+  rescue StandardError => e
     Rails.logger.warn("presence tracking failed: #{e.class}: #{e.message}")
   end
 
@@ -317,6 +317,7 @@ class User < ApplicationRecord
     language_chosen
     entry_door
     door_reached_at
+    adult_confirmed_at
   ]
     .freeze
 

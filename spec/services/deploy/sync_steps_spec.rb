@@ -17,6 +17,10 @@ RSpec.describe Deploy::SyncSteps do
     end
   end
 
+  it "gives new words their frequency and difficulty whenever a file that adds words changes" do
+    %w[frequency difficulty].each { |name| expect(step(name).paths).to(include(*described_class::DICTIONARY_SOURCES)) }
+  end
+
   it "re-runs every tokenization step when the rule for which 臺 means Taiwan changes" do
     %w[segmentation register_mix derived_levels].each do |name|
       expect(step(name).code).to(include("app/services/huayu/variant_forms.rb"), "#{name} tokenizes through it")
@@ -31,7 +35,7 @@ RSpec.describe Deploy::SyncSteps do
 
   it "fingerprints code that exists" do
     described_class::STEPS.each do |step|
-      step.code_paths.each { |path| expect(path).to(exist, "#{step.name} fingerprints a missing #{path}") }
+      expect(step.code_paths.reject(&:exist?)).to(be_empty, "#{step.name} fingerprints a missing file")
     end
   end
 

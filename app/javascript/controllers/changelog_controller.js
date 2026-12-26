@@ -36,7 +36,7 @@ export default class extends Controller {
     const button = this.newsButton();
     if (!button) return this.element.close();
 
-    this.flyTo(button).then(() => {
+    void this.flyTo(button).then(() => {
       this.element.close();
       button.animate(
         { transform: ["scale(1)", "scale(1.25)", "scale(1)"] },

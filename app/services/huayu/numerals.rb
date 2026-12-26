@@ -8,7 +8,7 @@ module Huayu
     FORMAL_SMALL_UNITS = ["", "拾", "佰", "仟"].freeze
     GROUP_UNITS = ["", "萬", "億", "兆"].freeze
 
-    MAX = 10 ** 16 - 1
+    MAX = (10 ** 16) - 1
 
     LIANG = "兩"
     ZERO = "零"

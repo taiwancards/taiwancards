@@ -77,9 +77,7 @@ module Site
       session.host = "localhost"
       session.get("/#{locale}#{path}".chomp("/"), headers: {"HTTP_COOKIE" => "locale=#{locale}"})
 
-      unless session.response.successful?
-        raise "#{path} for #{locale} answered #{session.response.status}"
-      end
+      raise "#{path} for #{locale} answered #{session.response.status}" unless session.response.successful?
 
       session.response.body
     end
@@ -105,11 +103,11 @@ module Site
       here = "#{site_url}#{local(path, locale)}"
 
       html = html.gsub(%r{https?://localhost(:\d+)?/?}, "#{site_url}/")
-      html = html.gsub(%r{<link[^>]*rel="canonical"[^>]*>}) do |tag|
+      html = html.gsub(/<link[^>]*rel="canonical"[^>]*>/) do |tag|
         tag.sub(/href="[^"]*"/, "href=\"#{here}\"")
       end
 
-      html = html.gsub(%r{<meta[^>]*property="og:url"[^>]*>}) do |tag|
+      html = html.gsub(/<meta[^>]*property="og:url"[^>]*>/) do |tag|
         tag.sub(/content="[^"]*"/, "content=\"#{here}\"")
       end
 
@@ -146,13 +144,13 @@ module Site
     def strip_dynamic(html)
       html
         .gsub(/ nonce="[^"]*"/, "")
-        .gsub(%r{<meta name="csrf-(param|token)"[^>]*>\n?}, "")
-        .gsub(%r{<meta name="csp-nonce"[^>]*>\n?}, "")
+        .gsub(/<meta name="csrf-(param|token)"[^>]*>\n?/, "")
+        .gsub(/<meta name="csp-nonce"[^>]*>\n?/, "")
         .gsub(%r{<script type="importmap".*?</script>\n?}m, "")
-        .gsub(%r{<link rel="modulepreload"[^>]*>\n?}, "")
+        .gsub(/<link rel="modulepreload"[^>]*>\n?/, "")
         .gsub(%r{<script type="module">.*?</script>\n?}m, "")
-        .gsub(%r{<link[^>]*rel="manifest"[^>]*>\n?}, "")
-        .gsub(%r{<link[^>]*rel="alternate"[^>]*>\n?}, "")
+        .gsub(/<link[^>]*rel="manifest"[^>]*>\n?/, "")
+        .gsub(/<link[^>]*rel="alternate"[^>]*>\n?/, "")
     end
 
     def collect_and_keep_assets(html)
@@ -163,7 +161,7 @@ module Site
     end
 
     def absolutize_links(html, locale)
-      html.gsub(/href="(\/[^"#][^"]*|\/)"/) do
+      html.gsub(%r{href="(/[^"#][^"]*|/)"}) do
         path = Regexp.last_match(1)
         bare = Locales.strip(path)
         href = if STAYS_HERE.include?(bare)
@@ -179,7 +177,7 @@ module Site
     end
 
     def absolutize_forms(html)
-      html.gsub(/action="(\/[^"]*)"/) { "action=\"#{app_url}#{Regexp.last_match(1)}\"" }
+      html.gsub(%r{action="(/[^"]*)"}) { "action=\"#{app_url}#{Regexp.last_match(1)}\"" }
     end
 
     def local(path, locale)
@@ -245,6 +243,7 @@ module Site
     end
 
     MOTION = Rails.root.join("app/javascript/lib/landing_motion.js")
+    private_constant :MOTION
 
     def motion
       <<~HTML
@@ -273,6 +272,7 @@ module Site
     end
 
     PUBLIC_FILES = %w[favicon.ico icon.svg apple-touch-icon.png og.png robots.txt].freeze
+    private_constant :PUBLIC_FILES
 
     def copy_public
       PUBLIC_FILES.each do |name|
@@ -404,7 +404,7 @@ module Site
       )
 
       robots = @root.join("robots.txt")
-      robots.write("#{robots.exist? ? robots.read.chomp : ""}\nSitemap: #{site_url}/sitemap.xml\n")
+      robots.write("#{robots.read.chomp if robots.exist?}\nSitemap: #{site_url}/sitemap.xml\n")
     end
 
     def url_entry(path, locale)

@@ -24,7 +24,7 @@ RSpec.describe Pronunciation::Acoustic::Analyzer do
     analyzer.score_axes(features, template, "taiwan_word").find { |a| a["id"] == "tone" }
   end
 
-  def rise(size) = Array.new(Pronunciation::Acoustic::Features::TONE_POINTS) { |i| -size / 2.0 + (size * i / 15.0) }
+  def rise(size) = Array.new(Pronunciation::Acoustic::Features::TONE_POINTS) { |i| (-size / 2.0) + (size * i / 15.0) }
 
   it "never lets a fall outscore a rise the tone asks for" do
     template = rising_template or skip("no rising template available")

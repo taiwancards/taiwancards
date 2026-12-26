@@ -32,7 +32,7 @@ module Pronunciation
         {
           "source" => "#{corpus_release}, speakers born in Taiwan",
           "note" => "the template center stays Taiwan citation form; only the tolerance width comes from here",
-          "n_speakers" => registered.map { |row| row["_speaker"] }.uniq.length,
+          "n_speakers" => registered.pluck("_speaker").uniq.length,
           "n_tokens" => registered.length,
           "model" => model
         }
@@ -70,7 +70,7 @@ module Pronunciation
       def features
         items = clips
         @io&.puts(
-          "  recordings #{items.length}, speakers #{items.map { |item| item[:speaker] }.uniq.length}"
+          "  recordings #{items.length}, speakers #{items.pluck(:speaker).uniq.length}"
         )
 
         FanOut.map(items, io: @io) { |chunk| chunk.flat_map { |item| analyze(item) } }.flatten(1)
@@ -92,7 +92,7 @@ module Pronunciation
 
       def resolve(relative, file)
         candidate = File.join(@root, relative.to_s.sub(%r{\Adata/[^/]+/}, ""))
-        File.exist?(candidate) ? candidate : File.join(@root, "audio", File.basename(file, ".*") + ".wav")
+        File.exist?(candidate) ? candidate : File.join(@root, "audio", "#{File.basename(file, ".*")}.wav")
       end
 
       def analyze(item)

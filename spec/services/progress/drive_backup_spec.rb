@@ -13,7 +13,7 @@ RSpec.describe Progress::DriveBackup do
           @store = {}
         end
 
-        def upload(name:, content:, mime: nil)
+        def upload(name:, content:, **)
           id = "id-#{@store.size}"
           @store[id] = {name:, content:}
           {"id" => id, "name" => name}
@@ -36,11 +36,11 @@ RSpec.describe Progress::DriveBackup do
       Lexemes::ReviewProcessor.new.call(memory, rating: "good")
     end
 
-    name = Progress::DriveBackup.new(user, client: fake_client).save
+    name = described_class.new(user, client: fake_client).save
     expect(name).to(match(/\Ataiwancards-progress-\d{4}-\d{2}-\d{2}-\d{6}\.json\.gz\z/))
 
     other = create(:user)
-    result = Progress::DriveBackup.new(other, client: fake_client).restore
+    result = described_class.new(other, client: fake_client).restore
     expect(result[:memories]).to(be_positive)
 
     restored = other.lexeme_memories.joins(:lexeme).find_by(lexemes: {text: "學校"})
@@ -63,7 +63,7 @@ RSpec.describe Progress::DriveBackup do
   it "refuses an archive that unpacks past the limit" do
     stub_const("Progress::DriveBackup::LIMIT", 1024)
 
-    expect { restoring(archive_of("{" + (" " * 4096) + "}")) }
+    expect { restoring(archive_of("{#{" " * 4096}}")) }
       .to(raise_error(Google::DriveClient::Error, /larger than/))
   end
 

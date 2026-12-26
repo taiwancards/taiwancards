@@ -86,7 +86,7 @@ module Huayu
 
       def normalize(zhuyin)
         text = zhuyin.to_s.strip.delete(" ")
-        return text if text.start_with?(NEUTRAL) || !text.include?(NEUTRAL)
+        return text if text.start_with?(NEUTRAL) || text.exclude?(NEUTRAL)
 
         NEUTRAL + text.delete(NEUTRAL)
       end

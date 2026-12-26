@@ -16,7 +16,7 @@ RSpec.describe "Listening drill" do
 
   def items = JSON.parse(node["data-listening-drill-items-value"])
 
-  def node = Nokogiri::HTML(response.body).at("[data-controller='listening-drill']")
+  def node = response.parsed_body.at("[data-controller='listening-drill']")
 
   def curate!(tones: {}, sounds: {})
     allow(Huayu::ListeningDrill::DATA).to(receive(:value).and_return({"tones" => tones, "sounds" => sounds}))
@@ -29,16 +29,14 @@ RSpec.describe "Listening drill" do
   end
 
   it "opens on the set suggested for the edition and lets the reader change it" do
-    {"en" => "sibilants", "ru" => "aspiration", "vi" => "t14", "de" => "t23", "id" => "t23", "ja" => "aspiration"}.each { |
-        locale,
-        set
-      |
+    {"en" => "sibilants", "ru" => "aspiration", "vi" => "t14", "de" => "t23", "id" => "t23",
+     "ja" => "aspiration"}.each { |locale, set|
       expect(Huayu::ListeningDrill.order(locale).first).to(eq(set))
     }
 
     get(practice_listening_path)
 
-    links = Nokogiri::HTML(response.body).css("main nav a[href*='set=']")
+    links = response.parsed_body.css("main nav a[href*='set=']")
     expect(links.size).to(eq(Huayu::ListeningDrill::SETS.size))
     expect(links.find { |link| link["aria-current"] }["href"]).to(end_with("set=sibilants"))
   end
@@ -79,10 +77,10 @@ RSpec.describe "Listening drill" do
     post(practice_listening_path, params: {set: "t14", results: {"1-4" => [2, 2]}})
 
     expect(response).to(have_http_status(:no_content))
-    expect(@authenticated_user.reload.listening_results).to(eq("1-4" => [3, 4], "4-1" => [3, 3]))
+    expect(current_user.reload.listening_results).to(eq("1-4" => [3, 4], "4-1" => [3, 3]))
 
     get(practice_listening_path)
-    expect(Nokogiri::HTML(response.body).at("main nav a[aria-current]")["href"]).to(end_with("set=t14"))
+    expect(response.parsed_body.at("main nav a[aria-current]")["href"]).to(end_with("set=t14"))
     expect(response.body).to(include("3/4"))
   end
 
@@ -90,7 +88,7 @@ RSpec.describe "Listening drill" do
     post(practice_listening_path, params: {set: "t14", results: {"1-4" => {"a" => "b"}, "4-1" => [{"a" => "b"}, 2]}})
 
     expect(response).to(have_http_status(:no_content))
-    expect(@authenticated_user.reload.listening_results).to(eq("4-1" => [0, 2]))
+    expect(current_user.reload.listening_results).to(eq("4-1" => [0, 2]))
   end
 
   it "holds neither merged rimes nor a set the page does not know" do

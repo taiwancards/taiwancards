@@ -7,10 +7,14 @@ module ProgressMarks
 
   def load_progress(lexemes)
     ids = Array(lexemes).map(&:id)
-    rows = ids.empty? ? [] : LexemeMemory
-      .owned_by(Current.user)
-      .where(lexeme_id: ids)
-      .pluck(:lexeme_id, :activated_at, :state)
+    rows = if ids.empty?
+      []
+    else
+      LexemeMemory
+        .owned_by(Current.user)
+        .where(lexeme_id: ids)
+        .pluck(:lexeme_id, :activated_at, :state)
+    end
 
     @started_ids = rows.filter_map { |id, activated_at, _| id if activated_at }.to_set
     @known_ids = rows.filter_map { |id, _, state| id if state == "review" }.to_set

@@ -47,7 +47,7 @@ module Graded
     end
 
     def order
-      line = @text.lines.reverse.find { |entry|
+      line = @text.lines.rfind { |entry|
         ORDER_LENGTH.cover?(han_length(entry.zh)) && CHUNKS.cover?(chunks(entry).size)
       }
       return nil if line.nil?

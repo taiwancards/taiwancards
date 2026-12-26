@@ -3,17 +3,17 @@
 module Licenses
   class Enforcer
     DEPENDENTS = [
-      ["collection_items", "lexeme_id"],
-      ["lexeme_content_sources", "lexeme_id"],
-      ["lexeme_memories", "lexeme_id"],
-      ["lexeme_reviews", "lexeme_id"],
-      ["lexeme_senses", "lexeme_id"],
-      ["pronunciation_attempts", "lexeme_id"],
-      ["pronunciation_recordings", "lexeme_id"],
-      ["sense_examples", "lexeme_id"],
-      ["sentence_profiles", "lexeme_id"],
-      ["lexeme_links", "child_id"],
-      ["lexeme_links", "parent_id"]
+      %w[collection_items lexeme_id],
+      %w[lexeme_content_sources lexeme_id],
+      %w[lexeme_memories lexeme_id],
+      %w[lexeme_reviews lexeme_id],
+      %w[lexeme_senses lexeme_id],
+      %w[pronunciation_attempts lexeme_id],
+      %w[pronunciation_recordings lexeme_id],
+      %w[sense_examples lexeme_id],
+      %w[sentence_profiles lexeme_id],
+      %w[lexeme_links child_id],
+      %w[lexeme_links parent_id]
     ].freeze
 
     SCRATCH = "license_purge"

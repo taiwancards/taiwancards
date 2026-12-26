@@ -7,7 +7,7 @@ module Huayu
 
     class << self
       def trim(text)
-        text.to_s.sub(ORPHAN) { |run| run.chars.drop_while { |char| !OPENING.include?(char) }.join }
+        text.to_s.sub(ORPHAN) { |run| run.chars.drop_while { |char| OPENING.exclude?(char) }.join }
       end
     end
   end

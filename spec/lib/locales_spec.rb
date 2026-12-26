@@ -4,7 +4,7 @@ require "rails_helper"
 
 RSpec.describe Locales do
   it "has only text keys in the locale files, so that no key is read as true or false" do
-    odd = lambda { |node, path|
+    odd = -> (node, path) {
       next [] unless node.is_a?(Hash)
 
       node.flat_map { |key, value|

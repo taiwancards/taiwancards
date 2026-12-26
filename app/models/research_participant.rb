@@ -124,9 +124,13 @@ class ResearchParticipant < ApplicationRecord
         next
       end
 
-      chosen = LISTS.include?(name) ? Array(value).map(&:to_s).uniq & allowed : allowed.find { |option|
-        option == value.to_s
-      }
+      chosen = if LISTS.include?(name)
+        Array(value).map(&:to_s).uniq & allowed
+      else
+        allowed.find { |option|
+          option == value.to_s
+        }
+      end
       kept[name] = chosen if chosen.present?
     end
 

@@ -23,7 +23,7 @@ module Pronunciation
     end
 
     def ids_up_to(level)
-      texts = rows.select { |row| row["level"].to_i <= level }.map { |row| row["text"] }
+      texts = rows.select { |row| row["level"].to_i <= level }.pluck("text")
       return [] if texts.empty?
 
       by_text = lexemes.slice(*texts)
@@ -32,13 +32,15 @@ module Pronunciation
 
     def include?(id) = lexemes.value?(id)
 
+    def exclude?(id) = !include?(id)
+
     def rows = DATA.value["phrases"] || []
 
     private
 
     def lexemes
       @lexemes ||= Lexeme
-        .where(kind: :sentence, text: rows.map { |row| row["text"] })
+        .where(kind: :sentence, text: rows.pluck("text"))
         .pluck(:text, :id)
         .to_h
     end

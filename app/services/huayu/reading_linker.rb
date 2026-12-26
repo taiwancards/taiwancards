@@ -65,8 +65,8 @@ module Huayu
       LexemeLink
         .joins("JOIN lexemes parent ON parent.id = lexeme_links.parent_id")
         .joins("JOIN lexemes child ON child.id = lexeme_links.child_id")
-        .where("child.kind = ?", Lexeme.kinds.fetch("character"))
-        .where("parent.kind IN (?)", Lexeme.kinds.values_at("word", "collocation"))
+        .where(child: {kind: Lexeme.kinds.fetch("character")})
+        .where(parent: {kind: Lexeme.kinds.values_at("word", "collocation")})
         .select(
           "lexeme_links.id",
           "lexeme_links.position",
@@ -155,6 +155,7 @@ module Huayu
     end
 
     ZHUYIN_TONES = /[ˊˇˋ˙]/
+    private_constant :ZHUYIN_TONES
 
     def strip_tone(value, system)
       return value.gsub(ZHUYIN_TONES, "") if system == :zhuyin

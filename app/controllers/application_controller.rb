@@ -80,15 +80,15 @@ class ApplicationController < ActionController::Base
 
   def activity_details = nil
 
-  def switch_locale(&action)
+  def switch_locale(&)
     I18n.with_locale(
       Locales.resolve(url: params[:locale], stored: stored_locale, header: browser_locale, country: visitor_country),
-      &action
+      &
     )
   end
 
-  def switch_time_zone(&action)
-    Time.use_zone(current_user&.zone || Time.zone_default, &action)
+  def switch_time_zone(&)
+    Time.use_zone(current_user&.zone || Time.zone_default, &)
   end
 
   def redirect_to(target, **)

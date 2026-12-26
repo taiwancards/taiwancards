@@ -49,14 +49,14 @@ just --list                      # all other tasks
 About one test in ten needs the private data and fails without it.
 
 Maintainers run `bin/ci` before a release: all the checks above, the production
-asset build, the static site and the formatters.
+asset build and the static site.
 
 ## Layout
 
 | Path                                           | Contents                                                    |
 | ---------------------------------------------- | ----------------------------------------------------------- |
 | `app/services/huayu/`                          | language: zhuyin, tones, segmentation, levels, data imports |
-| `app/services/study/`, `lexemes/`, `fsrs/`     | study sessions, word progress, the FSRS-6 scheduler         |
+| `app/services/study/`, `lexemes/`, `fsrs/`     | study sessions, word progress, the FSRS-7 scheduler         |
 | `app/services/pronunciation/`                  | acoustic analysis and scoring of speech                     |
 | `app/services/onboarding/`, `placement/`       | first steps and the adaptive placement test                 |
 | `app/services/deploy/`, `install/`, `offline/` | content release, local rebuild, offline packs               |
@@ -76,7 +76,7 @@ asset build, the static site and the formatters.
 - **Word relations.** Synonyms and antonyms come from the dictionaries of Taiwan's
   Ministry of Education; related words and collocations are measured on the corpus.
 - **Difficulty.** Words and sentences are placed on the TOCFL and TBCL scales.
-- **Study.** All trainers, decks and texts share one FSRS-6 schedule, which tracks
+- **Study.** All trainers, decks and texts share one FSRS-7 schedule, which tracks
   six skills per word: recognition, production, reading, listening, tone, writing.
 - **Pronunciation.** Speech is compared with acoustic templates built from recorded
   speech. It is scored on our own server and sent to no other service.

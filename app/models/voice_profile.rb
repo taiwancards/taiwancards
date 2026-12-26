@@ -12,6 +12,8 @@ class VoiceProfile < ApplicationRecord
 
   MIN_FRAMES = 200
   MIN_TONE_OBSERVATIONS = 20
+  VOICE_WINDOW = 3200
+  TONE_WINDOW = 640
   TONES = [1, 2, 3, 4].freeze
   DYNAMIC_TONES = [2, 4].freeze
 
@@ -47,12 +49,18 @@ class VoiceProfile < ApplicationRecord
 
     return self if counted.zero?
 
-    per_tone[tone.to_s] = tone_hist if tone_hist
-    self.f0_hist = hist
+    per_tone[tone.to_s] = fade(tone_hist, TONE_WINDOW) if tone_hist
+    self.f0_hist = fade(hist, VOICE_WINDOW)
     self.f0_by_tone = per_tone
     self.n_calibration_frames = n_calibration_frames + counted
     self
   end
+
+  def fade(hist, window)
+    hist = hist.map { |count| count / 2 } while hist.sum > window
+    hist
+  end
+  private :fade
 
   def percentile(p, hist = f0_hist, min: MIN_FRAMES)
     return nil if hist.blank?
@@ -110,7 +118,7 @@ class VoiceProfile < ApplicationRecord
   def tone_span_semitones
     high = tone_anchor(1)
     low = tone_anchor(3)
-    return nil unless high && low && low.positive?
+    return nil unless high && low&.positive?
 
     span = 12.0 * Math.log2(high / low)
     span.positive? ? span : nil

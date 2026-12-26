@@ -17,7 +17,7 @@ module Collections
       HAN = /\p{Han}/
       BRACKETED = /\A(?<outer>[^\[\]]+)\[(?<inner>[^\[\]]+)\]\z/
       PARENTHESES = /[(（][^)）]*[)）]/
-      ALTERNATIVES = /[,;，；、\/／|]/
+      ALTERNATIVES = %r{[,;，；、/／|]}
       KEPT = /[^\p{Han}A-Za-z0-9]/
       TONED = /[āáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜ]|[a-zü]\d/i
       PINYIN = /\A[a-zA-Züv:āáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜ1-5\s'’·-]+\z/
@@ -152,9 +152,7 @@ module Collections
       end
 
       def spellings(form)
-        form.gsub(PARENTHESES, "").split(ALTERNATIVES).map { |part| part.gsub(KEPT, "") }.select { |part|
-          part.match?(HAN)
-        }
+        form.gsub(PARENTHESES, "").split(ALTERNATIVES).map { |part| part.gsub(KEPT, "") }.grep(HAN)
       end
 
       def strip(field)

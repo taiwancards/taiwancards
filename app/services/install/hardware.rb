@@ -47,7 +47,7 @@ module Install
 
     def workers = [performance_cores, 1].max
 
-    def maintenance_workers = [[performance_cores, 16].min, 1].max
+    def maintenance_workers = performance_cores.clamp(1, 16)
 
     def sysctl(key)
       `sysctl -n #{key} 2>/dev/null`.strip
@@ -63,7 +63,7 @@ module Install
           platform,
           cores,
           perflevels.map { |name, count| "#{count} #{name.downcase}" }.join(" + ").presence || "uniform",
-          memory_bytes / 1024.0 ** 3
+          memory_bytes / (1024.0 ** 3)
         )
       )
       io.puts("  parallel workers: #{workers}, postgres maintenance workers: #{maintenance_workers}")

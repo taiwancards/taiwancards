@@ -13,10 +13,10 @@ module MailSettings
   def smtp
     port = integer("SMTP_PORT", DEFAULT_PORT)
     {
-      address: ENV["SMTP_ADDRESS"],
+      address: ENV.fetch("SMTP_ADDRESS", nil),
       port:,
-      user_name: ENV["SMTP_USERNAME"],
-      password: ENV["SMTP_PASSWORD"],
+      user_name: ENV.fetch("SMTP_USERNAME", nil),
+      password: ENV.fetch("SMTP_PASSWORD", nil),
       authentication: :plain,
       tls: port == 465,
       enable_starttls_auto: port != 465,
@@ -42,7 +42,10 @@ module MailSettings
 
   def reminder_reserve = integer("NEWSLETTER_REMINDER_RESERVE", DEFAULT_REMINDER_RESERVE)
 
-  def ready? = Rails.env.local? || [ENV["SMTP_ADDRESS"], ENV["MAIL_FROM_ADDRESS"], ENV["APP_URL"]].all?(&:present?)
+  def ready?
+    Rails.env.local? || [ENV.fetch("SMTP_ADDRESS", nil), ENV.fetch("MAIL_FROM_ADDRESS", nil),
+                         ENV.fetch("APP_URL", nil)].all?(&:present?)
+  end
 
   def integer(name, default) = Integer(ENV[name].presence || default)
 end

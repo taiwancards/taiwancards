@@ -22,15 +22,12 @@ module Huayu
     ]
       .freeze
     DATA = FILES
-      .to_h { |name|
-        [
-          name,
-          JsonData.new(
-            "huayu/calligraphy_#{name}.json",
-            default: LISTS.include?(name) ? [] : {},
-            watch: Rails.env.development?
-          )
-        ]
+      .index_with { |name|
+        JsonData.new(
+          "huayu/calligraphy_#{name}.json",
+          default: LISTS.include?(name) ? [] : {},
+          watch: Rails.env.development?
+        )
       }
       .freeze
     SEAL = JsonData.new("huayu/seal_attested.json")
@@ -170,9 +167,11 @@ module Huayu
         end
       end
 
-      def path = rows("path", "steps").map { |row|
-        Step.new(key: row["key"], title: pick(row, "title"), body: pick(row, "body"), links: Array(row["links"]))
-      }
+      def path
+        rows("path", "steps").map { |row|
+          Step.new(key: row["key"], title: pick(row, "title"), body: pick(row, "body"), links: Array(row["links"]))
+        }
+      end
 
       def tools
         rows("tools", "tools").map do |row|
@@ -349,7 +348,7 @@ module Huayu
       def pick(row, field) = Locales.pick(row[field])
 
       def record(type, row, except: [])
-        (type.members - except).to_h { |member| [member, row[member.to_s]] }
+        (type.members - except).index_with { |member| row[member.to_s] }
       end
 
       def build_blocks(list) = Array(list).map { |row| build_block(row) }

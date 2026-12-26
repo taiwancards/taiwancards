@@ -25,6 +25,12 @@ class DeckSharesController < ApplicationController
       .limit(LISTED)
   end
 
+  def show
+    @preview = Decks::Preview.new(current_user).call(@share.content)
+    @acceptance = @share.acceptance_for(current_user)
+    @copy = @acceptance&.copy
+  end
+
   def create
     share = build_share
     return turn_away(t("shares.missing"), :not_found) if share.nil?
@@ -35,12 +41,6 @@ class DeckSharesController < ApplicationController
       }
       format.html { redirect_to(deck_shares_path, notice: t("shares.created")) }
     end
-  end
-
-  def show
-    @preview = Decks::Preview.new(current_user).call(@share.content)
-    @acceptance = @share.acceptance_for(current_user)
-    @copy = @acceptance&.copy
   end
 
   def accept

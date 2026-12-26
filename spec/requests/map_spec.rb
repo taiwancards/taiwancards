@@ -16,7 +16,7 @@ RSpec.describe "Map of Taiwan" do
     get(map_path, params: {q: "九份"})
 
     expect(response).to(have_http_status(:ok))
-    root = Nokogiri::HTML(response.body).at_css("[data-controller=map]")
+    root = response.parsed_body.at_css("[data-controller=map]")
     settings = JSON.parse(root["data-map-settings-value"])
     expect(settings).to(
       include(
@@ -36,7 +36,7 @@ RSpec.describe "Map of Taiwan" do
   it "shows a picture with its credit until the map is opened" do
     get(map_path)
 
-    poster = Nokogiri::HTML(response.body).at_css("[data-map-target=poster]")
+    poster = response.parsed_body.at_css("[data-map-target=poster]")
     expect(poster.at_css("img")["src"]).to(match(%r{map/taiwan-\h{8}\.webp}))
     expect(poster.at_css("button").text.strip).to(eq(I18n.t("map.open")))
     expect(poster.at_css("a")["href"]).to(eq("https://www.openstreetmap.org/copyright"))
@@ -163,7 +163,7 @@ RSpec.describe "Map of Taiwan" do
 
     links = %w[甲仙橋 乙仙橋].map do |name|
       get(dict_entry_path(text: name))
-      Nokogiri::HTML(response.body).css("a[target=_blank]").pluck("href").grep(%r{/map\?})
+      response.parsed_body.css("a[target=_blank]").pluck("href").grep(%r{/map\?})
     end
 
     expect(links.map(&:any?)).to(eq([true, false]))

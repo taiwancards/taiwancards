@@ -16,7 +16,7 @@ RSpec.describe Pronunciation::Queue do
   end
 
   def clips(levels = {})
-    Class.new { define_method(:quality) { |text, zhuyin: nil| levels.fetch(text, Huayu::MoeAudio::ABSENT) } }.new
+    Class.new { define_method(:quality) { |text, **| levels.fetch(text, Huayu::MoeAudio::ABSENT) } }.new
   end
 
   def queue(drills:, collection: nil, audio: clips, catalog: Pronunciation::Catalog.new(drills:, audio:))
@@ -89,7 +89,7 @@ RSpec.describe Pronunciation::Queue do
       shown = Lexeme.where(id: result).flat_map { |l| Huayu::PronunciationTarget.new(l).syllables }
       initials = shown.filter_map { |syllable| Pronunciation::Parts.split(syllable["zhuyin"]).first }.uniq
 
-      expect(shown.map { |syllable| syllable["tone"] }.uniq).to(include(1, 2, 3, 4))
+      expect(shown.pluck("tone").uniq).to(include(1, 2, 3, 4))
       expect(initials).to(include("ㄅ", "ㄆ", "ㄉ", "ㄊ", "ㄍ", "ㄎ"))
       expect(initials).to(include("ㄓ", "ㄔ", "ㄕ"))
       expect(initials).to(include("ㄗ", "ㄘ", "ㄙ"))
@@ -190,16 +190,10 @@ RSpec.describe Pronunciation::Queue do
     it "walks through them instead of staying on the commonest one" do
       done = word("巴巴", "bābā")
       practiced!(done, "ba1")
-      retroflex = [%w[知識 zhīshì], %w[事實 shìshí], %w[指示 zhǐshì], %w[吃食 chīshí]].each_with_index.map { |
-          (text, pinyin),
-          i
-        |
+      retroflex = [%w[知識 zhīshì], %w[事實 shìshí], %w[指示 zhǐshì], %w[吃食 chīshí]].each_with_index.map { |(text, pinyin), i|
         word(text, pinyin, score: i + 1.0)
       }
-      others = [%w[積極 jījí], %w[語句 yǔjù], %w[自私 zìsī], %w[本能 běnnéng]].each_with_index.map { |
-          (text, pinyin),
-          i
-        |
+      others = [%w[積極 jījí], %w[語句 yǔjù], %w[自私 zìsī], %w[本能 běnnéng]].each_with_index.map { |(text, pinyin), i|
         word(text, pinyin, score: i + 10.0)
       }
       keys = %w[ba1 zhi1 shi4 shi2 zhi3 chi1 ji1 ji2 yu3 ju4 zi4 si1 ben3 neng2]

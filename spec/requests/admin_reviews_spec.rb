@@ -76,16 +76,16 @@ RSpec.describe "Admin reviews" do
     10.times { |n| review(user: learner, lexeme: ren, on: day - n) }
 
     get(admin_reviews_path(from: (day - 1).iso8601, to: day.iso8601))
-    expect(response.body.scan(/id="day-/).size).to(eq(2))
+    expect(response.body.scan('id="day-').size).to(eq(2))
 
     get(admin_reviews_path(facet: "writing"))
     expect(response.body).to(include(I18n.t("admin.reviews.empty")))
 
     get(admin_reviews_path(from: "not-a-date", user: "nobody"))
-    expect(response.body.scan(/id="day-/).size).to(eq(Admin::ReviewsController::PER_PAGE))
+    expect(response.body.scan('id="day-').size).to(eq(Admin::ReviewsController::PER_PAGE))
 
     get(admin_reviews_path(page: 2))
-    expect(response.body.scan(/id="day-/).size).to(eq(10 - Admin::ReviewsController::PER_PAGE))
+    expect(response.body.scan('id="day-').size).to(eq(10 - Admin::ReviewsController::PER_PAGE))
     expect(response.body).to(include("id=\"day-2026-11-01\""))
   end
 

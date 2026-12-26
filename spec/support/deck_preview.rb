@@ -1,14 +1,14 @@
 # frozen_string_literal: true
 
 module DeckPreviewHelpers
-  PAYLOAD = /<script[^>]*id="deck-preview-data"[^>]*>(.*?)<\/script>/m
+  PAYLOAD = %r{<script[^>]*id="deck-preview-data"[^>]*>(.*?)</script>}m
 
   def preview_payload
     JSON.parse(response.body[PAYLOAD, 1].to_s)
   end
 
   def preview_candidates
-    preview_payload.fetch("candidates", []).map { |entry| entry["t"] }
+    preview_payload.fetch("candidates", []).pluck("t")
   end
 end
 

@@ -2,7 +2,8 @@
 
 module Huayu
   class TocflSetImporter
-    Broken = Class.new(StandardError)
+    class Broken < StandardError
+    end
     Report = Data.define(:sets, :questions, :clips, :removed)
 
     INDEXES = {"real" => "tocfl_released.json", "bank" => "tocfl_bank.json"}.freeze
@@ -33,7 +34,7 @@ module Huayu
       raise Broken, problems.join("\n") if problems.any?
 
       removed = prune(sets, clips)
-      sets.each { |_row, bundle| place(bundle) }
+      sets.map(&:last).each { |bundle| place(bundle) }
       place_speaking(tasks)
       clips.each { |clip| copy(@kit.join("media", clip), @media.join(clip)) }
       write(@index, {"sets" => sets.map(&:first)})

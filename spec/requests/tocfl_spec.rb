@@ -48,7 +48,7 @@ RSpec.describe "TOCFL" do
 
       expect(response).to(have_http_status(:ok))
       expect(response.headers["Cache-Control"]).to(include("public"))
-      page = Nokogiri::HTML(response.body)
+      page = response.parsed_body
       rows = page.css("tbody tr").map { |row| row.css("td").map { |cell| cell.text.strip } }
       expect(rows.size).to(eq(Huayu::TocflExam::LEVELS.size))
       expect(rows.last).to(include("精通級", "C2", "655", "690"))
@@ -68,7 +68,7 @@ RSpec.describe "TOCFL" do
     it "links the free OCAC course only where the course speaks the language of the edition" do
       linked = Locales::ALL.select do |code|
         get("/#{code}/tocfl/exam")
-        link = Nokogiri::HTML(response.body).at_css("a[href='#{Huayu::TocflExam::FREE_COURSE}']")
+        link = response.parsed_body.at_css("a[href='#{Huayu::TocflExam::FREE_COURSE}']")
         expect(link.text).to(include("來！學華語", "OCAC")) if link
         link
       end

@@ -68,7 +68,7 @@ module Pronunciation
     private
 
     def average
-      scored = skills.select { |s| s.ewma_overall }
+      scored = skills.select(&:ewma_overall)
       return nil if scored.empty?
 
       (scored.sum { |s| s.ewma_overall * s.n } / scored.sum(&:n)).round
@@ -220,11 +220,13 @@ module Pronunciation
     def section_for(bucket, code)
       candidates = [
         CODE_SECTION[code],
-        (bucket[:part] == "tone") ? "tone_#{bucket[:descriptor]["pinyin"]}" : nil,
-        (bucket[:part] == "initial") ? INITIAL_CLASS
-          .find { |_, list| list.include?(bucket[:descriptor]["pinyin"]) }
-          &.first : nil,
-        (bucket[:part] == "final") ? vowel_section(bucket[:descriptor]["pinyin"]) : nil
+        bucket[:part] == "tone" ? "tone_#{bucket[:descriptor]["pinyin"]}" : nil,
+        if bucket[:part] == "initial"
+          INITIAL_CLASS
+            .find { |_, list| list.include?(bucket[:descriptor]["pinyin"]) }
+            &.first
+        end,
+        bucket[:part] == "final" ? vowel_section(bucket[:descriptor]["pinyin"]) : nil
       ].compact
 
       candidates.find { |id| @drills.section(id) }

@@ -87,7 +87,7 @@ module Huayu
         path = AppData.path(PATH)
         return {} unless path.exist?
 
-        path.each_line.each_with_object({}) do |line, found|
+        path.each_line.with_object({}) do |line, found|
           simplified, traditional = line.strip.split(/\s+/, 2)
           next if simplified.blank? || traditional.blank? || simplified.length != 1
 

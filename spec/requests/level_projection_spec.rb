@@ -18,7 +18,7 @@ RSpec.describe "The level next to the study mode" do
   end
 
   it "explains a step up and a step down differently" do
-    @authenticated_user.update!(level: "3")
+    current_user.update!(level: "3")
 
     get(profile_path)
 
@@ -30,14 +30,14 @@ RSpec.describe "The level next to the study mode" do
 
   it "keeps the full dictionary visible whatever the level" do
     rare = create(:lexeme, kind: :word, text: "淼淼")
-    @authenticated_user.update!(level: "zero")
+    current_user.update!(level: "zero")
 
-    expect(Lexeme.visible_to(@authenticated_user)).to(include(rare))
+    expect(Lexeme.visible_to(current_user)).to(include(rare))
   end
 
   it "saves the level from the profile" do
     patch("/profile", params: {user: {level: "3"}})
 
-    expect(@authenticated_user.reload.level).to(eq("3"))
+    expect(current_user.reload.level).to(eq("3"))
   end
 end

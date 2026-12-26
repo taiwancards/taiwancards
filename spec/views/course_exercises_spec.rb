@@ -57,7 +57,7 @@ RSpec.describe "course/_exercises" do
     tiles = task("order").css("[data-course-task-target='chunk']")
 
     expect(tiles.map { |tile| tile.text.strip }).to(eq(%w[臺中 呢 安安 嗎 是 妳 進 也 人]))
-    expect(tiles.map { |tile| tile["lang"] }.uniq).to(eq(["zh-TW"]))
+    expect(tiles.pluck("lang").uniq).to(eq(["zh-TW"]))
   end
 
   it "gives the order task its sentence to check against and a hidden correct sentence to reveal" do
@@ -84,8 +84,8 @@ RSpec.describe "course/_exercises" do
   it "lets every pair be joined, the right column shuffled" do
     node = task("pair")
 
-    expect(node.css("[data-course-task-target='left']").map { |button| button["data-slot"] }).to(eq(%w[0 1]))
-    expect(node.css("[data-course-task-target='right']").map { |button| button["data-slot"] }).to(eq(%w[1 0]))
+    expect(node.css("[data-course-task-target='left']").pluck("data-slot")).to(eq(%w[0 1]))
+    expect(node.css("[data-course-task-target='right']").pluck("data-slot")).to(eq(%w[1 0]))
   end
 
   it "gives every tap target 44 pixels on a phone" do

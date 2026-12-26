@@ -14,7 +14,7 @@ RSpec.describe "Markup shared between readers" do
   def main(path)
     get(path)
     expect(response).to(have_http_status(:ok), path)
-    Nokogiri::HTML5(response.body).at_css("main")
+    response.parsed_body.at_css("main")
   end
 
   def tokens(path)
@@ -86,7 +86,7 @@ RSpec.describe "Markup shared between readers" do
 
     def form_tokens
       get("/en/calendar")
-      Nokogiri::HTML5(response.body).css("form[action='/en/quick_add'] input[name=authenticity_token]").pluck("value")
+      response.parsed_body.css("form[action='/en/quick_add'] input[name=authenticity_token]").pluck("value")
     end
 
     before { %w[年夜飯 紅包].each { |text| create(:lexeme, text:) } }

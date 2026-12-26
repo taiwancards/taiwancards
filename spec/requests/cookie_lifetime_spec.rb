@@ -5,9 +5,9 @@ require "rails_helper"
 RSpec.describe "Cookie lifetime", :no_auth do
   let(:user) { create(:user) }
 
-  def set_cookie_line(name) = Array(response.headers["Set-Cookie"]).flat_map { it.split("\n") }.grep(/\A#{name}=/).sole
+  def cookie_line(name) = Array(response.headers["Set-Cookie"]).flat_map { it.split("\n") }.grep(/\A#{name}=/).sole
 
-  def expiry_of(name) = Time.httpdate(set_cookie_line(name)[/expires=([^;]+)/i, 1])
+  def expiry_of(name) = Time.httpdate(cookie_line(name)[/expires=([^;]+)/i, 1])
 
   def written?(name) = Array(response.headers["Set-Cookie"]).flat_map { it.split("\n") }.grep(/\A#{name}=/).any?
 
@@ -22,7 +22,7 @@ RSpec.describe "Cookie lifetime", :no_auth do
       sign_in(user)
 
       expect(expiry_of(:user_id)).to(be_within(1.minute).of(1.year.from_now))
-      expect(set_cookie_line(:user_id)).to(include("httponly", "samesite=lax"))
+      expect(cookie_line(:user_id)).to(include("httponly", "samesite=lax"))
     end
   end
 

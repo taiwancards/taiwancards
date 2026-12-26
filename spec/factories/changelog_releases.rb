@@ -4,7 +4,7 @@ FactoryBot.define do
   factory(:changelog_release) do
     sequence(:version) { |n| "0.#{n}" }
     released_on { Date.new(2026, 11, 1) }
-    texts { Locales::STORED.to_h { |key| [key, {"items" => "Release #{version} news in #{key}"}] } }
+    texts { Locales::STORED.index_with { |key| {"items" => "Release #{version} news in #{key}"} } }
 
     trait(:published) do
       status { "published" }

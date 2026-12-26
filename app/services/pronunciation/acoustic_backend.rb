@@ -27,10 +27,10 @@ module Pronunciation
       return nil unless @store.available?
 
       samples, rate = decode(audio)
-      return failure("unreadable") if samples.nil? || samples.empty?
+      return failure("unreadable") if samples.blank?
 
       analysis = Acoustic::Features.analyze(samples, rate, speaker_f3: speaker_f3, f0_floor: pitch_floor)
-      expected = syllables.each_with_index.map { |target, index| resolve(target, index, syllables.length) }
+      expected = syllables.map { |target| resolve(target, syllables.length) }
       heard = spans_for(analysis, expected, takes)
       return failure(heard) if heard.is_a?(String)
 
@@ -45,7 +45,7 @@ module Pronunciation
       end
 
       overall = aggregate(graded)
-      sounds = mean(graded.map { |s| s["sounds"] })
+      sounds = mean(graded.pluck("sounds"))
       tone = mean(graded.map { |s| tone_score(s) }) if @tonal
       {
         "takes" => heard.length,
@@ -70,8 +70,8 @@ module Pronunciation
       return nil if samples.blank?
 
       analysis = Acoustic::Features.analyze(samples, rate)
-      expected = syllables.each_with_index.map { |target, index| resolve(target, index, syllables.length) }
-      spans = segment(analysis, expected.length, expected.map { |row| row[:template] })
+      expected = syllables.map { |target| resolve(target, syllables.length) }
+      spans = segment(analysis, expected.length, expected.pluck(:template))
       return nil if spans.is_a?(String)
 
       spans.map { |low, high|
@@ -86,9 +86,10 @@ module Pronunciation
     end
 
     TAKE_SHARE = 0.55
+    private_constant :TAKE_SHARE
 
     def spans_for(analysis, expected, asked)
-      templates = expected.map { |row| row[:template] }
+      templates = expected.pluck(:template)
       count = expected.length
       least = templates.sum { |t| t&.dig("duration_ms", "median").to_f } * TAKE_SHARE
       repeats = Acoustic::Takes.wanted(analysis, count, asked, least_ms: least)
@@ -136,7 +137,7 @@ module Pronunciation
     def allowance(count) = [MAX_UTTERANCE_MS, count * PER_SYLLABLE_MS].max
 
     def flow(analysis, spans, expected)
-      coached(Acoustic::Junctions.score(analysis, spans, expected.map { |row| row[:key] }, store: @store))
+      coached(Acoustic::Junctions.score(analysis, spans, expected.pluck(:key), store: @store))
     end
 
     def read(measured, overall)
@@ -151,9 +152,9 @@ module Pronunciation
 
     def aligner = @aligner ||= Acoustic::Alignment.new
 
-    def resolve(target, index, total)
+    def resolve(target, total)
       key = SyllableKey.for(target, store: @store)
-      norm = @store.norm_for(position: index, total: total)
+      norm = @store.norm_for(total)
       {target:, key:, norm:, template: @store.template(key, norm) || @store.template(key, TemplateStore::CITATION)}
     end
 
@@ -239,15 +240,18 @@ module Pronunciation
     def place_vowels(rows)
       return if speaker_reference_hz
 
-      center = Acoustic::Vowel.speaker_hz(rows.map { |row| row[:features] })
+      center = Acoustic::Vowel.speaker_hz(rows.pluck(:features))
       return if center.nil?
 
       rows.each { |row| Acoustic::Vowel.place(row[:features], center) }
     end
 
     TEMPO_FIELDS = %w[voiced_ms duration_ms].freeze
+    private_constant :TEMPO_FIELDS
     TEMPO_RANGE = (0.6..1.6)
+    private_constant :TEMPO_RANGE
     TEMPO_DEADBAND = 0.1
+    private_constant :TEMPO_DEADBAND
 
     def normalize_tempo(measured)
       rows = measured.reject { |row| row[:absent] }
@@ -288,7 +292,7 @@ module Pronunciation
       axes = axes.reject { |a| a["id"] == "tone" } unless @tonal
 
       scored = analyzer.part_scores(axes)
-      weights = weights_for(key, template, norm, scored.map { |p| p["id"] })
+      weights = weights_for(key, norm, scored.pluck("id"))
       shares = Acoustic::Weights.shares(weights)
       overall = analyzer.weighted_overall(scored, weights)
 
@@ -406,12 +410,13 @@ module Pronunciation
     end
 
     def sound_parts_between(key, rival)
-      slips = Slips.between(key, spelled_zhuyin(key), rival, spelled_zhuyin(rival)).map { |slip| slip["part"] }
+      slips = Slips.between(key, spelled_zhuyin(key), rival, spelled_zhuyin(rival)).pluck("part")
       ids = slips.excluding("tone")
       ids.include?("final") || ids.include?("medial") ? ids | %w[medial final] : ids
     end
 
     PART_ORDER = %w[initial medial final tone].freeze
+    private_constant :PART_ORDER
 
     def zhuyin_of(target, template)
       template["zhuyin"].presence || target["zhuyin"].to_s.delete(Parts::TONE_CHARS).presence
@@ -423,12 +428,12 @@ module Pronunciation
       short = 100 - whole.values.sum
       return whole unless short.positive?
 
-      exact.sort_by { |id, value| -(value - whole[id]) }.first(short).each { |id, _| whole[id] += 1 }
+      exact.sort_by { |id, value| -(value - whole[id]) }.first(short).map(&:first).each { |id| whole[id] += 1 }
       whole
     end
 
     def present_parts(scored, shares, zhuyin, tone)
-      by_id = scored.to_h { |p| [p["id"], p] }
+      by_id = scored.index_by { |p| p["id"] }
       percent = percentages(shares)
       descriptors = Parts.describe(zhuyin) + [tone_descriptor(tone), timbre_descriptor(zhuyin)]
 
@@ -437,10 +442,10 @@ module Pronunciation
         next if id == "tone" && !@tonal
 
         part = by_id[id]
-        level = if !descriptor["present"]
-          "none"
-        else
+        level = if descriptor["present"]
           part ? @verdict.level(id, part["score"]) : "gray"
+        else
+          "none"
         end
 
         descriptor.merge(
@@ -469,7 +474,7 @@ module Pronunciation
       measured = scored.find { |p| p["id"] == "tone" }&.fetch("measured", nil)
       return nil if measured.blank? || measured["curve"].blank?
 
-      measured.slice("curve", "reference", "sigma", "range", "slope", "register")
+      measured.slice("curve", "lift", "reference", "sigma", "band", "range", "slope", "register")
     end
 
     def advisories(axes, lead)
@@ -482,7 +487,7 @@ module Pronunciation
       end
     end
 
-    def weights_for(key, template, norm, present)
+    def weights_for(key, norm, present)
       syllable, tone = Acoustic::Syllables.parse_key(key)
       return Acoustic::Weights::BASE.slice(*present) if syllable.nil?
 

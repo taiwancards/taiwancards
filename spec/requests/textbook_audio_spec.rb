@@ -77,8 +77,10 @@ RSpec.describe "Textbook audio" do
       clip.delete if clip.exist?
       create(:textbook_lesson, vocabulary: [{"name" => "學校", "audio" => name}])
       TextbookLesson.forget_audio_names!
-      allow(Storage::Bucket).to(receive(:configured?).and_return(true))
-      allow(Storage::Bucket).to(receive(:runtime).and_return(instance_double(Storage::Bucket, link: signed)))
+      allow(Storage::Bucket).to(receive_messages(configured?: true,
+                                                 runtime: instance_double(
+                                                   Storage::Bucket, link: signed
+                                                 )))
     end
 
     after { TextbookLesson.forget_audio_names! }
@@ -108,7 +110,7 @@ RSpec.describe "Textbook audio" do
   end
 
   it "keeps the clips off the public file server" do
-    expect(Rails.root.join("public/audio")).not_to(exist)
+    expect(Rails.public_path.join("audio")).not_to(exist)
   end
 
   it "points the lesson page at the gated route, never at a static path" do

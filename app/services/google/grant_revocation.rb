@@ -22,7 +22,7 @@ module Google
 
       Rails.logger.warn("Google grant revocation for user #{@user.id} answered #{response.code}")
       false
-    rescue => e
+    rescue StandardError => e
       Rails.logger.warn("Google grant revocation for user #{@user.id} failed: #{e.class}")
       false
     end

@@ -40,9 +40,11 @@ module ResearchItemsHelpers
 
   def research_group_items(sizes = {}) = Research::Items.new(research_group_rows(sizes))
 
-  def research_cn_items(sizes = {"tw_lost" => 20, "leak_k3" => 20}) = Research::Items.new(
-    research_group_rows(sizes, "cn")
-  )
+  def research_cn_items(sizes = {"tw_lost" => 20, "leak_k3" => 20})
+    Research::Items.new(
+      research_group_rows(sizes, "cn")
+    )
+  end
 
   def use_research_items(**)
     allow(Research::Items).to(receive(:current).with("tw").and_return(research_items(**)))

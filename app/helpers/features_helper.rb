@@ -29,7 +29,8 @@ module FeaturesHelper
     "papers" => :exams
   }.freeze
 
-  OPEN = {"course" => :course_path, "grammar" => :grammar_path, "graded" => :graded_path, "papers" => :exams_path}.freeze
+  OPEN = {"course" => :course_path, "grammar" => :grammar_path, "graded" => :graded_path,
+          "papers" => :exams_path}.freeze
 
   def feature_counts(starts) = COUNTED.transform_values { |section| starts.count(section) }
 

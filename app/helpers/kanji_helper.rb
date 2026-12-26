@@ -2,17 +2,17 @@
 
 module KanjiHelper
   INITIAL_GROUPS = {
-    "bp" => %w[ㄅㄆ b\ p],
+    "bp" => ["ㄅㄆ", "b p"],
     "m" => %w[ㄇ m],
     "f" => %w[ㄈ f],
-    "dt" => %w[ㄉㄊ d\ t],
+    "dt" => ["ㄉㄊ", "d t"],
     "n" => %w[ㄋ n],
     "l" => %w[ㄌ l],
-    "gkh" => %w[ㄍㄎㄏ g\ k\ h],
-    "jqx" => %w[ㄐㄑㄒ j\ q\ x],
-    "zhchsh" => %w[ㄓㄔㄕ zh\ ch\ sh],
+    "gkh" => ["ㄍㄎㄏ", "g k h"],
+    "jqx" => ["ㄐㄑㄒ", "j q x"],
+    "zhchsh" => ["ㄓㄔㄕ", "zh ch sh"],
     "r" => %w[ㄖ r],
-    "zcs" => %w[ㄗㄘㄙ z\ c\ s]
+    "zcs" => ["ㄗㄘㄙ", "z c s"]
   }.freeze
   SUBROWS = {"ジ…" => "subrow_ji", "ニ…" => "subrow_ni"}.freeze
   WORD_BADGES = {

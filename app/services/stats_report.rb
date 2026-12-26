@@ -94,7 +94,6 @@ class StatsReport
   def leeches
     Lexeme
       .joins(:memories)
-      .all
       .where(lexeme_memories: {user_id: @user&.id, lapses: LEECH_LAPSES..})
       .distinct
   end

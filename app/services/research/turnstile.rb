@@ -5,8 +5,8 @@ require "net/http"
 module Research
   class Turnstile
     ORIGIN = "https://challenges.cloudflare.com"
-    SCRIPT = "#{ORIGIN}/turnstile/v0/api.js?render=explicit"
-    VERIFY_URL = "#{ORIGIN}/turnstile/v0/siteverify"
+    SCRIPT = "#{ORIGIN}/turnstile/v0/api.js?render=explicit".freeze
+    VERIFY_URL = "#{ORIGIN}/turnstile/v0/siteverify".freeze
     TEST_SITE_KEY = "1x00000000000000000000AA"
     TEST_SECRET_KEY = "1x0000000000000000000000000000000AA"
     TEST_HOSTNAME = "example.com"
@@ -30,7 +30,7 @@ module Research
 
       answer = JSON.parse(deliver(token).body.to_s)
       answer["success"] == true && answer["hostname"] == expected_hostname(host)
-    rescue => e
+    rescue StandardError => e
       Rails.logger.warn("Turnstile verification failed: #{e.class}")
       false
     end

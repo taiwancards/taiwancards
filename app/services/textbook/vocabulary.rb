@@ -47,10 +47,12 @@ module Textbook
       end
     end
 
-    def lexeme_ids = @lesson
-      .vocabulary
-      .flat_map { |entry| spellings_of(entry).filter_map { |spelling| lexemes[spelling]&.id } }
-      .uniq
+    def lexeme_ids
+      @lesson
+        .vocabulary
+        .flat_map { |entry| spellings_of(entry).filter_map { |spelling| lexemes[spelling]&.id } }
+        .uniq
+    end
 
     def characters
       @characters ||= Lexeme

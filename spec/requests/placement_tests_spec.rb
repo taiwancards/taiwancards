@@ -59,7 +59,7 @@ RSpec.describe "Placement test" do
     allow(Placement::ItemBank).to(receive(:new).and_return(bank))
   end
 
-  def current_test = PlacementTest.where(user: @authenticated_user).order(:created_at, :id).last
+  def current_test = PlacementTest.where(user: current_user).order(:created_at, :id).last
 
   def start(intake = READER) = post("/placement", params: {intake:})
 
@@ -186,7 +186,7 @@ RSpec.describe "Placement test" do
     it "never asks the same question twice" do
       finish_full
 
-      ids = current_test.asked.map { |row| row["id"] }
+      ids = current_test.asked.pluck("id")
       expect(ids.uniq.length).to(eq(ids.length))
     end
   end
@@ -243,7 +243,7 @@ RSpec.describe "Placement test" do
       expect(current_test.result_grade).to(eq(0))
       expect(current_test.asked).to(be_blank)
       get("/placement")
-      expect(Nokogiri::HTML(response.body).text).to(
+      expect(response.parsed_body.text).to(
         include(I18n.t("placement.result_zero"), I18n.t("placement.from_zero"), I18n.t("placement.take_anyway"))
       )
 
@@ -264,7 +264,7 @@ RSpec.describe "Placement test" do
     it "asks a learner who reads no characters nothing about reading" do
       finish_full(NEWCOMER.merge(experience: "some", script: "pinyin"))
 
-      axes = current_test.asked.map { |row| row["axis"] }.uniq
+      axes = current_test.asked.pluck("axis").uniq
       expect(axes).to(include("listening", "listening_sentences"))
       expect(axes).not_to(include("lexis", "characters", "sentences", "grammar", "replies"))
     end
@@ -289,7 +289,7 @@ RSpec.describe "Placement test" do
       end
     end
 
-    def memories = LexemeMemory.owned_by(@authenticated_user)
+    def memories = LexemeMemory.owned_by(current_user)
 
     it "sets the level but marks nothing as known after the quick round only" do
       finish_quick
@@ -297,7 +297,7 @@ RSpec.describe "Placement test" do
       post("/placement/apply", params: {grade: 3})
 
       expect(current_test.reload).to(be_status_applied)
-      expect(@authenticated_user.reload.level).to(eq("3"))
+      expect(current_user.reload.level).to(eq("3"))
       expect(memories).to(be_empty)
       expect(flash[:notice]).to(eq(I18n.t("placement.applied_level")))
     end
@@ -309,7 +309,7 @@ RSpec.describe "Placement test" do
       )
 
       get("/placement")
-      expect(response.body).to(match(/<option selected="selected" value="3">/))
+      expect(response.body).to(include('<option selected="selected" value="3">'))
       post("/placement/apply")
 
       facets = memories.joins(:lexeme).pluck("lexemes.text", :facet).group_by(&:first).transform_values { |rows|
@@ -318,7 +318,7 @@ RSpec.describe "Placement test" do
       expect(facets["級1詞"]).to(eq(%w[listening reading recognition]))
       expect(facets["級3詞"]).to(eq(%w[listening]))
       expect(facets).not_to(have_key("級4詞"))
-      expect(@authenticated_user.reload.level).to(eq("3"))
+      expect(current_user.reload.level).to(eq("3"))
     end
 
     it "shifts both sides when the learner picks another level" do
@@ -335,12 +335,12 @@ RSpec.describe "Placement test" do
     end
 
     it "applies a complete beginner as a beginner and clears earlier untouched seeds" do
-      Placement::Seeder.new(@authenticated_user).call(2)
+      Placement::Seeder.new(current_user).call(2)
       finish_full
 
       post("/placement/apply", params: {grade: 0})
 
-      expect(@authenticated_user.reload.level).to(eq("zero"))
+      expect(current_user.reload.level).to(eq("zero"))
       expect(memories).to(be_empty)
     end
 
@@ -393,10 +393,10 @@ RSpec.describe "Placement test" do
     let(:intake) { {"answers" => READER.transform_keys(&:to_s).merge("variety" => "china")} }
 
     it "labels and explains every kind of question" do
-      test = PlacementTest.create!(user: @authenticated_user, status: :refining, intake:)
+      test = PlacementTest.create!(user: current_user, status: :refining, intake:)
 
       Locales::ALL.each do |code|
-        @authenticated_user.update!(locale: code)
+        current_user.update!(locale: code)
         in_locale(code) do
           SAMPLES.each_key do |axis|
             test.update!(pending: sample_item(axis, 3, 1), asked: [])
@@ -428,10 +428,10 @@ RSpec.describe "Placement test" do
         "skills" => skills,
         "diagnostics" => {"script" => 1.0, "traditional" => 0.0}
       }
-      test = PlacementTest.create!(user: @authenticated_user, status: :estimated, intake:, profile:)
+      test = PlacementTest.create!(user: current_user, status: :estimated, intake:, profile:)
 
       Locales::ALL.each do |code|
-        @authenticated_user.update!(locale: code)
+        current_user.update!(locale: code)
         in_locale(code) do
           test.update!(status: :estimated, result_grade: nil)
           get("/placement")

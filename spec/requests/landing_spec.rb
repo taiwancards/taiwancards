@@ -14,7 +14,7 @@ RSpec.describe "Landing page" do
   it "offers every language as a flag in the navigation, and no switch for the character face anywhere", :no_auth do
     get("/en")
 
-    navigation = Nokogiri::HTML5(response.body).at_css("header")
+    navigation = response.parsed_body.at_css("header")
     flagged = LanguageFlagHelper::FLAGS.keys
     expect(flagged).to(match_array(Locales::ALL))
     expect(flagged).to(eq(%w[en vi id ja de ru]))
@@ -189,7 +189,7 @@ RSpec.describe "Landing page" do
     get(root_path)
 
     expect(response.body).to(include(*I18n.t("landing.hero.heading").map { |line| CGI.escapeHTML(line) }))
-    expect(Nokogiri::HTML5(response.body).text).to(include(I18n.t("landing.hero.lede.variety").last))
+    expect(response.parsed_body.text).to(include(I18n.t("landing.hero.lede.variety").last))
   end
 
   it "carries the app name that the OAuth consent screen is configured with", :no_auth do
@@ -249,12 +249,12 @@ RSpec.describe "Landing page" do
 
     def inside(locale)
       get("/#{locale}")
-      Nokogiri::HTML5(response.body).at_css("#tools")
+      response.parsed_body.at_css("#tools")
     end
 
     it "follows the comparison and opens the course, grammar, the reader and the exam hall" do
       get("/en")
-      sections = Nokogiri::HTML5(response.body).css("main > section")
+      sections = response.parsed_body.css("main > section")
       lesson = starts.first_named_lesson
       index = sections.index { |section| section["id"] == "tools" }
       open = sections[index].css("dl a").pluck("href")

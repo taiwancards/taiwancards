@@ -4,7 +4,7 @@ require "rails_helper"
 
 RSpec.describe Huayu::MoeAudio do
   def with_base(value)
-    previous = ENV["MEDIA_BASE_URL"]
+    previous = ENV.fetch("MEDIA_BASE_URL", nil)
     ENV["MEDIA_BASE_URL"] = value
     described_class.reset!
     yield

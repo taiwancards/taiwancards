@@ -10,7 +10,7 @@ RSpec.describe "Course lessons with written blocks" do
 
   after { Huayu::CourseProgress.forget_words! }
 
-  def page = Nokogiri::HTML(response.body)
+  def page = response.parsed_body
 
   def text_area = page.at_css("[data-controller~='reading']")
 
@@ -98,7 +98,7 @@ RSpec.describe "Course lessons with written blocks" do
     get("/en/course/notice-board")
 
     links = page.css("nav[aria-label='More about this'] a")
-    expect(links.map { |link| link["href"] }).to(
+    expect(links.pluck("href")).to(
       eq(
         [
           "/en/culture#line-app",

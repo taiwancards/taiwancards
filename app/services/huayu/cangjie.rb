@@ -120,6 +120,7 @@ module Huayu
     CANONICAL = SUPERSEDED.merge(PREFERRED).freeze
 
     module_function
+
     def canonical(char, code) = CANONICAL.fetch(char, code)
 
     def radicals(code)

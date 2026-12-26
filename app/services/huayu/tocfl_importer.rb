@@ -49,7 +49,7 @@ module Huayu
         .to_s
         .split(%r{[/／]})
         .filter_map { |form| form.strip.presence }
-        .select { |form| form.match?(HAN) }
+        .grep(HAN)
         .map { |form| [form, pinyin] }
 
       taiwanese(plain)

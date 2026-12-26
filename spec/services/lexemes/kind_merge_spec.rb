@@ -88,7 +88,7 @@ RSpec.describe Lexemes::KindMerge do
 
     merge
 
-    expect(SentenceWord.where(lexeme_id: keeper.id).pluck(:sentence_id)).to(match_array([shared.id, only_loser.id]))
+    expect(SentenceWord.where(lexeme_id: keeper.id).pluck(:sentence_id)).to(contain_exactly(shared.id, only_loser.id))
     expect(SentenceWord.where(lexeme_id: loser.id)).to(be_empty)
   end
 
@@ -106,7 +106,7 @@ RSpec.describe Lexemes::KindMerge do
   it "folds a spelling Taiwan does not use into the usual one, cards, reviews and decks included" do
     keeper = create(:lexeme, kind: :word, text: "接著", meanings: {"en" => "then"})
     loser = create(:lexeme, kind: :word, text: "接着", meanings: {"en" => "next"})
-    both, only = Array.new(2) { create(:user) }
+    both, only = create_list(:user, 2)
     kept = LexemeMemory.create!(user: both, lexeme: keeper, facet: :recognition, activated_at: Time.current)
     [both, only].each do |user|
       LexemeMemory.create!(user:, lexeme: loser, facet: :recognition, activated_at: Time.current)
@@ -119,7 +119,7 @@ RSpec.describe Lexemes::KindMerge do
       kind: :deck,
       name: "Mine",
       cards_count: 1,
-      payload: {"v" => 1, "decks" => [{"name" => "Mine", "items" => [["word", "接着"]]}]}
+      payload: {"v" => 1, "decks" => [{"name" => "Mine", "items" => [%w[word 接着]]}]}
     )
 
     expect(merge.merged).to(eq(0))
@@ -130,7 +130,7 @@ RSpec.describe Lexemes::KindMerge do
     expect(LexemeMemory.where(user: both).ids).to(eq([kept.id]))
     expect(LexemeMemory.where(user: only).pluck(:lexeme_id)).to(eq([keeper.id]))
     expect(deck.collection_items.pluck(:lexeme_id)).to(eq([keeper.id]))
-    expect(shared.reload.payload["decks"].first["items"]).to(eq([["word", "接著"]]))
+    expect(shared.reload.payload["decks"].first["items"]).to(eq([%w[word 接著]]))
     expect(described_class.new(io: StringIO.new).misspelled?).to(be(false))
   end
 
@@ -155,7 +155,7 @@ RSpec.describe Lexemes::KindMerge do
       kind: :deck,
       name: "Mine",
       cards_count: 1,
-      payload: {"v" => 1, "decks" => [{"name" => "Mine", "items" => [["word", "超商"]]}]}
+      payload: {"v" => 1, "decks" => [{"name" => "Mine", "items" => [%w[word 超商]]}]}
     )
 
     merge
@@ -163,7 +163,7 @@ RSpec.describe Lexemes::KindMerge do
     expect(deck.reload.items_count).to(eq(1))
     expect(deck.collection_items.pluck(:lexeme_id)).to(eq([keeper.id]))
     expect(recording.reload.lexeme_id).to(eq(keeper.id))
-    expect(shared.reload.payload["decks"].first["items"]).to(eq([["word", "超商"]]))
-    expect(Decks::Resolver.new(user).call(shared.payload["decks"])).to(eq(["word", "超商"] => keeper.id))
+    expect(shared.reload.payload["decks"].first["items"]).to(eq([%w[word 超商]]))
+    expect(Decks::Resolver.new(user).call(shared.payload["decks"])).to(eq(%w[word 超商] => keeper.id))
   end
 end

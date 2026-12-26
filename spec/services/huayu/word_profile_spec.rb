@@ -16,6 +16,17 @@ RSpec.describe Huayu::WordProfile do
   end
 
   let!(:word) { Lexeme.create!(kind: :word, text: "朋友", meanings: {"en" => "friend", "ru" => "друг"}) }
+  let!(:both_easy) do
+    example("朋友一", difficulty: 100, gdex: 1, meanings: {"en" => "friend one", "ru" => "друг один"})
+  end
+  let!(:both_hard) do
+    example("朋友二", difficulty: 900, gdex: 2, meanings: {"en" => "friend two", "ru" => "друг два"})
+  end
+  let!(:english_only) do
+    example("朋友三", difficulty: 500, gdex: 8, meanings: {"en" => "friend three"})
+  end
+  let!(:untranslated_easy) { example("朋友四", difficulty: 200, gdex: 9) }
+  let!(:untranslated_hard) { example("朋友五", difficulty: 800, gdex: 10) }
 
   def example(text, difficulty:, gdex:, meanings: {})
     sentence = Lexeme.new(kind: :sentence, text:, meanings:)
@@ -32,21 +43,6 @@ RSpec.describe Huayu::WordProfile do
     SentenceWord.create!(sentence:, lexeme: word, gdex:)
     sentence
   end
-
-  let!(:both_easy) do
-    example("朋友一", difficulty: 100, gdex: 1, meanings: {"en" => "friend one", "ru" => "друг один"})
-  end
-
-  let!(:both_hard) do
-    example("朋友二", difficulty: 900, gdex: 2, meanings: {"en" => "friend two", "ru" => "друг два"})
-  end
-
-  let!(:english_only) do
-    example("朋友三", difficulty: 500, gdex: 8, meanings: {"en" => "friend three"})
-  end
-
-  let!(:untranslated_easy) { example("朋友四", difficulty: 200, gdex: 9) }
-  let!(:untranslated_hard) { example("朋友五", difficulty: 800, gdex: 10) }
 
   def texts(locale)
     I18n.with_locale(locale) { described_class.new(word, user: nil).sentences.map(&:text) }

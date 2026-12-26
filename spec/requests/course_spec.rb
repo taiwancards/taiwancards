@@ -12,7 +12,7 @@ RSpec.describe "Course" do
 
   after { Huayu::CourseProgress.forget_words! }
 
-  def page = Nokogiri::HTML(response.body)
+  def page = response.parsed_body
 
   def slots(scope = page) = scope.css("[data-persona-target='slot']")
 
@@ -43,13 +43,13 @@ RSpec.describe "Course" do
       mandarin = page.css(".reading-text [data-persona-slot]")
       english = page.css(".layer-translation [data-persona-slot]")
       expect(mandarin.map { |slot| [slot["data-persona-slot"], slot.css(".base").text] }).to(
-        include(["name", "小華"], ["country", "美國"])
+        include(%w[name 小華], %w[country 美國])
       )
       expect(mandarin.map { |slot| slot.css("rt").map(&:text) }).to(
         include(%w[ㄒㄧㄠˇ ㄏㄨㄚˊ], %w[ㄇㄟˇ ㄍㄨㄛˊ])
       )
       expect(english.map { |slot| [slot["data-persona-slot"], slot.text] }).to(
-        include(["name", "Xiaohua"], ["country", "the United States"])
+        include(%w[name Xiaohua], ["country", "the United States"])
       )
       expect(slots).to(all(satisfy { |slot| slot["data-persona-state"] == "empty" }))
       expect(page.css("h1 [data-persona-slot='name']").text).to(eq("Xiaohua"))
@@ -111,7 +111,7 @@ RSpec.describe "Course" do
     it "offers the countries in four groups" do
       get("/course")
 
-      expect(page.css("select[data-persona-target='country'] optgroup").map { |group| group["data-group"] }).to(
+      expect(page.css("select[data-persona-target='country'] optgroup").pluck("data-group")).to(
         eq(%w[top asia europe world])
       )
     end
@@ -125,7 +125,7 @@ RSpec.describe "Course" do
     expect(labels.first.css(".base").text).to(eq("安安"))
     expect(labels.first.css("rt").map(&:text)).to(eq(%w[ㄢ ㄢ]))
     learner = labels[1].at_css("[data-persona-slot='name']")
-    expect([learner["data-persona-lang"], learner.css(".base").text]).to(eq(["zh", "小華"]))
+    expect([learner["data-persona-lang"], learner.css(".base").text]).to(eq(%w[zh 小華]))
     expect(page.text).not_to(include("Ан-ан:"))
   end
 
@@ -183,7 +183,7 @@ RSpec.describe "Course" do
 
     words = page.at_css("#lesson-words")
     expect(words.css("[role='tab'], [role='tablist'], [data-controller~='tabs']")).to(be_empty)
-    expect(words.css("section[id^='words-']").map { |tier| tier["id"] }).to(eq(%w[words-list words-life words-later]))
+    expect(words.css("section[id^='words-']").pluck("id")).to(eq(%w[words-list words-life words-later]))
     expect(
       words.css("section[id^='words-'] h3").map { |heading|
         [heading.children.first.text.strip, heading.at_css("span").text]
@@ -225,9 +225,9 @@ RSpec.describe "Course" do
     get("/course/hello")
 
     tasks = page.css("[data-controller='course-task']")
-    expect(tasks.map { |task| task["data-course-task-kind-value"] }).to(eq(%w[situation cloze]))
+    expect(tasks.pluck("data-course-task-kind-value")).to(eq(%w[situation cloze]))
     expect(tasks.first.text).to(include(I18n.t("course.tasks.situation"), "Someone thanks you."))
-    expect(tasks.last.css("[data-course-task-target='note'] a").map { |link| link["href"] }).to(
+    expect(tasks.last.css("[data-course-task-target='note'] a").pluck("href")).to(
       include("/en/grammar/ma")
     )
   end
@@ -241,14 +241,14 @@ RSpec.describe "Course" do
   end
 
   describe "the rating at the end of a lesson" do
-    def frame = Nokogiri::HTML(response.body).at_css("turbo-frame#course-feedback")
+    def frame = response.parsed_body.at_css("turbo-frame#course-feedback")
 
     it "keeps one tap of a rating per learner and lesson and marks the chosen one" do
       post("/course/hello/feedback", params: {rating: "partly"})
       post("/course/hello/feedback", params: {rating: "unclear"})
 
       expect(CourseFeedback.where(user: current_user, slug: "hello").pluck(:rating)).to(eq(["unclear"]))
-      expect(frame.css("button[aria-pressed='true']").map { |button| button["value"] }).to(eq(["unclear"]))
+      expect(frame.css("button[aria-pressed='true']").pluck("value")).to(eq(["unclear"]))
     end
 
     it "keeps an optional note about a mistake next to the rating and thanks for it" do
@@ -270,7 +270,7 @@ RSpec.describe "Course" do
       get("/course/hello")
 
       buttons = page.css("#lesson-exercises turbo-frame#course-feedback button[name=rating]")
-      expect(buttons.map(&:text).map(&:squish)).to(
+      expect(buttons.map { |node| node.text.squish }).to(
         eq(%w[clear partly unclear].map { |key| I18n.t("course.feedback.#{key}") })
       )
       expect(page.at_css("#lesson-exercises turbo-frame#course-feedback summary").text.squish).to(
@@ -325,7 +325,7 @@ RSpec.describe "Course" do
       get("/course/hello")
 
       expect(response.body).not_to(match(/\{(?:name|country|age)/))
-      expect(slots.map { |slot| slot["data-persona-state"] }.uniq).to(eq(["empty"]))
+      expect(slots.pluck("data-persona-state").uniq).to(eq(["empty"]))
       expect(page.css(".reading-text [data-persona-slot='name']").map { |slot| slot.css(".base").text }.uniq).to(
         eq(["小華"])
       )
@@ -364,7 +364,7 @@ RSpec.describe "Course" do
       get("/course/countries/de")
 
       rows = response.parsed_body
-      expect(rows.map { |row| row["code"] }).to(eq(%w[TW JP DE AD AT]))
+      expect(rows.pluck("code")).to(eq(%w[TW JP DE AD AT]))
       expect(rows.first).to(
         include("zh" => "臺灣", "en" => "Taiwan", "name" => "Taiwan", "from" => "aus Taiwan", "group" => "top")
       )
@@ -373,7 +373,7 @@ RSpec.describe "Course" do
     it "sorts the unranked countries by their name in each language" do
       get("/course/countries/ru")
 
-      expect(response.parsed_body.map { |row| row["name"] }.last(2)).to(eq(%w[Австрия Андорра]))
+      expect(response.parsed_body.pluck("name").last(2)).to(eq(%w[Австрия Андорра]))
       expect(response.parsed_body.find { |row| row["code"] == "DE" }).to(include("in" => "в Германии"))
     end
 
@@ -495,7 +495,7 @@ RSpec.describe "Course" do
 
   it "counts one day of lessons as one day" do
     Huayu::CourseLessons.lessons.first(2).each do |lesson|
-      CourseCompletion.record(user: @authenticated_user, slug: lesson.slug, score: 1, total: 1)
+      CourseCompletion.record(user: current_user, slug: lesson.slug, score: 1, total: 1)
     end
 
     get("/course/progress")

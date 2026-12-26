@@ -139,7 +139,7 @@ en:
     related:
       heading: "Related links"
   glossary_labels:
-    fsrs: FSRS-6
+    fsrs: FSRS-7
     tocfl: TOCFL
     tbcl: TBCL
     zhuyin: zhuyin
@@ -495,7 +495,7 @@ en:
       games: "Board games in Taiwanese Mandarin — the terms, the rules, the table talk."
       profile: "Locale, zhuyin position, mobile tabs, level, export and backup."
       progress: "The summary, review history, memory strength by facet, and the leech list."
-      settings-edit: "Your own FSRS parameters — retention, maximum interval, learning steps."
+      settings-edit: "Your study pace and daily limits: how often words come back, how many reviews and new words a day."
     tones_drill: Tones by ear
   phrase_drills:
     title: Phrases
@@ -1543,8 +1543,24 @@ en:
   settings:
     title: Settings
     updated: Settings saved.
+    pace: "Study pace"
+    pace_note: "Each card follows the new pace from its next review."
+    paces:
+      calm:
+        name: "Calm"
+        hint: "Fewer reviews a day. You forget a little more, but it is easier to keep going."
+      steady:
+        name: "Regular"
+        hint: "A good balance for most people."
+      exam:
+        name: "Before an exam"
+        hint: "Words come back more often, so you remember more by the day of the test. Expect noticeably more reviews."
+      exact:
+        name: "My own number"
+        hint: "The share of cards you want to recall when their turn comes, from 0.7 to 0.99."
+    daily_review_limit: "Reviews per day"
+    daily_review_limit_hint: "When you reach this number, the rest waits until tomorrow. If more than this has piled up, you get half as many new words until you catch up."
     desired_retention: Desired retention
-    desired_retention_hint: Probability of recall FSRS aims for at review time. Higher = more frequent reviews. Default 0.9.
     daily_new_limit: New words per day
     daily_new_limit_hint: "The most words, characters or grammar points you meet for the first time in a day — a ceiling, not a target. Each one later opens more cards of its own, such as reading and listening. 0 means nothing new."
     session_size: Cards per sitting
@@ -2100,7 +2116,13 @@ en:
       draw: Draw
       pinyin_hint: Type the letters yourself; tap here for the tone marks.
       done: Done
+  activerecord:
+    attributes:
+      study_plan:
+        target_date: Exam date
   errors:
+    messages:
+      must_be_future: "must be later than today"
     not_found:
       title: Page not found
       hint: That address looks like a typo. The dictionary covers the core of Taiwanese Mandarin — check the spelling and try again.
@@ -3104,7 +3126,7 @@ en:
     today_title: Today's deck
     today_counts: "%{due} due for review · %{fresh} new"
     today_button: Study today's deck
-    overload: That's %{count} cards for today — a lot piled up. Push your target date back in the plan to spread it out, or power through.
+    overload: "%{count} cards are waiting — a lot piled up. You'll get at most %{limit} reviews a day, and half as many new words until you catch up."
     stat:
       total: to learn
       known: known
@@ -3223,6 +3245,7 @@ en:
     quota_title: "Today's set is done"
     quota_title_more: "Today's set is done — %{multiple}x over"
     quota_body: "%{count} new words today against a target of %{quota}."
+    reviews_body: "Reviews today: %{count}, your daily limit is %{limit}. The rest will wait until tomorrow."
     quota_warning: Spacing works better in short daily sittings than in one long run. Keep going if you want to — nothing stops you.
     continue: "Continue with the next %{count}"
     continue_anyway: Continue anyway
@@ -3731,12 +3754,13 @@ en:
       unihan: "The Unicode Han database: stroke counts, plus the Japanese readings, new character forms and the jōyō and jinmeiyō lists the Japanese edition is built on. © 1991–2026 Unicode, Inc., under the Unicode License V3."
       opencc: The STCharacters table, used to convert simplified characters into traditional ones when you paste in text. Every substitution it makes is listed back to you. Its Japanese variant tables (JPVariants, JPShinjitaiCharacters) pair Taiwan's characters with their Japanese forms for the Japanese edition.
       cangjie_table: "The fifth-generation Cangjie code table, 單字碼表《五倉世紀》 from chinesecj.com. We take the Big5 characters from it; ambiguous codes were worked through and refined by us."
-      fsrs: "The FSRS spaced repetition algorithm. Our scheduler is a Ruby port of py-fsrs with its default parameters."
+      fsrs: "The FSRS-7 spaced repetition algorithm. Our scheduler is a Ruby port with the official default parameters."
       g2pw: "A model for reading characters that have more than one pronunciation. It ran offline on our side: it suggested readings for terms the Ministry of Education dictionaries have no entry for, and the order of readings in dictionary entries. It is not part of the app."
       ckip: "Named-entity recognition from Academia Sinica. It ran offline on our side: we used it to build the list of names that helps split text into words. It is not part of the app."
       interface: "The interface runs on these: navigation without page reloads, tooltips, icons and styling."
       roboto: The interface face, used for Latin text and for pinyin. Self-hosted rather than loaded from Google, so no request leaves for a third party when you open a page.
       noto_sans_tc: The fallback face for traditional characters the kaishu face does not cover. Also self-hosted.
+      noto_sans_jp: The Japanese text in the Japanese edition of the printable character tables.
       tw_kai: "Taiwan's own kaishu brush face from the CNS11643 全字庫, published by 數位發展部. The site sets its characters in this face, and its 臺 outline is what the site logo is drawn from. We ship a subset of it: the file is reduced to the characters this app actually uses, and the logo embeds outlines taken from it, so the copy here is modified rather than original."
       taipei_sans: "The sans-serif face for characters, which you can choose in your profile. Made by JT Foundry from Source Han Sans. We ship a subset in regular and bold: the files are reduced to the characters this app actually uses, so the copy here is modified rather than original."
       font_sliced: "A font for characters that you can choose in your profile. We ship a subset: the files are reduced to the characters this app actually uses, so the copy here is modified rather than original."
@@ -4895,7 +4919,7 @@ en:
         configurable: configurable
         built_in: built in
         addons: add-ons
-        fsrs6: FSRS-6
+        fsrs7: FSRS-7
         fsrs_builtin: FSRS built in
         no_charge: no charge
         freemium: freemium

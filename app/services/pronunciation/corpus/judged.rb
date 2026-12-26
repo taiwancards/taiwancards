@@ -18,7 +18,7 @@ module Pronunciation
 
         {
           "n" => points.length,
-          "recordings" => points.map { |point| point[:recording] }.uniq.length,
+          "recordings" => points.pluck(:recording).uniq.length,
           "accepted" => points.count { |point| point[:label] },
           "rejected" => points.count { |point| !point[:label] },
           "rescored" => @rescore,
@@ -68,9 +68,8 @@ module Pronunciation
             "cells" => Hash(syllable["cells"]).transform_values { |cell| cell["score"] }.compact
           }
         end
-
-      rescue StandardError => error
-        @io&.puts("  #{recording.id}: #{error.class}")
+      rescue StandardError => e
+        @io&.puts("  #{recording.id}: #{e.class}")
         nil
       end
 
@@ -106,14 +105,14 @@ module Pronunciation
 
       def disagreements(points)
         points
-          .select { |point| (point[:level] == "green") != point[:label] }
+          .reject { |point| (point[:level] == "green") == point[:label] }
           .group_by { |point| point[:label] ? "harsh" : "lenient" }
           .transform_values { |group| group.map { |point| point[:key] }.tally.sort_by { |_, n| -n }.first(10).to_h }
       end
 
       def blamed(points)
         points
-          .select { |point| (point[:level] == "green") != point[:label] }
+          .reject { |point| (point[:level] == "green") == point[:label] }
           .group_by { |point| point[:label] ? "harsh" : "lenient" }
           .transform_values { |group|
             group.filter_map { |point| weakest(point) }.tally.sort_by { |_, n| -n }.to_h

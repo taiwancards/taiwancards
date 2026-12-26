@@ -38,6 +38,6 @@ RSpec.describe Huayu::SongVocabularyImporter do
     importer.call
     before = Lexeme.count
 
-    expect { importer.call }.not_to(change { Lexeme.count }.from(before))
+    expect { importer.call }.not_to(change(Lexeme, :count).from(before))
   end
 end

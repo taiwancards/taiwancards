@@ -21,9 +21,15 @@ RSpec.describe "Handwriting and stroke data" do
     it "serves hanzi-writer stroke JSON for a known character" do
       get("/characters/#{CGI.escape("一")}/strokes")
       expect(response).to(have_http_status(:ok))
-      data = JSON.parse(response.body)
+      data = response.parsed_body
       expect(data["strokes"]).to(be_an(Array).and(be_present))
       expect(data["medians"]).to(be_an(Array).and(be_present))
+    end
+
+    it "lets a guest's browser keep the strokes for a year", :no_auth do
+      get("/characters/#{CGI.escape("一")}/strokes", headers: {"Accept" => "*/*"})
+
+      expect(response.headers["Cache-Control"]).to(include("max-age=#{1.year.to_i}", "public"))
     end
 
     it "serves the same stroke JSON with and without a version in the address" do
@@ -38,7 +44,7 @@ RSpec.describe "Handwriting and stroke data" do
     it "serves stroke JSON to a reader whose interface writes Han" do
       get("/characters/#{CGI.escape("在")}/strokes", params: {locale: "ja"})
       expect(response).to(have_http_status(:ok))
-      expect(JSON.parse(response.body)["character"]).to(eq("在"))
+      expect(response.parsed_body["character"]).to(eq("在"))
     end
 
     it "returns stroke data as UTF-8 text" do

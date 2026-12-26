@@ -15,7 +15,7 @@ module Pronunciation
       def initialize(dirs: DIRS, base: nil)
         home = base || TemplateStore.instance.root
         @files = dirs
-        @roots = dirs.keys.to_h { |dir| [dir, File.join(home, dir)] }
+        @roots = dirs.keys.index_with { |dir| File.join(home, dir) }
       end
 
       attr_reader :roots
@@ -42,7 +42,7 @@ module Pronunciation
           data.fetch("tokens", {}).each do |key, tokens|
             tokens.each do |token|
               settled = settle(key, token)
-              next if only && !only.include?(settled)
+              next if only&.exclude?(settled)
 
               grouped[token["path"]] << token.merge("_key" => settled)
             end

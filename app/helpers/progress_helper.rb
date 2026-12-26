@@ -3,7 +3,8 @@
 module ProgressHelper
   ACTIVITY_SHADES = %w[bg-muted bg-emerald-500/30 bg-emerald-500/55 bg-emerald-500/80 bg-emerald-500].freeze
   REST_MARK = "inset-ring-2 inset-ring-emerald-600/70"
-  STREAK_STATUSES = {done: "stats.streak_today", pending: "stats.streak_pending", resting: "stats.streak_resting"}.freeze
+  STREAK_STATUSES = {done: "stats.streak_today", pending: "stats.streak_pending",
+                     resting: "stats.streak_resting"}.freeze
 
   def activity_shade(count, peak)
     return ACTIVITY_SHADES.first if count.zero?

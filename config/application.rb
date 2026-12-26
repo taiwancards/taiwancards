@@ -39,9 +39,9 @@ module Taiwancards
 
     config.assets.compilers.unshift(["text/css", FontUrlCompiler])
 
-    config.active_record.encryption.primary_key = ENV["ACTIVE_RECORD_ENCRYPTION_PRIMARY_KEY"]
-    config.active_record.encryption.deterministic_key = ENV["ACTIVE_RECORD_ENCRYPTION_DETERMINISTIC_KEY"]
-    config.active_record.encryption.key_derivation_salt = ENV["ACTIVE_RECORD_ENCRYPTION_KEY_DERIVATION_SALT"]
+    config.active_record.encryption.primary_key = ENV.fetch("ACTIVE_RECORD_ENCRYPTION_PRIMARY_KEY", nil)
+    config.active_record.encryption.deterministic_key = ENV.fetch("ACTIVE_RECORD_ENCRYPTION_DETERMINISTIC_KEY", nil)
+    config.active_record.encryption.key_derivation_salt = ENV.fetch("ACTIVE_RECORD_ENCRYPTION_KEY_DERIVATION_SALT", nil)
 
     config.solid_errors.enabled = Rails.env.production?
 
@@ -82,7 +82,7 @@ module Taiwancards
           }
         ],
         [
-          %r{\A/#{SharedAssets::PACKS}/#{SharedAssets::MANIFEST}\z},
+          %r{\A/#{SharedAssets::PACKS}/#{SharedAssets::MANIFEST}\z}o,
           {"cache-control" => SharedAssets::MANIFEST_CACHE_CONTROL}
         ]
       ]

@@ -7,7 +7,7 @@ RSpec.describe "everything the app can do, on the landing", :no_auth do
 
   def page_in(locale)
     get("/#{locale}")
-    Nokogiri::HTML5(response.body)
+    response.parsed_body
   end
 
   it "lists the seven numbered sections with the live counts, in every language" do

@@ -13,7 +13,8 @@ module Deploy
     SETTINGS_SQL = "SELECT data FROM settings ORDER BY id LIMIT 1"
     FINGERPRINT_KEYS = %w[sync_fingerprints profile_vocabulary].freeze
 
-    Refused = Class.new(StandardError)
+    class Refused < StandardError
+    end
     Report = Data.define(:plans, :cascade) do
       def empty? = plans.all?(&:empty?)
 
@@ -28,7 +29,7 @@ module Deploy
       )
     end
 
-    def self.cascade? = ActiveModel::Type::Boolean.new.cast(ENV["CASCADE"]).present?
+    def self.cascade? = ActiveModel::Type::Boolean.new.cast(ENV.fetch("CASCADE", nil)).present?
 
     def initialize(mirror_url:, prod_url:, io: $stdout, snapshot: Rails.root.join(SNAPSHOT))
       @mirror_url = mirror_url
@@ -74,10 +75,10 @@ module Deploy
 
     def push(cascade: false)
       report = plan(cascade:)
-      return report if report.empty?
-
       mirror = connect(@mirror_url)
       prod = connect(@prod_url)
+      return hand_over_fingerprints(report, mirror, prod) if report.empty?
+
       diff = ContentDiff.new(source: mirror, target: prod)
 
       prod.transaction do
@@ -130,6 +131,12 @@ module Deploy
       ContentTables::ORDERED.each { |table| diff.verify!(table) }
     end
 
+    def hand_over_fingerprints(report, mirror, prod)
+      merge_settings(mirror, prod)
+      @io.puts("push: production already carries the mirror content, fingerprints handed over")
+      report
+    end
+
     def copy_settings(from, to)
       data = from.exec(SETTINGS_SQL).getvalue(0, 0)
       return if data.nil?
@@ -140,9 +147,9 @@ module Deploy
           [data]
         )
         .cmd_tuples
-      if touched.zero?
-        to.exec_params("INSERT INTO settings (data, created_at, updated_at) VALUES ($1, now(), now())", [data])
-      end
+      return unless touched.zero?
+
+      to.exec_params("INSERT INTO settings (data, created_at, updated_at) VALUES ($1, now(), now())", [data])
     end
 
     def merge_settings(from, to)
@@ -155,8 +162,8 @@ module Deploy
 
     def stats(connection)
       connection.exec("SELECT pg_stat_clear_snapshot()")
-      connection.exec(STATS_SQL).each_with_object({}) do |row, memo|
-        memo[row["relname"]] = [row["n_tup_ins"], row["n_tup_upd"], row["n_tup_del"]].map(&:to_i)
+      connection.exec(STATS_SQL).to_h do |row|
+        [row["relname"], [row["n_tup_ins"], row["n_tup_upd"], row["n_tup_del"]].map(&:to_i)]
       end
     end
 
@@ -179,8 +186,8 @@ module Deploy
       strays = stats(mirror).select do |name, counts|
         earlier = before.fetch(name, counts)
         counts != earlier &&
-          !ContentTables.names.include?(name) &&
-          !ContentTables::BOOKKEEPING.include?(name) &&
+          ContentTables.names.exclude?(name) &&
+          ContentTables::BOOKKEEPING.exclude?(name) &&
           !follows_deleted_lexemes?(name, counts, earlier)
       end
 
@@ -197,8 +204,8 @@ module Deploy
 
     def check_untouched_production(diff, prod, snapshot)
       expected = snapshot.fetch("digests")
-      drifted = ContentTables::ORDERED.map(&:name).select { |name|
-        diff.digest(prod, ContentTables.find(name)) != expected[name]
+      drifted = ContentTables::ORDERED.map(&:name).reject { |name|
+        diff.digest(prod, ContentTables.find(name)) == expected[name]
       }
       return if drifted.empty?
 
@@ -223,9 +230,10 @@ module Deploy
     def check_cascade(report, cascade)
       return if report.cascade.empty? || cascade
 
+      tables = report.cascade.keys.join(", ")
       raise(
         Refused,
-        "deleted lexemes are still referenced by #{report.cascade.keys.join(", ")}; rerun with CASCADE=yes to remove those rows too"
+        "deleted lexemes are still referenced by #{tables}; rerun with CASCADE=yes to remove those rows too"
       )
     end
 

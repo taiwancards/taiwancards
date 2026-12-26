@@ -1,0 +1,38 @@
+inherit_from: .rubocop.yml
+
+Layout:
+  Enabled: false
+Lint/UselessAssignment:
+  Enabled: false
+Lint/UnusedBlockArgument:
+  Enabled: false
+Naming/VariableNumber:
+  Enabled: false
+Performance/CollectionLiteralInLoop:
+  Enabled: false
+Rails/OutputSafety:
+  Enabled: false
+Style/CaseLikeIf:
+  Enabled: false
+Style/CollectionQuerying:
+  Enabled: false
+Style/CombinableLoops:
+  Enabled: false
+Style/HashEachMethods:
+  Enabled: false
+Style/InverseMethods:
+  Enabled: false
+Style/NegatedIfElseCondition:
+  Enabled: false
+Style/NestedTernaryOperator:
+  Enabled: false
+Style/RedundantParentheses:
+  Enabled: false
+Style/RedundantLineContinuation:
+  Enabled: false
+Style/SafeNavigation:
+  Enabled: false
+Style/StringConcatenation:
+  Enabled: false
+Style/StringLiterals:
+  Enabled: false

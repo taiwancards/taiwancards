@@ -8,8 +8,8 @@ module ContactHelper
     safe_join(text.each_char.flat_map { |char| [veiled_character(char), veiled_decoy(random)] }.compact)
   end
 
-  def veiled_mail(address, **options)
-    tag.a(veiled(address), **options, data: {controller: "veil", veil_code_value: veiled_code(address)})
+  def veiled_mail(address, **)
+    tag.a(veiled(address), **, data: {controller: "veil", veil_code_value: veiled_code(address)})
   end
 
   private

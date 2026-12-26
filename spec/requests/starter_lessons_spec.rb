@@ -31,7 +31,7 @@ RSpec.describe "Starter lessons" do
     }
   end
 
-  def page = Nokogiri::HTML(response.body)
+  def page = response.parsed_body
 
   before { use_starter_fixture }
 
@@ -121,7 +121,7 @@ RSpec.describe "Starter lessons" do
     get("/starter/hello")
 
     expect(response.body).to(include("Third tone: low", "Two third tones in a row", "ㄋㄧˊ ㄏㄠˇ"))
-    expect(response.body.scan(/data-card-speech-target="syllable".*?<\/div>/m).last).to(include("ㄏㄠˇ"))
+    expect(response.body.scan(%r{data-card-speech-target="syllable".*?</div>}m).last).to(include("ㄏㄠˇ"))
     expect(response.body).to(include("data-card-speech-silence-ms-value"))
   end
 
@@ -179,7 +179,7 @@ RSpec.describe "Starter lessons" do
 
   it "brings back the learner's weakest symbols once a lesson has no new ones" do
     strong = {"streak" => 5, "seen" => 5, "correct" => 5}
-    mastery = %w[ㄋ ㄧ ㄏ ㄠ ㄗ ㄞ ㄐ ㄢ].to_h { |symbol| [symbol, strong] }
+    mastery = %w[ㄋ ㄧ ㄏ ㄠ ㄗ ㄞ ㄐ ㄢ].index_with { |_symbol| strong }
     user.update!(
       prefs: user.prefs.merge("zhuyin_mastery" => mastery.merge("ㄏ" => {"streak" => 0, "seen" => 4, "correct" => 1}))
     )

@@ -15,6 +15,14 @@ RSpec.describe "Corpus search" do
         attribution: "Corpus."
       )
   end
+  let!(:xuexiao) { word("學校", "xuéxiào", "ㄒㄩㄝˊ ㄒㄧㄠˋ", score: 5, meaning: "school") }
+
+  before {
+    word("老師", "lǎoshī", "ㄌㄠˇ ㄕ", score: 6, meaning: "teacher")
+    sentence("我們學校很大。", %w[我們 學校 很 大 。], meaning: "Our school is big.")
+    sentence("學校有老師。", %w[學校 有 老師 。], meaning: "The school has teachers.")
+    sentence("我喜歡貓。", %w[我 喜歡 貓 。], meaning: "I like cats.")
+  }
 
   def word(text, pinyin, zhuyin, score:, meaning: "meaning", kind: :word, data: {})
     create(
@@ -49,15 +57,6 @@ RSpec.describe "Corpus search" do
     lexeme
   end
 
-  let!(:xuexiao) { word("學校", "xuéxiào", "ㄒㄩㄝˊ ㄒㄧㄠˋ", score: 5, meaning: "school") }
-  let!(:laoshi) { word("老師", "lǎoshī", "ㄌㄠˇ ㄕ", score: 6, meaning: "teacher") }
-
-  before do
-    sentence("我們學校很大。", %w[我們 學校 很 大 。], meaning: "Our school is big.")
-    sentence("學校有老師。", %w[學校 有 老師 。], meaning: "The school has teachers.")
-    sentence("我喜歡貓。", %w[我 喜歡 貓 。], meaning: "I like cats.")
-  end
-
   describe "the dictionary mode" do
     it "finds an entry by hanzi, by pinyin and by zhuyin" do
       {q: "學校", pinyin: "xue2xiao4", zhuyin: "ㄒㄩㄝˊㄒㄧㄠˋ"}.each do |field, value|
@@ -87,7 +86,7 @@ RSpec.describe "Corpus search" do
 
   describe "the sentence mode" do
     def concordance_lines
-      Nokogiri::HTML5(response.body).css("mark").map { |node| node.parent.text.strip }
+      response.parsed_body.css("mark").map { |node| node.parent.text.strip }
     end
 
     it "returns sentences with the word marked in them" do
@@ -95,7 +94,7 @@ RSpec.describe "Corpus search" do
 
       expect(response).to(have_http_status(:ok))
       expect(concordance_lines).to(include("我們學校很大。").or(include("學校有老師。")))
-      expect(Nokogiri::HTML5(response.body).css("mark").map(&:text)).to(all(eq("學校")))
+      expect(response.parsed_body.css("mark").map(&:text)).to(all(eq("學校")))
     end
 
     it "asks for every word at once when the query holds several" do
@@ -120,7 +119,7 @@ RSpec.describe "Corpus search" do
       12.times { |index| sentence("學校#{index}好。", ["學校", "好", "。"], difficulty: 10 + index) }
 
       get("/search", params: {q: "學校", sentences: "1"})
-      rows = Nokogiri::HTML5(response.body).css("mark").size
+      rows = response.parsed_body.css("mark").size
       expect(rows).to(be <= 10)
       expect(response.body).to(include(I18n.t("words.page", page: 1, pages: 2)))
     end
@@ -181,7 +180,7 @@ RSpec.describe "Corpus search" do
 
   describe "the reading fields in sentence mode" do
     def concordance_lines
-      Nokogiri::HTML5(response.body).css("mark").map { |node| node.parent.text.strip }
+      response.parsed_body.css("mark").map { |node| node.parent.text.strip }
     end
 
     it "reaches the sentences through a word typed as pinyin or as zhuyin" do

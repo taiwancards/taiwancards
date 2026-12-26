@@ -6,7 +6,7 @@ module Textbook
     ASIDE = /[()（）=＝]/
 
     def initialize(progress: nil)
-      @progress = progress || -> (*) { }
+      @progress = progress || -> (*) {}
       @upserter = Lexemes::Upserter.new
       @characters = {}
     end
@@ -100,7 +100,7 @@ module Textbook
           pos: entry["category"],
           source:
         )
-        han = text.chars.select { |char| char.match?(HAN) }
+        han = text.chars.grep(HAN)
         @upserter.link(lexeme, characters_of(text, source), readings: character_readings(han, spoken))
       end
 
@@ -116,7 +116,7 @@ module Textbook
     end
 
     def characters_of(text, source)
-      text.chars.select { |char| char.match?(HAN) }.map do |char|
+      text.chars.grep(HAN).map do |char|
         @characters[char] ||= @upserter.character(char, source:)
       end
     end
@@ -125,7 +125,7 @@ module Textbook
       syllables = Huayu::Zhuyin.syllabify(pinyin)
       return [] if syllables.nil? || syllables.length != han_chars.length
 
-      syllables.map { |syllable| syllable["pinyin"] }
+      syllables.pluck("pinyin")
     end
 
     def aggregate_character_readings

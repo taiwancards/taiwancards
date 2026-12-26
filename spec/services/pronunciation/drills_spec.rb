@@ -3,6 +3,8 @@
 require "rails_helper"
 
 RSpec.describe Pronunciation::Drills do
+  subject(:drills) { described_class.new(root) }
+
   let(:root) { Dir.mktmpdir }
   let(:payload) do
     {
@@ -45,10 +47,8 @@ RSpec.describe Pronunciation::Drills do
     described_class.reset!
   end
 
-  subject(:drills) { described_class.new(root) }
-
   it "leaves thin sections out of the solid ones" do
-    expect(drills.solid_sections.map { |s| s["id"] }).to(eq(["aspiration"]))
+    expect(drills.solid_sections.pluck("id")).to(eq(["aspiration"]))
   end
 
   it "approves only syllables that appear in some section" do

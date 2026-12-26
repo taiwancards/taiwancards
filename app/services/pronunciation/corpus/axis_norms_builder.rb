@@ -31,16 +31,16 @@ module Pronunciation
         @io&.puts("Axis scales over #{keys.length} syllables of the '#{@part}' split")
         chunks = FanOut.map(keys, io: @io) { |chunk| tally(chunk) }
 
-        positive = merge(chunks.map { |c| c[:positive] })
-        negative = merge(chunks.map { |c| c[:negative] })
-        axes = positive.keys.sort.to_h { |id| [id, scale(positive[id], negative[id])] }
+        positive = merge(chunks.pluck(:positive))
+        negative = merge(chunks.pluck(:negative))
+        axes = positive.keys.sort.index_with { |id| scale(positive[id], negative[id]) }
 
         {
           "generated_at" => Time.current.utc.iso8601,
           "split" => @part,
           "n_keys" => keys.length,
           "axes" => axes,
-          "contrast_check" => PARTS.to_h { |part| [part, compare_sources(part, axes)] }.compact
+          "contrast_check" => PARTS.index_with { |part| compare_sources(part, axes) }.compact
         }
       end
 
@@ -130,7 +130,7 @@ module Pronunciation
         best = own.filter_map { |axis| axis["auc"] }.max
 
         {
-          "wins" => (best.nil? || contrast["auc"] > best) ? "contrast" : "axis",
+          "wins" => best.nil? || contrast["auc"] > best ? "contrast" : "axis",
           "contrast_auc" => contrast["auc"],
           "axis_auc" => best
         }
@@ -169,7 +169,7 @@ module Pronunciation
         end
 
         last = (hist.keys.max * STEP).round(3)
-        QUANTILES.keys.to_h { |name| [name, found[name] || last] }.merge("n" => total)
+        QUANTILES.keys.index_with { |name| found[name] || last }.merge("n" => total)
       end
     end
   end

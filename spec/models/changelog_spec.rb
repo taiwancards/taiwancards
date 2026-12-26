@@ -5,7 +5,7 @@ require "rails_helper"
 RSpec.describe ChangelogRelease do
   def texts(**by_key) = by_key.to_h { |key, items| [key.to_s, {"items" => items}] }
 
-  let(:complete) { Locales::STORED.to_h { |key| [key, "Line in #{key}"] } }
+  let(:complete) { Locales::STORED.index_with { |key| "Line in #{key}" } }
 
   describe "states" do
     it "starts as a draft without a publication time" do
@@ -257,7 +257,7 @@ RSpec.describe Changelog do
       newcomer = User.create!(email: "fresh@example.com", password: "password12")
 
       expect(newcomer.changelog_seen_version).to(be_nil)
-      expect(Changelog.new.announce_to?(newcomer)).to(be(true))
+      expect(described_class.new.announce_to?(newcomer)).to(be(true))
     end
 
     it "keeps an existing account's state when it is loaded" do

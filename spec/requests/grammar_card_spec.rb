@@ -24,7 +24,7 @@ RSpec.describe "Grammar cards in a sitting" do
     expect(response).to(have_http_status(:ok))
     expect(response.body).to(include("the verb &quot;to be&quot;"))
     expect(response.body).to(include("/grammar/shi"))
-    expect(Nokogiri::HTML5(response.body).text).to(include("A + 是 + B"))
+    expect(response.parsed_body.text).to(include("A + 是 + B"))
   end
 
   it "still renders when the lesson text is not on disk" do
@@ -66,7 +66,7 @@ RSpec.describe "Grammar cards in a sitting" do
       Collection.create!(kind: :manual, name: "Grammar", user: current_user, settings: {"facets" => %w[recognition]})
     end
 
-    let(:card) { Nokogiri::HTML(response.body).at_css("[data-swipe-card-target='card']") }
+    let(:card) { response.parsed_body.at_css("[data-swipe-card-target='card']") }
     let(:back) { card.at_css("[data-swipe-card-target='back']") }
     let(:front) { card.dup.tap { |copy| copy.at_css("[data-swipe-card-target='back']").remove } }
 
@@ -123,7 +123,7 @@ RSpec.describe "Grammar cards in a sitting" do
       get(study_path(mode: "collection", collection_id: deck.id))
       first = card.text
       review("again")
-      second = Nokogiri::HTML(response.body).text
+      second = Nokogiri::HTML.fragment(response.body).text
 
       expect(first).to(include(lesson.examples.first.translation(:en)))
       expect(second).to(include(lesson.examples.second.translation(:en)))

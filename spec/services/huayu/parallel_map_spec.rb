@@ -40,7 +40,7 @@ end
 RSpec.describe Huayu::ParallelMap, "forking on macOS" do
   def with_fork_safety(value)
     key = described_class::FORK_SAFETY
-    previous = ENV[key]
+    previous = ENV.fetch(key, nil)
     value.nil? ? ENV.delete(key) : ENV[key] = value
     yield
   ensure

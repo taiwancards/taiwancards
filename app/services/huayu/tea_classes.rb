@@ -51,7 +51,7 @@ module Huayu
             pinyin: SpokenTones.pair(row["text"], nil, row["pinyin"]).last,
             oxidation: row["oxidation"],
             roast: row["roast"],
-            names: Locales::STORED.to_h { |key| [key, row["#{key}_name"]] },
+            names: Locales::STORED.index_with { |key| row["#{key}_name"] },
             bodies: row.slice(*Locales::STORED)
           )
         end

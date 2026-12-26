@@ -169,7 +169,7 @@ module Huayu
           replies: Array(row["replies"]).freeze,
           avoid: row["avoid"]&.freeze,
           names: row.slice(*Locales::STORED).freeze,
-          notes: Locales::STORED.to_h { |key| [key, row["note_#{key}"]] }.compact.freeze
+          notes: Locales::STORED.index_with { |key| row["note_#{key}"] }.compact.freeze
         )
       end
 
@@ -206,6 +206,7 @@ module Huayu
       def said(row) = SpokenTones.pair(row["text"], nil, row["pinyin"]).last
 
       SPOKEN = /[^\p{Latin}\p{Mn}' ]+/
+      private_constant :SPOKEN
 
       def reading(pinyin)
         cleaned = pinyin.to_s.gsub(SPOKEN, " ").squeeze(" ").strip

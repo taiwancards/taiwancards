@@ -22,7 +22,7 @@ module Deploy
     def run(name, service)
       @io.puts("#{name}: #{service.new.call.inspect}")
       nil
-    rescue => e
+    rescue StandardError => e
       warn("#{name} failed: #{e.class}: #{e.message}")
       "#{name} (#{e.class})"
     end

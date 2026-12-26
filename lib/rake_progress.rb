@@ -37,7 +37,7 @@ module RakeProgress
     result = yield
     puts("  ✓ #{name} — #{duration(clock - started)}")
     result
-  rescue => e
+  rescue StandardError => e
     puts("  ✗ #{name} — #{e.class}: #{e.message}")
     raise
   end
@@ -47,8 +47,6 @@ module RakeProgress
     case result
     when Hash
       result.each { |key, value| puts("    #{key}: #{value}") }
-    when Numeric
-      puts("    #{result}")
     when nil
       nil
     else
@@ -65,7 +63,7 @@ module RakeProgress
     live = $stdout.tty?
     stride = live ? every : [(total / 10.0).ceil, every].max
 
-    tick = lambda do
+    tick = -> do
       done += 1
       return unless (done % stride).zero? || done == total
 
@@ -116,7 +114,7 @@ module RakeProgress
     steps.each_with_index do |(name, title), index|
       started = clock
       puts("")
-      puts("══ [#{offset + index + 1}/#{total}] #{title} " + "═" * [1, 54 - title.length].max)
+      puts("══ [#{offset + index + 1}/#{total}] #{title} " + ("═" * [1, 54 - title.length].max))
       heartbeat(started) { yield(name, title) }
       spent = clock - started
       timings << [title, spent]

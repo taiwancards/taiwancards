@@ -82,6 +82,6 @@ RSpec.describe NewsletterMailer do
     expect(mail.to).to(eq([user.email]))
     expect(mail.subject).to(eq("[Test] Новости"))
     expect(mail.html_part.body.decoded.scan(%r{http://www\.example\.com/l/}).size).to(eq(3))
-    expect(mail["List-Unsubscribe"].value).to(match(%r{/u/}))
+    expect(mail["List-Unsubscribe"].value).to(include("/u/"))
   end
 end

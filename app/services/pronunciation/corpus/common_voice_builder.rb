@@ -21,7 +21,7 @@ module Pronunciation
       LENGTHS = (VariabilityBuilder::MIN_CHARS..VariabilityBuilder::MAX_CHARS)
       LICENSE = "CC0-1.0"
       FILTER = "speakers whose stated birthplace is in Taiwan (the accents field), " \
-        "phrases of #{LENGTHS.min}–#{LENGTHS.max} characters, since longer ones do not split into syllables reliably"
+        "phrases of #{LENGTHS.min}–#{LENGTHS.max} characters, since longer ones do not split into syllables reliably".freeze
       ROLE = "tolerance and per-speaker normalization only, never the center of a reference template " \
         "(sentences, not citation forms)"
 
@@ -52,7 +52,7 @@ module Pronunciation
 
       private
 
-      def speakers(rows) = rows.map { |row| row["client_id"] }.uniq.length
+      def speakers(rows) = rows.pluck("client_id").uniq.length
 
       def link!
         return if File.exist?(@link) || File.symlink?(@link)

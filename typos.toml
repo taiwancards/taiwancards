@@ -1,0 +1,25 @@
+[default]
+locale = "en-us"
+extend-ignore-identifiers-re = ["Analyser"]
+
+[default.extend-words]
+alikes = "alikes"
+ba = "ba"
+cpy = "cpy"
+formant = "formant"
+iz = "iz"
+mor = "mor"
+muh = "muh"
+nd = "nd"
+teh = "teh"
+thr = "thr"
+tpe = "tpe"
+ue = "ue"
+
+[files]
+extend-exclude = [
+  "data/", "tmp/", "log/", "coverage/", "vendor/", "site/", "public/", "db/changelog/", "spec/", "*.svg", "Gemfile.lock",
+  "app/assets/stylesheets/", "config/han_*", "config/taiwan_map.json", "config/brakeman.ignore",
+  "config/locales/*.de.yml", "config/locales/*.id.yml", "config/locales/*.ja.yml", "config/locales/*.ru.yml", "config/locales/*.vi.yml",
+  "config/locales/de.yml", "config/locales/id.yml", "config/locales/ja.yml", "config/locales/ru.yml", "config/locales/vi.yml",
+]

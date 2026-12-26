@@ -113,13 +113,11 @@ end
 
 RSpec.describe Pronunciation::TemplateStore do
   it "reads a lone syllable against the citation reference" do
-    expect(described_class.instance.norm_for(position: 0, total: 1)).to(eq(described_class::CITATION))
+    expect(described_class.instance.norm_for(1)).to(eq(described_class::CITATION))
   end
 
   it "reads every syllable of a longer item against the pooled word reference" do
-    positions = (0..4).map { |i| described_class.instance.norm_for(position: i, total: 5) }
-
-    expect(positions.uniq).to(eq([described_class::WORD]))
+    expect(described_class.instance.norm_for(5)).to(eq(described_class::WORD))
   end
 end
 

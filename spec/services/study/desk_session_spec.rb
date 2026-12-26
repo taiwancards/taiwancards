@@ -79,9 +79,11 @@ RSpec.describe Study::CardSet do
 
     def parse(tokens) = tokens.map { |token| token.split(":") }.map { |id, facet| [id.to_i, facet] }
 
-    def picker(size: 12) = described_class.new(
-      settings: instance_double(Study::Preferences, session_size: size, learn_ahead_minutes: 20)
-    )
+    def picker(size: 12)
+      described_class.new(
+        settings: instance_double(Study::Preferences, session_size: size, learn_ahead_minutes: 20)
+      )
+    end
 
     it "drills only the deck's own cards, recognition and recall, when it was never configured" do
       weather = word("天氣", [sky, air])

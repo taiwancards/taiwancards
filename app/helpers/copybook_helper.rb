@@ -120,7 +120,7 @@ module CopybookHelper
   def copybook_ruler(css: nil)
     length = Huayu::CopybookLayout::RULER
     ticks = (0..length).step(5).map do |at|
-      tag.line(x1: at, x2: at, y1: 3, y2: at % 10 == 0 ? 0.6 : 1.8)
+      tag.line(x1: at, x2: at, y1: 3, y2: (at % 10).zero? ? 0.6 : 1.8)
     end
 
     tag.svg(

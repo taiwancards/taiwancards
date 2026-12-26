@@ -21,7 +21,7 @@ module Search
     end
 
     def call(groups:, registers: [], levels: {}, guaranteed: false, order: :easy, page: 1)
-      groups = groups.reject(&:blank?).map { |group| Array(group).reject(&:blank?).uniq }.reject(&:empty?)
+      groups = groups.compact_blank.map { |group| Array(group).compact_blank.uniq }.reject(&:empty?)
       return EMPTY if groups.empty?
 
       @needles = groups.flatten.uniq.sort_by { |text| -text.length }
@@ -37,7 +37,7 @@ module Search
       end
 
       Result.new(
-        rows: rows_for(found.map { |row| row["id"] }),
+        rows: rows_for(found.pluck("id")),
         total: total,
         capped: total >= POOL,
         page: page,
@@ -64,6 +64,7 @@ module Search
     private
 
     ORDERS = {easy: "profiles.difficulty, profiles.lexeme_id", corpus: "profiles.lexeme_id"}.freeze
+    private_constant :ORDERS
 
     def slice(groups, registers, levels, guaranteed, order, page)
       visible = ContentSource.visible_ids_for(@user)
@@ -80,7 +81,7 @@ module Search
 
       if registers.any?
         conditions << "profiles.registers && ARRAY[:registers]::integer[]"
-        binds[:registers] = registers.map { |name| ContentSource.registers[name] }.compact
+        binds[:registers] = registers.filter_map { |name| ContentSource.registers[name] }
       end
 
       SentenceProfile::SCHEMES.each do |scheme, config|

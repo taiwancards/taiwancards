@@ -94,7 +94,7 @@ class PronunciationController < ApplicationController
       Pronunciation::SyllableKey.candidates(syllable).any? { |key| @drills.approves?(key) }
     }
 
-    (risky.length * 2 > @syllables.length) ? [] : risky
+    risky.length * 2 > @syllables.length ? [] : risky
   end
 
   def pick_lexeme
@@ -110,7 +110,7 @@ class PronunciationController < ApplicationController
   end
 
   def phrase(id)
-    return nil if @collection || !Pronunciation::Phrases.instance.include?(id.to_i)
+    return nil if @collection || Pronunciation::Phrases.instance.exclude?(id.to_i)
 
     Lexeme.where(kind: :sentence).find_by(id:)
   end

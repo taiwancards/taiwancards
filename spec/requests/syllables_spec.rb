@@ -17,7 +17,7 @@ RSpec.describe "Syllable chart", :no_auth do
     expect(response.body).to(include(I18n.t("syllables.voices.female")))
     expect(response.body).to(include(I18n.t("syllables.voices.male")))
     expect(response.body).to(include("%s"))
-    expect(response.body.scan(/data-key=/).size).to(be > 1_000)
+    expect(response.body.scan("data-key=").size).to(be > 1_000)
   end
 
   it "credits the corpus the recordings come from" do

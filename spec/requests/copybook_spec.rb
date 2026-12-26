@@ -5,7 +5,7 @@ require "rails_helper"
 RSpec.describe "Stroke guide", :no_auth do
   let(:unused) { "挑折" }
 
-  def page = Nokogiri::HTML5(response.body)
+  def page = response.parsed_body
 
   def cards = page.css("article[data-stroke]")
 

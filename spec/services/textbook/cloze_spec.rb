@@ -5,9 +5,11 @@ require "rails_helper"
 RSpec.describe Textbook::Cloze do
   let(:token) { Huayu::TextAnalyzer::Token }
 
-  def tokens(*texts) = texts.map { |text|
-    token.new(kind: text.length > 1 ? :word : :char, text:, lexeme: nil, chars: [])
-  }
+  def tokens(*texts)
+    texts.map { |text|
+      token.new(kind: text.length > 1 ? :word : :char, text:, lexeme: nil, chars: [])
+    }
+  end
 
   def shape(pieces)
     pieces.map do |piece|

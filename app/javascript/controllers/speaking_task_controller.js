@@ -96,7 +96,7 @@ export default class extends Controller {
     if (!this.run) return;
     this.run = null;
     this.endCount?.();
-    if (this.recorder.recording) this.recorder.stop();
+    if (this.recorder.recording) void this.recorder.stop();
     else this.recorder.release();
     this.enter("idle");
   }
@@ -119,7 +119,7 @@ export default class extends Controller {
   }
 
   micProblem() {
-    if (window.isSecureContext === false) return this.stringsValue.mic_insecure;
+    if (!window.isSecureContext) return this.stringsValue.mic_insecure;
     const missing = ["NotFoundError", "OverconstrainedError"];
     return missing.includes(this.recorder.error?.name)
       ? this.stringsValue.mic_missing

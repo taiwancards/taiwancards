@@ -6,19 +6,19 @@ RSpec.describe "mood particle data" do
   let(:entries) { JSON.parse(Huayu::ParticleImporter::PATH.read) }
   let(:simplified) { TWFilter::Tables.set("simplified_only.txt") }
 
+  let(:owners) { entries + guide["pointers"] }
+  let(:guide) { JSON.parse(Zhuci::Guide::DATA.path.read) }
+
   it "leaves no entry behind" do
     importer = Huayu::ParticleImporter.new
     skipped = entries.reject { |entry| importer.send(:valid?, entry) }
 
-    expect(skipped.map { |entry| entry["text"] }).to(be_empty)
+    expect(skipped.pluck("text")).to(be_empty)
   end
 
   it "ranks them from one with no gaps and no ties" do
-    expect(entries.map { |entry| entry["rank"] }.sort).to(eq((1..entries.length).to_a))
+    expect(entries.pluck("rank").sort).to(eq((1..entries.length).to_a))
   end
-
-  let(:guide) { JSON.parse(Zhuci::Guide::DATA.path.read) }
-  let(:owners) { entries + guide["pointers"] }
 
   it "keeps every headword and every spelling it can be looked up by distinct" do
     spellings = owners.flat_map { |owner|
@@ -67,16 +67,13 @@ RSpec.describe "mood particle data" do
   it "points the guide's clusters, tags and notes only at entries, uses and lessons that exist" do
     senses = entries.to_h { |entry| [entry["text"], entry["senses"].map { |sense| sense["key"] }] }
     dangling = guide["clusters"].filter_map { |row|
-      unless senses.key?(row["entry"]) && (row["sense"].nil? || senses[row["entry"]].include?(row["sense"]))
-        "#{row["text"]} → #{row["entry"]}##{row["sense"]}"
-      end
+      known = senses.key?(row["entry"]) && (row["sense"].nil? || senses[row["entry"]].include?(row["sense"]))
+      "#{row["text"]} → #{row["entry"]}##{row["sense"]}" unless known
     }
     guide["sections"].each do |section|
       Array(section["rows"]).each do |row|
-        if row["entry"]
-          unless senses.fetch(row["entry"], []).include?(row["sense"])
-            dangling << "#{row["forms"]} → #{row["entry"]}##{row["sense"]}"
-          end
+        if row["entry"] && senses.fetch(row["entry"], []).exclude?(row["sense"])
+          dangling << "#{row["forms"]} → #{row["entry"]}##{row["sense"]}"
         end
 
         if row["lesson"] && Huayu::GrammarLessons.find(row["lesson"]).nil?
@@ -99,7 +96,7 @@ RSpec.describe "mood particle data" do
   end
 
   it "writes every general section, cluster gloss and note in every language" do
-    expect(guide["sections"].map { |section| section["key"] })
+    expect(guide["sections"].pluck("key"))
       .to(eq(%w[stacking lengthening doubling sentence_initial chat_spellings question_tags not_particles not_taiwan]))
     thin = Locales::STORED.flat_map { |code|
       guide["sections"].filter_map { |section|
@@ -129,15 +126,15 @@ RSpec.describe "mood particle data" do
       }
     }
 
-    expect(incomplete.map { |entry| entry["text"] }).to(be_empty)
+    expect(incomplete.pluck("text")).to(be_empty)
   end
 
   it "translates and annotates every example in every language" do
     thin = entries.flat_map { |entry|
       Array(entry["examples"]).filter_map { |row|
         unless ["zh", *Locales::STORED, *Locales::STORED.map { |code| "note_#{code}" }].all? { |field|
-            row[field].to_s.present?
-          }
+          row[field].to_s.present?
+        }
           "#{entry["text"]}: #{row["zh"]}"
         end
       }
@@ -186,7 +183,7 @@ RSpec.describe "mood particle data" do
         fine = sentence.present? &&
           row["zh"].to_s.start_with?(sentence) &&
           tail.match?(/\A(?:[。！？～]|……)?\z/)
-        "#{entry["text"]}: #{row["zh"]}" unless fine && !rejected.include?(sentence)
+        "#{entry["text"]}: #{row["zh"]}" unless fine && rejected.exclude?(sentence)
       }
     }
 
@@ -243,7 +240,7 @@ RSpec.describe "mood particle data" do
   end
 
   it "orders the entries group by group, the way the list page shows them" do
-    families = entries.sort_by { |entry| entry["rank"] }.map { |entry| entry["family"] }
+    families = entries.sort_by { |entry| entry["rank"] }.pluck("family")
 
     expect(families.chunk_while { |a, b| a == b }.map(&:first)).to(eq(ZhuciController::FAMILIES))
   end

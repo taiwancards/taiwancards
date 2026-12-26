@@ -16,7 +16,7 @@ module Huayu
     def call(characters)
       return {} unless available?
 
-      codes = codes_for(characters.to_h { |char| [format("%04X", char.ord), char] })
+      codes = codes_for(characters.index_by { |char| format("%04X", char.ord) })
       zhuyin = Hash.new { |all, char| all[char] = [] }
       rows(PHONETIC) do |code, value|
         char = codes[code]

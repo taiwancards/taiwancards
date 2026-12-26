@@ -55,7 +55,7 @@ rule
 DATABASE_URL="$MIRROR_DATABASE_URL" bin/rails db:abort_if_pending_migrations
 ok "no pending migrations on the mirror"
 
-if [ -z "${SKIP_DISTRIBUTE:-}" ]; then
+if [ -z "${SKIP_DISTRIBUTE:-}" ] && [ -z "$plan_only" ]; then
   rule
   printf "%sRUNTIME DATA%s\n" "$B" "$R"
   rule
@@ -75,11 +75,17 @@ DATABASE_URL="$MIRROR_DATABASE_URL" SYNC_SCOPE=content bin/rails deploy:sync
 rule
 printf "%sPLAN%s\n" "$B" "$R"
 rule
-DATABASE_URL="$MIRROR_DATABASE_URL" bin/rails content:plan
+plan_file=$(mktemp -t content-plan)
+trap 'rm -f "$plan_file"' EXIT
+DATABASE_URL="$MIRROR_DATABASE_URL" bin/rails content:plan | tee "$plan_file"
 
 if [ -n "$plan_only" ]; then
   printf "\n%sPlan only. Production was not changed.%s\n" "$YELLOW" "$R"
   exit 0
+fi
+
+if grep -q "nothing to push" "$plan_file"; then
+  confirmed=1
 fi
 
 if [ -z "$confirmed" ]; then

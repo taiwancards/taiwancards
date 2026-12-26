@@ -7,17 +7,21 @@ RSpec.describe "Standard contrasts" do
 
   after { Huayu::StandardContrasts.reset! }
 
-  def contrast(section, key, side, locale = "en") = CGI.escapeHTML(
-    Huayu::StandardContrasts.for(section, key, locale).fetch(side)
-  )
+  def contrast(section, key, side, locale = "en")
+    CGI.escapeHTML(
+      Huayu::StandardContrasts.for(section, key, locale).fetch(side)
+    )
+  end
 
-  def page_text = Nokogiri::HTML(response.body).text.squish
+  def page_text = response.parsed_body.text.squish
 
-  def plain(section, key, side, locale) = HanScript
-    .plain(Huayu::StandardContrasts.for(section, key, locale).fetch(side))
-    .squish
+  def plain(section, key, side, locale)
+    HanScript
+      .plain(Huayu::StandardContrasts.for(section, key, locale).fetch(side))
+      .squish
+  end
 
-  def line(side) = response.body[%r{<p[^>]*data-standard="#{side}"[^>]*>}]
+  def line(side) = response.body[/<p[^>]*data-standard="#{side}"[^>]*>/]
 
   it "sets Taipei and Beijing side by side under the initial they differ on" do
     read_in("en")

@@ -7,7 +7,7 @@ export default class extends Controller {
     const bytes = Uint8Array.from(atob(this.codeValue), (char) =>
       char.charCodeAt(0),
     );
-    const address = [...new TextDecoder().decode(bytes)].reverse().join("");
+    const address = [...new TextDecoder().decode(bytes)].toReversed().join("");
     this.element.href = `mailto:${address}`;
   }
 }

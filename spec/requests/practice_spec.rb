@@ -56,7 +56,7 @@ RSpec.describe "Practice basics" do
   end
 
   it "renders the practice progress page and reflects recorded attempts" do
-    lexeme = create(:lexeme, kind: :word, text: "學校")
+    create(:lexeme, kind: :word, text: "學校")
     SyllableSkill.claim(Current.user, "xue2").record!(
       overall: 44,
       level: "red",

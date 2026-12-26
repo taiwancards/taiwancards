@@ -25,8 +25,8 @@ class ContentSource < ApplicationRecord
 
   validates :attribution, presence: true, if: :carries_content?
 
-  after_save :forget_visibility_cache
   after_destroy :forget_visibility_cache
+  after_save :forget_visibility_cache
 
   scope :ordered, -> { order(:register, :name) }
   scope :enabled_for_everyone, -> { where(enabled: true) }

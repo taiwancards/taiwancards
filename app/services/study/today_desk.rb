@@ -2,27 +2,41 @@
 
 module Study
   class TodayDesk
-    OVERLOAD = 150
-
     def initialize(user, now: Time.current)
       @user = user
       @now = now
     end
 
     def summary
-      {due: due_count, new: Study::DailyLoad.new(@user, now: @now).remaining, overloaded: due_count > OVERLOAD}
+      {
+        due: due_today,
+        waiting: counts[:all],
+        limit: load.review_limit,
+        new: load.remaining,
+        overloaded: counts[:all] > load.review_limit
+      }
     end
 
-    def own_due_count = due_scope.where.not(Arel.sql(Placement::Seeder::UNTOUCHED_SQL)).count
+    def own_due_count = counts[:own]
+
+    def load = @load ||= Study::DailyLoad.new(@user, now: @now, desk: self)
 
     private
 
-    def facet_ints
-      Study::CardSet::SWIPE_FACETS.map { |facet| LexemeMemory.facets[facet] }
+    def due_today = [counts[:all], counts[:steps] + load.reviews_left].min
+
+    def counts
+      @counts ||= %i[all steps own].zip(
+        due_scope.pick(
+          Arel.sql("COUNT(*)"),
+          Arel.sql("COUNT(*) FILTER (WHERE lexeme_memories.state <> ?)", LexemeMemory.states.fetch("review")),
+          Arel.sql("COUNT(*) FILTER (WHERE NOT (#{Placement::Seeder::UNTOUCHED_SQL}))")
+        )
+      ).to_h
     end
 
-    def due_count
-      @due_count ||= due_scope.count
+    def facet_ints
+      Study::CardSet::SWIPE_FACETS.map { |facet| LexemeMemory.facets[facet] }
     end
 
     def due_scope

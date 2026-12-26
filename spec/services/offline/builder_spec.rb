@@ -28,7 +28,7 @@ RSpec.describe Offline::Builder do
   it "writes a manifest naming every pack it built" do
     build
 
-    expect(manifest.fetch("packs").map { |pack| pack["id"] }).to(eq(["core"]))
+    expect(manifest.fetch("packs").pluck("id")).to(eq(["core"]))
   end
 
   it "keeps one chunk file per locale" do
@@ -82,7 +82,7 @@ RSpec.describe Offline::Builder do
     }
       .to(raise_error(/refused/))
 
-    expect(manifest.fetch("packs").map { |pack| pack["id"] }).to(eq(["core"]))
+    expect(manifest.fetch("packs").pluck("id")).to(eq(["core"]))
   end
 
   it "refuses a pack it has never heard of" do
@@ -114,7 +114,7 @@ RSpec.describe Offline::Builder do
     chunk = JSON.parse(root.join(name).read)
 
     expect(chunk.keys).to(all(start_with("/ru/")))
-    expect(chunk.values.map { |fragment| fragment["m"] }).to(all(start_with("ru:")))
+    expect(chunk.values.pluck("m")).to(all(start_with("ru:")))
   end
 
   it "clears out files no pack refers to any more" do

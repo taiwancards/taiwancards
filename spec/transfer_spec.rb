@@ -41,13 +41,13 @@ RSpec.describe "bin/distribute" do
 
     it "carries macOS metadata as extra files unless it is told not to" do
       unless system(
-          "xattr",
-          "-p",
-          "com.apple.provenance",
-          fixture.join("data.json").to_s,
-          out: File::NULL,
-          err: File::NULL
-        )
+        "xattr",
+        "-p",
+        "com.apple.provenance",
+        fixture.join("data.json").to_s,
+        out: File::NULL,
+        err: File::NULL
+      )
         skip("no xattr support here")
       end
 
@@ -58,7 +58,7 @@ RSpec.describe "bin/distribute" do
       names = members(stream({"COPYFILE_DISABLE" => "1"}))
 
       expect(names).to(include("data.json"))
-      expect(names.grep(/(\A|\/)\._/)).to(be_empty)
+      expect(names.grep(%r{(\A|/)\._})).to(be_empty)
     end
   end
 
@@ -67,18 +67,18 @@ RSpec.describe "bin/distribute" do
   end
 
   it "compares a digest before sending anything, so an unchanged run moves nothing" do
-    expect(script).to(match(/digest="\$\(sha_file "\$src"\)"/))
-    expect(script).to(match(/digest="\$\(sha_tree "\$src"\)"/))
-    expect(script.scan(/remote_sha "\$dest"/).length).to(eq(2))
+    expect(script).to(include('digest="$(sha_file "$src")"'))
+    expect(script).to(include('digest="$(sha_tree "$src")"'))
+    expect(script.scan('remote_sha "$dest"').length).to(eq(2))
   end
 
   it "stamps what it sends so the next run can recognize it" do
-    expect(script.scan(/--metadata "sha256=\$digest"/).length).to(eq(2))
+    expect(script.scan('--metadata "sha256=$digest"').length).to(eq(2))
   end
 
   it "uploads every clip folder the app links to on the CDN, as mp3" do
     folders = script[/^MEDIA_DIRS=\((.*?)\)/, 1].to_s.split
-    mpeg = script[/^\s*([\w |]+)\) echo audio\/mpeg/, 1].to_s.split("|").map(&:strip)
+    mpeg = script[%r{^\s*([\w |]+)\) echo audio/mpeg}, 1].to_s.split("|").map(&:strip)
     allow(ENV).to(receive(:[]).and_call_original)
     allow(ENV).to(receive(:[]).with("MEDIA_BASE_URL").and_return("https://cdn.test"))
     linked = [Huayu::ListeningClips.clip_url("a.mp3"), Huayu::WordClips.clip_url("a.mp3")]

@@ -3,6 +3,8 @@
 require "rails_helper"
 
 RSpec.describe Offline::Shell do
+  subject(:shell) { described_class.new(html).call }
+
   let(:html) do
     <<~HTML
       <!DOCTYPE html><html lang="en"><head><title>Whatever</title>
@@ -15,8 +17,6 @@ RSpec.describe Offline::Shell do
       </head><body><main class="max-w-5xl"><p>page</p></main></body></html>
     HTML
   end
-
-  subject(:shell) { described_class.new(html).call }
 
   it "leaves a slot where the page content goes" do
     expect(shell.fetch("s")).to(include(described_class::MAIN_SLOT))

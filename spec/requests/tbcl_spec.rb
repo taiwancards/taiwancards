@@ -3,11 +3,8 @@
 require "rails_helper"
 
 RSpec.describe "TBCL word lists" do
-  let!(:third) do
+  before do
     create(:lexeme, kind: :word, text: "學校", meanings: {"en" => "school"}, data: {"tbcl_grade" => "3"})
-  end
-
-  let!(:seventh) do
     create(:lexeme, kind: :word, text: "罕見", meanings: {"en" => "rare"}, data: {"tbcl_grade" => "7"})
   end
 

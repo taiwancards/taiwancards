@@ -16,7 +16,9 @@ namespace(:sheets) do
       force: ENV["FORCE"].present?
     ).call
     files = rows.values.flat_map(&:values).flat_map(&:values)
-    puts("sheets: #{files.size} files, #{files.sum { |row| row["pages"] }} pages, #{files.sum { |row| row["bytes"] } / 1_048_576} MB")
+    puts("sheets: #{files.size} files, #{files.sum { |row| row["pages"] }} pages, #{files.sum { |row|
+      row["bytes"]
+    } / 1_048_576} MB")
     puts("sheets: upload with bin/distribute assets")
   rescue Huayu::CharacterSheetPdfBuilder::Refused, Print::HeadlessShell::Failed => e
     abort("sheets: #{e.message}")

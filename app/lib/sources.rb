@@ -1,7 +1,8 @@
 # frozen_string_literal: true
 
 module Sources
-  Missing = Class.new(StandardError)
+  class Missing < StandardError
+  end
 
   class << self
     def url(key)

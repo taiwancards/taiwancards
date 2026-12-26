@@ -17,11 +17,13 @@ module Learn
       @on_desk ||= LexemeMemory.active.owned_by(user).joins(:lexeme).distinct.count(:lexeme_id)
     end
 
-    def today = @today ||= Study::TodayDesk.new(user).summary
+    def today = @today ||= desk.summary
+
+    def desk = @desk ||= Study::TodayDesk.new(user)
 
     def nothing_due? = today[:due].zero? && today[:new].zero?
 
-    def daily_load = @daily_load ||= Study::DailyLoad.new(user)
+    def daily_load = desk.load
 
     def road = @road ||= Learn::Road.new(user)
 

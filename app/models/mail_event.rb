@@ -54,7 +54,7 @@ class MailEvent < ApplicationRecord
       summary: summary.to_s.squish.truncate(SUMMARY_LIMIT),
       created_at: at
     )
-  rescue => e
+  rescue StandardError => e
     Rails.logger.warn("mail event failed: #{e.class}: #{e.message}")
     nil
   end

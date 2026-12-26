@@ -18,18 +18,15 @@ RSpec.describe Storage::Bucket do
   end
 
   it "signs a link when the clip only lives in the bucket" do
-    allow(TextbookLesson).to(receive(:audio_path).and_return(nil))
-    allow(described_class).to(receive(:configured?).and_return(true))
-    allow(TextbookLesson).to(receive(:audio_names).and_return(Set[name]))
-    allow(described_class).to(receive(:runtime).and_return(instance_double(described_class, link: "https://r2/x")))
+    allow(TextbookLesson).to(receive_messages(audio_path: nil, audio_names: Set[name]))
+    allow(described_class).to(receive_messages(configured?: true, runtime: instance_double(described_class, link: "https://r2/x")))
 
     expect(TextbookLesson.audio_source(name)).to(eq([:link, "https://r2/x"]))
   end
 
   it "refuses to sign a link for a clip nobody has" do
-    allow(TextbookLesson).to(receive(:audio_path).and_return(nil))
     allow(described_class).to(receive(:configured?).and_return(true))
-    allow(TextbookLesson).to(receive(:audio_names).and_return(Set.new))
+    allow(TextbookLesson).to(receive_messages(audio_path: nil, audio_names: Set.new))
 
     expect(TextbookLesson.audio_source(name)).to(be_nil)
   end

@@ -9,12 +9,13 @@ namespace :deploy do
     kinds = (args[:kinds].presence&.split("+") || push_kinds).map(&:strip)
     unknown = kinds - push_kinds
     abort("unknown kind: #{unknown.join(", ")}") if unknown.any?
-    dump = Rails.root.join("tmp", "push-dictionary.tsv")
+    dump = Rails.root.join("tmp/push-dictionary.tsv")
     dump.dirname.mkpath
 
     started = Process.clock_gettime(Process::CLOCK_MONOTONIC)
     rows = Deploy::DictionaryDump.new(kinds).write(dump)
-    puts(format("dumped %d rows (%s) in %.1fs", rows, dump.size.to_fs(:human_size), Process.clock_gettime(Process::CLOCK_MONOTONIC) - started))
+    puts(format("dumped %d rows (%s) in %.1fs", rows, dump.size.to_fs(:human_size),
+                Process.clock_gettime(Process::CLOCK_MONOTONIC) - started))
     abort("nothing to push") if rows.zero?
 
     started = Process.clock_gettime(Process::CLOCK_MONOTONIC)

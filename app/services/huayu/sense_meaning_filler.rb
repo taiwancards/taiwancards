@@ -32,7 +32,7 @@ module Huayu
 
       rows.filter_map do |id, lexeme_id, gloss_zh, current, word, entry_meanings, page_meanings|
         single = senses_per_lexeme[lexeme_id] == 1
-        from_entry = single && !paged.include?(lexeme_id) ? sides(entry_meanings) : {}
+        from_entry = single && paged.exclude?(lexeme_id) ? sides(entry_meanings) : {}
         from_store = sides(matching(glosses[word], gloss_zh)&.to_h&.transform_keys(&:to_s))
         from_store = from_store.reject { |side, text| page_meanings.to_h[side] == text } if single
         meanings = current.merge(from_entry, from_store)

@@ -13,7 +13,7 @@
         button.rounded-md.px-3.py-1.text-sm.font-medium.transition-colors[
           type="button" role="tab" data-tabs-target="tab" data-tab-name="vocabulary"
           data-action="tabs#select" ]
-          = "#{t('textbook.tabs.vocabulary')} #{@textbook_lesson.vocabulary.size}"
+          = "#{t("textbook.tabs.vocabulary")} #{@textbook_lesson.vocabulary.size}"
       .ml-auto.flex.items-center.gap-2
         = button_to t("textbook.mark_known"),
           textbook_lesson_known_path(@textbook_lesson.book, @textbook_lesson.lesson),

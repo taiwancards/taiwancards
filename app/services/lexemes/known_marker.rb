@@ -35,7 +35,7 @@ module Lexemes
           if fresh?(memory)
             seeded << key.merge(seed_attributes(due))
           elsif memory.due_at.nil? || memory.due_at < due
-            postponed << key.merge(due_at: due, stability: [memory.stability.to_f, BASE_STABILITY].max)
+            postponed << key.merge(due_at: due, **lasting(memory))
           end
         end
       end
@@ -58,6 +58,13 @@ module Lexemes
       LexemeMemory
         .where(user: @user, lexeme_id: lexemes.map(&:id), facet: FACETS)
         .index_by { |memory| [memory.lexeme_id, memory.facet] }
+    end
+
+    def lasting(memory)
+      settled = memory.stability.to_f >= BASE_STABILITY
+      return memory.slice(:stability, :slow_stability, :fast_stability).symbolize_keys if settled
+
+      {stability: BASE_STABILITY, slow_stability: nil, fast_stability: nil}
     end
 
     def write(rows)

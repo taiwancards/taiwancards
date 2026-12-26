@@ -76,8 +76,8 @@ RSpec.describe "What the pronunciation analyzer measures" do
         "taiwan"
       )
 
-      expect(axes.map { |a| a["id"] }).not_to(include("coda"))
-      expect(axes.map { |a| a["code"] }).to(all(satisfy { |code| !code.to_s.start_with?("coda.") }))
+      expect(axes.pluck("id")).not_to(include("coda"))
+      expect(axes.pluck("code")).to(all(satisfy { |code| !code.to_s.start_with?("coda.") }))
     end
   end
 
@@ -93,7 +93,7 @@ RSpec.describe "What the pronunciation analyzer measures" do
         "taiwan"
       )
 
-      expect(axes.map { |a| a["id"] }).to(include("coda"))
+      expect(axes.pluck("id")).to(include("coda"))
     end
   end
 
@@ -112,9 +112,9 @@ RSpec.describe "What the pronunciation analyzer measures" do
       noisy = analyzer.score_axes(features(voiced_ms: 215.0, duration_ms: 1630.0), tpl, "taiwan")
 
       duration = -> (axes) { axes.find { |a| a["id"] == "duration" } }
-      expect(duration.(quiet)["code"]).to(eq("duration.ok"))
-      expect(duration.(noisy)["code"]).to(eq("duration.ok"))
-      expect(duration.(noisy)["score"]).to(eq(duration.(quiet)["score"]))
+      expect(duration.call(quiet)["code"]).to(eq("duration.ok"))
+      expect(duration.call(noisy)["code"]).to(eq("duration.ok"))
+      expect(duration.call(noisy)["score"]).to(eq(duration.call(quiet)["score"]))
     end
 
     it "says nothing about a drawn-out vowel: speaking slowly is not an error" do
@@ -128,7 +128,7 @@ RSpec.describe "What the pronunciation analyzer measures" do
       duration = axes.find { |a| a["id"] == "duration" }
 
       expect(duration["part"]).to(be_nil)
-      expect(analyzer.part_scores(axes).map { |p| p["id"] }).not_to(include("duration"))
+      expect(analyzer.part_scores(axes).pluck("id")).not_to(include("duration"))
     end
   end
 

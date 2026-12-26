@@ -55,7 +55,7 @@ module Songs
       return nil unless response.is_a?(Net::HTTPSuccess)
 
       JSON.parse(response.body)
-    rescue => e
+    rescue StandardError => e
       Rails.logger.warn("LRCLIB request failed: #{e.class}: #{e.message}")
       nil
     end

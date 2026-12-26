@@ -9,7 +9,7 @@ module GrammarHelper
     "id" => ["“", "”"],
     "ja" => ["「", "」"]
   }.freeze
-  ZH_RUN = /〘?[\p{Han}][\p{Han}\p{Latin}0-9，、：；？！。…（）]*〙?/
+  ZH_RUN = /〘?\p{Han}[\p{Han}\p{Latin}0-9，、：；？！。…（）]*〙?/
   GLOSS = /«[^»]+»|“[^”]+”|„[^“]+“|"[^"]+"/
   KAGI_GLOSS = /「[^」]+」|#{GLOSS}/
   SEPARATOR = /\s*(?:[—–-]\s*)?/
@@ -94,23 +94,6 @@ module GrammarHelper
     )
   end
 
-  public def grammar_reading(run, lesson)
-    reading = lesson.reading(run)
-    zhuyin = reading.to_h["zhuyin"].presence
-    pinyin = reading.to_h["pinyin"].presence
-    return nil if zhuyin.nil? && pinyin.nil?
-
-    long = [zhuyin, pinyin].compact.any? { |line| line.split.size > READING_ON_ONE_LINE }
-    tag.span(class: class_names("reading", "reading-long" => long)) do
-      safe_join(
-        [
-          (tag.span(reading_text(zhuyin), class: "zy-reading", lang: "zh-TW") if zhuyin),
-          (tag.span(reading_text(pinyin), class: "py-reading", lang: "zh-Latn") if pinyin)
-        ].compact
-      )
-    end
-  end
-
   def grammar_example_text(example, entries)
     chunks = example.segments.presence || Huayu::LineBreaks.units(example.zh).map(&:text)
 
@@ -182,9 +165,7 @@ module GrammarHelper
   def grammar_fold(blocks)
     blocks.each_with_object([]) do |block, folded|
       previous = folded.last
-      unless block.first == :prose && previous&.first == :example && block[1].match?(CONTINUATION)
-        next folded << block
-      end
+      next folded << block unless block.first == :prose && previous&.first == :example && block[1].match?(CONTINUATION)
 
       note, rest = block[1].split(SENTENCE_END, 2)
       previous[3] = [previous[3], note].compact_blank.join(" ")
@@ -284,7 +265,7 @@ module GrammarHelper
   end
 
   def grammar_substrings(run)
-    (1..run.length).flat_map { |length| (0..run.length - length).map { |start| run[start, length] } }
+    (1..run.length).flat_map { |length| (0..(run.length - length)).map { |start| run[start, length] } }
   end
 
   def grammar_head_parts(run, entries)
@@ -308,5 +289,24 @@ module GrammarHelper
       title: titled_meaning(entry),
       &
     )
+  end
+
+  public
+
+  def grammar_reading(run, lesson)
+    reading = lesson.reading(run)
+    zhuyin = reading.to_h["zhuyin"].presence
+    pinyin = reading.to_h["pinyin"].presence
+    return nil if zhuyin.nil? && pinyin.nil?
+
+    long = [zhuyin, pinyin].compact.any? { |line| line.split.size > READING_ON_ONE_LINE }
+    tag.span(class: class_names("reading", "reading-long" => long)) do
+      safe_join(
+        [
+          (tag.span(reading_text(zhuyin), class: "zy-reading", lang: "zh-TW") if zhuyin),
+          (tag.span(reading_text(pinyin), class: "py-reading", lang: "zh-Latn") if pinyin)
+        ].compact
+      )
+    end
   end
 end

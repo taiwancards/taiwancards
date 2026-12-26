@@ -8,7 +8,7 @@ const MARK = "rgba(250, 204, 21, 0.35)";
 const MAX_WIDTH = 1200;
 const PNG_BUDGET = 500 * 1024;
 const JPEG_QUALITY = 0.85;
-const IMAGE_TYPES = ["image/png", "image/jpeg", "image/gif"];
+const IMAGE_TYPES = new Set(["image/png", "image/jpeg", "image/gif"]);
 
 export default class extends Controller {
   static targets = [
@@ -174,7 +174,7 @@ export default class extends Controller {
   }
 
   acceptFile(event) {
-    if (this.lockedValue || !IMAGE_TYPES.includes(event.file?.type))
+    if (this.lockedValue || !IMAGE_TYPES.has(event.file?.type))
       event.preventDefault();
   }
 

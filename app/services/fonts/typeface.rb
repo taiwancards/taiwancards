@@ -38,7 +38,9 @@ module Fonts
       reason: {},
       note: {},
       **
-    ) = super
+    )
+      super
+    end
 
     def default? = id == Registry::DEFAULT
 

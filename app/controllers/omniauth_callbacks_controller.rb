@@ -34,8 +34,7 @@ class OmniauthCallbacksController < ApplicationController
       notice = t(existing ? "auth.signed_in" : "auth.signed_up", locale: language)
       redirect_to(return_path || desk_path(locale: language), notice:)
     end
-
-  rescue => e
+  rescue StandardError => e
     Rails.logger.error("google_oauth2 callback failed: #{e.class}: #{e.message}")
     redirect_to(login_path, alert: t("auth.oauth_failed"))
   end

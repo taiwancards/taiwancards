@@ -3,7 +3,9 @@
 require "rails_helper"
 
 RSpec.describe Huayu::StrokeSource do
-  def word(*strokes) = "<?xml version=\"1.0\" encoding=\"UTF-8\"?><Word unicode=\"丁\" version=\"1.0\" x=\"1024\">#{strokes.join}</Word>"
+  def word(*strokes)
+    "<?xml version=\"1.0\" encoding=\"UTF-8\"?><Word unicode=\"丁\" version=\"1.0\" x=\"1024\">#{strokes.join}</Word>"
+  end
 
   def stroke(outline, track = "<MoveTo x=\"1\" y=\"2\" size=\"135.0\"/>")
     "<Stroke><Outline>#{outline}</Outline><Track>#{track}</Track></Stroke>"
@@ -42,7 +44,7 @@ RSpec.describe Huayu::StrokeSource do
     first = stroke("<MoveTo x=\"0\" y=\"0\"/>", "<MoveTo x=\"1\" y=\"2\" size=\"135.0\"/><MoveTo x=\"3\" y=\"4\"/>")
     second = stroke("<MoveTo x=\"0\" y=\"0\"/>", "<MoveTo x=\"5\" y=\"6\"/>")
 
-    expect(described_class.call(word(first, second)).map { |strokes| strokes["track"] }).to(
+    expect(described_class.call(word(first, second)).pluck("track")).to(
       eq([[{"x" => 1.0, "y" => 2.0}, {"x" => 3.0, "y" => 4.0}], [{"x" => 5.0, "y" => 6.0}]])
     )
   end

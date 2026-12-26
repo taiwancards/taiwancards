@@ -119,7 +119,7 @@ module Huayu
       rows = source.text == word ? word_rows : source.lexeme && PronunciationTarget.new(source.lexeme).syllables
       return nil if rows.blank?
 
-      start = rows.map { |row| row["char"] }.join.index(word)
+      start = rows.pluck("char").join.index(word)
       return nil if start.nil? || rows.size != source.text.length
 
       spans = @backend.syllable_spans(audio: File.binread(wav), syllables: rows)
@@ -154,7 +154,7 @@ module Huayu
     end
 
     def sandhi_heard?(word, rows, wav, syllables)
-      shifted = rows.each_index.select { |index| rows[index]["tone"] != rows[index]["base_tone"] }
+      shifted = rows.each_index.reject { |index| rows[index]["tone"] == rows[index]["base_tone"] }
       return true if shifted.empty?
 
       plain = @backend.grade(audio: File.binread(wav), text: word, syllables: TextReading.unshifted(rows), takes: 1)
@@ -195,8 +195,8 @@ module Huayu
       {"clip" => name, "sentence" => cut.sentence, "score" => cut.score}
     end
 
-    def ffmpeg(*arguments)
-      _output, status = Open3.capture2e("ffmpeg", "-y", "-loglevel", "error", *arguments)
+    def ffmpeg(*)
+      _output, status = Open3.capture2e("ffmpeg", "-y", "-loglevel", "error", *)
       status.success?
     end
 

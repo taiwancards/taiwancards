@@ -4,8 +4,11 @@ require "net/http"
 
 module Render
   class Api
-    Misconfigured = Class.new(StandardError)
-    Failed = Class.new(StandardError)
+    class Misconfigured < StandardError
+    end
+
+    class Failed < StandardError
+    end
 
     HOST = "https://api.render.com"
     VERSION = "v1"
@@ -21,6 +24,11 @@ module Render
       post("services/#{@service}/deploys", clearCache: clear_cache ? "clear" : "do_not_clear")
     end
 
+    def deploy(id)
+      require_settings!
+      get("services/#{@service}/deploys/#{id}")
+    end
+
     private
 
     def require_settings!
@@ -28,12 +36,20 @@ module Render
       raise Misconfigured, "#{missing.join(" and ")} missing from .env — see .env.dev" if missing.any?
     end
 
+    def get(path) = perform(Net::HTTP::Get, path)
+
     def post(path, payload)
+      perform(Net::HTTP::Post, path) do |request|
+        request["Content-Type"] = "application/json"
+        request.body = payload.to_json
+      end
+    end
+
+    def perform(verb, path)
       uri = URI.join(HOST, "/#{VERSION}/#{path}")
-      request = Net::HTTP::Post.new(uri)
+      request = verb.new(uri)
       request["Authorization"] = "Bearer #{@key}"
-      request["Content-Type"] = "application/json"
-      request.body = payload.to_json
+      yield(request) if block_given?
 
       parse(send_request(uri, request))
     end

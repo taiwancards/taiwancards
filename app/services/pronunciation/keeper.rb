@@ -23,7 +23,7 @@ module Pronunciation
       PronunciationRecording.create!(
         user: @user,
         lexeme: lexeme,
-        text: text.to_s.presence || rows.map { |row| row["syllable"] }.join,
+        text: text.to_s.presence || rows.pluck("syllable").join,
         syllable_keys: rows.filter_map { |row| row["key"] }.uniq,
         syllables: rows,
         expected: Array(expected),

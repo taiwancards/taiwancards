@@ -69,7 +69,7 @@ RSpec.describe "Coming back after the account was deleted" do
   end
 
   describe "the keys kept in the browser" do
-    def sources = Rails.root.glob("app/javascript/**/*.js").to_h { |file| [file, file.read] }
+    def sources = Rails.root.glob("app/javascript/**/*.js").index_with(&:read)
 
     def constants(text) = text.scan(/const\s+([A-Z_]+)\s*=\s*"([^"]+)"/).to_h
 
@@ -124,21 +124,21 @@ RSpec.describe "Coming back after the account was deleted" do
       when /\A"([^"]+)"\z/
         [:key, Regexp.last_match(1)]
       when /\A([A-Z_]+)\z/
-        constant(Regexp.last_match(1), file)&.then { [:key, _1] }
+        constant(Regexp.last_match(1), file)&.then { [:key, it] }
       when /\A([A-Z_]+)\s*\+/
-        constant(Regexp.last_match(1), file)&.then { [:prefix, _1] }
+        constant(Regexp.last_match(1), file)&.then { [:prefix, it] }
       when /\A`([^`$]*)\$\{/
         [:prefix, Regexp.last_match(1)]
       when /\A(\w+)\(/
-        builders[Regexp.last_match(1)]&.then { [:prefix, _1] }
+        builders[Regexp.last_match(1)]&.then { [:prefix, it] }
       end
     end
 
-    def parameters = writers.map { |writer| writer[:param] }
+    def parameters = writers.pluck(:param)
 
     def written
       arguments
-        .reject { |argument, _| parameters.include?(argument) }
+        .reject { |row| parameters.include?(row.first) }
         .map { |argument, file|
           resolve(argument, file) || [:unknown, "#{argument} in #{file.relative_path_from(Rails.root)}"]
         }
@@ -159,7 +159,7 @@ RSpec.describe "Coming back after the account was deleted" do
     def handovers = %w[exams.pending doors.pending]
 
     it "can tell which key every write goes to" do
-      expect(written.select { |kind, _| kind == :unknown }.map(&:last)).to(be_empty)
+      expect(written.filter_map { |kind, detail| detail if kind == :unknown }).to(be_empty)
     end
 
     it "sees keys built from a prefix or written through a helper" do

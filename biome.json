@@ -1,0 +1,78 @@
+{
+  "$schema": "https://biomejs.dev/schemas/2.6.12/schema.json",
+  "root": true,
+  "vcs": { "enabled": true, "clientKind": "git", "useIgnoreFile": true },
+  "files": {
+    "includes": [
+      "app/javascript/**",
+      "app/services/huayu/*.js",
+      "app/assets/tailwind/**",
+      "config/**/*.json",
+      "!app/assets/tailwind/character_sheet.css",
+      "!app/assets/tailwind/print_mark.css",
+      "spec/fixtures/**/*.json",
+      "*.json"
+    ]
+  },
+  "formatter": {
+    "enabled": true,
+    "indentStyle": "space",
+    "indentWidth": 2,
+    "lineWidth": 80
+  },
+  "css": {
+    "parser": { "tailwindDirectives": true },
+    "linter": { "enabled": true }
+  },
+  "assist": {
+    "enabled": true,
+    "actions": { "source": { "organizeImports": "on" } }
+  },
+  "javascript": { "globals": ["Bun"] },
+  "linter": {
+    "enabled": true,
+    "rules": {
+      "preset": "recommended",
+      "complexity": {
+        "noForEach": "off",
+        "noImportantStyles": "off",
+        "useOptionalChain": "error",
+        "noUselessCatchBinding": "error",
+        "noUselessReturn": "error",
+        "noUselessUndefined": "error",
+        "useWhile": "error"
+      },
+      "correctness": {
+        "noUnusedVariables": "error",
+        "noUnusedImports": "error",
+        "noUndeclaredVariables": "error"
+      },
+      "style": {
+        "noDescendingSpecificity": "off",
+        "useBlockStatements": "off",
+        "useAtIndex": "error",
+        "useConst": "error",
+        "useTemplate": "error",
+        "useForOf": "error",
+        "useNumberNamespace": "error"
+      },
+      "suspicious": {
+        "noShadow": "error",
+        "noDuplicateSelectors": "error",
+        "noDuplicateProperties": "error",
+        "noEmptyBlockStatements": "off",
+        "noUnnecessaryConditions": "off",
+        "useAwait": "error",
+        "useStaticResponseMethods": "error",
+        "useArraySortCompare": "off",
+        "noAssignInExpressions": "error",
+        "noConsole": "off",
+        "noDocumentCookie": "off",
+        "useIterableCallbackReturn": {
+          "level": "error",
+          "options": { "checkForEach": false }
+        }
+      }
+    }
+  }
+}

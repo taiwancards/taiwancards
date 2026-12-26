@@ -93,7 +93,7 @@ namespace(:huayu) do
     builder.write(result)
     report = Pathname(ENV.fetch("REPORT") { Rails.root.join("tmp/tbcl_2026/build_report.tsv").to_s })
     report.write(
-      ([result.report.first.keys.join("\t")] + result.report.map { |row| row.values.join("\t") }).join("\n") + "\n"
+      [result.report.first.keys, *result.report.map(&:values)].map { |cells| "#{cells.join("\t")}\n" }.join
     )
     pp(result.counts)
   end
@@ -236,9 +236,7 @@ namespace(:huayu) do
   task(segmentation_drift: :environment) do
     vocabulary = Huayu::TextAnalyzer.vocabulary[:words]
     model = Huayu::BigramFrequency.instance
-    unless model.available?
-      abort("no bigram model at #{Huayu::BigramFrequency::PATH}")
-    end
+    abort("no bigram model at #{Huayu::BigramFrequency::PATH}") unless model.available?
 
     blind = vocabulary.reject { |word| model.knows?(word) }
     puts(format("runtime vocabulary   : %7d", vocabulary.size))
@@ -353,9 +351,7 @@ namespace(:huayu) do
       RakeProgress.finish("huayu:build:all", started)
     end
   end
-end
 
-namespace(:huayu) do
   desc("Import Taiwan everyday and slang vocabulary")
   task(import_everyday: :environment) do
     result = Huayu::TaiwanEverydayImporter.new.call
@@ -414,9 +410,7 @@ namespace(:huayu) do
       rows.each { |row| puts("  #{row.file}\t#{row.text}\t#{row.gloss}") }
     end
   end
-end
 
-namespace(:huayu) do
   desc("Recompute the difficulty score for every character, word and phrase")
   task(compute_difficulty: :environment) do
     started = Process.clock_gettime(Process::CLOCK_MONOTONIC)
@@ -425,26 +419,20 @@ namespace(:huayu) do
     RakeProgress.report("rescored: #{updated}")
     RakeProgress.finish("Difficulty", started)
   end
-end
 
-namespace(:huayu) do
   desc("Recount the dictionary numbers shown on the landing page")
   task(refresh_landing: :environment) do
     Site::Counts.reset!
     RakeProgress.report(**Site::Counts.fetch)
   end
-end
 
-namespace(:huayu) do
   desc("Import the drill phrases from data/huayu/phrase_drills.txt and rescore difficulty (idempotent, offline)")
   task(import_phrase_drills: :environment) do
     pp(Huayu::PhraseDrillsImporter.new.call)
     pp(Huayu::PhraseLevels.new.call)
     pp(rescored: Lexemes::Difficulty.new.call)
   end
-end
 
-namespace(:huayu) do
   desc("Derive an approximate TBCL and TOCFL level for every word and collocation (idempotent, offline)")
   task(derive_levels: :environment) do
     pp(Lexemes::DerivedLevels.new.call)

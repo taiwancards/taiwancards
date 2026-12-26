@@ -186,7 +186,7 @@ RSpec.describe "Admin insights" do
       member = create(:user, email: "member@example.com")
       seed = -> (from, count) do
         ActivityEvent.insert_all(
-          count.times.map do |n|
+          Array.new(count) do |n|
             {
               user_id: member.id,
               controller: "dict",
@@ -207,7 +207,7 @@ RSpec.describe "Admin insights" do
       expect(response).to(have_http_status(:ok))
       expect(large.count).to(be <= small.count)
       expect(large.to_s).not_to(match(/SELECT COUNT\(\*\) FROM "activity_events"\s*$/))
-      expect(large.to_s.scan(/FROM "activity_events"/).length).to(be <= 5)
+      expect(large.to_s.scan('FROM "activity_events"').length).to(be <= 5)
     end
 
     it "keeps the feed inside the chosen window" do
@@ -232,7 +232,7 @@ RSpec.describe "Admin insights" do
     it "paginates the feed" do
       sign_in(admin)
       member = create(:user, email: "member@example.com")
-      rows = 61.times.map do |n|
+      rows = Array.new(61) do |n|
         {
           user_id: member.id,
           controller: "dict",

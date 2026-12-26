@@ -66,9 +66,9 @@ module Pronunciation
 
           group.each_with_index do |row, index|
             spot = Acoustic::ContextNorms.position(index, group.length)
-            timing[spot] << stretch_of(row, index, group.length)
+            timing[spot] << stretch_of(row, group.length)
             nasal_of(row, group[index + 1], codas)
-            deviation = deviation_of(row, index, group.length) or next
+            deviation = deviation_of(row, group.length) or next
             cells[Acoustic::ContextNorms.cell(tones[index], tones[index - 1] || EDGE, tones[index + 1] || EDGE)] <<
               deviation
           end
@@ -104,11 +104,11 @@ module Pronunciation
           .to_h
       end
 
-      def stretch_of(row, index, total)
+      def stretch_of(row, total)
         spoken = row["voiced_ms"].to_f
         return nil unless spoken.positive?
 
-        template = @store.template(row["_key"], @store.norm_for(position: index, total: total)) ||
+        template = @store.template(row["_key"], @store.norm_for(total)) ||
           @store.template(row["_key"])
         wanted = template&.dig("voiced_ms", "median").to_f
         wanted.positive? ? spoken / wanted : nil
@@ -139,14 +139,14 @@ module Pronunciation
         found
       end
 
-      def deviation_of(row, index, total)
+      def deviation_of(row, total)
         tone = tone_of(row["_key"])
         return nil if tone.zero?
 
         spoken = row["tone_curve"]
         return nil if spoken.blank?
 
-        template = @store.template(row["_key"], @store.norm_for(position: index, total: total)) ||
+        template = @store.template(row["_key"], @store.norm_for(total)) ||
           @store.template(row["_key"])
         center = template&.dig("tone_contour", "center")
         return nil if center.nil? || center.length != spoken.length

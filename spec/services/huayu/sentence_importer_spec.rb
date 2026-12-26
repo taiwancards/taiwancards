@@ -146,7 +146,7 @@ RSpec.describe Huayu::SentenceImporter do
 
       sentence = Lexeme.find_by(kind: :sentence)
       expect(Lexeme.where(kind: :sentence).count).to(eq(1))
-      expect(sentence.content_sources.ids).to(match_array([first.id, second.id]))
+      expect(sentence.content_sources.ids).to(contain_exactly(first.id, second.id))
     end
 
     it "never attaches a listed sentence that is already stored to another source" do

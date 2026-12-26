@@ -28,6 +28,7 @@ module Huayu
     private
 
     def slug_index(rows) = rows.index_by(&:to_param)
+
     def payload
       raw = self::DATA.value
       return @payload if defined?(@payload) && @raw.equal?(raw)

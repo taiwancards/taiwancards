@@ -12,7 +12,7 @@ module Pronunciation
         return if usable.length < MIN_SYLLABLES
 
         shift = difference(mean_of(usable.map(&:last)), mean_of(usable.map(&:first)))
-        usable.each { |spoken, _| shift!(spoken, shift) }
+        usable.map(&:first).each { |spoken| shift!(spoken, shift) }
       end
 
       def comparable?(spoken, wanted)

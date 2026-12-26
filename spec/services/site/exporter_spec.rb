@@ -28,8 +28,10 @@ RSpec.describe Site::Exporter do
     described_class.new(root: root, io: io).call
   end
 
-  after { SharedAssets.forget_stamps! }
-  after { root.rmtree if root.exist? }
+  after {
+    SharedAssets.forget_stamps!
+    root.rmtree if root.exist?
+  }
 
   def page(*parts) = root.join(*parts).read
 
@@ -192,7 +194,7 @@ RSpec.describe Site::Exporter do
     expect(Nokogiri::HTML5(html).text).to(include(I18n.t("landing.hero.lede.variety", locale: :ru).first))
     expect(html).to(include("href=\"#{app_url}/ru/login\""))
     expect(html).not_to(include("data-door"))
-    expect(html).not_to(match(/action="\//))
+    expect(html).not_to(include('action="/'))
   end
 
   it "leaves no form that needs a server to answer it" do
@@ -239,7 +241,7 @@ RSpec.describe Site::Exporter do
   end
 
   it "keeps no font of its own once a shared origin serves them" do
-    expect(root.glob("assets/*.css").map(&:read).join).not_to(match(%r{url\("/fonts/}))
+    expect(root.glob("assets/*.css").map(&:read).join).not_to(include('url("/fonts/'))
     expect(root.join("fonts")).not_to(exist)
   end
 

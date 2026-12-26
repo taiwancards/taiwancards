@@ -6,7 +6,7 @@ module Huayu
     EXCLUDED = JsonData.new("huayu/listening_excluded.json", default: [])
 
     Row = Data.define(:text, :level, :clip, :en, :ru, :vi, :de, :ind, :ja) do
-      def translations = Locales::STORED.to_h { |key| [key, public_send(key)] }
+      def translations = Locales::STORED.index_with { |key| public_send(key) }
 
       def translation(locale) = Locales.sentence(translations, locale)
     end

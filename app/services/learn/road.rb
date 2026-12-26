@@ -27,7 +27,9 @@ module Learn
     end
 
     def plan
-      @plan ||= StudyPlan.find_by(user: @user)
+      return @plan if defined?(@plan)
+
+      @plan = StudyPlan.find_by(user: @user)
     end
 
     def days_left

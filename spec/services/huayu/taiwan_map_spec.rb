@@ -12,7 +12,7 @@ RSpec.describe Huayu::TaiwanMap do
   end
 
   it "puts every kind of place into a group the page can show" do
-    expect(described_class.config["groups"].values.uniq).to(match_array([*MapHelper::GROUPS, "area"]))
+    expect(described_class.config["groups"].values.uniq).to(contain_exactly(*MapHelper::GROUPS, "area"))
     expect(described_class.config["words"].keys - described_class.config["groups"].keys).to(be_empty)
   end
 end

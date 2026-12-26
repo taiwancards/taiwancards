@@ -17,7 +17,7 @@ RSpec.describe "Studying a desk with all facets" do
     desk = Collection.create!(
       kind: :manual,
       name: "All facets",
-      user: @authenticated_user,
+      user: current_user,
       settings: {"facets" => facets}
     )
     desk.add_lexeme(word)
@@ -53,7 +53,7 @@ RSpec.describe "Studying a desk with all facets" do
       params: {lexeme_id: word.id, facet: "tone", rating: "good", elapsed_ms: 1200}
     )
 
-    memory = LexemeMemory.owned_by(@authenticated_user).find_by(lexeme: word, facet: LexemeMemory.facets["tone"])
+    memory = LexemeMemory.owned_by(current_user).find_by(lexeme: word, facet: LexemeMemory.facets["tone"])
     expect(memory.reps).to(eq(1))
     expect(memory.state).not_to(eq("unseen"))
   end

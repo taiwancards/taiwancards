@@ -27,7 +27,7 @@ RSpec.describe Huayu::ReadingRank do
 
     ordered = described_class.new.order(zhi.reload)
 
-    expect(ordered.map { |reading| reading["zhuyin"] }).to(eq(%w[ㄓˊ ㄓˋ]))
+    expect(ordered.pluck("zhuyin")).to(eq(%w[ㄓˊ ㄓˋ]))
   end
 
   it "leaves a single-reading character untouched" do
@@ -39,7 +39,7 @@ RSpec.describe Huayu::ReadingRank do
       data: {"readings" => [{"pinyin" => "māo", "zhuyin" => "ㄇㄠ"}]}
     )
 
-    expect(described_class.new.order(single).map { |r| r["zhuyin"] }).to(eq(["ㄇㄠ"]))
+    expect(described_class.new.order(single).pluck("zhuyin")).to(eq(["ㄇㄠ"]))
   end
 
   it "keeps a reading that has no words below one that does, not above" do
@@ -56,7 +56,7 @@ RSpec.describe Huayu::ReadingRank do
     word("品質", "zhí", 300, level: nil)
     word("人質", "zhì", 8000, level: nil)
 
-    expect(described_class.new.order(zhi.reload).map { |r| r["zhuyin"] }).to(eq(%w[ㄓˋ ㄓˊ]))
+    expect(described_class.new.order(zhi.reload).pluck("zhuyin")).to(eq(%w[ㄓˋ ㄓˊ]))
   end
 
   it "refuses to promote a reading whose vocabulary is harder than its rival's" do
@@ -65,7 +65,7 @@ RSpec.describe Huayu::ReadingRank do
     word("實質", "zhì", 400, level: "C")
     word("質詢", "zhì", 500, level: "C")
 
-    expect(described_class.new.order(zhi.reload).map { |r| r["zhuyin"] }).to(eq(%w[ㄓˋ ㄓˊ]))
+    expect(described_class.new.order(zhi.reload).pluck("zhuyin")).to(eq(%w[ㄓˋ ㄓˊ]))
   end
 
   it "leads 和 with the conjunction hàn, the reading Taiwan speaks most, then its compounds" do
@@ -90,7 +90,7 @@ RSpec.describe Huayu::ReadingRank do
       LexemeLink.create!(parent: w, child: he, position: 1, reading: "hè")
     end
 
-    ordered = described_class.new.order(he.reload).map { |r| r["zhuyin"] }
+    ordered = described_class.new.order(he.reload).pluck("zhuyin")
 
     expect(ordered).to(eq(%w[ㄏㄢˋ ㄏㄜˊ ㄏㄜˋ]))
   end
@@ -174,6 +174,6 @@ RSpec.describe Huayu::ReadingRank do
     )
     rank = described_class.new(overrides: {"質" => [{"pinyin" => "zhì", "zhuyin" => "ㄓˋ"}]})
 
-    expect(rank.order(zhi.reload).map { |r| r["zhuyin"] }).to(eq(%w[ㄓˋ ㄓˊ ㄓˇ]))
+    expect(rank.order(zhi.reload).pluck("zhuyin")).to(eq(%w[ㄓˋ ㄓˊ ㄓˇ]))
   end
 end

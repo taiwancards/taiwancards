@@ -23,6 +23,6 @@ export function warmModules() {
 
   idle(() => {
     const queue = modules();
-    for (let lane = 0; lane < PARALLEL; lane++) drain(queue);
+    for (let lane = 0; lane < PARALLEL; lane++) void drain(queue);
   });
 }

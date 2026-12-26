@@ -11,8 +11,8 @@ namespace(:exams) do
     report = Huayu::TocflSetImporter.new(kit: folder).call
     report.removed.each { |path| puts("  removed #{path}") }
     puts("exams: #{report.sets} set(s), #{report.questions} question(s), #{report.clips} clip(s)")
-  rescue Huayu::TocflSetImporter::Broken => error
-    abort("exams: nothing imported\n#{error.message}")
+  rescue Huayu::TocflSetImporter::Broken => e
+    abort("exams: nothing imported\n#{e.message}")
   end
 
   desc("Summarize the TOCFL paper bundles into data/huayu/tocfl_bundles.json for the exam hall")

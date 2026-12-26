@@ -14,13 +14,15 @@ RSpec.describe "Sentence markup" do
 
   after { store.dirname.rmtree if store.dirname.exist? }
 
-  def stored_sentence = create(
-    :lexeme,
-    :sentence,
-    text: "我喝茶。",
-    meanings: {"en" => "I drink tea."},
-    content_source: source
-  )
+  def stored_sentence
+    create(
+      :lexeme,
+      :sentence,
+      text: "我喝茶。",
+      meanings: {"en" => "I drink tea."},
+      content_source: source
+    )
+  end
 
   it "keeps the Vietnamese translation when the English and Russian are edited" do
     sentence = create(

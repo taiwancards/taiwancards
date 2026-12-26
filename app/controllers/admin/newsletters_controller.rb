@@ -6,9 +6,10 @@ module Admin
     before_action :set_newsletter, except: %i[index create]
     before_action :require_draft, only: %i[update destroy]
 
+    TEXT_FIELDS = %w[subject preheader body].freeze
     FIELDS = Newsletter::LOCALES
       .flat_map { |locale|
-        %w[subject preheader body].map { |name| Newsletter.field(name, locale) }
+        TEXT_FIELDS.map { |name| Newsletter.field(name, locale) }
       }
       .freeze
 
@@ -19,10 +20,6 @@ module Admin
       @recipients = Newsletter.recipients.group(:locale).count
     end
 
-    def create
-      redirect_to(edit_admin_newsletter_path(Newsletter.create!))
-    end
-
     def edit
       @locale = params[:lang].presence_in(Newsletter::LOCALES) || "ru"
       @recipients = @newsletter.audience_recipients.group(:locale).count
@@ -31,6 +28,10 @@ module Admin
       @stats = Newsletters::Stats.new([@newsletter]).for(@newsletter)
       @budget = Newsletters::Dispatch.budget
       @preview = preview_html(@locale)
+    end
+
+    def create
+      redirect_to(edit_admin_newsletter_path(Newsletter.create!))
     end
 
     def update
@@ -65,10 +66,10 @@ module Admin
         edit_admin_newsletter_path(@newsletter, lang: locale),
         notice: t("newsletters.admin.sample_sent", email: current_user.email)
       )
-    rescue StandardError => error
+    rescue StandardError => e
       redirect_to(
         edit_admin_newsletter_path(@newsletter, lang: locale),
-        alert: t("newsletters.admin.failed", error: error.message.first(200))
+        alert: t("newsletters.admin.failed", error: e.message.first(200))
       )
     end
 
@@ -103,8 +104,10 @@ module Admin
       permitted = params.expect(
         newsletter: [
           *FIELDS,
-          buttons: [[*Newsletter::BUTTON_LABELS, "url"]],
-          audience: [:mode, levels: [], goals: [], user_ids: []]
+          {
+            buttons: [[*Newsletter::BUTTON_LABELS, "url"]],
+            audience: [:mode, {levels: [], goals: [], user_ids: []}]
+          }
         ]
       )
       buttons = permitted[:buttons]

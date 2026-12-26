@@ -67,7 +67,7 @@ module Huayu
       "finals" => %w[medial open diphthong nasal rhotic]
     }.freeze
 
-    KEYS = BLOCKS.map { |block| block[:key] }.freeze
+    KEYS = BLOCKS.pluck(:key).freeze
 
     ROWS = {
       "zhi_chi_shi" => %w[ㄓ ㄔ ㄕ],
@@ -95,11 +95,7 @@ module Huayu
       @set = SETS.key?(set.to_s) ? set.to_s : nil
     end
 
-    def group = @group
-
-    def block = @block
-
-    def set = @set
+    attr_reader :group, :block, :set, :mastery
 
     def scoped? = [@set, @block, @group].any?(&:present?)
 
@@ -159,10 +155,6 @@ module Huayu
         entry["streak"] = 0
       end
 
-      @mastery
-    end
-
-    def mastery
       @mastery
     end
 

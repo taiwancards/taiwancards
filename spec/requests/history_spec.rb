@@ -3,7 +3,7 @@
 require "rails_helper"
 
 RSpec.describe "History" do
-  around { |example| travel_to(Time.zone.now.beginning_of_day + 12.hours) { example.run } }
+  before { travel_to(Time.zone.now.beginning_of_day + 12.hours) }
 
   let!(:word) do
     create(
@@ -27,37 +27,37 @@ RSpec.describe "History" do
     expect(Time.zone.name).to(eq("Asia/Taipei"))
 
     just_after_taipei_midnight = Time.zone.now.beginning_of_day + 30.minutes
-    review!(user: @authenticated_user, at: just_after_taipei_midnight)
+    review!(user: current_user, at: just_after_taipei_midnight)
 
     get(progress_history_path)
 
-    history = Stats::History.new(user: @authenticated_user)
+    history = Stats::History.new(user: current_user)
     expect(history.summary("today")[:total]).to(eq(1))
     expect(history.summary("yesterday")[:total]).to(eq(0))
   end
 
   it "never shows another user's memory strength for the same word" do
     stranger = create(:user)
-    review!(user: stranger, at: Time.zone.now - 10.minutes, stability: 400)
-    review!(user: @authenticated_user, at: Time.zone.now - 5.minutes, stability: 1)
+    review!(user: stranger, at: 10.minutes.ago, stability: 400)
+    review!(user: current_user, at: 5.minutes.ago, stability: 1)
 
-    entries = Stats::History.new(user: @authenticated_user).entries("today")
+    entries = Stats::History.new(user: current_user).entries("today")
     facet = entries.first[:facets].first
 
     expect(entries.size).to(eq(1))
-    expect(facet[:memory].user_id).to(eq(@authenticated_user.id))
+    expect(facet[:memory].user_id).to(eq(current_user.id))
     expect(facet[:strength]).to(eq(:familiar))
   end
 
   it "counts only the signed-in user's reviews" do
     stranger = create(:user)
-    review!(user: stranger, at: Time.zone.now - 1.minute)
+    review!(user: stranger, at: 1.minute.ago)
 
-    expect(Stats::History.new(user: @authenticated_user).summary("today")[:total]).to(eq(0))
+    expect(Stats::History.new(user: current_user).summary("today")[:total]).to(eq(0))
   end
 
   it "renders the page with the reviewed word" do
-    review!(user: @authenticated_user, at: Time.zone.now - 1.minute)
+    review!(user: current_user, at: 1.minute.ago)
 
     get(progress_history_path)
 

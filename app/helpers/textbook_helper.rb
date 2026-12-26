@@ -17,13 +17,14 @@ module TextbookHelper
     return "" if token.nil?
 
     @textbook_rendered_tokens ||= {}
-    @textbook_rendered_tokens[[token.kind, token.text, token.lexeme&.id, token.chars.map(&:id), ruby, compact]] ||= render(
-      "shared/reader_token",
-      token:,
-      known_ids: @known_ids,
-      ruby:,
-      compact:
-    )
+    @textbook_rendered_tokens[[token.kind, token.text, token.lexeme&.id, token.chars.map(&:id), ruby,
+                               compact]] ||= render(
+                                 "shared/reader_token",
+                                 token:,
+                                 known_ids: @known_ids,
+                                 ruby:,
+                                 compact:
+                               )
   end
 
   def textbook_prose(text)

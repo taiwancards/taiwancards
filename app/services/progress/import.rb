@@ -14,6 +14,9 @@ module Progress
       study_plans
       placement_tests
       course_feedbacks
+      course_completions
+      graded_completions
+      collection_groups
     ]
       .freeze
     TEXT_KINDS = %w[article graded].freeze
@@ -40,6 +43,9 @@ module Progress
         Array(json["study_plans"]).each { |row| import_study_plan(row) }
         Array(json["placement_tests"]).each { |row| import_placement_test(row) }
         Array(json["course_feedbacks"]).each { |row| import_course_feedback(row) }
+        Array(json["course_completions"]).each { |row| import_course_completion(row) }
+        Array(json["graded_completions"]).each { |row| import_graded_completion(row) }
+        Array(json["collection_groups"]).each { |row| import_collection_group(row) }
       end
 
       {memories: 0, reviews: 0, skipped: 0}.merge(@counts)
@@ -83,6 +89,8 @@ module Progress
       memory.assign_attributes(
         state: row["state"].presence || "unseen",
         stability: row["stability"],
+        slow_stability: row["slow_stability"],
+        fast_stability: row["fast_stability"],
         difficulty: row["difficulty"],
         due_at: row["due_at"],
         last_reviewed_at: row["last_reviewed_at"],
@@ -114,6 +122,9 @@ module Progress
         reviewed_on: row["reviewed_on"],
         elapsed_ms: row["elapsed_ms"],
         state_before: row["state_before"],
+        elapsed_days: row["elapsed_days"],
+        stability_before: row["stability_before"],
+        difficulty_before: row["difficulty_before"],
         stability_after: row["stability_after"],
         difficulty_after: row["difficulty_after"],
         due_after: row["due_after"],
@@ -136,6 +147,8 @@ module Progress
         streak: row["streak"].to_i,
         best: row["best"].to_i,
         ewma_overall: ewma["overall"],
+        ewma_flow: ewma["flow"],
+        n_flow: row["n_flow"].to_i,
         recent: Array(row["recent"]),
         z_sum: Array(row["z_sum"]),
         z_n: Array(row["z_n"]),
@@ -173,6 +186,7 @@ module Progress
         score_medial: scores["medial"],
         score_final: scores["final"],
         score_tone: scores["tone"],
+        score_syllable: scores["syllable"],
         created_at: row["created_at"]
       )
       @counts[:attempts] += 1
@@ -216,7 +230,8 @@ module Progress
     def import_study_plan(row)
       plan = StudyPlan.find_or_initialize_by(user: @user)
       plan.assign_attributes(target_level: row["target_level"], target_date: row["target_date"])
-      plan.save!
+      return @counts[:skipped] += 1 unless plan.save
+
       @counts[:study_plans] += 1
     end
 
@@ -245,6 +260,49 @@ module Progress
 
       CourseFeedback.keep(user: @user, slug: slug.to_s, rating:, report:)
       @counts[:course_feedbacks] += 1
+    end
+
+    def import_course_completion(row)
+      slug = row["slug"].presence or return @counts[:skipped] += 1
+
+      done = CourseCompletion.find_or_initialize_by(user: @user, slug: slug.to_s)
+      return if done.finished? && done.score.to_i >= row["score"].to_i
+
+      done.assign_attributes(
+        score: row["score"].to_i,
+        total: row["total"].to_i,
+        tab: row["tab"],
+        answers: row["answers"].is_a?(Hash) ? row["answers"] : {},
+        completed_at: done.completed_at || row["completed_at"]
+      )
+      done.save!
+      @counts[:course_completions] += 1
+    end
+
+    def import_graded_completion(row)
+      return @counts[:skipped] += 1 if row["text_id"].blank? || row["completed_at"].blank?
+
+      done = GradedCompletion.find_or_initialize_by(user: @user, text_id: row["text_id"].to_s)
+      done.completed_at ||= row["completed_at"]
+      done.save!
+      done.keep_best(row["score"], row["total"])
+      @counts[:graded_completions] += 1
+    end
+
+    def import_collection_group(row)
+      name = row["name"].to_s.strip.presence or return @counts[:skipped] += 1
+
+      group = CollectionGroup.find_or_initialize_by(user: @user, name:)
+      if group.new_record? && CollectionGroup.owned_by(@user).count >= CollectionGroup::MAX_PER_USER
+        return @counts[:skipped] += 1
+      end
+
+      group.position = row["position"].to_i
+      return @counts[:skipped] += 1 unless group.save
+
+      decks = Collection.where(user: @user, name: Array(row["decks"])).pluck(:name, :id).to_h
+      group.add_collections(Array(row["decks"]).filter_map { |deck| decks[deck] })
+      @counts[:collection_groups] += 1
     end
 
     def find_lexeme(row)

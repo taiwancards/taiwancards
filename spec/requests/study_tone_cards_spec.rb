@@ -29,7 +29,7 @@ RSpec.describe "Tone cards" do
     study
 
     %w[up down left right].each { |direction| expect(response.body).to(include("data-direction=\"#{direction}\"")) }
-    expect(response.body.scan(/data-correct="true"/).size).to(eq(1))
+    expect(response.body.scan('data-correct="true"').size).to(eq(1))
   end
 
   it "shows the options in zhuyin and in pinyin, one syllable per unbreakable span" do

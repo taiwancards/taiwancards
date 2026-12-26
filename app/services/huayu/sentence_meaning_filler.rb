@@ -28,7 +28,7 @@ module Huayu
 
         Lexeme.where(kind: :sentence, text: by_text.keys).find_each do |lexeme|
           entry = by_text[lexeme.text]
-          meanings = Locales::STORED.to_h { |key| [key, entry.public_send(key)] }.compact_blank
+          meanings = Locales::STORED.index_with { |key| entry.public_send(key) }.compact_blank
           next if lexeme.meanings == meanings
 
           lexeme.update_columns(meanings: meanings, updated_at: Time.current)

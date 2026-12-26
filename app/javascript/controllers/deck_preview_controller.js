@@ -2,7 +2,6 @@ import { Controller } from "@hotwired/stimulus";
 
 const FOREIGN = 0;
 const UNLISTED = 1;
-const CANDIDATE = 2;
 const CHUNK = 60;
 
 export default class extends Controller {

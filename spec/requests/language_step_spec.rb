@@ -5,7 +5,7 @@ require "rails_helper"
 RSpec.describe "Choosing a language on first entry" do
   let(:newcomer) { create(:user, :new_arrival, locale: "vi") }
 
-  def dialog = Nokogiri::HTML5(response.body).at_css("#language-dialog")
+  def dialog = response.parsed_body.at_css("#language-dialog")
 
   def welcomes = ReminderDelivery.where(user: newcomer, trigger: Reminders::Schedule::WELCOME)
 
@@ -25,9 +25,9 @@ RSpec.describe "Choosing a language on first entry" do
       expect(buttons.map { |button| button.text.strip }).to(
         eq(["Tiếng Việt", "English", "Bahasa Indonesia", "日本語", "Deutsch", "Русский"])
       )
-      expect(buttons.map { |button| button["lang"] }).to(eq(%w[vi en id ja de ru]))
+      expect(buttons.pluck("lang")).to(eq(%w[vi en id ja de ru]))
       expect(buttons.first["class"]).to(include("border-primary"))
-      expect(buttons.drop(1).map { |button| button["class"] }).to(all(include("border-border")))
+      expect(buttons.drop(1).pluck("class")).to(all(include("border-border")))
       expect(response.body).not_to(include("name=\"goal\""))
     end
 

@@ -16,8 +16,8 @@ module Scans
     def report(failure, key)
       Credentials.rejected(key) if failure.rejected?
       pause(failure.pause) if failure.pause
-    rescue StandardError => error
-      Rails.logger.error("scan incident was not recorded: #{error.class.name}")
+    rescue StandardError => e
+      Rails.logger.error("scan incident was not recorded: #{e.class.name}")
       nil
     end
 

@@ -20,7 +20,7 @@ RSpec.describe "Google Drive consent" do
   end
 
   def grant_drive
-    @authenticated_user.update!(
+    current_user.update!(
       google_refresh_token: "refresh-token",
       google_scopes: "email profile #{User::DRIVE_SCOPE}"
     )
@@ -31,7 +31,7 @@ RSpec.describe "Google Drive consent" do
 
     get("/auth/google_oauth2/callback")
 
-    expect(@authenticated_user.reload.drive_linked?).to(be(false))
+    expect(current_user.reload.drive_linked?).to(be(false))
   end
 
   it "connects Drive and lands on the backup tab once the scope is granted" do
@@ -40,7 +40,7 @@ RSpec.describe "Google Drive consent" do
     get("/auth/google_oauth2/callback")
 
     expect(response).to(redirect_to(profile_backup_path))
-    expect(@authenticated_user.reload.drive_linked?).to(be(true))
+    expect(current_user.reload.drive_linked?).to(be(true))
   end
 
   it "keeps the Drive grant through a later sign-in that asks for basic scopes only" do
@@ -50,7 +50,7 @@ RSpec.describe "Google Drive consent" do
     mock_google(scope: "openid email profile")
     get("/auth/google_oauth2/callback")
 
-    expect(@authenticated_user.reload.drive_linked?).to(be(true))
+    expect(current_user.reload.drive_linked?).to(be(true))
   end
 
   it "offers the consent button instead of the backup buttons until Drive is granted" do
@@ -77,7 +77,7 @@ RSpec.describe "Google Drive consent" do
   end
 
   it "sends a linked user who declined Drive back to the backup tab" do
-    @authenticated_user.update!(google_uid: "drive-guid")
+    current_user.update!(google_uid: "drive-guid")
 
     get("/auth/failure?message=access_denied&strategy=google_oauth2")
 
@@ -86,7 +86,7 @@ RSpec.describe "Google Drive consent" do
   end
 
   it "sends a signed-in learner quietly back when Google fails for any other reason" do
-    @authenticated_user.update!(google_uid: "drive-guid")
+    current_user.update!(google_uid: "drive-guid")
 
     get("/auth/failure?message=oauth_failed&strategy=google_oauth2")
     expect(response).to(redirect_to(desk_path))
@@ -101,7 +101,7 @@ RSpec.describe "Google Drive consent" do
   end
 
   it "returns an unlinked learner who declined to the profile without a word" do
-    @authenticated_user.reload.update!(google_uid: nil)
+    current_user.reload.update!(google_uid: nil)
 
     get("/auth/failure?message=access_denied&strategy=google_oauth2")
 

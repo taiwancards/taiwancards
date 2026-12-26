@@ -80,6 +80,6 @@ module Newsletters
       node
     end
 
-    def edge?(node) = node.nil? || node.name == "br" || STYLES.key?(node.name) && node.name != "a"
+    def edge?(node) = node.nil? || node.name == "br" || (STYLES.key?(node.name) && node.name != "a")
   end
 end

@@ -26,12 +26,9 @@ RSpec.describe "Pronunciation template paths" do
       envelope = [1.0, t / 0.03, ((ms / 1000.0) - t) / 0.05].min
       (Math.sin(2 * Math::PI * 125.0 * t) * envelope * 0.2 * 32_767).to_i
     }
-    header = "RIFF" +
-      [36 + (body.length * 2)].pack("V") +
-      "WAVEfmt " +
-      [16, 1, 1, rate, rate * 2, 2, 16].pack("VvvVVvv") +
-      "data" +
-      [body.length * 2].pack("V")
+    size = body.length * 2
+    layout = [16, 1, 1, rate, rate * 2, 2, 16].pack("VvvVVvv")
+    header = "RIFF#{[36 + size].pack("V")}WAVEfmt #{layout}data#{[size].pack("V")}"
     (header + body.pack("s<*")).b
   end
 

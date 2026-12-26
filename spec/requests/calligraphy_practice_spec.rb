@@ -10,7 +10,7 @@ RSpec.describe "Calligraphy practice aids", :no_auth do
   def open(path)
     get("/en/calligraphy#{path}")
     expect(response).to(have_http_status(:ok))
-    Nokogiri::HTML5(response.body)
+    response.parsed_body
   end
 
   it "offers the player by a button and keeps every other host out of the page" do

@@ -5,7 +5,7 @@ require "rails_helper"
 RSpec.describe "Course on the home screen" do
   before { use_course_fixture }
 
-  def page = Nokogiri::HTML(response.body)
+  def page = response.parsed_body
 
   def course_card
     page.css("section").find { |section| section.at_css("a[href='/en/course/#{@expected_slug}']") && !hero?(section) }
@@ -81,7 +81,7 @@ RSpec.describe "Course on the home screen" do
     expect(hero.at_css("p.text-lg.font-bold.leading-snug")).to(be_present)
     expect(hero.at_css("p.text-brand")).to(be_present)
     expect(hero.at_css(".h-2.bg-background .bg-primary")["style"]).to(eq("width: 50%"))
-    expect(hero.css("a").map { |link| link["href"] }).to(eq(%w[/en/course/where-from /en/course]))
+    expect(hero.css("a").pluck("href")).to(eq(%w[/en/course/where-from /en/course]))
     expect(page.css("a[href='/en/course/where-from']").size).to(eq(1))
   end
 end

@@ -17,7 +17,7 @@ RSpec.describe "Place links" do
   it "opens every place found by the search" do
     get("/search", params: {q: "九份"})
 
-    page = Nokogiri::HTML(response.body)
+    page = response.parsed_body
     expect(page.css("[data-places] a").map { |link| CGI.unescape(link["href"]) }).to(
       eq(%w[/en/dict/九份 /en/dict/九份下])
     )
@@ -26,7 +26,7 @@ RSpec.describe "Place links" do
   it "names every location of a place on its own page" do
     get("/dict/#{ERB::Util.url_encode("九份")}")
 
-    page = Nokogiri::HTML(response.body)
+    page = response.parsed_body
     expect(page.at_css("h1").text).to(eq("九份"))
     expect(page.css("[data-place-regions] > li").size).to(eq(2))
     expect(page.at_css("[data-place-regions]").text).to(include("獅潭鄉", "西湖鄉", "瑞芳區"))
@@ -38,6 +38,6 @@ RSpec.describe "Place links" do
 
     get("/dict/#{ERB::Util.url_encode("九份")}")
 
-    expect(Nokogiri::HTML(response.body).css("[data-place-regions] > li").size).to(eq(2))
+    expect(response.parsed_body.css("[data-place-regions] > li").size).to(eq(2))
   end
 end

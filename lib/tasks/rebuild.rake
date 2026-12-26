@@ -1,5 +1,16 @@
 # frozen_string_literal: true
 
+REWRITTEN_TABLES = %w[
+  lexemes
+  sentence_profiles
+  sentence_words
+  lexeme_content_sources
+  lexeme_links
+  lexeme_senses
+  sense_examples
+  register_samples
+].freeze
+
 namespace(:huayu) do
   desc("Import sense inventories and examples from the MOE learner dictionary")
   task(import_senses: :environment) do
@@ -36,17 +47,6 @@ namespace(:huayu) do
     end
   end
 
-  REWRITTEN_TABLES = %w[
-    lexemes
-    sentence_profiles
-    sentence_words
-    lexeme_content_sources
-    lexeme_links
-    lexeme_senses
-    sense_examples
-    register_samples
-  ].freeze
-
   desc("Reclaim dead tuples and refresh planner statistics on the tables the build rewrites")
   task(compact: :environment) do
     connection = ActiveRecord::Base.connection
@@ -61,7 +61,7 @@ namespace(:huayu) do
       puts("  dropped leftover scratch table #{table}")
     end
 
-    size = ->(table) { connection.select_value("SELECT pg_total_relation_size('#{table}')").to_i }
+    size = -> (table) { connection.select_value("SELECT pg_total_relation_size('#{table}')").to_i }
     before = REWRITTEN_TABLES.sum { |table| size.call(table) }
 
     REWRITTEN_TABLES.each do |table|
@@ -130,7 +130,7 @@ namespace(:huayu) do
     pp(Huayu::RejectPurge.new.call(dry_run: ENV["DRY_RUN"].present?))
   end
 
-  desc("Remove the words listed in word_rejects.jsonl, keeping any someone studies. DRY_RUN=1 to only list them")
+  desc("Remove the words listed in word_rejects.jsonl, study cards included. DRY_RUN=1 to only list them")
   task(retire_words: :environment) do
     pp(Huayu::RejectPurge.new(stores: [Huayu::WordRejectStore]).call(dry_run: ENV["DRY_RUN"].present?))
   end
@@ -140,7 +140,7 @@ namespace(:huayu) do
     pp(Huayu::PointerImporter.new.call)
   end
 
-  desc("Remove the sentences and collocations listed as off_taiwan, keeping any someone studies. DRY_RUN=1 to only list them")
+  desc("Remove the sentences and collocations listed as off_taiwan, study cards included. DRY_RUN=1 to only list them")
   task(retire_off_taiwan: :environment) do
     purge = Huayu::RejectPurge.new(
       stores: [Huayu::SentenceRejectStore, Huayu::CollocationRejectStore],
@@ -402,10 +402,10 @@ namespace(:huayu) do
       abort(
         "#{cards} user cards in the database. A full rebuild drops the\n" \
           "characters and words they point at, and the progress goes with them.\n\n" \
-          "To rebuild WITHOUT losing progress:\n" \
-          "  CONFIRM=yes rake huayu:refresh\n\n" \
-          "If the progress really is disposable:\n" \
-          "  CONFIRM=yes FORCE=yes rake huayu:rebuild"
+          "To rebuild WITHOUT losing progress:\n  " \
+          "CONFIRM=yes rake huayu:refresh\n\n" \
+          "If the progress really is disposable:\n  " \
+          "CONFIRM=yes FORCE=yes rake huayu:rebuild"
       )
     end
 
@@ -464,7 +464,7 @@ namespace(:huayu) do
     Install::QueryInterrupt.install!
     RakeProgress.tuning_report(Install::SessionTuning.report)
 
-    run = lambda do |name, _title|
+    run = -> (name, _title) do
       Rake::Task[name].reenable
       Rake::Task[name].invoke
     end

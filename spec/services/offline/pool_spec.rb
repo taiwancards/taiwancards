@@ -43,7 +43,7 @@ RSpec.describe Offline::Pool do
       fragments, refused = pool.render(paths, :ru)
 
       expect(fragments.keys).to(eq(paths))
-      expect(fragments.values.map { |fragment| fragment["m"] }).to(all(start_with("ru:")))
+      expect(fragments.values.pluck("m")).to(all(start_with("ru:")))
       expect(pids_of(fragments).size).to(be > 1)
       expect(refused).to(be_empty)
     end

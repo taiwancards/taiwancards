@@ -78,7 +78,7 @@ module LandingHelper
     ["placement", [:yes, nil], [:yes, nil], [:no, nil], [:no, nil], [:no, nil]],
     [
       "scheduler",
-      [:yes, "fsrs6"],
+      [:yes, "fsrs7"],
       [:yes, "own_method"],
       [:yes, "fsrs_builtin"],
       [:yes, "own_method"],

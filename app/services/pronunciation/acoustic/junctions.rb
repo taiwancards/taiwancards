@@ -79,7 +79,7 @@ module Pronunciation
 
       def judged(junction, table, cell)
         reference = table[cell] || table[DEFAULT_CELL] || {}
-        excess = MEASURES.to_h { |name| [name, strain(junction[name], reference[name], FLOOR[name])] }
+        excess = MEASURES.index_with { |name| strain(junction[name], reference[name], FLOOR[name]) }
         strained = Math.sqrt(excess.values.sum { |value| value * value } / excess.length)
 
         junction.merge(

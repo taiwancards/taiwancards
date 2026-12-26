@@ -3,39 +3,39 @@
 require "rails_helper"
 
 RSpec.describe Pronunciation::Acoustic::Junctions do
-  LOUD_DB = -30.0
-  SILENT_DB = -80.0
+  let(:loud_db) { -30.0 }
+  let(:silent_db) { -80.0 }
 
   def analysis(conf:, f0:, energy:)
     {conf:, f0:, energy:, n: conf.length}
   end
 
-  def flat(length, voiced_from, voiced_to, hz: 120.0, gap_db: LOUD_DB)
+  def flat(length, voiced_from, voiced_to, hz: 120.0, gap_db: loud_db)
     conf = Array.new(length, 0.0)
     f0 = Array.new(length, 0.0)
     energy = Array.new(length, gap_db)
     (voiced_from..voiced_to).each do |i|
       conf[i] = 0.9
       f0[i] = hz
-      energy[i] = LOUD_DB
+      energy[i] = loud_db
     end
 
     [conf, f0, energy]
   end
 
-  def joined(left_to, right_from, length: 40, right_hz: 120.0, dip_db: LOUD_DB)
+  def joined(left_to, right_from, length: 40, right_hz: 120.0, dip_db: loud_db)
     conf = Array.new(length, 0.0)
     f0 = Array.new(length, 0.0)
     energy = Array.new(length, dip_db)
     (5..left_to).each { |i|
       conf[i] = 0.9
       f0[i] = 120.0
-      energy[i] = LOUD_DB
+      energy[i] = loud_db
     }
     (right_from..(length - 5)).each { |i|
       conf[i] = 0.9
       f0[i] = right_hz
-      energy[i] = LOUD_DB
+      energy[i] = loud_db
     }
     analysis(conf:, f0:, energy:)
   end
@@ -82,9 +82,9 @@ RSpec.describe Pronunciation::Acoustic::Junctions do
     end
 
     it "measures how far the energy falls between the runs" do
-      junction = described_class.measure(joined(14, 25, dip_db: SILENT_DB), [[0, 19], [20, 39]]).first
+      junction = described_class.measure(joined(14, 25, dip_db: silent_db), [[0, 19], [20, 39]]).first
 
-      expect(junction["dip_db"]).to(be_within(0.01).of(LOUD_DB - SILENT_DB))
+      expect(junction["dip_db"]).to(be_within(0.01).of(loud_db - silent_db))
     end
 
     it "reports nothing for a span with no voicing at all" do

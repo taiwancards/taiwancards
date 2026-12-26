@@ -30,9 +30,11 @@ RSpec.describe Study::LevelClimb do
     lexemes.first(of).each_with_index { |word, index| first_answer(word, index < easy ? :easy : :good, at:) }
   end
 
-  def leveled(kind, count, prefix) = Array.new(count) { |index|
-    create(:lexeme, kind:, text: "#{prefix}#{index}", data: {"tocfl_level" => "Novice1", "facets" => ["recognition"]})
-  }
+  def leveled(kind, count, prefix)
+    Array.new(count) { |index|
+      create(:lexeme, kind:, text: "#{prefix}#{index}", data: {"tocfl_level" => "Novice1", "facets" => ["recognition"]})
+    }
+  end
 
   it "moves a learner up one level once eight of the last ten new words were easy" do
     answer(easy: 8)

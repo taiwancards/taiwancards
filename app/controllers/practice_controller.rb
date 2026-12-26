@@ -8,8 +8,7 @@ class PracticeController < ApplicationController
   DRILL_SIZE = 20
   MAX_TRACKED = 200
 
-  def index
-  end
+  def index; end
 
   def pinyin
     redirect_to(practice_zhuyin_path, status: :moved_permanently)
@@ -47,11 +46,11 @@ class PracticeController < ApplicationController
     @mode = params[:mode].to_s.presence_in(TYPING_MODES) || default_typing_mode
     @words = typing_words(@mode)
 
-    if @mode == "hanzi" && @words.size < 5
-      @fell_back = true
-      @mode = "pinyin"
-      @words = typing_words(@mode)
-    end
+    return unless @mode == "hanzi" && @words.size < 5
+
+    @fell_back = true
+    @mode = "pinyin"
+    @words = typing_words(@mode)
   end
 
   def typing_result

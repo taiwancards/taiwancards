@@ -20,7 +20,7 @@ module Huayu
 
       Lexeme.where(kind: KINDS).where(text: @table.keys).find_each(batch_size: BATCH) do |lexeme|
         entry = @table[lexeme.text]
-        payload = FIELDS.to_h { |field| [field, keep(entry[field], known, lexeme.text)] }.compact_blank
+        payload = FIELDS.index_with { |field| keep(entry[field], known, lexeme.text) }.compact_blank
         payload.each_key { |field| filled[field] += 1 }
         touched << lexeme.text
 

@@ -16,14 +16,14 @@ module Pronunciation
         @io&.puts("Thresholds over #{keys.length} syllables of the '#{@part}' split, #{@speakers} voices")
         chunks = FanOut.map(keys, io: @io) { |chunk| tally(chunk) }
 
-        good = merge(chunks.map { |c| c[:good] })
-        bad = merge(chunks.map { |c| c[:bad] })
+        good = merge(chunks.pluck(:good))
+        bad = merge(chunks.pluck(:bad))
 
         {
           "generated_at" => Time.current.utc.iso8601,
           "split" => @part,
           "method" => "real recordings of the contrasting syllable, not the target scored against a rival template",
-          "thresholds" => CELLS.to_h { |cell| [cell, bounds(good[cell], bad[cell])] }
+          "thresholds" => CELLS.index_with { |cell| bounds(good[cell], bad[cell]) }
         }
       end
 
@@ -70,7 +70,7 @@ module Pronunciation
         parts = analyzer.part_scores(analyzer.score_axes(features, template, norm))
         return if parts.empty?
 
-        weights = Acoustic::Weights::BASE.slice(*parts.map { |p| p["id"] })
+        weights = Acoustic::Weights::BASE.slice(*parts.pluck("id"))
         histograms["overall"][analyzer.weighted_overall(parts, weights)] += 1
 
         parts.each do |part|

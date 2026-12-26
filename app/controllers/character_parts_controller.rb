@@ -34,7 +34,7 @@ class CharacterPartsController < ApplicationController
 
   def starting_level
     reached = current_user&.level_grade.to_i
-    @levels.reverse.find { |level| level <= reached } || @levels.first
+    @levels.rfind { |level| level <= reached } || @levels.first
   end
 
   def countable?(level, total)

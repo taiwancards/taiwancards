@@ -3,7 +3,7 @@
 require "rails_helper"
 
 RSpec.describe "Character fonts" do
-  def page = Nokogiri::HTML5(response.body)
+  def page = response.parsed_body
 
   def stylesheets = page.css("head link[rel='stylesheet']").map { |link| link["href"] }
 
@@ -16,7 +16,7 @@ RSpec.describe "Character fonts" do
 
     expect(page.at_css("html")["data-han-font"]).to(be_nil)
     expect(page.at_css("header a[href*='/profile/fonts']")).to(be_nil)
-    expect(stylesheets.grep(/_faces/)).to(all(match(/kai_faces/)))
+    expect(stylesheets.grep(/_faces/)).to(all(include("kai_faces")))
     expect(stored_font_url).to(be_nil)
   end
 

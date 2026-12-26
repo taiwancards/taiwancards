@@ -5,14 +5,11 @@ class ProfilesController < ApplicationController
 
   before_action :set_user
 
-  def show
-  end
+  def show; end
 
-  def display
-  end
+  def display; end
 
-  def fonts
-  end
+  def fonts; end
 
   def level
     redirect_to(profile_path(anchor: "level"), status: :moved_permanently)
@@ -58,7 +55,7 @@ class ProfilesController < ApplicationController
 
     result = Progress::Import.new(current_user).call(json)
     redirect_to(profile_path, notice: t("auth.import_done", **result))
-  rescue JSON::ParserError
+  rescue JSON::ParserError, ActiveRecord::RecordInvalid
     redirect_to(profile_path, alert: t("auth.import_bad"))
   end
 

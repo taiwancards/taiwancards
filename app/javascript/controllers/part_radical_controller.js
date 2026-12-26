@@ -1,5 +1,5 @@
-import PartsRound from "lib/parts_round";
 import { drawCharacter } from "lib/character_drawing";
+import PartsRound from "lib/parts_round";
 import { strokeData } from "lib/stroke_data";
 
 export default class extends PartsRound {
@@ -12,7 +12,7 @@ export default class extends PartsRound {
     this.canvasTarget.ariaLabel = this.canvasTarget.dataset.label;
     this.canvasTarget.replaceChildren();
     this.fillTiles(this.item.options.map((option) => option.part));
-    this.draw(false);
+    void this.draw(false);
     this.fetchStrokes(this.itemsValue[this.position + 1]);
   }
 
@@ -33,7 +33,7 @@ export default class extends PartsRound {
       const data = await this.fetchStrokes(item);
       if (item !== this.item || whole !== (this.state === "answered")) return;
       drawCharacter(this.canvasTarget, data, item.strokes, whole);
-    } catch (error) {
+    } catch {
       if (item !== this.item) return;
       if (whole) this.canvasTarget.textContent = item.text;
       else this.skip();
@@ -57,7 +57,7 @@ export default class extends PartsRound {
       this.item.options.findIndex(({ right }) => right)
     ].dataset.state = "right";
     this.canvasTarget.ariaLabel = this.item.text;
-    this.draw(true);
+    void this.draw(true);
     if (good) return this.advance();
 
     tile.dataset.state = "wrong";

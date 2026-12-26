@@ -21,7 +21,7 @@ RSpec.describe "A study run" do
   end
 
   def big_desk(size)
-    desk = Collection.create!(kind: :manual, name: "Everything", user: @authenticated_user)
+    desk = Collection.create!(kind: :manual, name: "Everything", user: current_user)
     size.times { |n| desk.add_lexeme(create(:lexeme, kind: :word, text: "詞彙#{n}", meanings: {"en" => "x"})) }
     desk
   end
@@ -92,10 +92,10 @@ RSpec.describe "A study run" do
   end
 
   it "caps a daily sitting at the cards-per-sitting setting" do
-    big_desk(Study::Preferences.for(@authenticated_user).session_size + 5).lexemes.each do |lexeme|
+    big_desk(Study::Preferences.for(current_user).session_size + 5).lexemes.each do |lexeme|
       LexemeMemory.create!(
         lexeme:,
-        user: @authenticated_user,
+        user: current_user,
         facet: :recognition,
         state: :review,
         stability: 3,
@@ -107,13 +107,13 @@ RSpec.describe "A study run" do
 
     get("/study", params: {mode: "daily"})
 
-    expect(Study::Run.resume(session[:study]).total).to(eq(Study::Preferences.for(@authenticated_user).session_size))
+    expect(Study::Run.resume(session[:study]).total).to(eq(Study::Preferences.for(current_user).session_size))
   end
 
   context("with a daily allowance of new words") do
     def allow_new(count)
-      @authenticated_user.write_prefs("study" => {"daily_new_limit" => count, "learn_ahead_minutes" => 0})
-      @authenticated_user.save!
+      current_user.write_prefs("study" => {"daily_new_limit" => count, "learn_ahead_minutes" => 0})
+      current_user.save!
     end
 
     def finish_sitting
@@ -153,7 +153,7 @@ RSpec.describe "A study run" do
 
       expect(response.body).to(include(I18n.t("study.next_sitting"), quota_title))
       expect(response.body).not_to(include("x over"))
-      expect(continue_anyway_href).to(include("beyond_limit=1"))
+      expect(continue_anyway_href).to(include("beyond_limit=all"))
 
       get("/study", params: {mode: "daily"})
 
@@ -182,7 +182,7 @@ RSpec.describe "A study run" do
 
   it "grades a listening card" do
     lexeme = create(:lexeme, kind: :word, text: "聽力", meanings: {"en" => "x"})
-    memory = LexemeMemory.create!(lexeme:, user: @authenticated_user, facet: :listening, activated_at: Time.current)
+    memory = LexemeMemory.create!(lexeme:, user: current_user, facet: :listening, activated_at: Time.current)
 
     expect { Lexemes::ReviewProcessor.new.call(memory, rating: "good") }
       .to(change(LexemeReview, :count).by(1))

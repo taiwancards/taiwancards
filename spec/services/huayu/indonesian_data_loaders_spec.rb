@@ -36,12 +36,12 @@ RSpec.describe "Indonesian in the data loaders" do
     end
 
     before do
-      Huayu::GrammarLessons.reset!
+      described_class.reset!
       allow(Huayu::GrammarLessons::DATA).to(receive(:value).and_return(data))
     end
 
     it "reads Indonesian from ind and never returns the lesson number" do
-      lesson = Huayu::GrammarLessons.find("shi")
+      lesson = described_class.find("shi")
 
       expect(lesson.title(:id)).to(eq("Menjadi – kesamaan"))
       expect(lesson.title("id")).to(eq("Menjadi – kesamaan"))
@@ -51,14 +51,14 @@ RSpec.describe "Indonesian in the data loaders" do
     end
 
     it "falls back to English for a lesson without Indonesian" do
-      lesson = Huayu::GrammarLessons.find("bu")
+      lesson = described_class.find("bu")
 
       expect(lesson.title(:id)).to(eq("Not"))
       expect(lesson.examples.first.translation(:id)).to(eq("I am not busy."))
     end
 
     it "finds a lesson by its Indonesian title" do
-      expect(Huayu::GrammarLessons.search("kesamaan").map(&:slug)).to(eq(["shi"]))
+      expect(described_class.search("kesamaan").map(&:slug)).to(eq(["shi"]))
     end
   end
 
@@ -94,14 +94,14 @@ RSpec.describe "Indonesian in the data loaders" do
     end
 
     before do
-      Huayu::CourseLessons.reset!
+      described_class.reset!
       allow(Huayu::CourseLessons::DATA).to(receive(:value).and_return(data))
     end
 
     it "reads the Indonesian side of stages, lines, words and usage notes" do
-      lesson = Huayu::CourseLessons.find("tea")
+      lesson = described_class.find("tea")
 
-      expect(Huayu::CourseLessons.stage("novice1").title(:id)).to(eq("Langkah pertama"))
+      expect(described_class.stage("novice1").title(:id)).to(eq("Langkah pertama"))
       expect(lesson.lines.first.translation(:id)).to(eq("Saya minum teh."))
       expect(lesson.vocabulary.first.gloss(:id)).to(eq("teh"))
       expect(lesson.usage.first.body(:id)).to(eq("Katakan 禮拜."))

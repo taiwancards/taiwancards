@@ -5,7 +5,7 @@ require "rails_helper"
 RSpec.describe "Cangjie course", :no_auth do
   def page(path)
     get(path)
-    Nokogiri::HTML(response.body)
+    response.parsed_body
   end
 
   def lesson(slug) = page("/en/cangjie/lessons/#{slug}")
@@ -40,9 +40,9 @@ RSpec.describe "Cangjie course", :no_auth do
 
   it "names a rule only from the lesson that teaches it" do
     get("/en/cangjie/lessons/m")
-    early = embedded(Nokogiri::HTML(response.body))["chars"]["石"]
+    early = embedded(response.parsed_body)["chars"]["石"]
     get("/en/cangjie/lessons/complete")
-    later = embedded(Nokogiri::HTML(response.body))["chars"].values.filter_map { |entry| entry["rule"] }
+    later = embedded(response.parsed_body)["chars"].values.filter_map { |entry| entry["rule"] }
 
     expect(early.keys).to(include("codes"))
     expect(early.keys).not_to(include("rule"))
@@ -51,9 +51,9 @@ RSpec.describe "Cangjie course", :no_auth do
 
   it "marks head and body only from the lesson that teaches the cut" do
     get("/en/cangjie/lessons/order")
-    early = embedded(Nokogiri::HTML(response.body))["chars"].values.flat_map { |entry| entry["parts"].to_a }
+    early = embedded(response.parsed_body)["chars"].values.flat_map { |entry| entry["parts"].to_a }
     get("/en/cangjie/lessons/head-body")
-    later = embedded(Nokogiri::HTML(response.body))["chars"].values.flat_map { |entry| entry["parts"].to_a }
+    later = embedded(response.parsed_body)["chars"].values.flat_map { |entry| entry["parts"].to_a }
 
     expect(early).to(be_present.and(all(satisfy { |part| !part.key?("role") })))
     expect(later).to(all(satisfy { |part| part.key?("role") }))

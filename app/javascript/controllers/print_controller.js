@@ -13,7 +13,7 @@ export default class extends Controller {
   };
 
   connect() {
-    if (this.fontValue) this.waitForFont();
+    if (this.fontValue) void this.waitForFont();
   }
 
   print() {

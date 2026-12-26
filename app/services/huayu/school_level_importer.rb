@@ -62,7 +62,7 @@ module Huayu
           next
         end
 
-        kind = (row["source"] == "hanzi" || text.length == 1) ? :character : :word
+        kind = row["source"] == "hanzi" || text.length == 1 ? :character : :word
         (memo[[kind, text]] ||= []) << row
       end
     end

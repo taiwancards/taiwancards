@@ -19,14 +19,13 @@ RSpec.describe Content::Wipe do
 
   let!(:character) { Lexeme.create!(kind: :character, text: "捷") }
   let!(:word) { Lexeme.create!(kind: :word, text: "捷運") }
-  let!(:collocation) { Lexeme.create!(kind: :collocation, text: "捷運站") }
-
-  let!(:sentence) do
+  before {
+    Lexeme.create!(kind: :collocation, text: "捷運站")
     lexeme = Lexeme.new(kind: :sentence, text: "我搭捷運去上班。")
     lexeme.lexeme_content_sources.build(content_source: source)
     lexeme.save!
     lexeme
-  end
+  }
 
   let!(:card) { LexemeMemory.create!(user:, lexeme: word, facet: LexemeMemory.facets.keys.first) }
 
@@ -42,7 +41,7 @@ RSpec.describe Content::Wipe do
     end
 
     it "keeps the learner's progress" do
-      expect { described_class.new(full: false, io:).call }.not_to(change { LexemeMemory.count })
+      expect { described_class.new(full: false, io:).call }.not_to(change(LexemeMemory, :count))
       expect(card.reload.lexeme).to(eq(word))
     end
 

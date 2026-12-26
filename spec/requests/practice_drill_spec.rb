@@ -40,7 +40,7 @@ RSpec.describe "Phonetics drill" do
     expect(response).to(have_http_status(:ok))
     expect(response.body).to(include(I18n.t("practice.drill.title")))
 
-    node = Nokogiri::HTML(response.body).at("[data-phonetics-drill-items-value]")
+    node = response.parsed_body.at("[data-phonetics-drill-items-value]")
     items = JSON.parse(node["data-phonetics-drill-items-value"])
 
     expect(items.keys).to(match_array(Huayu::PhoneticsDrill::STAGES))
@@ -71,7 +71,7 @@ RSpec.describe "Phonetics drill" do
     drill = Huayu::PhoneticsDrill.new(locale: :en)
 
     ta = drill.items("syllables").find { |row| row[:pinyin] == "tā" }
-    expect(ta[:distractors].map { |d| d[:zhuyin] }).to(include("ㄉㄚ", "ㄇㄚ"))
+    expect(ta[:distractors].pluck(:zhuyin)).to(include("ㄉㄚ", "ㄇㄚ"))
   end
 
   it "collapses tone variants of one syllable into a single item" do
@@ -106,8 +106,7 @@ RSpec.describe "Phonetics drill" do
     drill = Huayu::PhoneticsDrill.new(locale: :en)
 
     rows = drill.items("syllables")
-    hard_positions = rows.each_index.select { |i| rows[i][:hard] }
-    plain_positions = rows.each_index.reject { |i| rows[i][:hard] }
+    hard_positions, plain_positions = rows.each_index.partition { |i| rows[i][:hard] }
 
     expect(hard_positions).to(be_present)
     expect(plain_positions).to(be_present)
@@ -131,7 +130,7 @@ RSpec.describe "Phonetics drill" do
   it "drills consonants without the pinyin-only glides y and w" do
     drill = Huayu::PhoneticsDrill.new(locale: :en)
 
-    expect(drill.items("consonants").map { |row| row[:pinyin] }).not_to(include("y", "w"))
+    expect(drill.items("consonants").pluck(:pinyin)).not_to(include("y", "w"))
   end
 
   it "remembers the sounds you missed and accumulates them" do

@@ -30,7 +30,7 @@ RSpec.configure do |config|
     @authenticated_user = sign_in unless example.metadata[:no_auth]
   end
 
-  config.after(:each) do
+  config.after do
     Current.reset
     OmniAuth.config.mock_auth[:google_oauth2] = nil
     OmniAuth.config.test_mode = false

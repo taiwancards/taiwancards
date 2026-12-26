@@ -6,6 +6,7 @@ class ChengyuController < ApplicationController
   include Paginated
   include ProgressMarks
   include Filtered
+
   filtered_by :q
 
   PER_PAGE = 60

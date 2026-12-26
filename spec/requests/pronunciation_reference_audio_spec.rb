@@ -11,7 +11,7 @@ RSpec.describe "Reference audio in the pronunciation trainer" do
     Huayu::MoeAudio::Clip.new(scope:, id:, head_ms:, zhuyin: nil, pinyin: nil)
   end
 
-  before { VoiceProfile.create!(user: @authenticated_user, f3_ref: 2900, calibrated_at: Time.current) }
+  before { VoiceProfile.create!(user: current_user, f3_ref: 2900, calibrated_at: Time.current) }
 
   it "hands over a single clip when the whole word is voiced" do
     allow(Huayu::MoeAudio).to(receive(:for).and_return(clip("123456789", 1003, scope: "words")))

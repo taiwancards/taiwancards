@@ -49,7 +49,7 @@ module Huayu
       def confusables = payload[:confusables]
       def by_stage = payload[:by_stage]
       def for_key(key) = payload[:by_key][key.to_s]
-      def group_for(key) = groups.find { |group| group.keys.include?(key.to_s) }
+      def group_for(key) = groups.find { |group| key.to_s.in?(group.keys) }
 
       def stage_name(stage, locale)
         text(stages.find { |item| item["id"] == stage.to_s }, locale)

@@ -57,7 +57,11 @@ def fetch_all(entries, directory)
 
   workers = Array.new([8, entries.size].min) do
     Thread.new do
-      while (name, url = queue.pop(true) rescue nil)
+      while (name, url = begin
+        queue.pop(true)
+      rescue StandardError
+        nil
+      end)
         reason = fetch_one(name, url, directory)
         failed << "#{name}: #{reason}" if reason
       end
@@ -76,7 +80,7 @@ def fetch_one(name, url, directory)
   )
   FileUtils.mv(partial, target)
   nil
-rescue => e
+rescue StandardError => e
   FileUtils.rm_f(partial)
   "#{e.class}: #{e.message}"
 end

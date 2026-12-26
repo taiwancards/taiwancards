@@ -1,0 +1,17 @@
+{
+  "compilerOptions": {
+    "allowJs": true,
+    "checkJs": false,
+    "noEmit": true,
+    "target": "esnext",
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "lib": ["esnext", "dom", "dom.iterable", "webworker"],
+    "types": [],
+    "paths": {
+      "lib/*": ["./app/javascript/lib/*"],
+      "controllers/*": ["./app/javascript/controllers/*"]
+    }
+  },
+  "include": ["app/javascript/**/*.js"]
+}

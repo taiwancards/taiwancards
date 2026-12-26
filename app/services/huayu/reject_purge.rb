@@ -56,7 +56,7 @@ module Huayu
       return if studied.empty?
 
       @io.puts(format("  studied, removed with their memories: %d", studied.size))
-      list(found.select { |id, _text| studied.include?(id) }.map(&:last))
+      list(found.filter_map { |id, text| text if studied.include?(id) })
     end
 
     def list(texts)

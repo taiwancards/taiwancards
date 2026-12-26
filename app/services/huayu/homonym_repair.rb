@@ -37,7 +37,7 @@ module Huayu
         lexeme.save! if lexeme.changed?
       end
 
-      result = Result.new(**Result.members.to_h { |key| [key, counts[key]] })
+      result = Result.new(**Result.members.index_with { |key| counts[key] })
       @io.puts(result.to_s)
       result
     end

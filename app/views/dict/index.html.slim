@@ -61,7 +61,7 @@
 
     nav.flex.flex-wrap.items-center.gap-1.text-sm aria-label=t("words.sort_label")
       span.mr-1.text-xs.font-medium.uppercase.tracking-wide.text-muted-foreground = t("words.sort_label")
-      - [["level", "level"], ["freq", "freq"]].each do |value, key|
+      - [%w[level level], %w[freq freq]].each do |value, key|
         = link_to t("words.sort.#{key}"), base.call(sort: value),
           class: class_names(chip,
             @sort == value ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:bg-muted")

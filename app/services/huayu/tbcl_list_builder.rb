@@ -52,7 +52,7 @@ module Huayu
 
       rows = hanzi_rows + words
       counts[:word_rows] = words.size
-      counts[:forms] = words.map { |row| row["traditional"] }.uniq.size
+      counts[:forms] = words.pluck("traditional").uniq.size
       Result.new(rows:, report:, counts: counts.sort.to_h)
     end
 
@@ -166,7 +166,7 @@ module Huayu
         "slash"
       elsif entries.any? { |row| row["variant_of"] }
         "variant"
-      elsif entries.map { |row| row["pinyin"] }.uniq.size > 1
+      elsif entries.pluck("pinyin").uniq.size > 1
         "readings"
       else
         "plain"

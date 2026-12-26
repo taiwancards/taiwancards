@@ -38,8 +38,8 @@ module Pronunciation
 
     def keep_recording(audio, text, expected, lexeme, result, content_type)
       Keeper.new(@user).keep(audio:, text:, result:, expected:, lexeme:, content_type:)
-    rescue StandardError => error
-      Rails.logger.warn("pronunciation recording not kept: #{error.class}")
+    rescue StandardError => e
+      Rails.logger.warn("pronunciation recording not kept: #{e.class}")
     end
 
     def refine_voice(result)
@@ -59,16 +59,16 @@ module Pronunciation
           Calibration.absorb!(voice, f0_values: absolute_pitch(syllable))
         end
       end
-
-    rescue StandardError => error
-      Rails.logger.warn("voice profile not refined: #{error.class}")
+    rescue StandardError => e
+      Rails.logger.warn("voice profile not refined: #{e.class}")
     end
 
     def absolute_pitch(syllable)
       reference = syllable.dig("features", "f0_ref_hz")
       return [] if reference.blank?
 
-      syllable.dig("contour", "curve").map { |semitones| reference * (2 ** (semitones / 12.0)) }
+      lift = syllable.dig("contour", "lift").to_f
+      syllable.dig("contour", "curve").map { |semitones| reference * (2 ** ((semitones - lift) / 12.0)) }
     end
   end
 end

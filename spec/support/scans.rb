@@ -53,7 +53,7 @@ module ScanHelpers
   def provider_answers(outcome) = allow(Scans::KeyCheck).to(receive(:call).and_return(outcome))
 
   def with_scan_key(&)
-    previous = ENV["ANTHROPIC_API_KEY"]
+    previous = ENV.fetch("ANTHROPIC_API_KEY", nil)
     ENV["ANTHROPIC_API_KEY"] = "test-key-not-real"
     yield
   ensure

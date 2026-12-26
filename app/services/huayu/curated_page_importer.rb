@@ -89,7 +89,7 @@ module Huayu
 
     def readings(entry) = {"pinyin" => entry["pinyin"], "zhuyin" => zhuyin_for(entry)}
 
-    def meanings(entry) = Locales::STORED.to_h { |key| [key, entry[key]] }
+    def meanings(entry) = Locales::STORED.index_with { |key| entry[key] }
 
     def homonym?(entry, existing)
       return entry["homonym"] if [true, false].include?(entry["homonym"])
@@ -157,7 +157,7 @@ module Huayu
       }
     end
 
-    def note(entry) = Locales::STORED.to_h { |key| [key, entry["note_#{key}"]] }.compact_blank.presence
+    def note(entry) = Locales::STORED.index_with { |key| entry["note_#{key}"] }.compact_blank.presence
 
     def examples(entry)
       rows = entry["examples"].presence || [entry["example"]].compact

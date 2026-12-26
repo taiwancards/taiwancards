@@ -2,9 +2,8 @@
 
 module Fsrs
   class Scheduler
-    STABILITY_MIN = 0.001
-    MIN_DIFFICULTY = 1.0
-    MAX_DIFFICULTY = 10.0
+    DAY = 86_400.0
+    TOLERANCE = 1e-6
     RATINGS = {again: 1, hard: 2, good: 3, easy: 4}.freeze
     FUZZ_RANGES = [
       {start: 2.5, finish: 7.0, factor: 0.15},
@@ -12,76 +11,100 @@ module Fsrs
       {start: 20.0, finish: Float::INFINITY, factor: 0.05}
     ].freeze
 
-    Result = Data.define(:state, :step, :stability, :difficulty, :due_at, :interval_days)
+    Result = Data.define(
+      :state,
+      :step,
+      :stability,
+      :slow_stability,
+      :fast_stability,
+      :difficulty,
+      :due_at,
+      :interval_days
+    )
 
     def initialize(parameters: Parameters.default, rng: Random.new)
       @parameters = parameters
-      @w = parameters.weights
-      @decay = parameters.decay
-      @factor = parameters.factor
-      @retention_span = (parameters.desired_retention ** (1 / @decay)) - 1
-      @recall_scale = Math.exp(@w[8])
-      @forget_divisor = Math.exp(@w[17] * @w[18])
+      @model = Model.new(parameters.weights)
       @rng = rng
     end
 
-    def review(state:, step:, stability:, difficulty:, last_reviewed_at:, rating:, now:)
+    def review(
+      state:,
+      step:,
+      stability:,
+      difficulty:,
+      last_reviewed_at:,
+      rating:,
+      now:,
+      slow_stability: nil,
+      fast_stability: nil
+    )
       grade = RATINGS.fetch(rating.to_sym)
       state = state.to_sym
       state = :learning if state == :unseen
-      days_since = last_reviewed_at ? ((now - last_reviewed_at) / 86_400).floor : nil
-      same_day = !days_since.nil? && days_since < 1
+      memory = next_memory(
+        restore(stability:, slow_stability:, fast_stability:, difficulty:),
+        last_reviewed_at,
+        now,
+        grade
+      )
+      next_state, next_step, interval_seconds = transition(state, step, memory, grade)
 
-      stability, difficulty = next_memory(state, stability, difficulty, days_since, same_day, grade)
-      next_state, next_step, interval_seconds = transition(state, step, stability, grade)
-
-      if @parameters.enable_fuzzing && next_state == :review
-        interval_seconds = fuzz(interval_seconds / 86_400) * 86_400
-      end
+      interval_seconds = spread(interval_seconds) if next_state == :review
 
       Result.new(
         state: next_state,
         step: next_step,
-        stability:,
-        difficulty:,
+        stability: @model.days_kept(memory),
+        **memory.to_h,
         due_at: now + interval_seconds,
-        interval_days: interval_seconds / 86_400.0
+        interval_days: interval_seconds / DAY
       )
     end
 
-    def retrievability(elapsed_days, stability)
-      return 0.0 if stability.nil?
+    def restore(stability:, difficulty:, slow_stability: nil, fast_stability: nil)
+      return if stability.nil? || difficulty.nil?
 
-      ((1 + @factor * [elapsed_days, 0].max / stability) ** @decay)
+      memory = Model::Memory.new(slow_stability:, fast_stability:, difficulty:) if slow_stability && fast_stability
+
+      memory && describes?(memory, stability) ? memory : @model.lasting(stability, difficulty)
     end
+
+    def interval_days(memory)
+      @model.interval(memory, @parameters.desired_retention).round.clamp(1, @parameters.maximum_interval)
+    end
+
+    def due_after(memory, reviewed_at) = reviewed_at + spread(review_interval_seconds(memory))
 
     private
 
-    def next_memory(state, stability, difficulty, days_since, same_day, grade)
-      if stability.nil? || difficulty.nil?
-        [initial_stability(grade), initial_difficulty(grade, clamp: true)]
-      elsif same_day
-        [short_term_stability(stability, grade), next_difficulty(difficulty, grade)]
-      else
-        r = retrievability(days_since, stability)
-        [next_stability(difficulty, stability, r, grade), next_difficulty(difficulty, grade)]
-      end
+    def describes?(memory, stability)
+      (@model.days_kept(memory) - stability).abs <= stability * TOLERANCE
     end
 
-    def transition(state, step, stability, grade)
+    def spread(seconds) = @parameters.enable_fuzzing ? fuzz(seconds / DAY) * DAY : seconds
+
+    def next_memory(memory, last_reviewed_at, now, grade)
+      return @model.first(grade) if memory.nil?
+
+      days = last_reviewed_at ? (now - last_reviewed_at) / DAY : 0.0
+      @model.next(memory, days, grade)
+    end
+
+    def transition(state, step, memory, grade)
       case state
       when :learning
-        step_transition(@parameters.learning_steps, :learning, step, stability, grade)
+        step_transition(@parameters.learning_steps, :learning, step, memory, grade)
       when :relearning
-        step_transition(@parameters.relearning_steps, :relearning, step, stability, grade)
+        step_transition(@parameters.relearning_steps, :relearning, step, memory, grade)
       when :review
-        review_transition(stability, grade)
+        review_transition(memory, grade)
       end
     end
 
-    def step_transition(steps, state, step, stability, grade)
+    def step_transition(steps, state, step, memory, grade)
       if steps.empty? || (step >= steps.length && grade >= RATINGS[:hard])
-        return [:review, 0, review_interval_seconds(stability)]
+        return [:review, 0, review_interval_seconds(memory)]
       end
 
       case grade
@@ -99,85 +122,25 @@ module Fsrs
         [state, step, seconds]
       when RATINGS[:good]
         if step + 1 == steps.length
-          [:review, 0, review_interval_seconds(stability)]
+          [:review, 0, review_interval_seconds(memory)]
         else
           [state, step + 1, steps[step + 1] * 60.0]
         end
 
       when RATINGS[:easy]
-        [:review, 0, review_interval_seconds(stability)]
+        [:review, 0, review_interval_seconds(memory)]
       end
     end
 
-    def review_transition(stability, grade)
+    def review_transition(memory, grade)
       if grade == RATINGS[:again] && @parameters.relearning_steps.any?
         [:relearning, 0, @parameters.relearning_steps[0] * 60.0]
       else
-        [:review, 0, review_interval_seconds(stability)]
+        [:review, 0, review_interval_seconds(memory)]
       end
     end
 
-    def review_interval_seconds(stability)
-      interval = (stability / @factor) * @retention_span
-      interval = interval.round(half: :even)
-      interval = interval.clamp(1, @parameters.maximum_interval)
-      interval * 86_400.0
-    end
-
-    def initial_stability(grade)
-      [@w[grade - 1], STABILITY_MIN].max
-    end
-
-    def initial_difficulty(grade, clamp:)
-      difficulty = @w[4] - Math.exp(@w[5] * (grade - 1)) + 1
-      clamp ? difficulty.clamp(MIN_DIFFICULTY, MAX_DIFFICULTY) : difficulty
-    end
-
-    def next_difficulty(difficulty, grade)
-      delta = -(@w[6] * (grade - 3))
-      damped = difficulty + ((10.0 - difficulty) * delta / 9.0)
-      reverted = (@w[7] * initial_difficulty(RATINGS[:easy], clamp: false)) + ((1 - @w[7]) * damped)
-      reverted.clamp(MIN_DIFFICULTY, MAX_DIFFICULTY)
-    end
-
-    def next_stability(difficulty, stability, retrievability, grade)
-      value = if grade == RATINGS[:again]
-        next_forget_stability(difficulty, stability, retrievability)
-      else
-        next_recall_stability(difficulty, stability, retrievability, grade)
-      end
-
-      [value, STABILITY_MIN].max
-    end
-
-    def next_recall_stability(difficulty, stability, retrievability, grade)
-      hard_penalty = grade == RATINGS[:hard] ? @w[15] : 1
-      easy_bonus = grade == RATINGS[:easy] ? @w[16] : 1
-
-      stability *
-        (1 +
-          @recall_scale *
-          (11 - difficulty) *
-          (stability ** -@w[9]) *
-          (Math.exp((1 - retrievability) * @w[10]) - 1) *
-          hard_penalty *
-          easy_bonus)
-    end
-
-    def next_forget_stability(difficulty, stability, retrievability)
-      long_term = @w[11] *
-        (difficulty ** -@w[12]) *
-        (((stability + 1) ** @w[13]) - 1) *
-        Math.exp((1 - retrievability) * @w[14])
-      short_term = stability / @forget_divisor
-      [long_term, short_term].min
-    end
-
-    def short_term_stability(stability, grade)
-      increase = Math.exp(@w[17] * (grade - 3 + @w[18])) * (stability ** -@w[19])
-      increase = [increase, 1.0].max if grade >= RATINGS[:good]
-      [stability * increase, STABILITY_MIN].max
-    end
+    def review_interval_seconds(memory) = interval_days(memory) * DAY
 
     def fuzz(interval_days)
       return interval_days.round if interval_days < 2.5
@@ -190,8 +153,7 @@ module Fsrs
       min_ivl = [2, (interval_days - delta).round(half: :even)].max
       max_ivl = [(interval_days + delta).round(half: :even), @parameters.maximum_interval].min
       min_ivl = [min_ivl, max_ivl].min
-      fuzzed = (@rng.rand * (max_ivl - min_ivl + 1)) + min_ivl
-      [fuzzed.round(half: :even), @parameters.maximum_interval].min
+      min_ivl + (@rng.rand * (max_ivl - min_ivl + 1)).floor
     end
   end
 end

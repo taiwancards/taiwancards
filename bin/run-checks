@@ -1,0 +1,68 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+require "open3"
+
+LIVE = $stdout.tty? && !ENV.key?("CI")
+COLORS = {red: 31, green: 32, dim: 90}.freeze
+CHILD_ENV = LIVE ? {"FORCE_COLOR" => "1", "CLICOLOR_FORCE" => "1"} : {"NO_COLOR" => "1"}
+
+def paint(text, color) = LIVE ? "\e[#{COLORS.fetch(color)}m#{text}\e[0m" : text
+
+def seconds_since(start) = Process.clock_gettime(Process::CLOCK_MONOTONIC) - start
+
+def label(recipe) = recipe.split("-", 2).last
+
+def show_running(names)
+  return unless LIVE
+
+  $stdout.print("\r\e[K")
+  $stdout.print(paint("… #{names.map { |name| label(name) }.join(", ")}", :dim)) if names.any?
+  $stdout.flush
+end
+
+def run(recipe)
+  start = Process.clock_gettime(Process::CLOCK_MONOTONIC)
+  output, status = Open3.capture2e(CHILD_ENV, "just", recipe)
+  [recipe, status.success?, output, seconds_since(start)]
+end
+
+recipes = ARGV
+abort("usage: bin/run-checks RECIPE...") if recipes.empty?
+
+started = Process.clock_gettime(Process::CLOCK_MONOTONIC)
+width = recipes.map { |recipe| label(recipe).length }.max
+finished = Queue.new
+running = recipes.dup
+failures = []
+
+begin
+  recipes.each { |recipe| Thread.new { finished << run(recipe) } }
+  show_running(running)
+
+  recipes.size.times do
+    recipe, passed, output, seconds = finished.pop
+    running.delete(recipe)
+    failures << [recipe, output] unless passed
+    show_running([])
+    mark = passed ? paint("✓", :green) : paint("✗", :red)
+    puts "#{mark} #{label(recipe).ljust(width)}  #{paint(format("%5.1f s", seconds), :dim)}"
+    show_running(running)
+  end
+rescue Interrupt
+  show_running([])
+  exit 130
+end
+
+failures.each do |recipe, output|
+  puts "", paint("── #{recipe} ──", :red), output.strip
+end
+
+total = format("%.1f s", seconds_since(started))
+puts ""
+if failures.empty?
+  puts paint("✓ all clean (#{total})", :green)
+else
+  puts paint("✗ failed: #{failures.map { |recipe, _| label(recipe) }.join(", ")} (#{total})", :red)
+  exit 1
+end

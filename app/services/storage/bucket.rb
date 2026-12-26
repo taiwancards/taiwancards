@@ -4,7 +4,8 @@ require "aws-sdk-s3"
 
 module Storage
   class Bucket
-    Missing = Class.new(StandardError)
+    class Missing < StandardError
+    end
 
     LINK_TTL = 15.minutes
     PAGE = 1_000

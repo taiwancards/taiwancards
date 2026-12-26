@@ -9,8 +9,10 @@ module Deploy
 
       def absent? = sources.none?(&:exist?) || needs.any? { |relative| !AppData.path(relative).exist? }
 
-      def sources = paths.map { |relative| AppData.path(relative) } +
-        media_paths.map { |relative| AppData.media_path(relative) }
+      def sources
+        paths.map { |relative| AppData.path(relative) } +
+          media_paths.map { |relative| AppData.media_path(relative) }
+      end
 
       def code_paths = code.map { |relative| Rails.root.join(relative) }
     end
@@ -214,8 +216,12 @@ module Deploy
           dictionaries/sources/moe/frequency_table_1141208.xlsx
           dictionaries/sources/moe/hanzi_table_202209.xlsx
           huayu/school_levels.json
-        ],
-        code: %w[app/services/huayu/frequency_importer.rb]
+        ] + DICTIONARY_SOURCES,
+        code: %w[app/services/huayu/frequency_importer.rb],
+        needs: %w[
+          dictionaries/sources/moe/frequency_table_1141208.xlsx
+          dictionaries/sources/moe/hanzi_table_202209.xlsx
+        ]
       ),
       Step.new(
         name: "difficulty",
@@ -500,7 +506,7 @@ module Deploy
 
         pending.find_each do |user|
           Google::DriveClient.new(user).sync_scopes!
-        rescue => e
+        rescue StandardError => e
           warn("google_scopes could not read scopes for user #{user.id}: #{e.class}: #{e.message}")
         end
 

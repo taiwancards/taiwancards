@@ -219,7 +219,7 @@ export default class extends Controller {
 
   typeDigit(event, digit) {
     const surface = this.target();
-    if (!surface || surface.phase !== "asking") return;
+    if (surface?.phase !== "asking") return;
     if (!surface.typing) {
       event.preventDefault();
       surface.choose(digit - 1);

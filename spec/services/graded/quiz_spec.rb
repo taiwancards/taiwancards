@@ -50,9 +50,9 @@ RSpec.describe Graded::Quiz do
   end
 
   it "draws the options of a level's quizzes from that level alone, never from the series" do
-    own = Graded::Library.texts("taiwan").flat_map(&:notes).map(&:names).to_set
+    own = Graded::Library.texts("taiwan").flat_map(&:notes).to_set(&:names)
     levels = Graded::Library.tiers.flat_map { |tier| Graded::Library.texts(tier) }
-    ordinary = levels.flat_map(&:notes).map(&:names).to_set
+    ordinary = levels.flat_map(&:notes).to_set(&:names)
     offered = levels
       .flat_map { |text| quiz_for(text).exercises }
       .select { |task| task.kind == "meaning" }

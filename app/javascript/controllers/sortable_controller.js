@@ -16,7 +16,7 @@ export default class extends Controller {
     if (!this.pending) return;
 
     clearTimeout(this.pending);
-    this.persist({ keepalive: true });
+    void this.persist({ keepalive: true });
   }
 
   start(event) {

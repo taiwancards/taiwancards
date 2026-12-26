@@ -8,11 +8,9 @@ class OfflineController < ApplicationController
   WORKER = Rails.root.join("app/javascript/service_worker.js")
   RELEASE_SLOT = "§RELEASE§"
 
-  def show
-  end
+  def show; end
 
-  def browse
-  end
+  def browse; end
 
   def fallback
     render(layout: false)

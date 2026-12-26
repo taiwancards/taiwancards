@@ -11,7 +11,7 @@
 
   p.max-w-3xl.text-sm.leading-relaxed.text-muted-foreground = t("variants.intro.#{@section}")
 
-  - preload_lexeme_links(VariantsHelper::READINGS.map(&:first) + VariantsHelper::GLYPHS.map(&:first) + VariantsHelper::WORDS.map { |row| row[1] })
+  - preload_lexeme_links(VariantsHelper::READINGS.map(&:first) + VariantsHelper::GLYPHS.map(&:first) + VariantsHelper::WORDS.pluck(1))
 
   - if @section == "reading"
     .overflow-x-auto.rounded-2xl.border.border-border

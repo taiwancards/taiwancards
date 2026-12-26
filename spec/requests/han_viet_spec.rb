@@ -19,7 +19,7 @@ RSpec.describe "Sino-Vietnamese reading of a character", :no_auth do
     LexemeLink.create!(parent: word, child: da, position: 1)
   end
 
-  def readings = Nokogiri::HTML(response.body).css("[data-han-viet]").map { |node| node.text.squish }
+  def readings = response.parsed_body.css("[data-han-viet]").map { |node| node.text.squish }
 
   it "stands on the character page, both readings where there are two" do
     get("/vi/characters/#{CGI.escape("長")}")

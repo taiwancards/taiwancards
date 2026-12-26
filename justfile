@@ -11,7 +11,14 @@ db_port := env('PGPORT', '5432')
 dump := env('DUMP', 'tmp/render.dump')
 parallel := env('PARALLEL', num_cpus())
 
+shell_scripts := 'bin/content-push bin/dev bin/distribute bin/install-local bin/rebuild-db-render.sh bin/render-build.sh bin/render-release.sh bin/render-start.sh bin/ship bin/sync-prod bin/tunnel'
+oxlint := 'mise exec npm:oxlint-tsgolint@7.1.2000 -- oxlint --deny-warnings --type-aware --tsconfig jsconfig.json app/javascript'
 ssh_opts := "-o BatchMode=yes -o ConnectTimeout=30 -o StrictHostKeyChecking=accept-new"
+
+# Put the pushed commit live: migrations, dictionary, files, release; asks once before it changes the dictionary
+[group('release')]
+ship:
+    @bin/ship
 
 # Start the app: Puma, Tailwind watcher, optional ngrok tunnel
 [group('dev')]
@@ -110,10 +117,17 @@ m:
 site:
     bin/rails site:build
 
-# Format Ruby, Python and shell, then autocorrect with RuboCop
+# Check every language, change nothing, fail on any warning
 [group('dev')]
-lint:
-    rubyfmt -i . && ruff format . > /dev/null && shfmt -f . | xargs shfmt -w -i 2 -s -sr
+[no-exit-message]
+lint: _require-lint-tools
+    @bin/run-checks lint-ruby lint-slim lint-locales lint-javascript lint-python lint-shell lint-text lint-secrets lint-corpora
+
+# Format and correct everything that is safe to correct, then check
+[group('dev')]
+[no-exit-message]
+fix: _require-lint-tools && lint
+    @bin/run-checks fix-ruby fix-slim fix-javascript fix-python fix-shell
 
 # Static analysis and dependency audit
 [group('dev')]
@@ -166,8 +180,7 @@ rebuild-db:
 rebuild-db-render:
     CONFIRM=yes bin/rebuild-db-render.sh
 
-# Create the local mirror of the Render content: dump, restore, migrate
-[group('content')]
+[private]
 mirror-init: _require-db _require-mirror
     #!/usr/bin/env bash
     set -euo pipefail
@@ -180,18 +193,17 @@ mirror-init: _require-db _require-mirror
     rm -f tmp/mirror.dump
     RAILS_ENV=production SECRET_KEY_BASE=mirror DATABASE_URL="$MIRROR_DATABASE_URL" bin/rails db:migrate
 
-# Apply the pending migrations to the Render database from this machine, before a content push
-[group('content')]
+[private]
 migrate-prod: _require-db
     RAILS_ENV=production SECRET_KEY_BASE=migrate PG_STATEMENT_TIMEOUT=0 PG_LOCK_TIMEOUT=10s DATABASE_URL="$PROD_DATABASE_URL" bin/rails db:migrate
 
 # Compute the content sync on the mirror and push the verified difference to Render
-[group('content')]
+[group('release')]
 push: _require-db _require-mirror
     bin/content-push
 
 # Show what a content push would change on Render, changing nothing
-[group('content')]
+[group('release')]
 push-plan: _require-db _require-mirror
     bin/content-push --plan
 
@@ -210,19 +222,19 @@ dist-plan:
 dist-runtime:
     bin/distribute runtime
 
-# Everything the next deploy needs, in R2: runtime data, offline packs, assets
+# Upload what the next deploy needs: runtime data, fonts, images, PDFs
 [group('content')]
-prep: dist-runtime offline dist-assets
+prep: dist-runtime dist-assets
 
-# Ask Render to build and roll out the current commit, without waiting for a push
-[group('deploy')]
+# Only the last step of ship: roll out the current commit and wait until it is live
+[group('release')]
 release:
     bin/rails deploy:release
 
 # Render the guest pages into the offline packs
 [group('content')]
 offline *packs:
-    bin/rails "offline:build[{{packs}}]"
+    bin/rails "offline:build[{{ packs }}]"
 
 # Show what the built offline packs hold
 [group('content')]
@@ -240,7 +252,7 @@ dist-archive:
     bin/distribute archive
 
 # Fonts and browser data to the public R2 bucket
-[group('deploy')]
+[group('content')]
 dist-assets:
     bin/distribute assets
 
@@ -295,3 +307,85 @@ _require-db:
 [private]
 _require-mirror:
     @test -n "${MIRROR_DATABASE_URL:-}" || { echo "MIRROR_DATABASE_URL is not set — see .env.dev" >&2; exit 1; }
+
+[private]
+_require-lint-tools:
+    @missing=''; for tool in betterleaks biome hadolint mise oxlint ruff shellcheck shfmt ty typos yamllint; do command -v "$tool" > /dev/null || missing="$missing $tool"; done; test -z "$missing" || { echo "just lint: missing$missing — run: brew install$missing" >&2; exit 1; }
+
+[private]
+fix-ruby:
+    -bundle exec rubocop -a --fail-level fatal
+
+[private]
+fix-slim:
+    -bundle exec slim-lint -a app/views
+
+[private]
+fix-javascript:
+    -biome check --write
+    -{{ oxlint }} --fix
+
+[private]
+fix-python:
+    -ruff check --fix --quiet .
+    ruff format --quiet .
+
+[private]
+fix-shell:
+    shfmt -w -i 2 -s -sr bin/_env.sh bin/_lib.sh {{ shell_scripts }}
+    just --fmt
+
+[private]
+lint-ruby:
+    bundle exec rubocop --fail-level info --format simple
+
+[private]
+lint-slim:
+    SLIM_LINT_RUBOCOP_CONF=.rubocop-slim.yml bundle exec slim-lint app/views
+
+[private]
+lint-locales: _require-lint-tools
+    bundle exec i18n-tasks missing
+    bundle exec i18n-tasks check-consistent-interpolations
+    bundle exec i18n-tasks check-reserved-interpolations
+    yamllint --strict -c .yamllint.yml config render.yaml
+
+[private]
+lint-javascript: _require-lint-tools
+    biome ci --error-on-warnings
+    {{ oxlint }}
+
+[private]
+lint-python: _require-lint-tools
+    ruff check .
+    ruff format --check .
+    ty check --error-on-warning --ignore import-not-found .
+
+[private]
+lint-shell: _require-lint-tools
+    shellcheck {{ shell_scripts }}
+    shfmt -d -i 2 -s -sr bin/_env.sh bin/_lib.sh {{ shell_scripts }}
+    hadolint Dockerfile
+    just --fmt --check
+
+[private]
+lint-text: _require-lint-tools
+    typos
+
+[private]
+lint-secrets: _require-lint-tools
+    betterleaks fs app bin config db lib public justfile render.yaml Dockerfile --redact --no-color
+
+[private]
+lint-corpora: _require-lint-tools
+    #!/usr/bin/env bash
+    set -euo pipefail
+    [ -d corpora ] || exit 0
+    bundle exec rubocop --config corpora/.rubocop.yml --fail-level info --format simple corpora
+    cd corpora
+    ruff check .
+    ruff format --check .
+    shellcheck fetch.sh
+    shfmt -d -i 2 -s -sr fetch.sh
+    typos
+    betterleaks fs . --redact --no-color

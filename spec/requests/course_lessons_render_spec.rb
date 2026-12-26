@@ -13,7 +13,7 @@ RSpec.describe "Every course lesson", :no_auth do
       get("/en/course/#{lesson.slug}")
 
       expect(response).to(have_http_status(:ok), lesson.slug)
-      page = Nokogiri::HTML(response.body)
+      page = response.parsed_body
       lines = page.css("[data-controller~='reading'] .reading-line")
       expect(lines.size).to(eq(lesson.parts.count { |part| part.zh.present? }), lesson.slug)
       expect(page.css("[data-task-id]").map { |task| task["data-task-id"] }).to(eq(lesson.task_keys), lesson.slug)

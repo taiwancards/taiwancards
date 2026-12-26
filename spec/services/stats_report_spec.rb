@@ -289,7 +289,7 @@ RSpec.describe StatsReport do
       user.update!(time_zone: "America/Los_Angeles")
       subject_memory = memory
       lookups = []
-      callback = lambda { |*, payload| lookups << payload[:sql] if payload[:sql].start_with?("SELECT") }
+      callback = -> (*, payload) { lookups << payload[:sql] if payload[:sql].start_with?("SELECT") }
 
       ActiveSupport::Notifications.subscribed(callback, "sql.active_record") { review(subject_memory) }
 

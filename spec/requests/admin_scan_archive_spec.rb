@@ -35,7 +35,7 @@ RSpec.describe "Scanned texts in the admin", :no_auth do
     get("/en/admin/scans/texts")
 
     expect(response).to(have_http_status(:ok))
-    page = Nokogiri::HTML(response.body)
+    page = response.parsed_body
     entries = page.css("article[data-scan-id]")
     expect(entries.size).to(eq(2))
     expect(entries.first.text).to(include("bob@example.com", "clear", "藥局營業時間"))
@@ -58,7 +58,7 @@ RSpec.describe "Scanned texts in the admin", :no_auth do
     expect(response.body).not_to(include("藥局營業時間"))
 
     get("/en/admin/scans/texts", params: {q: "優惠"})
-    expect(Nokogiri::HTML(response.body).css("article[data-scan-id]").size).to(eq(1))
+    expect(response.parsed_body.css("article[data-scan-id]").size).to(eq(1))
 
     get("/en/admin/scans/texts", params: {edited: "1"})
     expect(response.body).to(include("溫泉旅館"))
@@ -72,7 +72,7 @@ RSpec.describe "Scanned texts in the admin", :no_auth do
 
     get("/en/admin/scans/texts")
 
-    entry = Nokogiri::HTML(response.body).css("article[data-scan-id]").first
+    entry = response.parsed_body.css("article[data-scan-id]").first
     expect(entry.at_css("details summary")).to(be_present)
     expect(entry.css("p[lang='zh-TW']").map(&:text)).to(include(long))
   end
@@ -95,7 +95,7 @@ RSpec.describe "Scanned texts in the admin", :no_auth do
     get("/en/admin/scans/terms", params: {days: 7})
 
     expect(response).to(have_http_status(:ok))
-    page = Nokogiri::HTML(response.body)
+    page = response.parsed_body
     expect(page.at_css("a[href='/en/admin/scans/texts?q=%E6%B9%AF%E5%B1%8B']").text).to(eq("湯屋"))
     expect(response.body).to(include("湯屋優惠價", "Dictionary candidates", "Top words", "Top characters"))
     expect(page.at_css("a[href='/en/dict/%E6%BA%AB%E6%B3%89']").text).to(eq("溫泉"))
@@ -103,7 +103,7 @@ RSpec.describe "Scanned texts in the admin", :no_auth do
 
     get("/en/admin/scans/terms", params: {days: "all"})
     expect(page.at_css("a[href='/en/admin/scans/candidates?days=all']")).to(be_nil)
-    expect(Nokogiri::HTML(response.body).at_css("a[href='/en/admin/scans/candidates?days=all']")).to(be_present)
+    expect(response.parsed_body.at_css("a[href='/en/admin/scans/candidates?days=all']")).to(be_present)
   end
 
   it "never lists a candidate the dictionary has since learned" do
@@ -127,7 +127,7 @@ RSpec.describe "Scanned texts in the admin", :no_auth do
     expect(response).to(redirect_to("/en/admin/scans/terms?days=7"))
     follow_redirect!
     expect(response.body).to(include(I18n.t("scan.admin.terms.reread.started", locale: :en)))
-    expect(Nokogiri::HTML(response.body).at_css("form[action='/en/admin/scans/reread?days=7'] button")["disabled"])
+    expect(response.parsed_body.at_css("form[action='/en/admin/scans/reread?days=7'] button")["disabled"])
       .to(be_present)
 
     expect { post("/en/admin/scans/reread") }.not_to(have_enqueued_job(ScanRereadJob))

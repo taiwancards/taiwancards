@@ -5,7 +5,7 @@ require "rails_helper"
 RSpec.describe "Culture notes" do
   before { use_course_fixture }
 
-  def page = Nokogiri::HTML(response.body)
+  def page = response.parsed_body
 
   it "lists a note shared by two lessons once, under the stage of the first, with links to both", :no_auth do
     get("/en/culture")
@@ -15,7 +15,7 @@ RSpec.describe "Culture notes" do
     note = page.at_css("section#novice1 article#line-app")
     expect(page.css("article#line-app").size).to(eq(1))
     expect(note.text).to(include("Everyone is on LINE"))
-    expect(note.css("a").map { |link| link["href"] }).to(eq(%w[/en/course/hello /en/course/where-from]))
+    expect(note.css("a").pluck("href")).to(eq(%w[/en/course/hello /en/course/where-from]))
   end
 
   it "puts a note no lesson links to last, under a neutral heading", :no_auth do

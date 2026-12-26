@@ -5,7 +5,7 @@
   class="p-1.5 xl:w-72 max-xl:order-first max-xl:w-[min(22rem,calc(100vw-1rem))]" ]
 
   .flex.items-center.border-b.border-border class="gap-0.5 pb-1.5"
-    - modes = [["zhuyin", "ㄅ"], ["pinyin", "á"]]
+    - modes = [%w[zhuyin ㄅ], %w[pinyin á]]
     - modes << ["draw", "✎"] if drawable
     - modes.each_with_index do |(mode, glyph), index|
       button.flex-1.rounded-md.text-xs.font-medium.transition-colors[

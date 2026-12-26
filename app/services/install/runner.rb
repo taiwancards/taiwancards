@@ -31,9 +31,9 @@ module Install
 
     private
 
-    def phase(index, title, &block)
+    def phase(index, title, &)
       @console.phase(index, PHASES.length, title)
-      block.call
+      yield
     end
 
     def audit
@@ -111,7 +111,7 @@ module Install
     def sizes
       connection = ActiveRecord::Base.connection
       rows = connection.select_rows(
-        <<~SQL
+        <<~SQL.squish
           SELECT relname, pg_size_pretty(pg_total_relation_size(relid))
           FROM pg_catalog.pg_statio_user_tables
           ORDER BY pg_total_relation_size(relid) DESC LIMIT 6

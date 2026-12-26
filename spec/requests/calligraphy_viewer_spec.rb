@@ -14,7 +14,7 @@ RSpec.describe "The script viewer", :no_auth do
   def viewer(char = nil)
     get("/en/calligraphy/scripts", params: {char:}.compact)
     expect(response).to(have_http_status(:ok))
-    Nokogiri::HTML5(response.body).at_css("#viewer")
+    response.parsed_body.at_css("#viewer")
   end
 
   def column(script, char) = viewer(char).at_css("[data-viewer=#{script}]")
@@ -98,7 +98,7 @@ RSpec.describe "The script viewer", :no_auth do
       get(path)
       expect(response).to(have_http_status(:ok))
       expect(response.headers["Cache-Control"]).to(include("public", "s-maxage="))
-      Nokogiri::HTML5(response.body).css("main a[href*='/calligraphy/scripts']").map { |link|
+      response.parsed_body.css("main a[href*='/calligraphy/scripts']").map { |link|
         CGI.unescape(link["href"])
       }
     end

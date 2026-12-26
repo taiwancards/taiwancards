@@ -30,7 +30,7 @@ RSpec.describe "Digital Asset Links", :no_auth do
     expect(response.headers["cache-control"]).to(include("public"))
     expect(response.headers["Set-Cookie"]).to(be_blank)
     expect(response.body).to(eq(AndroidApp.asset_links.to_json))
-    expect(JSON.parse(response.body)).to(
+    expect(response.parsed_body).to(
       eq(
         [
           {

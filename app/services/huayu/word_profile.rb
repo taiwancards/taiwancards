@@ -103,9 +103,9 @@ module Huayu
         .where(lexeme_id: content.id)
         .includes(lexeme_sense: :lexeme)
         .limit(APPEARS_IN_LIMIT)
-        .filter_map { |example| example.lexeme_sense }
+        .filter_map(&:lexeme_sense)
         .select { |sense| sense.lexeme && sense.lexeme.id != lexeme.id }
-        .uniq { |sense| sense.id }
+        .uniq(&:id)
     end
 
     REVISED_MIN_LEVEL = 3
@@ -150,7 +150,7 @@ module Huayu
     end
 
     def sources
-      lexeme.sources.reject { |name| name.match?(REDUNDANT_SOURCE) }
+      lexeme.sources.grep_v(REDUNDANT_SOURCE)
     end
 
     def richer_twin?

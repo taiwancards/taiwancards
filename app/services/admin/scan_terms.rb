@@ -22,7 +22,7 @@ module Admin
 
     def candidates(limit: LIMIT)
       rows(
-        <<~SQL,
+        <<~SQL.squish,
           SELECT found.key AS text,
             STRING_AGG(DISTINCT found.kind, ',' ORDER BY found.kind) AS kind,
             COUNT(DISTINCT scans.id) AS scans,
@@ -53,14 +53,14 @@ module Admin
 
     def candidates_tsv(limit: nil)
       lines = candidates(limit:).map { |row| TSV_COLUMNS.map { |column| cell(row.public_send(column)) }.join("\t") }
-      [TSV_COLUMNS.join("\t"), *lines].join("\n") + "\n"
+      "#{[TSV_COLUMNS.join("\t"), *lines].join("\n")}\n"
     end
 
     private
 
     def counted(list, limit)
       rows(
-        <<~SQL,
+        <<~SQL.squish,
           SELECT found.key AS text,
             SUM(found.value::integer) AS count,
             COUNT(DISTINCT scans.id) AS scans,

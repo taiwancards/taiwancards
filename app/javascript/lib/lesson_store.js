@@ -34,9 +34,7 @@ export function readStore(key) {
 export function writeStore(key, data) {
   try {
     window.localStorage.setItem(key, JSON.stringify(data));
-  } catch {
-    return;
-  }
+  } catch {}
 }
 
 export function mergedAnswers(server, local) {
@@ -60,7 +58,7 @@ export function lessonAnswers(root) {
 export function storedVerdict(element) {
   const root = storeRoot(element);
   const id = element.dataset.taskId;
-  if (!root || !id) return undefined;
+  if (!root || !id) return;
   return lessonAnswers(root)[id];
 }
 
@@ -83,9 +81,7 @@ export function rememberTab(key, tab) {
 export function forgetStore(key) {
   try {
     window.localStorage.removeItem(key);
-  } catch {
-    return;
-  }
+  } catch {}
 }
 
 export function starterPlace(data, steps) {
@@ -105,7 +101,7 @@ export function storedTally(answers, ids) {
   let correct = 0;
   let answered = 0;
   new Set(ids).forEach((id) => {
-    if (!Object.prototype.hasOwnProperty.call(answers, id)) return;
+    if (!Object.hasOwn(answers, id)) return;
     answered += 1;
     if (answers[id] === true) correct += 1;
   });
@@ -129,15 +125,11 @@ export function readReturn() {
 export function rememberReturn(entry) {
   try {
     window.sessionStorage.setItem(RETURN_KEY, JSON.stringify(entry));
-  } catch {
-    return;
-  }
+  } catch {}
 }
 
 export function forgetReturn() {
   try {
     window.sessionStorage.removeItem(RETURN_KEY);
-  } catch {
-    return;
-  }
+  } catch {}
 }

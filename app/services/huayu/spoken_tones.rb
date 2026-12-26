@@ -97,9 +97,7 @@ module Huayu
       found = places(chars.join, table.fetch("anywhere", {}))
       from = 0
       words.each do |word|
-        if word.size > 1
-          places(word.join, table.fetch("words", {})).each { |index, tone| found[from + index] = tone }
-        end
+        places(word.join, table.fetch("words", {})).each { |index, tone| found[from + index] = tone } if word.size > 1
 
         from += word.size
       end
@@ -202,7 +200,7 @@ module Huayu
       out << variant[from..]
     end
 
-    def noted(tone, base) = (tone == base || !BASE_MARKS.key?(base)) ? "" : mark(base)
+    def noted(tone, base) = tone == base || !BASE_MARKS.key?(base) ? "" : mark(base)
 
     def aligned(targets, size)
       chars = spelled_chars(targets.map(&:first), size)

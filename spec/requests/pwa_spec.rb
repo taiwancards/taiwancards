@@ -40,10 +40,10 @@ RSpec.describe "PWA", :no_auth do
     expect(body["id"]).to(eq("/"))
     expect(body["start_url"]).to(eq("/vi/desk"))
     expect(body["description"]).to(eq(I18n.t("meta.description", locale: :vi)))
-    expect(body["shortcuts"].map { it["name"] }).to(
+    expect(body["shortcuts"].pluck("name")).to(
       eq(%w[exams dict reader study].map { I18n.t("nav.#{it}", locale: :vi) })
     )
-    expect(body["shortcuts"].map { it["url"] }).to(eq(%w[/vi/exams /vi/dict /vi/reader /vi/study]))
+    expect(body["shortcuts"].pluck("url")).to(eq(%w[/vi/exams /vi/dict /vi/reader /vi/study]))
   end
 
   it "answers from the address alone so a shared cache can hold it" do
@@ -79,7 +79,7 @@ RSpec.describe "PWA", :no_auth do
   it "lists phone and desktop screenshots that exist at the declared size" do
     shots = manifest.fetch("screenshots")
 
-    expect(shots.map { it["form_factor"] }.uniq).to(contain_exactly("narrow", "wide"))
+    expect(shots.pluck("form_factor").uniq).to(contain_exactly("narrow", "wide"))
     shots.each do |shot|
       expect(png_size(shot["src"])).to(eq(shot["sizes"]))
       expect(shot["label"]).to(be_present)

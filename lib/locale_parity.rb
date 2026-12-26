@@ -2,7 +2,7 @@
 
 class LocaleParity
   PLURAL_KEYS = %w[zero one two few many other].to_set
-  FILES = %w[%s.yml pron.%s.yml scan.%s.yml doors.%s.yml changelog.%s.yml].freeze
+  FILES = ["%s.yml", "pron.%s.yml", "scan.%s.yml", "doors.%s.yml", "changelog.%s.yml"].freeze
   PAIRS = FILES
     .product(Locales::ALL - [Locales::DEFAULT])
     .map { |file, code|
@@ -50,7 +50,7 @@ class LocaleParity
 
   def leaves(node, prefix = [])
     return {prefix.join(".") => node} unless node.is_a?(Hash)
-    return {prefix.join(".") => node} if node.keys.map(&:to_s).to_set.subset?(PLURAL_KEYS)
+    return {prefix.join(".") => node} if node.keys.to_set(&:to_s).subset?(PLURAL_KEYS)
 
     node.reduce({}) { |all, (key, value)| all.merge(leaves(value, prefix + [key])) }
   end

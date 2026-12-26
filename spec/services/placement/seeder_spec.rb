@@ -22,7 +22,7 @@ RSpec.describe Placement::Seeder do
   end
 
   it "checks only the hardest third of the learner's own level and rests everything else" do
-    own = 6.times.map { |i| word("本#{i}", {"tocfl_level" => "Novice2", "freq_rank" => 100 + i}) }
+    own = Array.new(6) { |i| word("本#{i}", {"tocfl_level" => "Novice2", "freq_rank" => 100 + i}) }
     below = word("下", {"tocfl_level" => "Novice1", "freq_rank" => 1})
 
     described_class.new(user, now:).call(2)
@@ -128,13 +128,17 @@ RSpec.describe Placement::Seeder do
   describe "with a separate listening grade" do
     before {
       allow(Huayu::MoeAudio).to(receive(:for)) { |text, **|
-        text == "啞" ? nil : Huayu::MoeAudio::Clip.new(
-          scope: "words",
-          id: "ABCD12",
-          head_ms: 0,
-          zhuyin: nil,
-          pinyin: nil
-        )
+        if text == "啞"
+          nil
+        else
+          Huayu::MoeAudio::Clip.new(
+            scope: "words",
+            id: "ABCD12",
+            head_ms: 0,
+            zhuyin: nil,
+            pinyin: nil
+          )
+        end
       }
     }
 
@@ -186,7 +190,7 @@ RSpec.describe Placement::Seeder do
 
   describe "#respread" do
     def seeded(count)
-      own = count.times.map { |i| word("查#{i}", {"tocfl_level" => "Novice2", "freq_rank" => 100 + i}) }
+      own = Array.new(count) { |i| word("查#{i}", {"tocfl_level" => "Novice2", "freq_rank" => 100 + i}) }
       described_class.new(user, now:).call(2)
       LexemeMemory.owned_by(user).update_all(due_at: now - 30.days)
       own
@@ -208,7 +212,7 @@ RSpec.describe Placement::Seeder do
     it "fills only the days that are not booked yet" do
       own = seeded(6)
       later = now + 60.days
-      booked = 4.times.map { |i| word("約#{i}", {"tocfl_level" => "Novice2", "freq_rank" => 1 + i}) }
+      booked = Array.new(4) { |i| word("約#{i}", {"tocfl_level" => "Novice2", "freq_rank" => 1 + i}) }
       booked.each { |lexeme|
         LexemeMemory.create!(
           user:,

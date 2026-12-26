@@ -5,14 +5,14 @@ require "rails_helper"
 RSpec.describe "The tools of the course lesson text", :no_auth do
   before { use_course_fixture(CourseTasksFixture::DATA) }
 
-  def page = Nokogiri::HTML(response.body)
+  def page = response.parsed_body
 
   it "offers only the translation and grammar switches, pressed state filled, above the text" do
     get("/course/hello")
 
     text = page.at_css("#lesson-text .course-text")
     switches = text.css("button[data-action='layers#toggle']")
-    expect(switches.map { |switch| switch["data-layer"] }).to(eq(%w[translation grammar]))
+    expect(switches.pluck("data-layer")).to(eq(%w[translation grammar]))
     expect(switches).to(all(satisfy { |switch| switch["aria-pressed"] == "false" && switch.at_css("svg") }))
     expect(switches.first["class"]).to(include("aria-pressed:bg-primary", "aria-pressed:text-primary-foreground"))
     expect(text.css("[data-action='reading#cycleSize'], [data-layer='focus'], [data-controller~='audio-rate']")).to(

@@ -24,9 +24,9 @@
             td.whitespace-nowrap.px-3.py-2 = l(cohort.week, format: :short)
             td class=cell = cohort.size
             - %i[started studied committed].each do |key|
-              td class=cell = share.(cohort.public_send(key), cohort.size)
+              td class=cell = share.call(cohort.public_send(key), cohort.size)
             - {day_one: 1, week_two: 13, month_two: 59}.each do |key, offset|
-              td class=cell = cohort.mature?(offset) ? share.(cohort.public_send(key), cohort.size) : "…"
+              td class=cell = cohort.mature?(offset) ? share.call(cohort.public_send(key), cohort.size) : "…"
 
   = render "admin/funnel/activation", cohorts: @activation_cohorts, reminders: @reminder_outcomes
 
@@ -46,7 +46,7 @@
               td.px-3.py-2 = row.door ? t("doors.#{row.door}.door") : t("doors.admin.none")
               td class=cell = row.signups
               - %i[reached saved studied].each do |key|
-                td class=cell = row.door.nil? && key == :reached ? "—" : share.(row.public_send(key), row.signups)
+                td class=cell = row.door.nil? && key == :reached ? "—" : share.call(row.public_send(key), row.signups)
 
   section.space-y-2
     h2.text-sm.font-semibold = t("admin.funnel.sources")
@@ -68,4 +68,4 @@
                 - else
                   = t("admin.funnel.direct")
               td class=cell = source.signups
-              td class=cell = share.(source.studied, source.signups)
+              td class=cell = share.call(source.studied, source.signups)

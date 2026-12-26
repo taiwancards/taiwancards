@@ -25,9 +25,11 @@ module ReminderSchedule
 
   def reminder_hour = prefs["reminder_hour"]&.to_i&.clamp(HOURS.first, HOURS.last) || Reminders::Schedule.default_hour
 
-  def reminder_time?(local) = reminder_fixed? &&
-    reminder_days.include?(local.to_date.cwday) &&
-    local.hour == reminder_hour
+  def reminder_time?(local)
+    reminder_fixed? &&
+      reminder_days.include?(local.to_date.cwday) &&
+      local.hour == reminder_hour
+  end
 
   def reminder_schedule = {mode: reminder_mode, days: reminder_days, hour: reminder_hour}
 

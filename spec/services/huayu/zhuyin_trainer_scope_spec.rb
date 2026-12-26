@@ -7,15 +7,15 @@ RSpec.describe Huayu::ZhuyinTrainer do
     trainer = described_class.new({}, block: "velar", seed: 1)
 
     expect(trainer.scope_symbols).to(eq(%w[ㄍ ㄎ ㄏ]))
-    expect(trainer.items(count: 12).map { |item| item[:symbol] }.uniq).to(match_array(%w[ㄍ ㄎ ㄏ]))
+    expect(trainer.items(count: 12).pluck(:symbol).uniq).to(match_array(%w[ㄍ ㄎ ㄏ]))
   end
 
   it "no longer hands a beginner the same four symbols over and over when a block is chosen" do
     labial = described_class.new({}, block: "labial", seed: 1)
     nasal = described_class.new({}, block: "nasal", seed: 1)
 
-    expect(labial.items(count: 8).map { |item| item[:symbol] }.uniq).to(match_array(%w[ㄅ ㄆ ㄇ ㄈ]))
-    expect(nasal.items(count: 8).map { |item| item[:symbol] }.uniq).to(match_array(%w[ㄢ ㄣ ㄤ ㄥ]))
+    expect(labial.items(count: 8).pluck(:symbol).uniq).to(match_array(%w[ㄅ ㄆ ㄇ ㄈ]))
+    expect(nasal.items(count: 8).pluck(:symbol).uniq).to(match_array(%w[ㄢ ㄣ ㄤ ㄥ]))
   end
 
   it "falls back to the whole group when only a group is given" do
@@ -33,7 +33,7 @@ RSpec.describe Huayu::ZhuyinTrainer do
   end
 
   it "counts progress against the chosen block alone" do
-    mastery = %w[ㄍ ㄎ].to_h { |symbol| [symbol, {"streak" => 3}] }
+    mastery = %w[ㄍ ㄎ].index_with { |_symbol| {"streak" => 3} }
     trainer = described_class.new(mastery, block: "velar")
 
     expect(trainer.progress).to(eq({mastered: 2, total: 3}))
@@ -42,7 +42,7 @@ RSpec.describe Huayu::ZhuyinTrainer do
 
   it "knows which block a symbol belongs to, so the theory can link to it" do
     expect(described_class.block_for("ㄓ")[:key]).to(eq("retroflex"))
-    expect(described_class.blocks_in("initials").map { |block| block[:key] }).to(include("labial", "sibilant"))
-    expect(described_class.blocks_in("initials").map { |block| block[:key] }).not_to(include("nasal"))
+    expect(described_class.blocks_in("initials").pluck(:key)).to(include("labial", "sibilant"))
+    expect(described_class.blocks_in("initials").pluck(:key)).not_to(include("nasal"))
   end
 end

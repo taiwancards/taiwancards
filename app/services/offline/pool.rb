@@ -2,7 +2,8 @@
 
 module Offline
   class Pool
-    Error = Class.new(StandardError)
+    class Error < StandardError
+    end
     Child = Struct.new(:pid, :feed, :collect)
 
     SLICE = 40
@@ -24,8 +25,8 @@ module Offline
 
     def parallel? = workers > 1
 
-    def render(paths, locale, &progress)
-      answers = parallel? ? spread(paths, locale, &progress) : serial(paths, locale, &progress)
+    def render(paths, locale, &)
+      answers = parallel? ? spread(paths, locale, &) : serial(paths, locale, &)
       fragments = answers.each_with_object({}) { |answer, acc| acc.merge!(answer.fetch("fragments")) }
       refused = answers.flat_map { |answer| answer.fetch("refused") }
       ordered = paths.each_with_object({}) { |path, acc| acc[path] = fragments[path] if fragments.key?(path) }
@@ -34,7 +35,7 @@ module Offline
     end
 
     def close
-      children.each { |child| child.feed.close unless child.feed.closed? }
+      children.map(&:feed).reject(&:closed?).each(&:close)
       children.each do |child|
         suppress(Errno::ECHILD) { Process.wait(child.pid) }
         child.collect.close unless child.collect.closed?

@@ -2,7 +2,7 @@ import { Controller } from "@hotwired/stimulus";
 
 const STORE = "tc-research";
 const PAGE = 5;
-const LISTS = ["home_languages"];
+const LISTS = new Set(["home_languages"]);
 const ALONE = "mandarin_only";
 const MINOR = "under18";
 const SOURCE = /^[A-Za-z0-9_-]{1,32}$/;
@@ -136,7 +136,7 @@ export default class extends Controller {
     const value = button.dataset.value;
     const current = this.state.background[field];
 
-    if (LISTS.includes(field)) {
+    if (LISTS.has(field)) {
       let chosen = Array.isArray(current) ? [...current] : [];
       if (chosen.includes(value)) {
         chosen = chosen.filter((item) => item !== value);
@@ -414,11 +414,12 @@ export default class extends Controller {
     const item = this.state.batch.items.find(
       (entry) => entry.key === card.dataset.key,
     );
-    const answer = (this.state.answers[item.key] ||= {
+    this.state.answers[item.key] ||= {
       verdict: null,
       note: "",
       elapsed_ms: null,
-    });
+    };
+    const answer = this.state.answers[item.key];
     return { card, item, answer };
   }
 

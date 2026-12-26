@@ -16,7 +16,7 @@ RSpec.describe "the words of Taiwan on the landing", :no_auth do
 
   def section_in(locale)
     get("/#{locale}")
-    Nokogiri::HTML5(response.body).at_css("section[aria-labelledby=showcase-heading]")
+    response.parsed_body.at_css("section[aria-labelledby=showcase-heading]")
   end
 
   def entry_path_of(text, locale) = "/#{locale}/dict/#{ERB::Util.url_encode(text)}"
@@ -80,7 +80,7 @@ RSpec.describe "the words of Taiwan on the landing", :no_auth do
 
   it "keeps the final numbers and every passage in the page, for a visitor without scripts" do
     section = section_in(:en)
-    counts = Nokogiri::HTML5(response.body).css("[data-motion-count]").map(&:text)
+    counts = response.parsed_body.css("[data-motion-count]").map(&:text)
 
     expect(section.css("[data-motion-passage]").length).to(eq(Site::Showcase::PASSAGES.length))
     expect(section.css("[data-motion-passage][hidden], [data-motion-passage][inert]")).to(be_empty)

@@ -64,7 +64,7 @@ RSpec.describe Lexeme do
     expect(word.page_origin).to(eq("abbreviation"))
     expect(word.page_source).to(be_nil)
     expect(word.page_headline?).to(be(true))
-    expect(Lexeme.page_headlines).to(include(word))
+    expect(described_class.page_headlines).to(include(word))
   end
 
   it "tells a dictionary word by a graded source or by a sense" do
@@ -80,15 +80,15 @@ RSpec.describe Lexeme do
   it "finds a homonym by its page gloss as well as by its own" do
     word = homonym
 
-    expect(Lexeme.matching("ignored")).to(include(word))
-    expect(Lexeme.matching("plastic")).to(include(word))
+    expect(described_class.matching("ignored")).to(include(word))
+    expect(described_class.matching("plastic")).to(include(word))
     expect(word.search_text).to(include("ignored"))
   end
 
   it "orders and filters page values through one SQL expression" do
     word = homonym
 
-    expect(Lexeme.where("#{Lexeme::PAGE_ORIGIN_SQL} = :origin", origin: "hokkien")).to(include(word))
-    expect(Lexeme.with_page_side).to(include(word))
+    expect(described_class.where("#{Lexeme::PAGE_ORIGIN_SQL} = :origin", origin: "hokkien")).to(include(word))
+    expect(described_class.with_page_side).to(include(word))
   end
 end

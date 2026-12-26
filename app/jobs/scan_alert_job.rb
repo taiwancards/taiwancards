@@ -11,8 +11,8 @@ class ScanAlertJob < ApplicationJob
     message = ScanAlertMailer.alert(kind:, at: Time.zone.parse(at), email:, locale: owner&.locale)
     message.deliver_now
     journal(owner, email, kind, "sent", letter: message.subject)
-  rescue StandardError => error
-    journal(owner, email, kind, "failed", detail: "#{error.class}: #{error.message}".first(250)) if email
+  rescue StandardError => e
+    journal(owner, email, kind, "failed", detail: "#{e.class}: #{e.message}".first(250)) if email
   end
 
   private

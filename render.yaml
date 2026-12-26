@@ -19,7 +19,7 @@ services:
     region: singapore
     branch: main
     numInstances: 1
-    autoDeployTrigger: commit
+    autoDeployTrigger: "off"
     healthCheckPath: /up
     domains:
       - study.taiwancards.app
@@ -32,17 +32,28 @@ services:
         - ".rubocop.yml"
         - ".rubocop_schema.yml"
         - ".slim-lint.yml"
-        - ".prettierignore"
+        - ".rubocop-slim.yml"
+        - ".hadolint.yaml"
+        - ".oxlintrc.json"
+        - ".shellcheckrc"
+        - ".yamllint.yml"
+        - "biome.json"
+        - "jsconfig.json"
+        - "ruff.toml"
+        - "typos.toml"
+        - "config/i18n-tasks.yml"
         - ".editorconfig"
         - ".gitattributes"
         - ".gitignore"
         - ".env.dev"
         - "justfile"
+        - "Dockerfile"
+        - ".dockerignore"
         - "Procfile.dev"
-        - "package.json"
-        - "bun.lock"
         - "config/ci.rb"
         - "bin/ci"
+        - "bin/run-checks"
+        - "bin/ship"
     buildCommand: "./bin/render-build.sh"
     preDeployCommand: "./bin/render-release.sh"
     startCommand: "./bin/render-start.sh"

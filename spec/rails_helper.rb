@@ -9,13 +9,10 @@ abort("The Rails environment is running in production mode!") if Rails.env.produ
 DEPLOYMENT_ENV = %w[
   SITE_URL
   APP_URL
-  APP_HOST
   APP_HOSTS
   ASSETS_BASE_URL
   MEDIA_BASE_URL
-  DONATE_SCRIPT_URL
   DONATE_SLUG
-  DONATE_ORIGINS
   NGROK_DOMAIN
   CSP_REPORT_ONLY
 ]

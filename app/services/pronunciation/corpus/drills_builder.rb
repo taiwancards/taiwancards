@@ -100,11 +100,11 @@ module Pronunciation
 
       def best
         @best ||= @quality.select do |row|
-          row["self"].to_i >= BEST_SELF && row["top1"].to_f == 100.0 && row["margin"].to_i >= BEST_MARGIN
+          row["self"].to_i >= BEST_SELF && row["top1"].to_f >= 100.0 && row["margin"].to_i >= BEST_MARGIN
         end
       end
 
-      def by_key = @by_key ||= good.to_h { |row| [row["key"], row] }
+      def by_key = @by_key ||= good.index_by { |row| row["key"] }
 
       def parse(key) = Acoustic::Syllables.parse_key(key)
 
@@ -132,7 +132,7 @@ module Pronunciation
           },
           "kind" => "pair",
           "decided" => ON_A_STRANGER["aspiration"],
-          "pairs" => decidable("aspiration").first(PAIR_LIMIT).map { |pair| pair["keys"] }
+          "pairs" => decidable("aspiration").first(PAIR_LIMIT).pluck("keys")
         }
       end
 
@@ -146,7 +146,7 @@ module Pronunciation
           },
           "kind" => "pair",
           "decided" => ON_A_STRANGER["sibilant"],
-          "pairs" => decidable("sibilant").first(PAIR_LIMIT).map { |pair| pair["keys"] }
+          "pairs" => decidable("sibilant").first(PAIR_LIMIT).pluck("keys")
         }
       end
 
@@ -169,7 +169,7 @@ module Pronunciation
           },
           "kind" => "pair",
           "decided" => ON_A_STRANGER["coda"],
-          "pairs" => picked.first(CODA_LIMIT).map { |pair| pair["keys"] }
+          "pairs" => picked.first(CODA_LIMIT).pluck("keys")
         }
       end
 

@@ -71,7 +71,7 @@ RSpec.describe Learn::Discovery do
       created_at: now - 1.day
     )
 
-    kinds = 7.times.map { |day| described_class.new(user, now: now + day.hours).call(except: "graded")&.kind }.uniq
+    kinds = Array.new(7) { |day| described_class.new(user, now: now + day.hours).call(except: "graded")&.kind }.uniq
 
     expect(kinds).to(eq(["pronunciation"]))
   end

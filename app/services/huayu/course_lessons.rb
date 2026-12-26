@@ -26,7 +26,7 @@ module Huayu
     Localized = LessonData::Localized
 
     module Translated
-      def translations = Locales::STORED.to_h { |key| [key, public_send(key)] }
+      def translations = Locales::STORED.index_with { |key| public_send(key) }
 
       def translated(locale) = Locales.pick(translations, locale)
 
@@ -182,7 +182,9 @@ module Huayu
         target: nil,
         accept: [],
         tail: nil
-      ) = super
+      )
+        super
+      end
 
       def tiles = chunks + extras
 
@@ -341,7 +343,7 @@ module Huayu
       private
 
       def text(locale, key)
-        source = Locales::STORED.to_h { |stored| [stored, public_send(stored)[key]] }
+        source = Locales::STORED.index_with { |stored| public_send(stored)[key] }
         pick(source, locale)
       end
     end
@@ -388,8 +390,9 @@ module Huayu
       def lexemes_for(pairs, scope: Lexeme.all)
         pairs.uniq.group_by { |_zh, pos| measure?(pos) }.each_with_object({}) do |(measure, group), found|
           preference = measure ? MEASURE_PREFERENCE : WORD_PREFERENCE
-          index = scope.where(kind: preference).index_by_spelling(group.map(&:first), preference:)
-          group.each { |zh, _pos| found[[zh, measure]] = index[zh] if index[zh] }
+          texts = group.map(&:first)
+          index = scope.where(kind: preference).index_by_spelling(texts, preference:)
+          texts.each { |zh| found[[zh, measure]] = index[zh] if index[zh] }
         end
       end
 

@@ -1,8 +1,8 @@
 # frozen_string_literal: true
 
-namespace(:site) do
-  DEPLOYABLE_ASSETS = %w[environment tailwindcss:build].freeze
+DEPLOYABLE_ASSETS = %w[environment tailwindcss:build].freeze
 
+namespace(:site) do
   desc("Render the public pages into site/ for the static service")
   task(build: DEPLOYABLE_ASSETS) do
     Site::Exporter.new.call
@@ -41,9 +41,7 @@ namespace(:site) do
 
     drift = freshness.drift
 
-    if drift.any?
-      abort("site/ is #{drift.length} file(s) out of date — run `just site`:\n  #{drift.join("\n  ")}")
-    end
+    abort("site/ is #{drift.length} file(s) out of date — run `just site`:\n  #{drift.join("\n  ")}") if drift.any?
 
     puts("site: up to date")
   end

@@ -42,8 +42,10 @@ class ScanCredential < ApplicationRecord
 
   def last_check_at = (checked_at if api_key && checked_digest == api_key.digest)
 
-  def check_due?(now = Time.current) = api_key.present? &&
-    (status != "ok" || last_check_at.nil? || last_check_at < now - 1.hour)
+  def check_due?(now = Time.current)
+    api_key.present? &&
+      (status != "ok" || last_check_at.nil? || last_check_at < now - 1.hour)
+  end
 
   def days_left(today = Time.zone.today) = expires_on && (expires_on - today).to_i
 

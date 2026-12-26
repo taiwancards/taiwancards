@@ -15,7 +15,7 @@ module Scans
       @remaining ||= Scan.remaining(@user, day: @day)
     end
 
-    def none_left? = remaining == 0
+    def none_left? = limited? && remaining.zero?
 
     def exhausted?
       return false unless limited?

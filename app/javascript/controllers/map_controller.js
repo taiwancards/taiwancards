@@ -3,10 +3,10 @@ import { escapeHtml } from "lib/html";
 import { areaKey, openMap } from "lib/taiwan_map";
 import {
   AREAS,
-  LABEL_LAYERS,
-  ROAD_LAYERS,
   areaAt,
+  LABEL_LAYERS,
   labelText,
+  ROAD_LAYERS,
   roadFilter,
 } from "lib/taiwan_map_style";
 
@@ -18,7 +18,7 @@ const HOME = [119.9, 21.85, 122.1, 25.35];
 const TYPING_PAUSE = 250;
 const CLOSE_ZOOM = 15;
 const REACH = 6;
-const DENSE = ["food", "shop"];
+const DENSE = new Set(["food", "shop"]);
 
 const TRANSLATION_KEY = "map.translation";
 
@@ -182,8 +182,8 @@ export default class extends Controller {
         this.element.dataset.ready = "true";
         this.posterTarget.hidden = true;
         resolve(true);
-        if (this.placeValue.text) this.show(this.placeValue);
-        else if (this.queryValue) this.openQuery();
+        if (this.placeValue.text) void this.show(this.placeValue);
+        else if (this.queryValue) void this.openQuery();
       });
     });
   }
@@ -279,7 +279,7 @@ export default class extends Controller {
       this.marker.remove();
     }
     if (feature.sourceLayer === "roads") this.point(lngLat);
-    this.describeCard(subject);
+    void this.describeCard(subject);
   }
 
   point(coordinates) {
@@ -396,7 +396,7 @@ export default class extends Controller {
       ),
     );
     this.group = pressed ? null : currentTarget.dataset.group;
-    this.applyGroup();
+    void this.applyGroup();
   }
 
   async applyGroup() {
@@ -419,7 +419,7 @@ export default class extends Controller {
   }
 
   explain() {
-    const far = DENSE.includes(this.group) && this.map.getZoom() < CLOSE_ZOOM;
+    const far = DENSE.has(this.group) && this.map.getZoom() < CLOSE_ZOOM;
     this.hintTarget.classList.toggle("hidden", !far);
   }
 
@@ -501,11 +501,11 @@ export default class extends Controller {
   settle(found) {
     if (!found?.length) return;
     const same = found.filter(({ text }) => text === found[0].text);
-    if (same.length === 1) this.show(same[0]);
+    if (same.length === 1) void this.show(same[0]);
   }
 
   select({ params: { index } }) {
-    this.show(this.found[index]);
+    void this.show(this.found[index]);
   }
 
   async show(place) {
@@ -526,6 +526,6 @@ export default class extends Controller {
       this.map.flyTo({ center: [place.lng, place.lat], zoom: 15.5 });
     }
     this.map.once("idle", () => this.choose(subject));
-    this.describeCard(subject);
+    void this.describeCard(subject);
   }
 }

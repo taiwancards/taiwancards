@@ -38,7 +38,18 @@ RSpec.describe "The tiles of the course's word order tasks" do
   end
 
   let(:glosses) do
-    lessons.flat_map(&:vocabulary).group_by(&:zh).transform_values { |words| words.map(&:en).compact.to_set }
+    lessons.flat_map(&:vocabulary).group_by(&:zh).transform_values { |words| words.filter_map(&:en).to_set }
+  end
+  let(:words) do
+    common = JSON.parse(Huayu::CommonWordsImporter::PATH.read).pluck("text")
+    lessons.flat_map(&:vocabulary).to_set(&:zh) |
+      Huayu::SegmentationVocabulary.words.to_set |
+      common.to_set |
+      Huayu::CourseSegmentation.cuts.values.flatten.to_set
+  end
+  let(:units) do
+    names = Huayu::CourseTasks.names.compact_blank.sort_by { |name| -name.length }
+    /\A#{Regexp.union(*names, Huayu::CourseTasks::TIME_UNIT, Huayu::CourseTasks::NUMBER)}\z/
   end
 
   def source_of(task, stage)
@@ -56,19 +67,6 @@ RSpec.describe "The tiles of the course's word order tasks" do
     word.chars.zip(chunk.chars).all? { |a, b|
       a == b || variants.any? { |group| group.include?(a) && group.include?(b) }
     }
-  end
-
-  let(:words) do
-    common = JSON.parse(Huayu::CommonWordsImporter::PATH.read).pluck("text")
-    lessons.flat_map(&:vocabulary).map(&:zh).to_set |
-      Huayu::SegmentationVocabulary.words.to_set |
-      common.to_set |
-      Huayu::CourseSegmentation.cuts.values.flatten.to_set
-  end
-
-  let(:units) do
-    names = Huayu::CourseTasks.names.compact_blank.sort_by { |name| -name.length }
-    /\A#{Regexp.union(*names, Huayu::CourseTasks::TIME_UNIT, Huayu::CourseTasks::NUMBER)}\z/
   end
 
   def line_of(lesson, task) = lesson.lines.find { |row| Huayu::CourseTasks.plain(row.zh) == task.chunks.join }
@@ -160,8 +158,8 @@ RSpec.describe "The tiles of the course's word order tasks" do
     crossing = orders.filter_map do |lesson, task|
       line = line_of(lesson, task)
       clauses = line.zh.split(/[\p{P}\p{So}]/).map { |clause| clause.gsub(/[[:space:]]/, "") }.reject(&:empty?)
-      breaks = clauses.each_with_object([]) { |clause, ends| ends << ends.last.to_i + clause.length }
-      ends = task.chunks.each_with_object([]) { |chunk, stops| stops << stops.last.to_i + chunk.length }
+      breaks = clauses.each_with_object([]) { |clause, ends| ends << (ends.last.to_i + clause.length) }
+      ends = task.chunks.each_with_object([]) { |chunk, stops| stops << (stops.last.to_i + chunk.length) }
       "#{lesson.number} #{line.zh}: #{task.chunks.join(" | ")}" unless (breaks - ends).empty?
     end
 
@@ -169,7 +167,7 @@ RSpec.describe "The tiles of the course's word order tasks" do
   end
 
   it "keeps no authored extras for a sentence that is no longer a word order task" do
-    used = orders.map { |_lesson, task| task.chunks.join }.to_set
+    used = orders.to_set { |_lesson, task| task.chunks.join }
 
     expect(authored.keys.reject { |sentence| used.include?(Huayu::CourseTasks.plain(sentence)) }).to(be_empty)
   end

@@ -7,14 +7,16 @@ RSpec.describe "The tabbed course lesson" do
 
   before { use_course_fixture(CourseTasksFixture::DATA) }
 
-  def page = Nokogiri::HTML(response.body)
+  def page = response.parsed_body
 
   def root = page.at_css("[data-controller~='course-lesson']")
 
-  def tab_names = page
-    .css("[role='tablist'] [role='tab']")
-    .map { |tab| tab["data-tab-name"] }
-    .grep_v(/\A(list|life|later)\z/)
+  def tab_names
+    page
+      .css("[role='tablist'] [role='tab']")
+      .map { |tab| tab["data-tab-name"] }
+      .grep_v(/\A(list|life|later)\z/)
+  end
 
   it "puts the lesson into tabs on one tabs controller with fragments, one quiz over all of them" do
     get("/course/hello")
@@ -23,13 +25,13 @@ RSpec.describe "The tabbed course lesson" do
     expect(root["data-tabs-fragment-value"]).to(eq("true"))
     expect(root["data-lesson-store"]).to(eq("course-lesson:hello"))
     expect(tab_names).to(eq(%w[text culture words grammar exercises]))
-    expect(page.css("[role='tabpanel'][id^='lesson-']").map { |panel| panel["id"] }).to(
+    expect(page.css("[role='tabpanel'][id^='lesson-']").pluck("id")).to(
       eq(tab_names.map { |name| "lesson-#{name}" })
     )
     expect(page.css("[data-controller~='course-quiz']").size).to(eq(1))
     expect(root["data-course-quiz-total-value"]).to(eq("3"))
     expect(JSON.parse(root["data-course-quiz-counted-value"])).to(
-      eq(page.css("#lesson-exercises [data-task-id]").map { |task| task["data-task-id"] })
+      eq(page.css("#lesson-exercises [data-task-id]").pluck("data-task-id"))
     )
     expect(page.css("[data-course-quiz-target='tally']").size).to(eq(1))
     expect(page.at_css("#lesson-exercises [data-course-quiz-target='tally']")).to(be_present)
@@ -41,7 +43,7 @@ RSpec.describe "The tabbed course lesson" do
     tabs = root
     above = tabs.xpath("preceding-sibling::*")
     expect(above.map(&:name)).to(eq(%w[div header]))
-    expect(above.first.css("a").map { |link| link["id"] } - ["starter-hint"]).to(eq([nil]))
+    expect(above.first.css("a").pluck("id") - ["starter-hint"]).to(eq([nil]))
     expect(above.last.text).not_to(include("Your first evening in the flat."))
     expect(page.at_css("#lesson-text").text).to(include("Your first evening in the flat.", "我要喝茶，謝謝。"))
   end
@@ -113,7 +115,7 @@ RSpec.describe "The tabbed course lesson" do
     expect(summary.at_css("a")).to(be_nil)
     expect(summary.at_css("[data-drill-counter]").key?("hidden")).to(be(true))
     expect(card.at_css(".grammar-prose")).to(be_present)
-    expect(card.css("a").map { |link| link["href"] }).to(all(end_with("/grammar/ma")))
+    expect(card.css("a").pluck("href")).to(all(end_with("/grammar/ma")))
     expect(card.css("a").map(&:text)).to(eq([I18n.t("course.grammar_full")]))
     expect(card.css("[data-task-id]").size).to(eq(2))
     expect(card.css("ul.grammar-prose")).to(be_empty)
@@ -287,7 +289,7 @@ RSpec.describe "The tabbed course lesson" do
     expect(root["data-course-lesson-place-url-value"]).to(be_nil)
     expect(root["data-lesson-answers"]).to(be_nil)
     expect(root["data-lesson-store"]).to(eq("course-lesson:hello"))
-    expect(page.css("[data-task-id]").map { |task| task["data-task-id"] }).to(eq(lesson.task_keys))
+    expect(page.css("[data-task-id]").pluck("data-task-id")).to(eq(lesson.task_keys))
     expect(page.at_css("[data-course-lesson-target='done']")).to(be_present)
   end
 
@@ -304,7 +306,7 @@ RSpec.describe "The tabbed course lesson" do
       card = page.at_css("#lesson-exercises .bg-brand-soft")
       expect(card.at_css("a").text.squish).to(eq("Next: 2 · Where from · 5 min"))
       expect(card.text).to(include("A neighbour asks."))
-      expect(card.css("a").map { |link| link["href"] }).to(
+      expect(card.css("a").pluck("href")).to(
         all(end_with("/course/where-from")).and(have_attributes(size: 1))
       )
       expect(page.at_css("#lesson-text details")).to(be_nil)

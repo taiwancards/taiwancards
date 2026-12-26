@@ -30,13 +30,6 @@ module Placement
     }.freeze
 
     GRAMMAR = [
-      {
-        grade: 5,
-        prompt: "{}天氣不好，我們還是去了",
-        answer: "雖然",
-        choices: %w[雖然 因為 如果 除非]
-      },
-      {grade: 5, prompt: "越吃{}辣", answer: "越", choices: %w[越 更 最 太]},
       {grade: 6, prompt: "他{}沒來，而且沒說一聲", answer: "不但", choices: %w[不但 不管 不然 不過]},
       {grade: 6, prompt: "這件事{}我來說並不難", answer: "對", choices: %w[對 跟 給 從]}
     ].freeze
@@ -243,7 +236,7 @@ module Placement
         .pluck(:id, :text, Arel.sql("lexemes.meanings ->> #{Lexeme.connection.quote(key)}"))
         .sort_by { |id, _text, _meaning| ids.index(id) }
         .select { |_id, text, meaning|
-          meaning.present? && length.cover?(text.scan(HAN).length) && !rejected.include?(text)
+          meaning.present? && length.cover?(text.scan(HAN).length) && rejected.exclude?(text)
         }
         .select { |_id, text, _meaning| axis != "listening_sentences" || Huayu::ListeningClips.for_text(text) }
     end
@@ -251,7 +244,7 @@ module Placement
     def grammar_item(grade)
       return fixed_grammar_item(grade) if grade > STAGES.values.max
 
-      course_item("grammar", "cloze", grade) do |lesson, exercise|
+      course_item("grammar", "cloze", grade) do |_lesson, exercise|
         {prompt: exercise.zh, hint: exercise.prompt(@locale)}
       end
     end
@@ -288,7 +281,7 @@ module Placement
 
     def fixed_grammar_item(grade)
       rows = GRAMMAR.each_with_index.select { |row, index|
-        row[:grade] == grade && !@exclude_keys.include?("grammar-fixed-#{index}")
+        row[:grade] == grade && @exclude_keys.exclude?("grammar-fixed-#{index}")
       }
       row, index = rows.sample(random: @rng) || return
 

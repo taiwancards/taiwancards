@@ -161,7 +161,7 @@ module Huayu
     def prepare(slice, source, stats)
       gated = gate(slice, source, stats)
       shared = gated.select { |text, _| @seen.key?(text) }
-      shared.each { |text, _| attach(@seen[text], source, stats) }
+      shared.map(&:first).each { |text| attach(@seen[text], source, stats) }
 
       judge(gated.reject { |text, _| @seen.key?(text) }, source, stats)
     end
@@ -177,9 +177,7 @@ module Huayu
       return nil if tokens.empty?
 
       return {text: text, reject: :junk} if JunkSentence.rejects?(text, words: tokens)
-      if formal && @predicate.missing?(text, words: tokens, official: official)
-        return {text: text, reject: :fragment}
-      end
+      return {text: text, reject: :fragment} if formal && @predicate.missing?(text, words: tokens, official: official)
 
       {
         kind: Lexeme.kinds[:sentence],
@@ -225,6 +223,7 @@ module Huayu
     end
 
     COMPAT = /[\u{2E80}-\u{2FDF}\u{F900}-\u{FAFF}\u{2F800}-\u{2FA1F}]/
+    private_constant :COMPAT
 
     def normalize(text)
       text = text

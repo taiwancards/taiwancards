@@ -35,12 +35,9 @@ RSpec.describe "Collecting a rating set from real attempts", :aggregate_failures
       [(value * envelope * 0.09 * 32_767).to_i, 32_767].min.clamp(-32_767, 32_767)
     }
 
-    header = "RIFF" +
-      [36 + (body.length * 2)].pack("V") +
-      "WAVEfmt " +
-      [16, 1, 1, rate, rate * 2, 2, 16].pack("VvvVVvv") +
-      "data" +
-      [body.length * 2].pack("V")
+    size = body.length * 2
+    layout = [16, 1, 1, rate, rate * 2, 2, 16].pack("VvvVVvv")
+    header = "RIFF#{[36 + size].pack("V")}WAVEfmt #{layout}data#{[size].pack("V")}"
     (header + body.pack("s<*")).b
   end
 

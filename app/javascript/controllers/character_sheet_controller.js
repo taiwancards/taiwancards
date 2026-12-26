@@ -71,7 +71,7 @@ export default class extends Controller {
     this.scrolling = new IntersectionObserver(
       ([entry]) => {
         this.near = entry.isIntersecting;
-        if (this.near) this.follow();
+        if (this.near) void this.follow();
       },
       { rootMargin: AHEAD },
     );
@@ -99,7 +99,7 @@ export default class extends Controller {
     if (!this.hasRestTarget) return false;
 
     const { top } = this.restTarget.getBoundingClientRect();
-    return top < window.innerHeight + parseInt(AHEAD, 10);
+    return top < window.innerHeight + Number.parseInt(AHEAD, 10);
   }
 
   addPart() {
@@ -208,7 +208,7 @@ export default class extends Controller {
     if (!event.metaKey && !event.ctrlKey) return;
 
     event.preventDefault();
-    if (this.logValue) this.print();
+    if (this.logValue) void this.print();
     else this.printTarget.click();
   }
 
@@ -221,7 +221,7 @@ export default class extends Controller {
         ...saved,
         columns: Array.isArray(saved.columns) ? saved.columns : null,
       };
-    } catch (error) {
+    } catch {
       return fallback;
     }
   }
@@ -235,6 +235,6 @@ export default class extends Controller {
           paper: this.paperTarget.value,
         }),
       );
-    } catch (error) {}
+    } catch {}
   }
 }

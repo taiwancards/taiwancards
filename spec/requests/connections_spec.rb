@@ -6,7 +6,7 @@ RSpec.describe "Links between the sections" do
   def linked(path)
     get(path)
     expect(response).to(have_http_status(:ok), path)
-    Nokogiri::HTML(response.body)
+    response.parsed_body
   end
 
   def cards(text)

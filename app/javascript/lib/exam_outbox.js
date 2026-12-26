@@ -1,7 +1,7 @@
 import { csrfToken } from "lib/csrf";
 import { outbox, settleResult } from "lib/exam_paper";
 
-const REJECTED = [400, 404];
+const REJECTED = new Set([400, 404]);
 const STALE_TOKEN = 422;
 
 export const resultUrl = (exams, slug) =>
@@ -39,7 +39,7 @@ function send(url, answers, token) {
   });
 }
 
-async function accepted(response) {
+function accepted(response) {
   const json = (response.headers.get("Content-Type") || "").includes("json");
   return response.ok && json ? response.json() : null;
 }
@@ -53,7 +53,7 @@ export async function postResult(url, answers) {
     }
     const payload = await accepted(response);
     if (payload) return { outcome: "saved", payload };
-    if (REJECTED.includes(response.status))
+    if (REJECTED.has(response.status))
       return { outcome: "rejected", status: response.status };
     return { outcome: "failed", status: response.status };
   } catch {
@@ -69,7 +69,7 @@ export function drainOutbox({ account, exams, onResult = () => {} }) {
   const work = (async () => {
     const summary = { saved: [], rejected: [], failed: [] };
     const tried = new Set();
-    for (;;) {
+    while (true) {
       const entry = outbox().find(
         (candidate) => candidate.owner === account && !tried.has(candidate.id),
       );
@@ -88,6 +88,6 @@ export function drainOutbox({ account, exams, onResult = () => {} }) {
     return summary;
   })();
   running.set(account, work);
-  work.finally(() => running.delete(account));
+  void work.finally(() => running.delete(account));
   return work;
 }

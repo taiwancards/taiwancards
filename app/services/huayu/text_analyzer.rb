@@ -145,7 +145,7 @@ module Huayu
 
     def segment_lines(texts, excluding: nil)
       words = known_words
-      words = words - [excluding] if excluding && words.include?(excluding)
+      words -= [excluding] if excluding && words.include?(excluding)
 
       batches = Array(texts).map do |text|
         text = text.to_s.strip
@@ -153,7 +153,7 @@ module Huayu
       end
 
       merge_longest(batches, excluding:).map do |tokens|
-        tokens.reject { |kind, _| kind == :literal }.map(&:last)
+        tokens.filter_map { |kind, text| text unless kind == :literal }
       end
     end
 
@@ -168,11 +168,15 @@ module Huayu
     end
 
     MONTH_HEADS = %w[正 一 二 三 四 五 六 七 八 九 十 十一 十二].to_set.freeze
+    private_constant :MONTH_HEADS
     DAY_TAILS = %w[一 二 三 四 五 六 七 八 九 十].to_set.freeze
+    private_constant :DAY_TAILS
     TALLY_TAILS = %w[一 二 三 四 五 六 七 八 九 十 兩 幾 每 這 那 哪 第 半 多 數 整 首 末]
       .to_set
       .freeze
+    private_constant :TALLY_TAILS
     COUNT_TAIL = /[\p{Nd}一二兩三四五六七八九十百千萬億幾每這那哪某整半多]\z/
+    private_constant :COUNT_TAIL
 
     def tokenize(text, words)
       pattern = self.class.vocabulary[:mixed]
@@ -214,7 +218,7 @@ module Huayu
         elsif text == "好" && second && second[1] == "兄弟" && third && third[1] == "們"
           out << [:word, "好兄弟"]
           index += 2
-        elsif text == "首" && second && second[1] == "都是" && !TALLY_TAILS.include?(out.last&.last.to_s[-1])
+        elsif text == "首" && second && second[1] == "都是" && TALLY_TAILS.exclude?(out.last&.last.to_s[-1])
           out << [:word, "首都"] << [:char, "是"]
           index += 2
         elsif text == "在地" && second && second[1] == "上"
@@ -238,14 +242,14 @@ module Huayu
       out
     end
 
-    def counted?(token) = token && token.last.match?(COUNT_TAIL)
+    def counted?(token) = token&.last&.match?(COUNT_TAIL)
 
     def tokenize_plain(text, words)
       result = []
       run = +""
       literal = +""
 
-      flush_run = lambda do
+      flush_run = -> do
         next if run.empty?
 
         segment_run(run.chars, words).each do |piece|
@@ -289,7 +293,7 @@ module Huayu
           next if previous.empty?
 
           token = chars[start - 1, stop - start + 1].join
-          next if token.length > 1 && !words.include?(token)
+          next if token.length > 1 && words.exclude?(token)
 
           previous.each do |context, (cost, _, _)|
             total = cost + bigrams.cost(context, token)
@@ -420,7 +424,7 @@ module Huayu
       return true if following.nil? || following.first == :literal
 
       longer = "#{TITLE}#{following.last}"
-      !known_words.include?(longer) && !known.include?(longer)
+      known_words.exclude?(longer) && known.exclude?(longer)
     end
 
     def contested?(tokens, start, stop, rivals)
@@ -436,7 +440,7 @@ module Huayu
     end
 
     def index_for(batches)
-      han_texts = batches.flat_map { |tokens| tokens.reject { |kind, _| kind == :literal }.map(&:last) }.uniq
+      han_texts = batches.flat_map { |tokens| tokens.filter_map { |kind, text| text unless kind == :literal } }.uniq
       return {lexemes: {}, chars: {}} if han_texts.empty?
 
       heads = self.class.vocabulary[:spellings].slice(*han_texts)

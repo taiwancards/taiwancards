@@ -147,8 +147,8 @@ module Stats
 
     def window(since, before)
       scope = LexemeReview.owned_by(@user).joins(:lexeme)
-      scope = scope.where("reviewed_at >= ?", since) if since
-      scope = scope.where("reviewed_at < ?", before) if before
+      scope = scope.where(reviewed_at: since..) if since
+      scope = scope.where(reviewed_at: ...before) if before
       scope
     end
   end

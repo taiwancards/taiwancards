@@ -38,7 +38,7 @@ module Pronunciation
       "dark"
     end
 
-    alias_method :color, :level
+    alias color level
 
     def bounds(cell)
       @bounds[cell] ||= begin

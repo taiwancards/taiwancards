@@ -29,13 +29,13 @@ RSpec.describe "Zhuyin trainer" do
     )
 
     expect(response).to(have_http_status(:ok))
-    expect(@authenticated_user.reload.zhuyin_mastery.dig("ㄅ", "streak")).to(eq(1))
+    expect(current_user.reload.zhuyin_mastery.dig("ㄅ", "streak")).to(eq(1))
   end
 
   it "ignores a symbol that is not part of the system" do
     post("/practice/zhuyin-trainer", params: {results: [{symbol: "Z", correct: true}]}, as: :json)
 
-    expect(@authenticated_user.reload.zhuyin_mastery).to(be_empty)
+    expect(current_user.reload.zhuyin_mastery).to(be_empty)
   end
 
   it "labels every option button with the direction its arrow key must hit" do

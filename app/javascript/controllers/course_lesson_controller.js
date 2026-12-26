@@ -94,9 +94,10 @@ export default class extends Controller {
     const reveal = () => {
       if (target.offsetParent) {
         target.scrollIntoView({ block: "start" });
-      } else if ((frames -= 1) > 0) {
-        requestAnimationFrame(reveal);
+        return;
       }
+      frames -= 1;
+      if (frames > 0) requestAnimationFrame(reveal);
     };
     requestAnimationFrame(reveal);
   }
@@ -112,7 +113,7 @@ export default class extends Controller {
       href: `${window.location.pathname}${tab ? `#${tab}` : ""}`,
       label: this.labelValue,
     });
-    this.sendPlace();
+    void this.sendPlace();
   }
 
   tally({ detail }) {
@@ -120,7 +121,7 @@ export default class extends Controller {
     if (answer?.id && !(answer.id in this.session)) {
       this.session[answer.id] = answer.correct;
     }
-    if (!detail.restored) this.sendPlace();
+    if (!detail.restored) void this.sendPlace();
     this.paintCounters();
     if (detail.total > 0 && detail.answered >= detail.total) this.finish();
   }
@@ -135,9 +136,7 @@ export default class extends Controller {
       if (!response.ok) return;
       const result = await response.json();
       if (result.completed) this.completed(result);
-    } catch {
-      return;
-    }
+    } catch {}
   }
 
   completed({ score, total }) {

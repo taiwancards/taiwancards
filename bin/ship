@@ -1,0 +1,67 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+cd "$(dirname "$0")/.."
+. bin/_env.sh
+. bin/_lib.sh
+load_env
+
+[ -n "${PROD_DATABASE_URL:-}" ] || die "PROD_DATABASE_URL is not set; see .env.dev"
+[ -n "${MIRROR_DATABASE_URL:-}" ] || die "MIRROR_DATABASE_URL is not set; see .env.dev"
+[ "$PROD_DATABASE_URL" != "$MIRROR_DATABASE_URL" ] || die "the mirror and production point at the same database"
+
+started=$(date +%s)
+
+stage() {
+  rule
+  printf "%s%s%s\n" "$B" "$1" "$R"
+  rule
+}
+
+on_mirror() {
+  RAILS_ENV=production SECRET_KEY_BASE=ship PG_STATEMENT_TIMEOUT=0 DATABASE_URL="$MIRROR_DATABASE_URL" bin/rails "$@"
+}
+
+schema_state() { on_mirror content:schema | tail -1; }
+
+stage "1/4 DATABASE SCHEMA"
+require_pushed_head
+ok "everything is committed and pushed"
+pg_isready -q -d "$MIRROR_DATABASE_URL" || die "the local PostgreSQL does not answer; start it and run again"
+if ! psql "$MIRROR_DATABASE_URL" -Atc "SELECT 1 FROM settings LIMIT 1" > /dev/null 2>&1; then
+  warn "no usable local mirror, building it"
+  just mirror-init
+fi
+on_mirror db:migrate
+
+state=$(schema_state)
+if [ "$state" = stale ]; then
+  warn "the mirror does not match production, building it again"
+  just mirror-init
+  state=$(schema_state)
+fi
+if [ "$state" = ahead ]; then
+  warn "the content needs the new tables or columns first, migrating production"
+  just migrate-prod
+  state=$(schema_state)
+fi
+[ "$state" = same ] ||
+  die "the pending migrations change or remove columns the live site still uses ($state); nothing was sent"
+ok "the mirror and production agree on the content tables"
+
+stage "2/4 DICTIONARY"
+bin/content-push
+
+stage "3/4 FILES"
+bin/distribute assets
+bin/distribute media
+
+stage "4/4 RELEASE"
+just release
+
+stage "BACKUP OF THE SOURCES"
+bin/distribute archive || warn "the site is live, but the backup failed; repeat it with: just dist-archive"
+
+elapsed=$(($(date +%s) - started))
+rule
+printf "%s%s LIVE%s in %d:%02d\n" "$B" "$GREEN" "$R" $((elapsed / 60)) $((elapsed % 60))

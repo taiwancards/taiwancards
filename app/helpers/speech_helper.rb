@@ -20,7 +20,13 @@ module SpeechHelper
 
   private
 
-  def base_tone_mark(part) = Huayu::SpokenTones::BASE_MARKS.key?(part["base_tone"]) ? Huayu::SpokenTones.mark(
-    part["base_tone"]
-  ) : ""
+  def base_tone_mark(part)
+    if Huayu::SpokenTones::BASE_MARKS.key?(part["base_tone"])
+      Huayu::SpokenTones.mark(
+        part["base_tone"]
+      )
+    else
+      ""
+    end
+  end
 end

@@ -16,7 +16,7 @@ module Huayu
       rows.each_slice(BATCH) do |slice|
         glosses = slice.to_h
 
-        Lexeme.where(id: glosses.keys).each do |lexeme|
+        Lexeme.where(id: glosses.keys).find_each do |lexeme|
           lexeme.update_columns(meanings: lexeme.meanings.merge(glosses[lexeme.id]))
         end
       end

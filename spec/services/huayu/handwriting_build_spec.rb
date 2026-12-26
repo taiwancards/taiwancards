@@ -9,11 +9,12 @@ RSpec.describe Huayu::HandwritingBuild do
   let(:received) { [] }
 
   let(:analyzer) do
-    lambda do |drawings|
+    -> (drawings) do
       received.concat(drawings)
       drawings.map { |character, strokes| [character, strokes.map { |_points| [[64, 180, 8, 7]] }] }
     end
   end
+  let(:line) { [[100, 400], [900, 400]] }
 
   after { FileUtils.rm_rf(dir) }
 
@@ -32,8 +33,6 @@ RSpec.describe Huayu::HandwritingBuild do
   def written = JSON.parse(target.read)
 
   def bytes = Base64.strict_decode64(written["substrokes"]).bytes
-
-  let(:line) { [[100, 400], [900, 400]] }
 
   it "hands the analysis Ministry medians on the recognizer's 256 canvas, top down" do
     place(["一", [line]])

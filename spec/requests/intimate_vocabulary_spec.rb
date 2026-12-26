@@ -59,7 +59,7 @@ RSpec.describe "Sex, dating and LGBT vocabulary" do
   def labels(text)
     get(dict_entry_path(text:))
     expect(response).to(have_http_status(:ok))
-    Nokogiri::HTML5(response.body).css("span.bg-muted.rounded-full").map { |node| node.text.strip }
+    response.parsed_body.css("span.bg-muted.rounded-full").map { |node| node.text.strip }
   end
 
   def texts(scope) = scope.where(text: rows.pluck("text") + %w[砲友完整]).pluck(:text)
@@ -67,7 +67,7 @@ RSpec.describe "Sex, dating and LGBT vocabulary" do
   it "puts the two groups last on the everyday page and names no intimate word there" do
     get(everyday_path)
 
-    areas = Nokogiri::HTML5(response.body).css("a[href*='area=']").map { |link| link["href"][/area=(\w+)/, 1] }
+    areas = response.parsed_body.css("a[href*='area=']").map { |link| link["href"][/area=(\w+)/, 1] }
     expect(areas.last(2)).to(eq(%w[intimacy lgbt]))
     expect(response.body).to(include("零號"))
     expect(response.body).not_to(include("約砲"))
@@ -119,7 +119,7 @@ RSpec.describe "Sex, dating and LGBT vocabulary" do
     Current.user = user
     cards = Study::CardSet.new(user:)
     collection = Collection.find_by!(kind: :everyday)
-    ids = cards.sitting(mode: "daily").map { |token| token.to_i } +
+    ids = cards.sitting(mode: "daily").map(&:to_i) +
       cards.select(mode: "cram", size: 50) +
       cards.select(mode: "collection", collection:)
 

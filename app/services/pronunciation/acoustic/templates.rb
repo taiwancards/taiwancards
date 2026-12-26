@@ -85,17 +85,17 @@ module Pronunciation
 
         kept, dropped = reject_outliers(feature_rows)
         rows = kept.empty? ? feature_rows : kept
-        meta = rows.map { |r| meta_rows[feature_rows.index(r)] }.compact
+        meta = rows.filter_map { |r| meta_rows[feature_rows.index(r)] }
 
-        tone_seqs = rows.map { |r| r["tone_curve"] }
+        tone_seqs = rows.pluck("tone_curve")
         tone_bary = DTW.barycenter(tone_seqs, length: Features::TONE_POINTS, iterations: 3)
         tone_curve = {
           "center" => tone_bary.center,
           "sigma" => tone_bary.dispersion.map { |v| [v, 0.4].max },
           "n" => tone_bary.count
-        }.merge(observed_band(tone_seqs, meta.map { |m| m["speaker"] }.uniq.length))
+        }.merge(observed_band(tone_seqs, meta.pluck("speaker").uniq.length))
 
-        mfcc_seqs = rows.map { |r| r["mfcc"] }
+        mfcc_seqs = rows.pluck("mfcc")
         mfcc_bary = DTW.barycenter(mfcc_seqs, length: Features::MFCC_POINTS, iterations: 3)
         mfcc_curve = {
           "center" => mfcc_bary.center,
@@ -130,50 +130,50 @@ module Pronunciation
             "n_tokens" => rows.length,
             "n_formant_tokens" => fmt_rows.length,
             "n_dropped_outliers" => dropped,
-            "n_speakers" => meta.map { |m| m["speaker"] }.uniq.length,
-            "speakers" => meta.map { |m| m["speaker"] }.uniq.sort,
+            "n_speakers" => meta.pluck("speaker").uniq.length,
+            "speakers" => meta.pluck("speaker").uniq.sort,
             "sources" => meta.group_by { |m| m["source"] }.transform_values(&:length),
             "n_isolated" => meta.count { |m| m["n_syllables"] == 1 },
-            "confidence" => confidence_label(rows.length, meta.map { |m| m["speaker"] }.uniq.length)
+            "confidence" => confidence_label(rows.length, meta.pluck("speaker").uniq.length)
           },
           "tone_contour" => tone_curve,
-          "tone_range" => stat(rows.map { |r| r["tone_range"] }),
-          "tone_slope" => stat(rows.map { |r| r["tone_slope"] }),
-          "f0_register" => stat(rows.map { |r| r["f0_register"] }),
-          "duration_ms" => stat(rows.map { |r| r["duration_ms"] }),
-          "voiced_ms" => stat(rows.map { |r| r["voiced_ms"] }),
-          "voiced_ratio" => stat(rows.map { |r| r["voiced_ratio"] }),
+          "tone_range" => stat(rows.pluck("tone_range")),
+          "tone_slope" => stat(rows.pluck("tone_slope")),
+          "f0_register" => stat(rows.pluck("f0_register")),
+          "duration_ms" => stat(rows.pluck("duration_ms")),
+          "voiced_ms" => stat(rows.pluck("voiced_ms")),
+          "voiced_ratio" => stat(rows.pluck("voiced_ratio")),
           "mfcc" => mfcc_curve,
-          "f1" => curve_stat(fmt_rows.map { |r| r["f1"] }),
-          "f2" => curve_stat(fmt_rows.map { |r| r["f2"] }),
-          "f3" => curve_stat(fmt_rows.map { |r| r["f3"] }),
+          "f1" => curve_stat(fmt_rows.pluck("f1")),
+          "f2" => curve_stat(fmt_rows.pluck("f2")),
+          "f3" => curve_stat(fmt_rows.pluck("f3")),
           "f1_mid" => stat(fmt_rows.map { |r| r["f1_mid"] || Features.mid_of(r["f1"]) }),
           "f2_mid" => stat(fmt_rows.map { |r| r["f2_mid"] || Features.mid_of(r["f2"]) }),
-          "f3_over_f2" => stat(fmt_rows.map { |r| r["f3_over_f2"] }),
-          "f2_span_ratio" => stat(fmt_rows.map { |r| r["f2_span_ratio"] }),
-          "energy_peak_pos" => stat(rows.map { |r| r["energy_peak_pos"] }),
-          "f1_ratio" => stat(fmt_rows.map { |r| r["f1_ratio"] }),
-          "f2_ratio" => stat(fmt_rows.map { |r| r["f2_ratio"] }),
-          "f1_over_f0" => stat(fmt_rows.map { |r| r["f1_over_f0"] }),
-          "f2_over_f1" => stat(fmt_rows.map { |r| r["f2_over_f1"] }),
-          "f2_onset_ratio" => stat(fmt_rows.map { |r| r["f2_onset_ratio"] }),
-          "f1_onset_over_f0" => stat(fmt_rows.map { |r| r["f1_onset_over_f0"] }),
-          "f2_end_over_f1" => stat(fmt_rows.map { |r| r["f2_end_over_f1"] }),
-          "energy_tail_db" => stat(rows.map { |r| r["energy_tail_db"] }),
-          "nasal_ratio_mid" => stat(rows.map { |r| r["nasal_ratio_mid"] }),
-          "f2_end_ratio" => stat(fmt_rows.map { |r| r["f2_end_ratio"] }),
-          "f2_delta_ratio" => stat(fmt_rows.map { |r| r["f2_delta_ratio"] }),
-          "centroid_ratio" => stat(rows.map { |r| r["centroid_ratio"] }),
-          "vot_ms" => vot == :own ? stat(vot_rows.map { |r| r["vot_ms"] }) : vot,
-          "vot_ratio" => stat(vot_rows.map { |r| r["vot_ratio"] }),
-          "fric_ms" => stat(rows.map { |r| r["fric_ms"] }),
-          "fric_centroid" => stat(rows.map { |r| r["fric_centroid"] }),
-          "fric_spread" => stat(rows.map { |r| r["fric_spread"] }),
-          "fric_skewness" => stat(rows.map { |r| r["fric_skewness"] }),
-          "fric_kurtosis" => stat(rows.map { |r| r["fric_kurtosis"] }),
-          "nasal_ratio_tail" => stat(rows.map { |r| r["nasal_ratio_tail"] }),
-          "nasal_antiformant" => stat(rows.map { |r| r["nasal_antiformant"] })
-        }.merge(ToneMarks::DERIVED.to_h { |field| [field, stat(rows.map { |r| r[field] })] })
+          "f3_over_f2" => stat(fmt_rows.pluck("f3_over_f2")),
+          "f2_span_ratio" => stat(fmt_rows.pluck("f2_span_ratio")),
+          "energy_peak_pos" => stat(rows.pluck("energy_peak_pos")),
+          "f1_ratio" => stat(fmt_rows.pluck("f1_ratio")),
+          "f2_ratio" => stat(fmt_rows.pluck("f2_ratio")),
+          "f1_over_f0" => stat(fmt_rows.pluck("f1_over_f0")),
+          "f2_over_f1" => stat(fmt_rows.pluck("f2_over_f1")),
+          "f2_onset_ratio" => stat(fmt_rows.pluck("f2_onset_ratio")),
+          "f1_onset_over_f0" => stat(fmt_rows.pluck("f1_onset_over_f0")),
+          "f2_end_over_f1" => stat(fmt_rows.pluck("f2_end_over_f1")),
+          "energy_tail_db" => stat(rows.pluck("energy_tail_db")),
+          "nasal_ratio_mid" => stat(rows.pluck("nasal_ratio_mid")),
+          "f2_end_ratio" => stat(fmt_rows.pluck("f2_end_ratio")),
+          "f2_delta_ratio" => stat(fmt_rows.pluck("f2_delta_ratio")),
+          "centroid_ratio" => stat(rows.pluck("centroid_ratio")),
+          "vot_ms" => vot == :own ? stat(vot_rows.pluck("vot_ms")) : vot,
+          "vot_ratio" => stat(vot_rows.pluck("vot_ratio")),
+          "fric_ms" => stat(rows.pluck("fric_ms")),
+          "fric_centroid" => stat(rows.pluck("fric_centroid")),
+          "fric_spread" => stat(rows.pluck("fric_spread")),
+          "fric_skewness" => stat(rows.pluck("fric_skewness")),
+          "fric_kurtosis" => stat(rows.pluck("fric_kurtosis")),
+          "nasal_ratio_tail" => stat(rows.pluck("nasal_ratio_tail")),
+          "nasal_antiformant" => stat(rows.pluck("nasal_antiformant"))
+        }.merge(ToneMarks::DERIVED.index_with { |field| stat(rows.map { |r| r[field] }) })
 
         apply_variability!(tpl, variability) if variability
         tpl
@@ -232,7 +232,7 @@ module Pronunciation
       def reject_outliers(rows)
         return [rows, 0] if rows.length < 5
 
-        curves = rows.map { |r| r["tone_curve"] }
+        curves = rows.pluck("tone_curve")
         n = curves[0].length
         med = Array.new(n) { |i| DTW::Statistics.median(curves.map { |c| c[i] }) }
         dists = curves.map { |c| Math.sqrt(c.each_with_index.sum { |v, i| (v - med[i]) ** 2 } / n) }

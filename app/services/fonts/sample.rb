@@ -13,8 +13,10 @@ module Fonts
 
     def text = LINES.map(&:first).join
 
-    def characters(typeface) = (LINES.map { |han, zhuyin| typeface.zhuyin ? han + zhuyin : han }.join + typeface.name)
-      .chars
-      .uniq
+    def characters(typeface)
+      (LINES.map { |han, zhuyin| typeface.zhuyin ? han + zhuyin : han }.join + typeface.name)
+        .chars
+        .uniq
+    end
   end
 end

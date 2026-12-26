@@ -1,0 +1,20 @@
+target-version = "py314"
+line-length = 120
+extend-exclude = ["tmp", "data", "vendor", "node_modules"]
+
+[lint]
+preview = true
+select = ["ALL"]
+ignore = [
+  "ANN",
+  "missing-trailing-comma",
+  "missing-copyright-notice",
+  "D",
+  "implicit-namespace-package",
+  "magic-value-comparison",
+  "ambiguous-unicode-character-string",
+  "suspicious-subprocess-import",
+  "subprocess-without-shell-equals-true",
+  "start-process-with-partial-path",
+  "print",
+]

@@ -3,7 +3,7 @@
 module Admin
   class ChangelogReleasesController < ApplicationController
     STEPS = %w[save publish unpublish preview].freeze
-    TEXT_FIELDS = Locales::STORED.to_h { |key| [key, ChangelogRelease::FIELDS.map(&:to_sym)] }.freeze
+    TEXT_FIELDS = Locales::STORED.index_with { |_key| ChangelogRelease::FIELDS.map(&:to_sym) }.freeze
 
     before_action :require_admin
     before_action :set_release, except: %i[index new create]
@@ -16,12 +16,11 @@ module Admin
       @release = ChangelogRelease.new(released_on: Date.current)
     end
 
+    def edit; end
+
     def create
       @release = ChangelogRelease.new(release_params)
       commit
-    end
-
-    def edit
     end
 
     def update
@@ -49,7 +48,7 @@ module Admin
     end
 
     def release_params
-      params.expect(changelog_release: [:version, :released_on, :announce, texts: TEXT_FIELDS])
+      params.expect(changelog_release: [:version, :released_on, :announce, {texts: TEXT_FIELDS}])
     end
 
     def step = params[:step].presence_in(STEPS) || "save"

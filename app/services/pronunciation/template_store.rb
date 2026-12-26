@@ -70,7 +70,7 @@ module Pronunciation
       end
     end
 
-    def norm_for(position:, total:)
+    def norm_for(total)
       total <= 1 ? CITATION : WORD
     end
 

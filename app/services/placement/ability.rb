@@ -78,7 +78,7 @@ module Placement
     def key(response)
       grade = (response["grade"] || response[:grade]).to_i.clamp(1, MAX_GRADE)
       guess = self.class.nearest_guess(response.key?("guess") ? response["guess"] : response[:guess])
-      [grade, guess, (response["correct"] || response[:correct]) ? true : false]
+      [grade, guess, response["correct"] || response[:correct] ? true : false]
     end
   end
 end

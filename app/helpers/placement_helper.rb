@@ -59,11 +59,15 @@ module PlacementHelper
 
   def placement_grade_options
     (0..Placement::Ability::MAX_GRADE).map do |grade|
-      label = grade.zero? ? t("placement.result_zero") : t(
-        "placement.result_level",
-        grade:,
-        band: placement_band(grade)
-      )
+      label = if grade.zero?
+        t("placement.result_zero")
+      else
+        t(
+          "placement.result_level",
+          grade:,
+          band: placement_band(grade)
+        )
+      end
       [label, grade]
     end
   end

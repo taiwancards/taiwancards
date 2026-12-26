@@ -223,7 +223,8 @@ export default class extends Controller {
   undo() {
     this.strokes.pop();
     this.repaint();
-    this.strokes.length ? this.recognize() : this.forget();
+    if (this.strokes.length) this.recognize();
+    else this.forget();
   }
 
   clear() {

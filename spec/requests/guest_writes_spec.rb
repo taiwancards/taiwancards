@@ -3,33 +3,37 @@
 require "rails_helper"
 
 RSpec.describe "Writing routes for a visitor with no account", :no_auth do
-  def open_endpoints = %w[
-    omniauth_callbacks#google_oauth2
-    mail_links#create
-    mail_unsubscribes#create
-    newsletter_unsubscribes#create
-    page_views#create
-    locales#update
-    age_confirmations#create
-    practice#drill_result
-    practice#typing_result
-    zhuyin_trainings#update
-    numbers#result
-    dictations#create
-    listening_drills#create
-    character_parts#create
-    placement_tests#create
-    placement_tests#answer
-  ]
+  def open_endpoints
+    %w[
+      omniauth_callbacks#google_oauth2
+      mail_links#create
+      mail_unsubscribes#create
+      newsletter_unsubscribes#create
+      page_views#create
+      locales#update
+      age_confirmations#create
+      practice#drill_result
+      practice#typing_result
+      zhuyin_trainings#update
+      numbers#result
+      dictations#create
+      listening_drills#create
+      character_parts#create
+      placement_tests#create
+      placement_tests#answer
+    ]
+  end
 
-  def token_guarded = %w[
-    reminders#run
-    research/participants#create
-    research/participants#update
-    research/participants#finish
-    research/contacts#create
-    research/ratings#update
-  ]
+  def token_guarded
+    %w[
+      reminders#run
+      research/participants#create
+      research/participants#update
+      research/participants#finish
+      research/contacts#create
+      research/ratings#update
+    ]
+  end
 
   def script_only = %w[scans#create scans#update scans#words]
 

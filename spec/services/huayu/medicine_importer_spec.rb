@@ -74,7 +74,7 @@ RSpec.describe Huayu::MedicineImporter do
     expect(lexeme.data.dig("note", "en")).to(eq("everyday note"))
     expect(lexeme.data["register"]).to(eq("casual"))
     expect(lexeme.data["med"]).to(include("category" => "hospital"))
-    expect(lexeme.data["examples"].map { |row| row["zh"] }).to(contain_exactly("既有例句。", "新例句。"))
+    expect(lexeme.data["examples"].pluck("zh")).to(contain_exactly("既有例句。", "新例句。"))
   ensure
     everyday.delete if everyday.exist?
   end

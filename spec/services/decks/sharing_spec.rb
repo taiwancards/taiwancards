@@ -55,6 +55,6 @@ RSpec.describe Decks::Sharing do
   it "has no cap on how many decks one person shares" do
     links = Array.new(3) { |index| described_class.publish_deck(deck("Deck #{index}"), user: owner) }
 
-    expect(links.map(&:reload).map(&:status)).to(all(eq(:live)))
+    expect(links.map { |link| link.reload.status }).to(all(eq(:live)))
   end
 end

@@ -138,7 +138,7 @@ id:
     related:
       heading: "Tautan terkait"
   glossary_labels:
-    fsrs: FSRS-6
+    fsrs: FSRS-7
     tocfl: TOCFL
     tbcl: TBCL
     zhuyin: zhuyin
@@ -452,7 +452,7 @@ id:
       games: Permainan papan dalam bahasa Mandarin Taiwan — istilah, aturan, dan obrolan di meja.
       profile: Bahasa, posisi zhuyin, tab di ponsel, level, ekspor, dan cadangan.
       progress: Ringkasan, riwayat pengulangan, kekuatan ingatan per aspek, dan daftar kartu bandel.
-      settings-edit: Parameter FSRS-mu sendiri — retensi, interval maksimum, langkah belajar.
+      settings-edit: "Tempo belajar dan batas harian: seberapa sering kata muncul lagi, berapa pengulangan dan kata baru per hari."
     tones_drill: Nada lewat pendengaran
   phrase_drills:
     title: Latihan frasa
@@ -1482,8 +1482,24 @@ id:
   settings:
     title: Pengaturan
     updated: Pengaturan disimpan.
+    pace: "Tempo belajar"
+    pace_note: "Setiap kartu mengikuti tempo baru mulai pengulangan berikutnya."
+    paces:
+      calm:
+        name: "Santai"
+        hint: "Pengulangan per hari lebih sedikit. Kamu akan sedikit lebih banyak lupa, tetapi lebih mudah untuk terus belajar."
+      steady:
+        name: "Biasa"
+        hint: "Cocok untuk kebanyakan orang."
+      exam:
+        name: "Menjelang ujian"
+        hint: "Kata muncul lebih sering supaya kamu ingat lebih banyak pada hari ujian. Pengulangannya akan jauh lebih banyak."
+      exact:
+        name: "Angka sendiri"
+        hint: "Berapa bagian kartu yang ingin kamu ingat saat tiba gilirannya, dari 0,7 sampai 0,99."
+    daily_review_limit: "Pengulangan per hari"
+    daily_review_limit_hint: "Kalau sudah mencapai angka ini, sisanya menunggu sampai besok. Kalau yang menumpuk lebih banyak, kata baru dikurangi separuh sampai kamu berhasil mengejar."
     desired_retention: Retensi yang diinginkan
-    desired_retention_hint: Peluang mengingat yang dituju FSRS saat pengulangan. Makin tinggi = makin sering mengulang. Bawaan 0,9.
     daily_new_limit: Kata baru per hari
     daily_new_limit_hint: "Batas atas kata, hanzi, atau poin tata bahasa yang kamu temui pertama kali setiap hari — bukan target. Masing-masing nanti membuka kartu lain dengan sendirinya, misalnya membaca dan mendengarkan. 0 berarti tidak ada yang baru."
     session_size: Kartu per sesi
@@ -2033,7 +2049,13 @@ id:
       draw: Gambar
       pinyin_hint: Ketik hurufnya sendiri; ketuk di sini untuk tanda nada.
       done: Selesai
+  activerecord:
+    attributes:
+      study_plan:
+        target_date: Tanggal ujian
   errors:
+    messages:
+      must_be_future: "harus setelah hari ini"
     not_found:
       title: Halaman tidak ditemukan
       hint: Sepertinya ada salah ketik di alamatnya. Kamus ini mencakup inti bahasa Mandarin Taiwan — periksa ejaannya, lalu coba lagi.
@@ -3024,7 +3046,7 @@ id:
     today_title: Dek hari ini
     today_counts: "%{due} perlu diulang · %{fresh} baru"
     today_button: Pelajari dek hari ini
-    overload: Hari ini ada %{count} kartu — cukup banyak yang menumpuk. Mundurkan tanggal target di rencanamu supaya bebannya tersebar, atau tuntaskan saja semuanya.
+    overload: Ada %{count} kartu yang menunggu, cukup banyak yang menumpuk. Kamu mengulang paling banyak %{limit} kartu sehari, dan kata baru dikurangi separuh sampai kamu berhasil mengejar.
     stat:
       total: perlu dipelajari
       known: sudah dikuasai
@@ -3137,6 +3159,7 @@ id:
     quota_title: Target hari ini tercapai
     quota_title_more: Target hari ini terlampaui — %{multiple}x lipat
     quota_body: "%{count} kata baru hari ini, padahal targetnya %{quota}."
+    reviews_body: "Pengulangan hari ini: %{count}, batas harianmu %{limit}. Sisanya menunggu sampai besok."
     quota_warning: Pengulangan berjarak lebih efektif dalam sesi singkat setiap hari daripada satu sesi panjang. Kalau mau lanjut, silakan — tidak ada yang melarang.
     continue: Lanjut dengan %{count} berikutnya
     continue_anyway: Tetap lanjut
@@ -3633,12 +3656,13 @@ id:
       unihan: "Database Han dari Unicode: jumlah goresan, bacaan Jepang, bentuk baru hanzi (shinjitai), serta daftar kanji Jōyō dan Jinmeiyō yang menjadi dasar edisi bahasa Jepang. © 1991–2026 Unicode, Inc., dengan lisensi Unicode License V3."
       opencc: Tabel STCharacters, dipakai untuk mengubah hanzi sederhana menjadi hanzi tradisional saat kamu menempelkan teks. Semua penggantian yang dilakukan ditampilkan dalam daftar. Tabel varian Jepangnya (JPVariants, JPShinjitaiCharacters) memasangkan hanzi Taiwan dengan bentuk Jepangnya untuk edisi bahasa Jepang.
       cangjie_table: "Tabel kode Cangjie generasi kelima, 單字碼表《五倉世紀》 dari chinesecj.com. Kami mengambil hanzi Big5 darinya; kode yang ambigu kami telaah dan sempurnakan sendiri."
-      fsrs: "Algoritme pengulangan berjarak FSRS. Penjadwal kami adalah porting py-fsrs ke Ruby dengan parameter bawaannya."
+      fsrs: "Algoritme pengulangan berjarak FSRS-7. Penjadwal kami adalah porting ke Ruby dengan parameter bawaan resminya."
       g2pw: "Model bacaan untuk hanzi yang punya lebih dari satu bacaan. Kami jalankan secara offline: model ini mengusulkan bacaan istilah yang tidak tercatat di kamus Kementerian Pendidikan, serta urutan bacaan dalam entri kamus. Tidak termasuk dalam aplikasi."
       ckip: "Pengenalan nama diri dari Academia Sinica. Kami jalankan secara offline: dari situ disusun daftar nama yang membantu memisahkan teks menjadi kata. Tidak termasuk dalam aplikasi."
       interface: "Pustaka-pustaka inilah penopang antarmuka: navigasi tanpa memuat ulang halaman, tooltip, ikon, dan gaya tampilan."
       roboto: Fon utama antarmuka, dipakai untuk huruf Latin dan pinyin. Ada di server kami sendiri, tidak dimuat dari Google, jadi tidak ada permintaan yang terkirim keluar saat kamu membuka halaman.
       noto_sans_tc: Fon cadangan untuk hanzi tradisional yang tidak ada di fon kaishu. Fon ini juga ada di server kami sendiri.
+      noto_sans_jp: Teks bahasa Jepang dalam edisi bahasa Jepang dari tabel hanzi yang bisa dicetak.
       tw_kai: "Fon kuas kaishu milik Taiwan dari CNS11643 全字庫, diterbitkan oleh 數位發展部. Fon inilah yang dipakai untuk hanzi di seluruh situs, dan bentuk 臺 darinya menjadi dasar logo situs. Kami hanya menyertakan sebagiannya: berkasnya dikurangi menjadi hanzi yang benar-benar dipakai aplikasi ini, dan logonya memakai bentuk yang diambil dari fon itu, jadi salinan di sini sudah diubah, bukan asli."
       taipei_sans: "Fon sans-serif untuk hanzi, bisa dipilih di profil. Dibuat oleh JT Foundry berdasarkan Source Han Sans. Kami hanya menyertakan sebagiannya, dalam versi reguler dan tebal: berkasnya dikurangi menjadi hanzi yang benar-benar dipakai aplikasi ini, jadi salinan di sini sudah diubah, bukan asli."
       font_sliced: "Fon hanzi yang bisa dipilih di profil. Kami hanya menyertakan sebagiannya: berkasnya dikurangi menjadi hanzi yang benar-benar dipakai aplikasi ini, jadi salinan di sini sudah diubah, bukan asli."
@@ -4540,7 +4564,7 @@ id:
         configurable: bisa diatur
         built_in: bawaan
         addons: add-on
-        fsrs6: FSRS-6
+        fsrs7: FSRS-7
         fsrs_builtin: FSRS bawaan
         no_charge: gratis
         freemium: freemium

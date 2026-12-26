@@ -1,6 +1,8 @@
 # frozen_string_literal: true
 
 class ConfigurationsController < ApplicationController
+  allow_unauthenticated_access
+
   def show
     render(
       json: {

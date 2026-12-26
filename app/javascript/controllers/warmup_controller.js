@@ -133,7 +133,7 @@ export default class extends Controller {
   }
 
   micProblem(error) {
-    if (window.isSecureContext === false) return this.labelMicInsecureValue;
+    if (!window.isSecureContext) return this.labelMicInsecureValue;
     if (["NotFoundError", "OverconstrainedError"].includes(error?.name))
       return this.labelMicMissingValue;
     return this.labelMicDeniedValue;
@@ -168,7 +168,7 @@ export default class extends Controller {
     if (!this.analyzer) return;
     this.analyzer.getFloatTimeDomainData(this.buf);
     let sum = 0;
-    for (let i = 0; i < this.buf.length; i++) sum += this.buf[i] * this.buf[i];
+    for (const sample of this.buf) sum += sample * sample;
     const rms = Math.sqrt(sum / this.buf.length);
     const now = performance.now();
     if (rms > SILENCE_RMS) this.lastLoud = now;

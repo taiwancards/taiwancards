@@ -48,7 +48,7 @@ module Pronunciation
         return true if held_out_speakers.empty?
         return held_out_speakers.include?(row["_speaker"]) if speakers == :held_out
 
-        !held_out_speakers.include?(row["_speaker"]) && !donor_speakers.include?(row["_speaker"])
+        held_out_speakers.exclude?(row["_speaker"]) && donor_speakers.exclude?(row["_speaker"])
       end
 
       def keys(part, source = TAIWAN)

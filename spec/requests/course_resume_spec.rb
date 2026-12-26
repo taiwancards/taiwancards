@@ -5,7 +5,7 @@ require "rails_helper"
 RSpec.describe "Continuing the current lesson" do
   before { use_course_fixture(CourseTasksFixture::DATA) }
 
-  def page = Nokogiri::HTML(response.body)
+  def page = response.parsed_body
 
   let(:hello) { Huayu::CourseLessons.find("hello") }
   let(:where_from) { Huayu::CourseLessons.find("where-from") }
@@ -55,7 +55,7 @@ RSpec.describe "Continuing the current lesson" do
     get("/desk")
 
     links = page.css("a[href*='/course/where-from']")
-    expect(links.map { |link| link["href"] }).to(eq(["/en/course/where-from#text"]))
+    expect(links.pluck("href")).to(eq(["/en/course/where-from#text"]))
     expect(links.first.text).to(include(I18n.t("course.continue")))
   end
 end

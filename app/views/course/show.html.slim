@@ -30,7 +30,7 @@
   .group.space-y-4[
     data-controller="tabs course-lesson course-quiz" data-tabs-fragment-value="true"
     data-course-quiz-total-value=@lesson.counted_keys.size data-course-quiz-counted-value=@lesson.counted_keys.to_json
-    data-lesson-store=("course-lesson:#{@lesson.slug}" unless @completion) data-lesson-answers=(@answers.to_json if @answers.present?)
+    data-lesson-store=("course-lesson:#{@lesson.slug}" unless @completion) data-lesson-answers=@answers.presence&.to_json
     data-lesson-tab=@place_tab
     data-course-lesson-place-url-value=(course_lesson_place_path(@lesson) if authenticated? && @completion.nil?)
     data-course-lesson-label-value="#{course_lesson_number(@lesson)} · #{@lesson.heading(locale)}"

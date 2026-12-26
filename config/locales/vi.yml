@@ -138,7 +138,7 @@ vi:
     related:
       heading: "Liên kết liên quan"
   glossary_labels:
-    fsrs: FSRS-6
+    fsrs: FSRS-7
     tocfl: TOCFL
     tbcl: TBCL
     zhuyin: chú âm
@@ -488,7 +488,7 @@ vi:
       games: "Board game bằng tiếng Quan thoại Đài Loan — thuật ngữ, luật chơi, câu nói khi chơi."
       profile: "Ngôn ngữ, vị trí chú âm, thanh tab di động, trình độ, xuất dữ liệu và sao lưu."
       progress: "Tổng quan, lịch sử ôn tập, độ bền trí nhớ theo kỹ năng và danh sách thẻ khó nhớ."
-      settings-edit: "Thông số FSRS của riêng bạn — tỷ lệ ghi nhớ, khoảng cách tối đa, các bước học."
+      settings-edit: "Nhịp học và giới hạn mỗi ngày: từ quay lại thường xuyên đến mức nào, bao nhiêu lượt ôn và từ mới mỗi ngày."
     tones_drill: Nghe thanh điệu
   phrase_drills:
     title: Mẫu câu
@@ -1494,8 +1494,24 @@ vi:
   settings:
     title: Cài đặt
     updated: Đã lưu cài đặt.
+    pace: "Nhịp học"
+    pace_note: "Mỗi thẻ sẽ theo nhịp mới từ lần ôn kế tiếp."
+    paces:
+      calm:
+        name: "Thong thả"
+        hint: "Mỗi ngày ôn ít hơn. Bạn sẽ quên nhiều hơn một chút, nhưng dễ duy trì hơn."
+      steady:
+        name: "Bình thường"
+        hint: "Phù hợp với hầu hết mọi người."
+      exam:
+        name: "Trước kỳ thi"
+        hint: "Từ xuất hiện thường xuyên hơn để đến ngày thi bạn nhớ được nhiều hơn. Số lượt ôn sẽ tăng rõ rệt."
+      exact:
+        name: "Tự chọn con số"
+        hint: "Tỷ lệ thẻ bạn muốn nhớ được khi đến lượt ôn, từ 0,7 đến 0,99."
+    daily_review_limit: "Số lượt ôn mỗi ngày"
+    daily_review_limit_hint: "Khi đạt con số này, phần còn lại sẽ để sang ngày mai. Nếu dồn lại nhiều hơn thế, số từ mới giảm một nửa cho đến khi bạn theo kịp."
     desired_retention: Tỷ lệ ghi nhớ mong muốn
-    desired_retention_hint: Xác suất nhớ được mà FSRS nhắm tới vào lúc ôn. Càng cao thì ôn càng thường xuyên. Mặc định 0,9.
     daily_new_limit: Từ mới mỗi ngày
     daily_new_limit_hint: "Số từ, chữ Hán hoặc điểm ngữ pháp tối đa bạn gặp lần đầu mỗi ngày — là mức trần, không phải chỉ tiêu. Về sau mỗi mục sẽ tự mở thêm thẻ khác, như đọc và nghe. Đặt 0 thì không có gì mới."
     session_size: Số thẻ mỗi lượt
@@ -2039,7 +2055,13 @@ vi:
       draw: Vẽ
       pinyin_hint: Tự gõ các chữ cái; chạm vào đây để thêm dấu thanh.
       done: Xong
+  activerecord:
+    attributes:
+      study_plan:
+        target_date: Ngày thi
   errors:
+    messages:
+      must_be_future: "phải sau ngày hôm nay"
     not_found:
       title: Không tìm thấy trang
       hint: Địa chỉ đó có vẻ bị gõ sai. Từ điển bao quát phần cốt lõi của tiếng Quan thoại Đài Loan — hãy kiểm tra chính tả và thử lại.
@@ -3038,7 +3060,7 @@ vi:
     today_title: Bộ thẻ hôm nay
     today_counts: "%{due} thẻ đến hạn ôn · %{fresh} từ mới"
     today_button: Học bộ thẻ hôm nay
-    overload: Hôm nay có %{count} thẻ — dồn lại khá nhiều. Hãy lùi ngày mục tiêu trong kế hoạch để giãn ra, hoặc cố gắng làm hết.
+    overload: Có %{count} thẻ đang chờ, dồn lại khá nhiều. Mỗi ngày bạn ôn tối đa %{limit} thẻ, còn từ mới giảm một nửa cho đến khi bạn theo kịp.
     stat:
       total: cần học
       known: đã biết
@@ -3154,6 +3176,7 @@ vi:
     quota_title: "Đã xong phần hôm nay"
     quota_title_more: "Đã xong phần hôm nay — gấp %{multiple} lần"
     quota_body: "Hôm nay %{count} từ mới so với mục tiêu %{quota}."
+    reviews_body: "Hôm nay bạn đã ôn %{count} lượt, giới hạn mỗi ngày là %{limit}. Phần còn lại để sang ngày mai."
     quota_warning: Học ngắt quãng hiệu quả hơn khi chia thành những buổi ngắn mỗi ngày thay vì một buổi dài. Muốn tiếp tục thì cứ học — không có gì ngăn bạn.
     continue: "Học tiếp %{count} thẻ"
     continue_anyway: Vẫn học tiếp
@@ -3657,12 +3680,13 @@ vi:
       unihan: "Cơ sở dữ liệu chữ Hán của Unicode: số nét, cách đọc tiếng Nhật, dạng chữ mới và danh sách chữ Jōyō, Jinmeiyō làm nền cho bản tiếng Nhật. © 1991–2026 Unicode, Inc., theo giấy phép Unicode License V3."
       opencc: Bảng STCharacters, dùng để đổi chữ giản thể sang phồn thể khi bạn dán văn bản. Mọi thay thế đều được liệt kê lại cho bạn. Các bảng biến thể tiếng Nhật của dự án (JPVariants, JPShinjitaiCharacters) đối chiếu chữ dùng ở Đài Loan với dạng chữ Nhật cho bản tiếng Nhật.
       cangjie_table: "Bảng mã Thương Hiệt thế hệ thứ năm, 單字碼表《五倉世紀》 từ chinesecj.com. Chúng tôi lấy các chữ thuộc bộ Big5 từ bảng này; những mã chưa rõ ràng đã được chúng tôi xem xét lần lượt và chỉnh lại."
-      fsrs: "Thuật toán lặp lại ngắt quãng FSRS. Bộ lập lịch của chúng tôi là bản chuyển py-fsrs sang Ruby, dùng các tham số mặc định của py-fsrs."
+      fsrs: "Thuật toán lặp lại ngắt quãng FSRS-7. Bộ lập lịch của chúng tôi là bản chuyển sang Ruby, dùng các tham số mặc định chính thức."
       g2pw: "Mô hình xác định cách đọc của chữ đa âm. Chúng tôi đã chạy nó ngoại tuyến ở phía mình: nó gợi ý cách đọc cho những thuật ngữ không có trong từ điển của Bộ Giáo dục, và thứ tự các cách đọc trong mục từ. Không nằm trong ứng dụng."
       ckip: "Nhận dạng tên riêng của Academia Sinica. Chúng tôi đã chạy nó ngoại tuyến ở phía mình: từ kết quả đó có danh sách tên riêng giúp việc tách từ. Không nằm trong ứng dụng."
       interface: "Những thư viện làm nên giao diện: chuyển trang không cần tải lại, chú thích nổi, biểu tượng và kiểu dáng hiển thị."
       roboto: Phông chữ giao diện, dùng cho chữ Latinh và bính âm, có đủ dấu tiếng Việt. Được tự lưu trữ thay vì tải từ Google, nên khi bạn mở trang không có yêu cầu nào gửi tới bên thứ ba.
       noto_sans_tc: Phông dự phòng cho những chữ phồn thể mà phông chữ khải không có. Cũng được tự lưu trữ.
+      noto_sans_jp: Phần chữ tiếng Nhật trong bản tiếng Nhật của các bảng chữ Hán để in.
       tw_kai: "Phông chữ khải nét bút lông của chính Đài Loan từ 全字庫 CNS11643, do 數位發展部 phát hành. Trang web hiển thị chữ Hán bằng phông này, và đường nét chữ 臺 của nó là nguồn gốc của logo trang web. Chúng tôi phát hành một tập con: tệp được rút gọn còn những chữ ứng dụng thực sự dùng, và logo lấy đường nét từ đó, nên bản ở đây đã được chỉnh sửa chứ không phải bản gốc."
       taipei_sans: "Phông chữ không chân cho chữ Hán, có thể chọn trong hồ sơ. Do JT Foundry làm dựa trên Source Han Sans. Chúng tôi phát hành một tập con, gồm nét thường và nét đậm: tệp được rút gọn còn những chữ ứng dụng thực sự dùng, nên bản ở đây đã được chỉnh sửa chứ không phải bản gốc."
       font_sliced: "Phông chữ Hán có thể chọn trong hồ sơ. Chúng tôi phát hành một tập con: tệp được rút gọn còn những chữ ứng dụng thực sự dùng, nên bản ở đây đã được chỉnh sửa chứ không phải bản gốc."
@@ -4744,7 +4768,7 @@ vi:
         configurable: tùy chỉnh được
         built_in: có sẵn
         addons: tiện ích bổ sung
-        fsrs6: FSRS-6
+        fsrs7: FSRS-7
         fsrs_builtin: có sẵn FSRS
         no_charge: miễn phí
         freemium: freemium

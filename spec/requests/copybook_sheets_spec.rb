@@ -14,7 +14,7 @@ RSpec.describe "Practice sheets" do
     create(:lexeme, kind: :character, text: "不", readings: {"zhuyin" => "ㄅㄨˋ", "pinyin" => "bù"})
   end
 
-  def page = Nokogiri::HTML(response.body)
+  def page = response.parsed_body
 
   def models = page.css(".copy-model svg").pluck("aria-label")
 

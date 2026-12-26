@@ -5,30 +5,32 @@ require "rails_helper"
 RSpec.describe Offline::Pages do
   def paths_for(id) = described_class.new(Offline::Sections.find(id)).call.paths
 
-  RESTRICTED = %w[
-    /textbook
-    /stories
-    /exams
-    /course
-    /desk
-    /desks
-    /study
-    /profile
-    /progress
-    /reader
-    /pronunciation
-    /writing
-    /search
-    /mistakes
-    /placement
-    /plan
-  ]
+  let(:restricted) do
+    %w[
+      /textbook
+      /stories
+      /exams
+      /course
+      /desk
+      /desks
+      /study
+      /profile
+      /progress
+      /reader
+      /pronunciation
+      /writing
+      /search
+      /mistakes
+      /placement
+      /plan
+    ]
+  end
     .freeze
 
   it "collects no page that an account is needed for" do
     Offline::Sections.ids.each do |id|
       offending = paths_for(id).select { |path|
-        RESTRICTED.any? { |gated| path == gated || path.start_with?("#{gated}/") }
+        restricted.any? { |gated| path == gated || path.start_with?("#{gated}/") }
       }
 
       expect(offending).to(be_empty, "#{id} would carry #{offending.first(3).join(", ")}")

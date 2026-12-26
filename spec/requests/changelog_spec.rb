@@ -8,7 +8,7 @@ RSpec.describe "Changelog" do
   def seen!(version) = current_user.update_columns(changelog_seen_version: version, created_at: 1.week.ago)
 
   def release(version, *traits, items: nil, **attributes)
-    texts = Locales::STORED.to_h { |key| [key, {"items" => items || "Fixture #{version} line"}] }
+    texts = Locales::STORED.index_with { |_key| {"items" => items || "Fixture #{version} line"} }
     create(:changelog_release, :published, *traits, version:, texts:, **attributes)
   end
 
@@ -96,7 +96,7 @@ RSpec.describe "Changelog" do
 
         ChangelogRelease
           .find_by!(version: "3.0")
-          .update!(texts: Locales::STORED.to_h { |key| [key, {"items" => "Fresh #{key}"}] })
+          .update!(texts: Locales::STORED.index_with { |key| {"items" => "Fresh #{key}"} })
         ChangelogRelease.find_by!(version: "3.0").publish
 
         [older, nobody].each do |member|
@@ -146,8 +146,8 @@ RSpec.describe "Changelog" do
 
       it "lets a heading replace the version line, and escapes the text" do
         ChangelogRelease.find_by!(version: "2.1").update!(
-          texts: Locales::STORED.to_h { |key|
-            [key, {"heading" => "Dozens of small versions", "items" => "<b>bold</b>"}]
+          texts: Locales::STORED.index_with { |_key|
+            {"heading" => "Dozens of small versions", "items" => "<b>bold</b>"}
           }
         )
         seen!("2.0")
@@ -172,7 +172,7 @@ RSpec.describe "Changelog" do
         expect(course).to(include("target=\"_blank\"", "rel=\"noopener\"", "text-primary underline"))
         expect(course).not_to(include("changelog#dismiss"))
         expect(body).to(include("</a>：全137課", "[外](https://example.com) と <a"))
-        expect(body).to(match(%r{href="/ja/grammar">文法</a>}))
+        expect(body).to(include('href="/ja/grammar">文法</a>'))
         expect(body).not_to(include("[コース]", "href=\"https://example.com\""))
       end
 
@@ -269,7 +269,7 @@ RSpec.describe "Changelog" do
       it "keeps the history one press away on every screen, as the last button of the header" do
         get("/grammar")
 
-        last = Nokogiri::HTML(response.body).css("header > div:not([aria-hidden]) a").last
+        last = response.parsed_body.css("header > div:not([aria-hidden]) a").last
         expect(last["href"]).to(eq("/en/changelog"))
         expect(last["class"].split).to(include("inline-flex"))
         expect(last["class"].split).not_to(include("hidden"))

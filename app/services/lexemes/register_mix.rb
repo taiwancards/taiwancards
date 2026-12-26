@@ -33,6 +33,7 @@ module Lexemes
     private
 
     KEYS = %w[register_mix register_n register_eff].freeze
+    private_constant :KEYS
 
     def stripped(column) = KEYS.inject(column) { |sql, key| "#{sql} - '#{key}'" }
 
@@ -43,7 +44,7 @@ module Lexemes
 
     def clear(kinds)
       execute(
-        <<~SQL
+        <<~SQL.squish
           UPDATE lexemes
           SET data = #{stripped("data")}
           WHERE kind IN (#{numbers_for(kinds)})
@@ -56,6 +57,7 @@ module Lexemes
     def numbers_for(kinds) = kinds.map { |kind| Lexeme.kinds.fetch(kind.to_s) }.join(", ")
 
     SCRATCH = %w[register_counts register_informative register_patch].freeze
+    private_constant :SCRATCH
 
     def build(name, select)
       connection.execute("DROP TABLE IF EXISTS #{name}")
@@ -78,7 +80,7 @@ module Lexemes
     end
 
     def moved
-      <<~SQL
+      <<~SQL.squish
         lexemes.data -> 'register_n' IS DISTINCT FROM register_patch.patch -> 'register_n'
         OR coalesce(
           abs((lexemes.data ->> 'register_eff')::numeric - (register_patch.patch ->> 'register_eff')::numeric)
@@ -118,7 +120,7 @@ module Lexemes
     end
 
     def counts_sql
-      <<~SQL
+      <<~SQL.squish
         WITH samples AS (
           SELECT DISTINCT lcs.lexeme_id AS sentence_id, sources.register AS register
           FROM lexeme_content_sources lcs
@@ -151,7 +153,7 @@ module Lexemes
     end
 
     def word_patch_sql
-      <<~SQL
+      <<~SQL.squish
           WITH counts AS (
             SELECT id, register, n FROM register_counts
           ),
@@ -199,7 +201,7 @@ module Lexemes
     end
 
     def informative_sql
-      <<~SQL
+      <<~SQL.squish
         SELECT word.id AS id,
                word.data -> 'register_mix' AS mix,
                (
@@ -214,7 +216,7 @@ module Lexemes
     end
 
     def sentence_patch_sql
-      <<~SQL
+      <<~SQL.squish
         WITH parts AS (
             SELECT sentence.id AS id, informative.weight AS weight, informative.mix AS mix
             FROM lexemes sentence
@@ -251,7 +253,7 @@ module Lexemes
       @styles ||= Lexeme
         .connection
         .select_value(
-          <<~SQL
+          <<~SQL.squish
             SELECT count(*)
             FROM jsonb_array_elements(
               coalesce(

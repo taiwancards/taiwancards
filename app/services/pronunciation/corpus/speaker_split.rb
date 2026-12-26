@@ -45,7 +45,7 @@ module Pronunciation
           .parse(File.read(path))["tokens"]
           .values
           .flatten(1)
-          .map { |token| token["speaker"] }
+          .pluck("speaker")
           .uniq
           .sort
       end

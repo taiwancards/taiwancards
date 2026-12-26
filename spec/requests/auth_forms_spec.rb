@@ -5,7 +5,7 @@ require "rails_helper"
 RSpec.describe "Auth forms", :no_auth do
   def nested_forms?(html)
     depth = 0
-    html.scan(/<\/?form\b/) do |tag|
+    html.scan(%r{</?form\b}) do |tag|
       depth += tag.start_with?("</") ? -1 : 1
       return true if depth > 1
     end
@@ -36,7 +36,7 @@ RSpec.describe "Auth forms", :no_auth do
   it "says next to the Google button that the terms apply, with links to both documents" do
     get("/en/login")
 
-    page = Nokogiri::HTML5(response.body)
+    page = response.parsed_body
     form = page.at_css("form[action^='/auth/google_oauth2']")
     note = form.next_element
 
@@ -44,18 +44,18 @@ RSpec.describe "Auth forms", :no_auth do
     expect(note.text.squish).to(
       eq("By signing in you accept the Terms of Service. The Privacy Policy explains what is stored and why.")
     )
-    expect(note.css("a").map { it["href"] }).to(eq(["/en/terms", "/en/privacy"]))
+    expect(note.css("a").pluck("href")).to(eq(["/en/terms", "/en/privacy"]))
   end
 
   it "says it in the interface language" do
     get("/ja/login")
 
-    note = Nokogiri::HTML5(response.body).at_css("#sign-in-terms")
+    note = response.parsed_body.at_css("#sign-in-terms")
 
-    expect(note.css("a").map { it.text }).to(
+    expect(note.css("a").map(&:text)).to(
       eq([I18n.t("terms.title", locale: :ja), I18n.t("privacy.title", locale: :ja)])
     )
-    expect(note.css("a").map { it["href"] }).to(eq(["/ja/terms", "/ja/privacy"]))
+    expect(note.css("a").pluck("href")).to(eq(["/ja/terms", "/ja/privacy"]))
   end
 
   def text_of(html)

@@ -4,6 +4,7 @@ class Setting < ApplicationRecord
   DEFAULTS = {
     "desired_retention" => 0.9,
     "daily_new_limit" => 10,
+    "daily_review_limit" => 150,
     "session_size" => 40,
     "learn_ahead_minutes" => 20,
     "pron_auto_delay_ms" => 1000,
@@ -28,6 +29,10 @@ class Setting < ApplicationRecord
     fetch("daily_new_limit").to_i
   end
 
+  def daily_review_limit
+    fetch("daily_review_limit").to_i
+  end
+
   def learn_ahead_minutes
     fetch("learn_ahead_minutes").to_i
   end
@@ -42,13 +47,6 @@ class Setting < ApplicationRecord
       silence_ms: fetch("pron_auto_silence_ms").to_i,
       max_ms: fetch("pron_auto_max_ms").to_i
     }
-  end
-
-  def fsrs_parameters
-    Fsrs::Parameters.default(
-      desired_retention:,
-      weights: data["fsrs_weights"].presence || Fsrs::DEFAULT_WEIGHTS
-    )
   end
 
   def reminders_paused_at = data["reminders_paused_at"].presence&.then { |at| Time.zone.parse(at) }

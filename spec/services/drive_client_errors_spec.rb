@@ -45,7 +45,8 @@ RSpec.describe Google::DriveClient do
 
   it "repeats the reason Google gave for refusing" do
     refuse_with(
-      {error: {code: 403, message: "Google Drive API has not been used in project 12345 before or it is disabled."}}.to_json
+      {error: {code: 403,
+               message: "Google Drive API has not been used in project 12345 before or it is disabled."}}.to_json
     )
 
     expect { client.backups }.to(raise_error(described_class::Error, /has not been used in project 12345/))

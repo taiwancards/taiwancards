@@ -1,5 +1,22 @@
 linters:
-  LineLength:
-    enabled: false
   ConsecutiveControlStatements:
     enabled: false
+  LineLength:
+    enabled: false
+  InstanceVariables:
+    enabled: false
+  StrictLocalsMissing:
+    enabled: false
+  QuoteConsistency:
+    enabled: true
+    enforced_style: double_quotes
+    skip_quotes_in_strings: true
+  FileLength:
+    enabled: true
+    max: 300
+  EmbeddedEngines:
+    enabled: true
+    exclude: [app/views/layouts/markup.html.slim]
+    forbidden_engines: [javascript, css, scss, sass, coffee, less]
+  Zwsp:
+    enabled: true

@@ -17,7 +17,8 @@ module FestivalsHelper
   def festival_map_path(festival)
     return map_path(anchor: "map=16/#{festival.latitude}/#{festival.longitude}") if festival.latitude
 
-    county, township = festival.county, festival.township
+    county = festival.county
+    township = festival.township
     return map_path(q: county, kind: "county", county:) if township.nil?
 
     map_path(q: township, kind: "township", county:, township:)
