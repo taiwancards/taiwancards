@@ -13,6 +13,10 @@ module WordsHelper
     "negative" => "bg-rose-500"
   }.freeze
 
+  IDIOM_MARKS = /[＃※◎]|\*\d+\*/
+  IDIOM_POINTER = /\s*△[^\n]*/
+  IDIOM_RARE = /&(\h{4,5})\.jpg;/
+
   def word_state_dot(state)
     STATE_DOTS.fetch(state, STATE_DOTS[:new])
   end
@@ -28,6 +32,18 @@ module WordsHelper
 
   def chengyu_tone_dot(tone)
     TONE_DOTS.fetch(tone.to_s, "bg-muted-foreground/30")
+  end
+
+  def idiom_lines(text)
+    text
+      .to_s
+      .gsub(IDIOM_POINTER, "")
+      .gsub(IDIOM_RARE) { Regexp.last_match(1).hex.chr(Encoding::UTF_8) }
+      .tr("＆", "\n")
+      .gsub(IDIOM_MARKS, "")
+      .lines(chomp: true)
+      .compact_blank
+      .uniq
   end
 
   def word_exists?(text)

@@ -25,9 +25,7 @@ module Textbook
     private
 
     def parse_lesson(book, lesson)
-      require "nokolexbor"
-
-      doc = Nokolexbor::HTML(lesson["html"])
+      doc = Nokogiri::HTML5(lesson["html"])
       {
         book:,
         lesson: lesson["lesson"],

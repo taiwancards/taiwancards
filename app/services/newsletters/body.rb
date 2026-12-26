@@ -14,9 +14,7 @@ module Newsletters
     def settle_attachments(html)
       return html unless html.include?("<figure") || html.include?("newsletter_images")
 
-      require "nokolexbor"
-
-      body = Nokolexbor::HTML(html).at_css("body")
+      body = Nokogiri::HTML5(html).at_css("body")
       body.css("figcaption.attachment__caption:not(.attachment__caption--edited)").each(&:remove)
       body.css("a").select { |link| link["href"].to_s.match?(IMAGE) }.each { |link| link.replace(link.children) }
       body.inner_html

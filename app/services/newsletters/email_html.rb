@@ -32,9 +32,7 @@ module Newsletters
     end
 
     def call
-      require "nokolexbor"
-
-      body = Nokolexbor::HTML(@html).at_css("body")
+      body = Nokogiri::HTML5(@html).at_css("body")
       return "" if body.nil?
 
       body.css("*").each { |node| dress(node) }

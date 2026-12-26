@@ -1,7 +1,6 @@
 # frozen_string_literal: true
 
 require "rails_helper"
-require "nokolexbor"
 
 RSpec.describe "Admin newsletters" do
   let!(:admin) { sign_in(create(:user, :admin, locale: "ru")) }
@@ -57,7 +56,7 @@ RSpec.describe "Admin newsletters" do
 
     in_locale(:ru) { get(edit_admin_newsletter_path(newsletter, lang: "ru")) }
 
-    frame = Nokolexbor::HTML(response.body).at_css("iframe[data-newsletter-editor-target=frame]")
+    frame = response.parsed_body.at_css("iframe[data-newsletter-editor-target=frame]")
     expect(frame["srcdoc"]).to(include("<html", "Привет", I18n.t("newsletters.mail.unsubscribe", locale: :ru)))
   end
 

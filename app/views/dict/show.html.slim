@@ -174,16 +174,19 @@
         - chengyu_origin = Locales.pick(lexeme.data["chengyu_origin"]).presence
         - if chengyu_origin
           p.text-sm.leading-relaxed = chengyu_origin
-        - if lexeme.data["chengyu_gloss"].present?
-          p.text-sm.leading-relaxed lang="zh-TW" = lexeme.data["chengyu_gloss"]
         - if lexeme.data["chengyu_source"].present?
           p.text-xs.text-muted-foreground
             = t("chengyu.source_label") + ": "
-            span lang="zh-TW" = lexeme.data["chengyu_source"]
-        - if lexeme.data["chengyu_story"].present?
-          p.text-sm.leading-relaxed.text-muted-foreground lang="zh-TW" = lexeme.data["chengyu_story"]
-        - if lexeme.data["chengyu_category"].present?
-          p.text-xs.text-muted-foreground lang="zh-TW" = lexeme.data["chengyu_category"]
+            span lang="zh-TW" = idiom_lines(lexeme.data["chengyu_source"]).join("；")
+        details.group.text-sm.leading-relaxed
+          summary.cursor-pointer.font-medium.text-primary.hover:underline = t("chengyu.mandarin_text")
+          .mt-2.space-y-2 lang="zh-TW"
+            - idiom_lines(lexeme.data["chengyu_gloss"]).each do |line|
+              p = line
+            - idiom_lines(lexeme.data["chengyu_story"]).each do |line|
+              p.text-muted-foreground = line
+            - idiom_lines(lexeme.data["chengyu_category"]).each do |line|
+              p.text-xs.text-muted-foreground = line
         p.text-xs.text-muted-foreground = t("chengyu.moe_credit")
 
   - if @profile.idiom_examples.any?

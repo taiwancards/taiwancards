@@ -3,7 +3,7 @@
 source "https://rubygems.org"
 git_source(:github) { |repo| "https://github.com/#{repo}.git" }
 
-ruby "4.0.10"
+ruby "4.1.0"
 gem "rails", "8.1.4.1"
 
 gem "anthropic", require: false
@@ -16,7 +16,6 @@ gem "dtwrb"
 gem "fastimage", require: false
 gem "importmap-rails"
 gem "json"
-gem "nokolexbor", require: false
 gem "omniauth-google-oauth2"
 gem "omniauth-rails_csrf_protection"
 gem "pg"

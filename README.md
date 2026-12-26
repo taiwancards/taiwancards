@@ -12,7 +12,7 @@ in English, Russian, Vietnamese, German, Indonesian and Japanese.
 
 ## Stack
 
-- Ruby 4.0, Rails 8.1, PostgreSQL 18
+- Ruby 4.1, Rails 8.1, PostgreSQL 18
 - Hotwire over import maps: no Node.js at runtime and no JavaScript build step
 - Slim, Tailwind CSS 4, Propshaft
 - Solid Cache in the main database: no Redis and no background worker

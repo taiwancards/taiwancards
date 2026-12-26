@@ -7,10 +7,8 @@ module Newsletters
     module_function
 
     def call(html)
-      require "nokolexbor"
-
       out = +""
-      body = Nokolexbor::HTML(html.to_s).at_css("body")
+      body = Nokogiri::HTML5(html.to_s).at_css("body")
       walk(body, out) if body
       out.gsub(/[ \t]+\n/, "\n").gsub(/\n[ \t]+/, "\n").gsub(/\n{3,}/, "\n\n").strip
     end

@@ -72,4 +72,23 @@ RSpec.describe "Idioms" do
     expect(response.body).to(include("愛財如命"))
     expect(response.body).to(include("成語"))
   end
+
+  it "folds the Mandarin story and drops the marks of the printed dictionary" do
+    Lexeme.find_by!(text: "一毛不拔").tap do |idiom|
+      idiom.data["chengyu_gloss"] = "比喻極為吝嗇。＃語本《孟子．盡心上》。\n△「愛財如命」"
+      idiom.data["chengyu_source"] = "＃《孟子．盡心上》*1*\n※&25cd1.jpg;《列子》"
+      idiom.data["chengyu_category"] = "用在「吝嗇小氣」的表述上。＆用在「吝嗇小氣」的表述上。"
+      idiom.save!
+    end
+
+    get("/dict/#{CGI.escape("一毛不拔")}")
+
+    page = response.parsed_body
+    fold = page.css("details").find { |node| node.text.include?(I18n.t("chengyu.mandarin_text")) }
+    expect(fold["open"]).to(be_nil)
+    expect(fold.css("p").map(&:text)).to(
+      eq(["比喻極為吝嗇。語本《孟子．盡心上》。", "楊朱的貴己學說……", "用在「吝嗇小氣」的表述上。"])
+    )
+    expect(page.text).to(include("《孟子．盡心上》；\u{25CD1}《列子》"))
+  end
 end

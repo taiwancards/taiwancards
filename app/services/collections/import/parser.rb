@@ -80,9 +80,7 @@ module Collections
       def xml? = @text.lstrip.start_with?("<?xml", "<plecoflash")
 
       def pleco_xml
-        require "nokolexbor"
-
-        cards = Nokolexbor::HTML(@text).css("card")
+        cards = Nokogiri::HTML5(@text).css("card")
         numbered(cards.map { |card| [pleco_headword(card), card.at_css("pron")&.text.to_s] })
       end
 
