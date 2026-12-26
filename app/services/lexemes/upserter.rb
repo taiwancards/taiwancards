@@ -20,7 +20,7 @@ module Lexemes
       children.each_with_index do |child, index|
         link = LexemeLink.find_or_initialize_by(parent:, child:, position: index)
         reading = readings[index]
-        link.reading = reading if reading.present?
+        link.reading = reading if link.reading.blank? && reading.present?
         link.save! if link.new_record? || link.changed?
       end
     end

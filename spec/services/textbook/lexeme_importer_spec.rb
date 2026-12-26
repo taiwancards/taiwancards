@@ -71,6 +71,31 @@ RSpec.describe Textbook::LexemeImporter do
     expect(phrase.audio_url).to(eq("/textbook/audio/B1L01-03.mp3"))
   end
 
+  it "splits a phrase the way the dictionary does and drops the word links that no longer hold" do
+    school = Lexeme.create!(kind: :phrase, text: "女同學")
+    mixed = %w[女同 同學 女].map { |text| Lexeme.create!(kind: :word, text:) }
+    LexemeLink.create!(parent: school, child: mixed.first, position: 0)
+    analyzer = instance_double(Huayu::TextAnalyzer)
+    allow(Huayu::TextAnalyzer).to(receive(:new).and_return(analyzer))
+    allow(analyzer).to(receive(:segment) { |text| text == "女同學" ? %w[女 同學] : [text] })
+
+    described_class.new.call
+
+    expect(school.reload.components.where(kind: :word).pluck(:text)).to(contain_exactly("女", "同學"))
+  end
+
+  it "leaves the readings of a known character and of its links as the dictionary set them" do
+    readings = [{"pinyin" => "nǎo", "zhuyin" => "ㄋㄠˇ"}, {"pinyin" => "náo", "zhuyin" => "ㄋㄠˊ"}]
+    brain = Lexeme.create!(kind: :character, text: "腦", readings: readings.first, data: {"readings" => readings})
+    computer = Lexeme.create!(kind: :word, text: "電腦")
+    link = LexemeLink.create!(parent: computer, child: brain, position: 1, reading: "náo")
+
+    described_class.new.call
+
+    expect(brain.reload.reading_set).to(eq(readings))
+    expect(link.reload.reading).to(eq("náo"))
+  end
+
   it "tracks which words contain a character" do
     described_class.new.call
 

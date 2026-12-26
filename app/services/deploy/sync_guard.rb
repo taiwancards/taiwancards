@@ -6,6 +6,14 @@ module Deploy
   class SyncGuard
     KEY = "sync_fingerprints"
 
+    def self.forget(names)
+      setting = Setting.instance
+      prints = setting.data[KEY]
+      return unless prints.is_a?(Hash) && names.any? { |name| prints.key?(name) }
+
+      setting.update!(data: setting.data.merge(KEY => prints.except(*names)))
+    end
+
     def initialize(name, paths)
       @name = name.to_s
       @paths = Array(paths).select(&:exist?)

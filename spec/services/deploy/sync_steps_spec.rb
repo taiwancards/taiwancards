@@ -39,22 +39,29 @@ RSpec.describe Deploy::SyncSteps do
     end
   end
 
-  it "re-asserts the gloss overrides whenever a page importer can have overwritten them" do
-    expect(step("gloss_overrides").paths).to(include(*described_class::CURATED_PAGE_SOURCES))
+  it "keeps the chain of steps that write words in the order they run" do
+    names = described_class::STEPS.map(&:name)
+
+    expect(described_class::CHAIN).to(eq(names & described_class::CHAIN))
+    expect(described_class.after("liangci")).to(eq(%w[retired_words pointers]))
+    expect(described_class.after("fonts")).to(be_empty)
   end
 
-  it "re-runs every step that reads a curated page file when one of them changes" do
-    %w[ru_glosses collocation_meanings vi_glosses de_glosses ind_glosses].each do |name|
-      expect(step(name).paths).to(include(*described_class::CURATED_PAGE_SOURCES), "#{name} defers to the page files")
-      expect(step(name).code).to(include("app/services/huayu/curated_glosses.rb"), "#{name} reads them through it")
-    end
-  end
-
-  it "lays the reviewed glosses over the words again whenever the code that imports the words changes" do
-    importers = %w[taiwan_everyday medicine games naer_terms common_words places song_vocabulary]
-    writers = importers.flat_map { |name| step(name).code }.uniq
-
-    %w[
+  it "lays the reviewed texts and the official tables over every importer, never the other way round" do
+    importers = %w[
+      textbook_lexemes
+      taiwan_everyday
+      medicine
+      games
+      naer_terms
+      common_words
+      places
+      song_vocabulary
+      tocfl
+      chengyu
+      phrase_drills
+    ]
+    reviewed = %w[
       homonyms
       ru_glosses
       gloss_overrides
@@ -63,20 +70,18 @@ RSpec.describe Deploy::SyncSteps do
       de_glosses
       ind_glosses
       ja_glosses
+      sentence_meanings
       sense_meanings
+      parts_of_speech
+      liangci
     ]
-      .each do |name|
-        expect(step(name).code).to(include(*writers), "#{name} would leave the imported glosses in place")
-      end
-  end
 
-  it "keeps the deploy list of curated pages the same as the one the services read" do
-    expect(described_class::CURATED_PAGE_SOURCES).to(match_array(Huayu::CuratedGlosses::PATHS))
-  end
+    importers.each { |name| expect(described_class.after(name)).to(include(*reviewed), "#{name} writes last") }
+    expect(described_class.after("textbook_lexemes")).to(include("phrase_drills"))
 
-  it "re-asserts the sentence store when another writer of sentence meanings changes" do
-    expect(step("sentence_meanings").code).to(include("app/services/huayu/ru_enricher.rb"))
-    expect(step("sentence_meanings").paths).to(include("huayu/ru_glosses.json"))
+    fillers = described_class::FILLERS
+    expect(fillers.index("Huayu::ChengyuImporter")).to(be < fillers.index("Huayu::RuEnricher"))
+    expect(fillers.index("Huayu::RuEnricher")).to(be < fillers.index("Huayu::GlossOverrideEnricher"))
   end
 
   it "adds the picked corpus sentences before their translations are filled and rejected ones are pruned" do
@@ -84,14 +89,6 @@ RSpec.describe Deploy::SyncSteps do
 
     expect(names.index("corpus_sentences")).to(be < names.index("sentence_meanings"))
     expect(names.index("corpus_sentences")).to(be < names.index("pruned_rejected_sentences"))
-  end
-
-  it "rebuilds the drill phrase links after every textbook import that appends to them" do
-    names = described_class::STEPS.map(&:name)
-
-    expect(names.index("phrase_drills")).to(be > names.index("textbook_lexemes"))
-    expect(step("phrase_drills").paths).to(include(*step("textbook_lexemes").paths))
-    expect(step("phrase_drills").code).to(include(*step("textbook_lexemes").code.grep(/lexeme_importer/)))
   end
 
   it "gives a newly supplemented character the glosses and readings the earlier steps could not" do
@@ -186,29 +183,13 @@ RSpec.describe Deploy::SyncSteps do
 
   it "repairs homonym headlines after every writer of headlines and before the enrichers and the sense filler" do
     names = described_class::STEPS.map(&:name)
-    %w[taiwan_everyday medicine games common_words places song_vocabulary textbook_lexemes].each do |name|
+    %w[taiwan_everyday medicine games common_words places song_vocabulary textbook_lexemes chengyu].each do |name|
       expect(names.index(name)).to(be < names.index("homonyms"), "#{name} writes headlines")
     end
 
     %w[ru_glosses gloss_overrides sense_meanings collocation_meanings vi_glosses de_glosses ind_glosses ja_glosses]
       .each do |name|
         expect(names.index(name)).to(be > names.index("homonyms"), "#{name} must see the repaired headlines")
-      end
-  end
-
-  it "re-runs the homonym repair and the sense filler when a page file changes" do
-    expect(step("homonyms").paths).to(include(*described_class::CURATED_PAGE_SOURCES))
-    expect(step("sense_meanings").paths).to(include(*described_class::CURATED_PAGE_SOURCES))
-  end
-
-  it "copies entry glosses to single senses after every step that writes them and whenever their files change" do
-    names = described_class::STEPS.map(&:name)
-
-    %w[textbook_lexemes naer_terms common_words places song_vocabulary ru_glosses gloss_overrides chengyu]
-      .each do |name|
-        expect(names.index("sense_meanings")).to(be > names.index(name), "#{name} writes entry glosses")
-        written = step(name).paths - %w[huayu/moe_idioms.json huayu/moe_revised.jsonl]
-        expect(step("sense_meanings").paths).to(include(*written), "#{name} reads a file the filler ignores")
       end
   end
 

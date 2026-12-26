@@ -130,6 +130,8 @@ module Textbook
 
     def aggregate_character_readings
       Lexeme.where(kind: :character).find_each do |character|
+        next if character.reading_set.any?
+
         readings = character.parent_links.where.not(reading: [nil, ""]).group(:reading).count
         next if readings.empty?
 
@@ -143,13 +145,14 @@ module Textbook
     end
 
     def link_phrases_to_words
-      words = Lexeme.where(kind: :word)
-      segmenter = Huayu::Segmenter.new(words.pluck(:text))
-      word_by_text = words.index_by(&:text)
+      Huayu::TextAnalyzer.reset_vocabulary!
+      analyzer = Huayu::TextAnalyzer.new
+      entries = Lexeme.in_order_of(:kind, %i[measure_word collocation word]).index_by(&:text)
+      characters = Lexeme.where(kind: :character).select(:id)
 
-      Lexeme.where(kind: :phrase).find_each do |phrase|
-        components = segmenter.segment(phrase.text).filter_map { |token| word_by_text[token] }
-        @upserter.link(phrase, components)
+      Lexeme.where(kind: :phrase).where.not(id: Lexeme.practice_phrases.select(:id)).find_each do |phrase|
+        LexemeLink.where(parent: phrase).where.not(child_id: characters).delete_all
+        @upserter.link(phrase, analyzer.segment(phrase.text).filter_map { |token| entries[token] })
       end
     end
 

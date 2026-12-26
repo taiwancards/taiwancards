@@ -5,6 +5,8 @@ require "json"
 module Deploy
   class ContentPush
     SNAPSHOT = "tmp/content/snapshot.json"
+    DETAILS = "tmp/content/changes.txt"
+    REVISION = "data_revision"
     STATS_SQL = <<~SQL
       SELECT relname, n_tup_ins, n_tup_upd, n_tup_del FROM pg_stat_user_tables
       WHERE schemaname = current_schema()
@@ -29,13 +31,26 @@ module Deploy
       )
     end
 
-    def self.cascade? = ActiveModel::Type::Boolean.new.cast(ENV.fetch("CASCADE", nil)).present?
+    def self.cascade? = flag?("CASCADE")
 
-    def initialize(mirror_url:, prod_url:, io: $stdout, snapshot: Rails.root.join(SNAPSHOT))
+    def self.accepted? = flag?("ACCEPT")
+
+    def self.flag?(name) = ActiveModel::Type::Boolean.new.cast(ENV.fetch(name, nil)).present?
+
+    def initialize(
+      mirror_url:,
+      prod_url:,
+      io: $stdout,
+      snapshot: Rails.root.join(SNAPSHOT),
+      details: Rails.root.join(DETAILS),
+      data: DataEdits.new
+    )
       @mirror_url = mirror_url
       @prod_url = prod_url
       @io = io
       @snapshot = Pathname(snapshot)
+      @details = Pathname(details)
+      @data = data
     end
 
     def refresh
@@ -99,13 +114,43 @@ module Deploy
       prod&.close
     end
 
-    def print(report)
-      report.plans.each { |plan| @io.puts(plan.summary) unless plan.empty? }
-      @io.puts("plan: nothing to push") if report.empty?
-      report.cascade.each { |table, count| @io.puts("cascade #{table}: #{count} rows follow deleted lexemes") }
+    def review(report)
+      mirror = connect(@mirror_url)
+      prod = connect(@prod_url)
+      stored = JSON.parse(prod.exec(SETTINGS_SQL).getvalue(0, 0) || "{}")
+      ContentReview.new(mirror:, prod:, plans: report.plans, edits: @data.since(stored[REVISION]))
+    ensure
+      mirror&.close
+      prod&.close
+    end
+
+    def print(report, review)
+      return @io.puts("plan: nothing to push") if report.empty?
+
+      @details.dirname.mkpath
+      @details.write("#{review.details}\n")
+      review.rows.each { |row| @io.puts(line(row)) }
+      @io.puts("  ✓ no translation, reading, part of speech, level or word changes") if untouched?(review)
+      report.cascade.each { |table, count| @io.puts("  ! #{table}: #{count} rows follow the removed words") }
+      @io.puts("", "  #{verdict(review)}", "  every change: #{@details.relative_path_from(Rails.root)}")
     end
 
     private
+
+    def line(row)
+      strange = row.strange.positive? ? "#{row.strange} unexpected, " : ""
+      format("  %s %-16s %6d   %s", row.strange.positive? ? "✗" : "·", row.kind, row.count,
+             "#{strange}#{row.examples.join(", ")}")
+    end
+
+    def untouched?(review) = review.changes.none? { |change| ContentReview::GUARDED.include?(change.kind) }
+
+    def verdict(review)
+      return "✗ some changes do not come from an edit in data/" if review.suspicious?
+      return "✓ every change comes from an edit in data/" if review.baseline?
+
+      "! first push with this check: nothing to compare with, look through the list"
+    end
 
     def connect(url) = ContentDiff.connect(url)
 
@@ -154,6 +199,7 @@ module Deploy
 
     def merge_settings(from, to)
       data = JSON.parse(from.exec(SETTINGS_SQL).getvalue(0, 0) || "{}").slice(*FINGERPRINT_KEYS)
+      data[REVISION] = @data.revision if @data.revision
       to.exec_params(
         "UPDATE settings SET data = data || $1::jsonb, updated_at = now() WHERE id = (SELECT id FROM settings ORDER BY id LIMIT 1)",
         [JSON.generate(data)]

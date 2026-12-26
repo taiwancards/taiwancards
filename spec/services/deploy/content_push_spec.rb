@@ -23,12 +23,16 @@ RSpec.describe Deploy::ContentPush do
   let(:prod) { Deploy::ContentDiff.connect(url).tap { |c| c.exec("SET client_min_messages = warning") } }
   let(:mirror) { Deploy::ContentDiff.connect(url(schema: schema)) }
   let(:dir) { Dir.mktmpdir }
+  let(:output) { StringIO.new }
+  let(:data) { instance_double(Deploy::DataEdits, revision: nil, since: nil) }
   let(:push) {
     described_class.new(
       mirror_url: url(schema: schema),
       prod_url: url,
-      io: StringIO.new,
-      snapshot: File.join(dir, "snapshot.json")
+      io: output,
+      snapshot: File.join(dir, "snapshot.json"),
+      details: File.join(dir, "changes.txt"),
+      data:
     )
   }
 
@@ -139,6 +143,60 @@ RSpec.describe Deploy::ContentPush do
 
     expect(push.push).to(be_empty)
     expect(settings(prod)).to(eq("local_choice" => {"front" => "prod"}, "sync_fingerprints" => {"x" => "2"}))
+  end
+
+  context("with a translation that changed on the mirror") do
+    before do
+      push.refresh
+      mirror.exec(
+        <<~SQL.squish
+          UPDATE lexemes SET meanings = '{"en": "older text"}', score = 42 WHERE id = #{word_id};
+        SQL
+      )
+    end
+
+    def edits(diff) = Deploy::DataEdits::Edits.new(diff)
+
+    def shown
+      report = push.plan
+      output.truncate(0)
+      push.review(report).tap { |review| push.print(report, review) }
+    end
+
+    it "calls it unexpected when no data file was edited for it" do
+      allow(data).to(receive(:since).and_return(edits("+  \"other\": \"text\"\n")))
+
+      expect(shown).to(be_suspicious)
+      expect(output.string).to(include("✗ translations", "1 unexpected", "do not come from an edit"))
+      expect(File.read(File.join(dir, "changes.txt"))).to(include("! push-spec-word (en) — → older text"))
+    end
+
+    it "accepts it when the new text or the word stands in an edited line" do
+      ["+  \"en\": \"older text\"\n", "+push-spec-word\n"].each do |diff|
+        allow(data).to(receive(:since).and_return(edits(diff)))
+
+        expect(shown).not_to(be_suspicious)
+        expect(output.string).to(include("· translations", "✓ every change comes from an edit"))
+      end
+    end
+
+    it "only shows it on the first push, and leaves a revision for the next one" do
+      expect(shown).not_to(be_suspicious)
+      expect(output.string).to(include("nothing to compare with"))
+
+      allow(data).to(receive(:revision).and_return("abc"))
+      push.push
+      expect(settings(prod)).to(include("data_revision" => "abc"))
+    end
+  end
+
+  it "says in one line that nothing a learner reads has changed" do
+    push.refresh
+    mirror.exec("UPDATE lexemes SET score = 42 WHERE id = #{word_id}")
+    report = push.plan
+    push.print(report, push.review(report))
+
+    expect(output.string).to(include("✓ no translation, reading, part of speech, level or word changes"))
   end
 
   it "moves a row to its new parent before the old parent is deleted" do

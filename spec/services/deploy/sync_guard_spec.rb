@@ -57,4 +57,12 @@ RSpec.describe Deploy::SyncGuard do
 
     expect(described_class.new("absent", [missing]).stale?).to(be(false))
   end
+
+  it "forgets only the named steps" do
+    %w[first second].each { |name| described_class.new(name, [path]).remember! }
+    described_class.forget(%w[second third])
+
+    expect(described_class.new("first", [path]).stale?).to(be(false))
+    expect(described_class.new("second", [path]).stale?).to(be(true))
+  end
 end

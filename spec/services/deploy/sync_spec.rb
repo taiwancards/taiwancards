@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require "rails_helper"
+require "rake"
 
 RSpec.describe Deploy::Sync do
   let(:io) { StringIO.new }
@@ -63,5 +64,46 @@ RSpec.describe Deploy::Sync do
 
     expect(report.ran).not_to(include("edge_purge"))
     expect(Deploy::DerivedCaches).not_to(have_received(:purge_edge))
+  end
+
+  context("with a chain of steps that write the same words") do
+    let(:invoked) { [] }
+
+    before do
+      stub_const("Deploy::SyncSteps::ALWAYS", {})
+      stub_const("Deploy::SyncSteps::CHAIN", %w[first second third])
+      steps = %w[first second other third].map { |name|
+        instance_double(Deploy::SyncSteps::Step, name:, task: name, sources: [], code_paths: [], absent?: false)
+      }
+      stub_const("Deploy::SyncSteps::STEPS", steps)
+      allow(Rake::Task).to(receive(:[]) { |name| double(invoke: invoked << name) })
+      described_class.new(scope: "content", io:).call
+      invoked.clear
+    end
+
+    it "repeats every later step after one that ran, and no other" do
+      Deploy::SyncGuard.forget(%w[second])
+
+      expect(described_class.new(scope: "content", io:).call.ran).to(eq(%w[second third]))
+      expect(invoked).to(eq(%w[second third]))
+      expect(described_class.new(scope: "content", io:).call.ran).to(be_empty)
+    end
+
+    it "still repeats the later steps on the next run when one of them failed" do
+      Deploy::SyncGuard.forget(%w[first])
+      allow(Rake::Task).to(
+        receive(:[]) { |name|
+          raise(ArgumentError, "boom") if name == "third"
+
+          double(invoke: nil)
+        }
+      )
+      sync = described_class.new(scope: "content", io:)
+      allow(sync).to(receive(:warn))
+      sync.call
+      allow(Rake::Task).to(receive(:[]).and_return(double(invoke: nil)))
+
+      expect(described_class.new(scope: "content", io:).call.ran).to(eq(%w[third]))
+    end
   end
 end

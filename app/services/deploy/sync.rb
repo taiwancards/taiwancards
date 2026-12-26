@@ -43,6 +43,7 @@ module Deploy
       return @skipped << step.name unless guard.stale?
 
       attempt(step.name) do
+        SyncGuard.forget(SyncSteps.after(step.name))
         timed(step.name) { Rake::Task[step.task].invoke }
         guard.remember!
         @ran << step.name

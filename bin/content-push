@@ -14,6 +14,7 @@ Compute the content sync on the local mirror and push the verified difference to
   bin/content-push --plan     stop after the plan, change nothing in production
   bin/content-push --yes      skip the typed confirmation
 
+  ACCEPT=yes                  push changes that do not come from an edit in data/
   CASCADE=yes                 also remove user rows that reference deleted lexemes
   SKIP_DISTRIBUTE=1           do not upload data/ to the runtime bucket first
   WORKERS=n                   forked workers for the heavy steps, default every core
@@ -49,35 +50,42 @@ started=$(date +%s)
 target=$(ruby -ruri -e 'u = URI(ENV.fetch("PROD_DATABASE_URL")); puts "#{u.host} #{u.path.delete_prefix("/")}"')
 printf "%sCONTENT PUSH%s → %s\n" "$B" "$R" "$target"
 
-rule
-printf "%sCHECKS%s\n" "$B" "$R"
-rule
-DATABASE_URL="$MIRROR_DATABASE_URL" bin/rails db:abort_if_pending_migrations
+log=tmp/content/push.log
+mkdir -p "$(dirname "$log")"
+: > "$log"
+
+quietly() {
+  local label=$1 since
+  shift
+  since=$(date +%s)
+  printf "  %s…%s %s\n" "$DIM" "$R" "$label"
+  if ! "$@" >> "$log" 2>&1; then
+    tail -25 "$log"
+    die "$label failed; the whole output is in $log"
+  fi
+  ok "$label, $(($(date +%s) - since)) s"
+}
+
+on_mirror() { DATABASE_URL="$MIRROR_DATABASE_URL" "$@"; }
+
+on_production() { DATABASE_URL="$PROD_DATABASE_URL" "$@"; }
+
+on_mirror bin/rails db:abort_if_pending_migrations
 ok "no pending migrations on the mirror"
 
 if [ -z "${SKIP_DISTRIBUTE:-}" ] && [ -z "$plan_only" ]; then
-  rule
-  printf "%sRUNTIME DATA%s\n" "$B" "$R"
-  rule
-  bin/distribute runtime
+  quietly "send the runtime data" bin/distribute runtime
 fi
 
-rule
-printf "%sREFRESH%s\n" "$B" "$R"
-rule
-DATABASE_URL="$MIRROR_DATABASE_URL" bin/rails content:refresh
+quietly "copy production to the mirror" on_mirror bin/rails content:refresh
+quietly "count the dictionary on the mirror, a few minutes" on_mirror env SYNC_SCOPE=content bin/rails deploy:sync
 
 rule
-printf "%sSYNC on the mirror, %s workers%s\n" "$B" "$WORKERS" "$R"
-rule
-DATABASE_URL="$MIRROR_DATABASE_URL" SYNC_SCOPE=content bin/rails deploy:sync
-
-rule
-printf "%sPLAN%s\n" "$B" "$R"
+printf "%sWHAT CHANGES FOR LEARNERS%s\n" "$B" "$R"
 rule
 plan_file=$(mktemp -t content-plan)
 trap 'rm -f "$plan_file"' EXIT
-DATABASE_URL="$MIRROR_DATABASE_URL" bin/rails content:plan | tee "$plan_file"
+on_mirror bin/rails content:plan | tee "$plan_file"
 
 if [ -n "$plan_only" ]; then
   printf "\n%sPlan only. Production was not changed.%s\n" "$YELLOW" "$R"
@@ -89,21 +97,13 @@ if grep -q "nothing to push" "$plan_file"; then
 fi
 
 if [ -z "$confirmed" ]; then
-  printf "\ntype push to apply this plan to %s: " "$target"
+  printf "\ntype push to apply: "
   read -r answer
   [ "$answer" = "push" ] || die "aborted"
 fi
 
-rule
-printf "%sPUSH%s\n" "$B" "$R"
-rule
-DATABASE_URL="$MIRROR_DATABASE_URL" bin/rails content:push
-
-rule
-printf "%sFINISH%s\n" "$B" "$R"
-rule
-DATABASE_URL="$PROD_DATABASE_URL" bin/rails content:finish
+quietly "write the changes to production" on_mirror bin/rails content:push
+quietly "refresh the caches of the site" on_production bin/rails content:finish
 
 elapsed=$(($(date +%s) - started))
-rule
 printf "%s%s DONE%s in %d:%02d\n" "$B" "$GREEN" "$R" $((elapsed / 60)) $((elapsed % 60))
