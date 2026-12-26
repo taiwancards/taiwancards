@@ -70,12 +70,14 @@ module Huayu
 
     def candidates(noun_ids)
       ContentCache.fetch("classifier/scan", Digest::SHA256.hexdigest(noun_ids.join(",")),
-                         Lexeme.visibility_key(@user)) do
+                         Lexeme.visibility_key(@user), Locales.key) do
         ids = SentenceWord.where(lexeme_id: noun_ids).ranked.limit(SCAN_LIMIT).pluck(:sentence_id)
         next [] if ids.empty?
 
-        Lexeme.visible_to(@user).where(id: ids).order(:score).pluck(:id, :text)
+        Lexeme.visible_to(@user).where(id: ids).where(translated, Locales.key).order(:score).pluck(:id, :text)
       end
     end
+
+    def translated = "coalesce(btrim(lexemes.meanings ->> ?), '') <> ''"
   end
 end

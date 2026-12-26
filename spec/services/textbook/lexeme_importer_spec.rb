@@ -96,6 +96,16 @@ RSpec.describe Textbook::LexemeImporter do
     expect(link.reload.reading).to(eq("náo"))
   end
 
+  it "removes a lesson phrase that no lesson has any more, but not a drill" do
+    gone = Lexeme.create!(kind: :phrase, text: "右轉左轉", sources: ["Textbook B2L01"])
+    drill = Lexeme.create!(kind: :phrase, text: "我很好。", sources: ["Textbook B1L02"], data: {"drill" => 1})
+
+    described_class.new.call
+
+    expect(Lexeme.where(id: [gone.id, drill.id])).to(eq([drill]))
+    expect(Lexeme.where(kind: :phrase, text: "請問")).to(exist)
+  end
+
   it "tracks which words contain a character" do
     described_class.new.call
 

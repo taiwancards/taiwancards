@@ -19,6 +19,10 @@ RSpec.describe Huayu::ConcisedMarkup do
     expect(described_class.definition("雄性動物的腺體。 △前列腺")).to(eq("雄性動物的腺體。"))
   end
 
+  it "cuts the foreign word the Ministry marks as the origin of a loan" do
+    expect(described_class.definition("飯盒。§日べんとう")).to(eq("飯盒。"))
+  end
+
   it "leaves nothing of a definition that was only a cross-reference" do
     expect(described_class.definition("△獐")).to(be_nil)
   end

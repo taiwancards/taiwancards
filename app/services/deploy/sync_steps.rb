@@ -438,6 +438,12 @@ module Deploy
         ]
       ),
       Step.new(
+        name: "word_examples",
+        task: "huayu:link_sentence_words",
+        paths: %w[huayu/example_exclusions.json],
+        code: %w[app/services/huayu/sentence_word_linker.rb]
+      ),
+      Step.new(
         name: "register_mix",
         task: "huayu:register_mix",
         paths: SEGMENTATION_SOURCES + %w[content_sources.json],

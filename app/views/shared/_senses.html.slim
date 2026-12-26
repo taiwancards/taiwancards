@@ -33,6 +33,8 @@
                       = reading_lines(example.text)
                       - if example.lexeme && example.lexeme.meaning(I18n.locale).present?
                         .text-xs.text-muted-foreground lang=I18n.locale = shown_gloss(example.lexeme.meaning(I18n.locale), example.lexeme)
+                      - elsif example.lexeme.nil? && (example_gloss = Huayu::SenseCollocationGlosses.gloss(example.text))
+                        .text-xs.text-muted-foreground lang=I18n.locale = shown_gloss(example_gloss)
               - if collocations.any?
                 .flex.flex-wrap class="gap-1.5"
                   - collocations.first(8).each do |example|

@@ -7,6 +7,9 @@ module Deploy
   class DataEdits
     QUOTED = /"(?:[^"\\]|\\.)*"/
     CELL = /["\t,|]/
+    ITEM = %r{<li>(.*?)</li>}
+    MARKUP = /<[^>]*>/
+    DASH = /\s*[—–]\s+/
 
     def initialize(root: AppData.path("."))
       @root = root.to_s
@@ -40,6 +43,7 @@ module Deploy
       def remember(line)
         line.split(CELL).each { |cell| add(cell) }
         line.scan(QUOTED) { |quoted| add(unquote(quoted)) }
+        line.scan(ITEM) { |(item)| item.gsub(MARKUP, "").split(DASH).each { |part| add(part) } }
       end
 
       def add(value)

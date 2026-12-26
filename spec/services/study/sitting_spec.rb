@@ -4,7 +4,7 @@ require "rails_helper"
 
 RSpec.describe Study::CardSet do
   let(:user) { create(:user) }
-  let(:now) { Time.current }
+  let(:now) { Time.current.noon }
 
   before do
     Current.user = user

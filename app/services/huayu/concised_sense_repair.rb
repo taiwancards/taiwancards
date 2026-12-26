@@ -58,7 +58,8 @@ module Huayu
     def definitions
       @definitions ||= begin
         marked = LexemeSense
-          .where("gloss_zh ~ ? OR gloss_zh LIKE ?", ConcisedMarkup::NUMBERING_SQL, ConcisedMarkup::SYNONYMS_SQL)
+          .where("gloss_zh ~ ?", ConcisedMarkup::NUMBERING_SQL)
+          .or(LexemeSense.where("gloss_zh LIKE ANY(ARRAY[?])", [ConcisedMarkup::SYNONYMS_SQL, ConcisedMarkup::LOAN_SQL]))
           .pluck(:id, :lexeme_id, :gloss_zh)
         taken = LexemeSense.where(lexeme_id: marked.map(&:second)).pluck(:lexeme_id, :gloss_zh).to_set
 

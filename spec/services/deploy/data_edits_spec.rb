@@ -36,6 +36,17 @@ RSpec.describe Deploy::DataEdits do
     expect(edits.cover?("老師", ["teacher"])).to(be(false))
   end
 
+  it "reads the phrases of a lesson through its markup" do
+    first = described_class.new(root:).revision
+    write("lesson.json", %({"html": "<ul><li><span>試</span><span>考試</span> — to try</li></ul>"}\n))
+    git("add", "-A")
+
+    edits = described_class.new(root:).since(first)
+
+    expect(edits.cover?("試考試")).to(be(true))
+    expect(edits.cover?("考試")).to(be(false))
+  end
+
   it "has nothing to compare with without a revision, with an unknown one or outside a repository" do
     expect(described_class.new(root:).since(nil)).to(be_nil)
     expect(described_class.new(root:).since("0" * 40)).to(be_nil)

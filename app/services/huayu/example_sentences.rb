@@ -31,6 +31,10 @@ module Huayu
         sentences.partition { |sentence| translated?(sentence, locale:) }.flatten
       end
 
+      def readable(sentences, locale: I18n.locale)
+        sentences.select { |sentence| translated?(sentence, locale:) }.presence || sentences
+      end
+
       def for(lexemes, user:, limit:, locale: I18n.locale)
         Lexeme
           .where(kind: :sentence)

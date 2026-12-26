@@ -9,6 +9,7 @@ module Huayu
     COLUMNS = %w[sentence_id lexeme_id gdex].freeze
     SCALE = ExampleQuality::SCALE
     MASK = (1 << 32) - 1
+    EXCLUSIONS = JsonData.new("huayu/example_exclusions.json", watch: true)
 
     def initialize(io: $stdout, limit: LIMIT, quality: ExampleQuality.instance)
       @io = io
@@ -70,7 +71,7 @@ module Huayu
       end
 
       units.uniq(&:last).each do |unit, lexeme_id|
-        next if lexeme_id.nil?
+        next if lexeme_id.nil? || misleading?(unit, text)
 
         gdex = @quality.score(context, unit)
         next if gdex.zero?
@@ -79,6 +80,17 @@ module Huayu
         bucket << (((SCALE - gdex) << 32) | id)
         prune(bucket) if bucket.length > @limit * SLACK
       end
+    end
+
+    def misleading?(unit, text)
+      rule = exclusions[unit]
+      return false if rule.nil?
+
+      rule.is_a?(Regexp) ? !rule.match?(text) : rule.include?(text)
+    end
+
+    def exclusions
+      @exclusions ||= EXCLUSIONS.value.transform_values { |rule| rule.is_a?(String) ? Regexp.new(rule) : rule.to_set }
     end
 
     def prune(bucket)

@@ -63,6 +63,53 @@ RSpec.describe Huayu::WordClipBuilder do
     end
   end
 
+  describe "the choice between recordings" do
+    def cut(**)
+      described_class::Cut.new(
+        word: "好吃",
+        sentence: "很好吃",
+        score: 90,
+        pace: 300,
+        clean_db: 50,
+        joint: false,
+        onset_db: -20,
+        wav: "a.wav",
+        source: "a.mp3",
+        **
+      )
+    end
+
+    it "prefers calm, clean words from the end of a sentence to a higher score" do
+      calm = cut
+
+      expect(calm.rank).to(be > cut(score: 97, pace: 180).rank)
+      expect(calm.rank).to(be > cut(score: 97, joint: true).rank)
+      expect(calm.rank).to(be > cut(score: 97, onset_db: -1).rank)
+      expect(calm.rank).to(be > cut(score: 97, clean_db: 20).rank)
+      expect(calm.rank).to(be < cut(score: 97).rank)
+    end
+  end
+
+  it "takes a rising pitch as proof of a changed third tone" do
+    row = {"tone" => 2}
+
+    expect(builder.send(:rises?, {"contour" => {"curve" => [-2.7, -2.8, -2.0, -1.1, -0.4, 0.5, 0.7]}},
+                        row)).to(be(true))
+    expect(builder.send(:rises?, {"contour" => {"curve" => [-2.7, -2.8, -2.9, -2.8, -2.7, -2.8, -2.6]}},
+                        row)).to(be(false))
+    expect(builder.send(:rises?, nil, row)).to(be(false))
+  end
+
+  it "reads the recordings of a downloaded release that hold the word" do
+    release = Pathname(Dir.mktmpdir)
+    FileUtils.mkdir_p(release.join("clips"))
+    release.join("clips", "a.mp3").write("a")
+    release.join("validated.tsv").write("client_id\tpath\tsentence\n1\ta.mp3\t這個很好吃。\n2\tb.mp3\t好吃\n3\ta.mp3\t早安\n")
+    chosen = described_class.new(words: ["好吃"], release:, out: release, log: StringIO.new, backend: nil)
+
+    expect(chosen.send(:sources_for, "好吃").map(&:text)).to(eq(["這個很好吃"]))
+  end
+
   it "cuts a word inside a phrase exactly at its neighbors and pads only the free edges" do
     spans = [[0, 200], [210, 400], [410, 600], [610, 800]]
 

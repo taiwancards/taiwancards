@@ -13,3 +13,5 @@
             = example.prefix
             mark.rounded.bg-transparent.font-semibold.text-primary = example.highlight
             = example.suffix
+            - if example.sentence.meaning.present?
+              .text-xs.text-muted-foreground lang=I18n.locale = example.sentence.meaning

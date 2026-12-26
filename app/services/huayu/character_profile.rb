@@ -70,7 +70,8 @@ module Huayu
     def phrases
       @phrases ||= begin
         own = own_phrases
-        own.count { |sentence| ExampleSentences.translated?(sentence) } < SENTENCE_FLOOR ? with_borrowed(own) : own
+        enough = own.count { |sentence| ExampleSentences.translated?(sentence) } >= SENTENCE_FLOOR
+        ExampleSentences.readable(enough ? own : with_borrowed(own))
       end
     end
 

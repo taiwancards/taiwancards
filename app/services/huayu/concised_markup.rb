@@ -4,18 +4,20 @@ module Huayu
   module ConcisedMarkup
     NUMBERING = /\A[[:space:]　]*[[:digit:]]+\.[[:space:]　]*/
     SYNONYMS = /[[:space:]　]*△[^\n]*/
+    LOAN = /[[:space:]　]*§[^\n]*/
     EDGES = /\A[[:space:]　]+|[[:space:]　]+\z/
     LIST = "、"
     CLAUSE = /[。！？，；：]/
     NUMBERING_SQL = "^[[:space:]　]*[0-9]+\\."
     SYNONYMS_SQL = "%△%"
+    LOAN_SQL = "%§%"
 
     module_function
 
     def definition(text)
       return text if text.nil?
 
-      text.sub(NUMBERING, "").gsub(SYNONYMS, "").gsub(EDGES, "").presence
+      text.sub(NUMBERING, "").gsub(SYNONYMS, "").gsub(LOAN, "").gsub(EDGES, "").presence
     end
 
     def chip(text)

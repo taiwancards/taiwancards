@@ -199,6 +199,32 @@ RSpec.describe Deploy::ContentPush do
     expect(output.string).to(include("✓ no translation, reading, part of speech, level or word changes"))
   end
 
+  it "expects a sentence to go when it stands on the list of rejected ones" do
+    push.refresh
+    text = mirror.exec("SELECT text FROM lexemes WHERE id = #{sentence_id}").getvalue(0, 0)
+    mirror.exec("DELETE FROM lexemes WHERE id = #{sentence_id}")
+    allow(data).to(receive(:since).and_return(Deploy::DataEdits::Edits.new("+other\n")))
+
+    expect(push.review(push.plan)).to(be_suspicious)
+
+    allow(Huayu::SentenceRejectStore).to(receive(:texts).and_return(Set[text]))
+    expect(push.review(push.plan)).not_to(be_suspicious)
+  end
+
+  it "expects a definition to lose the marks of its dictionary" do
+    push.refresh
+    allow(data).to(receive(:since).and_return(Deploy::DataEdits::Edits.new("+other\n")))
+    review = push.review(push.plan)
+    allow(review).to(
+      receive(:changes).and_return(
+        [Deploy::ContentReview::Change.new(kind: "translations", text: "便當", field: "gloss_zh", before: "飯盒。§日べんとう",
+                                           after: "飯盒。")]
+      )
+    )
+
+    expect(review).not_to(be_suspicious)
+  end
+
   it "moves a row to its new parent before the old parent is deleted" do
     push.refresh
     mirror.exec(

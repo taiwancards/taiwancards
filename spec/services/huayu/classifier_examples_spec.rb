@@ -20,7 +20,8 @@ RSpec.describe Huayu::ClassifierExamples do
   end
 
   def sentence(text, *words)
-    create(:lexeme, kind: :sentence, text:, score: 5, content_sources: [source]).tap do |row|
+    create(:lexeme, kind: :sentence, text:, score: 5, meanings: {"en" => "A sentence."},
+                    content_sources: [source]).tap do |row|
       words.each { |word| SentenceWord.create!(lexeme: word, sentence_id: row.id, gdex: 500) }
     end
   end
@@ -45,6 +46,19 @@ RSpec.describe Huayu::ClassifierExamples do
     examples = described_class.new(user: nil).for_pairs([%w[本 書]], limit: 12)
 
     expect(examples.map(&:noun)).to(eq([book]))
+  end
+
+  it "quotes only sentences translated into the interface language" do
+    book = noun("書")
+    pen = noun("筆")
+    sentence("他有兩本書。", book)
+    sentence("我買了三本書。", book).update!(meanings: {"de" => "Ich habe drei Bücher gekauft."})
+    sentence("桌上有一枝筆。", pen)
+
+    I18n.with_locale(:de) do
+      examples = described_class.new(user: nil).for_pairs([%w[本 書], %w[枝 筆]], limit: 12)
+      expect(examples.map { |example| example.sentence.text }).to(eq(["我買了三本書。"]))
+    end
   end
 
   it "ignores sentences where the classifier does not count the noun" do

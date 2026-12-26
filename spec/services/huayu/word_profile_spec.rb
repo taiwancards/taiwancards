@@ -57,10 +57,7 @@ RSpec.describe Huayu::WordProfile do
       eq(
         [
           both_easy.text,
-          both_hard.text,
-          untranslated_easy.text,
-          english_only.text,
-          untranslated_hard.text
+          both_hard.text
         ]
       )
     )
@@ -72,9 +69,7 @@ RSpec.describe Huayu::WordProfile do
         [
           both_easy.text,
           both_hard.text,
-          english_only.text,
-          untranslated_easy.text,
-          untranslated_hard.text
+          english_only.text
         ]
       )
     )
@@ -92,11 +87,29 @@ RSpec.describe Huayu::WordProfile do
     expect(texts(:ru).first).to(eq(both_easy.text))
   end
 
-  it "prefers a translated example over an untranslated one of higher example quality" do
-    expect(texts(:ru).index(both_hard.text)).to(be < texts(:ru).index(untranslated_easy.text))
+  it "leaves out the untranslated examples once a word has translated ones" do
+    expect(texts(:ru)).not_to(include(untranslated_easy.text, untranslated_hard.text))
   end
 
-  it "keeps every example that links to the word" do
-    expect(texts(:ru).length).to(eq(5))
+  it "keeps the untranslated examples of a word that has no other" do
+    expect(texts(:de).length).to(eq(5))
+  end
+
+  describe "#idiom_examples" do
+    let(:idiom) { create(:lexeme, kind: :word, text: "一毛不拔", data: {"chengyu_examples" => %w[甲句。 乙句。]}) }
+
+    def examples = described_class.new(idiom, user: nil).idiom_examples
+
+    it "shows only translated examples once there are any" do
+      allow(Huayu::SenseCollocationGlosses).to(receive(:gloss)) { |text| "A sentence." if text == "乙句。" }
+
+      expect(examples).to(eq("乙句。" => "A sentence."))
+    end
+
+    it "shows them all while none is translated" do
+      allow(Huayu::SenseCollocationGlosses).to(receive(:gloss).and_return(nil))
+
+      expect(examples.keys).to(eq(%w[甲句。 乙句。]))
+    end
   end
 end

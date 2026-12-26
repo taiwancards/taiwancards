@@ -43,10 +43,11 @@ namespace(:huayu) do
     pp(Huayu::ReadingStories.new.call)
   end
 
-  desc("Cut natural recordings of words without a MOE clip out of Common Voice phrases (offline; WORDS=你好,謝謝)")
+  desc("Cut natural recordings of words without a MOE clip out of Common Voice phrases (offline; WORDS=你好,謝謝 RELEASE=dir CLIP=id)")
   task(word_clips: :environment) do
     words = ENV["WORDS"].to_s.split(",").map(&:strip).reject(&:empty?).presence || Huayu::WordClipBuilder.starter_words
-    puts("#{Huayu::WordClipBuilder.new(words:).call} word clips in #{AppData.media_path("word_clips")}")
+    count = Huayu::WordClipBuilder.new(words:, release: ENV["RELEASE"].presence, clip: ENV["CLIP"].presence).call
+    puts("#{count} word clips in #{AppData.media_path("word_clips")}")
   end
 
   desc("Mark the sentences that have a listening clip, from the listening manifest (idempotent, offline)")

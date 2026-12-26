@@ -8,7 +8,10 @@ module Textbook
     LATIN = /[A-Za-z]/
     DASH = /\s*[—–]\s+/
     ENDING = /[。！？]/
-    KEEP = /[\p{Han}，、。？！：；…「」『』（）0-9]/
+    KEEP = /[\p{Han}，、。？！：；…「」『』（）0-9·-]/
+    BROKEN = %r{[/_✗]}
+    ASIDE = /[—–]{2,}/
+    DOUBLED = /([。！？])，/
     MIN_HAN = 3
     MAX_HAN = 42
     MAX_TRANSLATION = 220
@@ -40,7 +43,7 @@ module Textbook
 
         huayu_part, translation = parts
         translation = translation.to_s.strip
-        next if huayu_part.match?(LATIN)
+        next if huayu_part.match?(LATIN) || huayu_part.match?(BROKEN)
         next if translation.blank? || translation.match?(HAN) || translation.length > MAX_TRANSLATION
 
         huayu = clean_huayu(huayu_part)
@@ -53,7 +56,7 @@ module Textbook
     end
 
     def clean_huayu(part)
-      cleaned = part.to_s.gsub(/[（(][^）)]*[）)]/, "").chars.grep(KEEP).join
+      cleaned = part.to_s.gsub(/[（(][^）)]*[）)]/, "").gsub(ASIDE, "，").gsub(DOUBLED, "\\1").chars.grep(KEEP).join
       han = cleaned.scan(HAN).size
       return nil if han < MIN_HAN || han > MAX_HAN
 

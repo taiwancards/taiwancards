@@ -25,12 +25,12 @@ RSpec.describe Huayu::CharacterProfile do
     sentence
   end
 
-  it "puts translated examples before untranslated ones despite a lower gdex" do
-    untranslated = example("離開一", gdex: 99)
+  it "shows translated examples alone despite a lower gdex" do
+    example("離開一", gdex: 99)
     translated = example("離開二", gdex: 1, meanings: {"ru" => "уходить два"})
 
     I18n.with_locale(:ru) do
-      expect(described_class.new(character, user: nil).phrases.map(&:id)).to(eq([translated.id, untranslated.id]))
+      expect(described_class.new(character, user: nil).phrases.map(&:id)).to(eq([translated.id]))
     end
   end
 
@@ -71,11 +71,11 @@ RSpec.describe Huayu::CharacterProfile do
     english = example("離開六", gdex: 2, meanings: {"en" => "leave six"})
 
     I18n.with_locale(:ru) do
-      expect(described_class.new(character, user: nil).phrases.map(&:id)).to(eq([russian.id, english.id]))
+      expect(described_class.new(character, user: nil).phrases.map(&:id)).to(eq([russian.id]))
     end
 
     I18n.with_locale(:en) do
-      expect(described_class.new(character, user: nil).phrases.map(&:id)).to(eq([english.id, russian.id]))
+      expect(described_class.new(character, user: nil).phrases.map(&:id)).to(eq([english.id]))
     end
   end
 
@@ -112,7 +112,7 @@ RSpec.describe Huayu::CharacterProfile do
     expect(described_class.new(bound, user: nil).phrases.map(&:id)).to(contain_exactly(own.id, shared.id))
   end
 
-  it "puts the borrowed examples the reader can read before its own untranslated ones" do
+  it "shows the borrowed examples the reader can read instead of its own untranslated ones" do
     bound = Lexeme.create!(kind: :character, text: "啡", meanings: {"en" => "(in coffee)"})
     coffee = written_with("咖啡", bound)
     own = example("啡字怎麼寫", gdex: 50)
@@ -120,7 +120,7 @@ RSpec.describe Huayu::CharacterProfile do
     borrowed = example_of(coffee, "我想喝咖啡", gdex: 1, meanings: {"vi" => "Tôi muốn uống cà phê."})
 
     I18n.with_locale(:vi) do
-      expect(described_class.new(bound, user: nil).phrases.map(&:id)).to(eq([borrowed.id, own.id]))
+      expect(described_class.new(bound, user: nil).phrases.map(&:id)).to(eq([borrowed.id]))
     end
   end
 
@@ -135,10 +135,10 @@ RSpec.describe Huayu::CharacterProfile do
   it "borrows when its own examples are not in the reader's language" do
     leave = written_with("離開", character)
     borrowed = example_of(leave, "他離開了", gdex: 1, meanings: {"vi" => "Anh ấy đi rồi."})
-    own = [3, 2, 1].map { |gdex| example("離#{gdex}", gdex:, meanings: {"en" => "part #{gdex}"}) }
+    [3, 2, 1].each { |gdex| example("離#{gdex}", gdex:, meanings: {"en" => "part #{gdex}"}) }
 
     I18n.with_locale(:vi) do
-      expect(described_class.new(character, user: nil).phrases.map(&:id)).to(eq([borrowed.id, *own.map(&:id)]))
+      expect(described_class.new(character, user: nil).phrases.map(&:id)).to(eq([borrowed.id]))
     end
   end
 

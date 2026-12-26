@@ -151,6 +151,8 @@
         - @revised.each do |sense|
           .rounded-xl.border.border-border.p-3.space-y-1
             p.text-sm lang="zh-TW" = sense.gloss
+            - if (revised_gloss = Huayu::RevisedGlosses.gloss(sense.gloss))
+              p.text-sm = shown_gloss(revised_gloss)
             - if sense.pos.present? || sense.reading.present?
               p.text-xs.text-muted-foreground lang="zh-TW" = safe_join([sense.pos, (Huayu::ReadingForms.bopomofo?(sense.reading) ? said_text(lexeme.text, zhuyin: sense.reading) : said_text(lexeme.text, pinyin: sense.reading))].compact_blank, " · ")
       p.text-xs.text-muted-foreground = t("dict.revised.note", source: Huayu::MoeRevised::ATTRIBUTION)
@@ -184,12 +186,15 @@
           p.text-xs.text-muted-foreground lang="zh-TW" = lexeme.data["chengyu_category"]
         p.text-xs.text-muted-foreground = t("chengyu.moe_credit")
 
-  - if lexeme.data["chengyu_examples"].present?
+  - if @profile.idiom_examples.any?
     section.space-y-2
       h2.text-sm.font-semibold.uppercase.tracking-wide.text-muted-foreground = t("chengyu.examples")
       div class="space-y-1.5"
-        - lexeme.data["chengyu_examples"].each do |example|
-          p.rounded-lg.border.border-border.px-3.py-2.text-sm lang="zh-TW" = hanzi(example, skip: lexeme.text)
+        - @profile.idiom_examples.each do |example, gloss|
+          .rounded-lg.border.border-border.px-3.py-2.text-sm
+            p lang="zh-TW" = hanzi(example, skip: lexeme.text)
+            - if gloss
+              p.text-muted-foreground lang=I18n.locale = gloss
 
   - relations = %w[synonyms antonyms].index_with { |name| lexeme.data["chengyu_#{name}"].presence }.compact
   - preload_lexeme_links(relations.values.flatten) if relations.any?

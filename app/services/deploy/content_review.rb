@@ -9,6 +9,7 @@ module Deploy
     SLICE = 5_000
     NAMES = 5
     WIDTH = 60
+    REJECTS = [Huayu::SentenceRejectStore, Huayu::CollocationRejectStore, Huayu::WordRejectStore].freeze
 
     LEXEMES = <<~SQL
       SELECT id, text, meanings, data->'readings' AS readings, readings->>'pinyin' AS pinyin,
@@ -57,7 +58,8 @@ module Deploy
       return [] unless baseline?
 
       @unexplained ||= changes.select { |change|
-        GUARDED.include?(change.kind) && !@edits.cover?(change.text, change.clues)
+        GUARDED.include?(change.kind) && !@edits.cover?(change.text,
+                                                        change.clues) && !rejected?(change) && !cleaned?(change)
       }
     end
 
@@ -90,6 +92,14 @@ module Deploy
     end
 
     private
+
+    def rejected?(change) = change.kind == "words removed" && rejects.include?(change.text)
+
+    def cleaned?(change)
+      change.field == "gloss_zh" && change.after == Huayu::ConcisedMarkup.definition(change.before)
+    end
+
+    def rejects = @rejects ||= REJECTS.map(&:texts).reduce(:|)
 
     def texts(found) = found.map(&:text).uniq.size
 

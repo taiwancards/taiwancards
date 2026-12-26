@@ -55,10 +55,17 @@ module Huayu
       memories.values.any? { |memory| memory.activated_at.present? }
     end
 
-    SENTENCE_LIMIT = 12
+    SENTENCE_LIMIT = 8
 
     def sentences
-      @sentences ||= candidate_sentences
+      @sentences ||= ExampleSentences.readable(candidate_sentences)
+    end
+
+    def idiom_examples
+      @idiom_examples ||= begin
+        examples = Array(lexeme.data["chengyu_examples"]).index_with { |text| SenseCollocationGlosses.gloss(text) }
+        examples.compact.presence || examples
+      end
     end
 
     def candidate_sentences
@@ -118,7 +125,7 @@ module Huayu
       return [] if senses.any?
       return [] if level && level < REVISED_MIN_LEVEL
 
-      MoeRevised.for(content.text).senses
+      MoeRevised.for(content.text).senses.reject { |sense| RevisedGlosses.withdrawn?(sense.gloss) }
     end
 
     def taiwan_specific?

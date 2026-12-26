@@ -13,13 +13,15 @@ module Textbook
 
     def call
       @sentence_texts = []
+      @phrase_texts = Set.new
       lessons = TextbookLesson.ordered.to_a
       lessons.each_with_index do |lesson, index|
         import_lesson(lesson)
         @progress.call(:lesson, index + 1, lessons.size)
       end
 
-      %i[cleanup_stale_sentences link_phrases_to_words aggregate_character_readings].each do |phase|
+      %i[cleanup_stale_sentences retire_stale_phrases link_phrases_to_words
+         aggregate_character_readings].each do |phase|
         @progress.call(:phase, phase, nil)
         send(phase)
       end
@@ -54,6 +56,7 @@ module Textbook
         demote_to_collocation(lexeme) unless is_sentence
         @upserter.link(lexeme, characters_of(text, source))
         @sentence_texts << text if is_sentence
+        @phrase_texts << lexeme.text
       end
     end
 
@@ -75,6 +78,14 @@ module Textbook
         end
     end
 
+    def retire_stale_phrases
+      Lexeme
+        .where(kind: :phrase)
+        .where.not("jsonb_exists(lexemes.data, 'drill')")
+        .where("lexemes.sources::text LIKE ?", "%\"Textbook B%")
+        .find_each { |phrase| phrase.destroy! unless @phrase_texts.include?(phrase.text) }
+    end
+
     def import_entry(lesson, entry)
       Spellings.of(entry["traditional"]).map do |text|
         import_spelling(lesson, entry.merge(entry.dig("variants", text) || {}), text)
@@ -90,6 +101,7 @@ module Textbook
 
       if entry["category"] == "Ph"
         lexeme = @upserter.phrase(text, meanings:, audio_url: audio, source:)
+        @phrase_texts << lexeme.text
         @upserter.link(lexeme, characters_of(text, source))
       else
         lexeme = @upserter.word(
