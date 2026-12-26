@@ -38,6 +38,15 @@ module Huayu
       counts
     end
 
+    def words
+      CSV.foreach(@path, headers: true).each_with_object({}) do |row, all|
+        index = LEVELS.index { |level| level[:tag] == level_for(row["ID"]) }
+        next if index.nil?
+
+        forms(row).map(&:first).each { |text| all[text] = [all[text], index].compact.min }
+      end
+    end
+
     private
 
     def forms(row)

@@ -2,52 +2,44 @@
 
 module Graded
   class Audit
-    TARGET = 0.95
-    FLOOR = 0.90
-    LINES = 10
+    LINES = 8
 
-    Report = Data.define(:tier, :text, :rate, :outside, :unnoted, :issues) do
+    Report = Data.define(:text, :level, :new_share, :issues) do
       def clean? = issues.empty?
 
-      def to_s = format("%-10s %-10s %5.1f%% %s", tier, text, rate * 100, issues.join("; "))
+      def to_s = format("%-8s %-8s %4.1f%% new  %s", level, text, new_share * 100, issues.join("; "))
     end
 
     def initialize(guard: Huayu::ChinaGuard.new)
       @guard = guard
     end
 
-    def call = Library.groups.flat_map { |group| audit(group) }
-
-    def audit(group) = Library.texts(group).map { |text| inspect_text(Levels.find(text.tier), text) }
+    def call = Library.all.map { |text| inspect_text(text) }
 
     private
 
-    def inspect_text(level, text)
-      cover = level.cover.call(text.body)
-      outside = cover.missing
-      unnoted = outside.reject { |word| text.notes.any? { |note| note.zh.include?(word) } }
-
-      Report.new(
-        tier: level.id,
-        text: text.id,
-        rate: cover.rate,
-        outside: outside,
-        unnoted: unnoted,
-        issues: faults(text, cover, unnoted)
-      )
+    def inspect_text(text)
+      fit = text.fit
+      level = Levels.find(text.level)
+      Report.new(text: text.id, level: level.id, new_share: fit.new_share(level), issues: faults(text, fit, level))
     end
 
-    def faults(text, cover, unnoted)
+    def faults(text, fit, level)
       issues = []
-      issues << format("coverage %.1f%% below %d%%", cover.rate * 100, FLOOR * 100) if cover.rate < FLOOR
+      issues << "belongs to #{fit.level&.id || "no level"}" unless fit.level == level
+      issues << "words do not match the lines" if text.lines.any? { |line|
+        line.zh.exclude?(line.words.first.to_s) || line.words.empty?
+      }
+      unnoted = fit.outside(level).reject { |word| noted?(text, word) }
       issues << "no note for #{unnoted.join(" ")}" if unnoted.any?
       issues << "#{text.sentences} lines" if text.sentences < LINES
-      issues << "missing title" if text.zh.blank? || text.titles["en"].blank? || text.titles["ru"].blank?
+      issues << "missing title" if Locales::STORED.any? { |key| text.titles[key].blank? }
       issues.concat(translations(text))
       issues.concat(script(text))
       issues.concat(grammar(text))
-      issues
     end
+
+    def noted?(text, word) = text.notes.any? { |note| note.zh.include?(word) || word.include?(note.zh) }
 
     def grammar(text)
       unknown = text.lines.flat_map(&:grammar).uniq.reject { |slug| Huayu::GrammarLessons.find(slug)&.slug == slug }
@@ -55,27 +47,21 @@ module Graded
     end
 
     def translations(text)
-      missing = text.lines.reject { |line| line.names["en"].present? && line.names["ru"].present? }
-      missing.any? ? ["#{missing.size} lines without a translation"] : []
+      missing = [*text.lines, *text.notes].reject { |entry| Locales::STORED.all? { |key| entry.names[key].present? } }
+      missing.any? ? ["#{missing.size} lines or notes without a translation"] : []
     end
 
     def script(text)
       offender = @guard.offender(text.body)
-      simplified = Huayu::SimpToTrad.available? ? strays(text.body) : []
-
-      issues = []
-      issues << "China wording #{offender}" if offender
-      issues << "simplified #{simplified.join(" ")}" if simplified.any?
-      issues
+      strays = Huayu::SimpToTrad.available? ? simplified(text.body) : []
+      [("China wording #{offender}" if offender), ("simplified #{strays.join(" ")}" if strays.any?)].compact
     end
 
-    def strays(body)
+    def simplified(body)
       table = Huayu::SimpToTrad.table
       body.each_char.select { |char| table[char].present? && table[char] != char && traditional.exclude?(char) }.uniq
     end
 
-    def traditional
-      @traditional ||= (Levels.all.flat_map(&:items).join + Levels::NAMES.join).chars.to_set
-    end
+    def traditional = @traditional ||= Levels.characters
   end
 end

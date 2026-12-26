@@ -1,0 +1,24 @@
+- position = @texts.index(@text) + 1
+- arrow = "inline-flex size-11 shrink-0 items-center justify-center rounded-lg border border-border text-lg transition-colors hover:bg-muted"
+nav.flex.items-start.gap-2 aria-label=t("graded.choose")
+  - if @previous
+    = link_to graded_text_path(level: @previous.group, id: @previous.id), class: arrow, rel: "prev", title: @previous.zh, "aria-label": "#{t("graded.previous")}: #{@previous.zh}" do
+      | ←
+  details.group.min-w-0.flex-1.rounded-lg.border.border-border.bg-card
+    summary.flex.min-h-11.cursor-pointer.list-none.items-center.gap-3.px-3.py-1.5.text-sm class="[&::-webkit-details-marker]:hidden"
+      span.min-w-0.flex-1
+        span.block.truncate.font-medium = graded_group_name(@text)
+        span.block.text-xs.text-muted-foreground.tabular-nums
+          = t("graded.position", number: position, total: @texts.size)
+          - if (progress = @shelf&.progress(@text.group))&.started?
+            = " · "
+            = t("graded.tier_progress", read: progress.read, total: progress.total)
+      span.hidden.shrink-0.text-xs.font-medium.text-primary class="sm:inline" = t("graded.choose")
+      = icon(:chevron_down, css: "size-4 shrink-0 text-muted-foreground transition-transform group-open:rotate-180")
+    .space-y-3.border-t.border-border.p-3
+      .overflow-y-auto class="max-h-[60vh]"
+        = render("graded/texts", texts: @texts, shelf: @shelf, current: @text)
+      = link_to t("graded.back"), graded_path, class: "inline-flex min-h-11 items-center text-sm font-medium text-primary hover:underline"
+  - if @following
+    = link_to graded_text_path(level: @following.group, id: @following.id), class: arrow, rel: "next", title: @following.zh, "aria-label": "#{t("graded.next")}: #{@following.zh}" do
+      | →

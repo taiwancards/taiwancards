@@ -1,0 +1,16 @@
+- level = local_assigns.fetch(:level)
+- texts = local_assigns.fetch(:texts)
+- shelf = local_assigns.fetch(:shelf)
+- read = shelf ? texts.count { |text| shelf.read?(text) } : 0
+
+span.min-w-0.flex-1
+  span.flex.flex-wrap.items-baseline.gap-x-2
+    span.text-base.font-semibold = level.name
+    - if shelf&.level == level
+      span.rounded-full.bg-primary/10.px-2.py-0.5.text-xs.font-medium.text-primary = t("graded.your_level")
+  span.block.text-xs.text-muted-foreground = graded_level_size(level)
+  - if read.positive?
+    span.mt-2.block.h-1.overflow-hidden.rounded-full.bg-muted
+      span.block.h-full.rounded-full.bg-emerald-600 style="width: #{(100.0 * read / texts.size).round}%"
+span.shrink-0.text-xs.text-muted-foreground.tabular-nums
+  = read.positive? ? t("graded.tier_progress", read:, total: texts.size) : t("graded.tier_hint", count: texts.size)

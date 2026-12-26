@@ -122,8 +122,8 @@ module Offline
       Result.new(
         paths: [
           graded_path,
-          *Graded::Library.groups.map { |group| graded_tier_path(tier: group) },
-          *texts.map { |text| graded_text_path(tier: text.group, id: text.id) }
+          *Graded::Library.groups.map { |group| graded_level_path(level: group) },
+          *texts.map { |text| graded_text_path(level: text.group, id: text.id) }
         ],
         entries: texts.map { |text| graded_entry(text) }
       )
@@ -140,7 +140,7 @@ module Offline
         de: text.title(:de).to_s,
         ind: text.title(:id).to_s,
         ja: HanScript.plain(text.title(:ja)),
-        path: graded_text_path(tier: text.group, id: text.id),
+        path: graded_text_path(level: text.group, id: text.id),
         kind: "text"
       )
     end

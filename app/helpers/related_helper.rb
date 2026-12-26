@@ -50,7 +50,9 @@ module RelatedHelper
     "metro" => %w[map everyday/transport laws/street everyday/places],
     "map" => %w[metro festivals everyday/places everyday/travel],
     "medicine" => %w[notices/health laws/family everyday/health phrases],
-    "culture" => %w[festivals calendar everyday naturalization],
+    "culture" => %w[graded/taiwan festivals calendar everyday naturalization],
+    "graded/taiwan" => %w[culture map festivals calendar],
+    "graded/zhuyin" => %w[phrases everyday],
     "phrases" => %w[everyday notices medicine games],
     "games" => %w[everyday/leisure everyday/slang phrases culture]
   }.freeze
@@ -83,6 +85,12 @@ module RelatedHelper
         label: "#{t("nav.notices")} · #{t("notices.situations.#{part}.name")}",
         lede: t("notices.situations.#{part}.lede"),
         path: notices_situation_path(situation: part)
+      )
+    when "graded"
+      Related.new(
+        label: t("graded.series.#{part}.title"),
+        lede: t("graded.series.#{part}.lede"),
+        path: graded_series_path(level: part)
       )
     when "everyday"
       Related.new(

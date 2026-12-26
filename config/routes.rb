@@ -354,10 +354,16 @@ Rails.application.routes.draw do
     post("pronunciation/warmup", to: "warmups#create", defaults: {format: :json})
     delete("pronunciation/warmup", to: "warmups#destroy")
     get("graded", to: "graded#index", as: :graded)
-    get("graded/:tier", to: "graded#show", as: :graded_tier)
-    get("graded/:tier/:id", to: "graded#show", as: :graded_text)
-    post("graded/:tier/:id/done", to: "graded#complete", as: :graded_text_done)
-    post("graded/:tier/:id/words", to: "graded#words", as: :graded_text_words)
+    get(
+      "graded/:level",
+      to: "graded#series",
+      as: :graded_series,
+      constraints: {level: Regexp.union(Graded::Library::SERIES)}
+    )
+    get("graded/:level", to: "graded#index", as: :graded_level)
+    get("graded/:level/:id", to: "graded#show", as: :graded_text)
+    post("graded/:level/:id/done", to: "graded#complete", as: :graded_text_done)
+    post("graded/:level/:id/words", to: "graded#words", as: :graded_text_words)
     get("grammar", to: "grammar#index", as: :grammar)
     get("grammar/:id", to: "grammar#show", as: :grammar_lesson)
     get("pairs", to: "word_pairs#index", as: :word_pairs)

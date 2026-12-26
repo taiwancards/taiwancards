@@ -63,6 +63,7 @@ RSpec.describe NavHelper do
         [
           practice_zhuyin_path,
           syllables_path,
+          graded_series_path(level: "zhuyin"),
           zhuyin_training_path,
           practice_drill_path,
           practice_typing_path,

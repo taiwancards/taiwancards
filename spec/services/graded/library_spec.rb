@@ -5,22 +5,25 @@ require "rails_helper"
 RSpec.describe Graded::Library do
   let(:series) { described_class.texts("taiwan") }
 
-  it "keeps the Taiwan series in its own order, each text on its own level" do
-    expect(series.first(4).map(&:id)).to(eq(%w[w1000-17 w500-12 w500-11 w500-15]))
-    expect(series.map(&:tier).tally).to(eq("words500" => 5, "words1000" => 13, "words1500" => 15))
+  it "sorts the stories about Taiwan from easy to hard" do
+    ranks = series.map { |text| Graded::Levels.ids.index(text.level) }
+
+    expect(series.size).to(eq(33))
+    expect(ranks).to(eq(ranks.sort))
   end
 
-  it "counts the series among all texts but leaves it out of the levels" do
-    expect(described_class.tiers).not_to(include("taiwan"))
-    expect(described_class.all.size).to(eq(described_class.tiers.sum { |id| described_class.texts(id).size } + 33))
+  it "counts the series among all texts but leaves them out of the levels" do
+    expect(described_class.levels & described_class::SERIES).to(be_empty)
     expect(described_class.all.map(&:id).uniq.size).to(eq(described_class.all.size))
+    expect(described_class.levels.flat_map { |id| described_class.texts(id) }.filter_map(&:series)).to(be_empty)
   end
 
-  it "stays inside the series from its first text to its last" do
+  it "walks forth and back inside a series, and from level to level, without mixing them" do
     expect(series.map { |text| described_class.following(text) }).to(eq([*series.drop(1), nil]))
-  end
+    expect(series.map { |text| described_class.previous(text) }).to(eq([nil, *series[0..-2]]))
 
-  it "ends the levels without running into the series" do
-    expect(described_class.following(described_class.texts(described_class.tiers.last).last)).to(be_nil)
+    first, second = described_class.levels.first(2).map { |id| described_class.texts(id) }
+    expect(described_class.following(first.last)).to(eq(second.first))
+    expect(described_class.following(described_class.texts(described_class.levels.last).last)).to(be_nil)
   end
 end

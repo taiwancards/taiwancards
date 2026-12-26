@@ -28,8 +28,8 @@ RSpec.describe Learn::Discovery do
     expect(grammar.subject).not_to(eq(first))
   end
 
-  it "points reading at the first unread text of the learner's tier" do
-    first, second = Graded::Library.texts("chars300").first(2)
+  it "points reading at the first unread text of the learner's level" do
+    first, second = Graded::Library.texts("a1").first(2)
     GradedCompletion.record(user:, text_id: first.id)
 
     reading = described_class.new(user, now:).options.find { |option| option.kind == "graded" }

@@ -3,7 +3,8 @@
 module Graded
   class Library
     DIR = "huayu/reader"
-    SERIES = %w[taiwan].freeze
+    STORIES = "stories"
+    SERIES = %w[taiwan zhuyin].freeze
 
     Note = Data.define(:zh, :names, :quiz) do
       def initialize(zh:, names:, quiz: true) = super
@@ -11,16 +12,20 @@ module Graded
       def name(locale) = Locales.pick(names, locale)
     end
 
-    Line = Data.define(:zh, :names, :grammar) do
+    Line = Data.define(:zh, :names, :grammar, :words) do
+      def initialize(words: [], **) = super
+
       def name(locale) = Locales.pick(names, locale)
 
       def grammar_lessons = grammar.filter_map { |slug| Huayu::GrammarLessons.find(slug) }
     end
 
-    Text = Data.define(:id, :tier, :series, :topic, :titles, :lines, :notes) do
+    Text = Data.define(:id, :level, :series, :topic, :titles, :lines, :notes) do
       def initialize(series: nil, **) = super
 
-      def group = series || tier
+      def group = series || level
+
+      def zhuyin? = series == "zhuyin"
 
       def title(locale) = Locales.pick(titles, locale)
 
@@ -30,56 +35,73 @@ module Graded
 
       def sentences = lines.size
 
-      def length = body.length
+      def length = body.scan(/\p{Han}/).size
+
+      def fit = Fit.new(lines.flat_map(&:words))
+
+      def words = fit.words - Levels::NAMES
+
+      def new_percent = (fit.new_share(Levels.find(level)) * 100).round
 
       def note_for(word) = notes.find { |note| note.zh == word }
     end
 
     class << self
-      def tiers = Levels.ids.select { |id| texts(id).any? }
+      def levels = Levels.ids.select { |id| texts(id).any? }
 
       def series = SERIES.select { |id| texts(id).any? }
 
-      def groups = tiers + series
+      def groups = levels + series
 
       def texts(group) = payload[group.to_s] || []
 
-      def find(group, id) = texts(group).find { |text| text.id == id.to_s }
+      def find(id) = by_id[id.to_s]
 
       def all = groups.flat_map { |id| texts(id) }
 
-      def following(text)
-        shelf = text.series ? texts(text.series) : tiers.flat_map { |id| texts(id) }
-        position = shelf.index(text)
-        position && shelf[position + 1]
-      end
+      def following(text) = neighbor(text, 1)
 
-      def reset! = @payload = nil
+      def previous(text) = neighbor(text, -1)
+
+      def reset! = @payload = @by_id = nil
 
       private
 
-      def payload
-        @payload ||= [*Levels.ids, *SERIES].index_with { |id| read(id) }
+      def neighbor(text, step)
+        shelf = text.series ? texts(text.series) : levels.flat_map { |id| texts(id) }
+        position = shelf.index(text)
+        target = position && (position + step)
+        shelf[target] if target && !target.negative?
       end
 
-      def read(group)
-        path = AppData.path("#{DIR}/#{group}.json")
+      def by_id = @by_id ||= all.index_by(&:id)
+
+      def payload
+        @payload ||= read(STORIES).group_by(&:level).merge(SERIES.index_with { |id| read(id) })
+      end
+
+      def read(file)
+        path = AppData.path("#{DIR}/#{file}.json")
         return [] unless path.exist?
 
-        JSON.parse(path.read).fetch("texts", []).map { |raw| build(group, raw) }
+        series = file unless file == STORIES
+        JSON.parse(path.read).fetch("texts", []).map { |raw| build(series, raw) }
       end
 
       def build_line(raw)
-        Line.new(zh: raw.fetch("zh"), names: raw.slice(*Locales::STORED), grammar: Array(raw["grammar"]).freeze)
+        Line.new(
+          zh: raw.fetch("zh"),
+          names: raw.slice(*Locales::STORED),
+          grammar: Array(raw["grammar"]).freeze,
+          words: Array(raw["words"]).freeze
+        )
       end
 
-      def build(group, raw)
-        series = group if SERIES.include?(group)
-
+      def build(series, raw)
         Text.new(
           id: raw.fetch("id"),
-          tier: series ? raw.fetch("tier") : group,
-          series: series,
+          level: raw.fetch("level"),
+          series:,
           topic: raw["topic"].to_s,
           titles: raw.fetch("title", {}),
           lines: raw.fetch("lines", []).map { |line| build_line(line) },

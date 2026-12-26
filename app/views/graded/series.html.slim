@@ -1,0 +1,22 @@
+- content_for(:title, t("graded.series.#{@series}.title"))
+- progress = @shelf&.progress(@series)
+.py-6.space-y-5
+  header.space-y-2
+    h1.text-2xl.font-bold.tracking-tight = t("graded.series.#{@series}.title")
+    p.text-sm.leading-relaxed.text-muted-foreground = t("graded.series.#{@series}.lede")
+
+  = render("graded/tabs")
+
+  - if progress&.started?
+    p.text-sm.text-muted-foreground.tabular-nums = t("graded.tier_progress", read: progress.read, total: progress.total)
+
+  - if @series == "zhuyin"
+    = render("graded/texts", texts: @texts, shelf: @shelf)
+  - else
+    - @texts.group_by(&:level).each do |id, texts|
+      section.space-y-2 aria-labelledby="level-#{id}"
+        h2.flex.items-end.gap-3 id="level-#{id}"
+          = render("graded/level_head", level: Graded::Levels.find(id), texts:, shelf: @shelf)
+        = render("graded/texts", texts:, shelf: @shelf, first: @texts.index(texts.first) + 1)
+
+  = render("shared/related", key: "graded/#{@series}")

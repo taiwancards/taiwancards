@@ -73,7 +73,7 @@ module Graded
 
     def rival_notes(note)
       pool = Library
-        .texts(@text.tier)
+        .texts(@text.level)
         .reject { |other| other.id == @text.id }
         .flat_map(&:notes)
         .select(&:quiz)

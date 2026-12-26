@@ -5,15 +5,10 @@ module Graded
     PATH = "huayu/reader/levels.json"
     NAMES = %w[
       臺灣
-      台灣
       臺北
-      台北
       臺南
-      台南
       臺中
-      台中
       臺東
-      台東
       高雄
       花蓮
       宜蘭
@@ -26,7 +21,6 @@ module Graded
       墾丁
       阿里山
       臺鐵
-      台鐵
       捷運
       小明
       小美
@@ -45,44 +39,55 @@ module Graded
     ]
       .freeze
 
-    Tier = Data.define(:id, :kind, :size, :items, :allowed, :cover) do
-      def chars? = kind == "chars"
+    SAME_WORD = {"牠" => "它", "牠們" => "它們", "祂" => "它"}.freeze
+    UNLISTED = Float::INFINITY
+    HAN = /\p{Han}/
 
-      def label = chars? ? "#{size} characters" : "#{size} words"
+    Level = Data.define(:id, :tag, :index, :words, :chars) do
+      def name = "TOCFL #{tag.sub(/(?<=e)(?=\d\z)/, " ")}"
     end
 
     class << self
-      def all = payload[:tiers]
+      def all = payload[:levels]
+
+      def hardest = payload[:levels].last
 
       def ids = all.map(&:id)
 
       def find(id) = payload[:by_id][id.to_s]
 
+      def index_of(word)
+        return nil unless word.match?(HAN)
+        return 0 if NAMES.include?(word)
+
+        listed = SAME_WORD.fetch(word, word)
+        payload[:words][listed] || index_of_parts(listed)
+      end
+
+      def characters = payload[:words].keys.join.chars.to_set | NAMES.join.chars
+
       def reset! = @payload = nil
 
       private
 
+      def index_of_parts(word)
+        size = word.length
+        return UNLISTED if size == 1
+
+        (1...size).map { |cut| [index_of(word[0, cut]) || 0, index_of(word[cut..]) || 0].max }.min
+      end
+
       def payload
         @payload ||= begin
           raw = read
-          tiers = raw.fetch("tiers", []).map { |tier| build(tier, raw) }
-          {tiers: tiers, by_id: tiers.index_by(&:id)}
+          levels = raw.fetch("levels", []).each_with_index.map { |level, index|
+            Level.new(index:, **level.symbolize_keys.slice(:id, :tag, :words, :chars))
+          }
+          words = raw.fetch("words", []).each_with_index.with_object({}) { |(list, index), all|
+            list.each { |word| all[word] = index }
+          }
+          {levels:, by_id: levels.index_by(&:id), words:}
         end
-      end
-
-      def build(tier, raw)
-        kind = tier.fetch("kind")
-        size = tier.fetch("size").to_i
-        items = raw.fetch(kind, []).first(size)
-        allowed = items.to_set + NAMES
-        Tier.new(
-          id: tier.fetch("id"),
-          kind: kind,
-          size: size,
-          items: items,
-          allowed: allowed,
-          cover: WordCover.new(allowed)
-        )
       end
 
       def read

@@ -53,7 +53,7 @@ module Learn
 
       shelf = Graded::Shelf.new(@user)
       text = shelf.next_text
-      text && Suggestion.new(kind: "graded", subject: text, level: Graded::Levels.find(text.tier)&.size)
+      text && Suggestion.new(kind: "graded", subject: text, level: nil)
     end
 
     def phrases_suggestion

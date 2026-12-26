@@ -3033,19 +3033,26 @@ en:
     reveal: Done, show the options
   graded:
     title: Graded reader
-    lede: Short stories written for a fixed vocabulary ceiling. Everything above the ceiling is footnoted, so you can read a whole text without a dictionary.
-    method: Each tier holds the most common characters or words of Taiwan's official TBCL list. More than 90% of a text stays inside its tier; everything above it is listed under the text with its meaning.
+    level_size: "about %{words} words and %{chars} characters"
+    new_share: "New words: %{percent}%"
+    position: "Story %{number} of %{total}"
+    choose: "Choose a story"
+    previous: "Previous story"
+    show_characters: "Show the characters"
+    spoken: "Also heard"
+    spoken_hint: "The same things in everyday speech in Taiwan."
+    by_level: By level
+    lede: "Short stories sorted by TOCFL level. Pick any and read it to the end: every word opens when you tap it."
+    method: "The level of a story is the first TOCFL level at which you know at least 92% of its words. The rest are new and are listed under the text with a translation. Words are counted by the official TOCFL lists; what they lack is taken from the TBCL list of November 30, 2026."
     empty: No texts yet.
     back: All tiers
     tier_hint: "%{count} texts"
-    coverage: "%{percent}% inside the tier"
-    known_share: "Words known: %{percent}%"
+    known_share: "Learned: %{percent}%"
     size: "%{lines} sentences · %{chars} characters"
-    notes: Above the tier
-    notes_hint: These items are outside this tier's ceiling. Tap one to open the dictionary.
+    notes: "New words"
+    notes_hint: "Words above the level of this story. Tap one to open the dictionary."
     panel_empty: Tap any word in the text — its card will appear here.
     quiz: Check yourself
-    texts_in_tier: Texts at this level
     read: Read
     read_with_score: "Read · %{score}/%{total}"
     up_next: Up next
@@ -3066,18 +3073,11 @@ en:
     tier_progress: "%{read} of %{total} read"
     series:
       taiwan:
-        title: Taiwan
-        lede: Short stories about ordinary people, each built around an event or a fact about Taiwan.
-    tiers:
-      chars150: First 150 characters
-      chars300: First 300 characters
-      chars450: First 450 characters
-      words500: First 500 words
-      words1000: First 1000 words
-      words1500: First 1500 words
-      words2000: First 2000 words
-      words3000: First 3000 words
-      words4808: First 4808 words
+        title: Stories about Taiwan
+        lede: "Short stories about ordinary people, each built around an event or a fact about Taiwan. They go from easy to hard, but you can read any of them: words open when you tap them."
+      zhuyin:
+        title: "Stories in zhuyin"
+        lede: "Real scenes you meet in Taiwan every day: a convenience store till, breakfast, a drink to go. Everything is written in zhuyin, so you do not need characters. They open under each line if you want them."
   grammar:
     for_form: Grammar points built on
     as_grammar_point: as a grammar point

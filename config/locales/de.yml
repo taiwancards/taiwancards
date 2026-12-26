@@ -2964,19 +2964,26 @@ de:
     reveal: Fertig, Auswahl zeigen
   graded:
     title: Stufenlektüre
-    lede: Kurze Geschichten mit festem Wortschatzrahmen. Alles, was darüber hinausgeht, steht in einer Fußnote – so liest du einen ganzen Text ohne Wörterbuch.
-    method: Jede Stufe umfasst die N häufigsten Einträge des TBCL-Grundwortschatzes, sortiert nach ihrer Häufigkeit in alltäglichen Erzähltexten. Ein Text liegt zu über 90 % innerhalb seiner Stufe; jedes Zeichen und jedes Wort darüber steht mit Erklärung darunter.
+    level_size: "etwa %{words} Wörter und %{chars} Zeichen"
+    new_share: "Neue Wörter: %{percent} %"
+    position: "Geschichte %{number} von %{total}"
+    choose: "Geschichte wählen"
+    previous: "Vorige Geschichte"
+    show_characters: "Zeichen anzeigen"
+    spoken: "Man sagt auch"
+    spoken_hint: "Dasselbe in der Alltagssprache Taiwans."
+    by_level: Nach Stufe
+    lede: "Kurze Geschichten, nach TOCFL-Stufen sortiert. Such dir eine aus und lies sie ganz: Jedes Wort öffnet sich beim Antippen."
+    method: "Die Stufe einer Geschichte ist die erste TOCFL-Stufe, auf der du mindestens 92 % ihrer Wörter kennst. Der Rest ist neu und steht mit Übersetzung unter dem Text. Gezählt wird nach den offiziellen TOCFL-Listen; was dort fehlt, stammt aus der TBCL-Liste vom 30. November 2026."
     empty: Noch keine Texte.
     back: Alle Stufen
     tier_hint: "%{count} Texte"
-    coverage: "%{percent} % innerhalb der Stufe"
-    known_share: "Bekannte Wörter: %{percent} %"
+    known_share: "Gelernt: %{percent} %"
     size: "%{lines} Sätze · %{chars} Zeichen"
-    notes: Über der Stufe
-    notes_hint: Diese Einträge liegen über dem Rahmen dieser Stufe. Tippe auf einen, um das Wörterbuch zu öffnen.
+    notes: "Neue Wörter"
+    notes_hint: "Wörter über der Stufe dieser Geschichte. Tippe eines an, um das Wörterbuch zu öffnen."
     panel_empty: Tippe auf ein beliebiges Wort im Text – seine Karte erscheint dann hier.
     quiz: Teste dich selbst
-    texts_in_tier: Texte auf dieser Stufe
     read: Gelesen
     read_with_score: Gelesen · %{score}/%{total}
     up_next: Als Nächstes
@@ -2997,18 +3004,11 @@ de:
     tier_progress: "%{read} von %{total} gelesen"
     series:
       taiwan:
-        title: Taiwan
-        lede: Kurze Geschichten über ganz normale Leute; jede dreht sich um ein Ereignis in Taiwan oder eine Tatsache über das Land.
-    tiers:
-      chars150: Die ersten 150 Zeichen
-      chars300: Die ersten 300 Zeichen
-      chars450: Die ersten 450 Zeichen
-      words500: Die ersten 500 Wörter
-      words1000: Die ersten 1000 Wörter
-      words1500: Die ersten 1500 Wörter
-      words2000: Die ersten 2000 Wörter
-      words3000: Die ersten 3000 Wörter
-      words4808: Die ersten 4808 Wörter
+        title: Geschichten über Taiwan
+        lede: "Kurze Geschichten über ganz normale Leute; jede dreht sich um ein Ereignis in Taiwan oder eine Tatsache über das Land. Sie gehen von leicht nach schwer, aber du kannst jede lesen: Wörter öffnen sich beim Antippen."
+      zhuyin:
+        title: "Texte in Zhuyin"
+        lede: "Szenen, die dir in Taiwan jeden Tag begegnen: die Kasse im Convenience Store, Frühstück, ein Getränk zum Mitnehmen. Alles steht in Zhuyin, Zeichen brauchst du also nicht. Wenn du willst, öffnest du sie unter der Zeile."
   grammar:
     for_form: Grammatikpunkte mit dem Wort
     as_grammar_point: als Grammatikpunkt

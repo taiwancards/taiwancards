@@ -8,7 +8,7 @@ RSpec.describe Graded::Quiz do
   def quiz_for(text) = described_class.new(text, tokens: analyzer.analyze_map(text.lines.map(&:zh)))
 
   it "builds the same well formed tasks for a text every time" do
-    text = Graded::Library.texts(Graded::Library.tiers.first).first
+    text = Graded::Library.texts(Graded::Library.levels.first).first
 
     first = quiz_for(text).exercises
     expect(quiz_for(text).exercises).to(eq(first))
@@ -51,7 +51,7 @@ RSpec.describe Graded::Quiz do
 
   it "draws the options of a level's quizzes from that level alone, never from the series" do
     own = Graded::Library.texts("taiwan").flat_map(&:notes).to_set(&:names)
-    levels = Graded::Library.tiers.flat_map { |tier| Graded::Library.texts(tier) }
+    levels = Graded::Library.levels.flat_map { |level| Graded::Library.texts(level) }
     ordinary = levels.flat_map(&:notes).to_set(&:names)
     offered = levels
       .flat_map { |text| quiz_for(text).exercises }

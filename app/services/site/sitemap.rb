@@ -50,6 +50,8 @@ module Site
       /kanji
       /course
       /graded
+      /graded/taiwan
+      /graded/zhuyin
       /menu
     ]
       .freeze

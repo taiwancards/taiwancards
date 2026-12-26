@@ -1,0 +1,7 @@
+nav.flex.flex-wrap.gap-1.rounded-xl.border.border-border.bg-muted.p-1 aria-label=t("graded.title") class="sm:inline-flex"
+  - graded_tabs.each do |label, count, path|
+    - current = graded_tab_active?(path)
+    = link_to path, aria: {current: (current ? "page" : nil)},
+      class: "flex min-h-11 flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-lg px-3 py-1.5 text-sm font-medium transition-colors #{current ? "bg-background shadow-sm" : "text-muted-foreground hover:text-foreground"}" do
+      span = label
+      span.text-xs.font-normal.text-muted-foreground.tabular-nums = count

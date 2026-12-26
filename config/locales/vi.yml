@@ -2968,19 +2968,26 @@ vi:
     reveal: Xong, xem các lựa chọn
   graded:
     title: Truyện đọc theo cấp độ
-    lede: Truyện ngắn viết trong giới hạn từ vựng cố định. Mọi thứ vượt giới hạn đều có chú thích, nên bạn đọc hết một bài mà không cần từ điển.
-    method: Mỗi cấp gồm N mục thông dụng nhất trong bộ từ vựng chuẩn TBCL, xếp theo mức độ dùng trong lời kể hằng ngày. Trên 90% số từ của mỗi bài nằm trong cấp của bài; mọi chữ hay từ vượt giới hạn được liệt kê bên dưới kèm nghĩa.
+    level_size: "khoảng %{words} từ và %{chars} chữ"
+    new_share: "Từ mới: %{percent}%"
+    position: "Truyện %{number} trên %{total}"
+    choose: "Chọn truyện"
+    previous: "Truyện trước"
+    show_characters: "Hiện chữ Hán"
+    spoken: "Cách nói khác"
+    spoken_hint: "Cùng một thứ, trong lời nói hằng ngày ở Đài Loan."
+    by_level: Theo cấp độ
+    lede: "Truyện ngắn xếp theo cấp độ TOCFL. Chọn truyện nào cũng được và đọc đến hết: chạm vào từ nào là mở nghĩa từ đó."
+    method: "Cấp độ của truyện là cấp TOCFL đầu tiên mà bạn biết ít nhất 92% số từ trong truyện. Những từ còn lại là từ mới, được liệt kê kèm nghĩa dưới bài. Từ được tính theo danh sách chính thức của TOCFL; từ nào không có thì theo danh sách TBCL ngày 30 tháng 11 năm 2026."
     empty: Chưa có bài nào.
     back: Tất cả các cấp
     tier_hint: "%{count} bài"
-    coverage: "%{percent}% nằm trong cấp"
-    known_share: "Từ đã biết: %{percent}%"
+    known_share: "Đã thuộc: %{percent}%"
     size: "%{lines} câu · %{chars} chữ"
-    notes: Vượt cấp
-    notes_hint: Những mục này nằm ngoài giới hạn của cấp. Chạm vào để mở từ điển.
+    notes: "Từ mới"
+    notes_hint: "Những từ cao hơn cấp độ của truyện này. Chạm để mở từ điển."
     panel_empty: Chạm vào bất kỳ từ nào trong bài — thẻ của từ sẽ hiện ở đây.
     quiz: Tự kiểm tra
-    texts_in_tier: Các bài ở cấp này
     read: Đọc
     read_with_score: "Đọc · %{score}/%{total}"
     up_next: Bài tiếp theo
@@ -3001,18 +3008,11 @@ vi:
     tier_progress: "Đã đọc %{read}/%{total}"
     series:
       taiwan:
-        title: Đài Loan
-        lede: Truyện ngắn về những người bình thường, mỗi truyện xoay quanh một sự kiện hoặc một điều có thật ở Đài Loan.
-    tiers:
-      chars150: 150 chữ đầu tiên
-      chars300: 300 chữ đầu tiên
-      chars450: 450 chữ đầu tiên
-      words500: 500 từ đầu tiên
-      words1000: 1000 từ đầu tiên
-      words1500: 1500 từ đầu tiên
-      words2000: 2000 từ đầu tiên
-      words3000: 3000 từ đầu tiên
-      words4808: 4808 từ đầu tiên
+        title: Truyện về Đài Loan
+        lede: "Truyện ngắn về những người bình thường, mỗi truyện xoay quanh một sự kiện hoặc một điều có thật ở Đài Loan. Truyện xếp từ dễ đến khó, nhưng bạn đọc truyện nào cũng được: chạm vào từ là mở nghĩa."
+      zhuyin:
+        title: "Truyện viết bằng chú âm"
+        lede: "Những cảnh đời thường ngày nào cũng gặp ở Đài Loan: quầy tính tiền cửa hàng tiện lợi, bữa sáng, ly trà mang đi. Tất cả viết bằng chú âm nên không cần biết chữ Hán. Muốn xem chữ thì mở dưới từng dòng."
   grammar:
     for_form: Điểm ngữ pháp dựa trên
     as_grammar_point: là một điểm ngữ pháp

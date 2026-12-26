@@ -11,7 +11,7 @@ module Admin
       "sentences" => Resolver.new(key: :id, lookup: :sentences),
       "markup" => Resolver.new(key: :id, lookup: :sentences),
       "grammar" => Resolver.new(key: :id, lookup: :grammar_lessons),
-      "graded" => Resolver.new(key: %i[tier id], lookup: :graded_texts),
+      "graded" => Resolver.new(key: %i[level id], lookup: :graded_texts),
       "reader" => Resolver.new(key: :id, lookup: :reading_texts),
       "stories" => Resolver.new(key: :id, lookup: :reading_texts),
       "course" => Resolver.new(key: %i[slug stage], lookup: :course_pages),
@@ -85,10 +85,10 @@ module Admin
 
     def graded_texts(keys)
       keys.index_with do |group, id|
-        next I18n.t("graded.tiers.#{group}", locale:, default: nil) if id.nil? && Graded::Levels.find(group)
+        next Graded::Levels.find(group).name if id.nil? && Graded::Levels.find(group)
         next I18n.t("graded.series.#{group}.title", locale:) if id.nil? && Graded::Library.series.include?(group)
 
-        text = id && Graded::Library.find(group, id)
+        text = id && Graded::Library.find(id)
         text && (text.titles["zh"].presence || text.title(locale))
       end
     end

@@ -109,6 +109,7 @@ module NavHelper
         :zhuyin,
         menu_item(:book, :zhuyin, practice_zhuyin_path),
         menu_item(:words, :syllables, syllables_path),
+        menu_item(:book, :graded_zhuyin, graded_series_path(level: "zhuyin")),
         menu_item(:speaker, :zhuyin_trainer, zhuyin_training_path),
         menu_item(:study, :sounds_drill, practice_drill_path),
         menu_item(:keyboard, :typing, practice_typing_path)
@@ -215,6 +216,7 @@ module NavHelper
         menu_item(:map, :map, map_path),
         menu_item(:map, :metro, metro_path),
         menu_item(:book, :culture, culture_path),
+        menu_item(:book, :graded_taiwan, graded_series_path(level: "taiwan")),
         menu_item(:desk, :calendar, calendar_path),
         menu_item(:desk, :festivals, festivals_path),
         menu_item(:study, :games, games_path)

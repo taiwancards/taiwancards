@@ -1,0 +1,27 @@
+- texts = local_assigns.fetch(:texts)
+- shelf = local_assigns.fetch(:shelf)
+- current = local_assigns[:current]
+- first = local_assigns.fetch(:first, 1)
+- columns = local_assigns.fetch(:columns, "sm:grid-cols-2 xl:grid-cols-3")
+
+ol.grid.gap-2 class=columns
+  - texts.each.with_index(first) do |text, number|
+    - read = shelf&.read?(text)
+    - here = text.id == current&.id
+    li.min-w-0
+      = link_to graded_text_path(level: text.group, id: text.id), aria: {current: (here ? "page" : nil)},
+        class: "flex h-full min-h-11 items-start gap-3 rounded-xl border p-3 transition-colors hover:bg-muted #{here ? "border-primary bg-primary/5" : "border-border bg-card"}" do
+        - if read
+          span.inline-flex.size-6.shrink-0.items-center.justify-center.rounded-full.bg-emerald-600.text-white title=t("graded.read")
+            = icon(:check, css: "size-3.5", stroke: 2.6)
+        - else
+          span.inline-flex.size-6.shrink-0.items-center.justify-center.rounded-full.border.border-border.text-xs.text-muted-foreground.tabular-nums = number
+        span.min-w-0.flex-1.text-sm.leading-snug
+          span.block.text-balance.text-base.font-medium lang="zh-TW" = graded_title(text)
+          span.block.text-muted-foreground = text.title(I18n.locale)
+          span.mt-1.5.flex.flex-wrap.gap-x-3.gap-y-0.5.text-xs.text-muted-foreground.tabular-nums
+            span = t("graded.new_share", percent: text.new_percent)
+            - if shelf
+              span = t("graded.known_share", percent: shelf.known_percent(text))
+            - if read
+              span.font-medium.text-emerald-700 = graded_read_label(shelf.completion(text))

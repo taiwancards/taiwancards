@@ -62,9 +62,9 @@ RSpec.describe Admin::VisitedPages do
   end
 
   it "labels a form submission but links only to an address that opens with GET" do
-    text = Graded::Library.texts(Graded::Levels.ids.first).first
+    text = Graded::Library.all.first
 
-    submitted = page("/graded/#{text.tier}/#{text.id}/done", "POST")
+    submitted = page("/graded/#{text.level}/#{text.id}/done", "POST")
     expect(submitted.label).to(be_present)
     expect(submitted.href).to(be_nil)
     expect(page("/reader", "POST").href).to(eq("/reader"))
@@ -73,7 +73,7 @@ RSpec.describe Admin::VisitedPages do
   it "labels the Taiwan series and a text in it" do
     text = Graded::Library.texts("taiwan").first
 
-    expect(page("/graded/taiwan").label).to(eq("Taiwan"))
+    expect(page("/graded/taiwan").label).to(eq("Stories about Taiwan"))
     expect(page("/graded/taiwan/#{text.id}").label).to(eq(text.zh))
   end
 

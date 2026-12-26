@@ -2,10 +2,10 @@
 
 .py-6.space-y-4 data-controller="layers reading" data-action="analyzer:saved->reading#countSaved"
   header.space-y-1
-    = link_to graded_path, class: "inline-flex min-h-11 items-center gap-1 text-sm text-muted-foreground hover:text-foreground md:min-h-0" do
-      = t("graded.back")
-    h1.text-balance.text-2xl.font-bold.tracking-tight lang="zh-TW" = @text.zh
+    h1.text-balance.text-2xl.font-bold.tracking-tight lang="zh-TW" = graded_title(@text)
     p.text-sm.text-muted-foreground = @text.title(I18n.locale)
+
+  = render("graded/switcher")
 
   = render("shared/reading_tools", grammar: @text.lines.any? { |line| line.grammar.any? }, translated: true, saved: @words&.saved_count, total: @words&.total, known_percent: @words&.known_percent)
 
@@ -19,11 +19,14 @@
           - tokens = @tokens[line.zh]
           - syllables = aligned_syllables(reading, tokens)
           .reading-line.line-room.relative.space-y-1 data-reading-target="line" data-action="click->reading#pick"
-            p.reading-text lang="zh-TW"
-              - if tokens.present?
-                = render("graded/line", tokens:, syllables:, saved_ids: @words&.saved_ids || Set.new)
-              - else
-                = line.zh
+            - if @text.zhuyin? && syllables
+              = render("graded/zhuyin_line", tokens:, syllables:, saved_ids: @words&.saved_ids || Set.new)
+            - else
+              p.reading-text lang="zh-TW"
+                - if tokens.present?
+                  = render("graded/line", tokens:, syllables:, saved_ids: @words&.saved_ids || Set.new)
+                - else
+                  = line.zh
             = render("shared/line_translate")
             - if syllables.nil? && reading&.zhuyin.present?
               .zy-line lang="zh-TW" = reading_text(reading.zhuyin)
@@ -51,6 +54,24 @@
             span.font-medium lang="zh-TW" = note.zh
             span.ml-2.text-xs.text-muted-foreground = note.name(I18n.locale)
 
+  - if @spoken.any?
+    section.space-y-2
+      h2.text-sm.font-semibold.uppercase.tracking-wide.text-muted-foreground = t("graded.spoken")
+      p.text-xs.text-muted-foreground = t("graded.spoken_hint")
+      ul.flex.flex-wrap.gap-2
+        - @spoken.each do |entry|
+          li.flex.flex-wrap.items-center.gap-x-2.rounded-lg.border.border-border.px-2.5.py-1.5.text-sm lang="zh-TW"
+            span.text-muted-foreground = entry.word
+            span aria-hidden="true" →
+            - entry.others.each do |other|
+              span.font-medium
+                - if @spoken_known.include?(other)
+                  = link_to other, dict_entry_path(text: other), class: "underline-offset-4 hover:underline"
+                - else
+                  = other
+              - if (zhuyin = sentence_readings(@spoken.flat_map(&:others))[other]&.zhuyin).present?
+                span.text-xs.text-muted-foreground = reading_text(zhuyin)
+
   - if @quiz.exercises.any?
     = render("course/exercises", exercises: @quiz.exercises, heading: t("graded.quiz"),
       score_form: (graded_finish_form if @shelf))
@@ -60,23 +81,14 @@
       .min-w-0.space-y-0.5
         p.text-sm.font-medium = t("graded.new_words_title", count: @words.fresh.size)
         p.text-xs.text-muted-foreground = t("graded.new_words_hint")
-      = button_to t("graded.new_words_add"), graded_text_words_path(tier: @text.group, id: @text.id), class: "inline-flex min-h-11 w-full shrink-0 items-center justify-center rounded-lg border border-border px-4 text-sm font-medium hover:bg-muted sm:w-auto"
+      = button_to t("graded.new_words_add"), graded_text_words_path(level: @text.group, id: @text.id), class: "inline-flex min-h-11 w-full shrink-0 items-center justify-center rounded-lg border border-border px-4 text-sm font-medium hover:bg-muted sm:w-auto"
 
   = render("graded/finish", text: @text, following: @following, shelf: @shelf)
 
-  nav.-mx-4.flex.items-center.gap-2.overflow-x-auto.px-4.pb-1[
-    data-controller="ribbon" aria-label=(@text.series ? graded_group_name(@text) : t("graded.texts_in_tier")) class="[scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0" ]
-    - @texts.each do |text|
-      = link_to graded_text_path(tier: text.group, id: text.id), lang: "zh-TW",
-        aria: {current: (text.id == @text.id ? "page" : nil)},
-        class: "inline-flex min-h-11 shrink-0 items-center gap-1 whitespace-nowrap rounded-lg border px-2.5 py-1 text-sm md:min-h-8 #{text.id == @text.id ? "border-primary bg-primary/10 text-primary" : "border-border text-muted-foreground hover:bg-muted"}" do
-        - if @shelf&.read?(text)
-          = icon(:check, css: "size-3.5 text-emerald-600", stroke: 2.2)
-        = text.zh
-
   .flex.flex-wrap.gap-2.text-xs.text-muted-foreground
-    span.rounded-lg.border.border-border.px-2.py-1 = t("graded.tiers.#{@tier.id}")
-    span.rounded-lg.border.border-border.px-2.py-1.tabular-nums = t("graded.coverage", percent: (@cover.rate * 100).round(1))
+    span.rounded-lg.border.border-border.px-2.py-1 = @level.name
+    span.rounded-lg.border.border-border.px-2.py-1 = graded_level_size(@level)
+    span.rounded-lg.border.border-border.px-2.py-1.tabular-nums = t("graded.new_share", percent: @text.new_percent)
     span.rounded-lg.border.border-border.px-2.py-1.tabular-nums = t("graded.size", lines: @text.sentences, chars: @text.length)
     - if (completion = @shelf&.completion(@text))
       span.inline-flex.items-center.gap-1.rounded-lg.border.border-emerald-500.px-2.py-1.text-emerald-700 class="bg-emerald-500/10 dark:text-emerald-400"

@@ -2954,19 +2954,26 @@ id:
     reveal: Sudah, tampilkan pilihannya
   graded:
     title: Bacaan bertingkat
-    lede: Cerita pendek yang ditulis dengan batas kosakata tertentu. Semua yang melewati batas itu diberi catatan kaki, jadi kamu bisa membaca satu teks utuh tanpa kamus.
-    method: Setiap tingkat berisi N item paling sering dari inventaris standar TBCL, diurutkan menurut pemakaiannya dalam cerita sehari-hari. Lebih dari 90% isi setiap teks tetap berada di dalam tingkatnya; setiap hanzi atau kata yang melewati batas dicantumkan di bawah teks beserta artinya.
+    level_size: "sekitar %{words} kata dan %{chars} hanzi"
+    new_share: "Kata baru: %{percent}%"
+    position: "Cerita %{number} dari %{total}"
+    choose: "Pilih cerita"
+    previous: "Cerita sebelumnya"
+    show_characters: "Tampilkan hanzi"
+    spoken: "Sebutan lain"
+    spoken_hint: "Hal yang sama dalam percakapan sehari-hari di Taiwan."
+    by_level: Menurut tingkat
+    lede: "Cerita pendek yang diurutkan menurut tingkat TOCFL. Pilih yang mana saja dan baca sampai habis: setiap kata terbuka saat diketuk."
+    method: "Tingkat sebuah cerita adalah tingkat TOCFL pertama yang membuatmu mengenal sedikitnya 92% katanya. Sisanya kata baru dan ditulis di bawah teks beserta artinya. Kata dihitung menurut daftar resmi TOCFL; yang tidak ada di sana memakai daftar TBCL tanggal 30 November 2026."
     empty: Belum ada teks.
     back: Semua tingkat
     tier_hint: "%{count} teks"
-    coverage: "%{percent}% di dalam tingkat"
-    known_share: "Kata yang dikuasai: %{percent}%"
+    known_share: "Sudah hafal: %{percent}%"
     size: "%{lines} kalimat · %{chars} hanzi"
-    notes: Di atas tingkat ini
-    notes_hint: Item ini melewati batas tingkat ini. Ketuk salah satunya untuk membuka kamus.
+    notes: "Kata baru"
+    notes_hint: "Kata di atas tingkat cerita ini. Ketuk untuk membuka kamus."
     panel_empty: Ketuk kata mana pun di teks — kartunya akan muncul di sini.
     quiz: Uji dirimu
-    texts_in_tier: Teks di level ini
     read: Baca
     read_with_score: Baca · %{score}/%{total}
     up_next: Berikutnya
@@ -2987,18 +2994,11 @@ id:
     tier_progress: "%{read} dari %{total} sudah dibaca"
     series:
       taiwan:
-        title: Taiwan
-        lede: Cerita pendek tentang orang-orang biasa, masing-masing berangkat dari satu peristiwa atau fakta tentang Taiwan.
-    tiers:
-      chars150: 150 hanzi pertama
-      chars300: 300 hanzi pertama
-      chars450: 450 hanzi pertama
-      words500: 500 kata pertama
-      words1000: 1000 kata pertama
-      words1500: 1500 kata pertama
-      words2000: 2000 kata pertama
-      words3000: 3000 kata pertama
-      words4808: 4808 kata pertama
+        title: Cerita tentang Taiwan
+        lede: "Cerita pendek tentang orang-orang biasa, masing-masing berangkat dari satu peristiwa atau fakta tentang Taiwan. Urutannya dari mudah ke sulit, tetapi kamu bebas membaca yang mana saja: kata terbuka saat diketuk."
+      zhuyin:
+        title: "Teks dalam zhuyin"
+        lede: "Situasi yang ditemui setiap hari di Taiwan: kasir minimarket, sarapan, minuman untuk dibawa. Semuanya ditulis dalam zhuyin, jadi tidak perlu bisa hanzi. Kalau mau, hanzinya bisa dibuka di bawah tiap baris."
   grammar:
     for_form: Poin tata bahasa yang memakai
     as_grammar_point: sebagai poin tata bahasa

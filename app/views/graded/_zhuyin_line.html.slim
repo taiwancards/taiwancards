@@ -1,0 +1,19 @@
+- tokens = local_assigns.fetch(:tokens)
+- syllables = local_assigns.fetch(:syllables)
+- saved_ids = local_assigns.fetch(:saved_ids)
+- words = graded_zhuyin_words(tokens, syllables)
+- speaker = words.index { |_token, _text, mark| mark.start_with?("：") } || -1
+
+p.flex.flex-wrap.items-baseline.gap-x-4.gap-y-1.pr-10.text-xl.leading-relaxed lang="zh-TW"
+  - words.each_with_index do |(token, text, mark), index|
+    span.whitespace-nowrap
+      - if token
+        span.cursor-pointer.rounded.transition-colors[
+          class="[word-spacing:-0.2em] hover:bg-primary/10" class=("text-base text-muted-foreground" if index <= speaker)
+          data-analyzer-target="word" data-token=analyze_token_payload(token).to_json
+          data-lexeme-id=token.lexeme&.id data-saved=("true" if token.lexeme && saved_ids.include?(token.lexeme.id))
+          data-action="click->analyzer#open" ] = reading_text(text)
+      span.text-muted-foreground = mark
+details.text-sm
+  summary.inline-flex.min-h-11.cursor-pointer.items-center.text-xs.text-muted-foreground class="hover:text-foreground md:min-h-8" = t("graded.show_characters")
+  p.reading-text lang="zh-TW" = tokens.map(&:text).join
