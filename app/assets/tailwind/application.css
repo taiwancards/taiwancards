@@ -1115,6 +1115,7 @@
   .zy-run:not(.truncate *) {
     display: inline-block;
     max-inline-size: 100%;
+    text-indent: 0;
   }
 
   .zh-fit-box {
