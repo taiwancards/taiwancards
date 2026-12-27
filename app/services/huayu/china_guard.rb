@@ -16,12 +16,11 @@ module Huayu
 
     def offender(text)
       value = text.to_s
-      @markers.find { |marker| value.include?(marker) } || erhua_offender(value)
+      listed(@markers, value) || erhua_offender(value)
     end
 
     def soft_offender(text)
-      value = text.to_s
-      TWFilter::Checks::Lexicon.soft_terms.each_key.find { |marker| value.include?(marker) }
+      listed(TWFilter::Checks::Lexicon.soft_terms.each_key, text.to_s)
     end
 
     def marker?(text) = !offender(text).nil?
@@ -31,6 +30,17 @@ module Huayu
     attr_reader :markers
 
     private
+
+    def listed(markers, value)
+      markers.find { |marker| value.include?(marker) && !excepted?(marker, value) }
+    end
+
+    def excepted?(marker, value)
+      allowed = TWFilter::Checks::Lexicon.exceptions[marker]
+      return false if allowed.nil?
+
+      TWFilter::Subject.new(value).masked(allowed).exclude?(marker)
+    end
 
     def erhua_offender(value)
       hit = TWFilter::Checks::Erhua.offender(value)

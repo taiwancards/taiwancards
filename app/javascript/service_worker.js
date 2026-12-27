@@ -16,6 +16,10 @@ const JS_SLOT = "§JS§";
 const LOCALES = ["en", "ru", "vi", "de", "id", "ja"];
 const LANG = LOCALES.join("|");
 const SHELL_KEY = "page";
+const PATIENCE_MS = 4000;
+const SILENCE_MS = 30000;
+
+let silentUntil = 0;
 
 const BROWSE_RULES = [
   [new RegExp(`^/(${LANG})/dict/?$`), () => "kind:word"],
@@ -123,14 +127,34 @@ async function page(request, url) {
     if (stored) return stored;
   }
 
+  const live = fetch(request);
+
   try {
-    return await fetch(request);
+    return (await unlessSilent(live, request, url)) || (await live);
   } catch (error) {
     const stored = (await stale(url)) || (await fallback(url));
     if (stored) return stored;
 
     throw error;
   }
+}
+
+async function unlessSilent(live, request, url) {
+  if (request.headers.has("Turbo-Frame")) return live;
+
+  live.then(
+    () => (silentUntil = 0),
+    () => {},
+  );
+
+  const patience = Date.now() < silentUntil ? 0 : PATIENCE_MS;
+  const silence = new Promise((resolve) => setTimeout(resolve, patience));
+  const answer = await Promise.race([live, silence]);
+  if (answer) return answer;
+
+  if (patience > 0) silentUntil = Date.now() + SILENCE_MS;
+
+  return copyOf(url).catch(() => null);
 }
 
 function fallbackPath(locale) {
@@ -223,7 +247,7 @@ async function fragmentFor(pathname) {
   return hit ? hit.json() : null;
 }
 
-async function stale(url) {
+async function copyOf(url) {
   const path = normalize(url.pathname);
   const locales = await localesFor(path);
   const entry = ROOT.test(path);
@@ -242,9 +266,19 @@ async function stale(url) {
     if (browse) return render(locale, browse, rule[1](target.match(rule[0])));
   }
 
-  for (const locale of locales) {
+  return null;
+}
+
+async function stale(url) {
+  const copy = await copyOf(url);
+  if (copy) return copy;
+
+  const path = normalize(url.pathname);
+  const preset = ROOT.test(path) ? "" : "absent:1";
+
+  for (const locale of await localesFor(path)) {
     const home = await fragmentFor(`/${locale}/offline`);
-    if (home) return render(locale, home, entry ? "" : "absent:1");
+    if (home) return render(locale, home, preset);
   }
 
   return null;

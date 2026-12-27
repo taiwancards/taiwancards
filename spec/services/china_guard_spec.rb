@@ -28,4 +28,17 @@ RSpec.describe Huayu::ChinaGuard do
     expect(described_class.offender("滑鼠")).to(be_nil)
     expect(described_class.offender("裡面")).to(be_nil)
   end
+
+  it "passes a Taiwanese word that only contains the letters of a mainland one" do
+    TWFilter::Checks::Lexicon.exceptions.slice(*described_class.instance.markers).each_value do |words|
+      words.each { |word| expect(described_class.offender(word)).to(be_nil, "expected #{word} to pass") }
+    end
+    expect(described_class.offender("我在博客來買書")).to(be_nil)
+    expect(described_class.soft_offender("水平線")).to(be_nil)
+  end
+
+  it "still catches the mainland word standing next to its exception" do
+    expect(described_class.offender("博客來的博客")).to(eq("博客"))
+    expect(described_class.soft_offender("水平線的水平")).to(eq("水平"))
+  end
 end
