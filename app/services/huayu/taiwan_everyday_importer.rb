@@ -39,10 +39,11 @@ module Huayu
     def accepted?(entry) = ORIGINS.include?(entry["origin"].to_s) && REGISTERS.include?(entry["register"].to_s)
 
     def import(entry, index)
-      homonym = homonym?(entry, @upserter.find_word(entry["text"]))
+      existing = @upserter.find_word(entry["text"])
+      homonym = homonym?(entry, existing)
       lexeme = @upserter.word(
         entry["text"],
-        readings: homonym ? {} : readings(entry),
+        readings: homonym && existing&.readings.present? ? {} : readings(entry),
         meanings: homonym ? {} : meanings(entry),
         source: SOURCE
       )

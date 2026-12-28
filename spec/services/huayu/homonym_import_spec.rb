@@ -62,6 +62,14 @@ RSpec.describe "Homonym entries on curated pages" do
       expect(word.sources).to(include("TBCL 4", "Taiwan everyday"))
     end
 
+    it "gives a new homonym the page's reading, so it never stands without one" do
+      everyday(station("text" => "夯", "pinyin" => "hāng", "homonym" => true))
+
+      word = Lexeme.find_by!(kind: :word, text: "夯")
+      expect(word.readings["pinyin"]).to(eq("hāng"))
+      expect(word.meanings).to(be_blank)
+    end
+
     it "lets the page own the headline when the entry says it is the dictionary word itself" do
       word = dictionary_word
 

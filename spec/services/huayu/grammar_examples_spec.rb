@@ -56,4 +56,10 @@ RSpec.describe "Grammar example sentences" do
     expect(ids).not_to(be_empty)
     expect(ids.grep_v(Lexeme::PUBLIC_ID_FORMAT)).to(be_empty)
   end
+
+  it "shows every example with all of its punctuation, whatever the stored segments leave out" do
+    changed = examples.reject { |_, example| example.segments.empty? || example.chunks.join == example.zh }
+
+    expect(changed.map { |lesson, example| "#{lesson.slug}: #{example.zh}" }).to(be_empty)
+  end
 end

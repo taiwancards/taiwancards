@@ -187,6 +187,18 @@ RSpec.describe Huayu::HomonymRepair do
     expect(lexeme.reload.readings).to(eq("pinyin" => "xìngfú", "zhuyin" => "ㄒㄧㄥˋ ㄈㄨˊ"))
   end
 
+  it "leaves the reading of a single character alone when the character itself is read that way" do
+    reading = {"pinyin" => "hāng", "zhuyin" => "ㄏㄤ"}
+    create(:lexeme, kind: :character, text: "夯", readings: reading)
+    word = damaged(text: "夯", readings: reading)
+    word.update!(data: word.data.merge("page" => word.data["page"].merge("readings" => reading)))
+    file("dictionaries/cedict.json", "夯" => {"pinyin" => "bèn"})
+
+    repair.call
+
+    expect(word.reload.readings["pinyin"]).to(eq("hāng"))
+  end
+
   it "leaves a reading alone that only differs from the page's by spacing" do
     lexeme = damaged(
       text: "塑膠",

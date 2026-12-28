@@ -95,7 +95,7 @@ module GrammarHelper
   end
 
   def grammar_example_text(example, entries)
-    chunks = example.segments.presence || Huayu::LineBreaks.units(example.zh).map(&:text)
+    chunks = example.chunks.presence || Huayu::LineBreaks.units(example.zh).map(&:text)
 
     tag.div(class: "zh-line flex-1", lang: "zh-TW") do
       mandarin_line(

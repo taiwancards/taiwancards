@@ -16,6 +16,20 @@ module Huayu
 
       def annotated? = zhuyin.present?
 
+      def chunks
+        return [] if segments.empty?
+
+        rest = zh.to_s
+        parts = segments.flat_map do |segment|
+          before, found, rest = rest.partition(segment)
+          return segments if found.empty?
+
+          [before, found]
+        end
+
+        [*parts, rest].reject(&:empty?)
+      end
+
       def syllables = zhuyin.to_s.split(/[[:space:]]+/).reject(&:empty?)
     end
 

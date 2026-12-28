@@ -146,11 +146,19 @@ module Huayu
       own = lexeme.readings["pinyin"].to_s
       side = page(lexeme).fetch("readings", {})["pinyin"].to_s
       return nil if own.empty? || plain(own) != plain(side)
+      return nil if said_so_alone?(lexeme.text, side)
 
       fresh = reading_candidate(lexeme)
       return nil if fresh.nil? || plain(fresh["pinyin"]) == plain(side) || fresh["pinyin"] == own
 
       fresh
+    end
+
+    def said_so_alone?(text, pinyin)
+      return false unless text.length == 1
+
+      character = Lexeme.find_by(kind: :character, text:)
+      character.present? && character.reading_set.any? { |reading| plain(reading["pinyin"]) == plain(pinyin) }
     end
 
     def reading_candidate(lexeme)
