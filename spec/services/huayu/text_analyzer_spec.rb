@@ -305,6 +305,15 @@ RSpec.describe Huayu::TextAnalyzer do
       expect(tokens.map(&:text)).to(include("ㄍㄧㄥ"))
     end
 
+    it "keeps a decimal, a thousand and a time whole around a word made of digits" do
+      %w[94 101].each { |text| word!(text) }
+      described_class.reset_vocabulary!
+
+      texts = -> (line) { described_class.new.analyze(line).map(&:text) }
+      ["94.3", "3.94", "1,101", "10:94"].each { |number| expect(texts.call(number)).to(eq([number])) }
+      expect(texts.call("94.")).to(eq(%w[94 .]))
+    end
+
     it "refuses the match when the Latin part continues" do
       word!("K書")
       described_class.reset_vocabulary!
@@ -362,6 +371,48 @@ RSpec.describe Huayu::TextAnalyzer do
 
       expect(segment("坐在地上")).to(end_with("在", "地上"))
       expect(segment("一共有")).to(eq(%w[一共 有]))
+    end
+
+    it "keeps 家裡 whole when 在家, 離家 or 出車 steal its head" do
+      %w[在家 離家 出車 家裡 車外].each { |text| word!(text) }
+      described_class.reset_vocabulary!
+
+      expect(segment("放在家裡")).to(eq(%w[放 在 家裡]))
+      expect(segment("離家裡近")).to(eq(%w[離 家裡 近]))
+      expect(segment("跑出車外")).to(eq(%w[跑 出 車外]))
+      expect(segment("今天在家")).to(end_with("在家"))
+    end
+
+    it "covers nose and mouth instead of telling anyone to shut up" do
+      %w[住口 口鼻 遮住].each { |text| word!(text) }
+      described_class.reset_vocabulary!
+
+      expect(segment("遮住口鼻")).to(eq(%w[遮住 口鼻]))
+      expect(segment("你住口")).to(end_with("住口"))
+    end
+
+    it "packs supplies into a backpack" do
+      %w[後背 後背包 包裝 物資].each { |text| word!(text) }
+      described_class.reset_vocabulary!
+
+      expect(segment("後背包裝物資")).to(eq(%w[後背包 裝 物資]))
+    end
+
+    it "puts things apart but opens a place at a quarter past" do
+      %w[分開 開放].each { |text| word!(text) }
+      described_class.reset_vocabulary!
+
+      expect(segment("物資分開放")).to(end_with("分開", "放"))
+      expect(segment("三分開放")).to(eq(%w[三 分 開放]))
+    end
+
+    it "counts days of supplies and leaves talent alone" do
+      word!("天份")
+      described_class.reset_vocabulary!
+
+      expect(segment("三天份")).to(eq(%w[三 天 份]))
+      expect(segment("至少 3 天份")).to(end_with("天", "份"))
+      expect(segment("很有天份")).to(end_with("天份"))
     end
 
     it "counts people one by one but keeps a personal matter whole" do

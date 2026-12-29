@@ -6,3 +6,5 @@
   = frequency_badge(profile)
   - sources.filter_map(&:register).uniq.each do |register|
     = link_to t("admin.sources.registers.#{register}"), sentences_path(registers: [register]), class: "hit-area inline-flex min-h-6 items-center whitespace-nowrap rounded bg-muted px-1.5 hover:bg-muted-foreground/20"
+  - credited_sources(sources).each do |source|
+    = link_to source.name, source.url, target: "_blank", rel: "noopener", lang: "zh-TW", class: "hit-area inline-flex min-h-6 items-center text-[0.625rem] hover:underline"

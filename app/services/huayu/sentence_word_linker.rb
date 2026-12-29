@@ -10,6 +10,7 @@ module Huayu
     SCALE = ExampleQuality::SCALE
     MASK = (1 << 32) - 1
     EXCLUSIONS = JsonData.new("huayu/example_exclusions.json", watch: true)
+    PHRASES = JsonData.new("huayu/example_phrases.json", watch: true)
 
     def initialize(io: $stdout, limit: LIMIT, quality: ExampleQuality.instance)
       @io = io
@@ -70,7 +71,7 @@ module Huayu
         lexeme_id ? [[unit, lexeme_id]] : unit.chars.map { |char| [char, word_ids[char]] }
       end
 
-      units.uniq(&:last).each do |unit, lexeme_id|
+      units.concat(phrases_in(text, word_ids)).uniq(&:last).each do |unit, lexeme_id|
         next if lexeme_id.nil? || misleading?(unit, text)
 
         gdex = @quality.score(context, unit)
@@ -80,6 +81,20 @@ module Huayu
         bucket << (((SCALE - gdex) << 32) | id)
         prune(bucket) if bucket.length > @limit * SLACK
       end
+    end
+
+    def phrases_in(text, word_ids)
+      return [] unless text.match?(phrase_pattern)
+
+      PHRASES.value.filter_map do |phrase, sentences|
+        next unless text.include?(phrase)
+
+        [phrase, word_ids[phrase]] if sentences == true || sentences.include?(text)
+      end
+    end
+
+    def phrase_pattern
+      @phrase_pattern ||= Regexp.union(PHRASES.value.keys)
     end
 
     def misleading?(unit, text)

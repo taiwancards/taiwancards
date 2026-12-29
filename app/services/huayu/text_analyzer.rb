@@ -4,6 +4,7 @@ module Huayu
   class TextAnalyzer
     HAN = /\p{Han}/
     ALNUM = /[A-Za-z0-9]/
+    DIGIT = /[0-9]/
     MAX_WORD = 8
     MERGE_SPAN = MAX_WORD
     TOKEN_KINDS = %i[word collocation measure_word character].freeze
@@ -98,6 +99,8 @@ module Huayu
         parts = specials.sort_by { |word| -word.length }.map do |word|
           head = word[0].match?(ALNUM) ? "(?<![A-Za-z0-9])" : ""
           tail = word[-1].match?(ALNUM) ? "(?![A-Za-z0-9])" : ""
+          head += "(?<![0-9][.,:])" if word[0].match?(DIGIT)
+          tail += "(?![.,:][0-9])" if word[-1].match?(DIGIT)
           "#{head}#{Regexp.escape(word)}#{tail}"
         end
 
@@ -175,8 +178,17 @@ module Huayu
       .to_set
       .freeze
     private_constant :TALLY_TAILS
-    COUNT_TAIL = /[\p{Nd}一二兩三四五六七八九十百千萬億幾每這那哪某整半多]\z/
+    COUNT_TAIL = /[\p{Nd}一二兩三四五六七八九十百千萬億幾每這那哪某整半多]\s*\z/
     private_constant :COUNT_TAIL
+    STOLEN_HEADS = {
+      %w[在家 裡] => %w[在 家裡],
+      %w[到家 裡] => %w[到 家裡],
+      %w[回家 裡] => %w[回 家裡],
+      %w[離家 裡] => %w[離 家裡]
+    }.freeze
+    private_constant :STOLEN_HEADS
+    CAR_SIDES = %w[內 外].to_set.freeze
+    private_constant :CAR_SIDES
 
     def tokenize(text, words)
       pattern = self.class.vocabulary[:mixed]
@@ -204,13 +216,31 @@ module Huayu
         second = tokens[index + 1]
         third = tokens[index + 2]
 
-        if kind != :literal &&
+        if (pieces = STOLEN_HEADS[[text, second&.last]])
+          out << [:char, pieces.first] << [:word, pieces.last]
+          index += 2
+        elsif kind != :literal &&
             second &&
             second[1] == "月初" &&
             MONTH_HEADS.include?(text) &&
             third &&
             DAY_TAILS.include?(third[1])
           out << [:word, "#{text}月"] << [:word, "初#{third[1]}"]
+          index += 3
+        elsif text == "離" && second && second[1] == "家" && third && third[1] == "裡"
+          out << [:char, "離"] << [:word, "家裡"]
+          index += 3
+        elsif text == "住口" && second && second[1] == "鼻" && out.last&.first == :char
+          out << [:word, "#{out.pop.last}住"] << [:word, "口鼻"]
+          index += 2
+        elsif text == "出" && second && second[1] == "車" && third && CAR_SIDES.include?(third[1])
+          out << [:char, "出"] << [:word, "車#{third[1]}"]
+          index += 3
+        elsif text == "後背" && second && second[1] == "包裝"
+          out << [:word, "後背包"] << [:char, "裝"]
+          index += 2
+        elsif text == "後" && second && second[1] == "背" && third && third[1] == "包裝"
+          out << [:word, "後背包"] << [:char, "裝"]
           index += 3
         elsif text == "媽" && second && second[1] == "祖廟"
           out << [:word, "媽祖"] << [:char, "廟"]
@@ -230,6 +260,12 @@ module Huayu
         elsif text == "一" && second && second[1] == "共有"
           out << [:word, "一共"] << [:char, "有"]
           index += 2
+        elsif text == "分" && second && second[1] == "開放" && !counted?(out.last)
+          out << [:word, "分開"] << [:char, "放"]
+          index += 2
+        elsif text == "天份" && counted?(out.last)
+          out << [:char, "天"] << [:char, "份"]
+          index += 1
         elsif text == "個人" && counted?(out.last)
           out << [:char, "個"] << [:char, "人"]
           index += 1

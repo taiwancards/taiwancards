@@ -59,6 +59,31 @@ RSpec.describe Huayu::SentenceWordLinker do
     expect(SentenceWord.where(sentence:, lexeme: talent)).not_to(exist)
   end
 
+  it "links a listed phrase that the segmentation splits or holds inside a longer word" do
+    calm = Lexeme.create!(kind: :word, text: "保持冷靜")
+    bag = Lexeme.create!(kind: :word, text: "避難包")
+    allow(described_class::PHRASES).to(receive(:value).and_return({"保持冷靜" => true, "避難包" => true}))
+    sentence = sentence!("保持冷靜，拿起緊急避難包。", %w[保持 冷靜 拿起 緊急避難包])
+    other = sentence!("天氣冷靜靜地下雨。", %w[天氣 冷 靜靜 地 下雨])
+
+    link!
+
+    expect(SentenceWord.where(sentence:).pluck(:lexeme_id)).to(include(calm.id, bag.id))
+    expect(SentenceWord.where(sentence: other, lexeme: [calm, bag])).not_to(exist)
+  end
+
+  it "links an ambiguous phrase only to the sentences chosen for it" do
+    valley = Lexeme.create!(kind: :word, text: "天祥")
+    allow(described_class::PHRASES).to(receive(:value).and_return({"天祥" => ["我們在天祥休息。"]}))
+    place = sentence!("我們在天祥休息。", %w[我們 在 天 祥 休息])
+    person = sentence!("文天祥是忠臣。", %w[文天祥 是 忠臣])
+
+    link!
+
+    expect(SentenceWord.where(sentence: place, lexeme: valley)).to(exist)
+    expect(SentenceWord.where(sentence: person, lexeme: valley)).not_to(exist)
+  end
+
   it "links a word only where its required context is met" do
     ability = Lexeme.create!(kind: :word, text: "才能")
     allow(described_class::EXCLUSIONS).to(receive(:value).and_return({"才能" => "才能(?:[，。]|出眾)"}))

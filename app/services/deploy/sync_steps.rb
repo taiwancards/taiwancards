@@ -440,7 +440,7 @@ module Deploy
       Step.new(
         name: "word_examples",
         task: "huayu:link_sentence_words",
-        paths: %w[huayu/example_exclusions.json],
+        paths: %w[huayu/example_exclusions.json huayu/example_phrases.json],
         code: %w[app/services/huayu/sentence_word_linker.rb]
       ),
       Step.new(

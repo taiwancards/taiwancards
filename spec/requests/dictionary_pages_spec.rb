@@ -162,6 +162,18 @@ RSpec.describe "Dictionary pages" do
       expect(response.body).to(include("to learn").or(include("учиться")))
     end
 
+    it "credits the agency in small print only where the source asks for it" do
+      SentenceProfile.create!(lexeme: sentence, source_ids: [source.id])
+      get("/sentences/#{sentence.to_param}")
+      expect(response.parsed_body.css("main a[target='_blank']").map(&:text)).not_to(include(source.name))
+
+      source.update!(slug: "mnd_safety_guide", name: "國防部《臺灣全民安全指引》", url: "https://prepare.mnd.gov.tw/")
+      get("/sentences/#{sentence.to_param}")
+      credit = response.parsed_body.at_css("main a[href='https://prepare.mnd.gov.tw/']")
+      expect(credit.text).to(eq("國防部《臺灣全民安全指引》"))
+      expect(credit["class"]).to(include("text-[0.625rem]"))
+    end
+
     it "sends an old numeric link to the public identifier" do
       get("/sentences/#{sentence.id}")
 
