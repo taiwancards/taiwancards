@@ -56,7 +56,7 @@ need() {
 
 r2_env() {
   need R2_ENDPOINT R2_ACCESS_KEY_ID R2_SECRET_ACCESS_KEY
-  [ -f "$SCRATCH/aws.ini" ] || printf '[default]\ns3 =\n    max_concurrent_requests = %s\n    max_queue_size = 10000\n' \
+  [ -f "$SCRATCH/aws.ini" ] || printf '[default]\ns3 =\n    max_concurrent_requests = %s\n' \
     "$CONCURRENCY" > "$SCRATCH/aws.ini"
   export AWS_CONFIG_FILE="$SCRATCH/aws.ini"
   export AWS_ACCESS_KEY_ID="$R2_ACCESS_KEY_ID"
