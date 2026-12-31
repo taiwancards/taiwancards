@@ -1,0 +1,43 @@
+- task = local_assigns.fetch(:task)
+- index = local_assigns.fetch(:index)
+- option_classes = "min-h-11 w-full rounded-lg border border-border px-3 py-2 text-left text-sm transition-colors hover:bg-muted"
+- tile_classes = "min-h-11 min-w-11 rounded-lg border border-border px-3 py-1.5 hover:bg-muted"
+
+li.min-w-0.space-y-3.rounded-xl.border.border-border.bg-card.p-4[
+  data-controller="course-task" data-course-task-kind-value=task.kind data-course-task-answer-value=task.answer.to_i
+  data-course-task-chunks-value=task.chunks&.to_json
+  data-course-task-right-label-value=t("course.right") data-course-task-wrong-label-value=t("course.wrong")
+  data-task-id="wenyan-#{index}" data-action="course-task:done->course-quiz#record" ]
+  .flex.items-start.gap-2
+    span.shrink-0.text-xs.tabular-nums.text-muted-foreground = "#{index + 1}."
+    .min-w-0.space-y-1
+      p = mark_script(task.question)
+      - if task.zh
+        p.text-xl.font-semibold lang="zh-TW" = mandarin_text(task.zh)
+  - case task.kind
+  - when "order"
+    .flex.min-h-11.flex-wrap.gap-2.rounded-lg.border.border-dashed.border-border.p-2 data-course-task-target="tray"
+    .flex.flex-wrap.gap-2
+      - task.order.each do |slot|
+        button.text-lg.font-medium class=tile_classes type="button" lang="zh-TW" data-course-task-target="chunk" data-slot=slot data-action="course-task#place" = task.chunks[slot]
+    .flex.gap-2.text-sm
+      button class=tile_classes type="button" data-action="course-task#check" = t("course.check")
+      button class=tile_classes type="button" data-action="course-task#reset" = t("course.again")
+  - when "pair"
+    .grid.grid-cols-2.gap-2
+      .space-y-2
+        - task.pairs.each_with_index do |(old, _new), slot|
+          button class="#{option_classes} text-lg" type="button" lang="zh-TW" data-course-task-target="left" data-slot=slot data-action="course-task#pickLeft" = old
+      .space-y-2
+        - task.order.each do |slot|
+          button class="#{option_classes} text-lg" type="button" lang="zh-TW" data-course-task-target="right" data-slot=slot data-action="course-task#pickRight" = task.pairs[slot].last
+  - else
+    .space-y-2
+      - task.options.each_with_index do |option, slot|
+        button class=option_classes type="button" data-course-task-target="option" data-slot=slot data-action="course-task#choose"
+          span lang=(task.language == "zh" ? "zh-TW" : "ru") class=("text-lg" if task.language == "zh") = option
+  p.text-sm aria-live="polite" data-course-task-target="feedback"
+  - if task.kind == "order"
+    p.text-xl.font-semibold.text-emerald-600 lang="zh-TW" data-course-task-target="solution" hidden=true = task.chunks.join
+  - if task.why
+    p.text-sm.leading-relaxed.text-muted-foreground data-course-task-target="note" hidden=true = mark_script(task.why)

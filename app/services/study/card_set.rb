@@ -581,16 +581,10 @@ module Study
     def sentence_fresh_ids(count)
       return [] if count <= 0
 
-      known = LexemeMemory.owned_by(@user).state_review.select(:lexeme_id)
       scope = unmet
-        .voiced_sentences
+        .where(id: readable_sentences.select(:sentence_id))
         .left_joins(:sentence_profile)
         .where("lexemes.meanings ? :locale", locale: Locales.key)
-        .where(id: SentenceWord.where(lexeme_id: known).select(:sentence_id))
-        .where(
-          "NOT EXISTS (SELECT 1 FROM sentence_words sw WHERE sw.sentence_id = lexemes.id " \
-            "AND sw.lexeme_id NOT IN (#{known.to_sql}))"
-        )
       ceiling = level_ceiling
       scope = scope.where("#{SentenceProfile::LEVEL_SQL} <= ?", ceiling) if ceiling
       scope
@@ -600,6 +594,16 @@ module Study
         .select { |sentence| Lexemes::Facets.for(sentence).intersect?(@facets) }
         .first(count)
         .map(&:id)
+    end
+
+    def readable_sentences
+      known = LexemeMemory.owned_by(@user).state_review.select(:lexeme_id)
+      SentenceWord
+        .where(lexeme_id: known, sentence_id: Lexeme.voiced_sentences.select(:id))
+        .group(:sentence_id)
+        .having(
+          "COUNT(*) = (SELECT COUNT(*) FROM sentence_words words WHERE words.sentence_id = sentence_words.sentence_id)"
+        )
     end
 
     def everyday_fresh_ids(count, except)

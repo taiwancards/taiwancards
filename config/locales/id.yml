@@ -4128,6 +4128,7 @@ id:
     empty: Koleksi kosakata kesehatan belum diimpor.
     folk_label: "dalam percakapan sehari-hari:"
     formal_label: "istilah medis:"
+    standard_label: "istilah yang lazim di Taiwan:"
     categories:
       body: Tubuh
       organs: Organ dan sistem tubuh
@@ -4139,6 +4140,33 @@ id:
       treatment: Pemeriksaan dan pengobatan
       people: Tenaga medis
       nhi: Asuransi kesehatan nasional (NHI)
+      bones: Tulang dan sendi
+      muscles: Otot
+      vessels: Jantung dan pembuluh darah
+      nerves: Otak dan saraf
+      viscera: Organ dalam dan kelenjar
+      tissues: Sel dan jaringan
+      physiology: Fisiologi
+      genetics: Biokimia dan genetika
+      microbes: Mikroba dan imunitas
+      pathology: Patologi
+      cardiology: Penyakit jantung dan paru
+      internal: "Pencernaan, ginjal, dan metabolisme"
+      neurology: Neurologi dan psikiatri
+      oncology: Tumor dan darah
+      infections: Infeksi
+      surgery: Bedah dan cedera
+      maternity: "Kehamilan, kesehatan wanita, pria, dan anak"
+      senses: "Kulit, mata, telinga, gigi"
+      tests: Pemeriksaan laboratorium
+      imaging: Pencitraan dan radioterapi
+      drugs: Obat
+      devices: Alat dan keperawatan
+      epidemiology: Kesehatan masyarakat dan riset
+      tcm: Pengobatan tradisional
+    terms:
+      title: Istilah dokter dan mahasiswa kedokteran
+      lede: "Dari anatomi sampai farmakologi, sesuai pemakaian di rumah sakit dan buku ajar Taiwan."
     diagrams:
       hospital: Rumah sakit khas Taiwan
       body: Tubuh manusia

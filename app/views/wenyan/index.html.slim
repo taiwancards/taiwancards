@@ -1,0 +1,50 @@
+- content_for(:title, t("wenyan.title"))
+
+.py-6.space-y-8
+  header.space-y-3
+    = render("shared/page_help", key: "wenyan", title: t("wenyan.title"))
+    p.max-w-3xl.leading-relaxed = t("wenyan.lede")
+    .max-w-3xl.space-y-1.rounded-xl.border.border-border.bg-card.p-4
+      p.text-lg lang="zh-TW" = mandarin_text(t("wenyan.definition"))
+      p.text-sm.leading-relaxed.text-muted-foreground = t("wenyan.definition_ru")
+
+  - @parts.each do |part, lessons|
+    section.space-y-3
+      .space-y-1
+        h2.text-lg.font-semibold = part.title
+        p.text-sm.text-muted-foreground = part.lede
+      .grid.gap-3 class="sm:grid-cols-2 lg:grid-cols-4"
+        - lessons.each do |lesson|
+          = link_to wenyan_lesson_path(id: lesson.slug), class: "flex min-h-11 min-w-0 flex-col gap-2 rounded-xl border border-border bg-card p-4 transition-colors hover:border-primary/50 hover:bg-muted" do
+            span.text-xs.tabular-nums.text-muted-foreground = t("wenyan.lesson", number: lesson.id)
+            span.text-2xl.font-semibold lang="zh-TW" = lesson.zh
+            span.font-medium.leading-snug = lesson.title
+            span.text-sm.leading-relaxed.text-muted-foreground = mark_script(lesson.lede)
+
+  section.space-y-3
+    .space-y-1
+      h2.text-lg.font-semibold = t("wenyan.school.title")
+      p.max-w-3xl.text-sm.leading-relaxed.text-muted-foreground = t("wenyan.school.lede")
+    ul.flex.flex-wrap.gap-x-4.gap-y-1.text-sm
+      - Huayu::WenyanLessons::SCHOOLS.each do |school|
+        li.flex.items-baseline.gap-2
+          span.wy-school lang="zh-TW" = t("wenyan.school.kinds.#{school}.short")
+          span.text-muted-foreground = mark_script(t("wenyan.school.kinds.#{school}.name"))
+    ol.wy-eras
+      - @eras.each do |era|
+        li.wy-era.space-y-3
+          .flex.flex-wrap.items-baseline.gap-x-2
+            h3.font-semibold lang="zh-TW" = era.zh
+            span.text-xs.text-muted-foreground = era.ru
+          = render("wenyan/school_texts", heading: t("wenyan.school.now"), texts: era.texts)
+          = render("wenyan/school_texts", heading: t("wenyan.school.earlier"), texts: era.earlier)
+
+  section.space-y-3
+    h2.text-lg.font-semibold = t("wenyan.where.title")
+    ul.grid.gap-3 class="sm:grid-cols-2 lg:grid-cols-4"
+      - t("wenyan.where.items").each do |item|
+        li.space-y-1.rounded-xl.border.border-border.bg-card.p-4
+          h3.font-medium = item[:title]
+          p.text-sm.leading-relaxed.text-muted-foreground = mark_script(item[:body])
+
+  = render("shared/related", key: "wenyan")

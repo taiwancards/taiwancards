@@ -1,0 +1,22 @@
+- rule = local_assigns.fetch(:rule)
+
+article.min-w-0.space-y-3.rounded-xl.border.border-border.bg-card.p-4
+  h3.text-base.font-semibold = mark_script(rule.title)
+  p.rounded-lg.bg-muted.px-3.py-2.font-medium = mark_script(rule.formula)
+  p.leading-relaxed = mark_script(rule.body)
+  ul.space-y-3
+    - rule.examples.each do |example|
+      li.space-y-0.5.border-l-2.border-border.pl-3
+        p.text-xl lang="zh-TW" = mandarin_text(example.zh)
+        p.pinyin.text-sm.text-muted-foreground lang="zh-Latn" = reading_text(example.pinyin)
+        p.text-sm.leading-relaxed.text-muted-foreground
+          = example.ru
+          - if example.source
+            =< tag.span(mark_script(example.source), class: "text-xs")
+  ol.oc-path.text-sm.leading-relaxed
+    li
+      span.font-medium = "#{t("old_chinese.path.wenyan")}: "
+      = mark_script(rule.wenyan)
+    li
+      span.font-medium = "#{t("old_chinese.path.now")}: "
+      = mark_script(rule.now)

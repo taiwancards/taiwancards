@@ -20,6 +20,13 @@ module Lexemes
     OFFICIAL_WEIGHT = 3
     UNUSED = [].freeze
 
+    WHOLE_GLOSS = 0
+    WHOLE_WORD = 1
+    PART = 2
+    ASIDE = /[（(][^）)]*[）)]/
+    GLOSS_BREAK = %r{[;,/；、，]}
+    ARTICLE = /\A(?:to|the|an?) /
+
     Result = Data.define(:lexeme, :tier)
 
     Page = Data.define(:results, :truncated) do
@@ -103,7 +110,9 @@ module Lexemes
       if parsed.han?
         branches << branch("lexemes.text LIKE :prefix", "lexemes.score NULLS LAST", 20 * depth, parsed)
         branches << branch("lexemes.text % :raw", "similarity(lexemes.text, :raw) DESC", 10 * depth, parsed)
+        branches << branch("lexemes.search_text LIKE :contains", "lexemes.score NULLS LAST", 40 * depth, parsed)
       elsif parsed.lower.length >= 2
+        branches << branch("lexemes.search_text ~* :word", "lexemes.score NULLS LAST", 100 * depth, parsed)
         branches << branch("lexemes.search_text ILIKE :contains", "lexemes.score NULLS LAST", 25 * depth, parsed)
       end
 
@@ -134,6 +143,7 @@ module Lexemes
         exact: exact_texts(parsed),
         prefix: "#{parsed.raw}%",
         contains: "%#{parsed.lower}%",
+        word: "\\m#{Regexp.escape(parsed.lower)}\\M",
         tokens: parsed.tokens.map { |token| Huayu::ReadingForms.reading_token(token) }.presence || [""]
       }
     end
@@ -145,6 +155,8 @@ module Lexemes
         .sort_by { |tier, lexeme|
           [
             tier,
+            tier == MEANING ? closeness(lexeme, parsed) : WHOLE_GLOSS,
+            lexeme.data.dig("med", "standard") ? 1 : 0,
             usage.fetch(lexeme.id, UNUSED),
             lexeme.score || Float::INFINITY,
             lexeme.text.length,
@@ -222,8 +234,29 @@ module Lexemes
     def meaning_hit?(lexeme, parsed)
       return false if parsed.lower.length < 2
 
-      glosses = lexeme.meanings.values + (lexeme.page_side? ? lexeme.page_meanings.values : [])
-      glosses.any? { |meaning| Array(meaning).join(" ").downcase.include?(parsed.lower) }
+      parsed.han? ? closeness(lexeme, parsed) == WHOLE_GLOSS : closeness(lexeme, parsed).present?
     end
+
+    def closeness(lexeme, parsed)
+      @closeness ||= {}
+      @closeness.fetch([lexeme.id, parsed.lower]) do |key|
+        @closeness[key] = closeness_of(glosses(lexeme), parsed.lower)
+      end
+    end
+
+    def closeness_of(glosses, query)
+      found = glosses.select { |gloss| gloss.include?(query) }
+      return if found.empty?
+      return WHOLE_GLOSS if found.any? { |gloss| terms(gloss).include?(query) }
+
+      found.any? { |gloss| gloss.match?(/(?<![[:alnum:]])#{Regexp.escape(query)}(?![[:alnum:]])/) } ? WHOLE_WORD : PART
+    end
+
+    def glosses(lexeme)
+      values = lexeme.meanings.values + (lexeme.page_side? ? lexeme.page_meanings.values : [])
+      values.map { |meaning| Array(meaning).join(" ").downcase }
+    end
+
+    def terms(gloss) = gloss.gsub(ASIDE, "").split(GLOSS_BREAK).map { |term| term.strip.sub(ARTICLE, "") }
   end
 end

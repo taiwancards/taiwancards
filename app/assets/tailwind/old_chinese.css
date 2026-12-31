@@ -1,0 +1,130 @@
+@layer components {
+  .oc-signs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.375rem;
+    border-radius: 0.75rem;
+    padding: 0.75rem;
+    color: oklch(0.24 0.03 60deg);
+  }
+
+  .oc-signs[data-material="bone"] {
+    background:
+      radial-gradient(
+        circle at 15% 20%,
+        oklch(0.86 0.06 78deg / 70%),
+        transparent 45%
+      ),
+      radial-gradient(
+        circle at 85% 80%,
+        oklch(0.82 0.07 72deg / 60%),
+        transparent 40%
+      ),
+      oklch(0.92 0.035 86deg);
+  }
+
+  .oc-signs[data-material="bronze"] {
+    background: linear-gradient(
+      160deg,
+      oklch(0.8 0.05 165deg),
+      oklch(0.7 0.06 150deg)
+    );
+  }
+
+  .oc-signs[data-material="bamboo"] {
+    background: linear-gradient(
+      to bottom,
+      oklch(0.72 0.08 82deg),
+      oklch(0.85 0.07 90deg) 20% 80%,
+      oklch(0.72 0.08 82deg)
+    );
+  }
+
+  .oc-sign {
+    display: inline-grid;
+    place-items: center;
+    min-width: 3rem;
+    min-height: 3.5rem;
+    border-radius: 0.375rem;
+    padding: 0.25rem;
+    font-size: 2rem;
+    line-height: 1.2;
+    cursor: pointer;
+  }
+
+  .oc-sign:hover,
+  .oc-sign.is-chosen {
+    background: oklch(1 0 0deg / 45%);
+  }
+
+  .oc-sign.is-disputed {
+    border-block-end: 0.125rem dashed oklch(0.45 0.12 30deg);
+  }
+
+  .oc-glyph {
+    width: auto;
+    height: 3rem;
+    max-width: 4rem;
+    object-fit: contain;
+    mix-blend-mode: multiply;
+  }
+
+  .oc-modern,
+  .show-modern_signs .oc-glyph {
+    display: none;
+  }
+
+  .show-modern_signs .oc-modern {
+    display: inline;
+  }
+
+  .oc-ladder {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: stretch;
+    gap: 0.5rem 1.5rem;
+  }
+
+  .oc-step {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.25rem;
+  }
+
+  .oc-step:not(:last-child)::after {
+    content: "→";
+    position: absolute;
+    inset-inline-end: -1.25rem;
+    top: 1.25rem;
+    color: var(--color-muted-foreground);
+  }
+
+  .oc-form {
+    width: 4rem;
+    height: 4rem;
+    border-radius: 0.375rem;
+    background: oklch(0.96 0.015 88deg);
+    color: oklch(0.24 0.03 60deg);
+    font-size: 3rem;
+    line-height: 4rem;
+    text-align: center;
+    object-fit: contain;
+  }
+
+  .oc-facts {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+    gap: 0.25rem 1rem;
+  }
+
+  .oc-sound {
+    font-family: "Noto Sans", var(--font-sans);
+  }
+
+  .oc-path li + li {
+    margin-block-start: 0.5rem;
+  }
+}

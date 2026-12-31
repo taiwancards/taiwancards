@@ -53,6 +53,8 @@ module RelatedHelper
     "culture" => %w[graded/taiwan festivals calendar everyday naturalization],
     "graded/taiwan" => %w[culture map festivals calendar],
     "graded/zhuyin" => %w[phrases everyday],
+    "wenyan" => %w[notices laws culture festivals],
+    "wenyan/living" => %w[notices laws notices/school everyday/admin],
     "phrases" => %w[everyday notices medicine games],
     "games" => %w[everyday/leisure everyday/slang phrases culture]
   }.freeze

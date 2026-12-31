@@ -346,4 +346,32 @@ RSpec.describe Lexemes::Search do
       expect(lexeme.meaning(:en)).to(eq("happiness"))
     end
   end
+
+  describe "a term typed in the reader's own language" do
+    def found(query) = described_class.new(user: nil).call(query).map { |result| result.lexeme.text }
+
+    before do
+      create(:lexeme, kind: :word, text: "測試外送", meanings: {"en" => "to deliver food", "ru" => "доставка"},
+                      data: {"freq_rank" => 5})
+      create(:lexeme, kind: :word, text: "測試左葉", meanings: {"en" => "left lobe (of the liver)"},
+                      data: {"freq_rank" => 9})
+      create(:lexeme, kind: :word, text: "測試肝臟", meanings: {"en" => "liver", "ja" => "肝臓；肝"})
+    end
+
+    it "puts the exact gloss before the word inside a gloss and the word before a piece of another word" do
+      expect(found("liver")).to(eq(%w[測試肝臟 測試左葉 測試外送]))
+    end
+
+    it "finds a Japanese term by its whole gloss" do
+      expect(found("肝臓")).to(eq(%w[測試肝臟]))
+    end
+
+    it "lists the usual form of a medical term before its variant" do
+      create(:lexeme, kind: :word, text: "測試甲像", meanings: {"en" => "test scan"},
+                      data: {"med" => {"standard" => "測試乙影像"}})
+      create(:lexeme, kind: :word, text: "測試乙影像", meanings: {"en" => "test scan"})
+
+      expect(found("test scan")).to(eq(%w[測試乙影像 測試甲像]))
+    end
+  end
 end

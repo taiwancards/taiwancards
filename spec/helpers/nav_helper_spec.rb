@@ -124,6 +124,14 @@ RSpec.describe NavHelper do
     I18n.with_locale(:ja) { expect(item_paths(as(learner).language_nav, "dictionary")).to(include(kanji_path)) }
   end
 
+  it "closes the Taiwan group with the other languages, in the Russian edition alone" do
+    section = -> (locale) { I18n.with_locale(locale) { group(as(learner).language_nav, "taiwan")[:sections].last } }
+
+    expect(section.call(:ru).label).to(eq(I18n.t("nav.menu.headings.other_languages", locale: :ru)))
+    expect(section.call(:ru).items.map(&:path)).to(eq([wenyan_path, old_chinese_path]))
+    (Locales::ALL - %w[ru]).each { |locale| expect(section.call(locale).items.map(&:path)).not_to(include(wenyan_path)) }
+  end
+
   it "offers calligraphy once there is something to read, with a tab for each page that has it" do
     expect(every_path(as(nil).language_nav)).not_to(include(calligraphy_path))
     use_calligraphy(calligraphy_fixture.except("works"))

@@ -59,6 +59,8 @@ module Huayu
 
       def naturalization?(text) = NATURALIZATION.include?(text)
 
+      def wenyan(text) = WenyanLessons.lessons.select { |lesson| lesson.about?(text) }
+
       def calligraphy?(text)
         Calligraphy.listed.include?("words") && Calligraphy.term_groups.any? { |group| group.terms.include?(text) }
       end

@@ -41,6 +41,7 @@ module ConnectionsHelper
           connection("calligraphy", t("nav.item_lede.calligraphy"), calligraphy_words_path)
         end
       ),
+      *wenyan_connections(text),
       (
         if Huayu::Connections.naturalization?(text)
           connection("naturalization", t("naturalization.title"), naturalization_path)
@@ -52,6 +53,14 @@ module ConnectionsHelper
   private
 
   def connection(section, label, path) = Connection.new(section: t("nav.#{section}"), label:, path:)
+
+  def wenyan_connections(text)
+    return [] unless Locales.wenyan?
+
+    Huayu::Connections.wenyan(text).map { |lesson|
+      connection("wenyan", "#{lesson.zh} · #{lesson.title}", wenyan_lesson_path(id: lesson.slug))
+    }
+  end
 
   def everyday_connections(lexeme)
     areas = Array(lexeme.data["placements"]).pluck("domain").uniq & Huayu::TaiwanEverydayImporter::DOMAINS

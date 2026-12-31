@@ -195,6 +195,8 @@ module Site
         cangjie_paths +
         pair_paths +
         calligraphy_paths +
+        wenyan_paths +
+        old_chinese_paths +
         course_paths +
         notice_paths +
         law_paths
@@ -203,6 +205,12 @@ module Site
     def calligraphy_paths
       Huayu::Calligraphy.listed.map { |page| page == "start" ? "/calligraphy" : "/calligraphy/#{page}" } +
         Huayu::Calligraphy.listed_scripts.map { |script| "/calligraphy/scripts/#{script}" }
+    end
+
+    def wenyan_paths = ["/wenyan", *Huayu::WenyanLessons.lessons.map { |lesson| "/wenyan/#{lesson.slug}" }]
+
+    def old_chinese_paths
+      ["/old-chinese", *Huayu::OldChineseLessons.lessons.map { |lesson| "/old-chinese/#{lesson.slug}" }]
     end
 
     def changelog_paths = Changelog.new.any? ? ["/changelog"] : []

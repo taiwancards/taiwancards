@@ -4138,6 +4138,7 @@ de:
     empty: Die Medizinsammlung ist noch nicht importiert.
     folk_label: "umgangssprachlich:"
     formal_label: "Fachbegriff:"
+    standard_label: "in Taiwan üblich:"
     categories:
       body: Der Körper
       organs: Organe und Organsysteme
@@ -4149,6 +4150,33 @@ de:
       treatment: Untersuchung und Behandlung
       people: Medizinisches Personal
       nhi: Staatliche Krankenversicherung (NHI)
+      bones: Knochen und Gelenke
+      muscles: Muskeln
+      vessels: Herz und Gefäße
+      nerves: Gehirn und Nerven
+      viscera: Innere Organe und Drüsen
+      tissues: Zellen und Gewebe
+      physiology: Physiologie
+      genetics: Biochemie und Genetik
+      microbes: Erreger und Immunsystem
+      pathology: Pathologie
+      cardiology: Herz- und Lungenkrankheiten
+      internal: "Verdauung, Nieren, Stoffwechsel"
+      neurology: Neurologie und Psychiatrie
+      oncology: Tumoren und Blut
+      infections: Infektionen
+      surgery: Chirurgie und Verletzungen
+      maternity: "Schwangerschaft, Frauen, Männer, Kinder"
+      senses: "Haut, Augen, Ohren, Zähne"
+      tests: Labor und Untersuchungen
+      imaging: Bildgebung und Strahlentherapie
+      drugs: Medikamente
+      devices: Geräte und Pflege
+      epidemiology: Öffentliche Gesundheit und Forschung
+      tcm: Traditionelle Medizin
+    terms:
+      title: Fachwortschatz für Ärzte und Studierende
+      lede: "Von Anatomie bis Pharmakologie, so wie die Wörter in taiwanischen Kliniken und Lehrbüchern stehen."
     diagrams:
       hospital: Ein typisches taiwanisches Krankenhaus
       body: Der menschliche Körper

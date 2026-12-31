@@ -1,0 +1,19 @@
+- sign = local_assigns.fetch(:sign)
+
+.space-y-3
+  .flex.items-start.justify-between.gap-3
+    .flex.items-center.gap-3
+      - if sign.glyph
+        = old_glyph(sign.glyph, sign.text, css: "oc-form")
+      .space-y-0.5
+        p.text-3xl.font-semibold lang="zh-TW" = sign.text
+        p.zhuyin lang="zh-TW" = reading_text(sign.zhuyin)
+        p.pinyin.text-sm.text-muted-foreground lang="zh-Latn" = reading_text(sign.pinyin)
+    button.wy-close type="button" data-action="wenyan-text#close" aria-label=t("wenyan.close")
+      = icon(:close, css: "size-5")
+  p.font-medium = mark_script(sign.ru)
+  - if sign.reads
+    p.text-sm = mark_script(t("old_chinese.inscription.reads", word: sign.reads))
+  - if sign.note
+    p.text-sm.leading-relaxed = mark_script(sign.note)
+  p.text-xs.text-muted-foreground = t("old_chinese.sure.#{sign.sure}")

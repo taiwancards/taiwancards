@@ -1,0 +1,14 @@
+- lesson = local_assigns.fetch(:lesson)
+
+section.space-y-3 data-controller="wenyan-pauses" data-wenyan-pauses-result-value=t("wenyan.pauses.result") data-wenyan-pauses-extra-value=t("wenyan.pauses.extra")
+  .space-y-1
+    h2.text-lg.font-semibold = t("wenyan.pauses.title")
+    p.max-w-3xl.text-sm.leading-relaxed.text-muted-foreground = t("wenyan.pauses.lede")
+  .space-y-4.rounded-xl.border.border-border.bg-card.p-4 class="sm:p-6"
+    .wy-pauses lang="zh-TW"
+      - wenyan_pauses(lesson).each do |char, pause|
+        button.wy-char type="button" aria-pressed="false" data-wenyan-pauses-target="char" data-pause=pause.to_s data-action="wenyan-pauses#toggle" = char
+    .flex.flex-wrap.items-center.gap-3
+      button.min-h-11.rounded-lg.bg-primary.px-4.text-sm.font-medium.text-primary-foreground type="button" data-action="wenyan-pauses#check" = t("wenyan.pauses.check")
+      button.min-h-11.rounded-lg.border.border-border.px-4.text-sm.font-medium type="button" data-action="wenyan-pauses#reset" class="hover:bg-muted" = t("wenyan.pauses.reset")
+      p.text-sm aria-live="polite" data-wenyan-pauses-target="verdict"

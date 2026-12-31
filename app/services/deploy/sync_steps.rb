@@ -23,6 +23,7 @@ module Deploy
       huayu/naer_terms.json
       huayu/taiwan_everyday.json
       huayu/medicine.json
+      huayu/medical_terms.json
       huayu/games.json
       huayu/song_vocabulary.json
       huayu/no_segment.json
@@ -35,6 +36,7 @@ module Deploy
       medicine
       games
       naer_terms
+      medical_terms
       common_words
       places
       song_vocabulary
@@ -148,6 +150,12 @@ module Deploy
         task: "huayu:import_naer",
         paths: %w[huayu/naer_terms.json],
         code: %w[app/services/huayu/naer_term_importer.rb]
+      ),
+      Step.new(
+        name: "medical_terms",
+        task: "huayu:import_medical_terms",
+        paths: %w[huayu/medical_terms.json],
+        code: %w[app/services/huayu/medical_term_importer.rb]
       ),
       Step.new(
         name: "grammar",

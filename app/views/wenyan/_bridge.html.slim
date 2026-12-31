@@ -1,0 +1,23 @@
+- bridge = local_assigns.fetch(:bridge)
+- readings = local_assigns[:readings]
+- fresh = local_assigns[:fresh]
+- words = local_assigns[:words]
+- kept = bridge.new.flat_map { |token| token.from.to_a }.to_set
+
+.wy-bridge data-controller="wenyan-bridge" data-action="mouseleave->wenyan-bridge#rest"
+  svg.wy-arrows aria-hidden="true" data-wenyan-bridge-target="arrows"
+  .wy-row.wy-old lang="zh-TW"
+    - bridge.old.each_with_index do |token, index|
+      - word = words && token.id && words[token.id]
+      - options = {class: class_names("wy-token", "is-gone" => kept.exclude?(index)), data: {role: token.role, index:, wenyan_bridge_target: "old", action: "mouseenter->wenyan-bridge#light focus->wenyan-bridge#light"}}
+      - if word
+        - options[:type] = "button"
+        - options[:data].merge!(word: word.id, wenyan_text_target: "word", action: "#{options[:data][:action]} click->wenyan-text#open click->wenyan-bridge#light")
+      = content_tag(word ? :button : :span, options) do
+        - if word
+          span.wy-gloss lang="ru" = word.ru
+        = readings && readings[index].present? ? zhuyin_ruby(token.text, readings[index]) : token.text
+  .wy-row.wy-new lang="zh-TW"
+    - bridge.new.each_with_index do |token, index|
+      span.wy-token class=("is-added" if token.from.blank?) data-role=token.role data-from=token.from.to_a.join(",") data-wenyan-bridge-target="new" data-action="mouseenter->wenyan-bridge#light click->wenyan-bridge#light"
+        = fresh && fresh[index].present? ? zhuyin_ruby(token.text, fresh[index]) : token.text

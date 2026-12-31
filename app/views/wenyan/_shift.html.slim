@@ -1,0 +1,11 @@
+- word = local_assigns.fetch(:word)
+
+span.wy-shift
+  span.text-lg.font-semibold lang="zh-TW" = word.text
+  span.wy-was
+    span.wy-when = t("wenyan.then")
+    = mark_script(word.shift.was)
+  span aria-hidden="true" →
+  span.wy-is
+    span.wy-when = t("wenyan.today")
+    = mark_script(word.shift.now)

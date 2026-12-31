@@ -4,7 +4,7 @@ require "rails_helper"
 
 RSpec.describe "Sections that arrive when they are opened" do
   def collected(kind, rows)
-    Collection.create!(kind:, name: kind.to_s).tap do |collection|
+    Collection.create!(kind:, name: "Taiwan #{kind}").tap do |collection|
       collection.add_lexemes(rows.map { |text, data| create(:lexeme, text:, data:).id })
     end
   end

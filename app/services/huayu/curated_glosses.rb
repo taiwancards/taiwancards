@@ -7,6 +7,7 @@ module Huayu
     PATHS = %w[
       huayu/taiwan_everyday.json
       huayu/medicine.json
+      huayu/medical_terms.json
       huayu/games.json
       huayu/taiwan_places.json
     ].freeze

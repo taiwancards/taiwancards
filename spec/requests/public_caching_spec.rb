@@ -54,6 +54,10 @@ RSpec.describe "Public caching" do
       "/characters/:text" => "/characters/#{CGI.escape("學")}",
       "/sentences/:id" => nil,
       "/kanji" => "/ja/kanji",
+      "/wenyan" => "/ru/wenyan",
+      "/wenyan/:id" => "/ru/wenyan/gong-wen",
+      "/old-chinese" => "/ru/old-chinese",
+      "/old-chinese/:id" => "/ru/old-chinese/rain",
       "/laws/:topic" => "/laws/work",
       "/map/card" => "/map/card?name=#{CGI.escape("學校")}"
     }

@@ -4245,6 +4245,7 @@ en:
     empty: The medicine collection has not been imported yet.
     folk_label: "in everyday speech:"
     formal_label: "medical term:"
+    standard_label: "usual term in Taiwan:"
     categories:
       body: The body
       organs: Organs and systems
@@ -4256,6 +4257,33 @@ en:
       treatment: Tests and treatment
       people: Medical staff
       nhi: National Health Insurance
+      bones: Bones and joints
+      muscles: Muscles
+      vessels: Heart and vessels
+      nerves: Brain and nerves
+      viscera: Internal organs and glands
+      tissues: Cells and tissues
+      physiology: Physiology
+      genetics: Biochemistry and genetics
+      microbes: Microbes and immunity
+      pathology: Pathology
+      cardiology: Heart and lung diseases
+      internal: "Digestion, kidneys and metabolism"
+      neurology: Neurology and psychiatry
+      oncology: Tumors and blood
+      infections: Infections
+      surgery: Surgery and injuries
+      maternity: "Pregnancy, women, men, children"
+      senses: "Skin, eyes, ears, teeth"
+      tests: Laboratory tests
+      imaging: Imaging and radiotherapy
+      drugs: Drugs
+      devices: Equipment and nursing
+      epidemiology: Public health and research
+      tcm: Traditional medicine
+    terms:
+      title: Terms of doctors and students
+      lede: "From anatomy to pharmacology, in the forms used in Taiwanese hospitals and textbooks."
     diagrams:
       hospital: A typical Taiwanese hospital
       body: The human body

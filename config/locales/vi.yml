@@ -4163,6 +4163,7 @@ vi:
     empty: Bộ sưu tập y tế chưa được nhập.
     folk_label: "trong khẩu ngữ:"
     formal_label: "thuật ngữ y học:"
+    standard_label: "ở Đài Loan thường dùng:"
     categories:
       body: Cơ thể
       organs: Cơ quan và hệ thống
@@ -4174,6 +4175,33 @@ vi:
       treatment: Xét nghiệm và điều trị
       people: Nhân viên y tế
       nhi: Bảo hiểm Y tế Toàn dân
+      bones: Xương và khớp
+      muscles: Cơ
+      vessels: Tim và mạch máu
+      nerves: Não và thần kinh
+      viscera: Nội tạng và các tuyến
+      tissues: Tế bào và mô
+      physiology: Sinh lý học
+      genetics: Hóa sinh và di truyền
+      microbes: Vi sinh và miễn dịch
+      pathology: Bệnh học
+      cardiology: Bệnh tim và phổi
+      internal: "Tiêu hóa, thận và chuyển hóa"
+      neurology: Thần kinh và tâm thần
+      oncology: Ung bướu và huyết học
+      infections: Bệnh truyền nhiễm
+      surgery: Ngoại khoa và chấn thương
+      maternity: "Thai sản, phụ khoa, nam khoa, nhi khoa"
+      senses: "Da, mắt, tai mũi họng, răng"
+      tests: Xét nghiệm
+      imaging: Chẩn đoán hình ảnh và xạ trị
+      drugs: Thuốc
+      devices: Thiết bị và điều dưỡng
+      epidemiology: Y tế công cộng và nghiên cứu
+      tcm: Y học cổ truyền
+    terms:
+      title: Thuật ngữ của bác sĩ và sinh viên y
+      lede: "Từ giải phẫu đến dược lý, đúng như cách bệnh viện và giáo trình Đài Loan dùng."
     diagrams:
       hospital: Một bệnh viện Đài Loan điển hình
       body: Cơ thể người

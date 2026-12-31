@@ -9,6 +9,8 @@ class MedicineController < ApplicationController
   deferred_parts :part
   helper_method :words_of
   CATEGORIES = Huayu::MedicineImporter::CATEGORIES
+  SPECIALTIES = Huayu::MedicalTermImporter::SECTIONS
+  CATEGORY = Arel.sql("lexemes.data -> 'med' ->> 'category'")
   STATION = /data-station="([^"]+)"/
 
   before_action :load_contents
@@ -36,30 +38,38 @@ class MedicineController < ApplicationController
   def visibility = Lexeme.visibility_key(current_user)
 
   def load_contents
-    @collection = Collection.curated.find_by(kind: :medicine)
+    @collection = collection_of(Huayu::MedicineImporter)
     @lexeme_ids, @sections = ContentCache.fetch("medicine/contents", visibility) do
-      rows = words.pluck(Arel.sql("lexemes.id"), Arel.sql("lexemes.data -> 'med' ->> 'category'"))
-      [rows.map(&:first), rows.map(&:last).tally.slice(*CATEGORIES)]
+      [words.pluck(:id), sizes(words, CATEGORIES).merge(sizes(terms, SPECIALTIES))]
     end
   end
 
-  def words
-    return Lexeme.none if @collection.nil?
+  def collection_of(importer) = Collection.curated.find_by(kind: :medicine, name: importer::COLLECTION)
 
-    @collection.lexemes.visible_to(current_user).order(Arel.sql("collection_items.position"))
+  def words = listed(@collection)
+
+  def terms = listed(collection_of(Huayu::MedicalTermImporter))
+
+  def listed(collection)
+    return Lexeme.none if collection.nil?
+
+    collection.lexemes.visible_to(current_user).order(Arel.sql("collection_items.position"))
   end
+
+  def sizes(lexemes, categories) = lexemes.pluck(CATEGORY).tally.slice(*categories)
 
   def load_words = @by_text ||= words.index_by(&:text)
 
   def words_of(category)
     shared_partial("medicine/words", category, visibility, shared: current_user.nil?) do
-      lexemes = words.where("lexemes.data -> 'med' ->> 'category' = ?", category).to_a
-      @by_text = words.where(text: lexemes.filter_map { |lexeme| pair_text(lexeme) }).index_by(&:text)
+      source = SPECIALTIES.include?(category) ? terms : words
+      lexemes = source.where("lexemes.data -> 'med' ->> 'category' = ?", category).to_a
+      @by_text = source.where(text: lexemes.filter_map { |lexeme| pair_text(lexeme) }).index_by(&:text)
       {lexemes:}
     end
   end
 
-  def pair_text(lexeme) = lexeme.data["med"].to_h.values_at("folk", "formal").compact.first
+  def pair_text(lexeme) = lexeme.data["med"].to_h.values_at("folk", "formal", "standard").compact.first
 
   def cards_for(texts)
     load_words

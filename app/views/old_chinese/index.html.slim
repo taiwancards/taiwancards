@@ -1,0 +1,19 @@
+- content_for(:title, t("old_chinese.title"))
+
+.py-6.space-y-8
+  header.space-y-3
+    = render("shared/page_help", key: "old_chinese", title: t("old_chinese.title"))
+    p.max-w-3xl.leading-relaxed = mark_script(t("old_chinese.lede"))
+    p.max-w-3xl.leading-relaxed = mark_script(t("old_chinese.difference"))
+
+  .grid.gap-3 class="sm:grid-cols-2 lg:grid-cols-3"
+    - @lessons.each do |lesson|
+      = link_to old_chinese_lesson_path(id: lesson.slug), class: "flex min-h-11 min-w-0 flex-col gap-2 rounded-xl border border-border bg-card p-4 transition-colors hover:border-primary/50 hover:bg-muted" do
+        span.text-xs.text-muted-foreground
+          span lang="zh-TW" = lesson.era["zh"]
+          = " · #{lesson.era["ru"]}"
+        span.text-2xl.font-semibold lang="zh-TW" = lesson.zh
+        span.font-medium.leading-snug = lesson.title
+        span.text-sm.leading-relaxed.text-muted-foreground = mark_script(lesson.lede)
+
+  p = link_to t("old_chinese.to_wenyan"), wenyan_path, class: "inline-flex min-h-11 items-center text-primary underline-offset-4 hover:underline"

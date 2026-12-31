@@ -4,6 +4,8 @@
 @import "../stylesheets/fonts.css";
 @import "./calligraphy.css";
 @import "./cangjie.css";
+@import "./wenyan.css";
+@import "./old_chinese.css";
 @import "./print_mark.css";
 @import "./character_sheet.css";
 

@@ -6,8 +6,14 @@ search:
   exclude: ["*.svg", "*.opus", "*.png", "*.webp"]
 ignore_missing:
   - "{number,date,errors}.*"
-  - "{kanji_bridge,han_viet}.*"
+  - "{kanji_bridge,han_viet,wenyan,old_chinese}.*"
   - "character_sheet.bridge*"
+  - layers.{literal,modern_signs}
+  - "nav.{wenyan,old_chinese}"
+  - "nav.item_lede.{wenyan,old_chinese}"
+  - nav.menu.headings.other_languages
+  - "nav.menu.{items,short}.{wenyan,old_chinese}"
+  - page_help.{wenyan,old_chinese}_html
   - cangjie_lessons.tasks.japan
 ignore_inconsistent_interpolations:
   - "*.one"

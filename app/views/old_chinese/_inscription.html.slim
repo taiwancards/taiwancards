@@ -1,0 +1,43 @@
+- lesson = local_assigns.fetch(:lesson)
+
+section.space-y-4 data-controller="layers wenyan-text" data-action="keydown.esc@document->wenyan-text#close click@document->wenyan-text#outside"
+  .flex.flex-wrap.items-center.justify-between.gap-3
+    h2.text-lg.font-semibold = t("old_chinese.inscription.title")
+    - if lesson.pictured?
+      = render("shared/layer_button", layer: "modern_signs")
+  p.max-w-3xl.text-sm.leading-relaxed.text-muted-foreground = t("old_chinese.inscription.#{lesson.pictured? ? "pictured" : "plain"}")
+  - if lesson.object
+    .space-y-2
+      p.font-medium = mark_script(lesson.object.name)
+      dl.oc-facts.text-sm
+        - lesson.object.facts.each do |fact, value|
+          dt.text-muted-foreground = t("old_chinese.object.#{fact}")
+          dd = mark_script(value)
+
+  .grid.items-start.gap-4 class="lg:grid-cols-[minmax(0,1fr)_20rem]"
+    ol.min-w-0.space-y-4
+      - lesson.lines.each_with_index do |line, index|
+        - part = lesson.part_at(index)
+        li.min-w-0.space-y-3.rounded-xl.border.border-border.bg-card.p-4
+          - if part && part.lines.first == index
+            p.text-sm.font-medium
+              span lang="zh-TW" = part.zh
+              = " · #{part.ru}"
+          .oc-signs data-material=lesson.material lang="zh-TW"
+            - line.signs.each do |sign|
+              button.oc-sign type="button" class=("is-disputed" if sign.disputed?) data-word=sign.id data-wenyan-text-target="word" data-action="wenyan-text#open"
+                = old_sign_face(sign)
+          p.text-xl lang="zh-TW" = mandarin_text(line.modern)
+          p.leading-relaxed = line.ru
+          - if line.other
+            .space-y-1.border-l-2.border-border.pl-3.text-sm.leading-relaxed
+              p
+                span.font-medium = "#{t("old_chinese.inscription.other")}: "
+                = mark_script(line.other.ru)
+              p.text-muted-foreground = mark_script(line.other.why)
+    aside.wy-panel.rounded-xl.border.border-border.bg-card.p-4 data-wenyan-text-target="panel" aria-live="polite"
+      p.text-sm.text-muted-foreground = t("old_chinese.inscription.empty")
+
+  - lesson.signs.each do |sign|
+    template data-wenyan-text-target="card" data-word=sign.id
+      = render("old_chinese/sign", sign:)

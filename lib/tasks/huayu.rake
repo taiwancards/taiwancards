@@ -298,6 +298,7 @@ namespace(:huayu) do
         "huayu:import_readings",
         "huayu:import_everyday",
         "huayu:import_medicine",
+        "huayu:import_medical_terms",
         "huayu:import_games",
         "huayu:import_common_words",
         "huayu:repair_homonyms",
@@ -369,6 +370,12 @@ namespace(:huayu) do
   task(import_medicine: :environment) do
     result = Huayu::MedicineImporter.new.call
     puts("Taiwan medicine: #{result.imported} imported, #{result.skipped} skipped, #{result.dropped} unlisted")
+  end
+
+  desc("Import the medical terms of Taiwanese doctors, laboratories and pharmacies")
+  task(import_medical_terms: :environment) do
+    result = Huayu::MedicalTermImporter.new.call
+    puts("medical terms: #{result.total} read, #{result.created} added, #{result.updated} refreshed")
   end
 
   desc("Import Taiwan board game, mahjong, xiangqi and go vocabulary")

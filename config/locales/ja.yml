@@ -4127,6 +4127,7 @@ ja:
     empty: 医療の語彙はまだ取り込まれていません。
     folk_label: 日常会話では：
     formal_label: 医学用語：
+    standard_label: "台湾での一般的な言い方："
     categories:
       body: からだ
       organs: 臓器と器官系
@@ -4138,6 +4139,33 @@ ja:
       treatment: 検査と治療
       people: 医療スタッフ
       nhi: 全民健康保険（健保）
+      bones: 骨と関節
+      muscles: 筋肉
+      vessels: 心臓と血管
+      nerves: 脳と神経
+      viscera: 内臓と腺
+      tissues: 細胞と組織
+      physiology: 生理学
+      genetics: 生化学と遺伝
+      microbes: 微生物と免疫
+      pathology: 病理学
+      cardiology: 心臓と肺の病気
+      internal: 消化器・腎臓・代謝
+      neurology: 神経内科と精神科
+      oncology: 腫瘍と血液
+      infections: 感染症
+      surgery: 外科とけが
+      maternity: 妊娠・婦人科・泌尿器・小児
+      senses: 皮膚・目・耳・歯
+      tests: 検査
+      imaging: 画像診断と放射線治療
+      drugs: 薬
+      devices: 医療機器と看護
+      epidemiology: 公衆衛生と研究
+      tcm: 伝統医学
+    terms:
+      title: 医師・医学生の用語
+      lede: 解剖学から薬理学まで、台湾の病院や教科書で使われている形で収録しています。
     diagrams:
       hospital: 台湾の一般的な病院
       body: 人体

@@ -18,6 +18,8 @@ module Admin
       "starter_lessons" => Resolver.new(key: :slug, lookup: :starter_lessons),
       "exams" => Resolver.new(key: :slug, lookup: :exam_papers),
       "cangjie_lessons" => Resolver.new(key: :id, lookup: :cangjie_lessons),
+      "wenyan" => Resolver.new(key: :id, lookup: :wenyan_lessons),
+      "old_chinese" => Resolver.new(key: :id, lookup: :old_chinese_lessons),
       "notices" => Resolver.new(key: :situation, lookup: :notice_situations),
       "phrases" => Resolver.new(key: :scene, lookup: :phrase_scenes),
       "word_pairs" => Resolver.new(key: :id, lookup: :word_pairs),
@@ -115,6 +117,10 @@ module Admin
     end
 
     def cangjie_lessons(keys) = keys.index_with { |slug| Huayu::CangjieLessons.find(slug)&.title_for(locale) }
+
+    def wenyan_lessons(keys) = keys.index_with { |slug| Huayu::WenyanLessons.find(slug)&.zh }
+
+    def old_chinese_lessons(keys) = keys.index_with { |slug| Huayu::OldChineseLessons.find(slug)&.zh }
 
     def notice_situations(keys)
       keys.index_with do |situation|

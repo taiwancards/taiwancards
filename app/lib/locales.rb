@@ -15,7 +15,8 @@ module Locales
   HAN_PROSE = %w[ja].freeze
   OWN_SENTENCES_ONLY = %w[ja].freeze
   KANJI_READERS = %w[ja].freeze
-  KANJI_BRIDGE = %w[/kanji].freeze
+  WENYAN_READERS = %w[ru].freeze
+  EDITIONS = {"/kanji" => KANJI_READERS, "/wenyan" => WENYAN_READERS, "/old-chinese" => WENYAN_READERS}.freeze
   HAN_VIET_READERS = %w[vi].freeze
   COUNTRIES = {
     "VN" => "vi",
@@ -36,7 +37,12 @@ module Locales
 
   def han_viet?(locale = I18n.locale) = HAN_VIET_READERS.include?(locale.to_s)
 
-  def serves?(path, locale) = KANJI_BRIDGE.exclude?(path) || kanji_bridge?(locale)
+  def wenyan?(locale = I18n.locale) = WENYAN_READERS.include?(locale.to_s)
+
+  def serves?(path, locale)
+    _section, readers = EDITIONS.find { |section, _readers| path == section || path.start_with?("#{section}/") }
+    readers.nil? || readers.include?(locale.to_s)
+  end
 
   def key(locale = I18n.locale) = KEYS.fetch(locale.to_s, locale.to_s)
 
@@ -107,7 +113,8 @@ module Locales
   end
 
   def alternates(url)
-    ALL.index_with { |code| swap(url, code) }
+    path = strip(split_origin(url.to_s).last.split("?").first)
+    ALL.select { |code| serves?(path, code) }.index_with { |code| swap(url, code) }
   end
 
   BARE = %r{\A/(?:up|auth|audio|manifest|\.well-known|configurations|assets|rails|locale|time_zone|sitemap|sitemaps|

@@ -1,0 +1,81 @@
+- content_for(:title, "#{@lesson.zh} · #{@lesson.title}")
+
+.py-6.space-y-8
+  nav.text-sm aria-label=t("nav.up")
+    = link_to "← #{t("old_chinese.title")}", old_chinese_path, class: "inline-flex min-h-11 items-center text-muted-foreground hover:text-foreground mouse:min-h-0"
+
+  header.space-y-2
+    p.text-xs.text-muted-foreground
+      span lang="zh-TW" = @lesson.era["zh"]
+      = " · #{@lesson.era["ru"]}"
+    h1.text-3xl.font-bold lang="zh-TW" = @lesson.zh
+    p.text-lg.font-medium = @lesson.title
+    .max-w-3xl.space-y-2.leading-relaxed
+      - @lesson.about.each do |paragraph|
+        p = mark_script(paragraph)
+
+  = render("old_chinese/inscription", lesson: @lesson)
+
+  - if @lesson.script.any?
+    section.space-y-3
+      .space-y-1
+        h2.text-lg.font-semibold = t("old_chinese.script.title")
+        p.max-w-3xl.text-sm.leading-relaxed.text-muted-foreground = t("old_chinese.script.lede")
+      .grid.gap-4 class="lg:grid-cols-2"
+        - @lesson.script.each do |ladder|
+          article.min-w-0.space-y-3.rounded-xl.border.border-border.bg-card.p-4
+            h3.font-semibold
+              span lang="zh-TW" = ladder.text
+              = " · #{ladder.ru}"
+            ol.oc-ladder
+              - ladder.forms.each do |form|
+                li.oc-step
+                  = old_form(form, ladder.text)
+                  span.text-xs.text-muted-foreground lang="zh-TW" = form.era
+            p.text-sm.leading-relaxed = mark_script(ladder.story)
+
+  - if @lesson.rhymes.any?
+    section.space-y-3
+      .space-y-1
+        h2.text-lg.font-semibold = t("old_chinese.rhymes.title")
+        p.max-w-3xl.text-sm.leading-relaxed.text-muted-foreground = t("old_chinese.rhymes.lede")
+      .grid.gap-4 class="lg:grid-cols-2"
+        - @lesson.rhymes.each do |rhyme|
+          article.min-w-0.space-y-3.rounded-xl.border.border-border.bg-card.p-4
+            .overflow-x-auto
+              table.w-full.text-left
+                thead
+                  tr.text-xs.text-muted-foreground
+                    th.py-1.font-normal = t("old_chinese.rhymes.word")
+                    th.py-1.font-normal = t("old_chinese.rhymes.old")
+                    th.py-1.font-normal = t("old_chinese.rhymes.now")
+                tbody
+                  - rhyme.words.each do |word|
+                    tr.border-t.border-border
+                      th.py-2.text-xl.font-semibold lang="zh-TW" = word
+                      td.oc-sound = rhyme.old[word]
+                      td lang="zh-Latn" = rhyme.now[word]
+            p.text-sm.leading-relaxed = mark_script(rhyme.note)
+            p.text-xs.text-muted-foreground = t("old_chinese.rhymes.system", name: rhyme.system)
+
+  section.space-y-3
+    h2.text-lg.font-semibold = t("wenyan.grammar")
+    .grid.gap-4 class="lg:grid-cols-2"
+      - @lesson.grammar.each do |rule|
+        = render("old_chinese/rule", rule:)
+
+  section.space-y-3 data-controller="course-quiz" data-course-quiz-total-value=@lesson.tasks.size
+    .flex.items-center.justify-between.gap-3
+      h2.text-lg.font-semibold = t("wenyan.tasks.title")
+      span.text-sm.tabular-nums.text-muted-foreground data-course-quiz-target="tally"
+    ol.grid.items-start.gap-3 class="lg:grid-cols-2"
+      - @lesson.tasks.each_with_index do |task, index|
+        = render("wenyan/task", task:, index:)
+
+  nav.flex.justify-between.gap-3.text-sm aria-label=t("nav.neighbors")
+    - if @previous
+      = link_to "← #{@previous.zh}", old_chinese_lesson_path(id: @previous.slug), class: "inline-flex min-h-11 items-center text-muted-foreground hover:text-foreground"
+    - else
+      span
+    - if @next
+      = link_to "#{@next.zh} →", old_chinese_lesson_path(id: @next.slug), class: "inline-flex min-h-11 items-center text-muted-foreground hover:text-foreground"

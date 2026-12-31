@@ -1,0 +1,13 @@
+.space-y-1
+  h4.text-xs.font-medium.text-muted-foreground = local_assigns.fetch(:heading)
+  ul.space-y-1.text-sm
+    - local_assigns.fetch(:texts).each do |text|
+      - lesson = wenyan_school_lesson(text)
+      li.flex.flex-wrap.items-baseline.gap-x-2 lang="zh-TW"
+        - if lesson
+          = link_to text["zh"], wenyan_lesson_path(id: lesson.slug), class: "inline-flex min-h-11 items-center font-medium underline underline-offset-4 hover:no-underline mouse:min-h-0"
+        - else
+          span = text["zh"]
+        span.text-xs.text-muted-foreground = text["author"]
+        - Array(text["schools"]).each do |school|
+          abbr.wy-school title=t("wenyan.school.kinds.#{school}.name") = t("wenyan.school.kinds.#{school}.short")

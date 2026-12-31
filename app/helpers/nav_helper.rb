@@ -225,8 +225,20 @@ module NavHelper
         :papers,
         menu_item(:book, :notices, notices_path),
         menu_item(:book, :laws, laws_path)
-      )
-    ]
+      ),
+      (menu_section(:other_languages, wenyan_item, old_chinese_item) if Locales.wenyan?)
+    ].compact
+  end
+
+  def wenyan_item
+    lessons = Huayu::WenyanLessons.lessons
+    menu_item(:book, :wenyan, wenyan_path, inner: lessons.map { |lesson| wenyan_lesson_path(id: lesson.slug) })
+  end
+
+  def old_chinese_item
+    lessons = Huayu::OldChineseLessons.lessons
+    inner = lessons.map { |lesson| old_chinese_lesson_path(id: lesson.slug) }
+    menu_item(:book, :old_chinese, old_chinese_path, inner:)
   end
 
   def profile_sections

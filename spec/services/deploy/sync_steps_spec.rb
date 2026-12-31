@@ -54,6 +54,7 @@ RSpec.describe Deploy::SyncSteps do
       medicine
       games
       naer_terms
+      medical_terms
       common_words
       places
       song_vocabulary
@@ -161,6 +162,7 @@ RSpec.describe Deploy::SyncSteps do
       medicine
       games
       naer_terms
+      medical_terms
       common_words
       places
       song_vocabulary
@@ -201,6 +203,7 @@ RSpec.describe Deploy::SyncSteps do
       medicine
       games
       naer_terms
+      medical_terms
       grammar
       common_words
       places

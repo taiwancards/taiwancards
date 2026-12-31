@@ -1,0 +1,27 @@
+- lesson = local_assigns.fetch(:lesson)
+- scripts = wenyan_scripts(lesson)
+
+section.space-y-3 data-controller="wenyan-sheet" data-wenyan-sheet-failed-value=t("wenyan.sheet.failed")
+  - if lesson.letter
+    .wy-letter lang="zh-TW"
+      - lesson.letter.each_with_index do |row, index|
+        p class=("wy-letter-head" if index.zero?) = mandarin_text(row)
+    p.max-w-3xl.text-sm.leading-relaxed.text-muted-foreground = t("wenyan.sheet.letter")
+  - else
+    .wy-sheet data-material=lesson.material
+      p.wy-column lang="zh-TW" data-wenyan-sheet-target="text" = wenyan_columns(lesson)
+    .flex.flex-wrap.items-center.gap-2 hidden=scripts.one?
+      - scripts.each do |script, font|
+        button.wy-script[
+          type="button" aria-pressed=(script == "regular").to_s data-wenyan-sheet-target="script" data-script=script
+          data-url=font&.url data-family=font&.family data-bytes=font&.bytes data-first=(script == scripts.first.first).to_s
+          data-action="wenyan-sheet#choose" ]
+          = t("wenyan.sheet.names.#{script}")
+          - if font
+            span.text-xs.text-muted-foreground = file_size(font.megabytes)
+      progress.h-2.w-32 max="1" value="0" hidden=true aria-label=t("han_fonts.loading") data-wenyan-sheet-target="progress"
+      span.text-sm.text-muted-foreground role="status" data-wenyan-sheet-target="status"
+    .max-w-3xl.space-y-1.text-sm.leading-relaxed.text-muted-foreground
+      p = t("wenyan.sheet.materials.#{lesson.material}")
+      - scripts.map(&:first).each do |script|
+        p hidden=(script != "regular") data-wenyan-sheet-target="note" data-script=script = wenyan_sheet_note(lesson, script)

@@ -39,6 +39,8 @@ module Huayu
       huayu/song_vocabulary.json
       huayu/cangjie_index.json
       huayu/cangjie_lessons.json
+      huayu/wenyan_lessons.json
+      huayu/old_chinese_lessons.json
       huayu/course_cast.json
       huayu/course_countries.json
       huayu/course_order_extras.json
