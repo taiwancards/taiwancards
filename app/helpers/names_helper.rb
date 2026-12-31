@@ -2,7 +2,7 @@
 
 module NamesHelper
   def names_chip_class(active)
-    base = "rounded-full border px-3 py-1.5 text-xs font-medium"
+    base = "inline-flex min-h-11 items-center justify-center mouse:min-h-8 rounded-full border px-3 text-xs font-medium"
     active ? "#{base} border-primary bg-primary text-primary-foreground" : "#{base} border-border hover:bg-muted"
   end
 

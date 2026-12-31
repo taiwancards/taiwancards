@@ -13,6 +13,7 @@ class GrammarController < ApplicationController
     else
       @level ? @levels.slice(@level) : @levels
     end
+    @progress = Huayu::GrammarProgress.new(current_user) if current_user
   end
 
   def show
@@ -22,6 +23,7 @@ class GrammarController < ApplicationController
     @entries = helpers.grammar_entries_for([@lesson])
     @particles = (Zhuci::Finder.for_heads(@lesson.heads) + Zhuci::Finder.for_lesson(@lesson.slug)).uniq
     @previous, @next = Huayu::GrammarLessons.neighbors(@lesson)
+    @tasks = @lesson.tasks
     @taught_in = Huayu::CourseLessons.taught_grammar(@lesson.slug)
   end
 end

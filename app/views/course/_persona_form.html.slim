@@ -1,4 +1,4 @@
-- field = "mt-1 block min-h-11 w-full min-w-0 rounded-lg border border-border bg-background px-3 text-base md:min-h-9 md:text-sm"
+- field = "mt-1 block min-h-11 w-full min-w-0 rounded-lg border border-border bg-background px-3 text-base mouse:min-h-9 md:text-sm"
 - label = "block min-w-0 text-xs font-medium text-muted-foreground"
 
 form.space-y-3 method="dialog" data-action="submit->persona#save"
@@ -23,9 +23,9 @@ form.space-y-3 method="dialog" data-action="submit->persona#save"
     p.text-xs.leading-relaxed.text-muted-foreground = t("course.persona.reading_hint")
   .flex.flex-wrap.items-center.gap-2
     button.inline-flex.min-h-11.items-center.rounded-lg.bg-primary.px-4.text-sm.font-semibold.text-primary-foreground[
-      type="submit" class="hover:opacity-90 md:min-h-9" ] = t("course.persona.save")
+      type="submit" class="hover:opacity-90 mouse:min-h-9" ] = t("course.persona.save")
     button.inline-flex.min-h-11.items-center.rounded-lg.border.border-border.px-4.text-sm.font-medium[
-      type="button" data-action="persona#clear" class="hover:bg-muted md:min-h-9" ] = t("course.persona.clear")
+      type="button" data-action="persona#clear" class="hover:bg-muted mouse:min-h-9" ] = t("course.persona.clear")
     button.inline-flex.min-h-11.items-center.rounded-lg.px-3.text-sm.text-muted-foreground[
-      type="button" data-action="persona#cancel" class="hover:text-foreground md:min-h-9" ] = t("course.persona.close")
+      type="button" data-action="persona#cancel" class="hover:text-foreground mouse:min-h-9" ] = t("course.persona.close")
   p.text-xs.leading-relaxed.text-muted-foreground = t("course.persona.privacy")

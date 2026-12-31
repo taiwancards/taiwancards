@@ -39,6 +39,6 @@ section.space-y-3.rounded-2xl.border.border-border.p-5
 
           .flex.flex-wrap.items-center.gap-2
             - if row["section"].present?
-              = link_to t("pron.ui.focus_drill"), pronunciation_path(section: row["section"]), class: "rounded-full border border-primary/50 px-3 py-1 text-xs font-medium text-primary hover:bg-primary/10"
+              = link_to t("pron.ui.focus_drill"), pronunciation_path(section: row["section"]), class: "inline-flex min-h-11 items-center justify-center mouse:min-h-7 rounded-full border border-primary/50 px-3 text-xs font-medium text-primary hover:bg-primary/10"
             - Array(row["keys"]).first(4).each do |key|
               span.rounded-full.border.border-border.px-2.text-xs.tabular-nums.text-muted-foreground class="py-0.5" = key

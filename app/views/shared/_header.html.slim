@@ -1,30 +1,40 @@
-header.sticky.top-0.z-40.border-b.border-border
+- drawable = SharedAssets.carried?("json", HandwritingController::DATA)
+
+header.sticky.top-0.z-40.border-b.border-border class="group/bar"
   .pointer-events-none.absolute.inset-0[
     aria-hidden="true" class="-z-10 bg-background/85 backdrop-blur supports-[backdrop-filter]:bg-background/70" ]
   .mx-auto.flex.h-14.w-full.items-center.gap-2.px-4 class=page_width_class
-    = link_to root_path, class: "flex min-h-11 min-w-11 shrink-0 items-center justify-center gap-2 text-lg tracking-tight", aria: {label: "TaiwanCards"} do
+    = link_to root_path, class: "flex min-h-11 min-w-11 shrink-0 items-center justify-center gap-2 text-lg tracking-tight max-md:group-has-data-searching/bar:hidden", aria: {label: "TaiwanCards"} do
       = image_tag "/icon.svg?v=6", alt: "", width: 36, height: 36, class: "size-9 shrink-0"
       span.hidden class="sm:inline"
         span.font-bold Taiwan
         span.font-normal.text-muted-foreground Cards
 
     - if authenticated?
-      .relative.min-w-0.flex-1[ class="max-w-2xl" data-controller="search search-pad" data-search-url-value=search_path ]
+      .relative.min-w-0.flex-1[ class="max-w-2xl" data-controller="search search-pad" data-search-url-value=search_path
+        data-action="focusin->search-pad#expand focusout->search-pad#leave" ]
         .relative
           span.pointer-events-none.absolute.inset-y-0.left-0.flex.items-center.text-muted-foreground class="pl-2.5"
             = icon(:search, css: "size-4")
           input.w-full.rounded-full.border.border-border.bg-muted.pl-8.text-sm[
             type="search" placeholder=t("search.placeholder") aria-label=t("search.title")
-            class="peer py-1.5 pr-11 max-md:placeholder:text-transparent"
+            class=class_names("peer py-1.5 pr-11 max-md:placeholder:text-transparent max-md:in-data-searching:min-h-11", drawable && "md:pr-20 in-data-searching:pr-20")
             data-search-target="input" data-search-pad-target="field" autocomplete="off"
             data-action="input->search#input focus->search#focus keydown->search#keydown" ]
           span.pointer-events-none.absolute.inset-y-0.left-8.right-9.flex.items-center.overflow-hidden.whitespace-nowrap.text-sm.text-muted-foreground[
             aria-hidden="true" class="md:hidden peer-[:not(:placeholder-shown)]:hidden" ]
             = t("search.title")
-          button.absolute.-inset-y-1.right-0.flex.min-w-11.items-center.justify-center.text-muted-foreground[
-            type="button" data-action="search-pad#toggle" data-search-pad-target="opener"
-            title=t("search.pad.open") aria-label=t("search.pad.open") class="hover:text-foreground" ]
-            = icon(:keyboard, css: "size-4")
+          .absolute.-inset-y-1.right-0.flex.text-muted-foreground
+            button.min-w-9.items-center.justify-center[
+              type="button" data-action="mousedown->search-pad#holdFocus search-pad#toggle" data-search-pad-mode-param="zhuyin"
+              title=t("search.pad.open") aria-label=t("search.pad.open")
+              class=class_names("hover:text-foreground", drawable ? "flex max-md:not-in-data-searching:hidden" : "flex min-w-11") ]
+              = icon(:keyboard, css: "size-4")
+            - if drawable
+              button.flex.min-w-11.items-center.justify-center[
+                type="button" data-action="mousedown->search-pad#holdFocus search-pad#toggle" data-search-pad-mode-param="draw"
+                title=t("handwriting.title") aria-label=t("handwriting.title") class="hover:text-foreground" ]
+                = icon(:pencil, css: "size-5")
         .absolute.left-0.top-full.z-50.mt-2.flex.items-start.gap-2[
           class="max-xl:flex-col max-md:fixed max-md:inset-x-2 max-md:top-14 max-md:mt-1" ]
           .hidden.overflow-hidden.rounded-xl.border.border-border.bg-background.shadow-xl[
@@ -32,17 +42,17 @@ header.sticky.top-0.z-40.border-b.border-border
             data-search-target="panel" ]
             div data-search-target="results"
 
-          = render "shared/search_pad"
+          = render "shared/search_pad", drawable:
     - else
       .min-w-0.flex-1
 
-    .flex.shrink-0.items-center.md:gap-2
+    .flex.shrink-0.items-center.md:gap-2 class="max-md:group-has-data-searching/bar:hidden"
       - if authenticated?
-        = link_to new_desk_path, class: "group inline-flex size-11 items-center justify-center rounded-full md:size-9", title: t("desks.new"), aria: {label: t("desks.new")} do
+        = link_to new_desk_path, class: "group inline-flex size-11 items-center justify-center rounded-full mouse:size-9", title: t("desks.new"), aria: {label: t("desks.new")} do
           span.inline-flex.size-9.items-center.justify-center.rounded-full.bg-primary.text-primary-foreground.shadow-sm.transition-opacity.group-hover:opacity-90
             = icon(:plus, css: "size-5", stroke: 2.2)
       - else
-        = link_to login_path, class: "group inline-flex min-h-11 shrink-0 items-center pe-1 md:min-h-9 md:pe-0" do
+        = link_to login_path, class: "group inline-flex min-h-11 shrink-0 items-center pe-1 mouse:min-h-9 md:pe-0" do
           span.inline-flex.items-center.rounded-full.bg-primary.px-3.text-sm.font-semibold.text-primary-foreground.transition-opacity.group-hover:opacity-90 class="py-1.5"
             = t("auth.login")
 

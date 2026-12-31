@@ -4,7 +4,7 @@
 .py-6.space-y-5
   header.space-y-3
     .flex.flex-wrap.items-start.justify-between.gap-x-6.gap-y-2
-      = link_to dict_path, class: "-my-2.5 inline-flex min-h-11 shrink-0 items-center gap-1 text-xs text-muted-foreground hover:text-foreground md:my-0 md:min-h-0 md:py-1" do
+      = link_to dict_path, class: "-my-2.5 inline-flex min-h-11 shrink-0 items-center gap-1 text-xs text-muted-foreground hover:text-foreground md:my-0 mouse:min-h-0 md:py-1" do
         span ←
         span = t("dict.back")
       .flex.flex-wrap.items-center.text-xs class="gap-1.5 sm:justify-end"
@@ -162,7 +162,7 @@
       h2.text-sm.font-semibold.uppercase.tracking-wide.text-muted-foreground = t("words.collocations")
       .flex.flex-wrap.gap-2
         - @profile.collocations.each do |collocation|
-          = link_to dict_entry_path(collocation.text), class: "rounded-lg border border-border px-3 py-1.5 hover:bg-muted" do
+          = link_to dict_entry_path(collocation.text), class: "inline-flex min-h-11 items-center justify-center mouse:min-h-8 rounded-lg border border-border px-3 hover:bg-muted" do
             span.text-base lang="zh-TW" = collocation.text
             - if collocation.meaning.present?
               span.ml-2.text-xs.text-muted-foreground = short_meaning(collocation, 34)
@@ -208,7 +208,7 @@
         - related.each do |other|
           - path = lexeme_link_path(other)
           - if path
-            = link_to other, path, class: "rounded-lg border border-border px-3 py-1.5 text-base hover:bg-muted", lang: "zh-TW"
+            = link_to other, path, class: "inline-flex min-h-11 items-center justify-center mouse:min-h-8 rounded-lg border border-border px-3 text-base hover:bg-muted", lang: "zh-TW"
           - else
             span.rounded-lg.border.border-dashed.border-border.px-3.text-base.text-muted-foreground class="py-1.5" lang="zh-TW" = other
 

@@ -5,7 +5,7 @@
   data-controller="layers dialogue"
   data-dialogue-score-value=t("phrases.dialogue.score", right: "%{right}", total: "%{total}") ]
 
-  = link_to phrases_path(scene: @scene.id), class: "inline-flex min-h-11 items-center gap-1 text-sm text-muted-foreground hover:text-foreground md:min-h-0" do
+  = link_to phrases_path(scene: @scene.id), class: "inline-flex min-h-11 items-center gap-1 text-sm text-muted-foreground hover:text-foreground mouse:min-h-0" do
     span aria-hidden="true" ←
     span lang="zh-TW" = @scene.zh
     span = "· #{@scene.name(I18n.locale)}"

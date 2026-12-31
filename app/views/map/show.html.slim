@@ -5,7 +5,7 @@
   .flex.gap-2.scroll-quiet.overflow-x-auto.pb-1 role="group" aria-label=t("map.islands") class="-mx-4 px-4 md:mx-0 md:flex-wrap md:px-0"
     - Huayu::TaiwanMap::ISLANDS.each do |name, box|
       button.shrink-0.rounded-full.border.border-border.bg-card.px-3.text-sm[
-        type="button" lang="zh-TW" class="min-h-11 hover:bg-muted md:min-h-9"
+        type="button" lang="zh-TW" class="min-h-11 hover:bg-muted mouse:min-h-9"
         data-action="map#fly" data-map-box-param=box.to_json ]
         = name
   .taiwan-map.relative.overflow-hidden.border-y.border-border.bg-muted data-map-target="frame" class="-mx-4 md:mx-0 md:rounded-2xl md:border-x"
@@ -31,11 +31,11 @@
         - MapHelper::GROUPS.each do |group|
           button.shrink-0.rounded-full.border.border-border.bg-card.px-3.text-xs.font-medium.shadow-sm[
             type="button" aria-pressed="false" data-map-target="group" data-group=group data-action="map#filter"
-            class="min-h-11 hover:bg-muted md:min-h-9 aria-pressed:border-primary aria-pressed:bg-primary aria-pressed:text-primary-foreground" ]
+            class="min-h-11 hover:bg-muted mouse:min-h-9 aria-pressed:border-primary aria-pressed:bg-primary aria-pressed:text-primary-foreground" ]
             = t("map.groups.#{group}")
         button.shrink-0.rounded-full.border.border-border.bg-card.px-3.text-xs.font-medium.shadow-sm[
           type="button" aria-pressed="true" data-map-target="translation" data-action="map#translate"
-          class="min-h-11 hover:bg-muted md:min-h-9 aria-pressed:border-primary aria-pressed:bg-muted" ]
+          class="min-h-11 hover:bg-muted mouse:min-h-9 aria-pressed:border-primary aria-pressed:bg-muted" ]
           = t("map.translation")
       p.pointer-events-auto.hidden.w-fit.rounded-lg.bg-card.px-3.py-2.text-xs.shadow-md data-map-target="hint" = t("map.zoom_in")
     .absolute.inset-x-0.bottom-0.z-20.hidden.overflow-y-auto.rounded-t-2xl.border.border-border.bg-card.p-4.shadow-lg[

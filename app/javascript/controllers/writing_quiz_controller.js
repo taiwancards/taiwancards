@@ -1,22 +1,27 @@
 import { Controller } from "@hotwired/stimulus";
-import HanziWriter from "hanzi-writer";
 import { csrfToken } from "lib/csrf";
-import { strokeData } from "lib/stroke_data";
-import { writerSize } from "lib/writer_size";
+import { activatesFocus, positionKey, typingElsewhere } from "lib/hotkeys";
+import { WritingStage } from "lib/writing_stage";
 
 const STAGES = ["watch", "trace", "recall"];
 const ACTIVE_STEP = ["border-primary", "bg-primary/10", "text-primary"];
 const PASSED_STEP = ["border-emerald-500", "text-emerald-700"];
+const NEXT_MS = 700;
+
+function pause(ms) {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
 
 export default class extends Controller {
   static targets = [
+    "box",
     "square",
-    "status",
+    "chip",
     "result",
     "reveal",
     "step",
     "note",
-    "watchActions",
+    "trace",
   ];
   static values = {
     gradeUrl: String,
@@ -34,9 +39,13 @@ export default class extends Controller {
   connect() {
     this.active = true;
     this.startedAt = performance.now();
-    this.writers = [];
     this.finished = false;
-    this.squareTargets.forEach((el, i) => this.build(el, i));
+    this.run = 0;
+    this.board = new WritingStage({
+      box: this.boxTarget,
+      squares: this.squareTargets,
+      chips: this.chipTargets,
+    });
     this.enter(this.stageValue);
   }
 
@@ -44,29 +53,7 @@ export default class extends Controller {
     this.active = false;
     clearTimeout(this.advanceTimer);
     clearTimeout(this.stageTimer);
-    this.writers.forEach((w) => w?.cancelQuiz());
-  }
-
-  build(el, i) {
-    const url = el.dataset.url;
-    const side = writerSize(el.parentElement, this.squareTargets.length, {
-      min: 150,
-      max: 240,
-    });
-    this.writers[i] = HanziWriter.create(el, el.dataset.char, {
-      width: side,
-      height: side,
-      padding: 6,
-      showCharacter: false,
-      showOutline: false,
-      strokeColor: "#18181b",
-      outlineColor: "#d4d4d8",
-      drawingColor: "#10b981",
-      strokeAnimationSpeed: 1,
-      delayBetweenStrokes: 250,
-      charDataLoader: strokeData(url),
-      onLoadCharDataError: () => {},
-    });
+    this.board.release();
   }
 
   goto(event) {
@@ -74,11 +61,21 @@ export default class extends Controller {
     this.enter(event.currentTarget.dataset.stage);
   }
 
-  replay() {
-    if (this.stage !== "watch") return;
+  key(event) {
+    if (event.repeat || typingElsewhere(event)) return;
 
-    this.run += 1;
-    void this.animate();
+    const key = positionKey(event);
+    if (key === "r") this.replay();
+    else if (key === "ArrowRight") void this.advance();
+    else if (key === " " && !activatesFocus(event)) {
+      event.preventDefault();
+      this.reveal();
+    }
+  }
+
+  replay() {
+    if (this.finished) return;
+    this.enter(this.stage);
   }
 
   startTrace() {
@@ -88,88 +85,75 @@ export default class extends Controller {
   enter(stage) {
     if (!STAGES.includes(stage)) return;
     clearTimeout(this.stageTimer);
+    if (stage !== this.stage) this.mistakes = 0;
     this.stage = stage;
-    this.run = (this.run || 0) + 1;
-    this.done = this.writers.map(() => false);
-    this.mistakes = this.writers.map(() => 0);
-    this.squareTargets.forEach((el) =>
-      el.classList.remove("border-emerald-500"),
-    );
-    this.writers.forEach((w) => {
-      w.cancelQuiz();
-      w.hideCharacter();
-      if (stage === "recall") w.hideOutline();
-      else w.showOutline();
-    });
+    this.run += 1;
+    const recalling = stage === "recall";
+    this.board.clear({ named: !recalling, outlined: !recalling });
     this.renderSteps();
-    if (this.hasWatchActionsTarget)
-      this.watchActionsTarget.hidden = stage !== "watch";
-    if (this.hasRevealTarget) this.revealTarget.hidden = stage !== "recall";
+    if (this.hasTraceTarget) this.traceTarget.hidden = stage !== "watch";
+    this.revealTarget.hidden = !recalling;
     this.setNote(this[`note${stage[0].toUpperCase()}${stage.slice(1)}Value`]);
-    this.setStatus(stage === "watch" ? "" : `0/${this.writers.length}`);
-    if (stage === "watch") void this.animate();
-    else this.quiz(stage);
+    this.showResult("", true);
+    if (stage === "watch") void this.animate(0);
+    else this.quiz(0);
   }
 
-  async animate() {
+  async animate(from) {
     const run = this.run;
-    for (const writer of this.writers) {
-      writer.hideCharacter();
-    }
-    for (const writer of this.writers) {
-      if (run !== this.run) return;
-      await new Promise((resolve) =>
-        writer.animateCharacter({ onComplete: resolve }),
-      );
+    for (let index = from; index < this.board.size; index += 1) {
+      const writer = this.board.show(index);
+      this.board.name(index, true);
+      await writer.animateCharacter();
+      if (index < this.board.size - 1) await pause(NEXT_MS);
+      if (!this.active || run !== this.run) return;
     }
   }
 
-  quiz(stage) {
-    const tracing = stage === "trace";
-    this.writers.forEach((writer, i) =>
-      writer.quiz({
-        leniency: tracing ? 1.2 : 1.0,
-        showHintAfterMisses: tracing ? 1 : 3,
-        onMistake: () => {
-          this.mistakes[i] += 1;
-        },
-        onComplete: () => this.completeChar(i),
-      }),
-    );
+  quiz(index) {
+    const tracing = this.stage === "trace";
+    this.board.show(index).quiz({
+      leniency: tracing ? 1.2 : 1.0,
+      showHintAfterMisses: tracing ? 1 : 3,
+      onMistake: () => {
+        this.mistakes += 1;
+      },
+      onComplete: () => this.completeChar(index),
+    });
   }
 
-  completeChar(i) {
-    this.done[i] = true;
-    this.squareTargets[i].classList.add("border-emerald-500");
-    const finished = this.done.filter(Boolean).length;
-    this.setStatus(`${finished}/${this.writers.length}`);
-    if (finished < this.writers.length) return;
-    if (this.stage === "trace") {
-      this.stageTimer = setTimeout(() => this.enter("recall"), 700);
-    } else if (this.stage === "recall" && !this.finished) {
+  completeChar(index) {
+    this.board.markWritten(index);
+    if (index < this.board.size - 1) {
+      this.stageTimer = setTimeout(() => this.quiz(index + 1), NEXT_MS);
+    } else if (this.stage === "trace") {
+      this.stageTimer = setTimeout(() => this.enter("recall"), NEXT_MS);
+    } else if (!this.finished) {
       this.finish();
     }
   }
 
   finish() {
     this.finished = true;
-    const clean = this.mistakes.every((count) => count === 0);
+    const clean = this.mistakes === 0;
+    this.revealTarget.disabled = true;
     void this.grade(clean ? "good" : "hard");
     this.showResult(clean ? this.labelGoodValue : this.labelHardValue, clean);
     this.advanceTimer = setTimeout(() => this.advance(), 1200);
   }
 
   reveal() {
-    if (this.finished) return;
+    if (this.finished || this.stage !== "recall") return;
     this.finished = true;
-    this.writers.forEach((w) => {
-      w.cancelQuiz();
-      w.showOutline();
-      w.animateCharacter();
+    clearTimeout(this.stageTimer);
+    this.revealTarget.disabled = true;
+    this.board.writers.forEach((writer) => {
+      writer.cancelQuiz();
+      writer.showOutline();
     });
+    void this.animate(this.board.index);
     void this.grade("again");
     this.showResult(this.labelAgainValue, false);
-    if (this.hasRevealTarget) this.revealTarget.disabled = true;
   }
 
   grade(rating) {
@@ -222,17 +206,12 @@ export default class extends Controller {
   }
 
   showResult(text, ok) {
-    if (!this.hasResultTarget) return;
     this.resultTarget.textContent = text;
     this.resultTarget.classList.toggle("text-emerald-600", ok);
     this.resultTarget.classList.toggle("text-amber-600", !ok);
   }
 
   setNote(text) {
-    if (this.hasNoteTarget) this.noteTarget.textContent = text || "";
-  }
-
-  setStatus(text) {
-    if (this.hasStatusTarget) this.statusTarget.textContent = text;
+    this.noteTarget.textContent = text || "";
   }
 }

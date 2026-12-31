@@ -12,7 +12,7 @@
     .inline-flex.flex-wrap.rounded-full.border.border-border.p-1
       - @stages.each do |stage|
         = link_to practice_numbers_path(stage: stage),
-          class: class_names("rounded-full px-3 py-1 text-xs font-medium transition-colors",
+          class: class_names("inline-flex min-h-11 items-center justify-center mouse:min-h-7 rounded-full px-3 text-xs font-medium transition-colors",
             stage == @stage ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:bg-muted hover:text-foreground") do
           = t("numbers.stages.#{stage}")
     span.ml-auto.text-sm.text-muted-foreground data-number-drill-target="counter"
@@ -57,7 +57,7 @@
       span data-number-drill-target="correct"
       | /
       span data-number-drill-target="total"
-    button.mt-5.rounded-xl.bg-primary.px-4.py-2.text-sm.font-semibold.text-primary-foreground[
+    button.mt-5.rounded-xl.bg-primary.px-4.py-2.min-h-11.mouse:min-h-0.text-sm.font-semibold.text-primary-foreground[
       type="button" data-action="number-drill#begin" class="hover:opacity-90" ]
       = t("numbers.restart")
 

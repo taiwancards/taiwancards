@@ -5,7 +5,7 @@ nav aria-label=t("course.more")
   ul.mt-1.divide-y.divide-border.rounded-xl.border.border-border.bg-card
     - links.each do |section, label, path|
       li
-        = link_to path, class: "flex min-h-11 flex-wrap items-baseline gap-x-2 px-4 py-2 text-sm hover:bg-muted md:min-h-0" do
+        = link_to path, class: "flex min-h-11 flex-wrap items-baseline gap-x-2 px-4 py-2 text-sm hover:bg-muted mouse:min-h-0" do
           - if label.present?
             span.text-xs.text-muted-foreground = section
             span.min-w-0.break-words.font-medium = label

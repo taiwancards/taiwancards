@@ -2,7 +2,7 @@
 
 .space-y-1.rounded-lg.border-l-2.border-primary.px-3.py-2.text-sm class="bg-muted/50" data-course-task-target="note" hidden=true
   - if note.grammar
-    = link_to grammar_lesson_path(note.grammar), class: "inline-flex min-h-11 items-center gap-1 text-xs font-medium text-primary hover:underline md:min-h-0" do
+    = link_to grammar_lesson_path(note.grammar), class: "inline-flex min-h-11 items-center gap-1 text-xs font-medium text-primary hover:underline mouse:min-h-0" do
       span = t("course.why_grammar")
       span.text-muted-foreground = "· #{note.grammar.title(I18n.locale)}"
   - elsif note.zh

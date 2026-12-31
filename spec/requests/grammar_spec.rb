@@ -94,4 +94,40 @@ RSpec.describe "Grammar" do
 
     expect(response).to(have_http_status(:not_found))
   end
+
+  it "lets a guest solve the tasks of a lesson without saving them", :no_auth do
+    get("/grammar/shi")
+
+    page = response.parsed_body
+    expect(page.css("[data-controller='course-task']").pluck("data-task-id")).to(
+      eq(Huayu::GrammarLessons.find("shi").tasks.map(&:key))
+    )
+    expect(page.at_css("[data-controller='answer-log']")).to(be_nil)
+    expect(response.headers["Cache-Control"]).to(include("public"))
+  end
+
+  it "marks started and finished lessons for their learner" do
+    allow(Huayu::GrammarTasks::DATA).to(
+      receive(:value).and_return(
+        "shi" => [
+          {"zh" => "我是學生。", "gap" => "是", "wrong" => %w[在 有 很]},
+          {"zh" => "他是老師嗎？", "gap" => "是", "wrong" => %w[在 有 很]}
+        ]
+      )
+    )
+    lesson = Huayu::GrammarLessons.find("shi")
+    total = Huayu::GrammarLessons.levels[lesson.level].size
+    first, second = lesson.tasks.map(&:key)
+    ExerciseAnswer.record(user: current_user, source: "grammar", slug: "shi", answers: {first => true})
+
+    get("/grammar", params: {level: lesson.level})
+    expect(response.parsed_body.at_css("a[href='/en/grammar/shi']").text).to(include("Started"))
+    expect(response.body).to(include("0 of #{total} done"))
+
+    ExerciseAnswer.record(user: current_user, source: "grammar", slug: "shi", answers: {second => true})
+
+    get("/grammar", params: {level: lesson.level})
+    expect(response.parsed_body.at_css("a[href='/en/grammar/shi']").text).to(include("Done"))
+    expect(response.body).to(include("1 of #{total} done"))
+  end
 end

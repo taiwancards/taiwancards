@@ -50,7 +50,7 @@
       p.text-xs.text-muted-foreground = t("graded.notes_hint")
       .flex.flex-wrap.gap-2
         - @text.notes.each do |note|
-          = link_to dict_entry_path(text: note.zh), class: "rounded-lg border border-border px-2.5 py-1.5 text-sm hover:bg-muted" do
+          = link_to dict_entry_path(text: note.zh), class: "inline-flex min-h-11 items-center justify-center mouse:min-h-8 rounded-lg border border-border px-2.5 text-sm hover:bg-muted" do
             span.font-medium lang="zh-TW" = note.zh
             span.ml-2.text-xs.text-muted-foreground = note.name(I18n.locale)
 

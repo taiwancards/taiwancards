@@ -10,7 +10,7 @@
       - %w[difficulty radical].each do |order|
         button.min-h-11.rounded-md.px-3.text-sm.font-medium.transition-colors[
           type="button" role="tab" id="characters-tab-#{order}" aria-controls="characters-#{order}"
-          data-tabs-target="tab" data-tab-name=order data-action="tabs#select keydown->tabs#move" class="md:min-h-8" ]
+          data-tabs-target="tab" data-tab-name=order data-action="tabs#select keydown->tabs#move" class="mouse:min-h-8" ]
           = t("textbook.lesson_page.by_#{order}")
           - if order == "difficulty"
             span.ml-1.tabular-nums.opacity-70 = cards.size

@@ -6,11 +6,11 @@
 
 .pb-6.space-y-6 class="pt-2 md:pt-6" data=persona_attributes
   .flex.flex-wrap.items-center.gap-x-4.text-sm.text-muted-foreground class="mb-2 md:mb-4"
-    = link_to course_path(anchor: @lesson.stage), class: "inline-flex min-h-11 items-center gap-1 hover:text-foreground md:min-h-8" do
+    = link_to course_path(anchor: @lesson.stage), class: "inline-flex min-h-11 items-center gap-1 hover:text-foreground mouse:min-h-8" do
       span ←
       span = t("course.title")
     - if @starter_hint
-      = link_to t("starter.precourse.hint"), @starter_hint, id: "starter-hint", class: "inline-flex min-h-11 items-center underline underline-offset-2 hover:text-foreground md:min-h-8"
+      = link_to t("starter.precourse.hint"), @starter_hint, id: "starter-hint", class: "inline-flex min-h-11 items-center underline underline-offset-2 hover:text-foreground mouse:min-h-8"
 
   header.space-y-2
     .flex.flex-wrap.items-center.gap-2.text-xs.text-muted-foreground
@@ -56,7 +56,7 @@
               - saved, total = reading_word_counts(course_rows(@lesson, @tokens, @labels), @known_ids)
               .flex.flex-wrap.items-center.justify-between.gap-3
                 p.text-sm.tabular-nums.text-muted-foreground = t("reading.my_words_html", saved:, total:)
-                = button_to t("course.make_deck"), course_lesson_deck_path(@lesson), class: "inline-flex min-h-11 items-center rounded-lg border border-border px-3 text-xs font-medium hover:bg-muted md:min-h-8"
+                = button_to t("course.make_deck"), course_lesson_deck_path(@lesson), class: "inline-flex min-h-11 items-center rounded-lg border border-border px-3 text-xs font-medium hover:bg-muted mouse:min-h-8"
             = render("course/vocabulary", tiers: @lesson.tiers, entries: @entries)
             = render("word_pairs/links", pairs: Huayu::WordPairCourse.for_lesson(@lesson))
             - if @characters.any?

@@ -3,7 +3,7 @@
   header.space-y-1
     = render("shared/page_help", key: "dict", title: t("dict.title"))
 
-  - chip = "inline-flex min-h-11 items-center rounded-full px-3 font-medium md:min-h-8"
+  - chip = "inline-flex min-h-11 items-center rounded-full px-3 font-medium mouse:min-h-8"
   - base = ->(overrides) { dict_path({level: @level, school: @school, q: @q.presence, progress: @progress, sort: (@sort == "level" ? nil : @sort)}.merge(overrides)) }
 
   - if authenticated?
@@ -32,12 +32,12 @@
     .text-xs.font-medium.uppercase.tracking-wide.text-muted-foreground = t("words.tocfl_levels")
     .-mx-4.overflow-x-auto.px-4 class="[scrollbar-width:none]"
       .flex.w-max.gap-2
-        = link_to base.call(level: nil), class: class_names("shrink-0 rounded-xl border px-3 py-2 text-sm font-medium",
+        = link_to base.call(level: nil), class: class_names("inline-flex min-h-11 items-center mouse:min-h-0 shrink-0 rounded-xl border px-3 py-2 text-sm font-medium",
             @level.nil? ? "border-primary bg-primary/10 text-foreground" : "border-border text-muted-foreground hover:bg-muted") do
           = t("words.all_levels")
         - @levels.each do |stat|
           - tag = stat.collection.level_tag
-          = link_to base.call(level: tag), class: class_names("shrink-0 rounded-xl border px-3 py-2",
+          = link_to base.call(level: tag), class: class_names("inline-flex min-h-11 items-center mouse:min-h-0 shrink-0 rounded-xl border px-3 py-2",
               @level == tag ? "border-primary bg-primary/10" : "border-border hover:bg-muted") do
             .text-sm.font-medium = stat.collection.name.sub("TOCFL ", "")
             .text-xs.text-muted-foreground class="mt-0.5" = "#{stat.known} / #{stat.total}"

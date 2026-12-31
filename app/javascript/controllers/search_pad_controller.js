@@ -1,24 +1,42 @@
 import { Controller } from "@hotwired/stimulus";
 
 export default class extends Controller {
-  static targets = ["field", "panel", "pane", "tab", "opener"];
+  static targets = ["field", "panel", "pane", "tab"];
 
   connect() {
     this.dismiss = this.dismiss.bind(this);
-    document.addEventListener("click", this.dismiss);
+    document.addEventListener("pointerdown", this.dismiss);
   }
 
   disconnect() {
-    document.removeEventListener("click", this.dismiss);
+    document.removeEventListener("pointerdown", this.dismiss);
   }
 
   toggle(event) {
     event.preventDefault();
-    this.panelTarget.classList.toggle("hidden");
-    if (!this.open) return this.restoreKeyboard();
+    const { mode } = event.params;
+    if (this.open && this.mode === mode) return this.close();
 
+    this.panelTarget.classList.remove("hidden");
     this.muteKeyboard();
-    this.fieldTarget.focus({ preventScroll: true });
+    this.show(mode);
+  }
+
+  expand() {
+    this.element.dataset.searching = "true";
+  }
+
+  leave(event) {
+    if (this.element.contains(event.relatedTarget)) return;
+    if (event.relatedTarget || !this.open) this.collapse();
+  }
+
+  holdFocus(event) {
+    event.preventDefault();
+  }
+
+  collapse() {
+    delete this.element.dataset.searching;
   }
 
   close() {
@@ -28,9 +46,10 @@ export default class extends Controller {
   }
 
   dismiss(event) {
-    if (!this.open) return;
-    if (this.element.contains(event.target)) return;
+    if (event.composedPath().includes(this.element)) return;
 
+    this.collapse();
+    if (!this.open) return;
     this.panelTarget.classList.add("hidden");
     this.restoreKeyboard();
   }
@@ -49,8 +68,15 @@ export default class extends Controller {
   }
 
   pick(event) {
-    const mode = event.currentTarget.dataset.mode;
+    this.show(event.currentTarget.dataset.mode);
+  }
 
+  get mode() {
+    return this.tabTargets.find((tab) => tab.ariaPressed === "true")?.dataset
+      .mode;
+  }
+
+  show(mode) {
     this.tabTargets.forEach((tab) =>
       tab.setAttribute("aria-pressed", String(tab.dataset.mode === mode)),
     );

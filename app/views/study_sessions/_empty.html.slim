@@ -36,7 +36,7 @@
       p.text-sm.font-medium = t("study.next_heading")
       p.text-sm.text-muted-foreground = next_step_body(step)
       = link_to next_step_title(step), next_step_path(step),
-        class: "inline-flex min-h-11 items-center rounded-xl bg-primary px-4 text-sm font-semibold text-primary-foreground hover:opacity-90 md:min-h-9"
+        class: "inline-flex min-h-11 items-center rounded-xl bg-primary px-4 text-sm font-semibold text-primary-foreground hover:opacity-90 mouse:min-h-9"
 
   - if current_user && (found = Learn::Discovery.new(current_user).call(except: step&.kind))
     = render("shared/discovery", suggestion: found)

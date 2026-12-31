@@ -6,7 +6,7 @@
     = render "admin/nav"
     p.text-sm.text-muted-foreground = t("newsletters.admin.lede", **Newsletter.per_locale(@recipients))
 
-  = button_to t("newsletters.admin.new"), admin_newsletters_path, class: "min-h-11 cursor-pointer rounded-lg bg-primary px-4 text-sm font-semibold text-primary-foreground hover:opacity-90 md:min-h-9"
+  = button_to t("newsletters.admin.new"), admin_newsletters_path, class: "min-h-11 cursor-pointer rounded-lg bg-primary px-4 text-sm font-semibold text-primary-foreground hover:opacity-90 mouse:min-h-9"
 
   - if @newsletters.empty?
     p.rounded-xl.border.border-dashed.border-border.px-4.py-10.text-center.text-sm.text-muted-foreground = t("newsletters.admin.empty")

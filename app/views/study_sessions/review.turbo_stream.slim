@@ -5,4 +5,4 @@
     = render "empty"
 
 = turbo_stream.update "study-progress" do
-  = render "progress", done: @done, total: @total, remaining: @remaining
+  = render "progress", done: @done, total: @total, remaining: @remaining, shaky: @shaky, undo: @undo

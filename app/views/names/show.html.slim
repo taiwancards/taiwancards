@@ -8,7 +8,7 @@
   div data-controller="tabs" data-tabs-active-value=(filtered ? "learn" : "pick")
     .inline-flex.rounded-lg.border.border-border.bg-muted.p-1 role="tablist"
       - %w[pick learn].each do |tab|
-        button.rounded-md.px-3.py-1.text-sm.font-medium.transition-colors[
+        button.rounded-md.px-3.py-1.min-h-11.mouse:min-h-0.text-sm.font-medium.transition-colors[
           type="button" role="tab" data-tabs-target="tab" data-tab-name=tab data-action="tabs#select" ]
           = t("names.tabs.#{tab}")
 
@@ -95,7 +95,7 @@
             label.inline-flex.items-center.gap-2.text-sm
               input type="checkbox" data-name-assistant-target="official"
               span = t("names.assistant.official")
-            button.rounded-xl.bg-primary.px-4.py-2.text-sm.font-semibold.text-primary-foreground type="submit" class="ml-auto hover:opacity-90"
+            button.rounded-xl.bg-primary.px-4.py-2.min-h-11.mouse:min-h-0.text-sm.font-semibold.text-primary-foreground type="submit" class="ml-auto hover:opacity-90"
               = t("names.assistant.submit")
 
         p.text-xs.text-muted-foreground data-name-assistant-target="note" hidden=true = t("names.assistant.results_note")

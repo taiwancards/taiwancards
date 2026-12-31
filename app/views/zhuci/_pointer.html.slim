@@ -11,4 +11,4 @@
   - if pointer.lessons.any?
     .mt-2.flex.flex-wrap.gap-2.text-xs
       - pointer.lessons.each do |lesson|
-        = link_to lesson.title(I18n.locale), grammar_lesson_path(lesson.slug), class: "inline-flex min-h-11 items-center rounded-full border border-border px-3 text-muted-foreground hover:bg-muted md:min-h-8"
+        = link_to lesson.title(I18n.locale), grammar_lesson_path(lesson.slug), class: "inline-flex min-h-11 items-center rounded-full border border-border px-3 text-muted-foreground hover:bg-muted mouse:min-h-8"

@@ -10,7 +10,10 @@ class ProgressController < ApplicationController
     @tocfl = Huayu::TocflReadiness.new(user: current_user).levels
     @tbcl = Huayu::TbclReadiness.new(user: current_user).levels
     @leeches = @report.leeches.limit(LEECH_LIMIT).to_a
+    @reading = Graded::Shelf.new(current_user).overall
+    @listening = current_user.listening_results.values.transpose.map(&:sum).presence || [0, 0]
     @mistakes = Study::MistakeBook.new(current_user)
+    @task_mistakes = Study::TaskMistakes.new(current_user)
   end
 
   def history

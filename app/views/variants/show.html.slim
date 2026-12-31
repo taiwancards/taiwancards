@@ -6,7 +6,7 @@
   .flex.flex-wrap.items-center.gap-2
     - @sections.each do |section|
       = link_to t("variants.sections.#{section}"), variants_path(section:),
-        class: class_names("rounded-full border px-3 py-1 text-sm font-medium transition-colors",
+        class: class_names("inline-flex min-h-11 items-center justify-center mouse:min-h-7 rounded-full border px-3 text-sm font-medium transition-colors",
           @section == section ? "border-primary bg-primary text-primary-foreground" : "border-border hover:bg-muted")
 
   p.max-w-3xl.text-sm.leading-relaxed.text-muted-foreground = t("variants.intro.#{@section}")

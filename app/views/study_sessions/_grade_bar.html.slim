@@ -1,0 +1,4 @@
+.sticky.bottom-0.z-20.-mx-4.mt-1.flex.gap-2.px-4.pt-2 class="bg-background pb-[max(0.5rem,env(safe-area-inset-bottom))] md:gap-3 mouse:hidden"
+  - %i[again hard good easy].each do |rating|
+    .min-w-0.flex-1
+      = render("study_sessions/grade_button", rating:)

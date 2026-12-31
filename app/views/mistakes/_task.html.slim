@@ -1,0 +1,15 @@
+- entry = local_assigns.fetch(:entry)
+- index = local_assigns.fetch(:index)
+- section, label, path = exercise_source_link(entry)
+
+.min-w-0 data=answer_log(entry.source, entry.lesson)
+  - case entry.task
+  - when Huayu::CourseLessons::Retelling
+    = render("course/retelling", retelling: entry.task)
+  - when Huayu::CourseLessons::Check
+    ol = render("course/check", check: entry.task, index:)
+  - else
+    ol = render("course/task", exercise: entry.task, index:, explainer: exercise_explainer(entry))
+  = link_to path, class: "inline-flex min-h-11 max-w-full items-center gap-1 text-xs text-muted-foreground hover:text-foreground" do
+    span.shrink-0 = section
+    span.truncate = "· #{label}"

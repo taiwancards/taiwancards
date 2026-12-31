@@ -103,27 +103,14 @@ RSpec.describe "The progress section" do
     expect(response.body).to(include("href=\"#{progress_path}\""))
   end
 
-  it "closes with this week's mistakes and a session to redrill them" do
-    user = current_user
-    word = create(:lexeme, kind: :word, text: "錯字")
-    memory = LexemeMemory.create!(user:, lexeme: word, facet: :recognition, state: :review, due_at: 1.day.from_now)
-    LexemeReview.create!(
-      user:,
-      lexeme: word,
-      lexeme_memory: memory,
-      facet: :recognition,
-      rating: Fsrs::Scheduler::RATINGS.fetch(:again),
-      reviewed_at: 1.hour.ago
-    )
+  it "closes with the counts of the mistakes book and a link to it" do
+    task = Huayu::GrammarLessons.find("shi").tasks.first.key
+    ExerciseAnswer.record(user: current_user, source: "grammar", slug: "shi", answers: {task => false})
 
     get(progress_path)
 
-    expect(response.body).to(include("id=\"mistakes\"", "錯字", "/study?mode=mistakes", "Redrill 1 word"))
-  end
-
-  it "sends the old mistake notebook address to the progress page" do
-    get("/mistakes")
-
-    expect(response).to(redirect_to("/en/progress#mistakes"))
+    block = response.parsed_body.at_css("#mistakes")
+    expect(block.text).to(include("0 words · 1 exercise"))
+    expect(block.at_css("a")["href"]).to(eq(mistakes_path))
   end
 end

@@ -1,6 +1,6 @@
 - field = "w-full rounded-lg border border-border bg-card px-3 py-2 text-sm"
-- secondary = "inline-flex min-h-11 cursor-pointer items-center rounded-lg border border-border px-4 text-sm font-medium hover:bg-muted disabled:cursor-not-allowed disabled:opacity-50 md:min-h-9"
-- primary = "inline-flex min-h-11 cursor-pointer items-center rounded-lg bg-primary px-4 text-sm font-semibold text-primary-foreground hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50 md:min-h-9"
+- secondary = "inline-flex min-h-11 cursor-pointer items-center rounded-lg border border-border px-4 text-sm font-medium hover:bg-muted disabled:cursor-not-allowed disabled:opacity-50 mouse:min-h-9"
+- primary = "inline-flex min-h-11 cursor-pointer items-center rounded-lg bg-primary px-4 text-sm font-semibold text-primary-foreground hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50 mouse:min-h-9"
 - live = release.status_in_database == "published"
 - missing = release.missing_languages.map { |code| t("locales.#{code}") }
 - url = release.persisted? ? admin_changelog_release_path(release) : admin_changelog_releases_path
@@ -22,7 +22,7 @@
       .min-w-0.space-y-1
         = form.label :released_on, t("changelog.admin.released_on"), class: "text-sm font-medium"
         = form.date_field :released_on, required: true, class: field
-      label.flex.min-h-11.cursor-pointer.items-center.gap-3.md:min-h-9
+      label.flex.min-h-11.cursor-pointer.items-center.gap-3.mouse:min-h-9
         = form.check_box :announce, class: "size-5 shrink-0 accent-primary"
         span.text-sm.font-medium = t("changelog.admin.announce")
     p.text-xs.leading-relaxed.text-muted-foreground
@@ -68,4 +68,4 @@
       = missing.any? ? t("changelog.admin.missing", languages: missing.join(", ")) : t("changelog.admin.complete")
 
 - if release.persisted? && !live
-  = button_to t("changelog.admin.delete"), admin_changelog_release_path(release), method: :delete, form: {data: {turbo_confirm: t("changelog.admin.delete_confirm")}}, class: "min-h-11 cursor-pointer rounded-lg border border-red-500 px-4 text-sm font-medium text-red-600 hover:bg-red-500/10 md:min-h-9"
+  = button_to t("changelog.admin.delete"), admin_changelog_release_path(release), method: :delete, form: {data: {turbo_confirm: t("changelog.admin.delete_confirm")}}, class: "min-h-11 cursor-pointer rounded-lg border border-red-500 px-4 text-sm font-medium text-red-600 hover:bg-red-500/10 mouse:min-h-9"

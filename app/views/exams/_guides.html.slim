@@ -8,5 +8,5 @@ details.rounded-xl.border.border-border.bg-card.px-4 data-exam-guides=""
           p.text-sm lang="zh-TW" = "#{guide.number} #{guide.title}"
           .flex.flex-wrap.gap-2
             - (1..guide.parts).each do |part|
-              = link_to part, guide.part_url(part), target: "_blank", rel: "noopener", "aria-label": "#{guide.title}, #{t("exams.player.part", n: part)}", class: "inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg border border-border px-3 text-sm font-medium tabular-nums hover:bg-muted md:min-h-9 md:min-w-9"
-    = link_to t("exams.source_link"), Huayu::TocflExam::OFFICIAL[:guides], target: "_blank", rel: "noopener", class: "inline-flex min-h-11 items-center text-xs text-muted-foreground underline underline-offset-2 md:min-h-6"
+              = link_to part, guide.part_url(part), target: "_blank", rel: "noopener", "aria-label": "#{guide.title}, #{t("exams.player.part", n: part)}", class: "inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg border border-border px-3 text-sm font-medium tabular-nums hover:bg-muted mouse:min-h-9 mouse:min-w-9"
+    = link_to t("exams.source_link"), Huayu::TocflExam::OFFICIAL[:guides], target: "_blank", rel: "noopener", class: "inline-flex min-h-11 items-center text-xs text-muted-foreground underline underline-offset-2 mouse:min-h-6"

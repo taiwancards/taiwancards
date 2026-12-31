@@ -51,20 +51,20 @@
       .min-h-5.text-sm.text-muted-foreground data-card-speech-target="status"
 
     .flex.flex-wrap.justify-center.gap-2
-      button.rounded-full.border.border-border.px-6.py-2.text-sm.font-medium[
+      button.rounded-full.border.border-border.px-6.py-2.min-h-11.mouse:min-h-0.text-sm.font-medium[
         type="button" class="hover:bg-muted" data-card-speech-target="record" data-action="card-speech#toggle" ]
         = t("study.speech.record")
-      button.inline-flex.items-center.gap-1.5.rounded-full.border.border-border.px-4.py-2.text-sm.font-medium[
+      button.inline-flex.items-center.gap-1.5.rounded-full.border.border-border.px-4.py-2.min-h-11.mouse:min-h-0.text-sm.font-medium[
         type="button" hidden=true class="hover:bg-muted" data-card-speech-target="take" data-action="card-speech#playTake" ]
         = icon(:play, css: "size-4")
         = t("pron.ui.your_take")
-      button.rounded-full.bg-primary.px-6.py-2.text-sm.font-semibold.text-primary-foreground[
+      button.rounded-full.bg-primary.px-6.py-2.min-h-11.mouse:min-h-0.text-sm.font-semibold.text-primary-foreground[
         type="button" hidden=true class="hover:opacity-90" data-card-speech-target="next" data-action="card-speech#advance" ]
         = t("study.speech.next")
 
     .text-center
       button.inline-flex.min-h-11.items-center.px-2.text-sm.text-muted-foreground.underline.underline-offset-2[
-        type="button" class="hover:text-foreground md:min-h-8" data-action="card-speech#pickTone" ]
+        type="button" class="hover:text-foreground mouse:min-h-8" data-action="card-speech#pickTone" ]
         = t("study.speech.fallback")
 
     p.text-center.text-xs.text-muted-foreground = t("study.speech.hint")

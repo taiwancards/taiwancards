@@ -7,7 +7,7 @@
 
 .py-6.space-y-6
   nav.flex.items-center.justify-between.gap-3.text-sm aria-label=t("nav.up")
-    = link_to zhuci_path, class: "inline-flex min-h-11 items-center gap-1 text-muted-foreground hover:text-foreground md:min-h-8" do
+    = link_to zhuci_path, class: "inline-flex min-h-11 items-center gap-1 text-muted-foreground hover:text-foreground mouse:min-h-8" do
       span ←
       span = t("zhuci.back")
     - if voiced
@@ -46,7 +46,7 @@
       ol.grid.max-w-2xl.gap-1.text-sm class="sm:grid-cols-2"
         - uses.each_with_index do |sense, index|
           li
-            a.flex.min-h-11.items-center.gap-2.rounded-lg.px-2.hover:bg-muted class="md:min-h-8" href="##{sense["key"]}"
+            a.flex.min-h-11.items-center.gap-2.rounded-lg.px-2.hover:bg-muted class="mouse:min-h-8" href="##{sense["key"]}"
               span.w-5.shrink-0.text-right.text-muted-foreground = index + 1
               span = sense["title_#{locale}"].presence || sense["title_en"]
 
@@ -87,7 +87,7 @@
           - if lessons.any?
             .flex.flex-wrap.gap-2.pt-1.text-xs
               - lessons.each do |lesson|
-                = link_to grammar_lesson_path(lesson.slug), class: "inline-flex min-h-11 items-center rounded-full border border-border px-3 text-muted-foreground hover:bg-muted md:min-h-8" do
+                = link_to grammar_lesson_path(lesson.slug), class: "inline-flex min-h-11 items-center rounded-full border border-border px-3 text-muted-foreground hover:bg-muted mouse:min-h-8" do
                   = "#{t("zhuci.as_grammar")}: #{lesson.title(I18n.locale)}"
         - rows = Array(by_sense[sense["key"]])
         - if rows.any?
@@ -107,11 +107,11 @@
   nav.flex.items-center.justify-between.gap-3.border-t.border-border.pt-4.text-sm aria-label=t("nav.neighbors")
     div
       - if previous
-        = link_to zhuci_entry_path(previous.text), class: "inline-flex min-h-11 items-center text-muted-foreground hover:text-foreground md:min-h-8" do
+        = link_to zhuci_entry_path(previous.text), class: "inline-flex min-h-11 items-center text-muted-foreground hover:text-foreground mouse:min-h-8" do
           span ←
           span.ml-1 lang="zh-TW" = previous.text
     div
       - if following
-        = link_to zhuci_entry_path(following.text), class: "inline-flex min-h-11 items-center text-muted-foreground hover:text-foreground md:min-h-8" do
+        = link_to zhuci_entry_path(following.text), class: "inline-flex min-h-11 items-center text-muted-foreground hover:text-foreground mouse:min-h-8" do
           span.mr-1 lang="zh-TW" = following.text
           span →

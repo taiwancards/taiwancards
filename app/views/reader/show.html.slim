@@ -1,6 +1,6 @@
 - content_for(:title, @text.title)
 .py-6.space-y-5
-  = link_to reader_path, class: "inline-flex min-h-11 items-center gap-1 text-sm text-muted-foreground hover:text-foreground md:min-h-0" do
+  = link_to reader_path, class: "inline-flex min-h-11 items-center gap-1 text-sm text-muted-foreground hover:text-foreground mouse:min-h-0" do
     span ←
     span = t("reader.back")
 
@@ -18,10 +18,10 @@
             = @text.level_tag
       .flex.shrink-0.flex-wrap.gap-2
         - if @text.collection
-          = link_to t("desks.study"), study_path(mode: "desk", collection_id: @text.collection_id), class: "rounded-lg bg-primary px-3 py-2 text-sm font-semibold text-primary-foreground hover:opacity-90"
-          = link_to t("desks.open"), my_desk_path(@text.collection), class: "rounded-lg border border-border px-3 py-2 text-sm font-medium hover:bg-muted"
+          = link_to t("desks.study"), study_path(mode: "desk", collection_id: @text.collection_id), class: "inline-flex min-h-11 items-center mouse:min-h-0 rounded-lg bg-primary px-3 py-2 text-sm font-semibold text-primary-foreground hover:opacity-90"
+          = link_to t("desks.open"), my_desk_path(@text.collection), class: "inline-flex min-h-11 items-center mouse:min-h-0 rounded-lg border border-border px-3 py-2 text-sm font-medium hover:bg-muted"
         - else
-          = button_to t("reader.build_desk"), reader_text_desk_path(@text), class: "rounded-lg bg-primary px-3 py-2 text-sm font-semibold text-primary-foreground hover:opacity-90"
+          = button_to t("reader.build_desk"), reader_text_desk_path(@text), class: "min-h-11 mouse:min-h-0 rounded-lg bg-primary px-3 py-2 text-sm font-semibold text-primary-foreground hover:opacity-90"
 
     - if @text.changed_characters.any?
       p.rounded-lg.border.border-border.px-3.py-2.text-xs.text-muted-foreground
@@ -36,4 +36,4 @@
   - if @text.attribution.present?
     p.text-xs.text-muted-foreground = @text.attribution
 
-  = button_to t("common.delete"), reader_text_path(@text), method: :delete, form: {data: {turbo_confirm: t("reader.delete_confirm")}}, class: "rounded-md border border-border px-3 py-1.5 text-xs text-muted-foreground hover:bg-muted"
+  = button_to t("common.delete"), reader_text_path(@text), method: :delete, form: {data: {turbo_confirm: t("reader.delete_confirm")}}, class: "inline-flex min-h-11 items-center justify-center mouse:min-h-8 rounded-md border border-border px-3 text-xs text-muted-foreground hover:bg-muted"

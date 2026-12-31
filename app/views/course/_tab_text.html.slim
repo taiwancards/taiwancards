@@ -23,7 +23,7 @@ section.space-y-3
     h3.text-sm.font-semibold.uppercase.tracking-wide.text-muted-foreground
       = @lesson.dialogue? ? t("course.dialogue") : t("course.passage")
     button.inline-flex.min-h-11.items-center.text-xs.font-medium.text-primary.underline-offset-2[
-      type="button" hidden=true data-persona-target="opener" data-action="persona#edit" class="hover:underline md:min-h-0" ]
+      type="button" hidden=true data-persona-target="opener" data-action="persona#edit" class="hover:underline mouse:min-h-0" ]
       = t("course.persona.open")
   - newcomers = course_newcomers(@lesson, @labels)
   - ctx = {tokens: @tokens, labels: @labels, known_ids: @known_ids}

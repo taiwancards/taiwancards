@@ -111,6 +111,8 @@ module Study
 
     def done = latest_ratings.count { |_token, rating| PASSED.include?(rating) }
 
+    def shaky = repeated.size
+
     def again = ratings.count { |rating| REPEATED.include?(rating) }
 
     def queue
@@ -153,7 +155,7 @@ module Study
 
     def pending = all_tokens.reject { |token| latest_ratings.key?(token) }
 
-    def repeated = latest_ratings.select { |_token, rating| REPEATED.include?(rating) }.keys
+    def repeated = @repeated ||= latest_ratings.select { |_token, rating| REPEATED.include?(rating) }.keys
 
     def all_tokens
       @all_tokens ||= if @state.key?("cards")

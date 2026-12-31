@@ -3,7 +3,7 @@
 .py-6.space-y-6
   header.flex.flex-wrap.items-center.justify-between.gap-3
     = render("shared/page_help", key: "plan", title: t("plan.title"))
-    = link_to (@plan ? t("plan.edit") : t("plan.create")), new_study_plan_path, class: "rounded-md border border-border px-3 py-1.5 text-sm font-medium hover:bg-muted"
+    = link_to (@plan ? t("plan.edit") : t("plan.create")), new_study_plan_path, class: "inline-flex min-h-11 items-center justify-center mouse:min-h-8 rounded-md border border-border px-3 text-sm font-medium hover:bg-muted"
 
   - if @plan.nil?
     p.rounded-lg.border.border-dashed.border-border.px-4.py-10.text-center.text-sm.text-muted-foreground
@@ -34,4 +34,4 @@
           = t("plan.overload", count: @today[:waiting], limit: @today[:limit])
       p.text-sm.text-muted-foreground
         = t("plan.today_counts", due: @today[:due], fresh: @today[:new])
-      = link_to t("plan.today_button"), study_path(mode: "today"), class: "inline-block rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground hover:opacity-90"
+      = link_to t("plan.today_button"), study_path(mode: "today"), class: "inline-flex min-h-11 items-center mouse:min-h-0 rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground hover:opacity-90"

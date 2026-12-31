@@ -37,12 +37,13 @@ class CourseCompletion < ApplicationRecord
   end
 
   def answer_with(lesson, tab:, answers:)
-    kept = lesson_answers(lesson)
-    keys = lesson.task_keys.to_set
-    Hash(answers).each do |key, value|
-      verdict = VERDICTS[value.to_s]
-      kept[key.to_s] = verdict if keys.include?(key.to_s) && !verdict.nil? && !kept.key?(key.to_s)
-    end
+    stored = lesson_answers(lesson)
+    fresh = Hash(answers)
+      .to_h { |key, value| [key.to_s, VERDICTS[value.to_s]] }
+      .slice(*lesson.task_keys)
+      .compact
+      .except(*stored.keys)
+    kept = stored.merge(fresh)
 
     self.tab = tab.to_s.presence_in(Huayu::CourseLessons::TABS) || self.tab
     self.score = kept.count { |_key, right| right }
@@ -55,6 +56,7 @@ class CourseCompletion < ApplicationRecord
     end
 
     changed? ? save! : touch
+    ExerciseAnswer.record(user:, source: :course, slug:, answers: fresh)
   end
 
   def ratio

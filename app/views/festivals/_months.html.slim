@@ -14,7 +14,7 @@
             p.text-sm.leading-relaxed = festival.summary
             - if (note = festival_note(festival))
               p.text-xs.text-muted-foreground = note
-            = link_to festival_map_path(festival), class: "inline-flex min-h-11 flex-wrap items-center gap-x-1.5 text-sm font-medium text-primary hover:underline md:min-h-0", target: "_blank", rel: "noopener" do
+            = link_to festival_map_path(festival), class: "inline-flex min-h-11 flex-wrap items-center gap-x-1.5 text-sm font-medium text-primary hover:underline mouse:min-h-0", target: "_blank", rel: "noopener" do
               = icon(:map, css: "size-4 shrink-0")
               span lang="zh-TW" = festival.venue
               span.text-muted-foreground = festival_place(festival)
@@ -23,6 +23,6 @@
               ul.flex.flex-wrap.gap-x-4.gap-y-1.border-t.border-border.pt-2.text-sm
                 - found.each do |word|
                   li
-                    = link_to dict_entry_path(word.text), class: "inline-flex min-h-11 flex-wrap items-center gap-x-1.5 hover:underline md:min-h-0" do
+                    = link_to dict_entry_path(word.text), class: "inline-flex min-h-11 flex-wrap items-center gap-x-1.5 hover:underline mouse:min-h-0" do
                       span.font-semibold lang="zh-TW" = word.text
                       span.text-muted-foreground = shown_gloss(word.page_meaning, word)

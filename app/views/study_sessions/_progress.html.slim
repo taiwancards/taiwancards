@@ -1,7 +1,15 @@
-- pct = total.positive? ? (done * 100.0 / total).round : 0
-.mx-auto.max-w-md class="space-y-1.5"
-  .flex.items-center.justify-between.text-xs.font-medium.text-muted-foreground
-    span = t("study.progress.done", done: done, total: total)
+- share = -> (count) { total.positive? ? (count * 100.0 / total).round(1) : 0 }
+.mx-auto.max-w-md class="space-y-1.5 md:max-w-xl"
+  .flex.min-h-11.items-center.justify-between.gap-2.text-xs.font-medium.text-muted-foreground class="mouse:min-h-8"
+    span = t("study.progress.done", done:, total:)
+    - if undo
+      = button_to study_undo_path, params: {token: undo}, form: {data: {turbo_stream: true}},
+        data: {controller: "hotkey", hotkey_key_value: "z", action: "keydown@document->hotkey#press"},
+        class: "inline-flex min-h-11 items-center gap-1.5 rounded-full border border-border px-3 text-foreground hover:bg-muted mouse:min-h-8" do
+        = icon(:undo, css: "size-4")
+        = t("study.undo")
+        = render("shared/key", key: "Z")
     span = t("study.progress.remaining", count: remaining)
-  .h-2.overflow-hidden.rounded-full.bg-muted
-    .h-full.rounded-full.bg-primary.transition-all.duration-300 style="width: #{pct}%"
+  .flex.h-2.overflow-hidden.rounded-full.bg-muted
+    .bg-emerald-500.transition-all.duration-300 style="width: #{share.call(done)}%"
+    .bg-amber-400.transition-all.duration-300 style="width: #{share.call(shaky)}%"

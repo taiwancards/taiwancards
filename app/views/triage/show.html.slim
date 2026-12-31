@@ -13,7 +13,7 @@
     .inline-flex.rounded-full.border.border-border.p-1
       - %w[character word].each do |kind|
         = link_to triage_path(kind: kind),
-          class: class_names("rounded-full px-3 py-1 text-xs font-medium transition-colors",
+          class: class_names("inline-flex min-h-11 items-center justify-center mouse:min-h-7 rounded-full px-3 text-xs font-medium transition-colors",
             @kind == kind ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:bg-muted hover:text-foreground") do
           = t("triage.kinds.#{kind}")
     span.text-xs.text-muted-foreground = t("triage.remaining", count: @remaining)

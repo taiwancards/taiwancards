@@ -4,7 +4,7 @@
   data-controller="cangjie-progress cangjie-pad" data-cangjie-progress-slug-value=@lesson.slug
   data-action="cangjie-tasks:activate->cangjie-pad#attach cangjie-tasks:change->cangjie-pad#update keydown@document->cangjie-pad#keydown turbo:before-cache@document->cangjie-pad#park" ]
   nav.flex.flex-wrap.items-center.justify-between.gap-3.text-sm aria-label=t("nav.up")
-    = link_to "← #{t("cangjie_lessons.title")}", cangjie_lessons_path, class: "inline-flex min-h-11 items-center text-muted-foreground hover:text-foreground md:min-h-0"
+    = link_to "← #{t("cangjie_lessons.title")}", cangjie_lessons_path, class: "inline-flex min-h-11 items-center text-muted-foreground hover:text-foreground mouse:min-h-0"
     span.rounded-full.border.border-border.px-2.text-xs.text-muted-foreground class="py-0.5"
       = cangjie_stage_label(@lesson.stage)
 
@@ -51,13 +51,13 @@
 
   nav.flex.justify-between.gap-3.text-sm aria-label=t("nav.neighbors")
     - if @previous
-      = link_to cangjie_lesson_path(@previous), class: "inline-flex min-h-11 items-center gap-1 text-muted-foreground hover:text-foreground md:min-h-0" do
+      = link_to cangjie_lesson_path(@previous), class: "inline-flex min-h-11 items-center gap-1 text-muted-foreground hover:text-foreground mouse:min-h-0" do
         span aria-hidden="true" ←
         span = cangjie_html(@previous.title)
     - else
       span
     - if @next
-      = link_to cangjie_lesson_path(@next), class: "inline-flex min-h-11 items-center gap-1 text-right text-muted-foreground hover:text-foreground md:min-h-0" do
+      = link_to cangjie_lesson_path(@next), class: "inline-flex min-h-11 items-center gap-1 text-right text-muted-foreground hover:text-foreground mouse:min-h-0" do
         span = cangjie_html(@next.title)
         span aria-hidden="true" →
 

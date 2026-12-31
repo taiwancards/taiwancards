@@ -7,7 +7,7 @@
   nav.flex.flex-wrap.gap-1.text-sm aria-label=t("desks.source_label")
     - CollectionsController::TABS.each do |tab|
       = link_to t("desks.tabs.#{tab}"), new_desk_path(tab: tab),
-        class: class_names("inline-flex min-h-11 items-center rounded-full px-3 font-medium md:min-h-8", @tab == tab ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:bg-muted")
+        class: class_names("inline-flex min-h-11 items-center rounded-full px-3 font-medium mouse:min-h-8", @tab == tab ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:bg-muted")
 
   - case @tab
   - when "text"
@@ -25,7 +25,7 @@
         = form.label :file, t("desks.file_label"), class: "text-sm font-medium"
         = form.file_field :file, accept: ".txt,.csv,.md,text/plain", class: "w-full rounded-lg border border-border bg-card px-3 py-2 text-sm"
 
-      = form.submit t("desks.preview"), class: "rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground hover:opacity-90 cursor-pointer"
+      = form.submit t("desks.preview"), class: "min-h-11 mouse:min-h-0 rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground hover:opacity-90 cursor-pointer"
 
   - when "import"
     = render("collections/import_form")
@@ -37,7 +37,7 @@
       = hidden_field_tag :tab, "song"
       = form.search_field :q, value: @query, placeholder: t("songs.search_placeholder"), aria: {label: t("songs.search_placeholder")}, lang: "zh-TW",
         class: "min-w-48 flex-1 rounded-lg border border-border bg-card px-3 py-2 text-sm"
-      = form.submit t("songs.search"), class: "rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground hover:opacity-90 cursor-pointer"
+      = form.submit t("songs.search"), class: "min-h-11 mouse:min-h-0 rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground hover:opacity-90 cursor-pointer"
 
     - if @songs.any?
       .grid.gap-2
@@ -50,7 +50,7 @@
                 - if row["album"].present?
                   span.mx-1 ·
                   = row["album"]
-            = button_to t("desks.song_words"), desk_song_path, params: {lrclib_id: row["id"], q: @query}, form: {class: "shrink-0", data: {turbo: false}}, class: "rounded-lg bg-primary px-3 py-1.5 text-sm font-semibold text-primary-foreground hover:opacity-90"
+            = button_to t("desks.song_words"), desk_song_path, params: {lrclib_id: row["id"], q: @query}, form: {class: "shrink-0", data: {turbo: false}}, class: "inline-flex min-h-11 items-center justify-center mouse:min-h-8 rounded-lg bg-primary px-3 text-sm font-semibold text-primary-foreground hover:opacity-90"
 
     p.text-xs.leading-relaxed.text-muted-foreground = t("desks.song_note")
 

@@ -6,7 +6,7 @@
 - field = "w-full rounded-lg border border-border bg-card px-3 py-2 text-sm"
 - labels = audience_labels
 - picked = @newsletter.audience_user_ids.to_set
-- chip = "inline-flex min-h-11 cursor-pointer items-center rounded-full border border-border px-3 text-sm has-[:checked]:border-primary has-[:checked]:bg-primary has-[:checked]:text-primary-foreground md:min-h-8"
+- chip = "inline-flex min-h-11 cursor-pointer items-center rounded-full border border-border px-3 text-sm has-[:checked]:border-primary has-[:checked]:bg-primary has-[:checked]:text-primary-foreground mouse:min-h-8"
 
 .py-6.space-y-5[
   data-controller="newsletter-editor"
@@ -25,7 +25,7 @@
 
   nav.flex.gap-1 aria-label=t("changelog.admin.languages")
     - Newsletter::LOCALES.each do |code|
-      = link_to code.upcase, edit_admin_newsletter_path(@newsletter, lang: code), class: class_names("inline-flex min-h-11 items-center rounded-full px-4 text-sm font-semibold md:min-h-8", code == locale ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:bg-muted")
+      = link_to code.upcase, edit_admin_newsletter_path(@newsletter, lang: code), class: class_names("inline-flex min-h-11 items-center rounded-full px-4 text-sm font-semibold mouse:min-h-8", code == locale ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:bg-muted")
 
   .grid.items-start.gap-6 class="xl:grid-cols-2"
     = form_with model: @newsletter, url: admin_newsletter_path(@newsletter, lang: locale), method: :patch, data: {newsletter_editor_target: "form", action: "input->newsletter-editor#changed trix-change->newsletter-editor#changed trix-selection-change->newsletter-editor#follow focusin->newsletter-editor#follow"}, class: "min-w-0 space-y-4" do |form|
@@ -98,7 +98,7 @@
                       = [level_label(person.level), (t("goals.options.#{person.goal}.short") if person.goal), person.locale.to_s.upcase.presence, (t("newsletters.admin.audience_seen", ago: time_ago_in_words(person.last_seen_at)) if person.last_seen_at)].compact.join(" · ")
           p.text-sm.font-medium data-newsletter-editor-target="count" = labels[:recipients]
         .flex.flex-wrap.items-center.gap-3
-          = form.submit t("newsletters.admin.save"), class: "min-h-11 cursor-pointer rounded-lg border border-border px-4 text-sm font-medium hover:bg-muted md:min-h-9"
+          = form.submit t("newsletters.admin.save"), class: "min-h-11 cursor-pointer rounded-lg border border-border px-4 text-sm font-medium hover:bg-muted mouse:min-h-9"
           span.text-xs.text-muted-foreground data-newsletter-editor-target="status"
 
     aside.min-w-0.space-y-2 class="xl:sticky xl:top-28"
@@ -112,16 +112,16 @@
   section.space-y-3.rounded-2xl.border.border-border.bg-card.p-4
     h2.text-sm.font-semibold = t("newsletters.admin.send_title")
     .flex.flex-wrap.items-center.gap-2
-      = button_to t("newsletters.admin.sample", email: current_user.email, lang: locale.upcase), sample_admin_newsletter_path(@newsletter, lang: locale), form: {data: {turbo: false}}, class: "min-h-11 cursor-pointer rounded-lg border border-border px-4 text-sm font-medium hover:bg-muted md:min-h-9"
+      = button_to t("newsletters.admin.sample", email: current_user.email, lang: locale.upcase), sample_admin_newsletter_path(@newsletter, lang: locale), form: {data: {turbo: false}}, class: "min-h-11 cursor-pointer rounded-lg border border-border px-4 text-sm font-medium hover:bg-muted mouse:min-h-9"
       - if locked
         - if @stats.pending.positive?
-          = button_to t("newsletters.admin.resume", count: @stats.pending), deliver_admin_newsletter_path(@newsletter), form: {data: {turbo_confirm: t("newsletters.admin.resume_confirm", count: @stats.pending)}}, class: "min-h-11 cursor-pointer rounded-lg bg-primary px-4 text-sm font-semibold text-primary-foreground hover:opacity-90 md:min-h-9"
+          = button_to t("newsletters.admin.resume", count: @stats.pending), deliver_admin_newsletter_path(@newsletter), form: {data: {turbo_confirm: t("newsletters.admin.resume_confirm", count: @stats.pending)}}, class: "min-h-11 cursor-pointer rounded-lg bg-primary px-4 text-sm font-semibold text-primary-foreground hover:opacity-90 mouse:min-h-9"
       - elsif @newsletter.complete?
-        = button_to labels[:deliver], deliver_admin_newsletter_path(@newsletter), form: {data: {turbo_confirm: labels[:confirm], newsletter_editor_target: "deliver"}}, class: "min-h-11 cursor-pointer rounded-lg bg-primary px-4 text-sm font-semibold text-primary-foreground hover:opacity-90 md:min-h-9"
+        = button_to labels[:deliver], deliver_admin_newsletter_path(@newsletter), form: {data: {turbo_confirm: labels[:confirm], newsletter_editor_target: "deliver"}}, class: "min-h-11 cursor-pointer rounded-lg bg-primary px-4 text-sm font-semibold text-primary-foreground hover:opacity-90 mouse:min-h-9"
       - else
         span.text-sm.text-muted-foreground = t("newsletters.admin.incomplete")
       - unless locked
-        = button_to t("newsletters.admin.delete"), admin_newsletter_path(@newsletter), method: :delete, form: {data: {turbo_confirm: t("newsletters.admin.delete_confirm")}}, class: "min-h-11 cursor-pointer rounded-lg border border-red-500 px-4 text-sm font-medium text-red-600 hover:bg-red-500/10 md:min-h-9"
+        = button_to t("newsletters.admin.delete"), admin_newsletter_path(@newsletter), method: :delete, form: {data: {turbo_confirm: t("newsletters.admin.delete_confirm")}}, class: "min-h-11 cursor-pointer rounded-lg border border-red-500 px-4 text-sm font-medium text-red-600 hover:bg-red-500/10 mouse:min-h-9"
     p.text-xs.text-muted-foreground = t("newsletters.admin.send_hint", budget: @budget, limit: MailSettings.daily_limit, reserve: MailSettings.reminder_reserve)
 
   - if @deliveries.any?

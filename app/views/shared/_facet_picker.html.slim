@@ -12,7 +12,7 @@
     .flex.w-full.flex-wrap.items-center.gap-2.pt-1
       span.text-xs.text-muted-foreground = t("desks.presets_label")
       - {all: "recognition production reading tone writing", spoken: "recognition production reading tone", meaning: "recognition"}.each do |key, list|
-        button.rounded-full.border.border-border.px-3.py-1.text-xs.font-medium.transition-colors[
+        button.rounded-full.border.border-border.px-3.py-1.min-h-11.mouse:min-h-0.text-xs.font-medium.transition-colors[
           type="button" class="hover:bg-muted"
           data-action="facet-presets#apply" data-facet-presets-list-param=list ]
           = t("desks.presets.#{key}")

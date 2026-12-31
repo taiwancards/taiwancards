@@ -1,6 +1,6 @@
 - content_for(:title, t("tbcl.grade", n: @grade))
 .py-6.space-y-6
-  = link_to tbcl_levels_path, class: "inline-flex min-h-11 items-center gap-1 text-sm text-muted-foreground hover:text-foreground md:min-h-0" do
+  = link_to tbcl_levels_path, class: "inline-flex min-h-11 items-center gap-1 text-sm text-muted-foreground hover:text-foreground mouse:min-h-0" do
     span ←
     span = t("tbcl.back")
 
@@ -14,7 +14,7 @@
       = t("tocfl.readiness", percent: @stat.readiness)
 
   - if Huayu::CharacterSheet.level?(@grade)
-    = link_to t("character_sheet.link"), tbcl_characters_path(@grade), class: "inline-flex min-h-11 items-center rounded-lg border border-border px-4 text-sm font-medium hover:bg-muted md:min-h-9"
+    = link_to t("character_sheet.link"), tbcl_characters_path(@grade), class: "inline-flex min-h-11 items-center rounded-lg border border-border px-4 text-sm font-medium hover:bg-muted mouse:min-h-9"
 
   - if @marked.any?
     section.space-y-2

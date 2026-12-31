@@ -6,11 +6,11 @@
   div data-controller="tabs" data-tabs-active-value="summary"
     .flex.items-center.gap-2
       .inline-flex.rounded-lg.border.border-border.bg-muted.p-1 role="tablist"
-        button.rounded-md.px-3.py-1.text-sm.font-medium.transition-colors[
+        button.rounded-md.px-3.py-1.min-h-11.mouse:min-h-0.text-sm.font-medium.transition-colors[
           type="button" role="tab" data-tabs-target="tab" data-tab-name="summary"
           data-action="tabs#select" ]
           = t("textbook.tabs.summary")
-        button.rounded-md.px-3.py-1.text-sm.font-medium.transition-colors[
+        button.rounded-md.px-3.py-1.min-h-11.mouse:min-h-0.text-sm.font-medium.transition-colors[
           type="button" role="tab" data-tabs-target="tab" data-tab-name="vocabulary"
           data-action="tabs#select" ]
           = "#{t("textbook.tabs.vocabulary")} #{@textbook_lesson.vocabulary.size}"
@@ -20,7 +20,7 @@
           method: :post,
           data: {turbo_confirm: t("textbook.mark_known_confirm")},
           title: t("textbook.mark_known_hint"),
-          class: "rounded-md border border-emerald-500 px-3 py-1.5 text-sm font-medium text-emerald-600 hover:bg-emerald-500/10"
+          class: "inline-flex min-h-11 items-center justify-center mouse:min-h-8 rounded-md border border-emerald-500 px-3 text-sm font-medium text-emerald-600 hover:bg-emerald-500/10"
 
     section.mt-4 data-tabs-target="panel" data-tab-name="summary"
       - if @textbook_lesson.summary_for.present?

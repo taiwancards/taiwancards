@@ -1,5 +1,5 @@
 - retelling = local_assigns.fetch(:retelling)
-- tile_classes = "min-h-11 min-w-11 rounded-lg border border-border px-3 py-1.5 text-base font-medium transition-colors hover:bg-muted md:min-h-0 md:min-w-0"
+- tile_classes = "min-h-11 min-w-11 rounded-lg border border-border px-3 py-1.5 text-base font-medium transition-colors hover:bg-muted mouse:min-h-0 mouse:min-w-0"
 - offset = 0
 
 section.space-y-3
@@ -21,7 +21,7 @@ section.space-y-3
                 button.inline-flex.min-h-11.items-center.justify-center.rounded-md.border.border-dashed.bg-muted.px-2.align-baseline.transition-colors[
                   type="button" data-action="cloze#tap" data-index=piece.gap.index data-blank=" "
                   aria-label=t("course.retelling.gap", number: piece.gap.index + 1)
-                  class="min-w-[2.5em] border-muted-foreground/50 md:min-h-9" ]
+                  class="min-w-[2.5em] border-muted-foreground/50 mouse:min-h-9" ]
                   = " "
                 template = piece.gap.answer
           - if (translation = line.translated(I18n.locale)).present?

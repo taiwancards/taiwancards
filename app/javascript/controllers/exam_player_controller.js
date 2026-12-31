@@ -782,7 +782,7 @@ export default class extends Controller {
         ? h("button", {
             type: "button",
             class:
-              "min-h-11 rounded-lg border border-border px-3 text-sm font-medium hover:bg-muted md:min-h-9",
+              "min-h-11 rounded-lg border border-border px-3 text-sm font-medium hover:bg-muted mouse:min-h-9",
             "data-exam-outbox-retry": "",
             text: this.t("save_retry"),
             onclick: () => this.sendQueued(),
@@ -840,7 +840,7 @@ export default class extends Controller {
         : h("button", {
             type: "button",
             class:
-              "min-h-11 rounded-lg border border-border px-3 text-sm font-medium text-foreground hover:bg-muted md:min-h-9",
+              "min-h-11 rounded-lg border border-border px-3 text-sm font-medium text-foreground hover:bg-muted mouse:min-h-9",
             "data-exam-save-retry": "",
             text: this.t("save_retry"),
             onclick: () => this.sendQueued(),
@@ -953,7 +953,7 @@ export default class extends Controller {
     return h("button", {
       type: "button",
       class:
-        "min-h-11 rounded-lg bg-primary px-4 text-sm font-semibold text-primary-foreground hover:opacity-90 md:min-h-9",
+        "min-h-11 rounded-lg bg-primary px-4 text-sm font-semibold text-primary-foreground hover:opacity-90 mouse:min-h-9",
       [failed ? "data-exam-retry" : "data-exam-continue"]: "",
       text: this.t(failed ? "audio_retry" : "audio_continue"),
       onclick: () => (failed ? this.retryClip() : this.continueClip()),
@@ -992,7 +992,7 @@ export default class extends Controller {
       : null;
     const finishButton = h("button", {
       type: "button",
-      class: `${timer ? "" : "ml-auto "}min-h-11 rounded-lg border border-border px-3 text-sm font-medium hover:bg-muted md:min-h-9`,
+      class: `${timer ? "" : "ml-auto "}min-h-11 rounded-lg border border-border px-3 text-sm font-medium hover:bg-muted mouse:min-h-9`,
       "data-exam-hand-in": "",
       text: this.t("finish"),
       onclick: () => this.askFinish(),
@@ -1010,7 +1010,7 @@ export default class extends Controller {
       h("button", {
         type: "button",
         class:
-          "min-h-11 rounded-lg bg-primary px-3 text-sm font-semibold text-primary-foreground hover:opacity-90 md:min-h-9",
+          "min-h-11 rounded-lg bg-primary px-3 text-sm font-semibold text-primary-foreground hover:opacity-90 mouse:min-h-9",
         "data-exam-finish": "",
         text: this.t("finish_yes"),
         onclick: () => this.finish(),
@@ -1018,7 +1018,7 @@ export default class extends Controller {
       h("button", {
         type: "button",
         class:
-          "min-h-11 rounded-lg border border-border px-3 text-sm font-medium hover:bg-muted md:min-h-9",
+          "min-h-11 rounded-lg border border-border px-3 text-sm font-medium hover:bg-muted mouse:min-h-9",
         "data-exam-keep-going": "",
         text: this.t("finish_no"),
         onclick: () => this.keepGoing(),
@@ -1135,7 +1135,7 @@ export default class extends Controller {
         h("button", {
           type: "button",
           class:
-            "min-h-11 rounded-lg border border-border bg-card px-3 text-sm font-medium hover:bg-muted md:min-h-9",
+            "min-h-11 rounded-lg border border-border bg-card px-3 text-sm font-medium hover:bg-muted mouse:min-h-9",
           text: this.t("go"),
           onclick: () => this.view(playing),
         }),
@@ -1205,7 +1205,7 @@ export default class extends Controller {
   zoomButton(piece, label, extra = "") {
     return h("button", {
       type: "button",
-      class: `min-h-11 shrink-0 rounded-md px-2 text-xs font-medium text-primary underline underline-offset-2 md:min-h-8 ${extra}`,
+      class: `min-h-11 shrink-0 rounded-md px-2 text-xs font-medium text-primary underline underline-offset-2 mouse:min-h-8 ${extra}`,
       text: label,
       onclick: (event) => {
         event.stopPropagation();
@@ -1554,7 +1554,7 @@ export default class extends Controller {
         h("button", {
           type: "button",
           class:
-            "min-h-11 rounded-lg border border-border px-3 text-sm font-medium hover:bg-muted md:min-h-9",
+            "min-h-11 rounded-lg border border-border px-3 text-sm font-medium hover:bg-muted mouse:min-h-9",
           "data-exam-reveal": String(n),
           text: this.t("check"),
           onclick: () => this.reveal(n),
@@ -1687,7 +1687,7 @@ export default class extends Controller {
         ? h("button", {
             type: "button",
             class:
-              "min-h-11 rounded-lg border border-border px-3 text-sm font-medium hover:bg-muted md:min-h-9",
+              "min-h-11 rounded-lg border border-border px-3 text-sm font-medium hover:bg-muted mouse:min-h-9",
             text: this.t("play"),
             onclick: () => this.playIntro(entry.partIndex),
           })
@@ -1734,7 +1734,7 @@ export default class extends Controller {
     return h("button", {
       type: "button",
       class:
-        "inline-flex min-h-11 items-center gap-2 rounded-lg bg-primary px-4 text-sm font-semibold text-primary-foreground hover:opacity-90 md:min-h-9",
+        "inline-flex min-h-11 items-center gap-2 rounded-lg bg-primary px-4 text-sm font-semibold text-primary-foreground hover:opacity-90 mouse:min-h-9",
       "data-exam-play": String(index),
       text: playing ? this.t("stop") : this.t("play"),
       onclick: () => (playing ? this.stopPlayback() : this.playGroup(index)),
@@ -1784,7 +1784,7 @@ export default class extends Controller {
           h("button", {
             type: "button",
             class:
-              "min-h-11 rounded-lg border border-border px-4 text-sm font-medium hover:bg-muted disabled:opacity-40 md:min-h-9",
+              "min-h-11 rounded-lg border border-border px-4 text-sm font-medium hover:bg-muted disabled:opacity-40 mouse:min-h-9",
             disabled: index === 0,
             text: this.t("previous"),
             onclick: () => this.view(index - 1),
@@ -1792,7 +1792,7 @@ export default class extends Controller {
           h("button", {
             type: "button",
             class:
-              "min-h-11 rounded-lg border border-border px-4 text-sm font-medium hover:bg-muted disabled:opacity-40 md:min-h-9",
+              "min-h-11 rounded-lg border border-border px-4 text-sm font-medium hover:bg-muted disabled:opacity-40 mouse:min-h-9",
             "data-exam-next": "",
             disabled: index === this.groups.length - 1,
             text: this.t("next"),
@@ -1845,7 +1845,7 @@ export default class extends Controller {
       : answered
         ? "border-primary bg-primary text-primary-foreground"
         : "border-border bg-card";
-    return `h-11 min-w-0 rounded-md border text-sm font-medium tabular-nums md:h-9 md:text-xs ${tone} ${current ? "ring-2 ring-primary ring-offset-1 ring-offset-background" : ""} disabled:opacity-60`;
+    return `h-11 min-w-0 rounded-md border text-sm font-medium tabular-nums mouse:h-9 md:text-xs ${tone} ${current ? "ring-2 ring-primary ring-offset-1 ring-offset-background" : ""} disabled:opacity-60`;
   }
 
   paintCell(n) {
@@ -1918,7 +1918,7 @@ export default class extends Controller {
             href: this.saveValue,
             "data-turbo": "false",
             class:
-              "inline-flex min-h-11 items-center rounded-lg bg-primary px-4 text-sm font-semibold text-primary-foreground hover:opacity-90 md:min-h-9",
+              "inline-flex min-h-11 items-center rounded-lg bg-primary px-4 text-sm font-semibold text-primary-foreground hover:opacity-90 mouse:min-h-9",
             text: this.t("door_save_cta"),
           }),
         ),
@@ -1978,14 +1978,14 @@ export default class extends Controller {
       h("button", {
         type: "button",
         class:
-          "min-h-11 rounded-lg bg-primary px-4 text-sm font-semibold text-primary-foreground hover:opacity-90 md:min-h-9",
+          "min-h-11 rounded-lg bg-primary px-4 text-sm font-semibold text-primary-foreground hover:opacity-90 mouse:min-h-9",
         text: this.t("again"),
         onclick: () => this.again(),
       }),
       h("a", {
         href: this.indexValue,
         class:
-          "inline-flex min-h-11 items-center rounded-lg border border-border px-4 text-sm font-medium hover:bg-muted md:min-h-9",
+          "inline-flex min-h-11 items-center rounded-lg border border-border px-4 text-sm font-medium hover:bg-muted mouse:min-h-9",
         text: this.t("all_papers"),
       }),
     );
@@ -2030,7 +2030,7 @@ export default class extends Controller {
     const choice = (only, text) =>
       h("button", {
         type: "button",
-        class: `min-h-11 rounded-lg border px-4 text-sm font-medium md:min-h-9 ${this.onlyMissed === only ? "border-primary bg-primary/10" : "border-border hover:bg-muted"}`,
+        class: `min-h-11 rounded-lg border px-4 text-sm font-medium mouse:min-h-9 ${this.onlyMissed === only ? "border-primary bg-primary/10" : "border-border hover:bg-muted"}`,
         "aria-pressed": String(this.onlyMissed === only),
         "data-exam-filter": only ? "missed" : "all",
         text,

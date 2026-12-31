@@ -4,4 +4,4 @@
   .mx-auto.flex.w-full.flex-wrap.items-center.justify-between.gap-2.px-4.py-2.text-sm class=page_width_class
     span.min-w-0.text-foreground
       = t("admin.impersonating_banner_html", email: tag.strong(current_user.email, class: "font-semibold"))
-    = button_to t("admin.impersonation_stop"), admin_stop_impersonating_path, method: :delete, form: {data: {turbo: false}}, class: "shrink-0 rounded-md border border-violet-500 px-3 py-1 text-xs font-medium text-foreground hover:bg-violet-500/20"
+    = button_to t("admin.impersonation_stop"), admin_stop_impersonating_path, method: :delete, form: {data: {turbo: false}}, class: "inline-flex min-h-11 items-center justify-center mouse:min-h-7 shrink-0 rounded-md border border-violet-500 px-3 text-xs font-medium text-foreground hover:bg-violet-500/20"

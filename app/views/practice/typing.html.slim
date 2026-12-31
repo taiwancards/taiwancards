@@ -1,6 +1,8 @@
 - content_for(:title) { t("typing.title") }
+- content_for(:without_tabs, true)
 
-.py-6.space-y-6.pinyin-locked.zhuyin-locked[
+.space-y-3.py-3.pinyin-locked.zhuyin-locked[
+  class="mouse:space-y-6 mouse:py-6"
   data-controller="zhuyin-typing"
   data-zhuyin-typing-words-value=@words.to_json
   data-zhuyin-typing-keys-value=Huayu::ZhuyinKeyboard::KEYS.to_json
@@ -14,18 +16,18 @@
     .inline-flex.rounded-full.border.border-border.p-1
       - PracticeController::TYPING_MODES.each do |mode|
         = link_to practice_typing_path(mode: mode),
-          class: class_names("rounded-full px-3 py-1 text-xs font-medium transition-colors",
+          class: class_names("inline-flex min-h-11 items-center justify-center mouse:min-h-7 rounded-full px-3 text-xs font-medium transition-colors",
             @mode == mode ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:bg-muted hover:text-foreground") do
           = t("typing.modes.#{mode}")
-    span.text-xs.text-muted-foreground = t("typing.mode_hint.#{@mode}")
+    span.text-xs.text-muted-foreground class="max-md:hidden" = t("typing.mode_hint.#{@mode}")
 
   - if @fell_back
     p.rounded-lg.border.border-amber-500.px-3.py-2.text-xs class="bg-amber-500/10"
       = t("typing.fell_back")
 
-  .rounded-2xl.border.border-border.bg-card.p-6.text-center.space-y-3
-    .text-5xl.font-bold lang=(@mode == "hanzi" ? "zh-TW" : nil) class=(@mode == "hanzi" ? nil : "pinyin") data-zhuyin-typing-target="prompt"
-    p.text-sm.text-muted-foreground data-zhuyin-typing-target="meaning"
+  .rounded-2xl.border.border-border.bg-card.p-3.text-center.space-y-2 class="mouse:space-y-3 mouse:p-6"
+    .font-bold lang=(@mode == "hanzi" ? "zh-TW" : nil) class=class_names("text-4xl mouse:text-5xl", @mode != "hanzi" && "pinyin") data-zhuyin-typing-target="prompt"
+    p.line-clamp-1.text-sm.text-muted-foreground data-zhuyin-typing-target="meaning"
 
     .min-h-12.rounded-xl.border.border-dashed.px-4.py-3.text-3xl.tracking-widest.transition-colors[
       lang="zh-TW" data-zhuyin-typing-target="buffer" data-state=""
@@ -39,15 +41,7 @@
         lang="zh-TW" data-zhuyin-typing-target="expected"
         class="opacity-0 data-[shown=true]:opacity-100 transition-opacity" ]
 
-    .flex.flex-wrap.items-center.justify-center.gap-2
-      button.rounded-lg.border.border-border.px-3.py-2.text-sm.font-medium[
-        type="button" data-action="zhuyin-typing#reveal" class="hover:bg-muted" ]
-        = t("typing.reveal")
-      button.rounded-lg.border.border-border.px-3.py-2.text-sm.font-medium[
-        type="button" data-action="zhuyin-typing#skip" class="hover:bg-muted" ]
-        = t("typing.skip")
-
-    p.text-xs.text-muted-foreground = t("typing.hint")
+    p.text-xs.text-muted-foreground class="max-md:hidden" = t("typing.hint")
 
     .flex.flex-wrap.justify-center.gap-4.text-xs.text-muted-foreground
       span
@@ -57,8 +51,15 @@
         => t("typing.done")
         span.font-semibold.text-foreground data-zhuyin-typing-target="streak"
 
-  .sticky.z-20.-mx-4.border-t.border-border.bg-background.pb-2.pt-2[
-    class="px-1 sm:px-4 bottom-[calc(3.5rem+env(safe-area-inset-bottom))] md:static md:mx-0 md:border-0 md:bg-transparent md:p-0" ]
+  .sticky.z-20.-mx-4.border-t.border-border.bg-background.pt-2[
+    class="px-1 sm:px-4 bottom-0 pb-[max(0.5rem,env(safe-area-inset-bottom))] mouse:static mouse:mx-0 mouse:border-0 mouse:bg-transparent mouse:p-0" ]
+    .flex.flex-wrap.items-center.justify-center.gap-2.pb-2
+      button.rounded-lg.border.border-border.px-3.py-2.min-h-11.mouse:min-h-0.text-sm.font-medium[
+        type="button" data-action="zhuyin-typing#reveal" class="hover:bg-muted" ]
+        = t("typing.reveal")
+      button.rounded-lg.border.border-border.px-3.py-2.min-h-11.mouse:min-h-0.text-sm.font-medium[
+        type="button" data-action="zhuyin-typing#skip" class="hover:bg-muted" ]
+        = t("typing.skip")
     = render("practice/zhuyin_keyboard", controller: "zhuyin-typing", layout: @layout)
 
   section.space-y-2

@@ -21,7 +21,7 @@ section.space-y-3 data-controller="course-quiz layers" data-course-quiz-total-va
   - if url
     = form_with url: url, method: :post, class: "flex flex-wrap items-center gap-3" do |form|
       = form.hidden_field :score, value: 0, data: {course_quiz_target: "score"}
-      = form.submit t("course.save_progress"), class: "rounded-lg border border-border px-4 py-2 text-sm font-medium hover:bg-muted"
+      = form.submit t("course.save_progress"), class: "min-h-11 mouse:min-h-0 rounded-lg border border-border px-4 py-2 text-sm font-medium hover:bg-muted"
       span.text-xs.text-muted-foreground = t("course.save_hint")
   - elsif score_form
     input type="hidden" name="score" value="" form=score_form data-course-quiz-target="score"

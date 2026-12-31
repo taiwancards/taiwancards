@@ -57,7 +57,7 @@
             = render("shared/facet_picker", scope: "games")
 
             .flex.flex-wrap.gap-2
-              = form.submit t("everyday.make_deck_button"), class: "rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground hover:opacity-90 cursor-pointer"
+              = form.submit t("everyday.make_deck_button"), class: "min-h-11 mouse:min-h-0 rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground hover:opacity-90 cursor-pointer"
               - if @collection.present?
                 = link_to t("everyday.study"), study_path(mode: "collection", collection_id: @collection.id),
                   class: "rounded-lg border border-border px-4 py-2 text-sm font-medium hover:bg-muted"

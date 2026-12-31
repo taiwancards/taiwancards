@@ -5,7 +5,7 @@
     .space-y-1
       h1.text-2xl.font-bold.tracking-tight = t("liangci.game_title")
       p.text-sm.text-muted-foreground = t("liangci.game_hint")
-    = link_to t("liangci.back"), liangci_path, class: "shrink-0 rounded-md border border-border px-3 py-1.5 text-sm font-medium hover:bg-muted"
+    = link_to t("liangci.back"), liangci_path, class: "inline-flex min-h-11 items-center justify-center mouse:min-h-8 shrink-0 rounded-md border border-border px-3 text-sm font-medium hover:bg-muted"
 
   - if @round.nil?
     p.rounded-lg.border.border-dashed.border-border.px-4.py-10.text-center.text-sm.text-muted-foreground
@@ -36,4 +36,4 @@
       .mt-4.min-h-6.text-center.text-sm.font-medium data-measure-game-target="feedback"
 
       .mt-2.text-center
-        = link_to t("liangci.next"), liangci_game_path, class: "inline-block rounded-lg bg-primary px-5 py-2 text-sm font-semibold text-primary-foreground hover:opacity-90"
+        = link_to t("liangci.next"), liangci_game_path, class: "inline-flex min-h-11 items-center mouse:min-h-0 rounded-lg bg-primary px-5 py-2 text-sm font-semibold text-primary-foreground hover:opacity-90"

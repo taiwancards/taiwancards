@@ -1,6 +1,8 @@
 import { Controller } from "@hotwired/stimulus";
 import HanziLookup from "hanzi-lookup";
 
+const PEN_SHARE = 0.022;
+
 let dataPromise = null;
 
 function loadData(url) {
@@ -106,7 +108,7 @@ export default class extends Controller {
       ? event.getCoalescedEvents()
       : [event];
     this.ctx.strokeStyle = "#10b981";
-    this.ctx.lineWidth = 6;
+    this.ctx.lineWidth = Math.max(5, this.size * PEN_SHARE);
     this.ctx.lineCap = "round";
     this.ctx.lineJoin = "round";
     events.forEach((sample) => {
@@ -203,7 +205,7 @@ export default class extends Controller {
     link.href = `${this.baseValue}/${encodeURIComponent(match.character)}`;
     link.lang = "zh-TW";
     link.className =
-      "flex size-12 items-center justify-center rounded-lg border border-border text-2xl hover:bg-primary/15 hover:text-primary";
+      "flex size-12 shrink-0 items-center justify-center rounded-lg border border-border text-2xl md:size-16 md:text-4xl hover:bg-primary/15 hover:text-primary";
     return link;
   }
 
@@ -213,10 +215,11 @@ export default class extends Controller {
     chip.textContent = match.character;
     chip.lang = "zh-TW";
     chip.className =
-      "flex size-10 items-center justify-center rounded-lg border border-border text-xl hover:bg-primary/15 hover:text-primary";
-    chip.addEventListener("click", () =>
-      this.dispatch("pick", { detail: { character: match.character } }),
-    );
+      "flex size-11 shrink-0 items-center justify-center rounded-lg border border-border text-2xl hover:bg-primary/15 hover:text-primary";
+    chip.addEventListener("click", () => {
+      this.dispatch("pick", { detail: { character: match.character } });
+      this.clear();
+    });
     return chip;
   }
 
@@ -237,7 +240,7 @@ export default class extends Controller {
     this.ctx.clearRect(0, 0, this.canvasTarget.width, this.canvasTarget.height);
     this.drawGuides();
     this.ctx.strokeStyle = "#10b981";
-    this.ctx.lineWidth = 6;
+    this.ctx.lineWidth = Math.max(5, this.size * PEN_SHARE);
     this.ctx.lineCap = "round";
     this.ctx.lineJoin = "round";
     this.strokes.forEach((stroke) => {

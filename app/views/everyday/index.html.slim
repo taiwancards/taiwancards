@@ -34,12 +34,12 @@
         .flex.flex-wrap.items-center.gap-2
           - @origins.each do |origin|
             = link_to t("everyday.origins.#{origin.tr("-", "_")}"), everyday_path(origin:),
-              class: "rounded-full border border-border px-3 py-1 text-xs transition-colors hover:bg-muted"
+              class: "inline-flex min-h-11 items-center justify-center mouse:min-h-7 rounded-full border border-border px-3 text-xs transition-colors hover:bg-muted"
 
   - else
     .flex.flex-wrap.items-center.gap-2
       = link_to t("everyday.all_scenarios"), everyday_path,
-        class: "rounded-full border border-border px-3 py-1 text-xs font-medium transition-colors hover:bg-muted"
+        class: "inline-flex min-h-11 items-center justify-center mouse:min-h-7 rounded-full border border-border px-3 text-xs font-medium transition-colors hover:bg-muted"
       - if @area
         span.rounded-full.border.border-primary.bg-primary.px-3.py-1.text-xs.font-medium.text-primary-foreground
           = t("everyday.scenarios.#{@area}")
@@ -51,7 +51,7 @@
       .flex.flex-wrap.items-center.gap-2
         - @tags.each do |tag|
           = link_to everyday_path(area: @area, origin: @origin, tag: (tag unless @tag == tag)),
-            class: class_names("rounded-full border px-3 py-1 text-xs font-medium transition-colors",
+            class: class_names("inline-flex min-h-11 items-center justify-center mouse:min-h-7 rounded-full border px-3 text-xs font-medium transition-colors",
               @tag == tag ? "border-primary bg-primary text-primary-foreground" : "border-border hover:bg-muted") do
             span lang="zh-TW" = tag
             span.ml-1.text-muted-foreground class=(@tag == tag ? "text-primary-foreground" : nil)
@@ -79,7 +79,7 @@
       span.text-xs.text-muted-foreground = t("everyday.sort_label")
       - EverydayController::SORTS.each do |sort|
         = link_to t("everyday.sorts.#{sort}"), everyday_path(area: @area, origin: @origin, tag: @tag, sort: (sort unless sort == "category")),
-          class: class_names("rounded-full border px-2.5 py-1 text-xs transition-colors",
+          class: class_names("inline-flex min-h-11 items-center justify-center mouse:min-h-7 rounded-full border px-2.5 text-xs transition-colors",
             @sort == sort ? "border-primary bg-primary text-primary-foreground" : "border-border hover:bg-muted")
 
     - if current_user
@@ -103,7 +103,7 @@
             = render("shared/facet_picker", scope: "everyday")
 
             .flex.flex-wrap.gap-2
-              = form.submit t("everyday.make_deck_button"), class: "rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground hover:opacity-90 cursor-pointer"
+              = form.submit t("everyday.make_deck_button"), class: "min-h-11 mouse:min-h-0 rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground hover:opacity-90 cursor-pointer"
               - if @collection.present?
                 = link_to t("everyday.study"), study_path(mode: "collection", collection_id: @collection.id),
                   class: "rounded-lg border border-border px-4 py-2 text-sm font-medium hover:bg-muted"

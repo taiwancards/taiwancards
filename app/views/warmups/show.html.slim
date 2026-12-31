@@ -50,7 +50,7 @@
           div
             dt.text-xs.uppercase.tracking-wide.text-muted-foreground = unit
             dd.text-lg.font-semibold.tabular-nums = value
-      = button_to t("pron.ui.warmup_redo"), pronunciation_warmup_path, method: :delete, class: "w-full rounded-md border border-border px-3 py-1.5 text-xs font-medium hover:bg-muted"
+      = button_to t("pron.ui.warmup_redo"), pronunciation_warmup_path, method: :delete, class: "inline-flex min-h-11 items-center justify-center mouse:min-h-8 w-full rounded-md border border-border px-3 text-xs font-medium hover:bg-muted"
 
   p.rounded-xl.bg-muted/60.px-4.py-3.text-xs.leading-relaxed.text-muted-foreground
     = t("pron.ui.warmup_why")

@@ -12,16 +12,16 @@
       p.text-sm.text-muted-foreground = t("desks.items_count", count: @desk.items_count)
     .flex.shrink-0.flex-wrap.gap-2
       = render("deck_shares/button", label: "desks.share", path: share_desk_path(@desk), css: "rounded-md border border-border px-3 py-1.5 text-sm hover:bg-muted", share: @share)
-      = link_to t("desks.back"), desks_path, class: "rounded-md border border-border px-3 py-1.5 text-sm hover:bg-muted"
+      = link_to t("desks.back"), desks_path, class: "inline-flex min-h-11 items-center justify-center mouse:min-h-8 rounded-md border border-border px-3 text-sm hover:bg-muted"
 
   .flex.flex-wrap.gap-2
-    = link_to t("desks.study"), study_path(mode: "desk", collection_id: @desk.id), class: "rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground hover:opacity-90"
-    = link_to t("desks.cram_all"), study_path(mode: "collection", collection_id: @desk.id), class: "rounded-lg border border-border px-4 py-2 text-sm font-medium hover:bg-muted"
-    = link_to t("desks.redo_all"), study_path(mode: "redo", collection_id: @desk.id), class: "rounded-lg border border-border px-4 py-2 text-sm font-medium hover:bg-muted"
+    = link_to t("desks.study"), study_path(mode: "desk", collection_id: @desk.id), class: "inline-flex min-h-11 items-center mouse:min-h-0 rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground hover:opacity-90"
+    = link_to t("desks.cram_all"), study_path(mode: "collection", collection_id: @desk.id), class: "inline-flex min-h-11 items-center mouse:min-h-0 rounded-lg border border-border px-4 py-2 text-sm font-medium hover:bg-muted"
+    = link_to t("desks.redo_all"), study_path(mode: "redo", collection_id: @desk.id), class: "inline-flex min-h-11 items-center mouse:min-h-0 rounded-lg border border-border px-4 py-2 text-sm font-medium hover:bg-muted"
     - if enabled.include?("tone")
-      = link_to t("nav.pronunciation"), pronunciation_path(collection_id: @desk.id), class: "rounded-lg border border-border px-4 py-2 text-sm font-medium hover:bg-muted"
+      = link_to t("nav.pronunciation"), pronunciation_path(collection_id: @desk.id), class: "inline-flex min-h-11 items-center mouse:min-h-0 rounded-lg border border-border px-4 py-2 text-sm font-medium hover:bg-muted"
     - if enabled.include?("writing")
-      = link_to t("nav.writing"), writing_path(collection_id: @desk.id), class: "rounded-lg border border-border px-4 py-2 text-sm font-medium hover:bg-muted"
+      = link_to t("nav.writing"), writing_path(collection_id: @desk.id), class: "inline-flex min-h-11 items-center mouse:min-h-0 rounded-lg border border-border px-4 py-2 text-sm font-medium hover:bg-muted"
 
   section.rounded-xl.border.border-border.p-4.space-y-4
     h2.text-sm.font-medium = t("desks.facets_label")
@@ -54,21 +54,21 @@
           = check_box_tag "collection[examples]", "1", @study.examples?, id: "desk-examples", class: "sr-only"
           = t("desks.examples_toggle")
 
-      = form.submit t("common.save"), class: "rounded-lg bg-primary px-3 py-1.5 text-sm font-semibold text-primary-foreground hover:opacity-90 cursor-pointer"
+      = form.submit t("common.save"), class: "inline-flex min-h-11 items-center justify-center mouse:min-h-8 rounded-lg bg-primary px-3 text-sm font-semibold text-primary-foreground hover:opacity-90 cursor-pointer"
 
   - if @groups.any?
     section.rounded-xl.border.border-border.p-4.space-y-2
       p.text-sm.font-medium = t("groups.title")
       .flex.flex-wrap.gap-2
         - @groups.each do |group|
-          = button_to t("groups.add_deck") + " · " + group.name, group_decks_path(group, deck_id: @desk.id), method: :post, class: "rounded-lg border border-border px-3 py-1.5 text-xs font-medium hover:bg-muted"
+          = button_to t("groups.add_deck") + " · " + group.name, group_decks_path(group, deck_id: @desk.id), method: :post, class: "inline-flex min-h-11 items-center justify-center mouse:min-h-8 rounded-lg border border-border px-3 text-xs font-medium hover:bg-muted"
 
   details.rounded-xl.border.border-border.p-4
     summary.cursor-pointer.text-sm.font-medium = t("desks.add_cards_title")
     p.mt-2.text-xs.text-muted-foreground = t("desks.add_cards_hint")
     = form_with url: my_desk_cards_path(@desk), method: :post, class: "mt-3 space-y-2" do |form|
       = text_area_tag :text, nil, rows: 4, class: "w-full rounded-lg border border-border bg-card px-3 py-2 text-sm", placeholder: t("desks.paste_placeholder"), aria: {label: t("desks.paste_placeholder")}
-      = form.submit t("desks.add_cards_action"), class: "rounded-lg border border-border px-4 py-2 text-sm font-medium hover:bg-muted cursor-pointer"
+      = form.submit t("desks.add_cards_action"), class: "min-h-11 mouse:min-h-0 rounded-lg border border-border px-4 py-2 text-sm font-medium hover:bg-muted cursor-pointer"
 
   - if @lexemes.any?
     = form_with url: my_desk_bulk_items_path(@desk, page: @page), method: :delete, class: "space-y-3" do |form|
@@ -84,5 +84,5 @@
               - if lexeme.meaning.present?
                 .truncate.text-sm.text-muted-foreground = shown_meaning(lexeme)
       .flex.flex-wrap.items-center.gap-3
-        = form.submit t("desks.remove_selected"), class: "rounded-lg border border-border px-4 py-2 text-sm font-medium hover:bg-muted cursor-pointer"
+        = form.submit t("desks.remove_selected"), class: "min-h-11 mouse:min-h-0 rounded-lg border border-border px-4 py-2 text-sm font-medium hover:bg-muted cursor-pointer"
         = render("shared/pager", page: @page, pages: @pages, path: -> (page) { my_desk_path(@desk, page: page) })

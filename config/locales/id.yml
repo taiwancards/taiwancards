@@ -24,7 +24,7 @@ id:
       heading: "Apa yang disimpan, dan untuk apa"
       items:
         - "Akun. Alamat email, nama, dan ID akun Google-mu, yang kami terima dari Google saat kamu masuk; bahasa antarmuka dan pengaturanmu; zona waktumu, yang dikirim oleh browsermu; negara asal koneksimu, sebagaimana dilaporkan oleh penyedia jaringan kami. Itulah isi sebuah akun."
-        - "Belajar. Dek dan teks yang kamu tempelkan; setiap pengulangan beserta tanggal dan durasinya; hari-hari kamu belajar; jawaban dan hasilmu di kursus, bacaan bertingkat, soal ujian, dan tes penempatan; rencana ujianmu. Data ini dipakai untuk menjadwalkan pengulanganmu dan menunjukkan progresmu."
+        - "Belajar. Dek dan teks yang kamu tempelkan; setiap pengulangan beserta tanggal dan durasinya; hari-hari kamu belajar; jawaban dan hasilmu di kursus, latihan tata bahasa dan pasangan kata, bacaan bertingkat, soal ujian, dan tes penempatan; rencana ujianmu. Data ini dipakai untuk menjadwalkan pengulanganmu dan menunjukkan progresmu."
         - "Suara. Saat kamu memakai cek pelafalan, rekamanmu dikirim ke server kami sendiri, diukur di sana, lalu dibuang. Yang disimpan hanyalah skor dan profil suara, yaitu rentang tinggi suaramu dan hasil pengukuran vokalmu, supaya percobaan berikutnya dinilai berdasarkan suaramu sendiri. Aplikasi mengukurnya sendiri: tidak ada layanan pengolahan suara dari luar yang terlibat. Data ini hanya dipakai untuk menilai pelafalan, tidak pernah untuk mengidentifikasi dirimu. Pada beberapa akun uji yang disiapkan pembuat aplikasi untuk memeriksa penilaian, rekaman disimpan agar bisa didengarkan oleh pembuat aplikasi; rekaman itu dihapus saat progres diatur ulang atau akun dihapus."
         - "Aktivitas. Halaman mana saja yang dibuka oleh akun yang sedang masuk, serta file mana yang diunduh atau dicetak dan dengan pengaturan apa, disimpan selama 30 hari; serta, selama akun masih ada, tanggal kunjungan terakhirmu, jumlah kunjunganmu, dan halaman tempat kamu mendaftar. Dari sini pembuat aplikasi tahu bagian aplikasi mana yang dipakai."
         - "Log server. Penyedia hosting dan jaringan kami mencatat setiap permintaan beserta alamat IP dan alamat yang diminta, termasuk kata pencarian, demi keandalan dan untuk mencegah penyalahgunaan."
@@ -351,6 +351,7 @@ id:
       games: Permainan
       profile: Profil
       progress: Progres
+      mistakes: "Kesalahan"
       settings-edit: Pengaturan
     more: Lainnya
     skip_to_content: "Langsung ke konten"
@@ -452,6 +453,7 @@ id:
       games: Permainan papan dalam bahasa Mandarin Taiwan — istilah, aturan, dan obrolan di meja.
       profile: Bahasa, posisi zhuyin, tab di ponsel, level, ekspor, dan cadangan.
       progress: Ringkasan, riwayat pengulangan, kekuatan ingatan per aspek, dan daftar kartu bandel.
+      mistakes: "Kata yang kamu lupakan minggu ini dan latihan yang salah, terkumpul di satu tempat untuk diulang."
       settings-edit: "Tempo belajar dan batas harian: seberapa sering kata muncul lagi, berapa pengulangan dan kata baru per hari."
     tones_drill: Nada lewat pendengaran
   phrase_drills:
@@ -3024,6 +3026,11 @@ id:
       5: B1
     tip: "Tips: "
     examples: Contoh
+    tasks: "Uji dirimu"
+    level_done: "%{done} dari %{total} selesai"
+    states:
+      done: "Selesai"
+      started: "Sudah dimulai"
   mistakes:
     title: Kesalahan minggu ini
     lede: Kata-kata yang membuatmu tersandung dalam tujuh hari terakhir. Ketuk kata untuk membuka halamannya, atau latih semuanya dalam satu sesi.
@@ -3031,6 +3038,18 @@ id:
     study_button:
       one: Latih lagi 1 kata
       other: Latih lagi %{count} kata
+    all_clear: "Belum ada yang perlu diperbaiki. Kalau kamu tersandung di suatu kata atau latihan, kamu akan menemukannya di sini."
+    open: "Buka kesalahanku"
+    cards_count:
+      one: "1 kata"
+      other: "%{count} kata"
+    tasks_count:
+      one: "1 latihan"
+      other: "%{count} latihan"
+    tasks_title: "Latihan yang perlu diulang"
+    tasks_lede: "Latihan dari tata bahasa, pasangan kata, dan kursus yang terakhir kali kamu jawab salah. Jawab dengan benar, dan latihan itu tidak akan muncul lagi saat kamu membuka halaman ini berikutnya."
+    tasks_empty: "Tidak ada latihan yang perlu diulang."
+    tasks_newest: "Menampilkan %{shown} terbaru dari %{total}."
   plan:
     title: Rencana TOCFL
     new_title: Rencanakan TOCFL-mu
@@ -3124,6 +3143,7 @@ id:
     next_batch: Kelompok berikutnya
     empty: Semua sudah disortir. Kembali lagi saat kamusnya bertambah.
   study:
+    undo: Batalkan jawaban
     mode_label: Mode belajar
     tone_quiz:
       ask: Nadanya apa saja?
@@ -4216,7 +4236,7 @@ id:
       out_of_range: Di luar rentang yang tersedia.
       bounds: Mencakup %{from} sampai %{to}. Tabelnya diambil dari Gregorian-Lunar Calendar Conversion Table milik Hong Kong Observatory, dan setiap tanggal di dalamnya sudah dicek ulang dengan sumber itu.
   page_help:
-    word_pairs_html: "<p>Pasangan dan trio kata yang mudah tertukar karena bahasa Indonesia memakai satu kata untuk semuanya: “bisa” untuk 會, 能 dan sering juga 可以, “tidak” untuk 不 dan 沒, “lagi” untuk 再 dan 又. Pertama aturannya, lalu contoh untuk tiap kata, lalu kesalahan yang paling sering dibuat orang.</p><p>Latihan di bagian bawah tidak menyimpan apa pun: jawab, dan kamu langsung melihat kenapa kata itulah yang benar. Tautan ke set ini juga muncul di tempat kata-katanya dipakai: di pelajaran kursus, di tata bahasa, di kamus, dan di kartumu.</p>"
+    word_pairs_html: "<p>Pasangan dan trio kata yang mudah tertukar karena bahasa Indonesia memakai satu kata untuk semuanya: “bisa” untuk 會, 能 dan sering juga 可以, “tidak” untuk 不 dan 沒, “lagi” untuk 再 dan 又. Pertama aturannya, lalu contoh untuk tiap kata, lalu kesalahan yang paling sering dibuat orang.</p><p>Jawab latihan di bagian bawah, dan kamu langsung melihat kenapa kata itulah yang benar. Kalau kamu sudah masuk, latihan yang salah menunggumu di “Kesalahanku”. Tautan ke set ini juga muncul di tempat kata-katanya dipakai: di pelajaran kursus, di tata bahasa, di kamus, dan di kartumu.</p>"
     dictation_html: "<p>Dengarkan rekaman asli dan tulis apa yang kamu dengar. Suaranya dari penutur asli Taiwan, dan kalimatnya diurutkan menurut level kata: 1 yang paling mudah.</p><p>Dengarkan sesering yang kamu perlukan. Kalau terlalu cepat, perlambat dengan tombol di sebelahnya. Terjemahan membuka artinya kalau kamu benar-benar tidak bisa menangkapnya.</p><p>Kamu bisa mengetik zhuyin langsung di sini: nyalakan ㄅㄆㄇ lalu tekan tombol tata letak Taiwan atau tombol di layar. Nada ditulis dengan 6, 3, 4, dan 7; nada 1 tidak diberi tanda.</p>"
     desk_html: "<p>Layar beranda mengikuti mode yang kamu pilih. <strong>TOCFL</strong> menampilkan hitung mundur ke ujian, kesiapan per level, soal TOCFL resmi, dan tata bahasa level itu. <strong>Kata-katamu</strong> menampilkan pengulangan dek milikmu sendiri dan cara cepat menambahkan kata dari kelas. <strong>Metode kami</strong> menampilkan pelajaranmu berikutnya (mula-mula langkah pertama tentang bunyi dan zhuyin, lalu kursus), ditambah kartu hari ini. Ganti mode di profilmu atau lewat tautan “ubah” di sebelah judul.</p><p>Penghitung: <strong>perlu diulang</strong> adalah jumlah kartu yang jatuh tempo hari ini menurut jadwal FSRS, <strong>baru</strong> adalah berapa kata baru yang masih bisa kamu ambil hari ini (jatah hariannya dari rencanamu, atau dari pengaturan kalau tidak punya rencana), dan <strong>antrean</strong> adalah jumlah semua kata yang sedang berjalan. Tombol besar selalu membuka sesi kartumu: pengulangan dulu, lalu kata baru.</p>"
     progress_html: "<p><strong>Runtunan</strong> adalah jumlah hari berturut-turut yang ada pengulangannya. Satu hari dihitung dari tengah malam ke tengah malam menurut zona waktu perangkatmu; kalau kamu bepergian, hari yang sudah terhitung tidak berubah. Setelah 30 hari berturut-turut, jeda sampai 2 hari tidak lagi memutus runtunan, dan setelah 90 hari berturut-turut tanpa istirahat, jeda sampai 4 hari. Hari istirahat tidak ditambahkan ke hitungan, dan setelah istirahat, hitungan menuju hari istirahat berikutnya mulai dari awal. <strong>Retensi</strong> adalah persentase jawaban “Tahu” atau lebih di antara kartu yang menurut FSRS sudah waktunya: kalau angkanya jauh di bawah target di pengaturan, intervalnya terlalu panjang.</p><p>Status: <strong>belum dilihat</strong> berarti belum pernah muncul, <strong>sedang dipelajari</strong> masih dalam langkah belajar, <strong>muda</strong> punya interval di bawah tiga minggu, <strong>matang</strong> di atasnya. <strong>Kartu bandel</strong> adalah kartu yang kamu lupakan berulang kali; mempelajarinya ulang secara manual lebih hemat daripada terus memutarnya lewat jadwal.</p>"

@@ -3,5 +3,5 @@
   - local_assigns.fetch(:tabs).each do |name, title|
     button.min-h-11.rounded-md.px-3.text-sm.font-medium.transition-colors[
       type="button" role="tab" id="lesson-tab-#{name}" aria-controls="lesson-#{name}"
-      data-tabs-target="tab" data-tab-name=name data-action="tabs#select keydown->tabs#move" class="md:min-h-8" ]
+      data-tabs-target="tab" data-tab-name=name data-action="tabs#select keydown->tabs#move" class="mouse:min-h-8" ]
       = title

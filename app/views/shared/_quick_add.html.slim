@@ -19,12 +19,12 @@
   .flex.min-w-0.flex-col.gap-1 data-quick-add="full-#{lexeme.id}"
     .flex.min-w-0
       = button_to quick_add_path, method: verb, params: fields, form: {class: "flex min-w-0"},
-        class: "inline-flex min-h-11 min-w-0 items-center gap-1.5 rounded-l-lg border px-3 text-xs font-medium transition-colors md:min-h-8 #{tone}",
+        class: "inline-flex min-h-11 min-w-0 items-center gap-1.5 rounded-l-lg border px-3 text-xs font-medium transition-colors mouse:min-h-8 #{tone}",
         title: label, aria: {label:, pressed: held} do
         = mark
         span.truncate class="max-w-[9rem] sm:max-w-[16rem]" = desk ? desk.name : t("desks.to_new_desk")
       = link_to sheet, data: picker, title: t("desks.pick_desk"), aria: {label: t("desks.pick_desk"), haspopup: "dialog"},
-        class: "-ml-px inline-flex min-h-11 w-9 shrink-0 items-center justify-center rounded-r-lg border border-border text-muted-foreground transition-colors hover:bg-muted hover:text-foreground md:min-h-8 md:w-8" do
+        class: "-ml-px inline-flex min-h-11 w-9 shrink-0 items-center justify-center rounded-r-lg border border-border text-muted-foreground transition-colors hover:bg-muted hover:text-foreground mouse:min-h-8 md:w-8" do
         = icon(:chevron_down, css: "size-4", stroke: 2)
     - if others.positive?
       = link_to t(held ? "desks.also_in" : "desks.already_in", count: others), sheet, data: picker,
@@ -32,14 +32,14 @@
 - when "split"
   .inline-flex.shrink-0.items-stretch data-quick-add="split-#{lexeme.id}"
     = button_to quick_add_path, method: verb, params: fields, form: {class: "inline-flex"},
-      class: "inline-flex min-h-11 min-w-9 items-center justify-center rounded-l-md border px-2 transition-colors md:min-h-9 md:min-w-8 #{tone}",
+      class: "inline-flex min-h-11 min-w-9 items-center justify-center rounded-l-md border px-2 transition-colors mouse:min-h-9 mouse:min-w-8 #{tone}",
       title: label, aria: {label:, pressed: held} do
       = mark
     = link_to sheet, data: picker, title: t("desks.pick_desk"), aria: {label: t("desks.pick_desk"), haspopup: "dialog"},
-      class: "-ml-px inline-flex min-h-11 min-w-8 items-center justify-center rounded-r-md border border-border px-1.5 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground md:min-h-9 md:min-w-7" do
+      class: "-ml-px inline-flex min-h-11 min-w-8 items-center justify-center rounded-r-md border border-border px-1.5 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground mouse:min-h-9 mouse:min-w-7" do
       = icon(:chevron_down, css: "size-3.5", stroke: 2)
 - else
   = button_to quick_add_path, method: verb, params: fields, form: {class: "inline-flex", data: {quick_add: "toggle-#{lexeme.id}"}},
-    class: "inline-flex size-11 items-center justify-center rounded-md transition-colors md:size-8 #{held ? "text-primary hover:bg-primary/10" : "text-muted-foreground hover:bg-muted hover:text-foreground"}",
+    class: "inline-flex size-11 items-center justify-center rounded-md transition-colors mouse:size-8 #{held ? "text-primary hover:bg-primary/10" : "text-muted-foreground hover:bg-muted hover:text-foreground"}",
     title: label, aria: {label:, pressed: held} do
     = mark

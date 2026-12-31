@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_26_150000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_31_100000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension("pg_catalog.plpgsql")
   enable_extension("pg_trgm")
@@ -223,6 +223,20 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_26_150000) do
     )
     t.index(["token"], name: "index_deck_shares_on_token", unique: true)
     t.index(["user_id", "created_at"], name: "index_deck_shares_on_user_id_and_created_at")
+  end
+
+  create_table("exercise_answers", force: :cascade) do |t|
+    t.bigint("user_id", null: false)
+    t.integer("source", null: false)
+    t.string("slug", null: false)
+    t.string("task", null: false)
+    t.boolean("correct", default: false, null: false)
+    t.datetime("answered_at", null: false)
+    t.index(
+      ["user_id", "source", "slug", "task"],
+      name: "index_exercise_answers_on_user_id_and_source_and_slug_and_task",
+      unique: true
+    )
   end
 
   create_table("graded_completions", force: :cascade) do |t|
@@ -966,6 +980,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_26_150000) do
   add_foreign_key("deck_shares", "collection_groups", on_delete: :nullify)
   add_foreign_key("deck_shares", "collections", on_delete: :nullify)
   add_foreign_key("deck_shares", "users", on_delete: :cascade)
+  add_foreign_key("exercise_answers", "users", on_delete: :cascade)
   add_foreign_key("graded_completions", "users", on_delete: :cascade)
   add_foreign_key("lexeme_content_sources", "content_sources")
   add_foreign_key("lexeme_content_sources", "lexemes")

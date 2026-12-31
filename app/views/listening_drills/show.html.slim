@@ -9,7 +9,7 @@
     - @sets.each_with_index do |set, index|
       - active = set == @set
       = link_to practice_listening_path(set:), aria: {current: (active ? "page" : nil)},
-        class: class_names("inline-flex min-h-11 md:min-h-8 shrink-0 whitespace-nowrap items-center gap-1.5 rounded-full border px-3 text-sm font-medium transition-colors",
+        class: class_names("inline-flex min-h-11 mouse:min-h-8 shrink-0 whitespace-nowrap items-center gap-1.5 rounded-full border px-3 text-sm font-medium transition-colors",
           active ? "border-primary bg-primary/10 text-primary" : "border-border hover:bg-muted") do
         = t("listening_drill.sets.#{set}")
         - if index.zero?

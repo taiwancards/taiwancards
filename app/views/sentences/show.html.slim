@@ -55,7 +55,7 @@
     .flex.flex-wrap.gap-2
       - @breakdown.characters.each do |char|
         - if char.lexeme
-          = link_to character_path(char.lexeme.text), class: "flex items-center gap-2 rounded-lg border border-border px-2.5 py-1.5 hover:bg-muted" do
+          = link_to character_path(char.lexeme.text), class: "inline-flex min-h-11 items-center justify-center mouse:min-h-8 gap-2 rounded-lg border border-border px-2.5 hover:bg-muted" do
             span.text-lg lang="zh-TW" = char.text
             .flex.min-w-0.flex-col
               .flex.items-center.gap-1

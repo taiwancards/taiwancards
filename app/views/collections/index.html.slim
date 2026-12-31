@@ -4,8 +4,8 @@
     .space-y-1
       = render("shared/page_help", key: "desks", title: t("desks.title"))
     .flex.flex-wrap.gap-2
-      = link_to t("shares.my_shares"), deck_shares_path, class: "rounded-lg border border-border px-3 py-2 text-sm font-medium hover:bg-muted"
-      = link_to t("desks.new"), new_desk_path, class: "rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground hover:opacity-90"
+      = link_to t("shares.my_shares"), deck_shares_path, class: "inline-flex min-h-11 items-center mouse:min-h-0 rounded-lg border border-border px-3 py-2 text-sm font-medium hover:bg-muted"
+      = link_to t("desks.new"), new_desk_path, class: "inline-flex min-h-11 items-center mouse:min-h-0 rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground hover:opacity-90"
 
   - if @decks.empty? && @groups.empty?
     p.rounded-lg.border.border-dashed.border-border.px-4.py-10.text-center.text-sm.text-muted-foreground
@@ -22,7 +22,7 @@
               button.sortable-grip.inline-flex.min-h-11.min-w-11.shrink-0.items-center.justify-center.rounded-md.text-muted-foreground[
                 type="button" aria-label=t("groups.reorder")
                 data-action="pointerdown->sortable#start pointermove->sortable#move pointerup->sortable#end pointercancel->sortable#end"
-                class="hover:bg-muted md:min-h-8 md:min-w-8" ]
+                class="hover:bg-muted mouse:min-h-8 mouse:min-w-8" ]
                 = icon(:grip, css: "size-4")
               = link_to group_path(group), class: "min-w-0 truncate text-sm font-semibold hover:underline" do
                 = group.name

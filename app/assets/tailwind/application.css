@@ -126,6 +126,8 @@
   --color-brand-soft: var(--brand-soft);
 }
 
+@custom-variant mouse (@media (width >= 48rem) and (pointer: fine));
+
 @utility paint-later-* {
   content-visibility: auto;
   contain-intrinsic-size: auto calc(var(--spacing) * --value(integer));
@@ -142,7 +144,7 @@
 @utility hit-area {
   position: relative;
 
-  @media (width < 48rem) {
+  @media (width < 48rem), (pointer: coarse) {
     &::after {
       content: "";
       position: absolute;

@@ -155,6 +155,7 @@ RSpec.describe "Progress export and restore", :aggregate_failures do
     CourseCompletion.create!(user:, slug: "hello", score: 5, total: 6, completed_at: 1.day.ago, tab: "words",
                              answers: {"a" => true})
     GradedCompletion.record(user:, text_id: "text-1", score: 2, total: 3)
+    ExerciseAnswer.record(user:, source: "grammar", slug: "shi", answers: {"t1" => false})
     CollectionGroup.create!(user:, name: "Школа").add_collections(Collection.where(user:).pluck(:id))
     SyllableSkill.find_by(user:).update!(ewma_flow: 61.5, n_flow: 4)
     PronunciationAttempt.owned_by(user).update_all(score_syllable: 66)
@@ -167,6 +168,9 @@ RSpec.describe "Progress export and restore", :aggregate_failures do
       have_attributes(slug: "hello", score: 5, total: 6, tab: "words", answers: {"a" => true}, finished?: true)
     )
     expect(GradedCompletion.owned_by(fresh).first).to(have_attributes(text_id: "text-1", score: 2, total: 3))
+    expect(ExerciseAnswer.owned_by(fresh).sole).to(
+      have_attributes(source: "grammar", slug: "shi", task: "t1", correct: false, answered_at: be_present)
+    )
     expect(CollectionGroup.owned_by(fresh).first.collections.pluck(:name)).to(eq(["Мои слова"]))
     expect(SyllableSkill.find_by(user: fresh)).to(have_attributes(ewma_flow: 61.5, n_flow: 4))
     expect(PronunciationAttempt.owned_by(fresh).pluck(:score_syllable)).to(eq([66]))

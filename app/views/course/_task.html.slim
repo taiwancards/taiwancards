@@ -1,8 +1,8 @@
 - exercise = local_assigns.fetch(:exercise)
 - index = local_assigns.fetch(:index)
 - explainer = local_assigns[:explainer]
-- option_classes = "min-h-11 w-full rounded-lg border border-border px-3 py-2 text-left text-sm transition-colors hover:bg-muted md:min-h-0"
-- tile_classes = "min-h-11 min-w-11 rounded-lg border border-border px-3 py-1.5 hover:bg-muted md:min-h-0 md:min-w-0"
+- option_classes = "min-h-11 w-full rounded-lg border border-border px-3 py-2 text-left text-sm transition-colors hover:bg-muted mouse:min-h-0"
+- tile_classes = "min-h-11 min-w-11 rounded-lg border border-border px-3 py-1.5 hover:bg-muted mouse:min-h-0 mouse:min-w-0"
 
 li.space-y-3.rounded-xl.border.border-border.bg-card.p-4[
   data-controller="course-task" data-course-task-kind-value=exercise.kind
@@ -59,7 +59,7 @@ li.space-y-3.rounded-xl.border.border-border.bg-card.p-4[
     .space-y-2 class=("aloud-options" if exercise.kind == "reply")
       - exercise.options.each_with_index do |option, slot|
         button class=option_classes type="button" data-course-task-target="option" data-slot=slot data-action="course-task#choose"
-          span lang=option_lang
+          span lang=option_lang class=("text-lg" unless meaning)
             - if meaning
               = shown_gloss(exercise.option_text(option, I18n.locale))
             - else

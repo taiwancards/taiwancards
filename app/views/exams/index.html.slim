@@ -8,7 +8,7 @@
   header.space-y-2
     h1.text-2xl.font-bold.tracking-tight = t("exams.title")
     p.text-sm.leading-relaxed.text-muted-foreground = t("exams.lede")
-    = link_to t("doors.exam.lists"), tocfl_levels_path, class: "inline-flex min-h-11 items-center text-sm font-medium text-primary underline-offset-2 hover:underline md:min-h-8"
+    = link_to t("doors.exam.lists"), tocfl_levels_path, class: "inline-flex min-h-11 items-center text-sm font-medium text-primary underline-offset-2 hover:underline mouse:min-h-8"
 
   div role="status" data-exam-history-target="note" hidden=true
 
@@ -16,7 +16,7 @@
     = render("credit", kind: "mock")
 
   nav.flex.flex-wrap.gap-2 aria-label=t("exams.jump")
-    - chip = "inline-flex min-h-11 items-center gap-1.5 rounded-full border border-border bg-card px-4 text-sm font-medium hover:bg-muted md:min-h-9"
+    - chip = "inline-flex min-h-11 items-center gap-1.5 rounded-full border border-border bg-card px-4 text-sm font-medium hover:bg-muted mouse:min-h-9"
     - Huayu::TocflPapers::BANDS.each do |band|
       - mock = @by_band[band].to_a.find(&:mock?)
       - next unless mock

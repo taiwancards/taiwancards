@@ -231,7 +231,11 @@ module NavHelper
 
   def profile_sections
     [
-      menu_section(nil, menu_item(:stats, :progress, progress_path)),
+      menu_section(
+        nil,
+        menu_item(:stats, :progress, progress_path),
+        menu_item(:pencil, :mistakes, mistakes_path)
+      ),
       menu_section(
         :settings,
         menu_item(:user, :profile, profile_path),

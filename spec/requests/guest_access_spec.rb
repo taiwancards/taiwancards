@@ -61,6 +61,7 @@ RSpec.describe "Guest access", :no_auth do
       /reader
       /progress
       /progress/history
+      /mistakes
       /profile
     ]
   end

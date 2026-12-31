@@ -2,7 +2,7 @@
 
 nav.fixed.inset-x-0.bottom-0.z-40.border-t.border-border.md:hidden[
   aria-label=t("nav.quick")
-  class="bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/80 pb-[env(safe-area-inset-bottom)]" ]
+  class="in-[body:has([data-searching])]:hidden bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/80 pb-[env(safe-area-inset-bottom)]" ]
   .mx-auto.flex.max-w-3xl.items-stretch
     - tabs.each do |key, label, path|
       - active = current_page?(path)

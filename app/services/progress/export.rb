@@ -27,6 +27,7 @@ module Progress
         "course_feedbacks" => course_feedbacks,
         "course_completions" => course_completions,
         "graded_completions" => graded_completions,
+        "exercise_answers" => exercise_answers,
         "collection_groups" => collection_groups
       }
     end
@@ -236,6 +237,18 @@ module Progress
           "tab" => row.tab,
           "answers" => row.answers,
           "completed_at" => row.completed_at&.iso8601
+        }
+      end
+    end
+
+    def exercise_answers
+      ExerciseAnswer.owned_by(@user).order(:source, :slug, :task).map do |row|
+        {
+          "source" => row.source,
+          "slug" => row.slug,
+          "task" => row.task,
+          "correct" => row.correct,
+          "answered_at" => row.answered_at.iso8601
         }
       end
     end

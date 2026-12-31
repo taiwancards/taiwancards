@@ -128,7 +128,7 @@
 
     section.han-model.space-y-4
       h2.text-lg.font-semibold = t("hanzi.strokes_title")
-      = link_to t("nav.item_lede.copybook"), copybook_path, class: "inline-flex min-h-11 items-center text-sm text-brand hover:underline md:min-h-0"
+      = link_to t("nav.item_lede.copybook"), copybook_path, class: "inline-flex min-h-11 items-center text-sm text-brand hover:underline mouse:min-h-0"
       .rounded-2xl.border.p-4 class="border-amber-500/50 bg-amber-500/5"
         p.text-sm.leading-relaxed = s.note("tw_vs_cn")
         p.mt-2.text-sm.leading-relaxed = s.note("false_friend")
@@ -145,7 +145,7 @@
                 class="size-56 sm:size-40" data-hanzi-writer-target="canvas" ]
               .flex.items-center.justify-between.gap-2
                 = link_to char, character_path(char), class: "text-lg font-semibold hover:text-brand", lang: "zh-TW"
-                button.rounded-lg.border.border-border.px-3.py-1.text-xs.font-medium[
+                button.rounded-lg.border.border-border.px-3.py-1.min-h-11.mouse:min-h-0.text-xs.font-medium[
                   type="button" data-action="hanzi-writer#animate" class="hover:bg-muted" ]
                   = t("characters.animate")
 

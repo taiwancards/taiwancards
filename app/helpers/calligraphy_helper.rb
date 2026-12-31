@@ -1,9 +1,9 @@
 # frozen_string_literal: true
 
 module CalligraphyHelper
-  OUTBOUND = "inline-flex min-h-11 items-center text-sm text-brand hover:underline md:min-h-0"
-  CHIP = "inline-flex min-h-11 items-center rounded-full border border-border px-3 text-sm transition-colors hover:bg-muted md:min-h-8"
-  BUTTON = "inline-flex min-h-11 items-center rounded-lg border border-border px-3 text-sm font-medium transition-colors hover:bg-muted md:min-h-8"
+  OUTBOUND = "inline-flex min-h-11 items-center text-sm text-brand hover:underline mouse:min-h-0"
+  CHIP = "inline-flex min-h-11 items-center rounded-full border border-border px-3 text-sm transition-colors hover:bg-muted mouse:min-h-8"
+  BUTTON = "inline-flex min-h-11 items-center rounded-lg border border-border px-3 text-sm font-medium transition-colors hover:bg-muted mouse:min-h-8"
   WHOLE_CENTIMETER = 10
   LIVING_IN_WORKS = %w[running cursive].freeze
 

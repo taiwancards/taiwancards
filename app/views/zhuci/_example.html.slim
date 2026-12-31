@@ -14,4 +14,4 @@ li.rounded-xl.border.border-border.bg-card.px-4.py-3
         - if clip
           = render("shared/speak", audio: {url: Huayu::ListeningClips.clip_url(clip.clip), stop_ms: 0, source: "common_voice"}, size: :sm)
         - if example["sentence_id"]
-          = link_to "→", sentence_path(example["sentence_id"]), class: "inline-flex size-11 items-center justify-center rounded-full text-sm text-muted-foreground hover:bg-muted hover:text-foreground md:size-6", title: t("sentences.open"), aria: {label: t("sentences.open")}
+          = link_to "→", sentence_path(example["sentence_id"]), class: "inline-flex size-11 items-center justify-center rounded-full text-sm text-muted-foreground hover:bg-muted hover:text-foreground mouse:size-6", title: t("sentences.open"), aria: {label: t("sentences.open")}

@@ -280,7 +280,7 @@ export default class extends Controller {
       if (list.length > 1) {
         const select = document.createElement("select");
         select.className =
-          "min-h-11 rounded-md border border-border bg-background px-1 text-sm md:min-h-8";
+          "min-h-11 rounded-md border border-border bg-background px-1 text-sm mouse:min-h-8";
         select.dataset.index = String(index);
         select.dataset.action = "change->persona#pickReading";
         select.setAttribute("aria-label", char);

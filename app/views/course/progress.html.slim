@@ -1,7 +1,7 @@
 - content_for(:title, t("course.progress_title"))
 
 .py-6.space-y-6
-  = link_to course_path, class: "inline-flex min-h-11 items-center gap-1 text-sm text-muted-foreground hover:text-foreground md:min-h-0" do
+  = link_to course_path, class: "inline-flex min-h-11 items-center gap-1 text-sm text-muted-foreground hover:text-foreground mouse:min-h-0" do
     span ←
     span = t("course.title")
 
@@ -60,4 +60,4 @@
           - elsif slice.finished?
             span.font-medium.text-emerald-600 = t("course.level_done")
         - if slice.finished? || slice.started?
-          = link_to t("course.level_exam"), course_exam_path(slice.stage.slug), class: "inline-flex w-fit rounded-lg border border-border px-3 py-1.5 text-xs font-medium hover:bg-muted"
+          = link_to t("course.level_exam"), course_exam_path(slice.stage.slug), class: "inline-flex min-h-11 items-center justify-center mouse:min-h-8 w-fit rounded-lg border border-border px-3 text-xs font-medium hover:bg-muted"

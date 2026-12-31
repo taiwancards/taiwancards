@@ -24,7 +24,7 @@ vi:
       heading: "Chúng tôi lưu gì và để làm gì"
       items:
         - "Tài khoản. Địa chỉ email, tên và ID tài khoản Google của bạn, nhận từ Google khi bạn đăng nhập; ngôn ngữ giao diện và các cài đặt của bạn; múi giờ do trình duyệt của bạn gửi; quốc gia nơi kết nối của bạn xuất phát, theo thông tin từ nhà cung cấp mạng của chúng tôi. Đó là những gì tạo nên một tài khoản."
-        - "Học tập. Bộ thẻ của bạn và các văn bản bạn dán vào; mọi lượt ôn cùng thời điểm và thời gian trả lời; những ngày bạn học; câu trả lời và kết quả của bạn trong khóa học, truyện đọc theo cấp độ, đề thi và bài kiểm tra trình độ; kế hoạch ôn thi của bạn. Những dữ liệu này dùng để xếp lịch ôn và cho bạn thấy tiến độ."
+        - "Học tập. Bộ thẻ của bạn và các văn bản bạn dán vào; mọi lượt ôn cùng thời điểm và thời gian trả lời; những ngày bạn học; câu trả lời và kết quả của bạn trong khóa học, bài tập ngữ pháp và cặp từ, truyện đọc theo cấp độ, đề thi và bài kiểm tra trình độ; kế hoạch ôn thi của bạn. Những dữ liệu này dùng để xếp lịch ôn và cho bạn thấy tiến độ."
         - "Giọng nói. Khi bạn dùng tính năng kiểm tra phát âm, bản ghi âm của bạn được gửi tới máy chủ của chính chúng tôi, được đo tại đó rồi xóa bỏ. Những gì được giữ lại là điểm số và hồ sơ giọng nói, tức là quãng cao độ và các số đo nguyên âm của bạn, để những lần thử sau được chấm theo chính giọng của bạn. Ứng dụng tự đo các số liệu này, không dùng dịch vụ xử lý giọng nói nào bên ngoài. Chúng chỉ được dùng để chấm phát âm, không bao giờ dùng để nhận dạng bạn. Trên một vài tài khoản thử nghiệm mà tác giả lập ra để kiểm tra cách chấm điểm, bản ghi âm được giữ lại để tác giả nghe; chúng bị xóa khi tiến độ được đặt lại hoặc tài khoản bị xóa."
         - "Hoạt động. Những trang mà một tài khoản đã đăng nhập mở ra, cùng những tệp đã tải hoặc in và các tùy chọn đi kèm, lưu trong 30 ngày; và, chừng nào tài khoản còn tồn tại, ngày bạn truy cập lần cuối, số lần truy cập và trang mà từ đó bạn đăng ký. Những dữ liệu này cho tác giả biết phần nào của ứng dụng được dùng."
         - "Nhật ký máy chủ. Các nhà cung cấp dịch vụ lưu trữ và mạng của chúng tôi ghi lại mọi yêu cầu cùng địa chỉ IP và địa chỉ được yêu cầu, kể cả từ khóa tìm kiếm, để dịch vụ chạy ổn định và để chống lạm dụng."
@@ -379,6 +379,7 @@ vi:
       games: "Trò chơi"
       profile: "Hồ sơ"
       progress: "Tiến độ"
+      mistakes: "Lỗi sai"
       settings-edit: "Cài đặt"
     more: Thêm
     skip_to_content: "Chuyển đến nội dung chính"
@@ -488,6 +489,7 @@ vi:
       games: "Board game bằng tiếng Quan thoại Đài Loan — thuật ngữ, luật chơi, câu nói khi chơi."
       profile: "Ngôn ngữ, vị trí chú âm, thanh tab di động, trình độ, xuất dữ liệu và sao lưu."
       progress: "Tổng quan, lịch sử ôn tập, độ bền trí nhớ theo kỹ năng và danh sách thẻ khó nhớ."
+      mistakes: "Những từ bạn quên trong tuần và những bài tập làm sai, gom về một chỗ để làm lại."
       settings-edit: "Nhịp học và giới hạn mỗi ngày: từ quay lại thường xuyên đến mức nào, bao nhiêu lượt ôn và từ mới mỗi ngày."
     tones_drill: Nghe thanh điệu
   phrase_drills:
@@ -3039,12 +3041,27 @@ vi:
       5: B1
     tip: "Mẹo: "
     examples: Ví dụ
+    tasks: "Tự kiểm tra"
+    level_done: "xong %{done}/%{total}"
+    states:
+      done: "Đã xong"
+      started: "Đang làm"
   mistakes:
     title: Lỗi trong tuần
     lede: Những từ bạn vấp trong bảy ngày qua. Chạm vào một từ để mở trang của nó, hoặc ôn tất cả trong một lượt.
     empty: Không có lỗi nào trong bảy ngày qua.
     study_button:
       other: Ôn lại %{count} từ
+    all_clear: "Hiện chưa có gì cần sửa. Khi bạn vấp ở một từ hay một bài tập, nó sẽ xuất hiện ở đây."
+    open: "Xem lỗi của tôi"
+    cards_count:
+      other: "%{count} từ"
+    tasks_count:
+      other: "%{count} bài tập"
+    tasks_title: "Bài tập cần làm lại"
+    tasks_lede: "Những bài tập ngữ pháp, cặp từ và khóa học mà lần gần nhất bạn làm sai. Làm đúng thì lần sau mở trang này, bài đó sẽ không còn nữa."
+    tasks_empty: "Không có bài tập nào cần làm lại."
+    tasks_newest: "Đang hiện %{shown} bài mới nhất trong tổng số %{total}."
   plan:
     title: Kế hoạch TOCFL
     new_title: Lập kế hoạch thi TOCFL
@@ -3135,6 +3152,7 @@ vi:
     next_batch: Lượt tiếp theo
     empty: Đã phân loại hết. Hãy quay lại khi từ điển có thêm từ.
   study:
+    undo: Hoàn tác câu trả lời
     mode_label: Chế độ học
     tone_quiz:
       ask: Từ này mang những thanh nào?
@@ -4254,7 +4272,7 @@ vi:
       bounds: Hỗ trợ từ %{from} tới %{to}. Bảng được lấy từ Bảng đổi lịch Dương – Âm của Đài Thiên văn Hồng Kông và mọi ngày trong đó đều được đối chiếu lại với nguồn này.
   page_help:
     word_pairs_html: >-
-      <p>Những cặp và bộ ba từ dễ nhầm vì tiếng Việt dùng ít từ hơn cho cùng một vùng nghĩa: “có thể” cho 會, 能 và 可以, “lại” cho 再 và 又. Với 不 và 沒 thì người Việt có lợi thế, vì đã quen phân biệt “không” và “chưa” — nhưng ranh giới không trùng khít hoàn toàn. Trước hết là quy tắc, rồi ví dụ cho từng từ, rồi những lỗi người học hay mắc nhất.</p><p>Bài tập ở cuối không lưu gì: trả lời xong là bạn thấy ngay vì sao đó là từ đúng. Bạn cũng sẽ gặp đường dẫn tới các nhóm này ở những nơi có từ của nhóm: trong bài học, trong phần ngữ pháp, trong từ điển và trên thẻ ôn tập.</p>
+      <p>Những cặp và bộ ba từ dễ nhầm vì tiếng Việt dùng ít từ hơn cho cùng một vùng nghĩa: “có thể” cho 會, 能 và 可以, “lại” cho 再 và 又. Với 不 và 沒 thì người Việt có lợi thế, vì đã quen phân biệt “không” và “chưa” — nhưng ranh giới không trùng khít hoàn toàn. Trước hết là quy tắc, rồi ví dụ cho từng từ, rồi những lỗi người học hay mắc nhất.</p><p>Làm bài tập ở cuối trang, trả lời xong là bạn thấy ngay vì sao đó là từ đúng. Nếu bạn đã đăng nhập, những bài làm sai sẽ chờ bạn trong mục “Lỗi của tôi”. Bạn cũng sẽ gặp đường dẫn tới các nhóm này ở những nơi có từ của nhóm: trong bài học, trong phần ngữ pháp, trong từ điển và trên thẻ ôn tập.</p>
     dictation_html: >-
       <p>Nghe một bản ghi thật và viết lại những gì bạn nghe. Giọng đọc là người bản ngữ Đài Loan, và câu được
       xếp theo cấp độ từ vựng: 1 là dễ nhất.</p><p>Nghe bao nhiêu lần tùy ý. Nếu quá nhanh, hãy giảm tốc độ

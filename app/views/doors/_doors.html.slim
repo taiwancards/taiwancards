@@ -14,7 +14,7 @@
           p.mt-1.text-sm.leading-relaxed.text-muted-foreground = t("doors.#{door[:key]}.pitch")
       - if door[:extra]
         = link_to(*door[:extra],
-          class: "relative z-10 mt-2 inline-flex min-h-11 items-center self-start pl-13 text-sm font-medium text-primary underline-offset-2 hover:underline md:min-h-8")
+          class: "relative z-10 mt-2 inline-flex min-h-11 items-center self-start pl-13 text-sm font-medium text-primary underline-offset-2 hover:underline mouse:min-h-8")
 
   article class=card data-door="lookup"
     .flex.items-start.gap-3

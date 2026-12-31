@@ -27,17 +27,17 @@ article.min-w-0.space-y-3.rounded-xl.border.border-border.bg-card.p-4
       data-hanzi-writer-url-value=strokes_url_for(card.text) data-hanzi-writer-lazy-value="true"
       data-action="toggle->hanzi-writer#open" ]
       summary.inline-flex.min-h-11.cursor-pointer.items-center.rounded-lg.border.border-border.px-3.text-sm.font-medium[
-        class="md:min-h-8 hover:bg-muted" ]
+        class="mouse:min-h-8 hover:bg-muted" ]
         = t("textbook.lesson_page.strokes")
       .flex.flex-wrap.items-center.gap-3.pt-3
         .flex.size-56.shrink-0.items-center.justify-center.rounded-xl.border.border-dashed.border-border data-hanzi-writer-target="canvas"
         .min-w-0.space-y-2
           .flex.flex-wrap.gap-2
             button.min-h-11.rounded-lg.border.border-border.px-3.text-sm.font-medium[
-              type="button" data-action="hanzi-writer#animate" class="md:min-h-8 hover:bg-muted" ]
+              type="button" data-action="hanzi-writer#animate" class="mouse:min-h-8 hover:bg-muted" ]
               = t("characters.animate")
             button.min-h-11.rounded-lg.border.border-border.px-3.text-sm.font-medium.text-emerald-600[
-              type="button" data-action="hanzi-writer#quiz" class="md:min-h-8 hover:bg-emerald-500/10" ]
+              type="button" data-action="hanzi-writer#quiz" class="mouse:min-h-8 hover:bg-emerald-500/10" ]
               = t("characters.practice")
           .min-h-8.text-xl.font-semibold.text-emerald-600[
             data-hanzi-writer-target="status" data-practicing=t("characters.practicing") data-done=t("characters.practice_done") ]

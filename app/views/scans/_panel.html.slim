@@ -1,5 +1,5 @@
 - field = "w-full rounded-lg border border-border bg-card px-3 py-2"
-- button = "inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-lg px-4 text-sm font-semibold md:min-h-9"
+- button = "inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-lg px-4 text-sm font-semibold mouse:min-h-9"
 - title = t("scan.default_title", time: l(Time.current, format: :short))
 
 - if panel.open?
@@ -56,7 +56,7 @@
           = form.hidden_field :body, value: "", id: nil, data: {scan_role: "text"}
           = form.hidden_field :title, value: "", id: nil, data: {scan_role: "title"}
           = form.hidden_field :kind, value: "article"
-          button type="submit" class="inline-flex min-h-11 cursor-pointer items-center text-sm text-muted-foreground underline underline-offset-2 hover:text-foreground disabled:cursor-not-allowed disabled:no-underline disabled:opacity-50 md:min-h-8" data-scan-role="needs-text" = t("scan.open_reader")
+          button type="submit" class="inline-flex min-h-11 cursor-pointer items-center text-sm text-muted-foreground underline underline-offset-2 hover:text-foreground disabled:cursor-not-allowed disabled:no-underline disabled:opacity-50 mouse:min-h-8" data-scan-role="needs-text" = t("scan.open_reader")
 
 - else
   .rounded-xl.border.border-dashed.border-border.px-4.py-10.text-center.space-y-2

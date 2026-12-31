@@ -4,7 +4,7 @@
 
 .py-6.space-y-6
   nav.flex.items-center.justify-between.gap-3.text-sm aria-label=t("nav.up")
-    = link_to "← #{t("grammar.title")}", grammar_path, class: "inline-flex min-h-11 items-center text-muted-foreground hover:text-foreground md:min-h-0"
+    = link_to "← #{t("grammar.title")}", grammar_path, class: "inline-flex min-h-11 items-center text-muted-foreground hover:text-foreground mouse:min-h-0"
     = render("shared/audio_speed")
 
   header.space-y-3
@@ -49,7 +49,7 @@
     .flex.flex-wrap.items-center.gap-2.text-sm
       span.text-xs.text-muted-foreground = t("zhuci.from_grammar")
       - @particles.each do |particle|
-        = link_to zhuci_entry_path(particle.text), class: "inline-flex items-center gap-1.5 rounded-full bg-primary/10 px-2.5 py-1 font-medium text-primary hover:bg-primary/20" do
+        = link_to zhuci_entry_path(particle.text), class: "inline-flex min-h-11 items-center justify-center mouse:min-h-7 gap-1.5 rounded-full bg-primary/10 px-2.5 font-medium text-primary hover:bg-primary/20" do
           span lang="zh-TW" = particle.text
           span.text-xs = t("zhuci.as_particle")
 
@@ -64,6 +64,10 @@
     h2.text-sm.font-semibold.uppercase.tracking-wide.text-muted-foreground = t("grammar.examples")
     = render("grammar/examples", examples: @lesson.examples, entries: @entries)
 
+  - if @tasks.any?
+    div data=answer_log("grammar", @lesson)
+      = render("course/exercises", exercises: @tasks, heading: t("grammar.tasks"))
+
   = render("word_pairs/links", pairs: Huayu::WordPairs.for_grammar(@lesson.slug))
 
   - practice = grammar_practice_path(@lesson)
@@ -74,8 +78,8 @@
 
   nav.flex.justify-between.gap-3.text-sm aria-label=t("nav.neighbors")
     - if @previous
-      = link_to "← #{@previous.title(I18n.locale)}", grammar_lesson_path(@previous.slug), class: "inline-flex min-h-11 items-center text-muted-foreground hover:text-foreground md:min-h-0"
+      = link_to "← #{@previous.title(I18n.locale)}", grammar_lesson_path(@previous.slug), class: "inline-flex min-h-11 items-center text-muted-foreground hover:text-foreground mouse:min-h-0"
     - else
       span
     - if @next
-      = link_to "#{@next.title(I18n.locale)} →", grammar_lesson_path(@next.slug), class: "inline-flex min-h-11 items-center text-muted-foreground hover:text-foreground md:min-h-0"
+      = link_to "#{@next.title(I18n.locale)} →", grammar_lesson_path(@next.slug), class: "inline-flex min-h-11 items-center text-muted-foreground hover:text-foreground mouse:min-h-0"

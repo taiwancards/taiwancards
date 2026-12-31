@@ -35,7 +35,7 @@
           .flex.flex-wrap.items-center.gap-2.text-sm
             span = t("copybook.choose_size")
             - Huayu::CopybookLayout::SIZES.each do |size|
-              = link_to "#{size} mm", copybook_fresh_link(cell: size), class: "inline-flex min-h-11 items-center rounded-full border border-border px-3 tabular-nums hover:bg-muted md:min-h-8"
+              = link_to "#{size} mm", copybook_fresh_link(cell: size), class: "inline-flex min-h-11 items-center rounded-full border border-border px-3 tabular-nums hover:bg-muted mouse:min-h-8"
       .flex.flex-wrap.items-center.gap-2
         button.min-h-11.rounded-lg.bg-primary.px-5.text-sm.font-medium.text-primary-foreground.hover:opacity-90.disabled:opacity-50 type="button" data-action="print#print" data-print-target="button"
           = t("character_sheet.print")
@@ -44,7 +44,7 @@
           nav.flex.max-w-full.gap-1.scroll-quiet.overflow-x-auto.md:flex-wrap aria-label=t("copybook.parts")
             - @sheet.parts.each.with_index(1) do |range, number|
               = link_to "#{range.first}–#{range.last}", copybook_link(@layout, part: number),
-                class: class_names("inline-flex min-h-11 shrink-0 items-center rounded-lg border px-3 text-sm tabular-nums md:min-h-9", number == @sheet.part ? "border-primary font-medium" : "border-border text-muted-foreground hover:bg-muted"),
+                class: class_names("inline-flex min-h-11 shrink-0 items-center rounded-lg border px-3 text-sm tabular-nums mouse:min-h-9", number == @sheet.part ? "border-primary font-medium" : "border-border text-muted-foreground hover:bg-muted"),
                 aria: { current: ("page" if number == @sheet.part) }
     - else
       p.rounded-lg.border.border-dashed.border-border.px-4.py-10.text-center.text-sm.text-muted-foreground = t("copybook.empty")

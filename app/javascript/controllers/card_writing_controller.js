@@ -1,14 +1,14 @@
 import { Controller } from "@hotwired/stimulus";
-import HanziWriter from "hanzi-writer";
-import { strokeData } from "lib/stroke_data";
-import { writerSize } from "lib/writer_size";
+import { positionKey, typingElsewhere } from "lib/hotkeys";
+import { WritingStage } from "lib/writing_stage";
 
 const SETTLE_MS = 900;
 
 export default class extends Controller {
   static targets = [
+    "box",
     "square",
-    "status",
+    "chip",
     "result",
     "rating",
     "elapsed",
@@ -24,87 +24,71 @@ export default class extends Controller {
 
   connect() {
     this.startedAt = performance.now();
-    this.writers = [];
-    this.done = [];
-    this.mistakes = [];
+    this.mistakes = 0;
     this.hinted = false;
     this.finished = false;
-    this.squareTargets.forEach((element, index) => this.build(element, index));
-    this.report();
+    this.board = new WritingStage({
+      box: this.boxTarget,
+      squares: this.squareTargets,
+      chips: this.chipTargets,
+    });
+    this.quiz(0);
   }
 
   disconnect() {
-    if (this.timer) clearTimeout(this.timer);
-    this.writers.forEach((writer) => writer?.cancelQuiz());
+    clearTimeout(this.timer);
+    this.board.release();
   }
 
-  build(element, index) {
-    this.done[index] = false;
-    this.mistakes[index] = 0;
-
-    const side = writerSize(element.parentElement, this.squareTargets.length, {
-      min: 140,
-      max: 220,
-    });
-    const writer = HanziWriter.create(element, element.dataset.char, {
-      width: side,
-      height: side,
-      padding: 6,
-      showCharacter: false,
-      showOutline: false,
-      showHintAfterMisses: false,
-      strokeColor: "#18181b",
-      drawingColor: "#10b981",
-      charDataLoader: strokeData(element.dataset.url),
-      onLoadCharDataError: () => {},
-    });
-
-    this.writers[index] = writer;
-    writer.quiz({
+  quiz(index) {
+    this.hintTarget.disabled = false;
+    this.board.show(index).quiz({
       leniency: 1.0,
       showHintAfterMisses: false,
       onMistake: () => {
-        this.mistakes[index] += 1;
+        this.mistakes += 1;
       },
-      onComplete: () => this.complete(index, element),
+      onComplete: () => this.complete(index),
     });
   }
 
-  complete(index, element) {
-    this.done[index] = true;
-    element.classList.add("border-emerald-500");
-    this.report();
-    if (this.done.every(Boolean))
-      this.settle(this.verdict(), this.labelFor(this.verdict()));
+  complete(index) {
+    this.board.markWritten(index);
+    if (index < this.board.size - 1) {
+      this.timer = setTimeout(() => this.quiz(index + 1), SETTLE_MS);
+      return;
+    }
+    const clean = !this.hinted && this.mistakes === 0;
+    this.settle(
+      clean ? "good" : "hard",
+      clean ? this.labelCorrectValue : this.labelHintedValue,
+    );
   }
 
-  verdict() {
-    if (this.hinted) return "hard";
-    return this.mistakes.reduce((total, count) => total + count, 0) === 0
-      ? "good"
-      : "hard";
-  }
+  key(event) {
+    if (event.repeat || typingElsewhere(event)) return;
 
-  labelFor(rating) {
-    return rating === "good" ? this.labelCorrectValue : this.labelHintedValue;
+    const key = positionKey(event);
+    if (key === "h") this.hint();
+    else if (key === "ArrowLeft") this.skip();
   }
 
   hint() {
     if (this.finished) return;
 
     this.hinted = true;
-    this.writers.forEach((writer, index) => {
-      if (!this.done[index]) writer?.showOutline();
-    });
-    if (this.hasHintTarget) this.hintTarget.disabled = true;
+    this.board.writers[this.board.index].showOutline();
+    this.hintTarget.disabled = true;
   }
 
   skip() {
     if (this.finished) return;
 
-    this.writers.forEach((writer) => {
-      writer?.cancelQuiz();
-      writer?.showCharacter();
+    clearTimeout(this.timer);
+    this.board.writers.forEach((writer, index) => {
+      writer.cancelQuiz();
+      writer.showCharacter();
+      this.board.name(index, true);
     });
     this.settle("again", this.labelSkippedValue);
   }
@@ -114,27 +98,18 @@ export default class extends Controller {
 
     this.finished = true;
     this.show(label, rating === "good");
-    if (this.hasHintTarget) this.hintTarget.disabled = true;
-    if (this.hasSkipTarget) this.skipTarget.disabled = true;
+    this.hintTarget.disabled = true;
+    this.skipTarget.disabled = true;
     this.timer = setTimeout(() => this.submit(rating), SETTLE_MS);
   }
 
   submit(rating) {
     this.ratingTarget.value = rating;
-    if (this.hasElapsedTarget)
-      this.elapsedTarget.value = Math.round(performance.now() - this.startedAt);
+    this.elapsedTarget.value = Math.round(performance.now() - this.startedAt);
     this.formTarget.requestSubmit();
   }
 
-  report() {
-    if (!this.hasStatusTarget) return;
-
-    this.statusTarget.textContent = `${this.done.filter(Boolean).length}/${this.squareTargets.length}`;
-  }
-
   show(text, ok) {
-    if (!this.hasResultTarget) return;
-
     this.resultTarget.textContent = text;
     this.resultTarget.classList.toggle("text-emerald-600", ok);
     this.resultTarget.classList.toggle("text-amber-600", !ok);

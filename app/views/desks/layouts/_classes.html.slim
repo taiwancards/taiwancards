@@ -1,6 +1,6 @@
 - today = home.today
 - decks = home.decks
-- link = "inline-flex min-h-11 items-center text-sm font-medium text-primary underline-offset-2 hover:underline md:min-h-8"
+- link = "inline-flex min-h-11 items-center text-sm font-medium text-primary underline-offset-2 hover:underline mouse:min-h-8"
 - source = "flex min-h-11 items-center gap-3 rounded-lg px-2 text-sm hover:bg-muted"
 
 .grid.gap-4.lg:grid-cols-3
@@ -35,7 +35,7 @@
                   - if deck.last_used_at
                     = " · #{t("desk.classes.deck_used", ago: time_ago_in_words(deck.last_used_at))}"
               = link_to t("desks.study"), study_path(mode: "desk", collection_id: deck.id),
-                class: "inline-flex min-h-11 shrink-0 items-center rounded-lg border border-border px-3 text-sm font-medium hover:bg-muted md:min-h-8"
+                class: "inline-flex min-h-11 shrink-0 items-center rounded-lg border border-border px-3 text-sm font-medium hover:bg-muted mouse:min-h-8"
 
     - if home.starter_first?
       = render("starter_lessons/precourse", starter: home.starter)

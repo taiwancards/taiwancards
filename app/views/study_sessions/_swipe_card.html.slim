@@ -13,15 +13,15 @@
     = form.hidden_field :rating, value: "good", data: { swipe_card_target: "rating" }
     = form.hidden_field :elapsed_ms, value: "", data: { swipe_card_target: "elapsed" }
 
-  .mx-auto class="max-w-3xl"
-    .grid.items-center.gap-3 class="md:grid-cols-[1fr_1.7fr_1fr]"
-      .hidden.w-full class="md:block md:col-start-2 md:row-start-1"
+  .mx-auto class="max-w-4xl"
+    .grid.items-center.gap-3 class="mouse:grid-cols-[1fr_2.4fr_1fr]"
+      .hidden.w-full class="mouse:block mouse:col-start-2 mouse:row-start-1"
         = render("study_sessions/grade_button", rating: :easy)
 
-      .hidden.w-full class="md:block md:col-start-1 md:row-start-2"
+      .hidden.w-full class="mouse:block mouse:col-start-1 mouse:row-start-2"
         = render("study_sessions/grade_button", rating: :again)
 
-      .relative class="md:col-start-2 md:row-start-2"
+      .relative class="mouse:col-start-2 mouse:row-start-2"
         .pointer-events-none.absolute.left-4.top-4.z-10.rounded-lg.border-2.border-red-500.px-2.py-1.text-sm.font-bold.uppercase.text-red-500 style="opacity:0" data-swipe-card-target="againLabel"
           = t("study.grade.again")
         .pointer-events-none.absolute.right-4.top-4.z-10.rounded-lg.border-2.border-emerald-500.px-2.py-1.text-sm.font-bold.uppercase.text-emerald-600 style="opacity:0" data-swipe-card-target="goodLabel"
@@ -32,10 +32,10 @@
           = t("study.grade.hard")
 
         .touch-none.cursor-pointer.rounded-3xl.border.border-border.bg-card.shadow-xl[
-          class="px-4 py-8 sm:px-6 sm:py-10"
+          class="px-4 py-8 sm:px-6 mouse:py-6"
           data-swipe-card-target="card"
           data-action="pointerdown->swipe-card#start pointermove->swipe-card#move pointerup->swipe-card#end pointercancel->swipe-card#cancel click->swipe-card#flip" ]
-          .flex.flex-col.items-center.justify-center.gap-4.text-center class="min-h-[42vh] md:min-h-60"
+          .flex.flex-col.items-center.justify-center.gap-4.text-center class="min-h-[42vh] md:min-h-[46vh] mouse:min-h-[34vh]"
             .flex.items-center.gap-2.text-xs.font-medium.uppercase.tracking-wide.text-muted-foreground
               = icon(facet_icon(facet), css: "size-4")
               = t("study.ask.#{facet}")
@@ -48,7 +48,7 @@
                 aria-label=t("study.play") ]
                 = icon(:speaker, css: "size-10")
             - elsif front_hanzi
-              .font-semibold.leading-tight lang="zh-TW" class="text-7xl md:text-6xl" = lexeme.text
+              .font-semibold.leading-tight lang="zh-TW" class="text-7xl md:text-8xl" = lexeme.text
               - if tone_clip
                 button.inline-flex.items-center.justify-center.rounded-full.border.border-border.p-3.text-muted-foreground[
                   type="button" data-no-swipe="" data-controller="audio"
@@ -117,23 +117,12 @@
                   = link_to t("study.open_entry"), character_path(lexeme.text), data: { no_swipe: "" },
                     class: "text-xs text-muted-foreground underline underline-offset-2 hover:text-foreground"
 
-      .hidden.w-full class="md:block md:col-start-3 md:row-start-2"
+      .hidden.w-full class="mouse:block mouse:col-start-3 mouse:row-start-2"
         = render("study_sessions/grade_button", rating: :good)
 
-      .hidden.w-full class="md:block md:col-start-2 md:row-start-3"
+      .hidden.w-full class="mouse:block mouse:col-start-2 mouse:row-start-3"
         = render("study_sessions/grade_button", rating: :hard)
 
-    .sticky.bottom-0.z-20.-mx-4.mt-1.flex.gap-2.px-4.pt-2 class="bg-background pb-[max(0.5rem,env(safe-area-inset-bottom))] md:hidden"
-      - %i[again hard good easy].each do |rating|
-        .min-w-0.flex-1
-          = render("study_sessions/grade_button", rating:, arrow: true)
+    = render("study_sessions/grade_bar")
 
-  .mx-auto.mt-5.max-w-3xl.space-y-2.rounded-xl.border.border-border.p-4 class="bg-muted/30"
-    - {again: "text-red-500", hard: "text-amber-500", good: "text-emerald-600", easy: "text-violet-500"}.each do |key, color|
-      p.text-xs.leading-relaxed
-        span.font-semibold class=color = t("study.grade.#{key}")
-        span.text-muted-foreground
-          = " — "
-          = t("study.grade_help.#{key}")
-
-  p.mx-auto.mt-3.max-w-3xl.text-center.text-xs.text-muted-foreground = t("study.hint")
+  = render("study_sessions/grade_help")

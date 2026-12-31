@@ -33,7 +33,7 @@
       p.flex.flex-wrap.items-center.gap-x-4.text-sm hidden=true aria-live="polite" data-course-lesson-target="left"
         span.tabular-nums.text-muted-foreground data-course-lesson-target="leftCount"
         - local_assigns.fetch(:tabs).each do |tab, tab_title|
-          button.inline-flex.min-h-11.cursor-pointer.items-center.font-medium.text-primary.underline.underline-offset-2.md:min-h-8[
+          button.inline-flex.min-h-11.cursor-pointer.items-center.font-medium.text-primary.underline.underline-offset-2.mouse:min-h-8[
             type="button" hidden=true data-tab-name=tab data-action="course-lesson#seek" ] = tab_title
 
     section.space-y-3 hidden=true data-course-lesson-target="mistakes"
@@ -53,4 +53,4 @@
         - if (situation = @next.situation_for(locale)).present?
           p.text-sm.leading-relaxed.text-muted-foreground = persona_text(situation, @next.situation_in(locale), interactive: false)
     - if @previous
-      = link_to "← #{@previous.heading(locale)}", course_lesson_path(@previous), class: "inline-flex min-h-11 min-w-0 items-center break-words text-sm text-muted-foreground hover:text-foreground md:min-h-8"
+      = link_to "← #{@previous.heading(locale)}", course_lesson_path(@previous), class: "inline-flex min-h-11 min-w-0 items-center break-words text-sm text-muted-foreground hover:text-foreground mouse:min-h-8"

@@ -60,7 +60,7 @@ export default class extends Controller {
       const button = document.createElement("button");
       button.type = "button";
       button.className =
-        "min-h-11 rounded-lg border border-border px-3 text-sm font-medium hover:bg-muted md:min-h-9";
+        "min-h-11 rounded-lg border border-border px-3 text-sm font-medium hover:bg-muted mouse:min-h-9";
       button.dataset.examOutboxRetry = "";
       button.textContent = this.stringsValue.retry || "";
       button.addEventListener("click", () => this.drain());

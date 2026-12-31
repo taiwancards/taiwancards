@@ -35,6 +35,17 @@ RSpec.describe "Writing trainer" do
     expect(response.body).not_to(include("data-stage=\"trace\""))
   end
 
+  it "gives a word one square and shows its characters in it one after another" do
+    lexeme = create(:lexeme, kind: :word, text: "學生")
+
+    get("/writing", params: {lexeme_id: lexeme.id})
+
+    page = response.parsed_body
+    expect(page.css("[data-writing-quiz-target='box']").size).to(eq(1))
+    expect(page.css("[data-writing-quiz-target='box'] [data-char]").pluck("data-char")).to(eq(%w[學 生]))
+    expect(page.css("[data-writing-quiz-target='chip']").size).to(eq(2))
+  end
+
   it "tells a Japanese reader where the usual order there would be marked wrong" do
     lexeme = create(:lexeme, kind: :character, text: "有")
     read_in("ja")

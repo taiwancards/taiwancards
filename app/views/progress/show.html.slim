@@ -72,6 +72,10 @@
         div
           - skills.each do |skill|
             = render "progress/bar", label: t("memories.#{skill[:facet]}"), known: skill[:known], total: skill[:active]
+      - if @reading.started?
+        = render "progress/bar", label: t("graded.title"), known: @reading.read, total: @reading.total, href: graded_path
+      - if @listening.last.positive?
+        = render "progress/bar", label: t("listening_drill.title"), known: @listening.first, total: @listening.last, href: practice_listening_path
 
   .grid.gap-4.lg:grid-cols-3
     section class=card
@@ -105,19 +109,20 @@
           p.text-xs.text-muted-foreground = t("stats.leeches_hint")
         .flex.flex-wrap.gap-2
           - @leeches.each do |lexeme|
-            = link_to dict_entry_path(text: lexeme.text), class: "inline-flex items-baseline gap-2 rounded-lg border border-border px-3 py-1.5 hover:bg-muted", title: titled_meaning(lexeme) do
+            = link_to dict_entry_path(text: lexeme.text), class: "inline-flex min-h-11 items-center mouse:min-h-8 gap-2 rounded-lg border border-border px-3 hover:bg-muted", title: titled_meaning(lexeme) do
               span.font-hanzi.text-lg lang="zh-TW" = lexeme.text
               span.max-w-40.truncate.text-xs.text-muted-foreground = shown_meaning(lexeme)
 
   section#mistakes.scroll-mt-28 class=card
     .flex.flex-wrap.items-center.justify-between.gap-3
-      div
-        h2 class=heading = t("mistakes.title")
-        p.text-xs.text-muted-foreground = @mistakes.any? ? t("mistakes.lede") : t("mistakes.empty")
-      - if @mistakes.any?
-        = link_to t("mistakes.study_button", count: @mistakes.count), study_path(mode: "mistakes"),
-          class: "inline-flex min-h-11 items-center rounded-lg bg-primary px-4 text-sm font-semibold text-primary-foreground hover:opacity-90 md:min-h-9"
-    - if @mistakes.any?
-      .flex.flex-wrap.gap-2
-        - @mistakes.lexemes.each do |lexeme|
-          = render("shared/word_chip", entry: lexeme)
+      .min-w-0
+        h2 class=heading = t("nav.menu.items.mistakes")
+        p.text-sm.text-muted-foreground
+          - if @mistakes.any? || @task_mistakes.any?
+            = t("mistakes.cards_count", count: @mistakes.count)
+            = " · "
+            = t("mistakes.tasks_count", count: @task_mistakes.count)
+          - else
+            = t("mistakes.all_clear")
+      = link_to t("mistakes.open"), mistakes_path,
+        class: "inline-flex min-h-11 items-center rounded-lg bg-primary px-4 text-sm font-semibold text-primary-foreground hover:opacity-90"

@@ -2,7 +2,7 @@
 - resume = home.resume
 - lesson = resume&.lesson
 - primary = "inline-flex min-h-11 items-center rounded-xl bg-primary px-5 text-sm font-semibold text-primary-foreground hover:opacity-90"
-- link = "inline-flex min-h-11 items-center text-sm font-medium text-primary underline-offset-2 hover:underline md:min-h-8"
+- link = "inline-flex min-h-11 items-center text-sm font-medium text-primary underline-offset-2 hover:underline mouse:min-h-8"
 
 section.rounded-2xl.border.border-brand.p-4.sm:p-5.space-y-3 class="bg-brand-soft"
   - if home.starter_first?
@@ -19,7 +19,7 @@ section.rounded-2xl.border.border-brand.p-4.sm:p-5.space-y-3 class="bg-brand-sof
       .flex.flex-wrap.items-center.gap-x-4.gap-y-2
         = link_to t("desk.guided.lesson_open"), starter_lesson_path(first), class: primary
         = button_to t("starter.precourse.skip"), starter_skip_path, form_class: "contents",
-          class: "inline-flex min-h-11 cursor-pointer items-center text-sm text-muted-foreground underline underline-offset-2 hover:text-foreground md:min-h-8"
+          class: "inline-flex min-h-11 cursor-pointer items-center text-sm text-muted-foreground underline underline-offset-2 hover:text-foreground mouse:min-h-8"
   - elsif lesson
     = render("desks/course_lesson", lesson:, slice: home.resume_slice)
     .flex.flex-wrap.items-center.gap-x-4.gap-y-2

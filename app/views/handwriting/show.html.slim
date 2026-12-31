@@ -1,34 +1,30 @@
 - content_for(:title, t("handwriting.title"))
+- button = "inline-flex min-h-11 items-center rounded-lg border border-border px-4 text-sm font-medium hover:bg-muted"
 
-.han-model.py-6.space-y-6
-  header.space-y-1
-    = render("shared/page_help", key: "handwriting", title: t("handwriting.title"))
+.han-model.space-y-3.py-3 class="md:space-y-6 md:py-6"
+  = render("shared/page_help", key: "handwriting", title: t("handwriting.title"))
 
   - unless @available
     p.rounded-lg.border.border-dashed.border-border.px-4.py-10.text-center.text-sm.text-muted-foreground
       = t("handwriting.data_missing")
 
   - if @available
-    .grid.gap-6.md:grid-cols-2[
+    .grid.gap-3[
+      class="md:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] md:gap-8"
       data-controller="handwriting"
       data-handwriting-url-value=SharedAssets.url_for("json", HandwritingController::DATA)
       data-handwriting-base-value="/characters" ]
-      .space-y-3
-        .relative.mx-auto.w-full.max-w-sm
-          canvas.aspect-square.w-full.touch-none.rounded-2xl.border.border-border.bg-card[
-            data-handwriting-target="canvas" ]
+      .min-w-0.space-y-3 class="md:order-last"
+        h2.text-sm.font-semibold.uppercase.tracking-wide.text-muted-foreground class="max-md:sr-only" = t("handwriting.matches")
+        .peer.flex.h-12.items-center.gap-2.scroll-quiet.overflow-x-auto class="empty:hidden md:h-auto md:flex-wrap" data-handwriting-target="results"
+        p.hidden.min-h-12.items-center.text-xs.leading-tight.text-muted-foreground class="peer-empty:flex" = t("handwriting.hint")
+
+      .mx-auto.w-full.min-w-0.space-y-3 class="max-w-[max(14rem,calc(100dvh-18rem))]"
+        canvas.block.aspect-square.w-full.touch-none.rounded-2xl.border.border-border.bg-card[
+          data-handwriting-target="canvas" ]
         .flex.items-center.justify-between.gap-2
           .text-sm.text-muted-foreground[
             data-handwriting-target="status" data-loading=t("handwriting.loading") data-failed=t("handwriting.failed") data-too-long=t("handwriting.too_long") ]
           .flex.gap-2
-            button.rounded-lg.border.border-border.px-4.py-2.text-sm.font-medium[
-              type="button" data-action="handwriting#undo" class="hover:bg-muted" ]
-              = t("handwriting.undo")
-            button.rounded-lg.border.border-border.px-4.py-2.text-sm.font-medium[
-              type="button" data-action="handwriting#clear" class="hover:bg-muted" ]
-              = t("handwriting.clear")
-
-      .space-y-3
-        h2.text-sm.font-semibold.uppercase.tracking-wide.text-muted-foreground = t("handwriting.matches")
-        p.text-xs.text-muted-foreground = t("handwriting.hint")
-        .flex.flex-wrap.gap-2 data-handwriting-target="results"
+            button class=button type="button" data-action="handwriting#undo" = t("handwriting.undo")
+            button class=button type="button" data-action="handwriting#clear" = t("handwriting.clear")

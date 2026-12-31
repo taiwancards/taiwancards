@@ -15,10 +15,10 @@
       data-drill-groups-active-value=(@section ? @drills.group_of(@section["id"]) : nil) ]
 
       .flex.flex-wrap.items-center.gap-1
-        = link_to t("pronunciation.sections.all"), pronunciation_path, class: "rounded-full border px-2.5 py-1 text-xs font-medium transition-colors #{@section ? "border-border hover:bg-muted" : "border-primary bg-primary/10 text-primary"}"
+        = link_to t("pronunciation.sections.all"), pronunciation_path, class: "inline-flex min-h-11 items-center justify-center mouse:min-h-7 rounded-full border px-2.5 text-xs font-medium transition-colors #{@section ? "border-border hover:bg-muted" : "border-primary bg-primary/10 text-primary"}"
         span.text-border class="mx-0.5" |
         - @drills.grouped.each do |group, _|
-          button.rounded-full.border.border-border.py-1.text-xs.font-medium.transition-colors[
+          button.rounded-full.border.border-border.py-1.min-h-11.mouse:min-h-0.text-xs.font-medium.transition-colors[
             type="button" data-drill-groups-target="tab" data-group=group
             data-action="drill-groups#select" class="px-2.5 hover:bg-muted" ]
             = t("pronunciation.sections.#{group}")
@@ -28,7 +28,7 @@
           data-drill-groups-target="group" data-group=group ]
           - sections.each do |sec|
             - on = @section && @section["id"] == sec["id"]
-            = link_to @drills.short(sec["id"]), pronunciation_path(section: sec["id"]), lang: "zh-TW", title: t("pronunciation.sections.names.#{sec["id"]}"), class: "rounded-full border px-2.5 py-1 text-xs font-medium tabular-nums transition-colors #{on ? "border-primary bg-primary/10 text-primary" : "border-border hover:bg-muted"}"
+            = link_to @drills.short(sec["id"]), pronunciation_path(section: sec["id"]), lang: "zh-TW", title: t("pronunciation.sections.names.#{sec["id"]}"), class: "inline-flex min-h-11 items-center justify-center mouse:min-h-7 rounded-full border px-2.5 text-xs font-medium tabular-nums transition-colors #{on ? "border-primary bg-primary/10 text-primary" : "border-border hover:bg-muted"}"
 
     - if @section && !@tonal
       p.text-xs.text-muted-foreground = t("pronunciation.sections.no_tone")
@@ -98,7 +98,7 @@
             = t("pronunciation.prelisten")
 
         - unless @voice&.calibrated?
-          = link_to t("pron.ui.warmup_title"), pronunciation_warmup_path, title: t("pron.ui.warmup_hint"), class: "inline-flex items-center rounded-full border border-primary/40 bg-primary/5 px-2.5 py-1 text-xs font-medium text-primary transition-colors hover:bg-primary/10"
+          = link_to t("pron.ui.warmup_title"), pronunciation_warmup_path, title: t("pron.ui.warmup_hint"), class: "inline-flex min-h-11 items-center justify-center mouse:min-h-7 rounded-full border border-primary/40 bg-primary/5 px-2.5 text-xs font-medium text-primary transition-colors hover:bg-primary/10"
           p.w-full.text-center.text-xs.text-muted-foreground = t("pron.ui.warming")
 
       .rounded-2xl.border.border-border.bg-card.px-4.py-4.text-center.shadow-sm.transition-colors[
@@ -164,13 +164,13 @@
         .min-h-5.text-center.text-xs.text-muted-foreground data-pronunciation-target="status"
         .flex.flex-wrap.items-center.justify-center.gap-2
           button.inline-flex.min-h-11.items-center.gap-1.5.rounded-full.bg-foreground.px-4.text-sm.font-medium.text-background.transition-opacity[
-            type="button" hidden=true class="md:min-h-9 hover:opacity-90"
+            type="button" hidden=true class="mouse:min-h-9 hover:opacity-90"
             data-pronunciation-target="take" data-action="pronunciation#playTake" ]
             = icon(:play, css: "size-4")
             = t("pron.ui.your_take")
           - if @audio
             button.inline-flex.min-h-11.items-center.gap-1.5.rounded-full.border.border-border.px-4.text-sm.font-medium.transition-colors[
-              type="button" class="md:min-h-9 hover:bg-muted"
+              type="button" class="mouse:min-h-9 hover:bg-muted"
               data-action="pronunciation#playModel" ]
               = icon(:speaker, css: "size-4")
               = t("pron.ui.model")

@@ -10,7 +10,7 @@
   .flex.flex-wrap.items-center.gap-2
     span.text-xs.font-medium.uppercase.tracking-widest.text-muted-foreground = t("syllables.voice")
     - @voices.each do |voice|
-      button.rounded-full.border.border-border.px-3.py-1.5.text-xs.font-medium[
+      button.rounded-full.border.border-border.px-3.py-1.5.min-h-11.mouse:min-h-0.text-xs.font-medium[
         type="button" data-voice=voice data-syllable-chart-target="voiceButton"
         data-action="click->syllable-chart#choose"
         class="hover:bg-muted aria-pressed:bg-primary aria-pressed:text-primary-foreground"]

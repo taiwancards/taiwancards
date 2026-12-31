@@ -4,21 +4,21 @@
     .space-y-1
       = render("shared/page_help", key: "characters", title: t("characters.title"))
     .flex.flex-wrap.items-center.gap-2
-      = link_to t("hanzi.title"), hanzi_path, class: "rounded-md border px-3 py-1.5 text-sm font-medium transition-colors border-brand text-brand hover:bg-brand/10"
-      = link_to t("radicals.title"), radicals_path, class: "rounded-md border border-border px-3 py-1.5 text-sm font-medium hover:bg-muted"
+      = link_to t("hanzi.title"), hanzi_path, class: "inline-flex min-h-11 items-center justify-center mouse:min-h-8 rounded-md border px-3 text-sm font-medium transition-colors border-brand text-brand hover:bg-brand/10"
+      = link_to t("radicals.title"), radicals_path, class: "inline-flex min-h-11 items-center justify-center mouse:min-h-8 rounded-md border border-border px-3 text-sm font-medium hover:bg-muted"
       - if (sheet_level = Huayu::CharacterSheet.levels.first)
-        = link_to t("nav.menu.items.character_sheets"), tbcl_characters_path(id: sheet_level), class: "rounded-md border border-border px-3 py-1.5 text-sm font-medium hover:bg-muted"
+        = link_to t("nav.menu.items.character_sheets"), tbcl_characters_path(id: sheet_level), class: "inline-flex min-h-11 items-center justify-center mouse:min-h-8 rounded-md border border-border px-3 text-sm font-medium hover:bg-muted"
 
   = form_with url: characters_path, method: :get, data: { turbo_frame: "_top" } do |form|
     .flex.flex-wrap.items-center.gap-2
       .relative.flex-1.min-w-40
         = form.search_field :q, value: params[:q], placeholder: t("characters.search_placeholder"), aria: {label: t("characters.search_placeholder")},
-          class: "w-full rounded-md border border-border bg-background px-3 py-1.5 text-sm"
+          class: "min-h-11 mouse:min-h-8 w-full rounded-md border border-border bg-background px-3 text-sm"
       - if params[:radical].present?
         = form.hidden_field :radical, value: params[:radical]
-      = form.submit t("characters.search"), class: "rounded-md border border-border px-3 py-1.5 text-sm font-medium hover:bg-muted cursor-pointer"
+      = form.submit t("characters.search"), class: "inline-flex min-h-11 items-center justify-center mouse:min-h-8 rounded-md border border-border px-3 text-sm font-medium hover:bg-muted cursor-pointer"
       - if params[:q].present? || params[:radical].present? || @component.present?
-        = link_to t("characters.clear"), characters_path, class: "rounded-md px-3 py-1.5 text-sm text-muted-foreground hover:bg-muted"
+        = link_to t("characters.clear"), characters_path, class: "inline-flex min-h-11 items-center justify-center mouse:min-h-8 rounded-md px-3 text-sm text-muted-foreground hover:bg-muted"
 
   - if @component.present?
     .flex.flex-wrap.items-center.gap-2.rounded-xl.border.border-border.p-3 class="bg-brand/5"
@@ -32,11 +32,11 @@
       - if params[:radical].present?
         span.rounded-full.bg-primary.px-2.py-1.text-xs.font-semibold.text-primary-foreground
           = t("characters.radical") + " " + params[:radical]
-        = link_to t("characters.all_radicals"), characters_path(q: params[:q]), class: "inline-flex min-h-11 items-center rounded-full border border-border px-2 text-xs hover:bg-muted md:min-h-7"
+        = link_to t("characters.all_radicals"), characters_path(q: params[:q]), class: "inline-flex min-h-11 items-center rounded-full border border-border px-2 text-xs hover:bg-muted mouse:min-h-7"
       - else
         - @radicals.first(48).each do |radical, count|
           = link_to characters_path(radical: radical, q: params[:q]),
-            class: "inline-flex min-h-11 items-center rounded-full border border-border px-2 text-xs text-muted-foreground hover:bg-muted md:min-h-7" do
+            class: "inline-flex min-h-11 items-center rounded-full border border-border px-2 text-xs text-muted-foreground hover:bg-muted mouse:min-h-7" do
             span lang="zh-TW" = radical
             span.ml-1.text-xs.opacity-60 = count
 

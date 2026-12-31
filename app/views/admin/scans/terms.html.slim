@@ -17,8 +17,8 @@
   .flex.flex-wrap.items-center.gap-x-3.gap-y-1
     span.text-xs.uppercase.tracking-wide.text-muted-foreground = t("admin.window")
     - Admin::ScanTerms::WINDOWS.each do |days|
-      = link_to t("admin.days", count: days), admin_scan_terms_path(days:), class: "inline-flex min-h-11 items-center text-sm md:min-h-8 #{@days == days ? "font-semibold" : "text-muted-foreground hover:text-foreground"}"
-    = link_to t("scan.admin.terms.all_time"), admin_scan_terms_path(days: "all"), class: "inline-flex min-h-11 items-center text-sm md:min-h-8 #{@days.nil? ? "font-semibold" : "text-muted-foreground hover:text-foreground"}"
+      = link_to t("admin.days", count: days), admin_scan_terms_path(days:), class: "inline-flex min-h-11 items-center text-sm mouse:min-h-8 #{@days == days ? "font-semibold" : "text-muted-foreground hover:text-foreground"}"
+    = link_to t("scan.admin.terms.all_time"), admin_scan_terms_path(days: "all"), class: "inline-flex min-h-11 items-center text-sm mouse:min-h-8 #{@days.nil? ? "font-semibold" : "text-muted-foreground hover:text-foreground"}"
 
   section.flex.flex-wrap.items-center.gap-x-4.gap-y-2.rounded-xl.border.border-border.p-4
     p.min-w-0.flex-1.basis-64.text-sm.text-muted-foreground
@@ -31,12 +31,12 @@
         = t("scan.admin.terms.reread.interrupted", at: l(@reread.started_at, format: :short))
       - else
         = t("scan.admin.terms.reread.never")
-    = button_to t("scan.admin.terms.reread.button"), admin_scans_reread_path(days: window), disabled: @reread.running?, form_class: "shrink-0", class: "min-h-11 cursor-pointer rounded-lg border border-border px-4 text-sm font-medium hover:bg-muted disabled:cursor-not-allowed disabled:opacity-50 md:min-h-9"
+    = button_to t("scan.admin.terms.reread.button"), admin_scans_reread_path(days: window), disabled: @reread.running?, form_class: "shrink-0", class: "min-h-11 cursor-pointer rounded-lg border border-border px-4 text-sm font-medium hover:bg-muted disabled:cursor-not-allowed disabled:opacity-50 mouse:min-h-9"
 
   section.min-w-0.space-y-2.rounded-xl.border.border-border.p-4
     .flex.flex-wrap.items-baseline.justify-between.gap-2
       h2.text-sm.font-semibold = t("scan.admin.terms.candidates")
-      = link_to t("scan.admin.terms.download"), admin_scan_candidates_path(days: window), class: "inline-flex min-h-11 items-center text-sm font-medium text-primary underline underline-offset-2 md:min-h-8"
+      = link_to t("scan.admin.terms.download"), admin_scan_candidates_path(days: window), class: "inline-flex min-h-11 items-center text-sm font-medium text-primary underline underline-offset-2 mouse:min-h-8"
     p.max-w-3xl.text-xs.leading-relaxed.text-muted-foreground = t("scan.admin.terms.candidates_hint")
     - if candidates.empty?
       p.text-sm.text-muted-foreground = t("admin.activity_empty")

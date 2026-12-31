@@ -52,7 +52,7 @@ module LevelBadgesHelper
     size = if compact
       "hit-area inline-flex min-h-6 items-center rounded px-1.5"
     else
-      "inline-flex min-h-11 items-center rounded-full px-2.5 md:min-h-8"
+      "inline-flex min-h-11 items-center rounded-full px-2.5 mouse:min-h-8"
     end
     tint = exact ? "bg-primary/10 text-primary hover:bg-primary/20" : "bg-muted text-muted-foreground"
 

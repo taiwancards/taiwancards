@@ -1,7 +1,7 @@
 - exercise = local_assigns.fetch(:exercise)
 - content = local_assigns.fetch(:content)
 - offsets = exercise.offsets
-- tile_classes = "min-h-11 min-w-11 rounded-lg border border-border px-3 py-1.5 text-base font-medium transition-colors hover:bg-muted md:min-h-0 md:min-w-0"
+- tile_classes = "min-h-11 min-w-11 rounded-lg border border-border px-3 py-1.5 text-base font-medium transition-colors hover:bg-muted mouse:min-h-0 mouse:min-w-0"
 
 li.space-y-3.rounded-xl.border.border-border.bg-card.p-4[
   data-controller="cloze" data-cloze-answers-value=exercise.answers.to_json
@@ -25,7 +25,7 @@ li.space-y-3.rounded-xl.border.border-border.bg-card.p-4[
                 button.inline-flex.min-h-11.items-center.justify-center.rounded-md.border.border-dashed.bg-muted.px-2.align-baseline.transition-colors[
                   type="button" data-action="cloze#tap" data-index=piece.gap.index data-blank=blank
                   aria-label=t("textbook.lesson_page.gap", number: piece.gap.index + 1)
-                  class="min-w-[2.5em] border-muted-foreground/50 md:min-h-9" ]
+                  class="min-w-[2.5em] border-muted-foreground/50 mouse:min-h-9" ]
                   = blank
                 template
                   - piece.inside.each do |inner|

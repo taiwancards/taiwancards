@@ -23,6 +23,11 @@ module Graded
       Progress.new(read: texts.count { |text| read?(text) }, total: texts.size)
     end
 
+    def overall
+      parts = Library.levels.map { |level| progress(level) }
+      Progress.new(read: parts.sum(&:read), total: parts.sum(&:total))
+    end
+
     def known_percent(text)
       words = text.words
       words.empty? ? 0 : (100.0 * words.count { |word| known_words.include?(word) } / words.size).round

@@ -9,7 +9,7 @@
     - ProgressController::RANGES.each do |range|
       - bucket = @buckets.find { |item| item.key == range }
       = link_to progress_history_path(range: range),
-        class: class_names("rounded-full px-3 py-1.5 text-sm font-medium transition-colors",
+        class: class_names("inline-flex min-h-11 items-center justify-center mouse:min-h-8 rounded-full px-3 text-sm font-medium transition-colors",
           @range == range ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:bg-muted") do
         = t("history.ranges.#{range}")
         span.ml-1.opacity-70 = bucket&.reviews

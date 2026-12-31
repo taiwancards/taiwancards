@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 module PhrasesHelper
-  CHIP = "rounded-full border px-3 py-1 text-xs font-medium transition-colors"
+  CHIP = "inline-flex shrink-0 min-h-11 items-center justify-center mouse:min-h-7 rounded-full border px-3 text-xs font-medium transition-colors"
   CHIP_ON = "border-primary bg-primary text-primary-foreground"
   CHIP_OFF = "border-border hover:bg-muted"
 

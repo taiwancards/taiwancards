@@ -36,8 +36,8 @@
         = check_box_tag :as_default, "1", false, class: "size-4 rounded border-border"
         = t("settings.as_default")
     .flex.flex-wrap.items-center.gap-2
-      = form.submit t("common.save"), class: "rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:opacity-90 cursor-pointer"
-      = button_to t("settings.restore"), settings_path, method: :delete, class: "rounded-md border border-border px-4 py-2 text-sm font-medium hover:bg-muted"
+      = form.submit t("common.save"), class: "min-h-11 mouse:min-h-0 rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:opacity-90 cursor-pointer"
+      = button_to t("settings.restore"), settings_path, method: :delete, class: "min-h-11 mouse:min-h-0 rounded-md border border-border px-4 py-2 text-sm font-medium hover:bg-muted"
 
   section.mt-10.max-w-md
     h2.text-sm.font-semibold.uppercase.tracking-wide.text-muted-foreground = t("settings.export_title")

@@ -55,6 +55,8 @@ module Huayu
 
       def supplementary? = supplementary.present?
 
+      def tasks = GrammarTasks.for_lesson(self)
+
       def reading(run) = SpokenTones.call(run, glossary[run])
 
       def exclusion_reason(locale)

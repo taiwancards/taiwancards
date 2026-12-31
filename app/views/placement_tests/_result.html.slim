@@ -9,7 +9,7 @@ section.space-y-4
     - if test.answered_count.zero?
       p.text-sm.leading-relaxed.text-muted-foreground = t("placement.from_zero")
       = button_to t("placement.take_anyway"), placement_path, params: {intake: test.intake["answers"], anyway: 1}, form_class: "contents",
-        class: "inline-flex min-h-11 cursor-pointer items-center text-sm font-medium text-primary underline underline-offset-2 md:min-h-8"
+        class: "inline-flex min-h-11 cursor-pointer items-center text-sm font-medium text-primary underline underline-offset-2 mouse:min-h-8"
     - else
       p.text-sm.text-muted-foreground = t("placement.answered", count: test.answered_count)
 

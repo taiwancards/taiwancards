@@ -9,7 +9,7 @@
         h1.text-5xl lang="zh-TW" = lexeme.text
       .min-w-0.space-y-2
         .flex
-          = link_to characters_path, class: "-my-3.5 inline-flex min-h-11 items-center gap-1 text-xs text-muted-foreground hover:text-foreground md:my-0 md:min-h-0" do
+          = link_to characters_path, class: "-my-3.5 inline-flex min-h-11 items-center gap-1 text-xs text-muted-foreground hover:text-foreground md:my-0 mouse:min-h-0" do
             span ←
             span = t("characters.back")
         .flex.flex-wrap.items-center.gap-2
@@ -80,14 +80,14 @@
       data-hanzi-writer-url-value=strokes_url_for(lexeme.text) ]
       .flex.flex-wrap.items-center.gap-4
         .flex.shrink-0.items-center.justify-center.rounded-xl.border.border-dashed.border-border[
-          class="size-72 sm:size-56" data-hanzi-writer-target="canvas" ]
+          class="size-72" data-hanzi-writer-target="canvas" ]
         .min-w-0.space-y-3 class="basis-full sm:flex-1 sm:basis-0"
           h2.text-sm.font-semibold.uppercase.tracking-wide.text-muted-foreground = t("characters.stroke_order")
           .flex.flex-wrap.gap-2
-            button.rounded-lg.border.border-border.px-4.py-2.text-sm.font-medium[
+            button.rounded-lg.border.border-border.px-4.py-2.min-h-11.mouse:min-h-0.text-sm.font-medium[
               type="button" data-action="hanzi-writer#animate" class="hover:bg-muted" ]
               = t("characters.animate")
-            button.rounded-lg.border.border-border.px-4.py-2.text-sm.font-medium.text-emerald-600[
+            button.rounded-lg.border.border-border.px-4.py-2.min-h-11.mouse:min-h-0.text-sm.font-medium.text-emerald-600[
               type="button" data-action="hanzi-writer#quiz" class="hover:bg-emerald-500/10 hover:border-emerald-400" ]
               = t("characters.practice")
           = render("kanji/stroke_order", text: lexeme.text)

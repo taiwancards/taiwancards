@@ -30,4 +30,4 @@
       - @parts.each do |word|
         = render("map/word", word:)
   - if @entry || @place
-    = link_to t("map.open_entry"), dict_entry_path(@entry&.text || @place.text), class: "inline-flex min-h-11 items-center rounded-lg bg-primary px-3 text-xs font-semibold text-primary-foreground md:min-h-9", target: "_blank", rel: "noopener"
+    = link_to t("map.open_entry"), dict_entry_path(@entry&.text || @place.text), class: "inline-flex min-h-11 items-center rounded-lg bg-primary px-3 text-xs font-semibold text-primary-foreground mouse:min-h-9", target: "_blank", rel: "noopener"

@@ -2,7 +2,7 @@
 - target = home.target_milestone
 - level_name = t("plan.levels.#{home.target_level}")
 - today = home.today
-- link = "inline-flex min-h-11 items-center text-sm font-medium text-primary underline-offset-2 hover:underline md:min-h-8"
+- link = "inline-flex min-h-11 items-center text-sm font-medium text-primary underline-offset-2 hover:underline mouse:min-h-8"
 
 .grid.gap-4.lg:grid-cols-3
   .min-w-0.space-y-4.lg:col-span-2
@@ -50,7 +50,7 @@
       h2.text-sm.font-semibold = t("desk.exam.papers")
       p.text-xs.leading-relaxed.text-muted-foreground = t("desk.exam.papers_body")
       = link_to t("desk.exam.papers_open"), exams_path,
-        class: "inline-flex min-h-11 items-center rounded-lg bg-primary px-4 text-sm font-semibold text-primary-foreground hover:opacity-90 md:min-h-9"
+        class: "inline-flex min-h-11 items-center rounded-lg bg-primary px-4 text-sm font-semibold text-primary-foreground hover:opacity-90 mouse:min-h-9"
 
     - if (grammar = home.grammar_level)
       section.rounded-2xl.border.border-border.bg-card.p-4.space-y-2

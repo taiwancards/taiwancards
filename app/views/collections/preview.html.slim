@@ -61,9 +61,9 @@
           input.size-4.rounded.border-border type="checkbox" data-deck-preview-target="skipInDecks" data-action="change->deck-preview#applyFilters"
           = t("desks.filter_skip_in_decks")
     .flex.flex-wrap.gap-2
-      button.rounded-full.border.border-border.px-3.py-1.text-xs.font-medium type="button" class="hover:bg-muted" data-action="deck-preview#selectAll"
+      button.rounded-full.border.border-border.px-3.py-1.min-h-11.mouse:min-h-0.text-xs.font-medium type="button" class="hover:bg-muted" data-action="deck-preview#selectAll"
         = t("desks.select_all")
-      button.rounded-full.border.border-border.px-3.py-1.text-xs.font-medium type="button" class="hover:bg-muted" data-action="deck-preview#selectNone"
+      button.rounded-full.border.border-border.px-3.py-1.min-h-11.mouse:min-h-0.text-xs.font-medium type="button" class="hover:bg-muted" data-action="deck-preview#selectNone"
         = t("desks.select_none")
 
   section.space-y-2
@@ -98,7 +98,7 @@
             dt.text-muted-foreground = t("desks.panel_score")
             dd data-deck-preview-target="panelScore"
           p.text-xs.text-muted-foreground data-deck-preview-target="panelState"
-          button.w-full.rounded-lg.border.border-border.px-3.py-2.text-sm.font-medium[
+          button.w-full.rounded-lg.border.border-border.px-3.py-2.min-h-11.mouse:min-h-0.text-sm.font-medium[
             type="button" class="hover:bg-muted" data-deck-preview-target="panelToggle" data-action="deck-preview#toggleCurrent" ]
 
   = form_with url: desks_path, method: :post, class: "space-y-4" do |form|
@@ -111,8 +111,8 @@
     = render("shared/facet_picker", scope: "new")
 
     .flex.flex-wrap.gap-2.pt-1
-      = form.submit t("desks.create"), class: "rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground hover:opacity-90 cursor-pointer"
-      = link_to t("common.cancel"), new_desk_path, class: "rounded-lg border border-border px-4 py-2 text-sm font-medium hover:bg-muted"
+      = form.submit t("desks.create"), class: "min-h-11 mouse:min-h-0 rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground hover:opacity-90 cursor-pointer"
+      = link_to t("common.cancel"), new_desk_path, class: "inline-flex min-h-11 items-center mouse:min-h-0 rounded-lg border border-border px-4 py-2 text-sm font-medium hover:bg-muted"
 
   details.rounded-xl.border.border-border.p-3
     summary.cursor-pointer.text-sm.font-medium = t("desks.list_title", count: @preview.candidates.size)

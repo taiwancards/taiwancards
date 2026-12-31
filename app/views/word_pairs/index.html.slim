@@ -10,7 +10,7 @@
   - else
     nav.flex.flex-wrap.gap-2 aria-label=t("word_pairs.levels")
       - @levels.each do |level, pairs|
-        = link_to "##{level.downcase}", class: "inline-flex min-h-11 items-center gap-1.5 rounded-full border border-border px-3 text-sm hover:bg-muted md:min-h-8" do
+        = link_to "##{level.downcase}", class: "inline-flex min-h-11 items-center gap-1.5 rounded-full border border-border px-3 text-sm hover:bg-muted mouse:min-h-8" do
           span.font-medium = level
           span.text-xs.text-muted-foreground.tabular-nums = pairs.size
 

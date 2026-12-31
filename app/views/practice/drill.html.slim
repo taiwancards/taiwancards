@@ -1,6 +1,9 @@
 - content_for(:title) { t("practice.drill.title") }
+- content_for(:without_tabs, true)
+- segment = "min-h-10 shrink-0 rounded-full px-3 text-xs font-medium transition-colors data-[active=true]:bg-primary data-[active=true]:text-primary-foreground mouse:min-h-7"
 
-.py-6.space-y-6.pinyin-locked.zhuyin-locked[
+.space-y-3.py-3.pinyin-locked.zhuyin-locked[
+  class="md:space-y-6 md:py-6"
   data-controller="phonetics-drill"
   data-phonetics-drill-items-value=@items.to_json
   data-phonetics-drill-weak-value=@weak.to_json
@@ -12,29 +15,27 @@
 
   div
     = render("shared/page_help", key: "practice_drill", title: t("practice.drill.title"))
-    p.mt-1.max-w-2xl.text-sm.text-muted-foreground = t("practice.drill.lede")
+    p.mt-1.max-w-2xl.text-sm.text-muted-foreground class="max-md:hidden" = t("practice.drill.lede")
 
   .space-y-3
     .flex.flex-wrap.items-center.gap-2
-      .inline-flex.flex-wrap.rounded-full.border.border-border.p-1
+      .flex.max-w-full.scroll-quiet.overflow-x-auto.rounded-full.border.border-border class="p-0.5"
         - @stages.each do |stage|
-          button.rounded-full.px-3.py-1.text-xs.font-medium.transition-colors[
+          button[ class=segment
             type="button" data-stage-option=stage data-active=(stage == "consonants")
-            class="data-[active=true]:bg-primary data-[active=true]:text-primary-foreground"
             data-action="phonetics-drill#setStage" data-phonetics-drill-stage-param=stage ]
             = t("practice.drill.stages.#{stage}")
 
-      .inline-flex.rounded-full.border.border-border.p-1
+      .inline-flex.rounded-full.border.border-border class="p-0.5"
         - {zhuyin: t("practice.drill.direction_zhuyin"), pinyin: t("practice.drill.direction_pinyin")}.each do |key, label|
-          button.rounded-full.px-3.py-1.text-xs.font-medium.transition-colors[
+          button[ class=segment
             type="button" data-direction-option=key data-active=(key == :zhuyin)
-            class="data-[active=true]:bg-primary data-[active=true]:text-primary-foreground"
             data-action="phonetics-drill#setDirection" data-phonetics-drill-direction-param=key ]
             = label
 
       span.ml-auto.text-sm.text-muted-foreground data-phonetics-drill-target="counter"
 
-    p.text-xs.text-muted-foreground = t("practice.drill.stage_hint")
+    p.text-xs.text-muted-foreground class="max-md:hidden" = t("practice.drill.stage_hint")
 
   div data-phonetics-drill-target="board"
     .mx-auto class="max-w-lg"
@@ -51,8 +52,8 @@
             data-action="phonetics-drill#choose" class=option ]
             span data-label=""
 
-        .select-none.w-full.rounded-3xl.border.border-border.bg-card.px-4.py-10.text-center.shadow-sm[
-          class="col-start-2 row-start-2"
+        .select-none.w-full.rounded-3xl.border.border-border.bg-card.px-4.py-6.text-center.shadow-sm[
+          class="col-start-2 row-start-2 md:py-10"
           data-phonetics-drill-target="card"
           data-action="pointerdown->phonetics-drill#start pointermove->phonetics-drill#move pointerup->phonetics-drill#end pointercancel->phonetics-drill#end" ]
           p.text-xs.uppercase.tracking-widest.text-muted-foreground[
@@ -79,7 +80,7 @@
         span.ml-1.pinyin data-phonetics-drill-target="examplePinyin"
         span.ml-1 data-phonetics-drill-target="exampleGloss"
 
-      p.mt-3.text-center.text-xs.text-muted-foreground = t("practice.drill.keys")
+      p.mt-3.text-center.text-xs.text-muted-foreground class="max-md:hidden" = t("practice.drill.keys")
 
   .hidden.mx-auto.rounded-2xl.border.border-border.bg-card.p-6.text-center class="max-w-md" data-phonetics-drill-target="summary"
     p.text-sm.text-muted-foreground = t("practice.drill.done_title")
@@ -90,7 +91,7 @@
     p.mt-3.text-sm.text-muted-foreground lang="zh-TW" data-phonetics-drill-target="weakList"
     - forward = practice_forward_link
     .mt-5.flex.flex-wrap.justify-center.gap-2
-      button.rounded-xl.px-4.py-2.text-sm[
+      button.rounded-xl.px-4.py-2.min-h-11.mouse:min-h-0.text-sm[
         type="button" data-action="phonetics-drill#begin"
         class=(forward ? "border border-border font-medium hover:bg-muted" : "bg-primary font-semibold text-primary-foreground hover:opacity-90") ]
         = t("practice.drill.restart")

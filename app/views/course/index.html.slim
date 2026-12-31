@@ -13,7 +13,7 @@
           title=t("course.persona.lede")
           data-persona-target="summary" data-persona-empty-text=t("course.persona.heading") ] = t("course.persona.heading")
         button.inline-flex.min-h-11.shrink-0.items-center.text-sm.font-medium.text-primary.underline-offset-2[
-          type="button" hidden=true data-persona-target="opener" data-action="persona#edit" class="hover:underline md:min-h-9" ]
+          type="button" hidden=true data-persona-target="opener" data-action="persona#edit" class="hover:underline mouse:min-h-9" ]
           = t("course.persona.open")
       .pb-3 hidden=true data-persona-target="panel"
         = render("course/persona_form")
@@ -72,7 +72,7 @@
               span.rounded-full.border.border-border.px-2.py-0.5.text-xs.text-muted-foreground = stage.band
               - if slice
                 span.ml-auto.text-sm.font-semibold.tabular-nums = "#{slice.percent}%"
-                = link_to t("course.details"), course_progress_path, class: "inline-flex min-h-11 items-center text-xs text-muted-foreground hover:text-foreground md:min-h-0"
+                = link_to t("course.details"), course_progress_path, class: "inline-flex min-h-11 items-center text-xs text-muted-foreground hover:text-foreground mouse:min-h-0"
               - else
                 span.ml-auto.text-xs.tabular-nums.text-muted-foreground = t("course.stage_lessons", count: lessons.size)
             - if slice

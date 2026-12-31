@@ -55,7 +55,7 @@ section.space-y-4.noscript:hidden#photo-overlay[
       - {transparency: {min: 0, max: 1, step: 0.01, value: 0.4}, size: {min: 0.2, max: 2.5, step: 0.01, value: 1}, turn: {min: -180, max: 180, step: 1, value: 0}}.each do |name, range|
         label.block.space-y-1
           span.block.font-medium = t("calligraphy.overlay.#{name}")
-          input.min-h-11.w-full type="range" *range data-photo-overlay-target=name data-action="input->photo-overlay#adjust" class="md:min-h-8"
+          input.min-h-11.w-full type="range" *range data-photo-overlay-target=name data-action="input->photo-overlay#adjust" class="mouse:min-h-8"
       .flex.flex-wrap.gap-2
         button class="#{CalligraphyHelper::BUTTON} #{pressed}" type="button" aria-pressed="false" data-photo-overlay-target="swap" data-action="photo-overlay#swap" = t("calligraphy.overlay.swap")
         button class=CalligraphyHelper::BUTTON type="button" data-action="photo-overlay#reset" = t("calligraphy.overlay.reset")

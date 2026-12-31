@@ -59,6 +59,19 @@ RSpec.describe "Responsive markup" do
     end
   end
 
+  describe "touch targets" do
+    it "shrinks buttons for a mouse, never for a wide touch screen" do
+      by_width = /\b(?:md|lg|xl):(?:min-h|size|h)-(?:[6-9]|10)\b/
+      offenders = VIEWS.flat_map do |path|
+        lines_of(path).each_with_index.filter_map do |line, index|
+          "#{path.relative_path_from(Rails.root)}:#{index + 1}" if line.match?(by_width)
+        end
+      end
+
+      expect(offenders).to(be_empty)
+    end
+  end
+
   describe "the mobile tab bar" do
     it "clears the iOS home indicator" do
       expect(Rails.root.join("app/views/shared/_bottom_nav.html.slim").read).to(

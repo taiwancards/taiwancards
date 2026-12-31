@@ -8,7 +8,7 @@
 
 .space-y-5
   - if tabs.many?
-    = render("shared/tabs", tabs:, label: t("nav.calligraphy"), wrap: true)
+    = render("shared/tabs", tabs:, label: t("nav.calligraphy"))
   header.space-y-2
     h1.text-2xl.font-bold.tracking-tight
       = calligraphy_title(page)

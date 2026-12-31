@@ -1,8 +1,8 @@
-- drawable = SharedAssets.carried?("json", HandwritingController::DATA)
+- drawable = local_assigns.fetch(:drawable)
 
 .hidden.rounded-xl.border.border-border.bg-background.shadow-xl[
   data-search-pad-target="panel"
-  class="p-1.5 xl:w-72 max-xl:order-first max-xl:w-[min(22rem,calc(100vw-1rem))]" ]
+  class="p-1.5 xl:w-80 max-xl:order-first max-xl:w-[min(28rem,calc(100vw-1rem))]" ]
 
   .flex.items-center.border-b.border-border class="gap-0.5 pb-1.5"
     - modes = [%w[zhuyin ㄅ], %w[pinyin á]]
@@ -11,7 +11,7 @@
       button.flex-1.rounded-md.text-xs.font-medium.transition-colors[
         type="button" data-action="search-pad#pick" data-mode=mode
         data-search-pad-target="tab" aria-pressed=(index.zero?).to_s
-        class="min-h-10 px-1 aria-pressed:bg-muted aria-pressed:text-foreground text-muted-foreground hover:bg-muted xl:min-h-8" ]
+        class="min-h-11 px-1 aria-pressed:bg-muted aria-pressed:text-foreground text-muted-foreground hover:bg-muted mouse:min-h-8" ]
         span.mr-1 lang="zh-TW" = glyph
         = t("search.pad.#{mode}")
 
@@ -23,7 +23,7 @@
           - next if symbol.blank?
           button.min-w-0.rounded.border.border-border.leading-none[
             type="button" lang="zh-TW" data-action="search-pad#insert" data-symbol=symbol
-            class="h-10 flex-1 basis-0 text-xs hover:bg-muted xl:h-7" ]
+            class="h-10 flex-1 basis-0 text-xs hover:bg-muted mouse:h-8" ]
             = symbol
 
   .hidden.pt-1.5 data-search-pad-target="pane" data-mode="pinyin"
@@ -32,7 +32,7 @@
         - row.each_with_index do |mark, column|
           button.min-w-0.rounded.border.leading-none[
             type="button" data-action="search-pad#insert" data-symbol=mark
-            class=class_names("h-10 flex-1 basis-0 text-xs hover:bg-muted xl:h-7", column.zero? ? "border-transparent bg-muted font-semibold" : "border-border") ]
+            class=class_names("h-10 flex-1 basis-0 text-xs hover:bg-muted mouse:h-8", column.zero? ? "border-transparent bg-muted font-semibold" : "border-border") ]
             = mark
     p.mt-1.5.text-center.text-xs.text-muted-foreground = t("search.pad.pinyin_hint")
 
@@ -43,24 +43,24 @@
       data-handwriting-url-value=SharedAssets.url_for("json", HandwritingController::DATA)
       data-handwriting-emit-value="true"
       data-action="handwriting:pick->search-pad#accept" ]
+      .mb-1.5.flex.min-h-11.items-center.gap-1.scroll-quiet.overflow-x-auto data-handwriting-target="results"
       canvas.mx-auto.aspect-square.w-full.touch-none.rounded-lg.border.border-border.bg-card[
-        class="max-w-[15rem]" data-handwriting-target="canvas" ]
-      .mt-1.5.flex.min-h-9.flex-wrap.items-center.justify-center class="gap-1" data-handwriting-target="results"
+        class="max-w-[max(12rem,calc(100dvh-20rem))]" data-handwriting-target="canvas" ]
       .mt-1.flex.items-center.justify-between.gap-2
         span.text-xs.text-muted-foreground[
           data-handwriting-target="status" data-loading=t("handwriting.loading") data-failed=t("handwriting.failed") data-too-long=t("handwriting.too_long") ]
         .flex class="gap-0.5"
           button.rounded.border.border-border.text-xs[
-            type="button" data-action="handwriting#undo" class="min-h-10 px-2 hover:bg-muted xl:min-h-7" ]
+            type="button" data-action="handwriting#undo" class="min-h-11 px-3 hover:bg-muted mouse:min-h-8" ]
             = t("handwriting.undo")
           button.rounded.border.border-border.text-xs[
-            type="button" data-action="handwriting#clear" class="min-h-10 px-2 hover:bg-muted xl:min-h-7" ]
+            type="button" data-action="handwriting#clear" class="min-h-11 px-3 hover:bg-muted mouse:min-h-8" ]
             = t("handwriting.clear")
 
   .mt-1.5.flex.items-center.justify-between.gap-2.border-t.border-border class="pt-1.5"
     button.rounded.border.border-border.text-xs.text-muted-foreground[
-      type="button" data-action="search-pad#backspace" class="min-h-10 px-3 hover:bg-muted xl:min-h-7" ]
+      type="button" data-action="search-pad#backspace" class="min-h-11 px-3 hover:bg-muted mouse:min-h-8" ]
       = t("search.backspace")
     button.rounded.bg-primary.text-xs.font-semibold.text-primary-foreground[
-      type="button" data-action="search-pad#close" class="min-h-10 px-3 hover:opacity-90 xl:min-h-7" ]
+      type="button" data-action="search-pad#close" class="min-h-11 px-3 hover:opacity-90 mouse:min-h-8" ]
       = t("search.pad.done")

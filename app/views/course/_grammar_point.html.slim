@@ -29,4 +29,4 @@ details.scroll-mt-28.min-w-0.rounded-xl.border.border-border.bg-card[
         ol.space-y-3
           - ref.drills.each_with_index do |drill, at|
             = render("course/task", exercise: drill, index: at)
-    = link_to t("course.grammar_full"), grammar_lesson_path(lesson.slug), class: "inline-flex min-h-11 items-center text-xs text-muted-foreground underline underline-offset-2 hover:text-foreground md:min-h-8"
+    = link_to t("course.grammar_full"), grammar_lesson_path(lesson.slug), class: "inline-flex min-h-11 items-center text-xs text-muted-foreground underline underline-offset-2 hover:text-foreground mouse:min-h-8"

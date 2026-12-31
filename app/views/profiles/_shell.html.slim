@@ -6,7 +6,7 @@
       h1.text-2xl.font-bold.tracking-tight = t("auth.profile")
       p.truncate.text-sm.text-muted-foreground = @user.email
     = button_to t("auth.logout"), logout_path, method: :delete,
-      class: "rounded-md border border-border px-3 py-1.5 text-sm font-medium hover:bg-muted"
+      class: "inline-flex min-h-11 items-center justify-center mouse:min-h-8 rounded-md border border-border px-3 text-sm font-medium hover:bg-muted"
 
   = render "shared/tabs", tabs: profile_tabs, label: t("auth.profile")
 

@@ -16,6 +16,7 @@ module Progress
       course_feedbacks
       course_completions
       graded_completions
+      exercise_answers
       collection_groups
     ]
       .freeze
@@ -45,6 +46,7 @@ module Progress
         Array(json["course_feedbacks"]).each { |row| import_course_feedback(row) }
         Array(json["course_completions"]).each { |row| import_course_completion(row) }
         Array(json["graded_completions"]).each { |row| import_graded_completion(row) }
+        Array(json["exercise_answers"]).each { |row| import_exercise_answer(row) }
         Array(json["collection_groups"]).each { |row| import_collection_group(row) }
       end
 
@@ -287,6 +289,21 @@ module Progress
       done.save!
       done.keep_best(row["score"], row["total"])
       @counts[:graded_completions] += 1
+    end
+
+    def import_exercise_answer(row)
+      answer = ExerciseAnswer.find_or_initialize_by(
+        user: @user,
+        source: row["source"].presence_in(ExerciseAnswer.sources.keys),
+        slug: row["slug"].to_s,
+        task: row["task"].to_s
+      )
+      kept_at = answer.answered_at
+      answer.assign_attributes(correct: row["correct"], answered_at: row["answered_at"])
+      return if kept_at && answer.answered_at && kept_at >= answer.answered_at
+      return @counts[:skipped] += 1 unless answer.save
+
+      @counts[:exercise_answers] += 1
     end
 
     def import_collection_group(row)

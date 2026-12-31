@@ -6,7 +6,8 @@ RSpec.describe "What a signed in reader costs" do
   PAGES = {
     "/desk" => 14,
     "/desks" => 8,
-    "/progress" => 15,
+    "/progress" => 16,
+    "/mistakes" => 6,
     "/reader" => 6,
     "/triage" => 8,
     "/practice" => 4,

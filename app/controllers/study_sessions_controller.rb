@@ -21,35 +21,49 @@ class StudySessionsController < ApplicationController
   end
 
   def review
-    state = session[:study] || {}
-    grade_facet(params[:lexeme_id], params[:facet], params[:rating], params[:elapsed_ms], state["sid"])
+    grade_facet(params[:lexeme_id], params[:facet], params[:rating], params[:elapsed_ms], study_state["sid"])
+    resume
+  end
 
-    @run = Study::Run.resume(state)
+  def undo
+    Study::Undo.call(current_user, params[:token])
+    resume
+  end
+
+  private
+
+  def study_state = session[:study] || {}
+
+  def resume
+    @run = Study::Run.resume(study_state)
     @mode = @run.mode
     load_current
 
     respond_to do |format|
-      format.turbo_stream
+      format.turbo_stream { render(:review) }
       format.html { redirect_to(study_path(mode: @mode)) }
     end
   end
-
-  private
 
   def load_current
     @total = @run.total
     @done = @run.done
     @remaining = @run.remaining
+    @shaky = @run.shaky
     @session_id = @run.session_id
     @examples = @run.examples?
     @daily = Study::DailyLoad.new(current_user)
     token = @run.head
-    return if token.blank?
+    return load_mistakes if token.blank?
 
     lexeme_id, @facet = token.split(":")
     @lexeme = Lexeme.find_by(id: lexeme_id)
     @memory = @lexeme &&
       LexemeMemory.owned_by(Current.user).find_by(lexeme_id: @lexeme.id, facet: LexemeMemory.facets[@facet])
+  end
+
+  def load_mistakes
+    @mistakes = Study::MistakeBook.new(current_user).any? || Study::TaskMistakes.new(current_user).any?
   end
 
   def find_collection
@@ -64,11 +78,13 @@ class StudySessionsController < ApplicationController
     memory = LexemeMemory.owned_by(Current.user).find_by(lexeme_id:, facet: LexemeMemory.facets[facet])
     return if memory.nil?
 
-    Lexemes::ReviewProcessor.new.call(
+    before = Study::Undo.snapshot(memory)
+    review = Lexemes::ReviewProcessor.new.call(
       memory,
       rating: Study::Upkeep.new(Current.user).rating_for(memory, rating, elapsed_ms),
       elapsed_ms: elapsed_ms.presence&.to_i,
       session_id: session_id.presence
     )
+    @undo = Study::Undo.token(review, before)
   end
 end

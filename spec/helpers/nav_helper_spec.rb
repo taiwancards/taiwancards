@@ -75,7 +75,7 @@ RSpec.describe NavHelper do
     expect(item_paths(nav, "exams")).to(
       eq([exams_path, study_plan_path, tocfl_exam_path, tocfl_levels_path, tbcl_levels_path, naturalization_path])
     )
-    expect(item_paths(nav, "profile")).to(eq([progress_path, profile_path, edit_settings_path]))
+    expect(item_paths(nav, "profile")).to(eq([progress_path, mistakes_path, profile_path, edit_settings_path]))
   end
 
   it "lists every page exactly once across the groups" do

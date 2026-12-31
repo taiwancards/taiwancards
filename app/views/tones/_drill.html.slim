@@ -17,7 +17,7 @@
           data-action="tone-drill#choose" class=option ]
           = t("tones.drill.tone4")
 
-      .flex.flex-col.items-center.justify-center.gap-3.rounded-3xl.border.border-border.bg-card.px-4.py-10.text-center.shadow-sm class="col-start-2 row-start-2"
+      .flex.flex-col.items-center.justify-center.gap-3.rounded-3xl.border.border-border.bg-card.px-4.py-6.text-center.shadow-sm class="col-start-2 row-start-2 md:py-10"
         p.text-xs.uppercase.tracking-widest.text-muted-foreground = t("tones.drill.prompt")
         button.inline-flex.items-center.justify-center.rounded-full.border.border-border.p-4.text-muted-foreground[
           type="button" data-action="tone-drill#replay"
@@ -40,10 +40,10 @@
       span.text-sm.text-muted-foreground data-tone-drill-target="score" data-template=t("tones.drill.score", correct: "%{correct}", total: "%{total}")
       .flex.gap-2
         button.rounded-lg.border.border-border.px-3.text-xs.font-medium[
-          type="button" data-action="tone-drill#more" class="py-1.5 hover:bg-muted" ]
+          type="button" data-action="tone-drill#more" class="min-h-11 hover:bg-muted mouse:min-h-8" ]
           = t("tones.drill.more")
         - back = practice_back_link
         = link_to t("tones.drill.leave"), (back ? back[:path] : desk_path),
-          class: "rounded-lg px-3 py-1.5 text-xs text-muted-foreground underline underline-offset-2 hover:text-foreground"
+          class: "inline-flex min-h-11 items-center justify-center mouse:min-h-8 rounded-lg px-3 text-xs text-muted-foreground underline underline-offset-2 hover:text-foreground"
 
     p.mt-2.text-center.text-xs.text-muted-foreground = t("tones.drill.keys")

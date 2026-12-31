@@ -56,6 +56,8 @@ module Huayu
 
       def texts = words.map(&:zh)
 
+      def tasks = exercises
+
       def grammar_lessons = grammar.filter_map { |slug| GrammarLessons.find(slug) }
 
       def matches?(needle) = texts.any? { |text| text.include?(needle) }

@@ -53,6 +53,7 @@ module Deploy
       course_completions
       course_feedbacks
       graded_completions
+      exercise_answers
       deck_shares
       deck_share_acceptances
       solid_errors

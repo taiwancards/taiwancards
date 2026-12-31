@@ -1,7 +1,7 @@
 - content_for(:title) { t("dictation.title") }
 - items = @items.map { |item| item.to_h.merge(hint: t("dictation.size", count: item.size)) }
-- pill = "inline-flex min-h-11 min-w-11 items-center justify-center rounded-full px-3 text-sm font-medium transition-colors md:min-h-8 md:min-w-8"
-- action_button = "inline-flex min-h-11 items-center justify-center rounded-lg border border-border px-3 text-sm font-medium transition-colors hover:bg-muted md:min-h-9"
+- pill = "inline-flex min-h-11 min-w-11 items-center justify-center rounded-full px-3 text-sm font-medium transition-colors mouse:min-h-8 mouse:min-w-8"
+- action_button = "inline-flex min-h-11 items-center justify-center rounded-lg border border-border px-3 text-sm font-medium transition-colors hover:bg-muted mouse:min-h-9"
 
 .py-6.space-y-6[
   data-controller="dictation"
@@ -46,7 +46,7 @@
           data-dictation-target="answer" data-action="keydown->dictation#type" ]
         .flex.flex-wrap.items-center.gap-2
           button.inline-flex.min-h-11.items-center.justify-center.rounded-lg.bg-primary.px-4.text-sm.font-semibold.text-primary-foreground[
-            type="submit" data-dictation-target="check" class="hover:opacity-90 md:min-h-9" ]
+            type="submit" data-dictation-target="check" class="hover:opacity-90 mouse:min-h-9" ]
             = t("dictation.check")
           button[ type="button" class=action_button data-dictation-target="next" data-action="dictation#next" hidden=true ]
             = t("dictation.next")
@@ -63,10 +63,10 @@
       .space-y-3.rounded-xl.border.border-border.p-4.text-center data-dictation-target="summary" hidden=true
         p.mx-auto.text-sm.text-muted-foreground = t("dictation.average")
         p.mx-auto.text-4xl.font-bold.tabular-nums data-dictation-target="average"
-        = link_to t("dictation.again"), practice_dictation_path(level: @level), class: "inline-flex min-h-11 items-center rounded-lg bg-primary px-4 text-sm font-semibold text-primary-foreground hover:opacity-90 md:min-h-9"
+        = link_to t("dictation.again"), practice_dictation_path(level: @level), class: "inline-flex min-h-11 items-center rounded-lg bg-primary px-4 text-sm font-semibold text-primary-foreground hover:opacity-90 mouse:min-h-9"
 
     .sticky.z-20.-mx-4.border-t.border-border.bg-background.pb-2.pt-2[
-      class="px-1 sm:px-4 bottom-[calc(3.5rem+env(safe-area-inset-bottom))] md:static md:mx-0 md:border-0 md:bg-transparent md:p-0"
+      class="px-1 sm:px-4 bottom-[calc(3.5rem+env(safe-area-inset-bottom))] md:bottom-0 mouse:static mouse:mx-0 mouse:border-0 mouse:bg-transparent mouse:p-0"
       data-dictation-target="keyboard" hidden=true ]
       = render("practice/zhuyin_keyboard", controller: "dictation", layout: @layout)
 

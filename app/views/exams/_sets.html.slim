@@ -18,7 +18,7 @@ details.rounded-xl.border.border-border.bg-card.px-4 data-exam-sets=kind
                 - sets.each do |set|
                   - best = scores["#{ExamsController::SLUG_PREFIX}#{set.slug}"]
                   li
-                    = link_to exam_path(set), class: "inline-flex min-h-11 min-w-11 items-center justify-center gap-1.5 rounded-lg border border-border px-3 text-sm font-medium tabular-nums hover:bg-muted md:min-h-9 md:min-w-9", "aria-label": "#{sets.first.type_name}, #{t("exams.set", number: set.set)}, #{t("exams.questions", count: set.count)}" do
+                    = link_to exam_path(set), class: "inline-flex min-h-11 min-w-11 items-center justify-center gap-1.5 rounded-lg border border-border px-3 text-sm font-medium tabular-nums hover:bg-muted mouse:min-h-9 mouse:min-w-9", "aria-label": "#{sets.first.type_name}, #{t("exams.set", number: set.set)}, #{t("exams.questions", count: set.count)}" do
                       = set.set
                       span.text-xs.text-emerald-700 class="dark:text-emerald-400" data-exam-history-target="best" data-slug=set.slug data-template="%{score}/%{total}" hidden=best.nil?
                         = "#{best.score}/#{best.total}" if best

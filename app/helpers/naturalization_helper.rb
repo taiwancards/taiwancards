@@ -25,7 +25,7 @@ module NaturalizationHelper
         source["url"],
         target: "_blank",
         rel: "noopener",
-        class: "inline-flex min-h-11 items-center underline underline-offset-2 hover:text-foreground md:min-h-0"
+        class: "inline-flex min-h-11 items-center underline underline-offset-2 hover:text-foreground mouse:min-h-0"
       )
     end
 

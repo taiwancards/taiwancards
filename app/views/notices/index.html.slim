@@ -15,7 +15,7 @@
           - notices.each do |notice|
             li
               = link_to notices_situation_path(situation: situation, anchor: notice.id),
-                class: "flex min-h-11 flex-wrap items-baseline gap-x-2 py-1.5 text-sm hover:text-primary md:min-h-0" do
+                class: "flex min-h-11 flex-wrap items-baseline gap-x-2 py-1.5 text-sm hover:text-primary mouse:min-h-0" do
                 span.font-medium lang="zh-TW" = notice.zh
                 = notice_text(:span, notice.names, class: "text-xs text-muted-foreground")
 

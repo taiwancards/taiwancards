@@ -9,7 +9,7 @@
         class: "rounded-lg border border-border px-4 py-2 text-sm font-medium hover:bg-muted"
       = form_with url: profile_import_path, method: :post, multipart: true, class: "flex min-w-0 flex-wrap items-center gap-2" do |form|
         = form.file_field :file, accept: "application/json,.json", required: true, class: "min-w-0 max-w-full text-sm"
-        = form.submit t("auth.import"), class: "rounded-lg border border-border px-4 py-2 text-sm font-medium hover:bg-muted"
+        = form.submit t("auth.import"), class: "min-h-11 mouse:min-h-0 rounded-lg border border-border px-4 py-2 text-sm font-medium hover:bg-muted"
 
     .space-y-3.border-t.border-border.pt-3
       - if @user.drive_linked?

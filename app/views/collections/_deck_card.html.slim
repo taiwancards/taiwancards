@@ -1,7 +1,7 @@
 - sortable = local_assigns.fetch(:sortable, false)
 - group = local_assigns[:group]
-- text_button = "inline-flex min-h-9 items-center rounded-lg border border-border px-3 text-sm font-medium hover:bg-muted"
-- icon_button = "inline-flex size-11 items-center justify-center rounded-lg text-muted-foreground hover:bg-muted hover:text-foreground md:size-9"
+- text_button = "inline-flex min-h-11 items-center mouse:min-h-9 rounded-lg border border-border px-3 text-sm font-medium hover:bg-muted"
+- icon_button = "inline-flex size-11 items-center justify-center rounded-lg text-muted-foreground hover:bg-muted hover:text-foreground mouse:size-9"
 
 .flex.min-w-0.flex-col.gap-3.rounded-xl.border.border-border.bg-card.p-4[
   data-sortable-target=(sortable ? "item" : nil)
@@ -11,10 +11,10 @@
       button.sortable-grip.inline-flex.min-h-11.min-w-11.shrink-0.items-center.justify-center.rounded-md.text-muted-foreground[
         type="button" aria-label=t("desks.reorder")
         data-action="pointerdown->sortable#start pointermove->sortable#move pointerup->sortable#end pointercancel->sortable#end"
-        class="hover:bg-muted md:min-h-8 md:min-w-8" ]
+        class="hover:bg-muted mouse:min-h-8 mouse:min-w-8" ]
         = icon(:grip, css: "size-4")
     .min-w-0.flex-1
-      = link_to my_desk_path(deck), title: deck.name, class: "flex min-h-10 min-w-0 items-center font-semibold hover:underline md:min-h-0" do
+      = link_to my_desk_path(deck), title: deck.name, class: "flex min-h-10 min-w-0 items-center font-semibold hover:underline mouse:min-h-0" do
         span.truncate = deck.name
       .text-xs.text-muted-foreground = t("desks.items_count", count: deck.items_count)
     .flex.shrink-0.items-center
@@ -31,6 +31,6 @@
         span.rounded-full.bg-muted.px-2.text-xs.text-muted-foreground class="py-0.5" = t("memories.#{facet}")
 
   .mt-auto.flex.flex-wrap.items-center.gap-2.pt-1
-    = link_to t("desks.study"), study_path(mode: "desk", collection_id: deck.id), class: "inline-flex min-h-9 items-center rounded-lg bg-primary px-3 text-sm font-medium text-primary-foreground hover:opacity-90"
+    = link_to t("desks.study"), study_path(mode: "desk", collection_id: deck.id), class: "inline-flex min-h-11 items-center mouse:min-h-9 rounded-lg bg-primary px-3 text-sm font-medium text-primary-foreground hover:opacity-90"
     = link_to t("desks.open"), my_desk_path(deck), class: text_button
     = render("deck_shares/button", label: "desks.share", path: share_desk_path(deck), css: text_button)

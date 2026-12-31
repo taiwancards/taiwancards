@@ -67,6 +67,7 @@ class ProfilesController < ApplicationController
     PronunciationAttempt.owned_by(current_user).delete_all
     PronunciationRecording.owned_by(current_user).delete_all
     current_user.syllable_skills.delete_all
+    current_user.exercise_answers.delete_all
     current_user.update!(prefs: current_user.prefs.slice(*User::KEPT_ON_RESET))
 
     redirect_to(profile_path, notice: t("auth.reset_done"))

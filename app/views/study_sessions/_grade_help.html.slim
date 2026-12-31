@@ -1,0 +1,10 @@
+details.mx-auto.max-w-3xl.text-center.text-xs.text-muted-foreground
+  summary.inline-flex.min-h-11.cursor-pointer.list-none.items-center.gap-1 class="[&::-webkit-details-marker]:hidden hover:text-foreground mouse:min-h-8"
+    = t("study.hint")
+    span.inline-flex.size-4.shrink-0.items-center.justify-center.rounded-full.border.border-current.font-semibold aria-hidden="true" ?
+  .mt-2.space-y-2.rounded-xl.border.border-border.p-4.text-left class="bg-muted/30"
+    - {again: "text-red-500", hard: "text-amber-500", good: "text-emerald-600", easy: "text-violet-500"}.each do |key, color|
+      p.leading-relaxed
+        span.font-semibold class=color = t("study.grade.#{key}")
+        = " — "
+        = t("study.grade_help.#{key}")

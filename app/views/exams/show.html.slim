@@ -15,7 +15,7 @@
   data-exam-player-save-value=(door_continue_path(door: "exam", paper: @paper.slug) unless current_user)
   data-exam-player-mock-value=mock.to_s
   data-exam-player-strings-value=t("exams.player").merge(t("doors.exam.player")).to_json ]
-  = link_to exams_path, class: "inline-flex min-h-11 items-center gap-1 text-sm text-muted-foreground hover:text-foreground md:min-h-8" do
+  = link_to exams_path, class: "inline-flex min-h-11 items-center gap-1 text-sm text-muted-foreground hover:text-foreground mouse:min-h-8" do
     span ←
     span = t("exams.title")
 
@@ -39,22 +39,22 @@
         = render("shared/audio_speed")
     = render("credit", kind: @paper.kind)
     - if (paper_url = Huayu::TocflBundles.paper_url(@bundle.paper_for(I18n.locale)))
-      = link_to t("exams.paper_link"), paper_url, target: "_blank", rel: "noopener", class: "inline-flex min-h-11 items-center text-sm font-medium text-primary underline underline-offset-2 md:min-h-8"
+      = link_to t("exams.paper_link"), paper_url, target: "_blank", rel: "noopener", class: "inline-flex min-h-11 items-center text-sm font-medium text-primary underline underline-offset-2 mouse:min-h-8"
 
   p role="status" data-exam-player-target="handover" hidden=true
 
   .space-y-2.rounded-xl.border.border-amber-400.px-4.py-3.text-sm class="bg-amber-500/10" data-exam-player-target="failed" hidden=true
     p = t("exams.load_failed")
-    button.min-h-11.rounded-lg.border.border-border.bg-card.px-4.text-sm.font-medium type="button" data-action="exam-player#retry" class="md:min-h-9 hover:bg-muted"
+    button.min-h-11.rounded-lg.border.border-border.bg-card.px-4.text-sm.font-medium type="button" data-action="exam-player#retry" class="mouse:min-h-9 hover:bg-muted"
       = t("exams.retry")
 
   form.space-y-4 data-exam-player-target="setup" data-action="submit->exam-player#start"
     .space-y-2.rounded-xl.border.px-4.py-3 class="border-primary/40 bg-primary/5" data-exam-player-target="resume" hidden=true
       p.text-sm data-exam-player-target="resumeNote"
       .flex.flex-wrap.gap-2
-        button.min-h-11.rounded-lg.bg-primary.px-4.text-sm.font-semibold.text-primary-foreground type="button" data-action="exam-player#resume" class="md:min-h-9 hover:opacity-90"
+        button.min-h-11.rounded-lg.bg-primary.px-4.text-sm.font-semibold.text-primary-foreground type="button" data-action="exam-player#resume" class="mouse:min-h-9 hover:opacity-90"
           = t("exams.resume")
-        button.min-h-11.rounded-lg.border.border-border.px-4.text-sm.font-medium type="button" data-action="exam-player#discard" class="md:min-h-9 hover:bg-muted"
+        button.min-h-11.rounded-lg.border.border-border.px-4.text-sm.font-medium type="button" data-action="exam-player#discard" class="mouse:min-h-9 hover:bg-muted"
           = t("exams.discard")
 
     - if mock
@@ -76,9 +76,9 @@
 
   dialog.m-auto.max-w-none.rounded-xl.border.border-border.bg-background.p-0.text-foreground data-exam-player-target="zoom" class="max-h-[95dvh] w-[min(100vw-1rem,64rem)] backdrop:bg-black/70"
     .flex.items-center.justify-end.gap-2.border-b.border-border.px-3.py-2
-      button.min-h-11.rounded-lg.border.border-border.px-3.text-sm.font-medium type="button" data-action="exam-player#toggleZoom" class="md:min-h-9 hover:bg-muted"
+      button.min-h-11.rounded-lg.border.border-border.px-3.text-sm.font-medium type="button" data-action="exam-player#toggleZoom" class="mouse:min-h-9 hover:bg-muted"
         = t("exams.player.zoom")
-      button.min-h-11.rounded-lg.border.border-border.px-3.text-sm.font-medium type="button" data-action="exam-player#closeZoom" class="md:min-h-9 hover:bg-muted"
+      button.min-h-11.rounded-lg.border.border-border.px-3.text-sm.font-medium type="button" data-action="exam-player#closeZoom" class="mouse:min-h-9 hover:bg-muted"
         = t("exams.close")
     .overflow-auto.bg-white.p-2 class="max-h-[calc(95dvh-4rem)]" style="touch-action: pan-x pan-y pinch-zoom"
       .space-y-2 data-exam-player-target="zoomFrame"

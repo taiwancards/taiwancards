@@ -14,7 +14,7 @@
         - @books.each_key do |book|
           button.min-h-11.rounded-md.px-3.text-sm.font-medium.transition-colors[
             type="button" role="tab" id="book-tab-#{book}" aria-controls="book-#{book}"
-            data-tabs-target="tab" data-tab-name="book-#{book}" data-action="tabs#select keydown->tabs#move" class="md:min-h-8" ]
+            data-tabs-target="tab" data-tab-name="book-#{book}" data-action="tabs#select keydown->tabs#move" class="mouse:min-h-8" ]
             = t("textbook.book", number: book)
       - @books.each do |book, lessons|
         section[

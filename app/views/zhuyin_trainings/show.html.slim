@@ -1,6 +1,8 @@
 - content_for(:title) { t("zhuyin_trainer.title") }
+- content_for(:without_tabs, true)
 
-.py-6.space-y-6.pinyin-locked.zhuyin-locked[
+.flex.flex-col.gap-3.py-3.pinyin-locked.zhuyin-locked[
+  class="md:gap-6 md:py-6"
   data-controller="zhuyin-trainer"
   data-zhuyin-trainer-items-value=@items.to_json
   data-zhuyin-trainer-url-value=zhuyin_training_path ]
@@ -9,7 +11,7 @@
 
   div
     = render("shared/page_help", key: "zhuyin_trainer", title: t("zhuyin_trainer.title"))
-    p.mt-1.max-w-2xl.text-sm.text-muted-foreground = t("zhuyin_trainer.lede")
+    p.mt-1.max-w-2xl.text-sm.text-muted-foreground class="max-md:hidden" = t("zhuyin_trainer.lede")
 
   .flex.flex-wrap.items-center.gap-3
     .flex-1
@@ -26,13 +28,13 @@
         class: "text-xs font-medium text-primary hover:underline"
 
   - if @complete
-    .rounded-2xl.border.border-brand.p-5.space-y-3 class="bg-brand-soft"
+    .order-last.rounded-2xl.border.border-brand.p-5.space-y-3 class="bg-brand-soft"
       div
         p.font-semibold = t("zhuyin_trainer.done_heading")
         p.mt-1.text-sm.text-muted-foreground = t("zhuyin_trainer.done_body")
       = render("shared/practice_return", link: practice_forward_link || trainer_next_target(@group))
 
-  .rounded-xl.border.border-border.p-4 class="bg-muted/30"
+  .rounded-xl.border.border-border.p-4 class="order-last bg-muted/30"
     p.text-sm.font-medium = t("zhuyin_trainer.blocks.#{@block[:key]}")
     p.mt-1.text-xs.text-muted-foreground = t("zhuyin_trainer.block_hint", done: @block[:mastered], total: @block[:total])
     .mt-2.flex.flex-wrap.gap-1
@@ -55,13 +57,13 @@
             data-action="zhuyin-trainer#choose" class=option lang="zh-TW" ]
             span data-label=""
 
-        .flex.flex-col.items-center.justify-center.gap-3.rounded-3xl.border.border-border.bg-card.px-4.py-10.text-center.shadow-sm class="col-start-2 row-start-2"
+        .flex.flex-col.items-center.justify-center.gap-3.rounded-3xl.border.border-border.bg-card.px-4.py-6.text-center.shadow-sm class="col-start-2 row-start-2 md:py-10"
           p.text-xs.uppercase.tracking-widest.text-muted-foreground = t("zhuyin_trainer.prompt")
           button.inline-flex.items-center.justify-center.rounded-full.border.border-border.p-4.text-muted-foreground[
             type="button" data-action="zhuyin-trainer#replay"
             class="hover:bg-muted hover:text-foreground" aria-label=t("zhuyin_trainer.replay") ]
             = icon(:speaker, css: "size-8")
-          p.text-xs.text-muted-foreground = t("zhuyin_trainer.replay_hint")
+          p.hidden.text-xs.text-muted-foreground class="mouse:block" = t("zhuyin_trainer.replay_hint")
 
         .w-full class="col-start-3 row-start-2"
           button[ type="button" data-zhuyin-trainer-target="option" data-direction="right"
@@ -74,7 +76,7 @@
             span data-label=""
 
       .mt-3.h-6.text-center.text-sm.font-medium lang="zh-TW" data-zhuyin-trainer-target="feedback"
-      p.mt-3.text-center.text-xs.text-muted-foreground = t("zhuyin_trainer.keys")
+      p.mt-3.text-center.text-xs.text-muted-foreground class="max-md:hidden" = t("zhuyin_trainer.keys")
 
   .hidden.mx-auto.rounded-2xl.border.border-border.bg-card.p-6.text-center class="max-w-md" data-zhuyin-trainer-target="summary"
     p.text-sm.text-muted-foreground = t("zhuyin_trainer.done_title")
@@ -84,16 +86,16 @@
       span data-zhuyin-trainer-target="total"
     .mt-5.flex.flex-wrap.justify-center.gap-2
       - forward = practice_forward_link
-      button.rounded-xl.px-4.py-2.text-sm[
+      button.rounded-xl.px-4.py-2.min-h-11.mouse:min-h-0.text-sm[
         type="button" data-action="zhuyin-trainer#begin"
         class=(forward ? "border border-border font-medium hover:bg-muted" : "bg-primary font-semibold text-primary-foreground hover:opacity-90") ]
         = t("zhuyin_trainer.restart")
       - if forward
         = render("shared/practice_return", link: forward)
       - else
-        = link_to t("zhuyin_trainer.leave"), study_path(mode: "today"), class: "rounded-xl border border-border px-4 py-2 text-sm font-medium hover:bg-muted"
+        = link_to t("zhuyin_trainer.leave"), study_path(mode: "today"), class: "inline-flex min-h-11 items-center mouse:min-h-0 rounded-xl border border-border px-4 py-2 text-sm font-medium hover:bg-muted"
 
-  .rounded-xl.border.border-dashed.border-border.p-4.text-center
+  .rounded-xl.border.border-dashed.border-border.p-4.text-center class="order-last"
     - back = practice_back_link
     p.text-xs.text-muted-foreground = t("zhuyin_trainer.exit_hint")
     = link_to (back ? back[:label] : t("zhuyin_trainer.leave")), (back ? back[:path] : study_path(mode: "today")),

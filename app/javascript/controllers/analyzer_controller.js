@@ -240,7 +240,7 @@ export default class extends Controller {
         const meaning =
           token.meaning ||
           (token.chars || []).map((char) => char.meaning).join(" · ");
-        return `<button type="button" data-action="analyzer#openPart:stop" data-analyzer-index-param="${index}" class="flex min-h-11 w-full items-center gap-2 text-left text-sm hover:text-primary md:min-h-8">
+        return `<button type="button" data-action="analyzer#openPart:stop" data-analyzer-index-param="${index}" class="flex min-h-11 w-full items-center gap-2 text-left text-sm hover:text-primary mouse:min-h-8">
           <span lang="zh-TW" class="shrink-0 text-base font-medium">${escapeHtml(token.text)}</span>
           <span class="min-w-0 truncate text-muted-foreground">${meaning}</span>
         </button>`;
@@ -263,10 +263,10 @@ export default class extends Controller {
       return `<div class="mt-2 text-center text-xs text-muted-foreground">${escapeHtml(this.addedValue)}</div>`;
     }
     if (this.activateUrlValue) {
-      return `<button type="button" data-action="analyzer#add" data-lexeme-id="${escapeHtml(token.lexemeId)}" class="mt-2 min-h-11 w-full rounded-md border border-border px-2 py-1 text-xs font-medium hover:bg-muted md:min-h-8">${escapeHtml(this.addValue)}</button>`;
+      return `<button type="button" data-action="analyzer#add" data-lexeme-id="${escapeHtml(token.lexemeId)}" class="mt-2 min-h-11 w-full rounded-md border border-border px-2 py-1 text-xs font-medium hover:bg-muted mouse:min-h-8">${escapeHtml(this.addValue)}</button>`;
     }
     if (this.loginUrlValue) {
-      return `<a href="${escapeHtml(this.loginUrlValue)}" class="mt-2 flex min-h-11 items-center justify-center rounded-md border border-border px-2 py-1 text-xs font-medium hover:bg-muted md:min-h-8">${escapeHtml(this.signInValue)}</a>`;
+      return `<a href="${escapeHtml(this.loginUrlValue)}" class="mt-2 flex min-h-11 items-center justify-center rounded-md border border-border px-2 py-1 text-xs font-medium hover:bg-muted mouse:min-h-8">${escapeHtml(this.signInValue)}</a>`;
     }
     return "";
   }

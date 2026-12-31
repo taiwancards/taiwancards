@@ -6,6 +6,6 @@
     = render("desks/course_lesson", lesson:, slice: home.resume_slice, compact: true)
     .flex.flex-wrap.items-center.gap-x-3.gap-y-1
       = link_to course_resume_label(resume, t("desk.guided.lesson_open")), course_resume_path(resume),
-        class: "inline-flex min-h-11 items-center text-sm font-medium text-primary underline-offset-2 hover:underline md:min-h-8"
+        class: "inline-flex min-h-11 items-center text-sm font-medium text-primary underline-offset-2 hover:underline mouse:min-h-8"
       - if (left = course_resume_left(resume))
         span.text-xs.tabular-nums.text-muted-foreground = left

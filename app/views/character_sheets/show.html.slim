@@ -14,7 +14,7 @@
   data-character-sheet-level-value=@level data-character-sheet-log-value=(download_print_path if current_user)
   data-character-sheet-faces-value=(@whole ? [] : faces.map { |name| stylesheet_path(name) }).to_json ]
   style data-character-sheet-target="page" = "@page { size: A4 landscape; margin: 9mm 10mm 7mm; }"
-  = link_to tbcl_level_path(@level), class: "inline-flex min-h-11 items-center gap-1 text-sm text-muted-foreground hover:text-foreground md:min-h-0 print:hidden" do
+  = link_to tbcl_level_path(@level), class: "inline-flex min-h-11 items-center gap-1 text-sm text-muted-foreground hover:text-foreground mouse:min-h-0 print:hidden" do
     span ←
     span = t("tbcl.grade", n: @level)
 
@@ -24,37 +24,37 @@
       - @levels.each do |level|
         - active = level == @level
         = link_to level, tbcl_characters_path(id: level), aria: {current: (active ? "page" : nil)},
-          class: class_names("inline-flex min-h-11 min-w-11 items-center justify-center rounded-full px-3 text-sm font-medium transition-colors md:min-h-8 md:min-w-8",
+          class: class_names("inline-flex min-h-11 min-w-11 items-center justify-center rounded-full px-3 text-sm font-medium transition-colors mouse:min-h-8 mouse:min-w-8",
             active ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:bg-muted")
     p.text-sm.text-muted-foreground = t("character_sheet.#{lede}", count: @rows.size, n: @level)
 
   .flex.flex-wrap.items-end.gap-x-6.gap-y-3.rounded-xl.border.border-border.bg-card.px-4.py-3.text-sm.print:hidden
     fieldset.flex.flex-wrap.gap-x-4.gap-y-1
       legend.mb-1.w-full.text-xs.font-semibold.uppercase.tracking-wide.text-muted-foreground = t("character_sheet.columns")
-      label.inline-flex.min-h-11.items-center.gap-2.md:min-h-0
+      label.inline-flex.min-h-11.items-center.gap-2.mouse:min-h-0
         input type="checkbox" data-character-sheet-target="pinyin" data-action="character-sheet#pinyin"
         = t("character_sheet.pinyin")
       - optional.each do |column|
-        label.inline-flex.min-h-11.items-center.gap-2.md:min-h-0
+        label.inline-flex.min-h-11.items-center.gap-2.mouse:min-h-0
           input type="checkbox" value=column checked=ready.include?(column) data-character-sheet-target="column" data-action="character-sheet#change"
           = t("character_sheet.#{column}")
     .flex.items-center.gap-3
-      label.inline-flex.min-h-11.items-center.gap-2.md:min-h-0
+      label.inline-flex.min-h-11.items-center.gap-2.mouse:min-h-0
         span lang=own_text_lang = t("character_sheet.paper")
         select.rounded-md.border.border-input.bg-background.px-2.py-1 data-character-sheet-target="paper" data-action="character-sheet#change"
           option value="a4" A4
           option value="letter" Letter
       - if pdfs.any?
         = link_to t("character_sheet.download"), pdfs.values.first, hidden: true, rel: "nofollow",
-          class: "inline-flex min-h-11 items-center rounded-md border border-border px-3 font-medium hover:bg-muted md:min-h-0",
+          class: "inline-flex min-h-11 items-center rounded-md border border-border px-3 font-medium hover:bg-muted mouse:min-h-0",
           data: {turbo: false, character_sheet_target: "download"}
       - if current_user
-        button.min-h-11.rounded-md.border.border-border.px-3.font-medium.hover:bg-muted.disabled:opacity-50.md:min-h-0[
+        button.min-h-11.rounded-md.border.border-border.px-3.font-medium.hover:bg-muted.disabled:opacity-50.mouse:min-h-0[
           type="button" data-character-sheet-target="print" data-action="character-sheet#print" ]
           = t("character_sheet.print")
       - else
         = link_to t("character_sheet.print"), login_path(return_to: tbcl_characters_path(id: @level), reason: "download"), rel: "nofollow",
-          class: "inline-flex min-h-11 items-center rounded-md border border-border px-3 font-medium hover:bg-muted md:min-h-0",
+          class: "inline-flex min-h-11 items-center rounded-md border border-border px-3 font-medium hover:bg-muted mouse:min-h-0",
           data: {turbo: false, character_sheet_target: "print"}
 
   = render("shared/print_mark", css: "print-mark-fixed")

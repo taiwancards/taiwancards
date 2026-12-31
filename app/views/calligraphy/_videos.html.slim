@@ -5,6 +5,6 @@
     = render(partial: "calligraphy/video", collection: best)
 - if more.any?
   details.space-y-3
-    summary.inline-flex.min-h-11.cursor-pointer.items-center.text-sm.font-medium.text-brand.hover:underline class="md:min-h-8" = t("calligraphy.more_videos", number: more.size)
+    summary.inline-flex.min-h-11.cursor-pointer.items-center.text-sm.font-medium.text-brand.hover:underline class="mouse:min-h-8" = t("calligraphy.more_videos", number: more.size)
     div class=grid
       = render(partial: "calligraphy/video", collection: more)
