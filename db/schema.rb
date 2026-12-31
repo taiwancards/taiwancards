@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_31_100000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_31_150000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension("pg_catalog.plpgsql")
   enable_extension("pg_trgm")
@@ -405,6 +405,21 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_31_100000) do
       using: :gin
     )
     t.index(
+      ["freq_rank", "id"],
+      name: "index_lexemes_on_everyday_taiwan",
+      where: "(((data ->> 'taiwan_only'::text) = 'true'::text) AND ((data ->> 'tier'::text) = '1'::text))"
+    )
+    t.index(
+      ["id"],
+      name: "index_lexemes_on_china_side",
+      where: "(COALESCE(((data -> 'page'::text) ->> 'china_everyday'::text), (data ->> 'china_everyday'::text)) = 'false'::text)"
+    )
+    t.index(
+      ["id"],
+      name: "index_lexemes_on_unprompted_pages",
+      where: "((sources ?| ARRAY['Taiwan everyday'::text, 'Taiwan medicine'::text, 'Taiwan games'::text, 'Taiwan places'::text]) AND (NOT (data ? 'page'::text)) AND (((data ->> 'domain'::text) = 'intimacy'::text) OR ((data -> 'placements'::text) @> '[{\"domain\": \"intimacy\"}]'::jsonb) OR ((data ->> 'register'::text) = 'vulgar'::text) OR ((data ->> 'insult'::text) = 'true'::text)))"
+    )
+    t.index(
       ["id"],
       name: "index_lexemes_on_voiced_sentences",
       where: "((kind = 4) AND (NOT restricted) AND (data ? 'audio'::text))"
@@ -416,6 +431,11 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_31_100000) do
       ["level_index", "freq_rank", "moe_index", "text"],
       name: "index_lexemes_chengyu_order",
       where: "((data ->> 'chengyu'::text) = 'true'::text)"
+    )
+    t.index(
+      ["level_index", "freq_rank", "moe_index", "text"],
+      name: "index_lexemes_curriculum_order",
+      where: "(kind = ANY (ARRAY[0, 1]))"
     )
     t.index(["public_id"], name: "index_lexemes_on_public_id", unique: true, where: "(public_id IS NOT NULL)")
     t.index(["restricted"], name: "index_lexemes_on_restricted", where: "restricted")

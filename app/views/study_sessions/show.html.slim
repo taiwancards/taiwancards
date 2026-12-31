@@ -3,7 +3,7 @@
 
 .space-y-3.py-3 class="md:space-y-4 md:py-5"
   header.flex.flex-wrap.items-center.justify-between.gap-3
-    div
+    div class=("max-md:hidden" if %w[daily cram].include?(@mode))
       = render("shared/page_help", key: "study", title: t("study.modes.#{@mode}"))
     .flex.items-center.gap-2
       = render("shared/audio_speed")

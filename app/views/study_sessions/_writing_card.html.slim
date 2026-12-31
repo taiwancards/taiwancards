@@ -15,18 +15,18 @@
     = form.hidden_field :rating, value: "good", data: {card_writing_target: "rating"}
     = form.hidden_field :elapsed_ms, value: "", data: {card_writing_target: "elapsed"}
 
-  .mx-auto.grid.max-w-lg.gap-3 class="lg:max-w-5xl lg:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)] lg:grid-rows-[auto_1fr] lg:gap-x-10 lg:gap-y-6"
-    .space-y-2.text-center class="lg:pt-10"
+  .mx-auto.grid.max-w-lg.gap-3 class="lg:max-w-5xl lg:grid-cols-2 lg:grid-rows-[auto_1fr] lg:gap-x-10 lg:gap-y-6"
+    .space-y-2.text-center class="lg:pt-8"
       .flex.items-center.justify-center.gap-2.text-xs.font-medium.uppercase.tracking-wide.text-muted-foreground
         = icon(facet_icon(facet), css: "size-4")
         = t("study.ask.writing")
-      = render("study_sessions/meaning", lexeme:, lead: "text-lg lg:text-3xl font-semibold leading-snug", rest: StudyHelper::ANSWER_SENSES)
+      = render("study_sessions/meaning", lexeme:, lead: "text-lg lg:text-2xl font-semibold leading-snug", rest: StudyHelper::ANSWER_SENSES)
       - if readings_label.present?
         .text-sm.text-muted-foreground = reading_text(readings_label)
 
     .space-y-2 class="lg:col-start-2 lg:row-span-2 lg:row-start-1"
       = render("shared/writing_stage", chars:, controller: "card-writing",
-        css: "max-w-[max(14rem,calc(100dvh-27rem))] lg:max-w-[max(14rem,calc(100dvh-21rem))]")
+        css: "max-w-[max(14rem,calc(100dvh-28rem))] lg:max-w-[clamp(14rem,calc(100dvh-22rem),30rem)]")
       p.min-h-6.text-center.text-base.font-semibold aria-live="polite" data-card-writing-target="result"
 
     .space-y-3

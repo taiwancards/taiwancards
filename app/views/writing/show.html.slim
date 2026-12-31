@@ -16,7 +16,7 @@
     p.text-center = link_to t("writing.another"), @advance_url, class: button
   - else
     .mx-auto.grid.max-w-lg.gap-3[
-      class="lg:max-w-5xl lg:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)] lg:grid-rows-[auto_1fr] lg:gap-x-10 lg:gap-y-6"
+      class="lg:max-w-5xl lg:grid-cols-2 lg:grid-rows-[auto_1fr] lg:gap-x-10 lg:gap-y-6"
       data-controller="writing-quiz"
       data-writing-quiz-grade-url-value=writing_grade_path
       data-writing-quiz-advance-url-value=@advance_url
@@ -30,9 +30,9 @@
       data-writing-quiz-label-again-value=t("writing.revealed")
       data-action="keydown@document->writing-quiz#key" ]
 
-      .space-y-3.text-center class="lg:pt-10"
+      .space-y-3.text-center class="lg:pt-8"
         div
-          .font-semibold.leading-snug class="line-clamp-2 text-lg lg:text-3xl" = shown_meaning(@lexeme)
+          = render("study_sessions/meaning", lexeme: @lexeme, lead: "text-lg lg:text-2xl font-semibold leading-snug", rest: "text-sm lg:text-base text-muted-foreground max-lg:line-clamp-1")
           - if @lexeme.reading("pinyin").present?
             .text-sm.text-muted-foreground class="lg:mt-1 lg:text-lg" = reading_text(@lexeme.spelled_pinyin)
 
@@ -50,7 +50,7 @@
 
       .space-y-2 class="lg:col-start-2 lg:row-span-2 lg:row-start-1"
         = render("shared/writing_stage", chars: @chars, controller: "writing-quiz",
-          css: @first_time ? "max-w-[max(14rem,calc(100dvh-25.5rem))] lg:max-w-[max(14rem,calc(100dvh-19rem))]" : "max-w-[max(14rem,calc(100dvh-21.5rem))] lg:max-w-[max(14rem,calc(100dvh-19rem))]")
+          css: @first_time ? "max-w-[max(14rem,calc(100dvh-27rem))] lg:max-w-[clamp(14rem,calc(100dvh-22rem),30rem)]" : "max-w-[max(14rem,calc(100dvh-23.5rem))] lg:max-w-[clamp(14rem,calc(100dvh-22rem),30rem)]")
         p.min-h-6.text-center.text-base.font-semibold aria-live="polite" data-writing-quiz-target="result"
 
       .space-y-3 class="lg:text-center"
