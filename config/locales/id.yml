@@ -165,7 +165,8 @@ id:
     ja: 日本語
   language_step:
     heading: Pilih bahasamu
-    lede: Pilih bahasa yang kamu pakai saat berpikir. Setiap versi ditulis khusus untuk penutur aslinya, langsung dari bahasa ibu ke bahasa Mandarin Taiwan, tanpa lewat bahasa Inggris.
+    lede: "Ini bukan sekadar bahasa menu. Setiap versi ditulis khusus untuk penutur aslinya: bunyi, nada, dan tata bahasa Mandarin Taiwan dijelaskan lewat bahasa Indonesia, bukan lewat bahasa Inggris. Pilih bahasa yang kamu pakai saat berpikir."
+    confirm: "Lanjut dalam bahasa Indonesia"
   app:
     name: TaiwanCards
   languages:
@@ -1054,24 +1055,56 @@ id:
       schedule: Pilih hari dan jam
       settings: Pengaturan email
       welcome:
-        subject: Selamat datang di TaiwanCards
-        preheader: Kamus, kartu, tata bahasa, bacaan, dan pelafalan — satu sistem.
-        title: Selamat datang!
-        body:
-          - "TaiwanCards menyatukan semua yang kamu perlukan untuk belajar bahasa Mandarin Taiwan. Kamus, kartu, tata bahasa, bacaan, dan pelafalan dibangun sebagai satu sistem, bukan ditambal dari berbagai sumber: kata dari sebuah pelajaran adalah entri kamus yang sama, kartu yang sama, dan audio yang sama."
-          - Jadi kamu tidak perlu kamus terpisah, Anki, dan setumpuk aplikasi latihan. Progresmu terkumpul di satu tempat, dan pengulangan sudah tahu apa saja yang kamu pelajari.
+        subject: "Bahasa Mandarin yang benar-benar dipakai di Taiwan"
+        preheader: "內用還是外帶? “Makan di sini atau dibungkus?” versi Taiwan. Gratis, tanpa iklan."
+        title: "Selamat datang!"
+        hook: "Baru masuk tempat makan pertamamu di Taiwan, kamu langsung ditanya: 內用還是外帶? Di sini kamu belajar sampai paham, bisa mengucapkannya, dan bisa menjawab."
+        promise: "Tanpa konten AI asal jadi. Tanpa suara buatan mesin. Tanpa terjemahan kaku dari bahasa Inggris. Hanya materi resmi dan materi yang sudah dicek."
+        native: "Semuanya ditulis untuk orang yang berpikir dalam bahasa Indonesia. Pelafalannya juga, dan ini jarang ada: bunyi mana yang sudah kamu punya dari bahasa Indonesia, dan di mana kebiasaan berbahasa Indonesia bisa menjebak. Contohnya, beda -n dan -ng itu sama seperti “tuan” dan “tuang”."
         features:
-          - title: Kartu
-            text: Setiap kata muncul lagi tepat saat kamu hampir lupa. Ikuti metode kami, bersiap untuk TOCFL, atau bawa kata-kata dari kelasmu.
-          - title: Kamus
-            text: Hanzi tradisional, zhuyin, dan bacaan khas Taiwan, audio penutur asli, serta contoh dari teks nyata.
-          - title: Pelafalan
-            text: Ucapkan sebuah kata dengan suara keras dan dapatkan masukan tentang nada dan bunyinya.
-          - title: Tata bahasa dan bacaan
-            text: Pelajaran tata bahasa, frasa sehari-hari, dan bacaan bertingkat per level — dari kata pertamamu sampai tingkat lanjut.
-        outro: Halaman utama menunjukkan dari mana kamu mulai hari ini — biasanya cukup beberapa menit.
-        button: Buka TaiwanCards
-        why: Kamu menerima email ini karena kamu membuat akun TaiwanCards. Ini satu-satunya email sambutan — setelah ini kami hanya menulis kalau ada kartu yang perlu diulang, dan tidak lebih dari sekali sehari. Hari dan jam pengingat bisa kamu pilih sendiri di profilmu.
+          - title: "Frasa sehari-hari"
+            text: "22 situasi: tempat makan, klinik, kantor pos, tempat kerja, jadwal sif. Termasuk yang akan ditanyakan orang kepadamu, seperti 內用還是外帶?"
+            page: phrases
+          - title: "Kosakata kekinian"
+            text: "Hampir 3000 kata dari jalanan, chat, dan menu, termasuk bahasa gaul yang sedang dipakai. Taiwan apa adanya."
+            page: everyday
+          - title: "Kerja dan kuliah di Taiwan"
+            text: "Jam kerja, lembur, kerja paruh waktu untuk mahasiswa, sewa tempat tinggal, izin tinggal: apa kata hukumnya, apa maksudnya, dan kata-kata apa yang perlu kamu tahu."
+            page: laws
+          - title: "Ujian TOCFL"
+            text: "Lebih dari 3000 soal resmi yang bisa langsung dikerjakan di situs, termasuk 15 paket simulasi ujian: membaca dan menyimak dengan audio aslinya."
+            page: exams
+          - title: "Kursus dari nol"
+            text: "219 pelajaran sampai B1: kamu baru mendarat di Taipei dan mulai menata hidup. Tanpa “ini pulpen, itu meja”."
+            page: course
+          - title: "Pelafalan"
+            text: "Ucapkan satu kata, lalu lihat di mana nadanya meleset dan bunyi mana yang belum pas. Suaramu dibandingkan dengan penutur asli Taiwan."
+            page: pronunciation
+          - title: "Zhuyin"
+            text: "Aksara fonetik khas Taiwan: anak-anak belajar membaca dengan zhuyin, dan hampir semua orang Taiwan mengetik dengan zhuyin. Mulai dari nol, lalu latih sampai lancar."
+            page: practice_zhuyin
+          - title: "Latihan menulis hanzi"
+            text: "Daftar hanzi pilihan dan lembar siap cetak seperti buku tulis sekolah di Taiwan, dengan urutan goresan standar Taiwan."
+            page: copybook
+          - title: "Kartu dan dek"
+            text: "Buat dek dari apa saja: pelajaran di situs, daftarmu sendiri, foto menu atau papan nama, lirik lagu favoritmu."
+            page: desks
+          - title: "Kamus"
+            text: "Contoh nyata, rekaman suara, tata bahasa, susunan hanzi, sinonim, ragam bahasa. Semuanya saling terhubung."
+            page: dict
+          - title: "Bacaan sesuai level"
+            text: "Cerita menarik yang hampir semua katanya sudah kamu kenal, tapi tetap ada hal baru yang kamu pelajari."
+            page: graded
+          - title: "Taiwan dari dalam"
+            text: "125 catatan tentang kehidupan di sini: keseharian, tradisi, sejarah, politik."
+            page: culture
+        more: "Dan masih banyak lagi!"
+        catch:
+          - "Dan ya, beneran, semuanya gratis dan tanpa iklan! Ini juga bukan satu lagi aplikasi yang dibuat buru-buru, yang dengan animasi cantik dan gamifikasi cuma mengajarimu bilang “nihao”, atau menjual daftar kosakata yang disusun asal-asalan atau sudah ketinggalan zaman, atau menjelaskan tata bahasa dengan bahasa buku pelajaran yang kaku, atau asal menyodorkan kata, frasa, dan dialog acak yang tidak bisa dipakai di kehidupan nyata."
+          - "Ada udang di balik batu? Tidak ada: tanpa fitur berbayar, tanpa pelacak iklan, dan datamu tidak dijual. Kode sumbernya terbuka, siapa pun boleh memeriksanya. Aku cuma percaya pendidikan yang bagus harus bisa dinikmati semua orang, dan inilah jawabanku untuk dunia yang makin mementingkan kuantitas daripada kualitas."
+        outro: "Mulai dari mana saja. Lima menit sehari sudah cukup, yang penting rutin!"
+        button: "Buka TaiwanCards"
+        why: "Kamu menerima email ini karena kamu membuat akun TaiwanCards. Ini satu-satunya email sambutan — setelah ini TaiwanCards hanya mengirim email kalau ada kartu yang perlu diulang, dan tidak lebih dari sekali sehari. Hari dan jam pengingat bisa kamu pilih sendiri di profilmu."
       first_cards:
         subject: Sesi pertamamu hanya beberapa menit
         preheader: "Halaman utama menunjukkan titik mulaimu: dari bunyi, atau langsung ke kata-kata sesuai levelmu."

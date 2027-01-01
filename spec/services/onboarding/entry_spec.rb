@@ -23,11 +23,11 @@ RSpec.describe Onboarding::Entry do
       expect(step(user_with("entry_door" => "text", "language_chosen" => true), door: "text")).to(eq(:door))
     end
 
-    it "takes an account that finished the old questionnaire through a door without asking the language" do
+    it "asks an account that finished the old questionnaire for the language too" do
       settled = user_with("goal" => "guided", "start_level" => "zero")
 
-      expect(step(settled, door: "exam")).to(eq(:door))
-      expect(step(settled)).to(eq(:home))
+      expect(step(settled, door: "exam")).to(eq(:language))
+      expect(step(settled)).to(eq(:language))
     end
 
     it "sends someone with a language and no door home, set up or not" do

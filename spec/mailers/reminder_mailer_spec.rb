@@ -21,6 +21,26 @@ RSpec.describe ReminderMailer do
     end
   end
 
+  it "opens the welcome letter with links to real pages of the reader's own edition" do
+    Locales::ALL.each do |locale|
+      delivery = ReminderDelivery.create!(user:, trigger: "welcome", count: 0, path: "/#{locale}/desk", locale:)
+      mail = described_class.nudge(delivery)
+      html = mail.html_part.body.to_s
+      features = I18n.t("reminders.mail.welcome.features", locale:)
+      targets = MailLink.where(user:, delivery:).pluck(:target)
+
+      expect(features.size).to(be >= 10)
+      texts = I18n.t(%w[promise catch], scope: "reminders.mail.welcome", locale:).flatten
+      expect(html).to(include(*texts.map { |text| ERB::Util.html_escape(text) }))
+      expect(features.pluck(:page).uniq.size).to(eq(features.size))
+      features.each { |feature| expect(html).to(include(ERB::Util.html_escape(feature[:title]))) }
+      routes = Rails.application.routes.url_helpers
+      pages = features.map { |feature| routes.public_send("#{feature[:page]}_path", locale:) }
+      expect(targets).to(include(*pages))
+      expect(pages.include?("/#{locale}/kanji")).to(eq(Locales.kanji_bridge?(locale)))
+    end
+  end
+
   it "sends every site link through a one-time link of its own and keeps ids out of them" do
     delivery = ReminderDelivery.create!(user:, trigger: "due_cards", count: 21, path: "/en/study", locale: "en")
     mail = described_class.nudge(delivery)

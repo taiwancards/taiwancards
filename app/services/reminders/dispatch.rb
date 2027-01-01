@@ -5,6 +5,7 @@ module Reminders
     include Rails.application.routes.url_helpers
 
     def self.welcome(user)
+      return [] unless user.language_chosen?
       return [] unless user.reminders? && user.verified? && !Setting.instance.reminders_paused?
       return [] if user.created_at < Schedule.welcome_window.ago
       return [] if ReminderDelivery.exists?(user:, trigger: Schedule::WELCOME)

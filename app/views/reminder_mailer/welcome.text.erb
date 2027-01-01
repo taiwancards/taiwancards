@@ -1,8 +1,17 @@
 <%= t("#{@key}.title") %>
 
-<% t("#{@key}.body").each do |paragraph| %><%= paragraph %>
+<%= t("#{@key}.hook") %>
 
-<% end %><% t("#{@key}.features").each do |feature| %>— <%= feature[:title] %>. <%= feature[:text] %>
-<% end %>
+<%= t("#{@key}.promise") %>
+
+<%= t("#{@key}.native") %>
+
+<% @features.each.with_index(1) do |feature, number| %><%= number %>. <%= feature[:title] %>. <%= feature[:text] %>
+<%= feature[:url] %>
+
+<% end %><%= t("#{@key}.more") %>
+
+<%= t("#{@key}.catch").join("\n\n") %>
+
 <%= t("#{@key}.outro") %>
 

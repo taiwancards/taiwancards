@@ -165,7 +165,8 @@ de:
     ja: 日本語
   language_step:
     heading: Wähle deine Sprache
-    lede: Nimm die, in der du denkst. Jede Fassung ist für Muttersprachler geschrieben und führt von ihrer Sprache direkt zum taiwanischen Mandarin, ohne Umweg über das Englische.
+    lede: "Das ist mehr als die Sprache der Menüs. Jede Fassung ist für Muttersprachler geschrieben: Laute, Töne und Grammatik des taiwanischen Mandarin werden hier vom Deutschen aus erklärt, nicht über das Englische. Nimm die Sprache, in der du denkst."
+    confirm: "Auf Deutsch weiter"
   app:
     name: TaiwanCards
   languages:
@@ -1056,24 +1057,50 @@ de:
       schedule: Tage und Uhrzeit wählen
       settings: E-Mail-Einstellungen
       welcome:
-        subject: Willkommen bei TaiwanCards
-        preheader: Wörterbuch, Karten, Grammatik, Lesen und Aussprache – ein System.
-        title: Willkommen!
-        body:
-          - "TaiwanCards bündelt alles für taiwanisches Mandarin an einem Ort. Wörterbuch, Karten, Grammatik, Lesetexte und Aussprache sind als ein System gebaut und nicht aus verschiedenen Quellen zusammengestückelt: Ein Wort aus einer Lektion ist derselbe Wörterbucheintrag, dieselbe Karte und dieselbe Audioaufnahme."
-          - Du brauchst also kein eigenes Wörterbuch, kein Anki und keine Handvoll Übungs-Apps. Dein Fortschritt sammelt sich an einem Ort, und die Wiederholungen wissen schon, was du gelernt hast.
+        subject: "Mandarin, wie man es in Taiwan wirklich spricht"
+        preheader: "內用還是外帶? Das fragt man dich gleich im ersten Imbiss. Kostenlos, ohne Werbung."
+        title: "Willkommen!"
+        hook: "Gleich im ersten Imbiss in Taiwan wird man dich fragen: 內用還是外帶? Hier lernst du, das zu verstehen, selbst zu sagen und darauf zu antworten."
+        promise: "Kein KI-Müll. Keine künstlich erzeugten Stimmen. Kein holpriges Übersetzungsdeutsch. Nur geprüftes und offizielles Material."
+        native: "Alles ist für Menschen geschrieben, die auf Deutsch denken. Das gilt sogar für die Aussprache, und das findest du sonst kaum: Du erfährst, welche Laute du aus dem Deutschen schon mitbringst und wo dich deutsche Gewohnheiten in die Irre führen."
         features:
-          - title: Karten
-            text: Jedes Wort kommt wieder, kurz bevor du es vergessen würdest. Lerne nach unserer Methode, bereite dich auf den TOCFL vor oder bring die Wörter aus deinem Unterricht mit.
-          - title: Wörterbuch
-            text: Langzeichen, Zhuyin und taiwanische Lesungen, Aufnahmen von Muttersprachlern und Beispiele aus echten Texten.
-          - title: Aussprache
-            text: Sprich ein Wort laut und bekomm Rückmeldung zu Tönen und Lauten.
-          - title: Grammatik und Lesen
-            text: Grammatiklektionen, Alltagssätze und Texte nach Stufen – von den ersten Wörtern bis zum fortgeschrittenen Niveau.
-        outro: Auf der Startseite siehst du, womit du heute anfängst – meist sind es nur ein paar Minuten.
-        button: TaiwanCards öffnen
-        why: Du bekommst diese E-Mail, weil du ein Konto bei TaiwanCards angelegt hast. Es ist die einzige Willkommens-E-Mail – danach schreiben wir nur, wenn Karten auf die Wiederholung warten, und nie öfter als einmal am Tag. In deinem Profil kannst du eigene Tage und eine Uhrzeit für Erinnerungen wählen.
+          - title: "Ein eigener Kurs"
+            text: "219 Lektionen von null bis B1: Du landest in Taipeh und richtest dich dort ein. Ohne „Das ist ein Stift, das ist ein Tisch“."
+            page: course
+          - title: "Aussprache"
+            text: "Sag ein Wort und sieh, wo der Ton verrutscht ist und welcher Laut danebengegangen ist. Wir vergleichen dich mit Aufnahmen echter Sprecherinnen und Sprecher aus Taiwan."
+            page: pronunciation
+          - title: "Lebendige Sprache"
+            text: "Fast 3000 Wörter von der Straße, aus Chats und Speisekarten, aktueller Slang inklusive. Auch die Frage aus dem Imbiss: „Hier essen oder mitnehmen?“"
+            page: everyday
+          - title: "Wörterbuch"
+            text: "Echte Beispiele, Aufnahmen, Grammatik, Aufbau der Schriftzeichen, Synonyme, Stilebenen. Alles ist miteinander verknüpft."
+            page: dict
+          - title: "Karten und Stapel"
+            text: "Mach aus allem einen Stapel: aus einer Lektion, deiner eigenen Liste, dem Foto einer Speisekarte oder eines Schilds, dem Text deines Lieblingslieds."
+            page: desks
+          - title: "Zhuyin"
+            text: "Taiwans eigene Lautschrift: Kinder lernen damit lesen, und fast das ganze Land tippt damit. Fang bei null an und trainier sie dann Schritt für Schritt."
+            page: practice_zhuyin
+          - title: "Lesen nach Niveau"
+            text: "Gute Geschichten, in denen du fast jedes Wort schon kennst und trotzdem etwas Neues lernst."
+            page: graded
+          - title: "TOCFL-Prüfung"
+            text: "Über 3000 offizielle Aufgaben direkt auf der Seite, darunter 15 komplette Probeprüfungen: Lesen und Hören mit den Originalaufnahmen."
+            page: exams
+          - title: "Schriftzeichen schreiben"
+            text: "Übungsblätter zum Ausdrucken, wie im taiwanischen Schulheft. Die Strichfolge folgt dem Standard des taiwanischen Bildungsministeriums."
+            page: copybook
+          - title: "Taiwan von innen"
+            text: "125 Texte darüber, wie man hier lebt: Alltag, Bräuche, Geschichte, Politik."
+            page: culture
+        more: "Und vieles mehr!"
+        catch:
+          - "Und ja, wirklich: Das alles ist kostenlos und ohne Werbung! Trotzdem ist es nicht die nächste vibe-gecodete App, die dir mit hübschen Animationen und Gamification beibringt, „nihao“ zu sagen, dir schlampig zusammengestellte oder veraltete Wortlisten verkauft, Grammatik in leblosem Lehrbuchdeutsch erklärt oder einfach wahllos Wörter, Sätze und Dialoge ausspuckt, mit denen du im echten Leben nichts anfangen kannst."
+          - "Wo ist der Haken? Es gibt keinen: keine Bezahlfunktionen, keine Werbetracker, kein Verkauf deiner Daten. Der Code ist offen, du kannst es nachprüfen. Ich finde einfach, dass gute Bildung für alle zugänglich sein sollte. Und das hier ist meine Antwort auf eine Welt, in der Masse mehr zählt als Klasse."
+        outro: "Fang an, wo du willst. Fünf Minuten am Tag reichen, Hauptsache regelmäßig!"
+        button: "TaiwanCards öffnen"
+        why: "Du bekommst diese E-Mail, weil du ein Konto bei TaiwanCards angelegt hast. Es ist die einzige Willkommens-E-Mail – danach schreiben wir nur, wenn Karten zur Wiederholung anstehen, und nie öfter als einmal am Tag. In deinem Profil legst du fest, an welchen Tagen und um wie viel Uhr wir dich erinnern."
       first_cards:
         subject: Deine erste Runde dauert nur ein paar Minuten
         preheader: "Auf der Startseite siehst du, wo du anfängst: bei den Lauten oder gleich mit Wörtern auf deiner Stufe."

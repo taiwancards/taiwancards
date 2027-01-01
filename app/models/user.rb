@@ -258,7 +258,7 @@ class User < ApplicationRecord
     store_prefs(door_reached_at: Time.current.iso8601)
   end
 
-  def language_step? = !language_chosen? && !start_chosen?
+  def language_step? = !language_chosen?
 
   def setup_pending? = !goal_chosen? || (!start_chosen? && Onboarding::Start::OPTIONAL_FOR.exclude?(goal))
 

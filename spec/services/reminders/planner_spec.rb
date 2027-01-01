@@ -120,12 +120,24 @@ RSpec.describe Reminders::Planner do
     expect(plans.map { |plan| [plan.trigger, plan.count] }).to(eq([["due_cards", 20]]))
   end
 
-  describe "a welcome letter for someone who left the first screen unfinished" do
-    def signed_up(ago) = create(:user, created_at: evening - ago)
+  describe "a welcome letter that did not go out when the language was chosen" do
+    def signed_up(ago, chosen: true)
+      create(:user, created_at: evening - ago, prefs: {}).tap { |user| user.choose_language!("vi") if chosen }
+    end
 
     def welcomes(at = evening) = plans(at).select { |plan| plan.trigger == "welcome" }.map(&:user)
 
-    it "goes out once they had time to choose a language, whatever their usual hour" do
+    it "never goes out before the person has chosen a language" do
+      undecided = signed_up(1.hour, chosen: false)
+
+      expect(welcomes).to(be_empty)
+      expect(Reminders::Dispatch.welcome(undecided)).to(be_empty)
+
+      undecided.choose_language!("vi")
+      expect(welcomes).to(eq([undecided]))
+    end
+
+    it "goes out from the hourly run, whatever their usual hour" do
       fresh = signed_up(10.minutes)
       left = signed_up(40.minutes)
       left_long_ago = signed_up(3.days)
@@ -135,7 +147,7 @@ RSpec.describe Reminders::Planner do
     end
 
     it "never welcomes an old account that merely changes its goal" do
-      expect(Reminders::Dispatch.welcome(create(:user, created_at: 3.days.ago))).to(be_empty)
+      expect(Reminders::Dispatch.welcome(signed_up(3.days))).to(be_empty)
     end
 
     it "skips anyone already welcomed, opted out, unverified, or while letters are paused" do

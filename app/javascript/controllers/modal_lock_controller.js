@@ -13,7 +13,7 @@ export default class extends Controller {
     });
     document.documentElement.classList.add("overflow-hidden");
     this.element
-      .querySelector("input:not([type=hidden]), button")
+      .querySelector("[data-autofocus], input:not([type=hidden]), button")
       ?.focus({ preventScroll: true });
   }
 

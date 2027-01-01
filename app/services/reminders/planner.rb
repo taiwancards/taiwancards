@@ -23,6 +23,7 @@ module Reminders
         .where
         .not(email_verified_at: nil)
         .where(created_at: (@now - Schedule.welcome_window)..(@now - Schedule.welcome_wait))
+        .where("users.prefs @> ?", {language_chosen: true}.to_json)
         .where
         .not(id: ReminderDelivery.where(trigger: Schedule::WELCOME).select(:user_id))
         .map { |user| Plan.new(user:, trigger: Schedule::WELCOME, count: 0) }

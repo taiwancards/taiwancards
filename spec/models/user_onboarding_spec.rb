@@ -19,9 +19,9 @@ RSpec.describe User do
       expect(user_with("language_chosen" => true).language_step?).to(be(false))
     end
 
-    it "never asks an account that finished the questionnaire before the language step existed" do
-      expect(user_with("goal" => "guided", "start_level" => "zero").language_step?).to(be(false))
-      expect(user_with("start_level" => "characters").language_step?).to(be(false))
+    it "asks an account that finished the questionnaire before the language step existed" do
+      expect(user_with("goal" => "guided", "start_level" => "zero").language_step?).to(be(true))
+      expect(user_with("start_level" => "characters").language_step?).to(be(true))
     end
   end
 

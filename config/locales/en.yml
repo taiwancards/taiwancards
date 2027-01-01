@@ -166,7 +166,8 @@ en:
     ja: 日本語
   language_step:
     heading: Choose your language
-    lede: Pick the one you think in. Every edition is written for its own native speakers and leads from their language straight to Taiwanese Mandarin.
+    lede: "This is more than the language of the menus. Each edition is written for its own native speakers: here the sounds, tones and grammar of Taiwanese Mandarin are explained through English. Pick the language you think in."
+    confirm: "Continue in English"
   app:
     name: TaiwanCards
   languages:
@@ -1101,24 +1102,50 @@ en:
       schedule: Choose days and time
       settings: Email settings
       welcome:
-        subject: Welcome to TaiwanCards
-        preheader: Dictionary, cards, grammar, reading and pronunciation — one system.
-        title: Welcome!
-        body:
-          - "TaiwanCards is everything for Taiwanese Mandarin in one place. The dictionary, cards, grammar, reading and pronunciation are built as one system rather than pieced together from different sources: a word from a lesson is the same dictionary entry, the same card and the same audio."
-          - So there's no need for a separate dictionary, Anki and a handful of drill apps. Your progress builds up in one place, and reviews already know what you've learned.
+        subject: "The Mandarin Taiwan actually speaks"
+        preheader: "內用還是外帶? You'll hear it at the first place you eat. Free, no ads."
+        title: "Welcome!"
+        hook: "At the very first place you eat in Taiwan, someone will ask you: 內用還是外帶? Here you'll learn to understand it, say it and answer it."
+        promise: "No AI slop. No generated audio. No Beijing Mandarin with a Taiwan label slapped on. Only vetted and official materials."
+        native: "Here it's Taiwan all the way through, not China's textbooks: Taiwan's words, Taiwan's readings, traditional characters, zhuyin. And, rare for Mandarin, pronunciation is explained starting from English: which sounds you already have, and where your English habits will trip you up."
         features:
-          - title: Cards
-            text: Each word comes back just as you're about to forget it. Follow our method, prepare for TOCFL, or bring the words from your classes.
-          - title: Dictionary
-            text: Traditional characters, zhuyin and Taiwanese readings, native audio and examples from real texts.
-          - title: Pronunciation
-            text: Say a word out loud and get feedback on its tones and sounds.
-          - title: Grammar and reading
-            text: Grammar lessons, everyday phrases and texts graded by level — from your first words to advanced.
-        outro: The home page shows where to start today — usually just a few minutes.
-        button: Open TaiwanCards
-        why: You're getting this because you created a TaiwanCards account. It's the only welcome email — after this we'll write only when cards are waiting for review, and never more than once a day. You can choose your own reminder days and time in your profile.
+          - title: "Our own course"
+            text: "219 lessons from zero to B1: you land in Taipei and start making a life there. No “this is a pen, this is a table.”"
+            page: course
+          - title: "Pronunciation"
+            text: "Say a word and see where the tone slipped and which sound came out wrong. We compare you with recordings of real speakers from Taiwan."
+            page: pronunciation
+          - title: "The living language"
+            text: "Nearly 3,000 words from the street, group chats and menus, fresh slang included. Yes, “for here or to go?” is in there too."
+            page: everyday
+          - title: "Dictionary"
+            text: "Real examples, audio, grammar, character breakdowns, synonyms, formal vs. casual. Everything links to everything else."
+            page: dict
+          - title: "Cards and decks"
+            text: "Build a deck out of anything: a lesson on the site, your own list, a photo of a menu or a street sign, the lyrics to your favorite song."
+            page: desks
+          - title: "Zhuyin"
+            text: "Taiwan's own alphabet: children learn to read with it, and nearly the whole country types with it. Start from zero, then drill it."
+            page: practice_zhuyin
+          - title: "Reading by level"
+            text: "Stories where you already know almost every word and still pick up something new."
+            page: graded
+          - title: "The TOCFL exam"
+            text: "More than 3,000 official questions you answer right on the site, including 15 full practice exams: reading, plus listening with the original audio."
+            page: exams
+          - title: "Handwriting"
+            text: "Print-ready practice sheets like the pages of a Taiwanese school notebook. Stroke order follows the standard of Taiwan's Ministry of Education."
+            page: copybook
+          - title: "Taiwan from the inside"
+            text: "125 notes on how people live here: daily life, traditions, history, politics."
+            page: culture
+        more: "And a lot more!"
+        catch:
+          - "And yes, really, all of it is free, with no ads! Still, it's not yet another vibe-coded app that uses pretty animations and gamification to teach you how to say “nihao,” or sells you sloppy or outdated word lists, or explains grammar in lifeless textbook language, or simply spits out random words, phrases and dialogues you could never actually use in real life."
+          - "So what's the catch? There isn't one: no paid features, no ad trackers, no selling your data. The code is open, so you can check. I simply believe good education should be available to everyone, and this is my answer to a world where quantity has overtaken quality."
+        outro: "Start anywhere. Five minutes a day is enough, as long as you keep coming back."
+        button: "Open TaiwanCards"
+        why: "You're getting this because you created a TaiwanCards account. It's the only welcome email — after this we'll write only when cards are waiting for review, and never more than once a day. You can choose your own reminder days and time in your profile."
       first_cards:
         subject: Your first session takes a few minutes
         preheader: "The home page shows where to start: with the sounds, or straight to words at your level."

@@ -1,4 +1,5 @@
-- font = "-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,'PingFang TC','Noto Sans TC',sans-serif"
+- native = I18n.locale == :ja ? "'Hiragino Sans','Yu Gothic','Noto Sans JP'" : "'PingFang TC','Noto Sans TC'"
+- font = "-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,#{native},sans-serif"
 - muted = Newsletters::EmailHtml::MUTED
 doctype html
 html lang=I18n.locale

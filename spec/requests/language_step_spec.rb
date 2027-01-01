@@ -12,22 +12,24 @@ RSpec.describe "Choosing a language on first entry" do
   context("with a new account") do
     before { sign_in(newcomer) }
 
-    it "puts one small dialog over the page, in the guessed language, with the guessed language first" do
+    it "explains every language in that language and moves on only by its own button, with nothing chosen ahead" do
       get("/vi/dict")
 
-      expect(dialog).to(be_present)
       expect(dialog.attributes).to(include("role", "aria-modal", "data-controller"))
-      expect(dialog["aria-labelledby"]).to(eq("language-dialog-title"))
-      expect(dialog.at_css("#language-dialog-title").text).to(eq(I18n.t("language_step.heading", locale: :vi)))
-      expect(dialog.text).to(include(I18n.t("language_step.lede", locale: :vi)))
+      expect(dialog.at_css("#language-dialog-title").text).to(eq(I18n.t("language_step.heading", locale: :en)))
 
-      buttons = dialog.css("form[action^='/locale/'] button")
-      expect(buttons.map { |button| button.text.strip }).to(
-        eq(["Tiếng Việt", "English", "Bahasa Indonesia", "日本語", "Deutsch", "Русский"])
-      )
-      expect(buttons.pluck("lang")).to(eq(%w[vi en id ja de ru]))
-      expect(buttons.first["class"]).to(include("border-primary"))
-      expect(buttons.drop(1).pluck("class")).to(all(include("border-border")))
+      choices = dialog.css("details[name='language']")
+      expect(choices.pluck("lang")).to(eq(%w[vi en id ja de ru]))
+      expect(choices.pluck("open")).to(all(be_nil))
+      choices.each do |choice|
+        code = choice["lang"]
+        expect(choice.at_css("summary").text.strip).to(eq(I18n.t("locales.#{code}", locale: code)))
+        expect(choice.at_css("p").text).to(eq(I18n.t("language_step.lede", locale: code)))
+        expect(choice.at_css("form[action='/locale/#{code}'] button").text.strip).to(
+          eq(I18n.t("language_step.confirm", locale: code))
+        )
+      end
+      expect(dialog.css("button").size).to(eq(choices.size))
       expect(response.body).not_to(include("name=\"goal\""))
     end
 
@@ -39,7 +41,7 @@ RSpec.describe "Choosing a language on first entry" do
       end
     end
 
-    it "takes one tap, stays on the same page in the chosen language and welcomes the account once" do
+    it "stays on the same page in the chosen language and welcomes the account once" do
       post("/locale/de", headers: {"HTTP_REFERER" => "http://www.example.com/vi/dict?q=xuexiao"})
 
       expect(response).to(redirect_to("http://www.example.com/de/dict?q=xuexiao"))
@@ -71,13 +73,17 @@ RSpec.describe "Choosing a language on first entry" do
     end
   end
 
-  it "never asks an account that finished the questionnaire long ago without a language" do
+  it "asks an account that finished the questionnaire long ago without a language, and sends no late welcome" do
     veteran = create(:user, prefs: {"goal" => "tocfl", "start_level" => "characters"}, created_at: 2.years.ago)
     sign_in(veteran)
 
     get("/en/dict")
+    expect(dialog).to(be_present)
 
+    post("/locale/en", headers: {"HTTP_REFERER" => "http://www.example.com/en/dict"})
+    get("/en/dict")
     expect(dialog).to(be_nil)
+    expect(ReminderDelivery.where(user: veteran)).to(be_empty)
   end
 
   it "asks an older account that has a goal but never got to the starting point" do
@@ -122,7 +128,7 @@ RSpec.describe "Choosing a language after signing up", :no_auth do
 
     user = User.find_by(google_uid: "guid-vi-page")
     expect(user).to(have_attributes(locale: "vi", language_chosen?: false))
-    expect(response.body).to(include("id=\"language-dialog\"", I18n.t("language_step.heading", locale: :vi)))
+    expect(response.body).to(include("id=\"language-dialog\"", I18n.t("language_step.confirm", locale: :vi)))
     expect(ReminderDelivery.where(user:)).to(be_empty)
   end
 end

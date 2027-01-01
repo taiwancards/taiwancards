@@ -339,7 +339,7 @@ RSpec.describe "Doors for a newcomer", :no_auth do
     end
 
     it "takes an existing account through a door without touching its settings" do
-      settled = {"goal" => "guided", "start_level" => "zero"}
+      settled = {"goal" => "guided", "start_level" => "zero", "language_chosen" => true}
       owner = create(:user, google_uid: "door-owner", email: "owner@example.com", prefs: settled)
 
       get("/doors/words/continue")

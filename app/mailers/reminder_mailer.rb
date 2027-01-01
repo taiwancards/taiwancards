@@ -5,6 +5,10 @@ class ReminderMailer < ActionMailer::Base
 
   layout "reminder_mailer"
 
+  PAGES = %w[
+    exams course pronunciation practice_zhuyin copybook desks graded dict everyday culture laws phrases kanji
+  ].freeze
+
   def nudge(delivery)
     @delivery = delivery
     letter = Reminders::Letter.new(delivery)
@@ -19,6 +23,7 @@ class ReminderMailer < ActionMailer::Base
       @subject = letter.subject
       @lead = letter.lead
       @button = letter.button
+      @features = welcome_features if letter.welcome?
       headers["List-Unsubscribe"] = "<#{@off_url}>"
       headers["List-Unsubscribe-Post"] = "List-Unsubscribe=One-Click"
 
@@ -29,6 +34,15 @@ class ReminderMailer < ActionMailer::Base
         subject: @subject,
         template_name: letter.welcome? ? "welcome" : "nudge"
       )
+    end
+  end
+
+  private
+
+  def welcome_features
+    t("#{@key}.features").map do |feature|
+      page = PAGES.fetch(PAGES.index(feature[:page]))
+      feature.merge(url: open_url(public_send("#{page}_url", locale: I18n.locale, only_path: true)))
     end
   end
 end

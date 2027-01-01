@@ -165,7 +165,8 @@ vi:
     ja: 日本語
   language_step:
     heading: Chọn ngôn ngữ của bạn
-    lede: Hãy chọn thứ tiếng bạn vẫn dùng để suy nghĩ. Mỗi phiên bản được viết riêng cho người bản ngữ, đi thẳng từ tiếng mẹ đẻ đến tiếng Quan thoại Đài Loan chứ không vòng qua tiếng Anh.
+    lede: "Đây không chỉ là ngôn ngữ của các nút bấm. Mỗi phiên bản được viết riêng cho người bản ngữ: âm, thanh điệu và ngữ pháp tiếng Quan thoại Đài Loan được giải thích từ tiếng Việt, có cả âm Hán Việt, chứ không vòng qua tiếng Anh. Hãy chọn thứ tiếng bạn vẫn dùng để suy nghĩ."
+    confirm: "Tiếp tục bằng tiếng Việt"
   app:
     name: TaiwanCards
   languages:
@@ -1073,24 +1074,56 @@ vi:
       schedule: Chọn ngày và giờ
       settings: Cài đặt email
       welcome:
-        subject: Chào mừng bạn đến với TaiwanCards
-        preheader: Từ điển, thẻ, ngữ pháp, đọc và phát âm — tất cả trong một hệ thống.
-        title: Chào mừng bạn!
-        body:
-          - "TaiwanCards gom mọi thứ cho tiếng Quan thoại Đài Loan vào một chỗ. Từ điển, thẻ, ngữ pháp, đọc và phát âm được xây dựng thành một hệ thống chứ không ghép từ nhiều nguồn khác nhau: một từ trong bài học cũng chính là mục từ điển đó, thẻ đó và bản ghi âm đó."
-          - Vì vậy bạn không cần thêm từ điển riêng, Anki hay một loạt công cụ luyện tập. Tiến độ của bạn tích lũy ở một nơi, và lượt ôn tập đã biết bạn học được những gì.
+        subject: "注意 = chú ý: bạn biết nhiều tiếng Quan thoại hơn mình tưởng"
+        preheader: "Học tiếng Quan thoại Đài Loan, miễn phí và không quảng cáo."
+        title: "Chào mừng bạn!"
+        hook: "Bước vào quán ăn đầu tiên ở Đài Loan, bạn sẽ được hỏi ngay: 內用還是外帶? Ở đây bạn sẽ học để nghe là hiểu, nói cho chuẩn và đáp lại được ngay."
+        promise: "Không nội dung AI rác. Không giọng đọc do máy tạo. Không bê nguyên câu chữ tiếng Anh sang. Chỉ có tài liệu chính thức và đã được kiểm chứng."
+        native: "Bạn có sẵn một lợi thế lớn: 注意 đọc âm Hán Việt là “chú ý”, 準備 là “chuẩn bị”, 安全 là “an toàn”. Mọi thứ ở đây được viết cho người Việt, kể cả phần ngữ âm, chuyện ít nơi nào làm: âm nào tiếng Việt có sẵn, âm nào dễ đọc sai vì quen miệng. Lấy giọng Hà Nội làm mốc, có ghi chú riêng cho giọng miền Trung và miền Nam."
         features:
-          - title: Thẻ ghi nhớ
-            text: Mỗi từ quay lại đúng lúc bạn sắp quên. Học theo phương pháp của chúng tôi, ôn thi TOCFL hoặc mang từ vựng từ lớp học của bạn vào.
-          - title: Từ điển
-            text: Chữ phồn thể, chú âm và cách đọc của Đài Loan, âm thanh do người bản ngữ đọc và ví dụ từ văn bản thật.
-          - title: Phát âm
-            text: Đọc to một từ và nhận phản hồi về thanh điệu và âm của bạn.
-          - title: Ngữ pháp và đọc
-            text: Bài ngữ pháp, câu nói thường ngày và văn bản phân theo cấp độ — từ những từ đầu tiên đến trình độ cao.
-        outro: Trang chủ cho biết hôm nay nên bắt đầu từ đâu — thường chỉ mất vài phút.
-        button: Mở TaiwanCards
-        why: Bạn nhận được thư này vì đã tạo tài khoản TaiwanCards. Đây là thư chào mừng duy nhất — sau này chúng tôi chỉ gửi thư khi có thẻ chờ ôn, và không bao giờ quá một lần mỗi ngày. Bạn có thể tự chọn ngày và giờ nhắc trong hồ sơ.
+          - title: "Từ điển có âm Hán Việt"
+            text: "Âm Hán Việt của từng chữ, ví dụ thật, giọng đọc, ngữ pháp, cấu tạo chữ, từ đồng nghĩa, sắc thái. Tất cả liên kết với nhau."
+            page: dict
+          - title: "Kỳ thi TOCFL"
+            text: "Hơn 3000 câu hỏi chính thức làm ngay trên trang, trong đó có 15 bộ đề thi thử đầy đủ: phần đọc và phần nghe với bản ghi âm gốc."
+            page: exams
+          - title: "Khóa học tự biên soạn"
+            text: "219 bài từ con số không đến B1: bạn vừa đặt chân đến Đài Bắc và bắt đầu cuộc sống mới. Không có kiểu “đây là cái bút, kia là cái bàn”."
+            page: course
+          - title: "Làm việc và học tập ở Đài Loan"
+            text: "Giờ làm, tăng ca, du học sinh đi làm thêm, thuê nhà, thẻ cư trú: luật nói gì, hiểu sao cho đúng và cần biết những từ nào."
+            page: laws
+          - title: "Mẫu câu hằng ngày"
+            text: "22 tình huống: quán ăn, phòng khám, bưu điện, chỗ làm. Có cả câu người ta sẽ hỏi bạn, như 內用還是外帶?"
+            page: phrases
+          - title: "Phát âm"
+            text: "Nói một từ và xem ngay thanh nào bị lệch, âm nào chưa đúng. Giọng bạn được so với giọng người Đài Loan thật."
+            page: pronunciation
+          - title: "Chú âm"
+            text: "Bộ chữ ghi âm của Đài Loan: trẻ con học đọc nhờ chú âm, gần như ai cũng dùng chú âm để gõ chữ. Học từ đầu rồi luyện ngay trên trang."
+            page: practice_zhuyin
+          - title: "Vở tập viết"
+            text: "Bảng chữ chọn lọc kèm ví dụ, in ra là viết được ngay, kẻ ô như vở học sinh Đài Loan, đúng thứ tự nét của Đài Loan."
+            page: copybook
+          - title: "Ngôn ngữ đời sống"
+            text: "Gần 3000 từ ngoài phố, trong tin nhắn và thực đơn, có cả tiếng lóng đang dùng. Đúng chất Đài Loan."
+            page: everyday
+          - title: "Thẻ và bộ thẻ"
+            text: "Tạo bộ thẻ từ bất cứ thứ gì: bài học trên trang, danh sách của bạn, ảnh chụp thực đơn hay biển hiệu, lời bài hát bạn thích."
+            page: desks
+          - title: "Đọc theo trình độ"
+            text: "Truyện vừa sức: gần như từ nào bạn cũng biết rồi, mà vẫn học thêm được cái mới."
+            page: graded
+          - title: "Đài Loan nhìn từ bên trong"
+            text: "125 bài viết ngắn về cuộc sống ở đây: sinh hoạt, phong tục, lịch sử, chính trị."
+            page: culture
+        more: "Và còn nhiều nữa!"
+        catch:
+          - "Và đúng thế đấy, tất cả đều miễn phí và không có quảng cáo! Mà đây cũng không phải thêm một app làm vội: hiệu ứng thì đẹp, chơi thì vui, nhưng chỉ dạy bạn nói mỗi câu “nỉ hảo”, hoặc bán cho bạn những danh sách từ vựng soạn cẩu thả hay đã lỗi thời, hoặc giảng ngữ pháp bằng giọng sách giáo khoa khô khan, hoặc cứ thế tuôn ra những từ, câu và hội thoại ngẫu nhiên mà ngoài đời chẳng dùng được."
+          - "Có kèm điều kiện gì không? Không hề: không tính năng trả phí, không theo dõi để quảng cáo, không bán dữ liệu. Mã nguồn để mở, ai muốn kiểm tra cũng được. Đơn giản là mình tin rằng ai cũng xứng đáng được học hành tử tế, và đây là câu trả lời của mình cho một thế giới mà số lượng đang lấn át chất lượng."
+        outro: "Bắt đầu từ mục nào cũng được. Mỗi ngày năm phút là đủ, quan trọng là đều đặn!"
+        button: "Mở TaiwanCards"
+        why: "Bạn nhận được thư này vì đã tạo tài khoản TaiwanCards. Đây là thư chào mừng duy nhất — sau này TaiwanCards chỉ gửi thư khi có thẻ chờ ôn, và không bao giờ quá một lần mỗi ngày. Bạn có thể tự chọn ngày và giờ nhắc trong hồ sơ."
       first_cards:
         subject: Buổi học đầu tiên chỉ mất vài phút
         preheader: "Trang chủ cho biết nên bắt đầu từ đâu: từ các âm, hay vào thẳng từ vựng đúng trình độ của bạn."
