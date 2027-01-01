@@ -5,7 +5,7 @@ en:
     source_whole: MOE — whole-word recording
   privacy_google:
     heading: "Signing in with Google, and your data"
-    body: "An account is created by signing in with Google. The app never asks you for a password."
+    body: "An account is created by signing in with Google or with a one-time code sent to your email. The app never asks you for a password."
     signin: "When you sign in with Google, TaiwanCards receives your email address, your name and your Google account ID, together with a short-lived access token that is stored encrypted. They are used only to create your account and to sign you in."
     drive: "If you separately press 'Back up to Google Drive', Google asks for your permission again. The app then keeps an encrypted token that lets it save a new backup file of your learning progress to your Drive each time you press the button, and read those files when you restore from them."
     limits: "Access is limited to the drive.file scope: the app can reach only files it created itself and cannot see anything else on your Drive. No backup is made automatically. The tokens are deleted together with your account, and you can withdraw the app's access at any time on the permissions page of your Google account."
@@ -24,7 +24,7 @@ en:
     stored:
       heading: "What is stored, and why"
       items:
-        - "Account. Your email address, your name and your Google account ID, received from Google when you sign in; your interface language and settings; your time zone, sent by your browser; the country your connection comes from, as our network provider reports it. This is what an account consists of."
+        - "Account. Your email address; if you sign in with Google, also your name and your Google account ID, received from Google; your interface language and settings; your time zone, sent by your browser; the country your connection comes from, as our network provider reports it. This is what an account consists of."
         - "Study. Your decks and the texts you paste in; every review with its date and timing; the days you studied; your answers and results in the course, the grammar and word pair exercises, the graded texts, the mock tests and the level test; your study plan. This is what schedules your reviews and shows your progress."
         - "Voice. When you use the pronunciation check, your recording is sent to our own server, measured there and discarded. What stays is the scores and a voice profile, that is your pitch range and vowel measurements, so that later attempts are judged against your own voice. The app measures them itself: no outside speech service is involved. They are used only to score pronunciation, never to identify you. On the few test accounts that the author sets up to check the scoring, recordings are kept for the author to listen to; they are removed when the progress is reset or the account is deleted."
         - "Activity. Which pages a signed-in account opened, and which files it downloaded or printed and with which settings, kept for 30 days; and, for as long as the account exists, the date of your last visit, the number of visits and the page you signed up from. This shows the author which parts of the app are used."
@@ -50,6 +50,7 @@ en:
         - "Newsletter: an occasional note about what is new in the app. Some issues go only to people at a certain level or with a certain goal. It is on by default, and you can turn it off in your profile at any time. There is no advertising and nothing from third parties."
         - "The unsubscribe link in any letter stops all our letters at once. Unsubscribing changes nothing else about your account."
         - "A link in a letter that opens the app signs you in on that device: once, and within 30 days. Do not forward such letters."
+        - "Sign-in codes: if you sign in by email, we send you a one-time code that works for 15 minutes. We keep your address and a protected copy of the code for one day, to limit how many codes can be requested, and then delete them."
         - "We record when each letter was sent to you, when you first followed one of its links and how many times you did, and when you unsubscribed. If a letter cannot be delivered, the mail server's error message is kept. Opens are not tracked: the letters contain no tracking pixels."
     donation:
       heading: "Donation button"
@@ -69,7 +70,7 @@ en:
       heading: "How long it is kept"
       items:
         - "Account and study data: until you delete the account."
-        - "Page-by-page activity: 30 days. A guest's level test: one day. The network fingerprint of a scan: about 24 hours. Counters that limit request rates by IP address: up to 14 days."
+        - "Page-by-page activity: 30 days. A guest's level test: one day. The network fingerprint of a scan: about 24 hours. Counters that limit request rates by IP address: up to 14 days. Sign-in codes sent by email: one day."
         - "The record of letters: kept without a time limit, for statistics. When an account is deleted, the record loses the address, the link to the account, the mail server's message and the time zone."
         - "Server logs at our host: up to 30 days. Database backups: up to 7 days, so deleted data can remain in a backup for that long."
         - "A backup file on your own Google Drive is yours to delete."
@@ -105,7 +106,7 @@ en:
     account:
       heading: "Your account"
       items:
-        - "An account is created by signing in with Google. One person per account."
+        - "An account is created by signing in with Google or with a code sent to your email. One person per account."
         - "A link in one of our letters can sign you in, so do not forward such letters, and do not let anyone else use your account."
         - "You must be at least 13 years old. If you are under 18, you need the permission of a parent or guardian."
         - "You can delete your account at any time: Profile → Backups → Delete account."
@@ -1197,7 +1198,7 @@ en:
   newsletters:
     mail:
       from_name: 丹丹 from TaiwanCards
-      why: You are getting this because you signed in to TaiwanCards with Google.
+      why: You are getting this because you have a TaiwanCards account.
       promise: We write once or twice a month at most, and only about what is new in the app. No ads, and your address is never sold or handed to anyone for advertising.
       unsubscribe: Unsubscribe from all emails
       settings: Email settings
@@ -1217,7 +1218,7 @@ en:
       hint: Once or twice a month at most, only what is new. No ads.
     admin:
       title: Newsletters
-      lede: "Recipients: everyone who signed in with Google and has not unsubscribed, plus you, always. Currently %{en} in English, %{ru} in Russian, %{vi} in Vietnamese, %{de} in German, %{id} in Indonesian and %{ja} in Japanese. Each gets the version in their interface language."
+      lede: "Recipients: everyone with an account who has not unsubscribed, plus you, always. Currently %{en} in English, %{ru} in Russian, %{vi} in Vietnamese, %{de} in German, %{id} in Indonesian and %{ja} in Japanese. Each gets the version in their interface language."
       new: New newsletter
       empty: No newsletters yet.
       draft: Draft
@@ -1634,7 +1635,7 @@ en:
     link_copied: "Link copied"
     live: "Always opens the current version"
     revoke_confirm: "Revoke this link? It stops working for everyone. Sharing again gives a new link."
-    guest_hint: "Sign in with Google and a copy lands among your decks. No account yet? The same button creates one."
+    guest_hint: "Sign in and a copy lands among your decks. No account yet? Signing in creates one."
     sign_in_to_take: "Sign in and take it"
     sample_more:
       one: "and %{count} more card"
@@ -1882,7 +1883,7 @@ en:
     data_excluded: "Not exported: the page-visit log and your Google tokens — neither is study progress."
     export_full: Download all my data
     mobile_tabs: Bottom bar on your phone
-    google_backup_hint: Connect your Google account to sign in with one tap. Drive backup is a separate step you can take later on the backup tab.
+    google_backup_hint: "You sign in with a code sent to your email. Connect Google to sign in with one tap; backing up to Google Drive needs it too. Without Google, a backup to a file on the Backups tab still works."
     security: Access
     save_failed: Not saved
     saved: Saved
@@ -1947,7 +1948,31 @@ en:
       vertical: Vertical, top to bottom, columns right to left
     email_locked: Email can't be changed.
     continue_google: Continue with Google
-    google_only_note: Your account is created on first sign-in. There is no separate signup and no password.
+    sign_in_note: "Your account is created on first sign-in. There is no separate signup and no password."
+    drive_needs_google: "You sign in by email, so Google Drive backup is not available yet. The button below connects your Google account and Drive in one step; after that you can also sign in with Google. A backup to a file works without Google."
+    google_taken: "This Google account is already linked to another TaiwanCards account."
+    code:
+      open: "Sign in by email, without Google"
+      send: "Email me a sign-in code"
+      title: "Enter the code from the email"
+      sent: "We sent a 6-digit code to %{email}. If it isn't there in a minute, look in spam."
+      field: "Code"
+      submit: "Sign in"
+      resend: "Send a new code"
+      other: "Use another email"
+      invalid_email: "That doesn't look like an email address. Check it and try again."
+      busy: "Sign-in by email is unavailable right now. Sign in with Google or try again later."
+      wait: "A code has just been sent. You can ask for a new one in a minute."
+      limit: "Too many codes went to this address today. Use the latest one, sign in with Google or try again tomorrow."
+      wrong: "That code is wrong or no longer works. Only the code from the latest email is valid; ask for a new one if you need to."
+      too_fast: "Too many attempts. Wait a few minutes and try again."
+      mail:
+        subject: "%{code} is your TaiwanCards sign-in code"
+        lead: "Your code to sign in to TaiwanCards:"
+        valid:
+          one: "It works once, for %{count} minute."
+          other: "It works once, for %{count} minutes."
+        ignore: "If you didn't ask for it, ignore this email: without the code nobody can sign in to your account."
     terms_note_html: By signing in you accept the %{terms}. The %{privacy} explains what is stored and why.
     google: Google account
     link_google: Connect Google

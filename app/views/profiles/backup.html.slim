@@ -20,7 +20,7 @@
             data: {turbo_confirm: t("auth.drive_restore_confirm")},
             class: "rounded-lg border border-border px-4 py-2 text-sm font-medium hover:bg-muted"
       - else
-        p.text-sm.text-muted-foreground = t("auth.drive_connect_hint")
+        p.text-sm.text-muted-foreground = t(@user.google_linked? ? "auth.drive_connect_hint" : "auth.drive_needs_google")
         = button_to t("auth.drive_connect"), "/auth/google_oauth2", data: {turbo: false},
           params: {scope: User::DRIVE_CONSENT_SCOPE, access_type: "offline", prompt: "consent", include_granted_scopes: "true"},
           class: "rounded-lg border border-border px-4 py-2 text-sm font-medium hover:bg-muted"

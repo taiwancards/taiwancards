@@ -49,6 +49,7 @@ class User < ApplicationRecord
   after_create_commit :log_mailing_signup
   after_update_commit :log_mailing_changes
   after_destroy_commit :withdraw_google_grant
+  after_destroy_commit :forget_sign_in_codes
 
   validates :email, presence: true, uniqueness: {case_sensitive: false}, format: {with: URI::MailTo::EMAIL_REGEXP}
   validates :password, length: {minimum: 8}, allow_nil: true
@@ -78,6 +79,24 @@ class User < ApplicationRecord
     user.email_verified_at ||= Time.current
     user.save!
     user
+  end
+
+  def self.known_by_email(address)
+    find_by(email: address) || find_by(google_email: address)
+  end
+
+  def self.for_email(address, locale: nil)
+    known = known_by_email(address)
+    return known.tap { |user| user.update!(email_verified_at: Time.current) unless user.verified? } if known
+
+    create!(
+      email: address,
+      password: SecureRandom.base58(24),
+      locale: locale.presence || I18n.default_locale.to_s,
+      email_verified_at: Time.current
+    )
+  rescue ActiveRecord::RecordNotUnique
+    known_by_email(address) || raise
   end
 
   def font = Fonts::Registry.resolve(han_font)
@@ -390,6 +409,8 @@ class User < ApplicationRecord
   def forget_mail_journal = mail_events.anonymize!
 
   def withdraw_google_grant = Google::GrantRevocation.call(self)
+
+  def forget_sign_in_codes = SignInCode.where(email: [email, google_email].compact).delete_all
 
   def settle_admin
     self.admin = admin?

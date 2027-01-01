@@ -50,7 +50,7 @@ const ASSET_PATHS = [
 
 const NEVER = [
   /^\/auth\//,
-  new RegExp(`^/(${LANG})/login$`),
+  new RegExp(`^/(${LANG})/login(?:/code)?$`),
   /^\/up$/,
   /^\/changelog\//,
   /^\/research_(?:tw|cn)(?:\/|$)/,

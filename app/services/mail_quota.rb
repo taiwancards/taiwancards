@@ -5,7 +5,8 @@ module MailQuota
 
   def left(now = Time.current)
     since = now - 24.hours
-    sent = NewsletterDelivery.sent_since(since).count + ReminderDelivery.where(created_at: since..).count
+    sent = NewsletterDelivery.sent_since(since).count + ReminderDelivery.where(created_at: since..).count +
+      SignInCode.where(created_at: since..).count
     [MailSettings.daily_limit - sent, 0].max
   end
 

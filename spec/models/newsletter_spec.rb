@@ -3,13 +3,14 @@
 require "rails_helper"
 
 RSpec.describe Newsletter do
-  it "writes to everyone who signed in with Google and has not unsubscribed, and always to the owner" do
+  it "writes to every confirmed address that has not unsubscribed, Google or email, and always to the owner" do
     reader = create(:user, google_uid: "g-1")
+    by_email = create(:user, google_uid: nil)
     create(:user, google_uid: "g-2", newsletter_unsubscribed_at: 1.day.ago)
-    create(:user, google_uid: nil)
+    create(:user, google_uid: nil, email_verified_at: nil)
     owner = create(:user, :admin, newsletter_unsubscribed_at: 1.day.ago)
 
-    expect(described_class.recipients).to(contain_exactly(reader, owner))
+    expect(described_class.recipients).to(contain_exactly(reader, by_email, owner))
   end
 
   it "narrows the recipients to chosen levels and goals, or to people picked by hand" do

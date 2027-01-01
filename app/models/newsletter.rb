@@ -17,7 +17,7 @@ class Newsletter < ApplicationRecord
   def self.per_locale(counts) = LOCALES.to_h { |locale| [locale.to_sym, counts.fetch(locale, 0)] }
 
   def self.recipients
-    subscribed = User.where.not(google_uid: nil).where(newsletter_unsubscribed_at: nil)
+    subscribed = User.where.not(email_verified_at: nil).where(newsletter_unsubscribed_at: nil)
     subscribed.or(User.where(google_email: User.owner_google_emails))
   end
 

@@ -4,7 +4,7 @@ vi:
     source_whole: Bộ Giáo dục Đài Loan — bản ghi âm cả từ
   privacy_google:
     heading: "Đăng nhập bằng Google và dữ liệu của bạn"
-    body: "Tài khoản được tạo khi bạn đăng nhập bằng Google. Ứng dụng không bao giờ hỏi mật khẩu của bạn."
+    body: "Tài khoản được tạo khi bạn đăng nhập bằng Google hoặc bằng mã dùng một lần gửi qua email. Ứng dụng không bao giờ hỏi mật khẩu của bạn."
     signin: "Khi bạn đăng nhập bằng Google, TaiwanCards nhận địa chỉ email, tên và ID tài khoản Google của bạn, cùng một mã truy cập ngắn hạn được lưu ở dạng mã hóa. Các thông tin này chỉ dùng để tạo tài khoản và đăng nhập cho bạn."
     drive: "Nếu bạn bấm riêng nút “Sao lưu vào Google Drive”, Google sẽ xin phép bạn thêm một lần nữa. Sau đó ứng dụng giữ một mã truy cập đã mã hóa: mỗi lần bạn bấm nút, mã này cho phép lưu một tệp sao lưu tiến độ học mới vào Drive của bạn, và đọc các tệp đó khi bạn khôi phục từ chúng."
     limits: "Quyền truy cập giới hạn trong phạm vi drive.file: ứng dụng chỉ chạm tới các tệp do chính nó tạo ra và không thấy được gì khác trên Drive của bạn. Không có sao lưu tự động. Các mã truy cập bị xóa cùng tài khoản của bạn, và bạn có thể thu hồi quyền truy cập của ứng dụng bất cứ lúc nào trên trang quyền của tài khoản Google."
@@ -23,7 +23,7 @@ vi:
     stored:
       heading: "Chúng tôi lưu gì và để làm gì"
       items:
-        - "Tài khoản. Địa chỉ email, tên và ID tài khoản Google của bạn, nhận từ Google khi bạn đăng nhập; ngôn ngữ giao diện và các cài đặt của bạn; múi giờ do trình duyệt của bạn gửi; quốc gia nơi kết nối của bạn xuất phát, theo thông tin từ nhà cung cấp mạng của chúng tôi. Đó là những gì tạo nên một tài khoản."
+        - "Tài khoản. Địa chỉ email của bạn; nếu bạn đăng nhập bằng Google thì thêm tên và ID tài khoản Google, nhận từ Google; ngôn ngữ giao diện và các cài đặt của bạn; múi giờ do trình duyệt của bạn gửi; quốc gia nơi kết nối của bạn xuất phát, theo thông tin từ nhà cung cấp mạng của chúng tôi. Đó là những gì tạo nên một tài khoản."
         - "Học tập. Bộ thẻ của bạn và các văn bản bạn dán vào; mọi lượt ôn cùng thời điểm và thời gian trả lời; những ngày bạn học; câu trả lời và kết quả của bạn trong khóa học, bài tập ngữ pháp và cặp từ, truyện đọc theo cấp độ, đề thi và bài kiểm tra trình độ; kế hoạch ôn thi của bạn. Những dữ liệu này dùng để xếp lịch ôn và cho bạn thấy tiến độ."
         - "Giọng nói. Khi bạn dùng tính năng kiểm tra phát âm, bản ghi âm của bạn được gửi tới máy chủ của chính chúng tôi, được đo tại đó rồi xóa bỏ. Những gì được giữ lại là điểm số và hồ sơ giọng nói, tức là quãng cao độ và các số đo nguyên âm của bạn, để những lần thử sau được chấm theo chính giọng của bạn. Ứng dụng tự đo các số liệu này, không dùng dịch vụ xử lý giọng nói nào bên ngoài. Chúng chỉ được dùng để chấm phát âm, không bao giờ dùng để nhận dạng bạn. Trên một vài tài khoản thử nghiệm mà tác giả lập ra để kiểm tra cách chấm điểm, bản ghi âm được giữ lại để tác giả nghe; chúng bị xóa khi tiến độ được đặt lại hoặc tài khoản bị xóa."
         - "Hoạt động. Những trang mà một tài khoản đã đăng nhập mở ra, cùng những tệp đã tải hoặc in và các tùy chọn đi kèm, lưu trong 30 ngày; và, chừng nào tài khoản còn tồn tại, ngày bạn truy cập lần cuối, số lần truy cập và trang mà từ đó bạn đăng ký. Những dữ liệu này cho tác giả biết phần nào của ứng dụng được dùng."
@@ -49,6 +49,7 @@ vi:
         - "Bản tin: thỉnh thoảng một thư ngắn về những gì mới trong ứng dụng. Một số kỳ bản tin chỉ gửi tới người ở một trình độ nhất định hoặc có một mục tiêu nhất định. Bản tin được bật sẵn, và bạn có thể tắt bản tin trong hồ sơ bất cứ lúc nào. Không có quảng cáo và không có gì từ bên thứ ba."
         - "Liên kết hủy đăng ký trong bất kỳ thư nào sẽ dừng toàn bộ thư của chúng tôi cùng lúc. Hủy đăng ký không thay đổi gì khác trong tài khoản của bạn."
         - "Liên kết trong thư dẫn vào ứng dụng sẽ đăng nhập cho bạn trên thiết bị đó: chỉ một lần và trong vòng 30 ngày. Đừng chuyển tiếp những thư như vậy."
+        - "Mã đăng nhập: nếu bạn đăng nhập bằng email, chúng tôi gửi một mã dùng một lần, có hiệu lực trong 15 phút. Địa chỉ email và một bản sao được bảo vệ của mã được giữ trong một ngày để giới hạn số lần yêu cầu, sau đó bị xóa."
         - "Chúng tôi ghi lại thời điểm mỗi thư được gửi cho bạn, lần đầu bạn bấm một liên kết trong thư và bạn đã bấm bao nhiêu lần, cũng như thời điểm bạn hủy đăng ký. Nếu thư không gửi được, thông báo lỗi của máy chủ thư được giữ lại. Việc mở thư không bị theo dõi: thư không chứa điểm ảnh theo dõi."
     donation:
       heading: "Nút ủng hộ"
@@ -68,7 +69,7 @@ vi:
       heading: "Lưu trữ trong bao lâu"
       items:
         - "Dữ liệu tài khoản và dữ liệu học tập: cho tới khi bạn xóa tài khoản."
-        - "Hoạt động theo từng trang: 30 ngày. Bài kiểm tra trình độ của khách: một ngày. Mã băm địa chỉ mạng của một lượt quét ảnh: khoảng 24 giờ. Bộ đếm giới hạn tần suất yêu cầu theo địa chỉ IP: tối đa 14 ngày."
+        - "Hoạt động theo từng trang: 30 ngày. Bài kiểm tra trình độ của khách: một ngày. Mã băm địa chỉ mạng của một lượt quét ảnh: khoảng 24 giờ. Bộ đếm giới hạn tần suất yêu cầu theo địa chỉ IP: tối đa 14 ngày. Mã đăng nhập gửi qua email: một ngày."
         - "Nhật ký thư: giữ không thời hạn, để thống kê. Khi tài khoản bị xóa, nhật ký này không còn địa chỉ email, liên kết với tài khoản, thông báo của máy chủ thư và múi giờ."
         - "Nhật ký máy chủ tại nhà cung cấp dịch vụ lưu trữ: tối đa 30 ngày. Bản sao lưu cơ sở dữ liệu: tối đa 7 ngày, nên dữ liệu đã xóa có thể còn trong bản sao lưu trong khoảng thời gian đó."
         - "Tệp sao lưu trên Google Drive của chính bạn do bạn tự xóa."
@@ -104,7 +105,7 @@ vi:
     account:
       heading: "Tài khoản của bạn"
       items:
-        - "Tài khoản được tạo khi bạn đăng nhập bằng Google. Mỗi tài khoản dành cho một người."
+        - "Tài khoản được tạo khi bạn đăng nhập bằng Google hoặc bằng mã gửi qua email. Mỗi tài khoản dành cho một người."
         - "Liên kết trong thư của chúng tôi có thể đăng nhập cho bạn, vì vậy đừng chuyển tiếp những thư như vậy, và đừng để người khác dùng tài khoản của bạn."
         - "Bạn phải từ đủ 13 tuổi trở lên. Nếu bạn chưa đủ 18 tuổi, bạn cần được cha mẹ hoặc người giám hộ cho phép."
         - "Bạn có thể xóa tài khoản bất cứ lúc nào: Hồ sơ → Sao lưu → Xóa tài khoản."
@@ -1164,7 +1165,7 @@ vi:
   newsletters:
     mail:
       from_name: 丹丹 từ TaiwanCards
-      why: Bạn nhận được thư này vì đã đăng nhập TaiwanCards bằng Google.
+      why: Bạn nhận được thư này vì bạn có tài khoản TaiwanCards.
       promise: Chúng tôi viết nhiều nhất một hoặc hai lần mỗi tháng và chỉ về những gì mới trong ứng dụng. Không quảng cáo, và địa chỉ của bạn không bao giờ bị bán hay trao cho ai để quảng cáo.
       unsubscribe: Hủy đăng ký mọi email
       settings: Cài đặt email
@@ -1184,7 +1185,7 @@ vi:
       hint: Nhiều nhất một hoặc hai lần mỗi tháng, chỉ về những gì mới. Không quảng cáo.
     admin:
       title: Bản tin
-      lede: "Người nhận: mọi người đã đăng nhập bằng Google và chưa hủy đăng ký, cộng với chính bạn. Hiện có %{en} người đọc tiếng Anh, %{ru} người đọc tiếng Nga, %{vi} người đọc tiếng Việt, %{de} người đọc tiếng Đức, %{id} người đọc tiếng Indonesia và %{ja} người đọc tiếng Nhật. Mỗi người nhận bản theo ngôn ngữ giao diện của mình."
+      lede: "Người nhận: mọi người có tài khoản và chưa hủy đăng ký, cộng với chính bạn. Hiện có %{en} người đọc tiếng Anh, %{ru} người đọc tiếng Nga, %{vi} người đọc tiếng Việt, %{de} người đọc tiếng Đức, %{id} người đọc tiếng Indonesia và %{ja} người đọc tiếng Nhật. Mỗi người nhận bản theo ngôn ngữ giao diện của mình."
       new: Bản tin mới
       empty: Chưa có bản tin nào.
       draft: Bản nháp
@@ -1580,7 +1581,7 @@ vi:
     link_copied: "Đã sao chép liên kết"
     live: "Luôn mở phiên bản hiện tại"
     revoke_confirm: "Thu hồi liên kết này? Sẽ không ai mở được nữa. Nếu chia sẻ lại, bạn sẽ có liên kết mới."
-    guest_hint: "Đăng nhập bằng Google để thêm một bản sao vào bộ thẻ của bạn. Chưa có tài khoản? Chính nút đó cũng sẽ tạo tài khoản cho bạn."
+    guest_hint: "Hãy đăng nhập để thêm một bản sao vào bộ thẻ của bạn. Chưa có tài khoản? Lần đăng nhập đầu tiên sẽ tạo tài khoản cho bạn."
     sign_in_to_take: "Đăng nhập và nhận về"
     sample_more:
       other: "và %{count} thẻ nữa"
@@ -1824,7 +1825,7 @@ vi:
     data_excluded: "Không được xuất: nhật ký truy cập trang và mã truy cập Google — cả hai đều không phải tiến độ học."
     export_full: Tải xuống toàn bộ dữ liệu của tôi
     mobile_tabs: Thanh dưới cùng trên điện thoại
-    google_backup_hint: Kết nối tài khoản Google để đăng nhập chỉ bằng một lần chạm. Sao lưu Drive là một bước riêng, bạn có thể làm sau ở tab sao lưu.
+    google_backup_hint: "Bạn đang đăng nhập bằng mã gửi qua email. Hãy kết nối Google để đăng nhập chỉ bằng một lần chạm; sao lưu lên Google Drive cũng cần Google. Không có Google, bạn vẫn sao lưu ra tệp được ở tab sao lưu."
     security: Truy cập
     save_failed: Chưa lưu
     saved: Đã lưu
@@ -1889,7 +1890,30 @@ vi:
       vertical: Dọc, từ trên xuống, các cột từ phải sang trái
     email_locked: Không thể đổi email.
     continue_google: Tiếp tục với Google
-    google_only_note: Tài khoản được tạo khi bạn đăng nhập lần đầu. Không cần đăng ký riêng và không có mật khẩu.
+    sign_in_note: "Tài khoản được tạo khi bạn đăng nhập lần đầu. Không cần đăng ký riêng và không có mật khẩu."
+    drive_needs_google: "Bạn đăng nhập bằng email nên chưa thể sao lưu lên Google Drive. Nút bên dưới sẽ kết nối tài khoản Google và Drive trong một bước; sau đó bạn cũng có thể đăng nhập bằng Google. Sao lưu ra tệp thì không cần Google."
+    google_taken: "Tài khoản Google này đã được liên kết với một tài khoản TaiwanCards khác."
+    code:
+      open: "Đăng nhập bằng email, không cần Google"
+      send: "Gửi mã đăng nhập qua email"
+      title: "Nhập mã trong email"
+      sent: "Chúng tôi đã gửi mã gồm 6 chữ số tới %{email}. Nếu sau một phút vẫn chưa thấy, hãy xem thư mục spam."
+      field: "Mã"
+      submit: "Đăng nhập"
+      resend: "Gửi mã mới"
+      other: "Dùng email khác"
+      invalid_email: "Địa chỉ này không giống email. Hãy kiểm tra rồi thử lại."
+      busy: "Hiện chưa thể đăng nhập bằng email. Hãy đăng nhập bằng Google hoặc thử lại sau."
+      wait: "Mã vừa được gửi. Một phút nữa bạn có thể yêu cầu mã mới."
+      limit: "Hôm nay đã gửi quá nhiều mã tới địa chỉ này. Hãy dùng mã mới nhất, đăng nhập bằng Google hoặc thử lại vào ngày mai."
+      wrong: "Mã không đúng hoặc đã hết hiệu lực. Chỉ mã trong email mới nhất là dùng được; nếu cần, hãy yêu cầu mã mới."
+      too_fast: "Bạn đã thử quá nhiều lần. Hãy đợi vài phút rồi thử lại."
+      mail:
+        subject: "%{code} là mã đăng nhập TaiwanCards của bạn"
+        lead: "Mã đăng nhập TaiwanCards của bạn:"
+        valid:
+          other: "Mã chỉ dùng được một lần, trong %{count} phút."
+        ignore: "Nếu bạn không yêu cầu mã này, hãy bỏ qua email: không có mã thì không ai đăng nhập được vào tài khoản của bạn."
     terms_note_html: Khi đăng nhập, bạn chấp nhận %{terms}. %{privacy} giải thích những gì được lưu và vì sao.
     google: Tài khoản Google
     link_google: Kết nối Google

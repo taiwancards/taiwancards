@@ -1,3 +1,5 @@
+- terms_link = "underline underline-offset-2 hover:text-foreground"
+
 .mx-auto.mt-10.max-w-md.space-y-6 class="md:mt-14"
   .text-center
     .text-2xl.font-bold.tracking-tight
@@ -7,7 +9,10 @@
 
   .space-y-4.rounded-2xl.border.border-border.bg-card.p-6.shadow-sm
     = render "shared/google_button"
-    p.text-center.text-xs.leading-relaxed.text-muted-foreground = t("auth.google_only_note")
+    p#sign-in-terms.text-center.text-xs.leading-relaxed.text-muted-foreground
+      = t("auth.terms_note_html", terms: link_to(t("terms.title"), terms_path, class: terms_link), privacy: link_to(t("privacy.title"), privacy_path, class: terms_link))
+    p.text-center.text-xs.leading-relaxed.text-muted-foreground = t("auth.sign_in_note")
+    = render "sessions/email_code"
 
   .grid.gap-3 class="sm:grid-cols-2"
     - %w[open account].each do |part|

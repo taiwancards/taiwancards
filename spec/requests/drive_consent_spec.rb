@@ -60,6 +60,21 @@ RSpec.describe "Google Drive consent" do
     expect(response.body).not_to(include(I18n.t("auth.drive_backup")))
   end
 
+  it "tells an account that signs in by email that Drive needs Google, and links both in one step" do
+    current_user.reload.update!(google_uid: nil, google_email: nil)
+
+    get("/profile/backup")
+
+    expect(response.body).to(include(CGI.escapeHTML(I18n.t("auth.drive_needs_google"))))
+    expect(response.body).not_to(include(CGI.escapeHTML(I18n.t("auth.drive_connect_hint"))))
+
+    mock_google(scope: "openid email profile #{User::DRIVE_SCOPE}")
+    get("/auth/google_oauth2/callback")
+
+    expect(current_user.reload).to(have_attributes(google_uid: "drive-guid", drive_linked?: true))
+    expect(response).to(redirect_to(profile_backup_path))
+  end
+
   it "shows the backup buttons once Drive is granted" do
     grant_drive
 

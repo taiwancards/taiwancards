@@ -1,6 +1,8 @@
 # frozen_string_literal: true
 
 class OmniauthCallbacksController < ApplicationController
+  include Admitting
+
   SIGN_IN = "sign_in"
 
   allow_unauthenticated_access
@@ -10,6 +12,8 @@ class OmniauthCallbacksController < ApplicationController
     return redirect_to(login_path, alert: t("auth.oauth_failed")) if auth.blank?
 
     if authenticated? && !signing_in?
+      return redirect_to(profile_path, alert: t("auth.google_taken")) if google_taken?(auth)
+
       current_user.link_google!(auth)
       return redirect_to(profile_backup_path, notice: t("auth.drive_connected")) if current_user.drive_linked?
 
@@ -17,22 +21,7 @@ class OmniauthCallbacksController < ApplicationController
     else
       remember_return_path(path_behind_gate(request.env["omniauth.origin"]))
       existing = User.known_to_google(auth).present?
-      user = User.for_google(auth, locale: interface_locale)
-      user.update!(signup_from: signup_source) unless existing
-      return_path = take_return_path
-      guest_test = session.delete(PlacementTestsController::GUEST_TEST)
-      reset_session
-      start_new_session_for(user)
-      PlacementTest.adopt(guest_test, user)
-      unless existing
-        session[:fresh_account] = true
-        door = Onboarding::Entry.door_behind(return_path)
-        Onboarding::Entry.admit(user, door:)
-      end
-
-      language = existing ? user.locale : interface_locale
-      notice = t(existing ? "auth.signed_in" : "auth.signed_up", locale: language)
-      redirect_to(return_path || desk_path(locale: language), notice:)
+      admit(User.for_google(auth, locale: interface_locale), created: !existing)
     end
   rescue StandardError => e
     Rails.logger.error("google_oauth2 callback failed: #{e.class}: #{e.message}")
@@ -66,8 +55,9 @@ class OmniauthCallbacksController < ApplicationController
     own_path?(origin) ? origin : desk_path
   end
 
-  def signup_source
-    path = session[:return_to].presence || referring_path
-    path && StoredPath.clip(Locales.strip(path.split("?").first), PageView::PATH_LIMIT)
+  def google_taken?(auth)
+    others = User.where.not(id: current_user.id)
+    address = auth.info.email.to_s.downcase.presence
+    others.exists?(google_uid: auth.uid) || (address.present? && others.exists?(email: address))
   end
 end

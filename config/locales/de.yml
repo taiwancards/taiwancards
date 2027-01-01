@@ -4,7 +4,7 @@ de:
     source_whole: MOE – Aufnahme des ganzen Wortes
   privacy_google:
     heading: "Anmeldung mit Google und deine Daten"
-    body: "Ein Konto entsteht, wenn du dich mit Google anmeldest. Die App fragt dich nie nach einem Passwort."
+    body: "Ein Konto entsteht, wenn du dich mit Google oder mit einem einmaligen Code per E-Mail anmeldest. Die App fragt dich nie nach einem Passwort."
     signin: "Wenn du dich mit Google anmeldest, erhält TaiwanCards deine E-Mail-Adresse, deinen Namen und deine Google-Konto-ID, dazu ein kurzlebiges Zugriffstoken, das verschlüsselt gespeichert wird. Sie dienen nur dazu, dein Konto anzulegen und dich anzumelden."
     drive: "Wenn du eigens auf „In Google Drive sichern“ drückst, bittet Google dich noch einmal um deine Einwilligung. Die App bewahrt dann ein verschlüsseltes Token auf. Damit legt sie bei jedem Druck auf den Button eine neue Sicherungsdatei deines Lernfortschritts in deinem Drive an und liest diese Dateien, wenn du aus ihnen wiederherstellst."
     limits: "Der Zugriff ist auf die Berechtigung drive.file beschränkt: Die App erreicht nur Dateien, die sie selbst angelegt hat, und sieht sonst nichts in deinem Drive. Eine Sicherung entsteht nie automatisch. Die Tokens werden zusammen mit deinem Konto gelöscht, und du kannst der App den Zugriff jederzeit auf der Berechtigungsseite deines Google-Kontos entziehen."
@@ -23,7 +23,7 @@ de:
     stored:
       heading: "Was gespeichert wird und wozu"
       items:
-        - "Konto. Deine E-Mail-Adresse, dein Name und deine Google-Konto-ID, die wir bei der Anmeldung von Google erhalten; deine Oberflächensprache und deine Einstellungen; deine Zeitzone, die dein Browser übermittelt; das Land, aus dem deine Verbindung kommt, wie es unser Netzwerkanbieter meldet. Daraus besteht ein Konto."
+        - "Konto. Deine E-Mail-Adresse; wenn du dich mit Google anmeldest, auch dein Name und deine Google-Konto-ID, die wir von Google erhalten; deine Oberflächensprache und deine Einstellungen; deine Zeitzone, die dein Browser übermittelt; das Land, aus dem deine Verbindung kommt, wie es unser Netzwerkanbieter meldet. Daraus besteht ein Konto."
         - "Lernen. Deine Stapel und die Texte, die du einfügst; jede Wiederholung mit Datum und Dauer; die Tage, an denen du gelernt hast; deine Antworten und Ergebnisse im Kurs, in den Übungen zu Grammatik und Wortpaaren, in der Stufenlektüre, in den TOCFL-Prüfungen und im Einstufungstest; dein Prüfungsplan. Damit werden deine Wiederholungen geplant und dein Fortschritt angezeigt."
         - "Stimme. Wenn du deine Aussprache prüfen lässt, geht deine Aufnahme an unseren eigenen Server, wird dort vermessen und danach verworfen. Gespeichert bleiben die Ergebnisse und ein Stimmprofil, also dein Tonhöhenumfang und Messwerte deiner Vokale, damit spätere Versuche an deiner eigenen Stimme gemessen werden. Die App misst selbst, ein externer Sprachdienst ist nicht beteiligt. Ergebnisse und Stimmprofil dienen nur der Bewertung deiner Aussprache, nie dazu, dich zu identifizieren. Bei den wenigen Testkonten, die der Betreiber anlegt, um die Bewertung zu überprüfen, werden Aufnahmen aufbewahrt, damit er sie anhören kann; sie werden entfernt, wenn der Fortschritt zurückgesetzt oder das Konto gelöscht wird."
         - "Aktivität. Welche Seiten ein angemeldetes Konto geöffnet und welche Dateien es mit welchen Einstellungen heruntergeladen oder gedruckt hat, 30 Tage lang; außerdem, solange das Konto besteht, das Datum deines letzten Besuchs, die Zahl deiner Besuche und die Seite, von der aus du dein Konto angelegt hast. Daran sieht der Betreiber, welche Teile der App genutzt werden."
@@ -49,6 +49,7 @@ de:
         - "Newsletter: hin und wieder eine kurze Nachricht über Neues in der App. Manche Ausgaben gehen nur an Personen auf einer bestimmten Stufe oder mit einem bestimmten Ziel. Er ist standardmäßig eingeschaltet, und du kannst ihn jederzeit in deinem Profil ausschalten. Er enthält keine Werbung und nichts von Dritten."
         - "Der Link zum Abbestellen in jeder E-Mail bestellt alle unsere E-Mails auf einmal ab. Sonst ändert das Abbestellen nichts an deinem Konto."
         - "Ein Link in einer E-Mail, der die App öffnet, meldet dich auf diesem Gerät an: einmal und innerhalb von 30 Tagen. Leite solche E-Mails nicht weiter."
+        - "Anmeldecodes: Wenn du dich per E-Mail anmeldest, schicken wir dir einen einmaligen Code, der 15 Minuten gilt. Deine Adresse und eine geschützte Kopie des Codes bewahren wir einen Tag auf, um die Zahl der Anfragen zu begrenzen, und löschen sie dann."
         - "Wir halten fest, wann dir jede E-Mail geschickt wurde, wann du zum ersten Mal einem ihrer Links gefolgt bist und wie oft, und wann du abbestellt hast. Lässt sich eine E-Mail nicht zustellen, wird die Fehlermeldung des Mailservers aufbewahrt. Ob du eine E-Mail öffnest, wird nicht erfasst: Die E-Mails enthalten keine Zählpixel."
     donation:
       heading: "Spendenbutton"
@@ -68,7 +69,7 @@ de:
       heading: "Speicherdauer"
       items:
         - "Konto- und Lerndaten: bis du das Konto löschst."
-        - "Aktivität Seite für Seite: 30 Tage. Einstufungstest eines Gastes: ein Tag. Netzwerk-Fingerabdruck eines Scans: etwa 24 Stunden. Zähler, die Anfragen pro IP-Adresse begrenzen: bis zu 14 Tage."
+        - "Aktivität Seite für Seite: 30 Tage. Einstufungstest eines Gastes: ein Tag. Netzwerk-Fingerabdruck eines Scans: etwa 24 Stunden. Zähler, die Anfragen pro IP-Adresse begrenzen: bis zu 14 Tage. Anmeldecodes per E-Mail: ein Tag."
         - "Das Protokoll der E-Mails: ohne zeitliche Begrenzung, für die Statistik. Wird ein Konto gelöscht, verliert das Protokoll die Adresse, die Verbindung zum Konto, die Meldung des Mailservers und die Zeitzone."
         - "Server-Protokolle bei unserem Hoster: bis zu 30 Tage. Datenbank-Sicherungen: bis zu 7 Tage; so lange können gelöschte Daten noch in einer Sicherung stehen."
         - "Eine Sicherungsdatei in deinem eigenen Google Drive löschst du selbst."
@@ -104,7 +105,7 @@ de:
     account:
       heading: "Dein Konto"
       items:
-        - "Ein Konto entsteht, wenn du dich mit Google anmeldest. Ein Konto pro Person."
+        - "Ein Konto entsteht, wenn du dich mit Google oder mit einem Code per E-Mail anmeldest. Ein Konto pro Person."
         - "Ein Link in einer unserer E-Mails kann dich anmelden; leite solche E-Mails deshalb nicht weiter, und lass niemand anderen dein Konto nutzen."
         - "Du musst mindestens 13 Jahre alt sein. Wenn du unter 18 bist, brauchst du die Einwilligung deiner Eltern oder einer anderen erziehungsberechtigten Person."
         - "Du kannst dein Konto jederzeit löschen: Profil → Sicherungen → Konto löschen."
@@ -1152,7 +1153,7 @@ de:
   newsletters:
     mail:
       from_name: 丹丹 von TaiwanCards
-      why: Du bekommst diese E-Mail, weil du dich mit Google bei TaiwanCards angemeldet hast.
+      why: Du bekommst diese E-Mail, weil du ein Konto bei TaiwanCards hast.
       promise: Wir schreiben höchstens ein- oder zweimal im Monat und nur über Neues in der App. Keine Werbung, und deine Adresse wird nie verkauft oder für Werbung an andere weitergegeben.
       unsubscribe: Alle E-Mails abbestellen
       settings: E-Mail-Einstellungen
@@ -1172,7 +1173,7 @@ de:
       hint: Höchstens ein- oder zweimal im Monat, nur Neues. Keine Werbung.
     admin:
       title: Newsletter
-      lede: "Empfänger: alle, die sich mit Google angemeldet und nicht abbestellt haben, und immer du selbst. Derzeit %{en} auf Englisch, %{ru} auf Russisch, %{vi} auf Vietnamesisch, %{de} auf Deutsch, %{id} auf Indonesisch und %{ja} auf Japanisch. Alle bekommen die Fassung in ihrer Oberflächensprache."
+      lede: "Empfänger: alle mit einem Konto, die nicht abbestellt haben, und immer du selbst. Derzeit %{en} auf Englisch, %{ru} auf Russisch, %{vi} auf Vietnamesisch, %{de} auf Deutsch, %{id} auf Indonesisch und %{ja} auf Japanisch. Alle bekommen die Fassung in ihrer Oberflächensprache."
       new: Neuer Newsletter
       empty: Noch keine Newsletter.
       draft: Entwurf
@@ -1579,7 +1580,7 @@ de:
     link_copied: "Link kopiert"
     live: "Öffnet immer die aktuelle Fassung"
     revoke_confirm: "Link zurückziehen? Er funktioniert dann für niemanden mehr. Wenn du neu teilst, entsteht ein neuer Link."
-    guest_hint: "Melde dich mit Google an, dann landet eine Kopie bei deinen Stapeln. Noch kein Konto? Derselbe Button legt eins an."
+    guest_hint: "Melde dich an, dann landet eine Kopie bei deinen Stapeln. Noch kein Konto? Die Anmeldung legt eins an."
     sign_in_to_take: "Anmelden und übernehmen"
     sample_more:
       one: "und %{count} weitere Karte"
@@ -1827,7 +1828,7 @@ de:
     data_excluded: "Nicht im Export: das Protokoll deiner Seitenaufrufe und deine Google-Tokens – beides gehört nicht zum Lernfortschritt."
     export_full: Alle meine Daten herunterladen
     mobile_tabs: Untere Leiste auf dem Handy
-    google_backup_hint: Verbinde dein Google-Konto, dann meldest du dich mit einem Tippen an. Die Sicherung in Google Drive ist ein eigener Schritt, den du später im Tab „Sicherungen“ machen kannst.
+    google_backup_hint: "Du meldest dich mit einem Code per E-Mail an. Verbinde dein Google-Konto, dann meldest du dich mit einem Tippen an; auch die Sicherung in Google Drive braucht es. Ohne Google funktioniert die Sicherung als Datei im Tab „Sicherungen“ trotzdem."
     security: Zugang
     save_failed: Nicht gespeichert
     saved: Gespeichert
@@ -1892,7 +1893,31 @@ de:
       vertical: Senkrecht, von oben nach unten, Spalten von rechts nach links
     email_locked: Die E-Mail-Adresse lässt sich nicht ändern.
     continue_google: Mit Google anmelden
-    google_only_note: Dein Konto entsteht bei der ersten Anmeldung. Es gibt keine eigene Registrierung und kein Passwort.
+    sign_in_note: "Dein Konto entsteht bei der ersten Anmeldung. Es gibt keine eigene Registrierung und kein Passwort."
+    drive_needs_google: "Du meldest dich per E-Mail an, deshalb ist die Sicherung in Google Drive noch nicht verfügbar. Der Button unten verbindet dein Google-Konto und Drive in einem Schritt; danach kannst du dich auch mit Google anmelden. Die Sicherung als Datei geht auch ohne Google."
+    google_taken: "Dieses Google-Konto ist schon mit einem anderen TaiwanCards-Konto verbunden."
+    code:
+      open: "Per E-Mail anmelden, ohne Google"
+      send: "Anmeldecode per E-Mail schicken"
+      title: "Gib den Code aus der E-Mail ein"
+      sent: "Wir haben einen sechsstelligen Code an %{email} geschickt. Ist er nach einer Minute nicht da, schau im Spam-Ordner nach."
+      field: "Code"
+      submit: "Anmelden"
+      resend: "Neuen Code schicken"
+      other: "Andere Adresse"
+      invalid_email: "Das sieht nicht nach einer E-Mail-Adresse aus. Prüf sie und versuch es noch einmal."
+      busy: "Die Anmeldung per E-Mail ist gerade nicht verfügbar. Melde dich mit Google an oder versuch es später noch einmal."
+      wait: "Ein Code wurde gerade verschickt. Einen neuen kannst du in einer Minute anfordern."
+      limit: "An diese Adresse gingen heute zu viele Codes. Nimm den neuesten, melde dich mit Google an oder versuch es morgen."
+      wrong: "Der Code stimmt nicht oder gilt nicht mehr. Gültig ist nur der Code aus der neuesten E-Mail; fordere bei Bedarf einen neuen an."
+      too_fast: "Zu viele Versuche. Warte ein paar Minuten und versuch es dann noch einmal."
+      mail:
+        subject: "%{code} ist dein Anmeldecode für TaiwanCards"
+        lead: "Dein Code für die Anmeldung bei TaiwanCards:"
+        valid:
+          one: "Er gilt nur einmal und %{count} Minute lang."
+          other: "Er gilt nur einmal und %{count} Minuten lang."
+        ignore: "Wenn du ihn nicht angefordert hast, ignoriere diese E-Mail: Ohne den Code kann sich niemand bei deinem Konto anmelden."
     terms_note_html: Mit der Anmeldung akzeptierst du die %{terms}. Was gespeichert wird und warum, erklärt die %{privacy}.
     google: Google-Konto
     link_google: Google verbinden

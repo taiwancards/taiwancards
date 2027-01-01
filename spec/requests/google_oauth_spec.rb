@@ -148,6 +148,29 @@ RSpec.describe "Google OAuth", :no_auth do
     expect(user.reload.google_uid).to(eq("guid-3"))
   end
 
+  it "refuses to link a Google account that already belongs to another account" do
+    create(:user, google_uid: "guid-taken", email: "taken@example.com")
+    user = sign_in(create(:user))
+    mock_google(email: "taken@example.com", uid: "guid-taken")
+
+    get("/auth/google_oauth2/callback")
+
+    expect(response).to(redirect_to(profile_path))
+    expect(flash[:alert]).to(eq(I18n.t("auth.google_taken")))
+    expect(user.reload.google_uid).not_to(eq("guid-taken"))
+  end
+
+  it "refuses to link a Google account whose address is another account's sign-in address" do
+    create(:user, email: "other.person@example.com", google_uid: nil)
+    user = sign_in(create(:user))
+    mock_google(email: "other.person@example.com", uid: "guid-fresh")
+
+    get("/auth/google_oauth2/callback")
+
+    expect(flash[:alert]).to(eq(I18n.t("auth.google_taken")))
+    expect(user.reload.google_uid).not_to(eq("guid-fresh"))
+  end
+
   it "redirects to login instead of 500 when saving the Google account raises" do
     allow(User).to(receive(:for_google).and_raise(ActiveRecord::RecordNotUnique.new("duplicate key")))
     mock_google(email: "racy@example.com", uid: "guid-4")

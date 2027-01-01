@@ -126,6 +126,9 @@ Rails.application.routes.draw do
 
     get("login", to: "sessions#new")
     get("login/examples", to: "sessions#examples", as: :login_examples)
+    get("login/code", to: "sign_in_codes#show", as: :login_code)
+    post("login/code", to: "sign_in_codes#create")
+    post("login/code/verify", to: "sign_in_codes#verify", as: :login_code_verify)
     delete("logout", to: "sessions#destroy")
 
     get("licenses", to: "pages#licenses")

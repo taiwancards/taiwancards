@@ -3,7 +3,7 @@ id:
     lede: "Mulai dari keperluanmu sendiri. Melihat-lihat tidak perlu akun; kamu baru masuk kalau ada yang perlu disimpan."
     use_example: "Pakai contoh"
     example_title: "Yang kamu dapat"
-    handover_note: "Setelah ini kamu masuk dengan Google, cukup sekali. Sampai saat itu teksmu disimpan di browser ini, dan begitu kamu kembali semuanya sudah siap tanpa perlu menempel ulang."
+    handover_note: "Setelah ini kamu masuk, cukup sekali: lewat Google atau dengan kode yang dikirim ke emailmu. Sampai saat itu teksmu disimpan di browser ini, dan begitu kamu kembali semuanya sudah siap tanpa perlu menempel ulang."
     open_tool: "Buka alatnya"
     home:
       title: "Mulai di sini"

@@ -4,6 +4,7 @@ module MailSettings
   DEFAULT_PORT = 587
   DEFAULT_DAILY_LIMIT = 100
   DEFAULT_REMINDER_RESERVE = 20
+  DEFAULT_SIGN_IN_LIMIT = 30
   LOCAL_FROM_ADDRESS = "newsletter@example.com"
 
   module_function
@@ -41,6 +42,8 @@ module MailSettings
   def daily_limit = integer("NEWSLETTER_DAILY_LIMIT", DEFAULT_DAILY_LIMIT)
 
   def reminder_reserve = integer("NEWSLETTER_REMINDER_RESERVE", DEFAULT_REMINDER_RESERVE)
+
+  def sign_in_daily_limit = integer("SIGN_IN_DAILY_LIMIT", DEFAULT_SIGN_IN_LIMIT)
 
   def ready?
     Rails.env.local? || [ENV.fetch("SMTP_ADDRESS", nil), ENV.fetch("MAIL_FROM_ADDRESS", nil),

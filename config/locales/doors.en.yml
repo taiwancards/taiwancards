@@ -3,7 +3,7 @@ en:
     lede: "Start with your own task. Looking around needs no account; you sign in only when there is something to save."
     use_example: "Use the example"
     example_title: "What you get"
-    handover_note: "Next you sign in with Google, once. Until then your text stays in this browser, and when you are back it is ready without a second paste."
+    handover_note: "Next you sign in, once: with Google or with a code sent to your email. Until then your text stays in this browser, and when you are back it is ready without a second paste."
     open_tool: "Open the tool"
     home:
       title: "Start here"

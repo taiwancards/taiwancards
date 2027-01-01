@@ -8,7 +8,7 @@ section#mail.scroll-mt-28.rounded-2xl.border.border-border.bg-card.p-5.space-y-4
     = render "profiles/saved_badge"
 
   = form_with model: @user, url: profile_path, method: :patch, class: "group space-y-4", data: {action: "change->autosave#save"} do |form|
-    - if @user.google_linked?
+    - if @user.verified?
       label.flex.cursor-pointer.items-start.gap-2.text-sm
         = form.check_box :newsletter, class: "mt-0.5 size-4"
         span

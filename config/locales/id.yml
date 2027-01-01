@@ -4,7 +4,7 @@ id:
     source_whole: MOE — rekaman satu kata utuh
   privacy_google:
     heading: "Masuk dengan Google dan datamu"
-    body: "Akun dibuat dengan masuk lewat Google. Aplikasi tidak pernah meminta kata sandi darimu."
+    body: "Akun dibuat dengan masuk lewat Google atau dengan kode sekali pakai yang dikirim ke emailmu. Aplikasi tidak pernah meminta kata sandi darimu."
     signin: "Saat kamu masuk dengan Google, TaiwanCards menerima alamat email, nama, dan ID akun Google-mu, beserta token akses berumur pendek yang disimpan dalam bentuk terenkripsi. Semua itu hanya dipakai untuk membuat akunmu dan agar kamu bisa masuk."
     drive: "Jika kamu secara terpisah menekan “Cadangkan ke Google Drive”, Google meminta izinmu sekali lagi. Setelah itu aplikasi menyimpan token terenkripsi yang memungkinkannya menyimpan file cadangan baru berisi progres belajarmu ke Drive-mu setiap kali kamu menekan tombol itu, dan membaca file-file tersebut saat kamu memulihkan progres darinya."
     limits: "Akses dibatasi pada cakupan drive.file: aplikasi hanya bisa menjangkau file yang dibuatnya sendiri dan tidak bisa melihat apa pun selain itu di Drive-mu. Cadangan tidak pernah dibuat otomatis. Token-token itu dihapus bersama akunmu, dan kamu bisa mencabut akses aplikasi kapan saja di halaman izin akun Google-mu."
@@ -23,7 +23,7 @@ id:
     stored:
       heading: "Apa yang disimpan, dan untuk apa"
       items:
-        - "Akun. Alamat email, nama, dan ID akun Google-mu, yang kami terima dari Google saat kamu masuk; bahasa antarmuka dan pengaturanmu; zona waktumu, yang dikirim oleh browsermu; negara asal koneksimu, sebagaimana dilaporkan oleh penyedia jaringan kami. Itulah isi sebuah akun."
+        - "Akun. Alamat emailmu; jika kamu masuk lewat Google, juga nama dan ID akun Google-mu, yang kami terima dari Google; bahasa antarmuka dan pengaturanmu; zona waktumu, yang dikirim oleh browsermu; negara asal koneksimu, sebagaimana dilaporkan oleh penyedia jaringan kami. Itulah isi sebuah akun."
         - "Belajar. Dek dan teks yang kamu tempelkan; setiap pengulangan beserta tanggal dan durasinya; hari-hari kamu belajar; jawaban dan hasilmu di kursus, latihan tata bahasa dan pasangan kata, bacaan bertingkat, soal ujian, dan tes penempatan; rencana ujianmu. Data ini dipakai untuk menjadwalkan pengulanganmu dan menunjukkan progresmu."
         - "Suara. Saat kamu memakai cek pelafalan, rekamanmu dikirim ke server kami sendiri, diukur di sana, lalu dibuang. Yang disimpan hanyalah skor dan profil suara, yaitu rentang tinggi suaramu dan hasil pengukuran vokalmu, supaya percobaan berikutnya dinilai berdasarkan suaramu sendiri. Aplikasi mengukurnya sendiri: tidak ada layanan pengolahan suara dari luar yang terlibat. Data ini hanya dipakai untuk menilai pelafalan, tidak pernah untuk mengidentifikasi dirimu. Pada beberapa akun uji yang disiapkan pembuat aplikasi untuk memeriksa penilaian, rekaman disimpan agar bisa didengarkan oleh pembuat aplikasi; rekaman itu dihapus saat progres diatur ulang atau akun dihapus."
         - "Aktivitas. Halaman mana saja yang dibuka oleh akun yang sedang masuk, serta file mana yang diunduh atau dicetak dan dengan pengaturan apa, disimpan selama 30 hari; serta, selama akun masih ada, tanggal kunjungan terakhirmu, jumlah kunjunganmu, dan halaman tempat kamu mendaftar. Dari sini pembuat aplikasi tahu bagian aplikasi mana yang dipakai."
@@ -49,6 +49,7 @@ id:
         - "Buletin: sesekali, kabar tentang hal baru di aplikasi. Sebagian edisi hanya dikirim kepada orang di level tertentu atau dengan tujuan tertentu. Buletin aktif secara bawaan, dan kamu bisa mematikannya di profilmu kapan saja. Isinya tanpa iklan dan tanpa apa pun dari pihak ketiga."
         - "Tautan berhenti berlangganan di email mana pun langsung menghentikan semua email dari kami. Berhenti berlangganan tidak mengubah apa pun lainnya di akunmu."
         - "Tautan di email yang membuka aplikasi akan memasukkanmu ke akun di perangkat itu: hanya sekali, dan dalam 30 hari. Jangan teruskan email seperti itu kepada orang lain."
+        - "Kode masuk: jika kamu masuk lewat email, kami mengirim kode sekali pakai yang berlaku 15 menit. Alamatmu dan salinan kode yang dilindungi kami simpan selama satu hari untuk membatasi jumlah permintaan, lalu kami hapus."
         - "Kami mencatat kapan setiap email dikirim kepadamu, kapan kamu pertama kali membuka salah satu tautannya dan berapa kali kamu membukanya, serta kapan kamu berhenti berlangganan. Jika email tidak bisa terkirim, pesan galat dari server email disimpan. Pembukaan email tidak dilacak: email tidak berisi piksel pelacak."
     donation:
       heading: "Tombol donasi"
@@ -68,7 +69,7 @@ id:
       heading: "Berapa lama data disimpan"
       items:
         - "Data akun dan data belajar: sampai kamu menghapus akun."
-        - "Aktivitas per halaman: 30 hari. Tes penempatan tamu: satu hari. Sidik jari jaringan dari pindaian: sekitar 24 jam. Penghitung yang membatasi laju permintaan per alamat IP: paling lama 14 hari."
+        - "Aktivitas per halaman: 30 hari. Tes penempatan tamu: satu hari. Sidik jari jaringan dari pindaian: sekitar 24 jam. Penghitung yang membatasi laju permintaan per alamat IP: paling lama 14 hari. Kode masuk lewat email: satu hari."
         - "Catatan email: disimpan tanpa batas waktu, untuk statistik. Saat akun dihapus, catatan itu kehilangan alamat email, kaitannya dengan akun, pesan dari server email, dan zona waktu."
         - "Log server di penyedia hosting kami: paling lama 30 hari. Cadangan basis data: paling lama 7 hari, jadi data yang sudah dihapus bisa tetap ada di cadangan selama itu."
         - "File cadangan di Google Drive-mu sendiri adalah milikmu, dan kamu sendiri yang menghapusnya."
@@ -104,7 +105,7 @@ id:
     account:
       heading: "Akunmu"
       items:
-        - "Akun dibuat dengan masuk lewat Google. Satu akun untuk satu orang."
+        - "Akun dibuat dengan masuk lewat Google atau dengan kode yang dikirim ke emailmu. Satu akun untuk satu orang."
         - "Tautan di email dari kami bisa memasukkanmu ke akun, jadi jangan teruskan email seperti itu, dan jangan biarkan orang lain memakai akunmu."
         - "Usiamu harus minimal 13 tahun. Jika usiamu di bawah 18 tahun, kamu memerlukan persetujuan orang tua atau wali."
         - "Kamu bisa menghapus akunmu kapan saja: Profil → Cadangan → Hapus akun."
@@ -1150,7 +1151,7 @@ id:
   newsletters:
     mail:
       from_name: 丹丹 dari TaiwanCards
-      why: Kamu menerima email ini karena kamu masuk ke TaiwanCards dengan Google.
+      why: Kamu menerima email ini karena kamu punya akun TaiwanCards.
       promise: Kami menulis paling banyak sekali atau dua kali sebulan, dan hanya tentang hal baru di aplikasi. Tanpa iklan, dan alamatmu tidak pernah dijual atau diberikan kepada siapa pun untuk iklan.
       unsubscribe: Berhenti dari semua email
       settings: Pengaturan email
@@ -1170,7 +1171,7 @@ id:
       hint: Paling banyak sekali atau dua kali sebulan, hanya hal baru. Tanpa iklan.
     admin:
       title: Newsletter
-      lede: "Penerima: semua yang masuk dengan Google dan belum berhenti berlangganan, ditambah kamu, selalu. Saat ini %{en} berbahasa Inggris, %{ru} berbahasa Rusia, %{vi} berbahasa Vietnam, %{de} berbahasa Jerman, %{id} berbahasa Indonesia, dan %{ja} berbahasa Jepang. Masing-masing menerima versi dalam bahasa antarmukanya."
+      lede: "Penerima: semua yang punya akun dan belum berhenti berlangganan, ditambah kamu, selalu. Saat ini %{en} berbahasa Inggris, %{ru} berbahasa Rusia, %{vi} berbahasa Vietnam, %{de} berbahasa Jerman, %{id} berbahasa Indonesia, dan %{ja} berbahasa Jepang. Masing-masing menerima versi dalam bahasa antarmukanya."
       new: Newsletter baru
       empty: Belum ada newsletter.
       draft: Draf
@@ -1571,7 +1572,7 @@ id:
     link_copied: "Tautan disalin"
     live: "Selalu membuka versi terbaru"
     revoke_confirm: "Cabut tautan ini? Tautannya tidak akan bisa dibuka siapa pun. Kalau kamu membagikan lagi, tautannya akan baru."
-    guest_hint: "Masuk dengan Google, dan salinannya akan muncul di antara dekmu. Belum punya akun? Tombol yang sama akan membuatkannya."
+    guest_hint: "Masuk, dan salinannya akan muncul di antara dekmu. Belum punya akun? Akun dibuat saat kamu pertama kali masuk."
     sign_in_to_take: "Masuk dan ambil"
     sample_more:
       one: "dan %{count} kartu lagi"
@@ -1819,7 +1820,7 @@ id:
     data_excluded: "Tidak ikut diekspor: catatan kunjungan halaman dan token Google — keduanya bukan progres belajar."
     export_full: Unduh semua dataku
     mobile_tabs: Bilah bawah di ponselmu
-    google_backup_hint: Hubungkan akun Google-mu untuk masuk dengan sekali ketuk. Cadangan ke Drive adalah langkah terpisah yang bisa kamu lakukan nanti di tab Cadangan.
+    google_backup_hint: "Kamu masuk dengan kode yang dikirim ke emailmu. Hubungkan Google untuk masuk dengan sekali ketuk; cadangan ke Google Drive juga memerlukannya. Tanpa Google, cadangan ke file di tab Cadangan tetap bisa dipakai."
     security: Akses
     save_failed: Belum tersimpan
     saved: Tersimpan
@@ -1884,7 +1885,30 @@ id:
       vertical: Tegak, dari atas ke bawah, kolom dari kanan ke kiri
     email_locked: Email tidak bisa diubah.
     continue_google: Lanjut dengan Google
-    google_only_note: Akunmu dibuat saat pertama kali masuk. Tidak ada pendaftaran terpisah dan tidak ada kata sandi.
+    sign_in_note: "Akunmu dibuat saat pertama kali masuk. Tidak ada pendaftaran terpisah dan tidak ada kata sandi."
+    drive_needs_google: "Kamu masuk lewat email, jadi cadangan ke Google Drive belum tersedia. Tombol di bawah menghubungkan akun Google dan Drive sekaligus; setelah itu kamu juga bisa masuk dengan Google. Cadangan ke file tetap bisa tanpa Google."
+    google_taken: "Akun Google ini sudah terhubung ke akun TaiwanCards lain."
+    code:
+      open: "Masuk lewat email, tanpa Google"
+      send: "Kirim kode masuk ke email"
+      title: "Masukkan kode dari email"
+      sent: "Kami sudah mengirim kode 6 digit ke %{email}. Kalau dalam semenit belum ada, cek folder spam."
+      field: "Kode"
+      submit: "Masuk"
+      resend: "Kirim kode baru"
+      other: "Pakai email lain"
+      invalid_email: "Itu tidak terlihat seperti alamat email. Periksa lalu coba lagi."
+      busy: "Masuk lewat email sedang tidak tersedia. Masuk dengan Google atau coba lagi nanti."
+      wait: "Kode baru saja dikirim. Kamu bisa meminta kode baru semenit lagi."
+      limit: "Hari ini sudah terlalu banyak kode yang dikirim ke alamat ini. Pakai kode terbaru, masuk dengan Google, atau coba lagi besok."
+      wrong: "Kodenya salah atau sudah tidak berlaku. Hanya kode dari email terbaru yang bisa dipakai; minta kode baru jika perlu."
+      too_fast: "Terlalu banyak percobaan. Tunggu beberapa menit, lalu coba lagi."
+      mail:
+        subject: "%{code} adalah kode masuk TaiwanCards-mu"
+        lead: "Kode untuk masuk ke TaiwanCards:"
+        valid:
+          other: "Kode ini hanya bisa dipakai sekali, selama %{count} menit."
+        ignore: "Kalau kamu tidak memintanya, abaikan email ini: tanpa kode ini tidak ada yang bisa masuk ke akunmu."
     terms_note_html: Dengan masuk, kamu menyetujui %{terms}. %{privacy} menjelaskan apa yang disimpan dan alasannya.
     google: Akun Google
     link_google: Hubungkan Google

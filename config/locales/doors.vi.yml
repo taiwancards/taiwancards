@@ -3,7 +3,7 @@ vi:
     lede: "Hãy bắt đầu từ đúng việc bạn cần. Xem thì không cần tài khoản; chỉ khi có thứ cần lưu bạn mới phải đăng nhập."
     use_example: "Dùng ví dụ"
     example_title: "Bạn sẽ nhận được gì"
-    handover_note: "Tiếp theo bạn đăng nhập bằng Google, chỉ một lần. Trong lúc đó văn bản được giữ lại trong trình duyệt này, và khi bạn quay lại mọi thứ đã sẵn sàng, không phải dán lại."
+    handover_note: "Tiếp theo bạn đăng nhập, chỉ một lần: bằng Google hoặc bằng mã gửi qua email. Trong lúc đó văn bản được giữ lại trong trình duyệt này, và khi bạn quay lại mọi thứ đã sẵn sàng, không phải dán lại."
     open_tool: "Mở công cụ"
     home:
       title: "Bắt đầu"

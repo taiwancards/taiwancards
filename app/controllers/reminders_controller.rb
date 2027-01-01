@@ -13,7 +13,8 @@ class RemindersController < ApplicationController
       json: {
         queued: Reminders::Dispatch.new.call.size,
         newsletters_resumed: Newsletters::Dispatch.resume,
-        scan_watch: watch_scans
+        scan_watch: watch_scans,
+        sign_in_codes_pruned: SignInCode.prune
       }
     )
   end
