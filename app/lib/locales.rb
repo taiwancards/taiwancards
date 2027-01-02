@@ -5,6 +5,7 @@ module Locales
   end
 
   ALL = %w[en ru vi de id ja].freeze
+  CHOICE = %w[en vi id ja de ru].freeze
   KEYS = {"id" => "ind"}.freeze
   STORED = ALL.map { |code| KEYS.fetch(code, code) }.freeze
   LEGACY = {"in" => "id"}.freeze
@@ -15,8 +16,8 @@ module Locales
   HAN_PROSE = %w[ja].freeze
   OWN_SENTENCES_ONLY = %w[ja].freeze
   KANJI_READERS = %w[ja].freeze
-  WENYAN_READERS = %w[ru].freeze
-  EDITIONS = {"/kanji" => KANJI_READERS, "/wenyan" => WENYAN_READERS, "/old-chinese" => WENYAN_READERS}.freeze
+  OLD_CHINESE_READERS = %w[ru].freeze
+  EDITIONS = {"/kanji" => KANJI_READERS, "/old-chinese" => OLD_CHINESE_READERS}.freeze
   HAN_VIET_READERS = %w[vi].freeze
   COUNTRIES = {
     "VN" => "vi",
@@ -37,7 +38,7 @@ module Locales
 
   def han_viet?(locale = I18n.locale) = HAN_VIET_READERS.include?(locale.to_s)
 
-  def wenyan?(locale = I18n.locale) = WENYAN_READERS.include?(locale.to_s)
+  def old_chinese?(locale = I18n.locale) = OLD_CHINESE_READERS.include?(locale.to_s)
 
   def serves?(path, locale)
     _section, readers = EDITIONS.find { |section, _readers| path == section || path.start_with?("#{section}/") }

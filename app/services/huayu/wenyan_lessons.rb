@@ -15,28 +15,55 @@ module Huayu
     ROLES = %w[who does what where link].freeze
     SCHOOLS = %w[general vocational comprehensive].freeze
 
+    module Told
+      def self.[](*names)
+        Module.new { names.each { |name| define_method(name) { Told.read(super()) } } }
+      end
+
+      def self.read(value)
+        case value
+        when Hash
+          Locales.pick(value)
+        when Array
+          value.map { |item| read(item) }
+        else
+          value
+        end
+      end
+    end
+
     Token = Data.define(:text, :id, :role, :from)
     Bridge = Data.define(:old, :new)
-    Shift = Data.define(:was, :now, :definition)
+    Shift = Data.define(:was, :now, :definition) { prepend Told[:was, :now] }
 
     Piece = Data.define(:text, :id) do
       def mark? = text.match?(/\A[^\p{Han}\d○]+\z/)
       def word? = id.present?
     end
 
-    Line = Data.define(:pieces, :bridges, :ru) do
+    Line = Data.define(:pieces, :bridges, :translation) do
+      prepend Told[:translation]
+
       def text = pieces.map(&:text).join
       def words = pieces.select(&:word?)
     end
 
-    Word = Data.define(:id, :text, :zhuyin, :pinyin, :ru, :definition, :from, :now, :note, :shift)
-    Example = Data.define(:zh, :zhuyin, :pinyin, :ru, :source)
-    Rule = Data.define(:title, :formula, :body, :definition, :from, :bridge, :examples, :now)
-    Task = Data.define(:kind, :question, :zh, :options, :language, :answer, :why, :chunks, :pairs, :order)
-    Quote = Data.define(:zh, :ru)
-    Usage = Data.define(:zh, :ru, :examples)
-    Era = Data.define(:zh, :ru, :texts, :earlier)
-    Part = Data.define(:id, :title, :lede)
+    Word = Data.define(:id, :text, :zhuyin, :pinyin, :gloss, :definition, :from, :now, :note, :shift) do
+      prepend Told[:gloss, :note]
+    end
+    Example = Data.define(:zh, :zhuyin, :pinyin, :translation, :source) { prepend Told[:translation] }
+    Rule = Data.define(:title, :formula, :body, :definition, :from, :bridge, :examples, :now) do
+      prepend Told[:title, :formula, :body, :now]
+    end
+    Task = Data.define(:kind, :question, :zh, :options, :language, :answer, :why, :chunks, :pairs, :order) do
+      prepend Told[:question, :options, :why]
+
+      def mandarin? = language == "zh"
+    end
+    Quote = Data.define(:zh, :translation) { prepend Told[:translation] }
+    Usage = Data.define(:zh, :translation, :examples) { prepend Told[:translation] }
+    Era = Data.define(:zh, :dates, :texts, :earlier) { prepend Told[:dates] }
+    Part = Data.define(:id, :title, :lede) { prepend Told[:title, :lede] }
 
     Lesson = Data.define(
       :id,
@@ -62,6 +89,8 @@ module Huayu
       :rules,
       :tasks
     ) do
+      prepend Told[:title, :lede, :excerpt, :about]
+
       def to_param = slug
       def about?(text) = [zh, idiom, *teaches].include?(text)
       def lacking(script) = lacks.to_h[script].to_s.chars
@@ -124,7 +153,7 @@ module Huayu
         Line.new(
           pieces: row["words"].map { |piece| Piece.new(text: piece["mark"] || piece["text"], id: piece["id"]) },
           bridges: row["phrases"].map { |phrase| build_bridge(phrase) },
-          ru: row["ru"]
+          translation: row["translation"]
         )
       end
 

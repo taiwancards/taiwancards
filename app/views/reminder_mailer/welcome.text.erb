@@ -1,8 +1,8 @@
 <%= t("#{@key}.title") %>
 
+<% t("#{@key}.promise").each do |line| %>✓ <%= line %>
+<% end %>
 <%= t("#{@key}.hook") %>
-
-<%= t("#{@key}.promise") %>
 
 <%= t("#{@key}.native") %>
 

@@ -6,8 +6,6 @@ class WenyanController < ApplicationController
   allow_unauthenticated_access
   publicly_cacheable
 
-  before_action :lead_to_idioms, unless: -> { Locales.wenyan? }
-
   def index
     @parts = Huayu::WenyanLessons.parts.index_with { |part| Huayu::WenyanLessons.in_part(part) }
     @eras = Huayu::WenyanLessons.eras
@@ -34,6 +32,4 @@ class WenyanController < ApplicationController
     @place_spans = analyzer.place_spans
     lines
   end
-
-  def lead_to_idioms = redirect_to(chengyu_path)
 end

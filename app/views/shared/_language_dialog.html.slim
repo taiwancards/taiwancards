@@ -1,13 +1,10 @@
-- guessed = guessed_language
-- ordered = [guessed, *(I18n.available_locales.map(&:to_s) - [guessed])]
-
 #language-dialog.fixed.inset-0.flex.items-center.justify-center.p-4[
   class="z-[60] bg-black/60" role="dialog" aria-modal="true" aria-labelledby="language-dialog-title"
   data-controller="modal-lock" ]
   .max-h-full.w-full.max-w-md.overflow-y-auto.rounded-2xl.bg-background.p-4.shadow-2xl.sm:p-6
     h2#language-dialog-title.text-lg.font-bold.leading-snug.outline-none lang="en" tabindex="-1" data-autofocus="" = t("language_step.heading", locale: :en)
     .mt-4.space-y-2
-      - ordered.each do |code|
+      - Locales::CHOICE.each do |code|
         details.rounded-xl.border-2.border-border.bg-card name="language" lang=code class="open:border-primary"
           summary.flex.min-h-12.rounded-xl.cursor-pointer.list-none.items-center.px-4.text-base.font-semibold class="[&::-webkit-details-marker]:hidden" = t("locales.#{code}", locale: code)
           .space-y-3.px-4.pb-4

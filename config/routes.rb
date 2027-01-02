@@ -207,6 +207,7 @@ Rails.application.routes.draw do
     get("progress/data", to: "progress#data", as: :progress_data)
     get("characters", to: "characters#index", as: :characters)
     get("characters/:text", to: "characters#show", as: :character, constraints: {text: %r{[^/]+}})
+    get("characters/:text/words", to: "characters#words", as: :character_words, constraints: {text: %r{[^/]+}})
     get("dict", to: "dict#index", as: :dict)
     get("dict/:text", to: "dict#show", as: :dict_entry, constraints: {text: %r{[^/]+}})
     get("markup", to: "markup#show", as: :markup)

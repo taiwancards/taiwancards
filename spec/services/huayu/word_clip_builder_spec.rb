@@ -90,6 +90,16 @@ RSpec.describe Huayu::WordClipBuilder do
     end
   end
 
+  it "publishes the best recording in which the recognizer hears the word" do
+    listener = instance_double(Huayu::WordListener)
+    chosen = described_class.new(words: [], out: Pathname(Dir.mktmpdir), log: StringIO.new, listener:)
+    allow(chosen).to(receive(:render), &:itself)
+    allow(listener).to(receive(:heard)) { |_word, paths| paths & %w[second third] }
+
+    expect(chosen.send(:recognized, "什麼", %w[first second third])).to(eq(%w[second second]))
+    expect(chosen.send(:recognized, "什麼", %w[first])).to(be_nil)
+  end
+
   it "takes a rising pitch as proof of a changed third tone" do
     row = {"tone" => 2}
 

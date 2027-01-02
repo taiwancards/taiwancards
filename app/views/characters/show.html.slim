@@ -126,6 +126,8 @@
       = @profile.several_readings? ? t("characters.readings") : t("characters.words")
     - if groups.empty?
       p.text-sm.text-muted-foreground = t("characters.no_words")
+    - elsif groups.any?(&:words?)
+      p.text-xs.text-muted-foreground = t("characters.words_order")
     - groups.each do |group|
       section.space-y-2 class=(@profile.several_readings? ? "rounded-xl border border-border p-3" : nil)
         - if @profile.several_readings?
@@ -145,9 +147,9 @@
                       span = shown_gloss(meaning, lexeme)
                     - else
                       span.text-muted-foreground lang="zh-TW" = Huayu::ConcisedMarkup.definition(sense.gloss_zh)
-        .flex.flex-wrap.gap-2
-          - group.words.each do |word|
-            = render("characters/word_card", word: word)
+        - if group.words?
+          = turbo_frame_tag(character_words_frame(group.key), target: "_top", class: "block aria-busy:opacity-60") do
+            = render("characters/words", lexeme:, key: group.key, listing: group.words)
 
   - if @word.nil?
     = render("shared/liangci", sidecar: @liangci)

@@ -2,7 +2,7 @@
 
 require "rails_helper"
 
-RSpec.describe "Pre-course on the home screen" do
+RSpec.describe "Pre-course on the home screen", :past_first_steps do
   before do
     use_course_fixture
     use_starter_fixture

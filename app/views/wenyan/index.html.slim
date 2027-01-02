@@ -6,19 +6,27 @@
     p.max-w-3xl.leading-relaxed = t("wenyan.lede")
     .max-w-3xl.space-y-1.rounded-xl.border.border-border.bg-card.p-4
       p.text-lg lang="zh-TW" = mandarin_text(t("wenyan.definition"))
-      p.text-sm.leading-relaxed.text-muted-foreground = t("wenyan.definition_ru")
+      p.text-sm.leading-relaxed.text-muted-foreground = t("wenyan.definition_meaning")
+
+  section.space-y-3
+    h2.text-lg.font-semibold = t("wenyan.primer.title")
+    ul.grid.gap-3 class="sm:grid-cols-2 lg:grid-cols-3"
+      - t("wenyan.primer.items").each do |item|
+        li.space-y-1.rounded-xl.border.border-border.bg-card.p-4
+          h3.font-medium = mark_script(item[:title])
+          p.text-sm.leading-relaxed.text-muted-foreground = mark_script(item[:body])
 
   - @parts.each do |part, lessons|
     section.space-y-3
       .space-y-1
-        h2.text-lg.font-semibold = part.title
-        p.text-sm.text-muted-foreground = part.lede
+        h2.text-lg.font-semibold = mark_script(part.title)
+        p.text-sm.text-muted-foreground = mark_script(part.lede)
       .grid.gap-3 class="sm:grid-cols-2 lg:grid-cols-4"
         - lessons.each do |lesson|
           = link_to wenyan_lesson_path(id: lesson.slug), class: "flex min-h-11 min-w-0 flex-col gap-2 rounded-xl border border-border bg-card p-4 transition-colors hover:border-primary/50 hover:bg-muted" do
             span.text-xs.tabular-nums.text-muted-foreground = t("wenyan.lesson", number: lesson.id)
             span.text-2xl.font-semibold lang="zh-TW" = lesson.zh
-            span.font-medium.leading-snug = lesson.title
+            span.font-medium.leading-snug = mark_script(lesson.title)
             span.text-sm.leading-relaxed.text-muted-foreground = mark_script(lesson.lede)
 
   section.space-y-3
@@ -35,7 +43,7 @@
         li.wy-era.space-y-3
           .flex.flex-wrap.items-baseline.gap-x-2
             h3.font-semibold lang="zh-TW" = era.zh
-            span.text-xs.text-muted-foreground = era.ru
+            span.text-xs.text-muted-foreground = mark_script(era.dates)
           = render("wenyan/school_texts", heading: t("wenyan.school.now"), texts: era.texts)
           = render("wenyan/school_texts", heading: t("wenyan.school.earlier"), texts: era.earlier)
 
@@ -44,7 +52,7 @@
     ul.grid.gap-3 class="sm:grid-cols-2 lg:grid-cols-4"
       - t("wenyan.where.items").each do |item|
         li.space-y-1.rounded-xl.border.border-border.bg-card.p-4
-          h3.font-medium = item[:title]
+          h3.font-medium = mark_script(item[:title])
           p.text-sm.leading-relaxed.text-muted-foreground = mark_script(item[:body])
 
   = render("shared/related", key: "wenyan")

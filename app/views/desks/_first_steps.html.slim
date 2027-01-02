@@ -1,0 +1,40 @@
+- primary = "inline-flex min-h-12 w-full items-center justify-center rounded-xl bg-primary px-6 text-base font-semibold text-primary-foreground hover:opacity-90 sm:w-auto lg:w-full"
+- named = !steps.setup? && next_step.kind != "study"
+- look = [[:words, dict_path, t("nav.dict")], [:stats, exams_path, t("nav.exams")], [:microphone, pronunciation_path, t("nav.pronunciation")], [:book, graded_path, t("nav.graded")]]
+
+section#first-steps.space-y-5 data-step=steps.current aria-labelledby="first-steps-title"
+  div
+    h2#first-steps-title.text-2xl.font-bold.tracking-tight = t("first_steps.title")
+    p.mt-1.text-base.text-muted-foreground = t("first_steps.lede")
+
+  ol.grid.gap-3.lg:grid-cols-3
+    - Learn::FirstSteps::STEPS.each_with_index do |step, index|
+      - active = step == steps.current
+      - done = steps.done?(step)
+      li.flex.gap-4.rounded-2xl.border.p-4.sm:p-5 aria-current=("step" if active) class=(active ? "border-2 border-brand bg-brand-soft" : "border-border bg-card")
+        span.flex.size-9.shrink-0.items-center.justify-center.rounded-full.text-base.font-bold aria-hidden="true" class=(active ? "bg-brand text-white" : done ? "bg-emerald-600 text-white" : "bg-muted text-muted-foreground")
+          = done ? "✓" : index + 1
+        .flex.min-w-0.flex-1.flex-col.gap-3
+          div
+            h3.text-lg.font-bold.leading-snug class=(active ? nil : "text-muted-foreground")
+              = step == :begin && named ? next_step_title(next_step) : t("first_steps.#{step}.title")
+              - if done
+                span.sr-only = " (#{t("first_steps.done")})"
+            p.mt-1.text-sm.leading-relaxed.text-muted-foreground
+              = step == :begin && named ? next_step_body(next_step) : t("first_steps.#{step}.body")
+          - if active
+            .mt-auto.space-y-1
+              - if step == :setup
+                = link_to t("first_steps.setup.action"), onboarding_start_path, id: "desk-start", class: primary
+                = link_to t("first_steps.setup.skip"), next_step_path(next_step),
+                  class: "flex min-h-11 items-center justify-center text-sm text-muted-foreground underline underline-offset-2 hover:text-foreground sm:justify-start lg:justify-center"
+              - else
+                = link_to t("first_steps.begin.action"), next_step_path(next_step), id: "desk-start", class: primary
+
+  nav.space-y-2 aria-label=t("first_steps.look")
+    p.text-sm.font-medium.text-muted-foreground = t("first_steps.look")
+    .grid.grid-cols-2.gap-2.lg:grid-cols-4
+      - look.each do |glyph, path, label|
+        = link_to path, class: "flex min-h-14 min-w-0 items-center gap-3 rounded-xl border border-border bg-card px-3 text-sm font-medium leading-snug hover:bg-muted" do
+          = icon(glyph, css: "size-5 shrink-0 text-primary")
+          span.min-w-0 = label

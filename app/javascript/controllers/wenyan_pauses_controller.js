@@ -4,7 +4,7 @@ import { pauseVerdict } from "lib/pauses";
 const VERDICTS = ["is-right", "is-missed", "is-extra"];
 
 export default class extends Controller {
-  static targets = ["char", "verdict"];
+  static targets = ["char", "verdict", "legend"];
   static values = { result: String, extra: String };
 
   toggle(event) {
@@ -24,6 +24,7 @@ export default class extends Controller {
         char.classList.add(placed[index] ? "is-right" : "is-missed");
       else if (placed[index]) char.classList.add("is-extra");
     });
+    this.legendTarget.hidden = false;
     const { total, found, extra } = pauseVerdict(answer, placed);
     this.verdictTarget.textContent = [
       this.resultValue.replace("%{found}", found).replace("%{total}", total),
@@ -45,6 +46,7 @@ export default class extends Controller {
   }
 
   clear() {
+    this.legendTarget.hidden = true;
     this.verdictTarget.textContent = "";
     this.charTargets.forEach((char) => {
       char.classList.remove(...VERDICTS);

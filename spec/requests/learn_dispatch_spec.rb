@@ -2,7 +2,7 @@
 
 require "rails_helper"
 
-RSpec.describe "Start dispatch" do
+RSpec.describe "Start dispatch", :past_first_steps do
   it "sends a complete beginner to today's cards, never to a zhuyin page" do
     use_starter_fixture
     current_user.update!(prefs: {"goal" => "guided", "start_level" => "zero", "language_chosen" => true})

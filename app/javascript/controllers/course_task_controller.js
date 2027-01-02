@@ -30,6 +30,7 @@ export default class extends Controller {
     this.settled = false;
     this.placed = [];
     this.pendingLeft = null;
+    this.pendingRight = null;
     this.matched = 0;
     const stored = storedVerdict(this.element);
     if (stored !== undefined) this.restore(stored);
@@ -136,12 +137,25 @@ export default class extends Controller {
     this.leftTargets.forEach((other) => other.classList.remove("bg-muted"));
     button.classList.add("bg-muted");
     this.pendingLeft = button;
+    if (this.pendingRight) this.match(this.pendingRight);
   }
 
   pickRight(event) {
-    if (this.settled || !this.pendingLeft) return;
+    if (this.settled) return;
     const button = event.currentTarget;
     if (button.disabled) return;
+    if (this.pendingLeft) this.match(button);
+    else this.hold(button);
+  }
+
+  hold(button) {
+    this.rightTargets.forEach((other) => other.classList.remove("bg-muted"));
+    button.classList.add("bg-muted");
+    this.pendingRight = button;
+  }
+
+  match(button) {
+    button.classList.remove("bg-muted");
     const same = button.dataset.slot === this.pendingLeft.dataset.slot;
     if (same) {
       [this.pendingLeft, button].forEach((element) => {
@@ -156,7 +170,9 @@ export default class extends Controller {
       button.classList.add(...WRONG);
       setTimeout(() => button.classList.remove(...WRONG), 600);
     }
+    this.pendingLeft.classList.remove("bg-muted");
     this.pendingLeft = null;
+    this.pendingRight = null;
   }
 
   mark(button, glyph) {

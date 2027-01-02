@@ -4,11 +4,14 @@ import { loadFontFile } from "lib/font_file";
 const ROOMY = "(min-width: 64rem)";
 
 export default class extends Controller {
-  static targets = ["text", "script", "note", "progress", "status"];
+  static targets = ["text", "script", "note", "progress", "status", "scroll"];
   static values = { failed: String };
 
   connect() {
     this.aborter = new AbortController();
+    this.observer = new ResizeObserver(() => this.measure());
+    this.observer.observe(this.textTarget.parentElement);
+    this.observer.observe(this.textTarget);
     const first = this.scriptTargets.find(
       (script) => script.dataset.first === "true",
     );
@@ -17,6 +20,12 @@ export default class extends Controller {
 
   disconnect() {
     this.aborter.abort();
+    this.observer.disconnect();
+  }
+
+  measure() {
+    const sheet = this.textTarget.parentElement;
+    this.scrollTarget.hidden = sheet.scrollWidth <= sheet.clientWidth + 1;
   }
 
   choose(event) {

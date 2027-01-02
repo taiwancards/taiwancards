@@ -1,0 +1,13 @@
+- tabs = character_word_tabs(listing)
+.space-y-2
+  - if tabs.size > 1
+    nav.flex.flex-wrap.gap-1 aria-label=t("characters.words")
+      - tabs.each do |place|
+        - active = place == listing.place
+        = link_to character_words_path(lexeme.text, reading: key, place:), rel: "nofollow", aria: {current: (active ? "true" : nil)},
+          data: {turbo_frame: character_words_frame(key)},
+          class: class_names("inline-flex min-h-11 items-center gap-1.5 rounded-full border px-3 text-sm font-medium mouse:min-h-8", active ? "border-primary bg-primary text-primary-foreground" : "border-border hover:bg-muted") do
+          => t("characters.word_places.#{place}")
+          span.text-xs.tabular-nums.opacity-70 = number_with_delimiter(listing.counts[place])
+  .flex.flex-wrap.gap-2
+    = render("characters/word_cards", lexeme:, key:, listing:)

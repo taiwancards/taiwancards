@@ -1,0 +1,5 @@
+- source = local_assigns.fetch(:source)
+
+.space-y-0.5.text-sm
+  p.text-xs.text-muted-foreground = t("wenyan.from.#{Huayu::WenyanLessons::SOURCES.fetch(source.from)}")
+  p lang="zh-TW" = source.definition

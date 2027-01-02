@@ -1,0 +1,149 @@
+en:
+  nav:
+    wenyan: Classical Chinese 文言文
+    menu:
+      headings:
+        other_languages: Other languages
+      items:
+        wenyan: Classical Chinese 文言文
+      short:
+        wenyan: Classical 文言文
+    item_lede:
+      wenyan: "The written language of the classics: short texts with every word explained."
+  layers:
+    literal: Literally
+  page_help:
+    wenyan_html: >-
+      <p>Each lesson is one real text. First you see it whole: vertical and without punctuation, the way people used to
+      write. Then phrase by phrase: Classical Chinese in large type, and the same phrase in today's Mandarin in smaller
+      type.</p><p>An arrow leads from the old word to the modern one, the color and the line show the role of the word,
+      and a dotted outline marks what the old text does not have. Tap a word to see its translation, a note and the
+      dictionary definition.</p>
+  wenyan:
+    title: Classical Chinese 文言文
+    lede: >-
+      People wrote in this language for more than two thousand years, long after they had stopped speaking it. In Taiwan
+      it is taught at school, and it lives on in idioms, temple inscriptions and official letters. If you read a little
+      Mandarin, you already know many of the characters. Start with the four parables: they are short, and every lesson
+      explains its words from scratch.
+    definition: 經過文飾、與口語不同的文體。通常詞句較精簡。
+    definition_meaning: >-
+      This is how the dictionary of Taiwan's Ministry of Education explains 文言文: “a polished style of writing that
+      differs from spoken language; its phrasing is usually more concise.”
+    primer:
+      title: How Classical Chinese differs from Mandarin
+      items:
+        - title: Words are shorter
+          body: "Most often one character is one word: 兔 instead of 兔子, 已 instead of 已經, 冀 instead of 希望. That is why a few characters can hold a whole story."
+        - title: Who is acting often goes unsaid
+          body: "English can rarely leave out “he,” “they” or “I.” Classical Chinese drops them when the story makes it clear. Ask yourself who was mentioned last. In the modern phrase such a word has a dotted outline."
+        - title: Small words hold the phrase together
+          body: "There are few of them, and they keep coming back: 之 (“of,” like 的, or “him, it”), 者 “the one who,” 而 “and, but,” 於 “in, from, to,” 其 “his, its,” and 也 at the end of a statement. Learn these first."
+        - title: The usual supports are missing
+          body: "There are usually no measure words: 一人, not 一個人. You tell the time from the story, not from 了. The word “is” is often not written at all."
+        - title: There was no punctuation
+          body: "The commas, periods and quotation marks in the lessons were added in our time. Readers used to find the end of a phrase themselves, from the meaning and from words like 也, 矣 and 乎."
+        - title: A familiar character can mislead you
+          body: "走 is “to run,” not “to walk”; 是 is often “this,” not “is”; 或 is “someone,” not “or.” Check the meaning on the card even when you know the character."
+    lesson: "Lesson %{number}"
+    sheet:
+      names:
+        regular: Regular script 楷書
+        clerical: Clerical script 隸書
+        seal: Small seal script 小篆
+      materials:
+        bamboo: >-
+          Before there was paper, people wrote on strips of bamboo, 竹簡. The text ran from top to bottom, the columns
+          from right to left, and there was no punctuation.
+        paper: >-
+          By the 5th century paper had replaced bamboo. Sheets were glued together and rolled into a scroll. The text ran
+          from top to bottom, the columns from right to left, and there was no punctuation.
+        print: >-
+          From the Song dynasty on, books were printed from carved wooden blocks, 雕版印刷. The columns were separated by
+          thin lines and read from right to left, usually without punctuation.
+      scripts:
+        regular: "楷書 took shape by the Wei period (3rd century) and is still what people write today."
+        clerical: "隸書 appeared under the Qin dynasty and was used under the Han and the Wei. The font is modern, made by the Ministry of Education."
+        seal: "小篆 was the official script after the Qin dynasty united the country. The font is modern, made by Academia Sinica."
+      composed: Some of its characters have been put together anew, because they have no ancient form.
+      lacking: "The font does not have these characters, so they are shown in regular script: %{characters}."
+      letter: >-
+        This is what a letter looks like in the Executive Yuan's sample: to whom, when, number, urgency, then the
+        subject, 主旨. The zeros and circles are in the sample itself.
+      scroll: The text is long, scroll it to the left.
+      failed: The font did not load. Tap again.
+    phrases:
+      title: Phrase by phrase
+      lede: >-
+        Classical Chinese in large type, the same phrase in today's Mandarin in smaller type. An arrow leads from the old
+        word to the new one. Tap an old word to see what it means here and what the dictionary says about it.
+      legend: Colors
+      shifts: Words that changed their meaning
+    roles:
+      who: who
+      does: does what, what kind
+      what: what, whom
+      where: where, when, with what
+      link: function word
+      added: added today
+      gone: not needed today
+    then: then
+    today: today
+    panel_empty: The word you tap will be explained here.
+    close: Close
+    now: Today
+    now_label: "Today:"
+    grammar: How it works
+    usage: "How people say it now: %{idiom}"
+    entry: Open the idiom in the dictionary
+    from:
+      dictionary: the Ministry of Education's full dictionary
+      idioms: the Ministry of Education's idiom dictionary
+      handbook: the Executive Yuan's manual
+    modern:
+      title: The same story in today's Mandarin
+      lede: Retold in the Ministry of Education's idiom dictionary.
+    pauses:
+      title: Put in the pauses 斷句
+      lede: >-
+        Old books had no punctuation: readers decided for themselves where a phrase ended. Tap the character after which
+        there should be a pause.
+      check: Check
+      reset: Start over
+      result: "Pauses found: %{found} of %{total}."
+      extra: "Extra: %{extra}."
+      right: correct
+      missed: missed
+      needless: not needed
+    tasks:
+      title: Check yourself
+      tally: "Answered: %{answered} of %{total}, correct: %{correct}"
+    school:
+      title: What is read at school in Taiwan
+      lede: >-
+        The Ministry of Education's curriculum recommends 26 texts for senior high schools; general, vocational and
+        comprehensive schools each have their own list. Another 25 were only on earlier lists. All of them are explained
+        in the lessons. Classical texts make up 35–45% of the texts in senior high school literature textbooks.
+      now: In the curriculum now
+      earlier: On earlier lists
+      kinds:
+        general:
+          short: 普
+          name: General senior high school 普通型
+        vocational:
+          short: 技
+          name: Vocational senior high school 技術型
+        comprehensive:
+          short: 綜
+          name: Comprehensive senior high school 綜合型
+    where:
+      title: Where you meet Classical Chinese in Taiwan
+      items:
+        - title: Idioms
+          body: "There is an old text behind almost every one. In the first four lessons you will read where 守株待兔 and others come from."
+        - title: Letters from government offices
+          body: "臺端 “you,” 查照 “please take note,” 未便 “not possible”: old bookish words that decide what you have to do next."
+        - title: Temples
+          body: "The fortune slips, 籤詩, are short poems, most often four lines of seven characters."
+        - title: School and exams
+          body: "學測, the exam used for university admission, has questions on classical texts and old function words."

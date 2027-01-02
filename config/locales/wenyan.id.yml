@@ -1,0 +1,149 @@
+id:
+  nav:
+    wenyan: Bahasa Tionghoa klasik 文言文
+    menu:
+      headings:
+        other_languages: Bahasa lain
+      items:
+        wenyan: Tionghoa klasik 文言文
+      short:
+        wenyan: Klasik 文言文
+    item_lede:
+      wenyan: "Bahasa tulis karya klasik: teks pendek dengan penjelasan untuk setiap kata."
+  layers:
+    literal: Harfiah
+  page_help:
+    wenyan_html: >-
+      <p>Setiap pelajaran berisi satu teks asli. Mula-mula teksnya utuh: tegak dari atas ke bawah dan tanpa tanda baca,
+      seperti cara orang menulis dulu. Lalu kalimat demi kalimat: 文言文 dengan huruf besar, kalimat yang sama dalam
+      bahasa Mandarin modern dengan huruf lebih kecil.</p><p>Panah menghubungkan kata kuno dengan kata modernnya, warna
+      dan garis menunjukkan peran kata, kotak bergaris putus-putus berarti kata itu tidak ada di teks lama. Ketuk sebuah
+      kata untuk melihat terjemahan, penjelasan, dan definisi kamusnya.</p>
+  wenyan:
+    title: Bahasa Tionghoa klasik 文言文
+    lede: >-
+      Lebih dari dua ribu tahun orang menulis dalam bahasa ini, padahal cara bicaranya sudah lama berubah. Di Taiwan
+      bahasa ini diajarkan di sekolah dan masih hidup dalam idiom, tulisan di kuil, dan surat resmi. Kalau kamu sudah
+      bisa sedikit membaca bahasa Mandarin, banyak hanzinya sudah kamu kenal. Mulailah dari empat kisah perumpamaan:
+      semuanya pendek, dan setiap pelajaran menjelaskan kata-katanya dari awal.
+    definition: 經過文飾、與口語不同的文體。通常詞句較精簡。
+    definition_meaning: >-
+      Begitulah kamus Kementerian Pendidikan Taiwan menjelaskan 文言文: “gaya tulis yang sudah dihaluskan dan berbeda
+      dari bahasa lisan; kalimatnya biasanya lebih ringkas”.
+    primer:
+      title: Apa bedanya 文言文 dengan bahasa Mandarin
+      items:
+        - title: Katanya lebih pendek
+          body: "Paling sering satu hanzi adalah satu kata: 兔, bukan 兔子; 已, bukan 已經; 冀, bukan 希望. Karena itu beberapa hanzi saja bisa memuat satu cerita utuh."
+        - title: Pelakunya sering tidak disebut
+          body: "“Dia”, “mereka”, dan “aku” dihilangkan kalau sudah jelas dari ceritanya, seperti dalam obrolan bahasa Indonesia. Tanyakan pada dirimu: siapa yang sedang dibicarakan? Di kalimat modernnya, kata itu diberi kotak bergaris putus-putus."
+        - title: Kata tugas memegang kalimat
+          body: "Jumlahnya sedikit dan terus berulang: 之 (seperti 的, atau “-nya”), 者 “orang yang”, 而 “dan, tetapi”, 於 “di, dari, ke”, 其 “-nya”, 也 di akhir pernyataan. Hafalkan ini lebih dulu."
+        - title: Banyak pegangan bahasa Mandarin tidak ada
+          body: "Kata penggolong biasanya tidak dipakai: 一人, bukan 一個人. Waktunya terlihat dari cerita, bukan dari 了. Kata “adalah” sering tidak ditulis, sama seperti dalam “Dia guru”."
+        - title: Dulu tidak ada tanda baca
+          body: "Koma, titik, dan tanda petik dalam pelajaran ini dibubuhkan pada zaman sekarang. Dulu pembaca sendiri yang mencari akhir kalimat: dari artinya dan dari kata seperti 也, 矣, 乎."
+        - title: Hanzi yang kamu kenal bisa menipu
+          body: "走 berarti “berlari”, bukan “berjalan”. 是 sering berarti “ini”, bukan “adalah”. 或 berarti “seseorang”, bukan “atau”. Periksa artinya di kartu kata, sekalipun hanzinya sudah kamu kenal."
+    lesson: "Pelajaran %{number}"
+    sheet:
+      names:
+        regular: Kaishu 楷書
+        clerical: Lishu 隸書
+        seal: Segel kecil 小篆
+      materials:
+        bamboo: >-
+          Sebelum ada kertas, orang menulis di bilah bambu 竹簡. Teksnya berjalan dari atas ke bawah, kolomnya dari kanan
+          ke kiri, dan tidak ada tanda baca.
+        paper: >-
+          Menjelang abad ke-5, kertas sudah menggantikan bambu. Lembar-lembarnya direkatkan dan digulung. Teksnya berjalan
+          dari atas ke bawah, kolomnya dari kanan ke kiri, dan tidak ada tanda baca.
+        print: >-
+          Sejak zaman Song, buku dicetak dengan papan kayu berukir 雕版印刷. Kolomnya dipisahkan garis tipis dan dibaca
+          dari kanan ke kiri, biasanya tanpa tanda baca.
+      scripts:
+        regular: "楷書 terbentuk menjelang zaman Wei (abad ke-3) dan dipakai sampai sekarang."
+        clerical: "隸書 muncul pada masa Dinasti Qin dan dipakai pada zaman Han dan Wei. Fonnya modern, dari Kementerian Pendidikan."
+        seal: "小篆 adalah tulisan resmi setelah Dinasti Qin mempersatukan negeri. Fonnya modern, dari Academia Sinica."
+      composed: Sebagian hanzinya disusun baru, karena tidak punya bentuk kuno.
+      lacking: "Hanzi berikut tidak ada di fon ini dan ditampilkan dalam kaishu: %{characters}."
+      letter: >-
+        Beginilah bentuk surat menurut contoh Yuan Eksekutif: kepada siapa, kapan, nomor, tingkat kesegeraan, lalu
+        perihalnya 主旨. Angka nol dan lingkaran memang ada di contohnya.
+      scroll: Teksnya panjang, geser ke kiri.
+      failed: Fon gagal dimuat. Ketuk sekali lagi.
+    phrases:
+      title: Penjelasan kalimat demi kalimat
+      lede: >-
+        Huruf besar untuk 文言文, huruf lebih kecil untuk kalimat yang sama dalam bahasa Mandarin modern. Panah
+        menghubungkan kata lama dengan kata barunya. Ketuk kata kuno untuk melihat artinya di sini dan keterangan kamusnya.
+      legend: Warna
+      shifts: Kata-kata yang berubah arti
+    roles:
+      who: siapa
+      does: melakukan apa, bagaimana
+      what: terhadap apa, siapa
+      where: di mana, kapan, dengan apa
+      link: kata tugas
+      added: ditambahkan sekarang
+      gone: sekarang tidak perlu
+    then: dulu
+    today: sekarang
+    panel_empty: Penjelasan kata akan muncul di sini.
+    close: Tutup
+    now: Sekarang
+    now_label: "Sekarang:"
+    grammar: Bagaimana susunannya
+    usage: "Cara memakainya sekarang: %{idiom}"
+    entry: Buka idiom ini di kamus
+    from:
+      dictionary: kamus besar Kementerian Pendidikan
+      idioms: kamus idiom Kementerian Pendidikan
+      handbook: pedoman Yuan Eksekutif
+    modern:
+      title: Cerita yang sama dalam bahasa Mandarin modern
+      lede: Diceritakan ulang dalam kamus idiom Kementerian Pendidikan.
+    pauses:
+      title: Bubuhkan jeda 斷句
+      lede: >-
+        Buku-buku lama tidak memakai tanda baca: pembaca sendiri yang menentukan di mana kalimat berakhir. Ketuk hanzi
+        yang sesudahnya perlu jeda.
+      check: Periksa
+      reset: Ulangi dari awal
+      result: "Jeda yang ditemukan: %{found} dari %{total}."
+      extra: "Kelebihan: %{extra}."
+      right: benar
+      missed: terlewat
+      needless: tidak perlu
+    tasks:
+      title: Uji dirimu
+      tally: "Dijawab: %{answered} dari %{total}, benar: %{correct}"
+    school:
+      title: Apa yang dibaca di sekolah Taiwan
+      lede: >-
+        Kurikulum Kementerian Pendidikan menganjurkan 26 teks untuk jenjang SMA: SMA umum, kejuruan, dan komprehensif
+        punya daftarnya masing-masing. Ada 25 teks lagi yang hanya masuk daftar lama. Semuanya dijelaskan dalam pelajaran
+        ini. Karya klasik mengisi 35–45% teks dalam buku pelajaran sastra SMA.
+      now: Ada di kurikulum sekarang
+      earlier: Dulu pernah masuk
+      kinds:
+        general:
+          short: 普
+          name: SMA umum 普通型
+        vocational:
+          short: 技
+          name: Sekolah menengah kejuruan 技術型
+        comprehensive:
+          short: 綜
+          name: SMA komprehensif 綜合型
+    where:
+      title: Di mana 文言文 ditemui di Taiwan
+      items:
+        - title: Idiom
+          body: "Hampir di balik setiap idiom ada teks lama. Di empat pelajaran pertama kamu akan membaca dari mana asalnya 守株待兔 dan yang lain."
+        - title: Surat dari instansi
+          body: "臺端 “Anda”, 查照 “mohon diketahui dan ditindaklanjuti”, 未便 “tidak dapat”: kata-kata buku lama yang menentukan apa yang harus kamu lakukan selanjutnya."
+        - title: Kuil
+          body: "Ramalan 籤詩 adalah puisi pendek, paling sering empat baris dengan tujuh hanzi per baris."
+        - title: Sekolah dan ujian
+          body: "Dalam 學測, ujian untuk masuk universitas, ada soal tentang teks klasik dan kata tugas lama."

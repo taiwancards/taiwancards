@@ -10,12 +10,31 @@ RSpec.describe Huayu::WenyanLessons do
       lesson.words.each_value do |word|
         spot = "#{lesson.slug} #{word.id}"
 
-        expect(word.ru).to(be_present, spot)
+        expect(word.gloss).to(be_present, spot)
         expect(word.zhuyin.split.size).to(eq(word.text.length), spot)
         expect(word.pinyin.split.size).to(eq(word.text.length), spot)
         expect(described_class::SOURCES.keys).to(include(word.from), spot) if word.definition
       end
     end
+  end
+
+  it "says everything in every language" do
+    raw = JSON.parse(Rails.root.join("data/huayu/wenyan_lessons.json").read)
+    told = -> (node) {
+      case node
+      when Hash
+        node.key?("ru") ? [node] : node.values.flat_map(&told)
+      when Array
+        node.flat_map(&told)
+      else
+        []
+      end
+    }
+    rows = told.call(raw)
+
+    expect(rows.size).to(be > 7_000)
+    expect(rows.reject { |row| Locales::STORED.all? { |key| row[key].present? } }).to(be_empty)
+    expect(rows.select { |row| row.except("ru").values.grep(/\p{Cyrillic}/).any? }).to(be_empty)
   end
 
   it "explains every word of a text and nothing else" do

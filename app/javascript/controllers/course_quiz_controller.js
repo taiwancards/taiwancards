@@ -8,7 +8,7 @@ import {
 
 export default class extends Controller {
   static targets = ["tally", "score"];
-  static values = { total: Number, counted: Array };
+  static values = { total: Number, counted: Array, tally: String };
 
   connect() {
     this.correct = 0;
@@ -57,7 +57,11 @@ export default class extends Controller {
 
   render() {
     if (this.hasTallyTarget) {
-      this.tallyTarget.textContent = `${this.answered} / ${this.totalValue}`;
+      const said = this.tallyValue || "%{answered} / %{total}";
+      this.tallyTarget.textContent = said
+        .replace("%{answered}", this.answered)
+        .replace("%{total}", this.totalValue)
+        .replace("%{correct}", this.correct);
     }
     if (this.hasScoreTarget)
       this.scoreTarget.value = this.answered ? this.correct : "";

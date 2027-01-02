@@ -6,9 +6,7 @@ article.min-w-0.space-y-3.rounded-xl.border.border-border.bg-card.p-4
   = render("wenyan/bridge", bridge: rule.bridge)
   p.leading-relaxed = mark_script(rule.body)
   - if rule.from
-    p.text-sm
-      span lang="zh-TW" = rule.definition
-      span.text-muted-foreground = " — #{t("wenyan.from.#{Huayu::WenyanLessons::SOURCES.fetch(rule.from)}")}"
+    = render("wenyan/definition", source: rule)
   - if rule.examples.any?
     ul.space-y-3
       - rule.examples.each do |example|
@@ -16,9 +14,9 @@ article.min-w-0.space-y-3.rounded-xl.border.border-border.bg-card.p-4
           p.text-xl lang="zh-TW" = mandarin_text(example.zh)
           = wenyan_example_reading(example)
           p.text-sm.leading-relaxed.text-muted-foreground
-            = example.ru
+            = mark_script(example.translation)
             - if example.source
               =< tag.span(example.source, lang: "zh-TW", class: "text-xs")
   p.text-sm.leading-relaxed
-    span.font-medium = "#{t("wenyan.now")}: "
+    span.font-medium> = t("wenyan.now_label")
     = mark_script(rule.now)

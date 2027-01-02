@@ -1,0 +1,149 @@
+de:
+  nav:
+    wenyan: Klassisches Chinesisch 文言文
+    menu:
+      headings:
+        other_languages: Andere Sprachen
+      items:
+        wenyan: Klassisches Chinesisch 文言文
+      short:
+        wenyan: Klassisch 文言文
+    item_lede:
+      wenyan: "Die Schriftsprache der Klassiker: kurze Texte, jedes Wort erklärt."
+  layers:
+    literal: Wörtlich
+  page_help:
+    wenyan_html: >-
+      <p>Jede Lektion ist ein echter Text. Zuerst siehst du ihn ganz: senkrecht und ohne Satzzeichen, so wie man früher
+      schrieb. Dann Satz für Satz: groß das klassische Chinesisch, kleiner derselbe Satz im heutigen Mandarin.</p><p>Ein
+      Pfeil führt vom alten Wort zum heutigen, Farbe und Linie zeigen die Rolle des Worts, und gestrichelt umrahmt ist,
+      was im alten Text nicht steht. Tippe auf ein Wort, um Übersetzung, Erklärung und die Definition aus dem Wörterbuch
+      zu sehen.</p>
+  wenyan:
+    title: Klassisches Chinesisch 文言文
+    lede: >-
+      In dieser Sprache schrieb man über zweitausend Jahre lang, obwohl man längst anders sprach – ähnlich wie in Europa
+      auf Latein. In Taiwan lernt man sie in der Schule, und sie lebt in Redewendungen, Tempelinschriften und
+      Behördenbriefen. Wenn du schon ein wenig Mandarin liest, kennst du viele der Zeichen. Fang mit den vier
+      Gleichnissen an: Sie sind kurz, und jede Lektion erklärt die Wörter von Neuem.
+    definition: 經過文飾、與口語不同的文體。通常詞句較精簡。
+    definition_meaning: >-
+      So erklärt das Wörterbuch des taiwanischen Bildungsministeriums das klassische Chinesisch: „ein ausgearbeiteter
+      Schreibstil, der sich von der gesprochenen Sprache unterscheidet; seine Sätze sind meist knapper“.
+    primer:
+      title: Was am klassischen Chinesisch anders ist als am Mandarin
+      items:
+        - title: Die Wörter sind kürzer
+          body: "Meist ist ein Zeichen ein Wort: 兔 statt 兔子, 已 statt 已經, 冀 statt 希望. Deshalb passt in ein paar Zeichen eine ganze Geschichte."
+        - title: Wer handelt, steht oft nicht da
+          body: "„Er“, „sie“ oder „ich“ fällt weg, wenn es aus der Erzählung klar ist. Im Deutschen muss so ein Wort fast immer dastehen, hier hilft nur die Frage: Von wem war gerade die Rede? Im heutigen Satz ist so ein Wort gestrichelt umrahmt."
+        - title: Kleine Wörter halten den Satz zusammen
+          body: "Es sind wenige, und sie kommen ständig wieder: 之 (wie 的 oder „ihn, es“), 者 „derjenige, der“, 而 „und, aber“, 於 „in, von, zu“, 其 „sein, ihr“, 也 am Ende einer Feststellung. Merk dir diese zuerst."
+        - title: Vertraute Stützen fehlen
+          body: "Zählwörter gibt es meist nicht: 一人, nicht 一個人. Eine Zeitform wie im Deutschen gibt es nicht, und auch kein 了: Wann etwas geschieht, sagt die Erzählung. Das Wort „sein“ lässt man oft weg."
+        - title: Satzzeichen gab es nicht
+          body: "Kommas, Punkte und Anführungszeichen in den Lektionen stammen aus unserer Zeit. Früher fand man das Satzende selbst: am Sinn und an Wörtern wie 也, 矣, 乎."
+        - title: Bekannte Zeichen können täuschen
+          body: "走 heißt „rennen“, 是 oft „dies“, 或 „jemand“. Sieh auf der Karte nach, auch wenn du das Zeichen schon kennst."
+    lesson: "Lektion %{number}"
+    sheet:
+      names:
+        regular: Regelschrift 楷書
+        clerical: Kanzleischrift 隸書
+        seal: Kleine Siegelschrift 小篆
+      materials:
+        bamboo: >-
+          Solange es kein Papier gab, schrieb man auf Bambusstreifen 竹簡. Der Text lief von oben nach unten, die Spalten
+          von rechts nach links, Satzzeichen setzte man nicht.
+        paper: >-
+          Bis zum 5. Jahrhundert hatte Papier den Bambus verdrängt. Die Blätter klebte man aneinander und rollte sie
+          zusammen. Der Text lief von oben nach unten, die Spalten von rechts nach links, Satzzeichen setzte man nicht.
+        print: >-
+          Ab der Song-Zeit druckte man Bücher mit geschnitzten Holzplatten 雕版印刷. Die Spalten trennte man mit dünnen
+          Linien und las sie von rechts nach links, Satzzeichen setzte man meist nicht.
+      scripts:
+        regular: "Die 楷書 war bis zur Wei-Zeit (3. Jahrhundert) ausgebildet, und man schreibt sie bis heute."
+        clerical: "Die 隸書 entstand in der Qin-Dynastie, man schrieb sie unter den Han und Wei. Die Schriftart ist modern und stammt vom Bildungsministerium."
+        seal: "小篆 ist die amtliche Schrift nach der Einigung des Landes durch die Qin-Dynastie. Die Schriftart ist modern und stammt von der Academia Sinica."
+      composed: Ein Teil der Zeichen darin ist neu zusammengesetzt, weil es von ihnen keine alte Form gibt.
+      lacking: "Diese Zeichen fehlen in der Schriftart und stehen hier in Regelschrift: %{characters}."
+      letter: >-
+        So sieht ein Brief nach dem Muster des Exekutiv-Yuans aus: an wen, wann, Nummer, Dringlichkeit, dann der Betreff
+        主旨. Die Nullen und Kreise stehen schon im Muster.
+      scroll: Der Text ist lang, blättere nach links.
+      failed: Die Schriftart wurde nicht geladen. Tippe noch einmal.
+    phrases:
+      title: Satz für Satz
+      lede: >-
+        Groß das klassische Chinesisch, kleiner derselbe Satz im heutigen Mandarin. Der Pfeil führt vom alten Wort zum
+        neuen. Tippe auf ein altes Wort: Du siehst, was es hier bedeutet und was das Wörterbuch dazu sagt.
+      legend: Farben
+      shifts: Wörter mit veränderter Bedeutung
+    roles:
+      who: wer
+      does: tut was, ist wie
+      what: wen, was
+      where: wo, wann, womit
+      link: Funktionswort
+      added: heute ergänzt
+      gone: heute unnötig
+    then: damals
+    today: heute
+    panel_empty: Hier erscheint die Erklärung zum Wort.
+    close: Schließen
+    now: Heute
+    now_label: "Heute:"
+    grammar: So funktioniert es
+    usage: "So sagt man es heute: %{idiom}"
+    entry: Redewendung im Wörterbuch öffnen
+    from:
+      dictionary: großes Wörterbuch des Bildungsministeriums
+      idioms: Redewendungswörterbuch des Bildungsministeriums
+      handbook: Handbuch des Exekutiv-Yuans
+    modern:
+      title: Dieselbe Geschichte im heutigen Mandarin
+      lede: Nacherzählung aus dem Redewendungswörterbuch des Bildungsministeriums.
+    pauses:
+      title: Setz die Pausen 斷句
+      lede: >-
+        In alten Büchern gab es keine Satzzeichen: Wer las, entschied selbst, wo ein Satz endet. Tippe auf das Zeichen,
+        nach dem eine Pause kommt.
+      check: Prüfen
+      reset: Von vorn
+      result: "Gefundene Pausen: %{found} von %{total}."
+      extra: "Überflüssig: %{extra}."
+      right: richtig
+      missed: übersehen
+      needless: überflüssig
+    tasks:
+      title: Teste dich
+      tally: "Beantwortet: %{answered} von %{total}, richtig: %{correct}"
+    school:
+      title: Was man in Taiwan in der Schule liest
+      lede: >-
+        Der Lehrplan des Bildungsministeriums empfiehlt der Oberstufe 26 Texte: Die allgemeine Oberschule, die berufliche
+        und die Gesamtoberschule haben je eine eigene Liste. 25 weitere standen nur auf früheren Listen. Alle werden in
+        den Lektionen besprochen. Klassische Texte machen 35–45 % der Texte in den Literaturbüchern der Oberschule aus.
+      now: Jetzt im Lehrplan
+      earlier: Früher im Lehrplan
+      kinds:
+        general:
+          short: 普
+          name: Allgemeine Oberschule 普通型
+        vocational:
+          short: 技
+          name: Berufliche Oberschule 技術型
+        comprehensive:
+          short: 綜
+          name: Gesamtoberschule 綜合型
+    where:
+      title: Wo dir klassisches Chinesisch in Taiwan begegnet
+      items:
+        - title: Redewendungen
+          body: "Hinter fast jeder steckt ein alter Text. In den ersten vier Lektionen liest du, woher 守株待兔 und andere kommen."
+        - title: Briefe vom Amt
+          body: "臺端 „Sie“, 查照 „zur Kenntnisnahme“, 未便 „nicht möglich“: alte Schriftwörter, von denen abhängt, was du als Nächstes tun musst."
+        - title: Tempel
+          body: "Die Orakelsprüche 籤詩 sind kurze Gedichte, meist vier Zeilen zu je sieben Zeichen."
+        - title: Schule und Prüfungen
+          body: "In der Prüfung 學測, mit der man an die Universität kommt, gibt es Fragen zu klassischen Texten und alten Funktionswörtern."

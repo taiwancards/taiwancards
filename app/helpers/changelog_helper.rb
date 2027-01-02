@@ -35,12 +35,14 @@ module ChangelogHelper
   ITEM_LINK = "font-medium text-primary underline underline-offset-2 hover:opacity-80"
 
   def changelog_announcement?
-    return false if !authenticated? || changelog_quiet_here? || language_dialog? || changelog_waits_for_setup?
+    return false if !authenticated? || changelog_quiet_here? || language_dialog?
 
-    Changelog.current.announce_to?(current_user)
+    Changelog.current.announce_to?(current_user) && !changelog_waits_for_first_steps?
   end
 
-  def changelog_waits_for_setup? = current_user.setup_pending? && current_user.created_at > SETTLING_IN.ago
+  def changelog_waits_for_first_steps?
+    current_user.created_at > SETTLING_IN.ago && Learn::FirstSteps.new(current_user).show?
+  end
 
   def changelog_quiet_here?
     QUIET_AREAS.include?(controller_path) || QUIET_AREAS.include?("#{controller_path}##{action_name}")

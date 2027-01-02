@@ -165,8 +165,8 @@ de:
     ja: 日本語
   language_step:
     heading: Wähle deine Sprache
-    lede: "Das ist mehr als die Sprache der Menüs. Jede Fassung ist für Muttersprachler geschrieben: Laute, Töne und Grammatik des taiwanischen Mandarin werden hier vom Deutschen aus erklärt, nicht über das Englische. Nimm die Sprache, in der du denkst."
-    confirm: "Auf Deutsch weiter"
+    lede: "Hier geht es um mehr als die Beschriftung der Knöpfe. Jede Fassung ist für Menschen geschrieben, die mit dieser Sprache aufgewachsen sind: Laute, Töne und Grammatik des taiwanischen Mandarin werden hier vom Deutschen aus erklärt, nicht über das Englische. Nimm die Sprache, in der du denkst."
+    confirm: "Weiter auf Deutsch"
   app:
     name: TaiwanCards
   languages:
@@ -819,6 +819,23 @@ de:
     delete: Löschen
     confirm: Bist du sicher?
     someone: Jemand
+  first_steps:
+    title: "So fängst du an"
+    lede: "Drei Schritte, danach führt dich die Seite weiter."
+    done: "Erledigt"
+    setup:
+      title: "Ziel und Niveau wählen"
+      body: "Zwei Fragen, keine Minute. Deine Antworten kannst du jederzeit ändern."
+      action: "Los geht’s"
+      skip: "Überspringen und gleich loslegen"
+    begin:
+      title: "Die erste Lektion machen"
+      body: "Wir suchen sie nach deinen Antworten aus. Sie dauert nur ein paar Minuten."
+      action: "Lektion starten"
+    return:
+      title: "Jeden Tag vorbeischauen"
+      body: "Die Seite „Heute“ zeigt dir, was du wiederholen und was du als Nächstes lernen kannst. Fünf Minuten reichen."
+    look: "Oder schau dich einfach um"
   desk:
     placement_resume: "Einstufungstest fortsetzen"
     start_hint: "Jetzt dran: die Karten von heute"
@@ -1060,47 +1077,50 @@ de:
         subject: "Mandarin, wie man es in Taiwan wirklich spricht"
         preheader: "內用還是外帶? Das fragt man dich gleich im ersten Imbiss. Kostenlos, ohne Werbung."
         title: "Willkommen!"
-        hook: "Gleich im ersten Imbiss in Taiwan wird man dich fragen: 內用還是外帶? Hier lernst du, das zu verstehen, selbst zu sagen und darauf zu antworten."
-        promise: "Kein KI-Müll. Keine künstlich erzeugten Stimmen. Kein holpriges Übersetzungsdeutsch. Nur geprüftes und offizielles Material."
-        native: "Alles ist für Menschen geschrieben, die auf Deutsch denken. Das gilt sogar für die Aussprache, und das findest du sonst kaum: Du erfährst, welche Laute du aus dem Deutschen schon mitbringst und wo dich deutsche Gewohnheiten in die Irre führen."
+        promise:
+          - "Kostenlos. Ohne Werbung. Ohne Haken."
+          - "Kein KI-Müll, keine künstlichen Stimmen, kein holpriges Übersetzungsdeutsch."
+          - "Alles ist geprüft und beruht auf echter Wissenschaft: Daten des taiwanischen Bildungsministeriums, echte Stimmen, der Schwierigkeitsgrad der Wörter, ermittelt aus echten Texten aus Taiwan."
+        hook: "Gleich im ersten Imbiss in Taiwan wird man dich fragen: 內用還是外帶? Das heißt: „Hier essen oder mitnehmen?“ Bei uns lernst du, das zu verstehen und darauf zu antworten."
+        native: "Alles ist für Menschen geschrieben, die auf Deutsch denken, sogar die Aussprache: Du erfährst, welche Laute du aus dem Deutschen schon mitbringst und wo dich deutsche Gewohnheiten in die Irre führen."
         features:
-          - title: "Ein eigener Kurs"
+          - title: "Unser eigener Kurs"
             text: "219 Lektionen von null bis B1: Du landest in Taipeh und richtest dich dort ein. Ohne „Das ist ein Stift, das ist ein Tisch“."
             page: course
           - title: "Aussprache"
-            text: "Sag ein Wort und sieh, wo der Ton verrutscht ist und welcher Laut danebengegangen ist. Wir vergleichen dich mit Aufnahmen echter Sprecherinnen und Sprecher aus Taiwan."
+            text: "Sprich ein Wort ein und du siehst, wo der Ton verrutscht ist und welcher Laut danebenging. Wir vergleichen deine Aussprache mit Aufnahmen echter Menschen aus Taiwan."
             page: pronunciation
           - title: "Lebendige Sprache"
-            text: "Fast 3000 Wörter von der Straße, aus Chats und Speisekarten, aktueller Slang inklusive. Auch die Frage aus dem Imbiss: „Hier essen oder mitnehmen?“"
+            text: "Fast 3000 Wörter von der Straße, aus Chats und Speisekarten, aktueller Slang inklusive."
             page: everyday
           - title: "Wörterbuch"
-            text: "Echte Beispiele, Aufnahmen, Grammatik, Aufbau der Schriftzeichen, Synonyme, Stilebenen. Alles ist miteinander verknüpft."
+            text: "Echte Beispiele, Aufnahmen, Grammatik, Aufbau der Schriftzeichen, Synonyme, förmlich oder locker. Alles ist miteinander verknüpft."
             page: dict
-          - title: "Karten und Stapel"
+          - title: "Karteikarten und Stapel"
             text: "Mach aus allem einen Stapel: aus einer Lektion, deiner eigenen Liste, dem Foto einer Speisekarte oder eines Schilds, dem Text deines Lieblingslieds."
             page: desks
           - title: "Zhuyin"
             text: "Taiwans eigene Lautschrift: Kinder lernen damit lesen, und fast das ganze Land tippt damit. Fang bei null an und trainier sie dann Schritt für Schritt."
             page: practice_zhuyin
-          - title: "Lesen nach Niveau"
+          - title: "Lesen auf deinem Niveau"
             text: "Gute Geschichten, in denen du fast jedes Wort schon kennst und trotzdem etwas Neues lernst."
             page: graded
-          - title: "TOCFL-Prüfung"
-            text: "Über 3000 offizielle Aufgaben direkt auf der Seite, darunter 15 komplette Probeprüfungen: Lesen und Hören mit den Originalaufnahmen."
+          - title: "TOCFL, Taiwans Mandarin-Prüfung"
+            text: "Über 3000 offizielle Aufgaben und 15 komplette Probeprüfungen, direkt auf der Seite. Lesen und Hören, mit den Originalaufnahmen."
             page: exams
           - title: "Schriftzeichen schreiben"
-            text: "Übungsblätter zum Ausdrucken, wie im taiwanischen Schulheft. Die Strichfolge folgt dem Standard des taiwanischen Bildungsministeriums."
+            text: "Übungsblätter zum Ausdrucken, wie im taiwanischen Schulheft. Die Strichfolge richtet sich nach dem Standard des taiwanischen Bildungsministeriums."
             page: copybook
           - title: "Taiwan von innen"
             text: "125 Texte darüber, wie man hier lebt: Alltag, Bräuche, Geschichte, Politik."
             page: culture
         more: "Und vieles mehr!"
         catch:
-          - "Und ja, wirklich: Das alles ist kostenlos und ohne Werbung! Trotzdem ist es nicht die nächste vibe-gecodete App, die dir mit hübschen Animationen und Gamification beibringt, „nihao“ zu sagen, dir schlampig zusammengestellte oder veraltete Wortlisten verkauft, Grammatik in leblosem Lehrbuchdeutsch erklärt oder einfach wahllos Wörter, Sätze und Dialoge ausspuckt, mit denen du im echten Leben nichts anfangen kannst."
+          - "Und ja, wirklich: Das alles ist kostenlos und ohne Werbung! Trotzdem ist es nicht die nächste mal eben zusammengebastelte App, die dir mit hübschen Animationen und Punktejagd beibringt, „nihao“ zu sagen, dir schlampig zusammengestellte oder veraltete Vokabellisten verkauft, Grammatik in leblosem Lehrbuchdeutsch erklärt oder einfach wahllos Wörter, Sätze und Dialoge ausspuckt, mit denen du im echten Leben nichts anfangen kannst."
           - "Wo ist der Haken? Es gibt keinen: keine Bezahlfunktionen, keine Werbetracker, kein Verkauf deiner Daten. Der Code ist offen, du kannst es nachprüfen. Ich finde einfach, dass gute Bildung für alle zugänglich sein sollte. Und das hier ist meine Antwort auf eine Welt, in der Masse mehr zählt als Klasse."
         outro: "Fang an, wo du willst. Fünf Minuten am Tag reichen, Hauptsache regelmäßig!"
         button: "TaiwanCards öffnen"
-        why: "Du bekommst diese E-Mail, weil du ein Konto bei TaiwanCards angelegt hast. Es ist die einzige Willkommens-E-Mail – danach schreiben wir nur, wenn Karten zur Wiederholung anstehen, und nie öfter als einmal am Tag. In deinem Profil legst du fest, an welchen Tagen und um wie viel Uhr wir dich erinnern."
+        why: "Du bekommst diese E-Mail, weil du ein Konto bei TaiwanCards angelegt hast. Das ist die einzige Willkommensmail. Danach schreiben wir nur, wenn Karten zur Wiederholung anstehen, höchstens einmal am Tag. In deinem Profil legst du fest, an welchen Tagen und um wie viel Uhr wir dich erinnern."
       first_cards:
         subject: Deine erste Runde dauert nur ein paar Minuten
         preheader: "Auf der Startseite siehst du, wo du anfängst: bei den Lauten oder gleich mit Wörtern auf deiner Stufe."
@@ -1634,6 +1654,15 @@ de:
       recognition: E
       production: A
   characters:
+    words_order: "Die häufigsten und einfachsten zuerst."
+    more_words:
+      one: "Weitere Wörter laden (%{count})"
+      other: "Weitere Wörter laden (%{count})"
+    word_places:
+      all: "Alle"
+      start: "Am Anfang"
+      middle: "In der Mitte"
+      end: "Am Ende"
     series:
       title: Lautreihe
       payoff: "%{count} Zeichen haben diesen Lautträger; %{percent} %% davon werden heute noch %{rime} gelesen."
@@ -1855,7 +1884,7 @@ de:
     data_excluded: "Nicht im Export: das Protokoll deiner Seitenaufrufe und deine Google-Tokens – beides gehört nicht zum Lernfortschritt."
     export_full: Alle meine Daten herunterladen
     mobile_tabs: Untere Leiste auf dem Handy
-    google_backup_hint: "Du meldest dich mit einem Code per E-Mail an. Verbinde dein Google-Konto, dann meldest du dich mit einem Tippen an; auch die Sicherung in Google Drive braucht es. Ohne Google funktioniert die Sicherung als Datei im Tab „Sicherungen“ trotzdem."
+    google_backup_hint: "Du meldest dich mit einem Code per E-Mail an. Verbinde dein Google-Konto, dann meldest du dich mit einem Fingertipp an und kannst deine Daten in Google Drive sichern. Ohne Google funktioniert die Sicherung als Datei im Tab „Sicherungen“ trotzdem."
     security: Zugang
     save_failed: Nicht gespeichert
     saved: Gespeichert
@@ -1920,7 +1949,7 @@ de:
       vertical: Senkrecht, von oben nach unten, Spalten von rechts nach links
     email_locked: Die E-Mail-Adresse lässt sich nicht ändern.
     continue_google: Mit Google anmelden
-    sign_in_note: "Dein Konto entsteht bei der ersten Anmeldung. Es gibt keine eigene Registrierung und kein Passwort."
+    sign_in_note: "Dein Konto wird bei der ersten Anmeldung automatisch angelegt. Eine gesonderte Registrierung gibt es nicht, ein Passwort auch nicht."
     drive_needs_google: "Du meldest dich per E-Mail an, deshalb ist die Sicherung in Google Drive noch nicht verfügbar. Der Button unten verbindet dein Google-Konto und Drive in einem Schritt; danach kannst du dich auch mit Google anmelden. Die Sicherung als Datei geht auch ohne Google."
     google_taken: "Dieses Google-Konto ist schon mit einem anderen TaiwanCards-Konto verbunden."
     code:
@@ -1936,7 +1965,7 @@ de:
       busy: "Die Anmeldung per E-Mail ist gerade nicht verfügbar. Melde dich mit Google an oder versuch es später noch einmal."
       wait: "Ein Code wurde gerade verschickt. Einen neuen kannst du in einer Minute anfordern."
       limit: "An diese Adresse gingen heute zu viele Codes. Nimm den neuesten, melde dich mit Google an oder versuch es morgen."
-      wrong: "Der Code stimmt nicht oder gilt nicht mehr. Gültig ist nur der Code aus der neuesten E-Mail; fordere bei Bedarf einen neuen an."
+      wrong: "Der Code stimmt nicht oder gilt nicht mehr. Gültig ist nur der Code aus der neuesten E-Mail; fordere einfach einen neuen an, wenn nötig."
       too_fast: "Zu viele Versuche. Warte ein paar Minuten und versuch es dann noch einmal."
       mail:
         subject: "%{code} ist dein Anmeldecode für TaiwanCards"

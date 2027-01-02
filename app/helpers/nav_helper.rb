@@ -226,7 +226,7 @@ module NavHelper
         menu_item(:book, :notices, notices_path),
         menu_item(:book, :laws, laws_path)
       ),
-      (menu_section(:other_languages, wenyan_item, old_chinese_item) if Locales.wenyan?)
+      menu_section(:other_languages, wenyan_item, (old_chinese_item if Locales.old_chinese?))
     ].compact
   end
 

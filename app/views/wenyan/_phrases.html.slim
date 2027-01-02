@@ -1,7 +1,7 @@
 - lesson = local_assigns.fetch(:lesson)
 - entries = local_assigns.fetch(:entries)
 
-section.space-y-4 data-controller="layers wenyan-text" data-action="keydown.esc@document->wenyan-text#close click@document->wenyan-text#outside"
+section.space-y-4 data-controller="layers wenyan-text" data-wenyan-text-roles-value=wenyan_roles.to_json data-action="keydown.esc@document->wenyan-text#close click@document->wenyan-text#outside"
   .flex.flex-wrap.items-center.justify-between.gap-3
     h2.text-lg.font-semibold = t("wenyan.phrases.title")
     = render("shared/layer_button", layer: "literal")
@@ -24,13 +24,13 @@ section.space-y-4 data-controller="layers wenyan-text" data-action="keydown.esc@
           .wy-bridges
             - line.bridges.each_with_index do |bridge, index|
               = render("wenyan/bridge", bridge:, readings: readings[index], fresh: wenyan_new_reading(lesson, bridge), words: lesson.words)
-          p.leading-relaxed = line.ru
+          p.leading-relaxed = mark_script(line.translation)
           - if (shifts = lesson.new_shifts(line)).any?
             ul.space-y-1.border-t.border-border.pt-3 aria-label=t("wenyan.phrases.shifts")
               - shifts.each do |word|
                 li = render("wenyan/shift", word:)
 
-    aside.wy-panel.rounded-xl.border.border-border.bg-card.p-4 data-wenyan-text-target="panel" aria-live="polite"
+    aside.wy-panel.rounded-xl.border.border-border.bg-card.p-4 tabindex="-1" data-wenyan-text-target="panel" aria-live="polite"
       p.text-sm.text-muted-foreground = t("wenyan.panel_empty")
 
   - lesson.words.each_value do |word|

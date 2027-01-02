@@ -23,12 +23,13 @@ RSpec.describe "Literary language lessons", :no_auth do
     expect(html.css(".wy-era a").pluck("href")).to(match_array(ready))
   end
 
-  it "belongs to the Russian edition alone" do
+  it "speaks the language of every edition and shows no mark of the writers" do
     (Locales::ALL - %w[ru]).each do |locale|
-      ["/#{locale}/wenyan", "/#{locale}/wenyan/#{lessons.first.slug}"].each do |path|
-        get(path)
+      ["", "/shou-zhu-dai-tu", "/gong-wen", "/shi-shuo"].map { |part| "/#{locale}/wenyan#{part}" }.each do |path|
+        text = page(path).at_css("main").text
 
-        expect(response).to(redirect_to("/#{locale}/chengyu"), path)
+        expect(response).to(have_http_status(:ok), path)
+        expect(text).not_to(match(/\p{Cyrillic}|ranslation missing|[〘〙]/), path)
       end
     end
   end
@@ -58,7 +59,7 @@ RSpec.describe "Literary language lessons", :no_auth do
     html = page("/ru/wenyan/#{lesson.slug}")
     marked = html.css(".wy-char").map { |char| "#{char.text}#{"/" if char["data-pause"] == "true"}" }.join
 
-    expect(marked).to(eq("宋人有耕者/田中有株/兔走觸株/折頸而死/因釋其耒而守株/冀復得兔/兔不可復得/而身為宋國笑/"))
+    expect(marked).to(eq("宋人有耕者/田中有株/兔走觸株/折頸而死/因釋其耒而守株/冀復得兔/兔不可復得/而身為宋國笑"))
   end
 
   it "answers 404 to an unknown lesson" do
@@ -67,12 +68,13 @@ RSpec.describe "Literary language lessons", :no_auth do
     expect(response).to(have_http_status(:not_found))
   end
 
-  it "leads from an idiom to its lesson in the Russian edition alone" do
+  it "leads from an idiom to its lesson in every edition" do
     create(:lexeme, kind: :word, text: "守株待兔", readings: {"zhuyin" => "ㄕㄡˇ ㄓㄨ ㄉㄞˋ ㄊㄨˋ", "pinyin" => "shǒu zhū dài tù"})
     path = "dict/#{CGI.escape("守株待兔")}"
 
-    expect(page("/ru/#{path}").css("a[href='/ru/wenyan/shou-zhu-dai-tu']")).to(be_present)
-    (Locales::ALL - %w[ru]).each { |locale| expect(section_links(page("/#{locale}/#{path}"))).to(be_empty, locale) }
+    Locales::ALL.each do |locale|
+      expect(page("/#{locale}/#{path}").css("main a[href='/#{locale}/wenyan/shou-zhu-dai-tu']")).to(be_present, locale)
+    end
   end
 
   it "never leads from an everyday word" do
@@ -88,20 +90,25 @@ RSpec.describe "Literary language lessons", :no_auth do
     expect(lessons.flat_map(&:teaches).select { |text| text.length == 1 }).to(be_empty)
   end
 
-  it "stays out of the menu, the front page and the idioms of every other edition" do
-    (Locales::ALL - %w[ru]).product(["", "/chengyu", "/hanzi", "/culture"]).each do |locale, path|
-      expect(section_links(page("/#{locale}#{path}"))).to(be_empty, "/#{locale}#{path}")
+  it "stands in the menu of every edition and never inside the front page, the idioms or the characters" do
+    Locales::ALL.product(["/chengyu", "/hanzi", "/culture"]).each do |locale, path|
+      html = page("/#{locale}#{path}")
+
+      expect(html.css("a[href='/#{locale}/wenyan']")).to(be_present, "/#{locale}#{path}")
+      expect(section_links(html.at_css("main"))).to(be_empty, "/#{locale}#{path}")
     end
   end
 
-  it "advertises no version in a language that has none" do
-    %w[/wenyan /old-chinese /wenyan/shi-shuo].each do |path|
-      links = page("/ru#{path}").css("link[rel='alternate'][hreflang]")
-
-      expect(links.pluck("hreflang")).to(eq(%w[ru x-default]), path)
-      expect(links.pluck("href").uniq).to(eq(["http://www.example.com/ru#{path}"]), path)
+  it "keeps the oldest language out of every other edition" do
+    (Locales::ALL - %w[ru]).each do |locale|
+      expect(page("/#{locale}/wenyan").css("a[href*='old-chinese']")).to(be_empty, locale)
     end
-    expect(page("/ru/chengyu").css("link[rel='alternate'][hreflang]").size).to(eq(Locales::ALL.size + 1))
+  end
+
+  it "advertises exactly the versions that exist" do
+    {"/wenyan" => 7, "/wenyan/shi-shuo" => 7, "/chengyu" => 7, "/old-chinese" => 2}.each do |path, size|
+      expect(page("/ru#{path}").css("link[rel='alternate'][hreflang]").size).to(eq(size), path)
+    end
   end
 
   it "writes nothing to the database, so an ancient text never becomes a word, a sentence or a card" do

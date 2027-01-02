@@ -165,7 +165,7 @@ vi:
     ja: 日本語
   language_step:
     heading: Chọn ngôn ngữ của bạn
-    lede: "Đây không chỉ là ngôn ngữ của các nút bấm. Mỗi phiên bản được viết riêng cho người bản ngữ: âm, thanh điệu và ngữ pháp tiếng Quan thoại Đài Loan được giải thích từ tiếng Việt, có cả âm Hán Việt, chứ không vòng qua tiếng Anh. Hãy chọn thứ tiếng bạn vẫn dùng để suy nghĩ."
+    lede: "Đây không chỉ là ngôn ngữ của các nút bấm. Mỗi phiên bản được viết riêng cho người nói thứ tiếng đó: âm, thanh điệu và ngữ pháp tiếng Quan thoại Đài Loan được giải thích dựa trên tiếng Việt, có cả âm Hán Việt, chứ không vòng qua tiếng Anh. Hãy chọn thứ tiếng bạn vẫn dùng để suy nghĩ."
     confirm: "Tiếp tục bằng tiếng Việt"
   app:
     name: TaiwanCards
@@ -849,6 +849,23 @@ vi:
     delete: Xóa
     confirm: Bạn có chắc không?
     someone: Ai đó
+  first_steps:
+    title: "Bắt đầu từ đâu"
+    lede: "Chỉ ba bước, sau đó trang web sẽ hướng dẫn bạn."
+    done: "Xong"
+    setup:
+      title: "Chọn mục tiêu và trình độ"
+      body: "Hai câu hỏi, chưa đến một phút. Bạn có thể đổi câu trả lời bất cứ lúc nào."
+      action: "Bắt đầu"
+      skip: "Bỏ qua và bắt đầu luôn"
+    begin:
+      title: "Học bài đầu tiên"
+      body: "Bài học được chọn theo câu trả lời của bạn. Chỉ mất vài phút."
+      action: "Vào học"
+    return:
+      title: "Quay lại mỗi ngày"
+      body: "Trang “Hôm nay” cho biết cần ôn gì và học gì tiếp theo. Năm phút là đủ."
+    look: "Hoặc cứ xem qua một vòng"
   desk:
     placement_resume: "Làm tiếp bài kiểm tra trình độ"
     start_hint: "Ngay bây giờ: thẻ của hôm nay"
@@ -1074,56 +1091,59 @@ vi:
       schedule: Chọn ngày và giờ
       settings: Cài đặt email
       welcome:
-        subject: "注意 = chú ý: bạn biết nhiều tiếng Quan thoại hơn mình tưởng"
+        subject: "注意 = chú ý: bạn biết nhiều tiếng Quan thoại hơn bạn tưởng"
         preheader: "Học tiếng Quan thoại Đài Loan, miễn phí và không quảng cáo."
         title: "Chào mừng bạn!"
-        hook: "Bước vào quán ăn đầu tiên ở Đài Loan, bạn sẽ được hỏi ngay: 內用還是外帶? Ở đây bạn sẽ học để nghe là hiểu, nói cho chuẩn và đáp lại được ngay."
-        promise: "Không nội dung AI rác. Không giọng đọc do máy tạo. Không bê nguyên câu chữ tiếng Anh sang. Chỉ có tài liệu chính thức và đã được kiểm chứng."
-        native: "Bạn có sẵn một lợi thế lớn: 注意 đọc âm Hán Việt là “chú ý”, 準備 là “chuẩn bị”, 安全 là “an toàn”. Mọi thứ ở đây được viết cho người Việt, kể cả phần ngữ âm, chuyện ít nơi nào làm: âm nào tiếng Việt có sẵn, âm nào dễ đọc sai vì quen miệng. Lấy giọng Hà Nội làm mốc, có ghi chú riêng cho giọng miền Trung và miền Nam."
+        promise:
+          - "Miễn phí, không quảng cáo, không chiêu trò."
+          - "Không nội dung rác do AI viết, không giọng đọc máy, không bê nguyên câu chữ tiếng Anh sang."
+          - "Mọi thứ đều được kiểm chứng và dựa trên khoa học: dữ liệu của Bộ Giáo dục Đài Loan, giọng người thật, độ khó của từ được đo trên văn bản Đài Loan thật."
+        hook: "Bước vào quán ăn đầu tiên ở Đài Loan, bạn sẽ được hỏi ngay: 內用還是外帶? (Ăn ở đây hay mang về?) Với TaiwanCards, bạn sẽ học để nghe là hiểu, nói cho chuẩn và đáp lại được ngay."
+        native: "Bạn có sẵn lợi thế lớn: 注意 đọc âm Hán Việt là “chú ý”, 準備 là “chuẩn bị”, 安全 là “an toàn”. Mọi thứ viết riêng cho người Việt, cả phần phát âm: âm nào tiếng Việt có sẵn, âm nào dễ đọc sai. Lấy giọng Hà Nội làm mốc, có ghi chú cho giọng miền Trung và miền Nam."
         features:
           - title: "Từ điển có âm Hán Việt"
-            text: "Âm Hán Việt của từng chữ, ví dụ thật, giọng đọc, ngữ pháp, cấu tạo chữ, từ đồng nghĩa, sắc thái. Tất cả liên kết với nhau."
+            text: "Âm Hán Việt của từng chữ, ví dụ lấy từ thực tế, bản ghi âm, ngữ pháp, từ đồng nghĩa. Tất cả liên kết với nhau."
             page: dict
           - title: "Kỳ thi TOCFL"
-            text: "Hơn 3000 câu hỏi chính thức làm ngay trên trang, trong đó có 15 bộ đề thi thử đầy đủ: phần đọc và phần nghe với bản ghi âm gốc."
+            text: "Hơn 3.000 câu hỏi chính thức, làm ngay trên trang. Có 15 đề thi thử đầy đủ, cả đọc lẫn nghe, dùng file nghe gốc."
             page: exams
-          - title: "Khóa học tự biên soạn"
+          - title: "Khóa học riêng của TaiwanCards"
             text: "219 bài từ con số không đến B1: bạn vừa đặt chân đến Đài Bắc và bắt đầu cuộc sống mới. Không có kiểu “đây là cái bút, kia là cái bàn”."
             page: course
           - title: "Làm việc và học tập ở Đài Loan"
             text: "Giờ làm, tăng ca, du học sinh đi làm thêm, thuê nhà, thẻ cư trú: luật nói gì, hiểu sao cho đúng và cần biết những từ nào."
             page: laws
           - title: "Mẫu câu hằng ngày"
-            text: "22 tình huống: quán ăn, phòng khám, bưu điện, chỗ làm. Có cả câu người ta sẽ hỏi bạn, như 內用還是外帶?"
+            text: "22 tình huống: quán ăn, phòng khám, bưu điện, chỗ làm. Học cả câu bạn nói lẫn câu người ta sẽ hỏi bạn."
             page: phrases
           - title: "Phát âm"
-            text: "Nói một từ và xem ngay thanh nào bị lệch, âm nào chưa đúng. Giọng bạn được so với giọng người Đài Loan thật."
+            text: "Nói một từ và xem ngay thanh nào bị lệch, âm nào chưa đúng. Giọng bạn được so với bản ghi âm của người Đài Loan."
             page: pronunciation
           - title: "Chú âm"
             text: "Bộ chữ ghi âm của Đài Loan: trẻ con học đọc nhờ chú âm, gần như ai cũng dùng chú âm để gõ chữ. Học từ đầu rồi luyện ngay trên trang."
             page: practice_zhuyin
           - title: "Vở tập viết"
-            text: "Bảng chữ chọn lọc kèm ví dụ, in ra là viết được ngay, kẻ ô như vở học sinh Đài Loan, đúng thứ tự nét của Đài Loan."
+            text: "Bảng chữ chọn lọc kèm ví dụ, in ra là tập viết được ngay. Kẻ ô như vở học sinh Đài Loan, thứ tự nét theo đúng chuẩn Đài Loan."
             page: copybook
-          - title: "Ngôn ngữ đời sống"
-            text: "Gần 3000 từ ngoài phố, trong tin nhắn và thực đơn, có cả tiếng lóng đang dùng. Đúng chất Đài Loan."
+          - title: "Từ ngữ đời thường"
+            text: "Gần 3.000 từ ngoài phố, trong tin nhắn và thực đơn, có cả tiếng lóng đang dùng. Đúng chất Đài Loan."
             page: everyday
-          - title: "Thẻ và bộ thẻ"
+          - title: "Thẻ từ vựng và bộ thẻ"
             text: "Tạo bộ thẻ từ bất cứ thứ gì: bài học trên trang, danh sách của bạn, ảnh chụp thực đơn hay biển hiệu, lời bài hát bạn thích."
             page: desks
           - title: "Đọc theo trình độ"
             text: "Truyện vừa sức: gần như từ nào bạn cũng biết rồi, mà vẫn học thêm được cái mới."
             page: graded
           - title: "Đài Loan nhìn từ bên trong"
-            text: "125 bài viết ngắn về cuộc sống ở đây: sinh hoạt, phong tục, lịch sử, chính trị."
+            text: "125 bài viết ngắn về cuộc sống ở Đài Loan: chuyện thường ngày, phong tục, lịch sử, chính trị."
             page: culture
-        more: "Và còn nhiều nữa!"
+        more: "Còn nhiều thứ khác nữa!"
         catch:
-          - "Và đúng thế đấy, tất cả đều miễn phí và không có quảng cáo! Mà đây cũng không phải thêm một app làm vội: hiệu ứng thì đẹp, chơi thì vui, nhưng chỉ dạy bạn nói mỗi câu “nỉ hảo”, hoặc bán cho bạn những danh sách từ vựng soạn cẩu thả hay đã lỗi thời, hoặc giảng ngữ pháp bằng giọng sách giáo khoa khô khan, hoặc cứ thế tuôn ra những từ, câu và hội thoại ngẫu nhiên mà ngoài đời chẳng dùng được."
-          - "Có kèm điều kiện gì không? Không hề: không tính năng trả phí, không theo dõi để quảng cáo, không bán dữ liệu. Mã nguồn để mở, ai muốn kiểm tra cũng được. Đơn giản là mình tin rằng ai cũng xứng đáng được học hành tử tế, và đây là câu trả lời của mình cho một thế giới mà số lượng đang lấn át chất lượng."
+          - "Và bạn không đọc nhầm đâu: tất cả đều miễn phí, không quảng cáo! Mà đây cũng không phải lại một app làm vội nữa: hiệu ứng thì đẹp, chơi thì vui, nhưng chỉ dạy bạn nói mỗi câu “nỉ hảo”. Cũng không phải kiểu app bán danh sách từ vựng soạn ẩu hoặc đã lỗi thời, giảng ngữ pháp khô như sách giáo khoa, hay cứ tuôn ra những từ, câu, đoạn hội thoại ngẫu nhiên mà ngoài đời chẳng dùng được."
+          - "Có chiêu trò gì ở đây không? Không hề: không tính năng trả phí, không theo dõi để quảng cáo, không bán dữ liệu. Mã nguồn công khai, ai muốn kiểm tra cũng được. Đơn giản là mình tin rằng giáo dục chất lượng phải là thứ ai cũng tiếp cận được, và đây là câu trả lời của mình cho một thế giới mà số lượng đang lấn át chất lượng."
         outro: "Bắt đầu từ mục nào cũng được. Mỗi ngày năm phút là đủ, quan trọng là đều đặn!"
         button: "Mở TaiwanCards"
-        why: "Bạn nhận được thư này vì đã tạo tài khoản TaiwanCards. Đây là thư chào mừng duy nhất — sau này TaiwanCards chỉ gửi thư khi có thẻ chờ ôn, và không bao giờ quá một lần mỗi ngày. Bạn có thể tự chọn ngày và giờ nhắc trong hồ sơ."
+        why: "Bạn nhận được email này vì đã tạo tài khoản TaiwanCards. Đây là email chào mừng duy nhất. Sau này TaiwanCards chỉ gửi email khi có thẻ cần ôn, và không bao giờ quá một lần mỗi ngày. Bạn có thể tự chọn ngày và giờ nhắc trong hồ sơ."
       first_cards:
         subject: Buổi học đầu tiên chỉ mất vài phút
         preheader: "Trang chủ cho biết nên bắt đầu từ đâu: từ các âm, hay vào thẳng từ vựng đúng trình độ của bạn."
@@ -1640,6 +1660,14 @@ vi:
       recognition: N
       production: G
   characters:
+    words_order: "Từ thông dụng nhất và dễ nhất xếp trước."
+    more_words:
+      other: "Xem thêm từ vựng (%{count})"
+    word_places:
+      all: "Tất cả"
+      start: "Ở đầu từ"
+      middle: "Ở giữa"
+      end: "Ở cuối"
     series:
       title: "Dãy chữ cùng thanh phù"
       payoff: "%{count} chữ có chung thanh phù này; %{percent}%% trong số đó ngày nay vẫn đọc là %{rime}."
@@ -1858,7 +1886,7 @@ vi:
     data_excluded: "Không được xuất: nhật ký truy cập trang và mã truy cập Google — cả hai đều không phải tiến độ học."
     export_full: Tải xuống toàn bộ dữ liệu của tôi
     mobile_tabs: Thanh dưới cùng trên điện thoại
-    google_backup_hint: "Bạn đang đăng nhập bằng mã gửi qua email. Hãy kết nối Google để đăng nhập chỉ bằng một lần chạm; sao lưu lên Google Drive cũng cần Google. Không có Google, bạn vẫn sao lưu ra tệp được ở tab sao lưu."
+    google_backup_hint: "Bạn đang đăng nhập bằng mã gửi qua email. Hãy liên kết Google để đăng nhập chỉ bằng một lần chạm; sao lưu lên Google Drive cũng cần Google. Không có Google, bạn vẫn sao lưu ra tệp được ở tab sao lưu."
     security: Truy cập
     save_failed: Chưa lưu
     saved: Đã lưu
@@ -1924,18 +1952,18 @@ vi:
     email_locked: Không thể đổi email.
     continue_google: Tiếp tục với Google
     sign_in_note: "Tài khoản được tạo khi bạn đăng nhập lần đầu. Không cần đăng ký riêng và không có mật khẩu."
-    drive_needs_google: "Bạn đăng nhập bằng email nên chưa thể sao lưu lên Google Drive. Nút bên dưới sẽ kết nối tài khoản Google và Drive trong một bước; sau đó bạn cũng có thể đăng nhập bằng Google. Sao lưu ra tệp thì không cần Google."
+    drive_needs_google: "Bạn đăng nhập bằng email nên chưa thể sao lưu lên Google Drive. Nút bên dưới sẽ liên kết tài khoản Google và Drive trong một bước; sau đó bạn cũng có thể đăng nhập bằng Google. Sao lưu ra tệp thì không cần Google."
     google_taken: "Tài khoản Google này đã được liên kết với một tài khoản TaiwanCards khác."
     code:
       open: "Đăng nhập bằng email, không cần Google"
       send: "Gửi mã đăng nhập qua email"
       title: "Nhập mã trong email"
-      sent: "Chúng tôi đã gửi mã gồm 6 chữ số tới %{email}. Nếu sau một phút vẫn chưa thấy, hãy xem thư mục spam."
+      sent: "Mã gồm 6 chữ số đã được gửi tới %{email}. Nếu sau một phút vẫn chưa thấy, hãy xem thư mục spam."
       field: "Mã"
       submit: "Đăng nhập"
       resend: "Gửi mã mới"
       other: "Dùng email khác"
-      invalid_email: "Địa chỉ này không giống email. Hãy kiểm tra rồi thử lại."
+      invalid_email: "Đây có vẻ không phải địa chỉ email. Hãy kiểm tra rồi thử lại."
       busy: "Hiện chưa thể đăng nhập bằng email. Hãy đăng nhập bằng Google hoặc thử lại sau."
       wait: "Mã vừa được gửi. Một phút nữa bạn có thể yêu cầu mã mới."
       limit: "Hôm nay đã gửi quá nhiều mã tới địa chỉ này. Hãy dùng mã mới nhất, đăng nhập bằng Google hoặc thử lại vào ngày mai."
@@ -1946,7 +1974,7 @@ vi:
         lead: "Mã đăng nhập TaiwanCards của bạn:"
         valid:
           other: "Mã chỉ dùng được một lần, trong %{count} phút."
-        ignore: "Nếu bạn không yêu cầu mã này, hãy bỏ qua email: không có mã thì không ai đăng nhập được vào tài khoản của bạn."
+        ignore: "Nếu bạn không yêu cầu mã này, hãy bỏ qua email này: không có mã thì không ai đăng nhập được vào tài khoản của bạn."
     terms_note_html: Khi đăng nhập, bạn chấp nhận %{terms}. %{privacy} giải thích những gì được lưu và vì sao.
     google: Tài khoản Google
     link_google: Kết nối Google

@@ -2,6 +2,7 @@
 
 module WenyanHelper
   OPENING = /\A[「『（《]\z/
+  Reading = Data.define(:zhuyin, :pinyin)
   SCRIPTS = {"bamboo" => %w[clerical seal regular], "paper" => %w[regular clerical seal], "print" => %w[regular]}.freeze
 
   def wenyan_old_readings(lesson, line)
@@ -20,10 +21,17 @@ module WenyanHelper
 
   def wenyan_new_reading(lesson, bridge)
     sentence = wenyan_joined(bridge)
-    syllables = wenyan_new_readings(lesson)[sentence]&.zhuyin.to_s.split
-    return bridge.new.map { nil } unless syllables.size == sentence.scan(/\p{Han}/).size
+    said = wenyan_new_readings(lesson)[sentence]
+    zhuyin = said&.zhuyin.to_s.split
+    return [] unless zhuyin.size == sentence.scan(/\p{Han}/).size
 
-    bridge.new.map { |token| syllables.shift(token.text.scan(/\p{Han}/).size).join(" ") }
+    pinyin = Array(Huayu::Zhuyin.syllabify(Huayu::SpokenTones.plain(said.pinyin.to_s))).pluck("pinyin")
+    pinyin = [] unless pinyin.size == zhuyin.size
+
+    bridge.new.map { |token|
+      size = token.text.scan(/\p{Han}/).size
+      Reading.new(zhuyin: zhuyin.shift(size).join(" "), pinyin: pinyin.shift(size).join(" "))
+    }
   end
 
   def wenyan_columns(lesson) = lesson.characters.join
@@ -61,8 +69,12 @@ module WenyanHelper
     )
   end
 
+  def wenyan_roles
+    Huayu::WenyanLessons::ROLES.index_with { |role| HanScript.plain(t("wenyan.roles.#{role}")) }
+  end
+
   def wenyan_pauses(lesson)
-    lesson.pause_lines.flat_map(&:pieces).each_with_object([]) do |piece, marks|
+    marks = lesson.pause_lines.flat_map(&:pieces).each_with_object([]) do |piece, marks|
       next if piece.text.match?(OPENING)
 
       if piece.mark?
@@ -71,6 +83,7 @@ module WenyanHelper
         piece.text.each_char { |char| marks << [char, false] }
       end
     end
+    marks[...-1] << [marks.last.first, false]
   end
 
   def wenyan_modern(text, entries)
@@ -81,7 +94,7 @@ module WenyanHelper
       text,
       entry.character? ? character_path(text:) : dict_entry_path(text:),
       lang: "zh-TW",
-      class: "font-medium text-primary underline-offset-4 hover:underline"
+      class: "inline-flex min-h-11 items-center font-medium text-primary underline-offset-4 hover:underline mouse:min-h-0"
     )
     safe_join([link, tag.span(entry.gloss, class: "text-muted-foreground")], " ")
   end

@@ -20,7 +20,7 @@ RSpec.describe "Desks" do
     expect(page.at_css("#desk-start")).to(be_present)
   end
 
-  it "renders in the language the address asks for" do
+  it "renders in the language the address asks for", :past_first_steps do
     sign_in(create(:user, locale: "ru"))
 
     raw_get("/desk")
@@ -59,7 +59,7 @@ RSpec.describe "Desks" do
     expect(response.body).to(include("/tocfl/#{collection.id}", "Open the exam hall", "/grammar?level=1"))
   end
 
-  it "asks an exam candidate without a plan for the level and date" do
+  it "asks an exam candidate without a plan for the level and date", :past_first_steps do
     tocfl_level
     sign_in(create(:user, prefs: {"goal" => "tocfl"}))
 
@@ -79,7 +79,7 @@ RSpec.describe "Desks" do
     expect(response.body).not_to(include("Readiness by TOCFL level"))
   end
 
-  it "points a class-goer without decks at making the first one" do
+  it "points a class-goer without decks at making the first one", :past_first_steps do
     sign_in(create(:user, prefs: {"goal" => "classes"}))
 
     get("/desk")
@@ -87,7 +87,7 @@ RSpec.describe "Desks" do
     expect(response.body).to(include("Start with a deck for your class", "href=\"/en/desks/new\""))
   end
 
-  it "shows a guided learner the next step and the course by stage" do
+  it "shows a guided learner the next step and the course by stage", :past_first_steps do
     tocfl_level
     sign_in(create(:user, prefs: {"goal" => "guided", "start_level" => "experienced", "level" => "3"}))
 
@@ -97,7 +97,7 @@ RSpec.describe "Desks" do
     expect(response.body).not_to(include("Readiness by TOCFL level"))
   end
 
-  it "tells a guided learner above B1 that the course is below their level and points to graded reading" do
+  it "points a guided learner above B1 past the course to graded reading", :past_first_steps do
     sign_in(create(:user, prefs: {"goal" => "guided", "start_level" => "experienced", "level" => "6"}))
 
     get("/desk")
@@ -106,7 +106,7 @@ RSpec.describe "Desks" do
     expect(response.body).not_to(include(I18n.t("desk.guided.lesson_open")))
   end
 
-  it "invites everyone whose profile is not set up to finish it, whichever way they came in" do
+  it "invites everyone whose profile is not set up to finish it, whichever way they came in", :past_first_steps do
     [
       create(:user, :undecided),
       create(:user, prefs: {"goal" => "tocfl", "language_chosen" => true}),
@@ -218,7 +218,7 @@ RSpec.describe "Desks" do
   end
 
   %w[guided tocfl].each do |goal|
-    it "says that nothing is due when both tiles are zero for the goal #{goal}" do
+    it "says that nothing is due when both tiles are zero for the goal #{goal}", :past_first_steps do
       sign_in(create(:user, prefs: {"goal" => goal, "start_level" => "experienced", "level" => "3"}))
       allow_any_instance_of(Study::DailyLoad).to(receive(:remaining).and_return(0))
 

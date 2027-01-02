@@ -63,7 +63,7 @@ RSpec.describe Locales do
   describe ".serves?" do
     it "serves the kanji bridge to Japanese readers alone" do
       expect(described_class::ALL.select { |code| described_class.serves?("/kanji", code) }).to(eq(%w[ja]))
-      expect(described_class::ALL.select { |code| described_class.serves?("/wenyan/gong-wen", code) }).to(eq(%w[ru]))
+      expect(described_class::ALL).to(all(satisfy { |code| described_class.serves?("/wenyan/gong-wen", code) }))
       expect(described_class::ALL.select { |code| described_class.serves?("/old-chinese", code) }).to(eq(%w[ru]))
     end
 

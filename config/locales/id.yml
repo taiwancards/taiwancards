@@ -818,6 +818,23 @@ id:
     delete: Hapus
     confirm: Kamu yakin?
     someone: Seseorang
+  first_steps:
+    title: "Mulai dari mana?"
+    lede: "Tiga langkah, setelah itu situs ini akan memandumu."
+    done: "Selesai"
+    setup:
+      title: "Pilih tujuan dan levelmu"
+      body: "Dua pertanyaan, kurang dari semenit. Jawabannya bisa diubah kapan saja."
+      action: "Mulai"
+      skip: "Lewati dan langsung mulai"
+    begin:
+      title: "Ikuti pelajaran pertama"
+      body: "Kami pilihkan sesuai jawabanmu. Cukup beberapa menit."
+      action: "Mulai belajar"
+    return:
+      title: "Kembali setiap hari"
+      body: "Halaman “Hari ini” menunjukkan apa yang perlu diulang dan apa yang dipelajari berikutnya. Lima menit sudah cukup."
+    look: "Atau lihat-lihat dulu"
   desk:
     placement_resume: "Lanjutkan tes penempatan"
     start_hint: "Sekarang: kartu hari ini"
@@ -1058,50 +1075,53 @@ id:
         subject: "Bahasa Mandarin yang benar-benar dipakai di Taiwan"
         preheader: "內用還是外帶? “Makan di sini atau dibungkus?” versi Taiwan. Gratis, tanpa iklan."
         title: "Selamat datang!"
-        hook: "Baru masuk tempat makan pertamamu di Taiwan, kamu langsung ditanya: 內用還是外帶? Di sini kamu belajar sampai paham, bisa mengucapkannya, dan bisa menjawab."
-        promise: "Tanpa konten AI asal jadi. Tanpa suara buatan mesin. Tanpa terjemahan kaku dari bahasa Inggris. Hanya materi resmi dan materi yang sudah dicek."
-        native: "Semuanya ditulis untuk orang yang berpikir dalam bahasa Indonesia. Pelafalannya juga, dan ini jarang ada: bunyi mana yang sudah kamu punya dari bahasa Indonesia, dan di mana kebiasaan berbahasa Indonesia bisa menjebak. Contohnya, beda -n dan -ng itu sama seperti “tuan” dan “tuang”."
+        promise:
+          - "Gratis, tanpa iklan, tanpa jebakan."
+          - "Tanpa konten AI asal jadi, tanpa suara mesin, tanpa terjemahan kaku dari bahasa Inggris."
+          - "Semuanya sudah diperiksa dan berdasarkan ilmu: data Kementerian Pendidikan Taiwan, suara orang sungguhan, tingkat kesulitan kata diukur dari teks Taiwan asli."
+        hook: "Baru masuk tempat makan pertamamu di Taiwan, kamu langsung ditanya: 內用還是外帶? Artinya “Makan di sini atau dibungkus?” Di TaiwanCards kamu belajar sampai paham, bisa mengucapkannya, dan bisa menjawabnya."
+        native: "Semuanya ditulis untuk penutur bahasa Indonesia, termasuk pelafalan: bunyi mana yang sudah ada di bahasa Indonesia, dan mana yang sering salah. Contohnya, beda -n dan -ng itu sama seperti “tuan” dan “tuang”."
         features:
           - title: "Frasa sehari-hari"
-            text: "22 situasi: tempat makan, klinik, kantor pos, tempat kerja, jadwal sif. Termasuk yang akan ditanyakan orang kepadamu, seperti 內用還是外帶?"
+            text: "22 situasi: tempat makan, klinik, kantor pos, tempat kerja, jadwal shift. Termasuk pertanyaan yang bakal kamu dengar."
             page: phrases
-          - title: "Kosakata kekinian"
-            text: "Hampir 3000 kata dari jalanan, chat, dan menu, termasuk bahasa gaul yang sedang dipakai. Taiwan apa adanya."
+          - title: "Kosakata zaman sekarang"
+            text: "Hampir 3.000 kata dari jalanan, chat, dan menu, termasuk bahasa gaul yang sedang dipakai. Taiwan apa adanya."
             page: everyday
           - title: "Kerja dan kuliah di Taiwan"
-            text: "Jam kerja, lembur, kerja paruh waktu untuk mahasiswa, sewa tempat tinggal, izin tinggal: apa kata hukumnya, apa maksudnya, dan kata-kata apa yang perlu kamu tahu."
+            text: "Jam kerja, lembur, kerja paruh waktu untuk mahasiswa, sewa tempat tinggal, izin tinggal: apa kata aturannya dan kata-kata apa yang perlu kamu tahu."
             page: laws
           - title: "Ujian TOCFL"
-            text: "Lebih dari 3000 soal resmi yang bisa langsung dikerjakan di situs, termasuk 15 paket simulasi ujian: membaca dan menyimak dengan audio aslinya."
+            text: "Lebih dari 3.000 soal resmi yang bisa langsung dikerjakan di situs, termasuk 15 paket tryout lengkap: membaca dan menyimak dengan audio aslinya."
             page: exams
           - title: "Kursus dari nol"
-            text: "219 pelajaran sampai B1: kamu baru mendarat di Taipei dan mulai menata hidup. Tanpa “ini pulpen, itu meja”."
+            text: "219 pelajaran sampai B1: kamu baru mendarat di Taipei dan memulai hidup baru. Tanpa “ini pulpen, itu meja”."
             page: course
           - title: "Pelafalan"
-            text: "Ucapkan satu kata, lalu lihat di mana nadanya meleset dan bunyi mana yang belum pas. Suaramu dibandingkan dengan penutur asli Taiwan."
+            text: "Ucapkan satu kata, lalu lihat di mana nadanya meleset dan bunyi mana yang belum pas. Suaramu dibandingkan dengan rekaman penutur asli Taiwan."
             page: pronunciation
           - title: "Zhuyin"
             text: "Aksara fonetik khas Taiwan: anak-anak belajar membaca dengan zhuyin, dan hampir semua orang Taiwan mengetik dengan zhuyin. Mulai dari nol, lalu latih sampai lancar."
             page: practice_zhuyin
-          - title: "Latihan menulis hanzi"
+          - title: "Latihan menulis hanzi (huruf Mandarin)"
             text: "Daftar hanzi pilihan dan lembar siap cetak seperti buku tulis sekolah di Taiwan, dengan urutan goresan standar Taiwan."
             page: copybook
           - title: "Kartu dan dek"
             text: "Buat dek dari apa saja: pelajaran di situs, daftarmu sendiri, foto menu atau papan nama, lirik lagu favoritmu."
             page: desks
           - title: "Kamus"
-            text: "Contoh nyata, rekaman suara, tata bahasa, susunan hanzi, sinonim, ragam bahasa. Semuanya saling terhubung."
+            text: "Contoh nyata, rekaman suara, tata bahasa, susunan hanzi, sinonim. Semuanya saling terhubung."
             page: dict
           - title: "Bacaan sesuai level"
             text: "Cerita menarik yang hampir semua katanya sudah kamu kenal, tapi tetap ada hal baru yang kamu pelajari."
             page: graded
           - title: "Taiwan dari dalam"
-            text: "125 catatan tentang kehidupan di sini: keseharian, tradisi, sejarah, politik."
+            text: "125 tulisan pendek tentang kehidupan di Taiwan: keseharian, tradisi, sejarah, politik."
             page: culture
         more: "Dan masih banyak lagi!"
         catch:
-          - "Dan ya, beneran, semuanya gratis dan tanpa iklan! Ini juga bukan satu lagi aplikasi yang dibuat buru-buru, yang dengan animasi cantik dan gamifikasi cuma mengajarimu bilang “nihao”, atau menjual daftar kosakata yang disusun asal-asalan atau sudah ketinggalan zaman, atau menjelaskan tata bahasa dengan bahasa buku pelajaran yang kaku, atau asal menyodorkan kata, frasa, dan dialog acak yang tidak bisa dipakai di kehidupan nyata."
-          - "Ada udang di balik batu? Tidak ada: tanpa fitur berbayar, tanpa pelacak iklan, dan datamu tidak dijual. Kode sumbernya terbuka, siapa pun boleh memeriksanya. Aku cuma percaya pendidikan yang bagus harus bisa dinikmati semua orang, dan inilah jawabanku untuk dunia yang makin mementingkan kuantitas daripada kualitas."
+          - "Dan iya, beneran: semuanya gratis dan tanpa iklan! Ini juga bukan aplikasi kesekian yang dibuat buru-buru: animasinya cantik dan serasa main game, tapi cuma mengajarimu bilang “ni hao”. Bukan juga yang menjual daftar kosakata asal-asalan atau sudah ketinggalan zaman, menjelaskan tata bahasa dengan gaya buku pelajaran yang kaku, atau menyodorkan kata, frasa, dan dialog acak yang tidak terpakai di kehidupan nyata."
+          - "Ada udang di balik batu? Tidak ada: tanpa fitur berbayar, tanpa pelacak iklan, dan datamu tidak dijual. Kode sumbernya terbuka, siapa pun boleh memeriksanya. Aku cuma percaya pendidikan bermutu harus bisa diakses semua orang, dan inilah jawabanku untuk dunia yang makin mengutamakan kuantitas daripada kualitas."
         outro: "Mulai dari mana saja. Lima menit sehari sudah cukup, yang penting rutin!"
         button: "Buka TaiwanCards"
         why: "Kamu menerima email ini karena kamu membuat akun TaiwanCards. Ini satu-satunya email sambutan — setelah ini TaiwanCards hanya mengirim email kalau ada kartu yang perlu diulang, dan tidak lebih dari sekali sehari. Hari dan jam pengingat bisa kamu pilih sendiri di profilmu."
@@ -1632,6 +1652,14 @@ id:
       recognition: K
       production: I
   characters:
+    words_order: "Kata yang paling umum dan mudah lebih dulu."
+    more_words:
+      other: "Tampilkan kata lainnya (%{count})"
+    word_places:
+      all: "Semua"
+      start: "Di awal kata"
+      middle: "Di tengah"
+      end: "Di akhir"
     series:
       title: Seri komponen bunyi
       payoff: "%{count} hanzi memakainya; %{percent}%% di antaranya masih dibaca %{rime} sampai sekarang."
@@ -1853,7 +1881,7 @@ id:
     data_excluded: "Tidak ikut diekspor: catatan kunjungan halaman dan token Google — keduanya bukan progres belajar."
     export_full: Unduh semua dataku
     mobile_tabs: Bilah bawah di ponselmu
-    google_backup_hint: "Kamu masuk dengan kode yang dikirim ke emailmu. Hubungkan Google untuk masuk dengan sekali ketuk; cadangan ke Google Drive juga memerlukannya. Tanpa Google, cadangan ke file di tab Cadangan tetap bisa dipakai."
+    google_backup_hint: "Kamu masuk dengan kode yang dikirim ke emailmu. Hubungkan Google untuk masuk dengan sekali ketuk; pencadangan ke Google Drive juga butuh akun Google. Tanpa Google, cadangan ke file di tab Cadangan tetap bisa dipakai."
     security: Akses
     save_failed: Belum tersimpan
     saved: Tersimpan
@@ -1930,14 +1958,14 @@ id:
       submit: "Masuk"
       resend: "Kirim kode baru"
       other: "Pakai email lain"
-      invalid_email: "Itu tidak terlihat seperti alamat email. Periksa lalu coba lagi."
+      invalid_email: "Sepertinya ini bukan alamat email. Periksa lalu coba lagi."
       busy: "Masuk lewat email sedang tidak tersedia. Masuk dengan Google atau coba lagi nanti."
       wait: "Kode baru saja dikirim. Kamu bisa meminta kode baru semenit lagi."
       limit: "Hari ini sudah terlalu banyak kode yang dikirim ke alamat ini. Pakai kode terbaru, masuk dengan Google, atau coba lagi besok."
-      wrong: "Kodenya salah atau sudah tidak berlaku. Hanya kode dari email terbaru yang bisa dipakai; minta kode baru jika perlu."
+      wrong: "Kodenya salah atau sudah tidak berlaku. Hanya kode dari email terbaru yang bisa dipakai; kalau perlu, minta kode baru."
       too_fast: "Terlalu banyak percobaan. Tunggu beberapa menit, lalu coba lagi."
       mail:
-        subject: "%{code} adalah kode masuk TaiwanCards-mu"
+        subject: "Kode masuk TaiwanCards kamu: %{code}"
         lead: "Kode untuk masuk ke TaiwanCards:"
         valid:
           other: "Kode ini hanya bisa dipakai sekali, selama %{count} menit."

@@ -55,8 +55,6 @@ module ConnectionsHelper
   def connection(section, label, path) = Connection.new(section: t("nav.#{section}"), label:, path:)
 
   def wenyan_connections(text)
-    return [] unless Locales.wenyan?
-
     Huayu::Connections.wenyan(text).map { |lesson|
       connection("wenyan", "#{lesson.zh} · #{lesson.title}", wenyan_lesson_path(id: lesson.slug))
     }

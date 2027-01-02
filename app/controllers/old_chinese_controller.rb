@@ -4,7 +4,7 @@ class OldChineseController < ApplicationController
   allow_unauthenticated_access
   publicly_cacheable
 
-  before_action :lead_to_idioms, unless: -> { Locales.wenyan? }
+  before_action :lead_to_idioms, unless: -> { Locales.old_chinese? }
 
   def index
     @lessons = Huayu::OldChineseLessons.lessons

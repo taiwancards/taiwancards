@@ -166,7 +166,7 @@ en:
     ja: 日本語
   language_step:
     heading: Choose your language
-    lede: "This is more than the language of the menus. Each edition is written for its own native speakers: here the sounds, tones and grammar of Taiwanese Mandarin are explained through English. Pick the language you think in."
+    lede: "This is about more than buttons and menus. Each edition is written for native speakers of that language: this one explains the sounds, tones and grammar of Taiwanese Mandarin through English. Pick the language you think in."
     confirm: "Continue in English"
   app:
     name: TaiwanCards
@@ -864,6 +864,23 @@ en:
     delete: Delete
     confirm: Are you sure?
     someone: Someone
+  first_steps:
+    title: "Where to start"
+    lede: "Three steps, and the site takes it from there."
+    done: "Done"
+    setup:
+      title: "Choose your goal and level"
+      body: "Two questions, less than a minute. You can change your answers anytime."
+      action: "Start"
+      skip: "Skip this and start right away"
+    begin:
+      title: "Do your first lesson"
+      body: "We'll pick it for you based on your answers. It only takes a few minutes."
+      action: "Start the lesson"
+    return:
+      title: "Come back every day"
+      body: "The Today page shows what to review and what to learn next. Five minutes is enough."
+    look: "Or just look around"
   desk:
     placement_resume: "Continue the placement test"
     start_hint: "Right now: today's cards"
@@ -1105,33 +1122,36 @@ en:
         subject: "The Mandarin Taiwan actually speaks"
         preheader: "內用還是外帶? You'll hear it at the first place you eat. Free, no ads."
         title: "Welcome!"
-        hook: "At the very first place you eat in Taiwan, someone will ask you: 內用還是外帶? Here you'll learn to understand it, say it and answer it."
-        promise: "No AI slop. No generated audio. No Beijing Mandarin with a Taiwan label slapped on. Only vetted and official materials."
-        native: "Here it's Taiwan all the way through, not China's textbooks: Taiwan's words, Taiwan's readings, traditional characters, zhuyin. And, rare for Mandarin, pronunciation is explained starting from English: which sounds you already have, and where your English habits will trip you up."
+        promise:
+          - "Free. No ads. No catch."
+          - "No AI slop, no generated audio, no Beijing Mandarin with a Taiwan label slapped on."
+          - "Everything is checked and based on real science: data from Taiwan's Ministry of Education, real human voices, word difficulty measured on real Taiwanese texts."
+        hook: "At the very first place you eat in Taiwan, someone will ask you: 內用還是外帶? That means “For here or to go?” You'll learn to understand it, say it and answer it."
+        native: "Everything here is Taiwan through and through, not China's textbooks: Taiwan's words, Taiwan's pronunciation, traditional characters, zhuyin. And pronunciation is explained from an English speaker's point of view: which sounds you already have, and where your English habits will trip you up."
         features:
           - title: "Our own course"
             text: "219 lessons from zero to B1: you land in Taipei and start making a life there. No “this is a pen, this is a table.”"
             page: course
           - title: "Pronunciation"
-            text: "Say a word and see where the tone slipped and which sound came out wrong. We compare you with recordings of real speakers from Taiwan."
+            text: "Say a word and see where the tone slipped and which sound came out wrong. We compare your voice to recordings of real speakers from Taiwan."
             page: pronunciation
-          - title: "The living language"
-            text: "Nearly 3,000 words from the street, group chats and menus, fresh slang included. Yes, “for here or to go?” is in there too."
+          - title: "Real-life Mandarin"
+            text: "Nearly 3,000 words from the street, group chats and menus, fresh slang included."
             page: everyday
           - title: "Dictionary"
             text: "Real examples, audio, grammar, character breakdowns, synonyms, formal vs. casual. Everything links to everything else."
             page: dict
-          - title: "Cards and decks"
+          - title: "Flashcards and decks"
             text: "Build a deck out of anything: a lesson on the site, your own list, a photo of a menu or a street sign, the lyrics to your favorite song."
             page: desks
           - title: "Zhuyin"
             text: "Taiwan's own alphabet: children learn to read with it, and nearly the whole country types with it. Start from zero, then drill it."
             page: practice_zhuyin
-          - title: "Reading by level"
+          - title: "Reading at your level"
             text: "Stories where you already know almost every word and still pick up something new."
             page: graded
-          - title: "The TOCFL exam"
-            text: "More than 3,000 official questions you answer right on the site, including 15 full practice exams: reading, plus listening with the original audio."
+          - title: "TOCFL, Taiwan's Mandarin exam"
+            text: "Over 3,000 official questions and 15 full practice exams, right on the site. Reading and listening, with the original audio."
             page: exams
           - title: "Handwriting"
             text: "Print-ready practice sheets like the pages of a Taiwanese school notebook. Stroke order follows the standard of Taiwan's Ministry of Education."
@@ -1141,11 +1161,11 @@ en:
             page: culture
         more: "And a lot more!"
         catch:
-          - "And yes, really, all of it is free, with no ads! Still, it's not yet another vibe-coded app that uses pretty animations and gamification to teach you how to say “nihao,” or sells you sloppy or outdated word lists, or explains grammar in lifeless textbook language, or simply spits out random words, phrases and dialogues you could never actually use in real life."
-          - "So what's the catch? There isn't one: no paid features, no ad trackers, no selling your data. The code is open, so you can check. I simply believe good education should be available to everyone, and this is my answer to a world where quantity has overtaken quality."
+          - "And yes, really, all of it is free, with no ads! And no, it's not yet another vibe-coded app that uses pretty animations and gamification to teach you how to say “nihao.” Or sells you sloppy, out-of-date word lists. Or explains grammar in lifeless textbook language. Or just spits out random words, phrases and dialogues you could never use in real life."
+          - "So what's the catch? There isn't one: no paid features, no ad trackers, no selling your data. The code is open, so you can check. I simply believe a good education should be available to everyone, and this is my answer to a world that puts quantity over quality."
         outro: "Start anywhere. Five minutes a day is enough, as long as you keep coming back."
         button: "Open TaiwanCards"
-        why: "You're getting this because you created a TaiwanCards account. It's the only welcome email — after this we'll write only when cards are waiting for review, and never more than once a day. You can choose your own reminder days and time in your profile."
+        why: "You're getting this because you created a TaiwanCards account. This is the only welcome email. After this we'll email you only when you have cards due for review, and never more than once a day. You can choose your reminder days and time in your profile."
       first_cards:
         subject: Your first session takes a few minutes
         preheader: "The home page shows where to start: with the sounds, or straight to words at your level."
@@ -1689,6 +1709,15 @@ en:
       recognition: R
       production: P
   characters:
+    words_order: "Most common and easiest first."
+    more_words:
+      one: "Load more words (%{count})"
+      other: "Load more words (%{count})"
+    word_places:
+      all: "All"
+      start: "At the start"
+      middle: "In the middle"
+      end: "At the end"
     series:
       title: "Phonetic series"
       payoff: "%{count} characters share it; %{percent}%% of them still read %{rime} today."
@@ -1910,7 +1939,7 @@ en:
     data_excluded: "Not exported: the page-visit log and your Google tokens — neither is study progress."
     export_full: Download all my data
     mobile_tabs: Bottom bar on your phone
-    google_backup_hint: "You sign in with a code sent to your email. Connect Google to sign in with one tap; backing up to Google Drive needs it too. Without Google, a backup to a file on the Backups tab still works."
+    google_backup_hint: "Connect Google to sign in with one tap and to back up to Google Drive. Without Google, you can still save a backup file on the Backups tab."
     security: Access
     save_failed: Not saved
     saved: Saved
@@ -1975,14 +2004,14 @@ en:
       vertical: Vertical, top to bottom, columns right to left
     email_locked: Email can't be changed.
     continue_google: Continue with Google
-    sign_in_note: "Your account is created on first sign-in. There is no separate signup and no password."
-    drive_needs_google: "You sign in by email, so Google Drive backup is not available yet. The button below connects your Google account and Drive in one step; after that you can also sign in with Google. A backup to a file works without Google."
+    sign_in_note: "Your account is created the first time you sign in. No separate sign-up, no password."
+    drive_needs_google: "You sign in by email, so Google Drive backup is not available yet. The button below connects your Google account and Drive in one step; after that you can also sign in with Google. You can still back up to a file without Google."
     google_taken: "This Google account is already linked to another TaiwanCards account."
     code:
       open: "Sign in by email, without Google"
       send: "Email me a sign-in code"
       title: "Enter the code from the email"
-      sent: "We sent a 6-digit code to %{email}. If it isn't there in a minute, look in spam."
+      sent: "We sent a 6-digit code to %{email}. If it isn't there in a minute, check your spam folder."
       field: "Code"
       submit: "Sign in"
       resend: "Send a new code"
@@ -1997,8 +2026,8 @@ en:
         subject: "%{code} is your TaiwanCards sign-in code"
         lead: "Your code to sign in to TaiwanCards:"
         valid:
-          one: "It works once, for %{count} minute."
-          other: "It works once, for %{count} minutes."
+          one: "It works once and expires in %{count} minute."
+          other: "It works once and expires in %{count} minutes."
         ignore: "If you didn't ask for it, ignore this email: without the code nobody can sign in to your account."
     terms_note_html: By signing in you accept the %{terms}. The %{privacy} explains what is stored and why.
     google: Google account

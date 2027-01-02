@@ -12,3 +12,6 @@ section.space-y-3 data-controller="wenyan-pauses" data-wenyan-pauses-result-valu
       button.min-h-11.rounded-lg.bg-primary.px-4.text-sm.font-medium.text-primary-foreground type="button" data-action="wenyan-pauses#check" = t("wenyan.pauses.check")
       button.min-h-11.rounded-lg.border.border-border.px-4.text-sm.font-medium type="button" data-action="wenyan-pauses#reset" class="hover:bg-muted" = t("wenyan.pauses.reset")
       p.text-sm aria-live="polite" data-wenyan-pauses-target="verdict"
+    ul.flex.flex-wrap.gap-x-4.gap-y-1.text-sm hidden=true data-wenyan-pauses-target="legend"
+      - {"is-right" => "right", "is-missed" => "missed", "is-extra" => "needless"}.each do |mark, name|
+        li.wy-mark class=mark = t("wenyan.pauses.#{name}")

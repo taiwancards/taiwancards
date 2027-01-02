@@ -1,0 +1,146 @@
+vi:
+  nav:
+    wenyan: Văn ngôn 文言文
+    menu:
+      headings:
+        other_languages: Ngôn ngữ khác
+      items:
+        wenyan: Văn ngôn 文言文
+      short:
+        wenyan: Văn ngôn 文言文
+    item_lede:
+      wenyan: "Ngôn ngữ viết của sách vở kinh điển: những bài ngắn, giải thích từng chữ."
+  layers:
+    literal: Từng chữ
+  page_help:
+    wenyan_html: >-
+      <p>Mỗi bài học là một văn bản thật. Trước tiên là toàn văn: viết dọc và không có dấu câu, đúng như ngày xưa.
+      Sau đó là từng câu: chữ to là văn ngôn, chữ nhỏ là cùng câu ấy bằng tiếng Quan thoại ngày nay.</p><p>Mũi tên
+      dẫn từ chữ cổ sang từ ngày nay, màu sắc và đường kẻ cho biết vai trò của từ, khung nét đứt là phần mà văn bản cổ
+      không có. Bấm vào một từ để xem nghĩa, lời giải thích và định nghĩa trong từ điển.</p>
+  wenyan:
+    title: Văn ngôn 文言文
+    lede: >-
+      Người ta viết bằng ngôn ngữ này hơn hai nghìn năm, dù lời nói đã khác đi từ lâu. Ở Đài Loan, học sinh học nó trong
+      trường, và nó vẫn sống trong thành ngữ, chữ viết ở đền miếu và công văn. Người Việt có sẵn một lợi thế: từ Hán Việt
+      thường giữ nghĩa cổ. Hãy bắt đầu từ bốn truyện ngụ ngôn: chúng ngắn, và bài nào cũng giải thích lại các từ từ đầu.
+    definition: 經過文飾、與口語不同的文體。通常詞句較精簡。
+    definition_meaning: >-
+      Từ điển của Bộ Giáo dục Đài Loan giải thích văn ngôn như sau: “lối văn đã được trau chuốt, khác với lời nói; câu chữ
+      thường ngắn gọn hơn”.
+    primer:
+      title: Văn ngôn khác tiếng Quan thoại ở đâu
+      items:
+        - title: Từ ngắn hơn
+          body: "Thường thì một chữ là một từ: 兔 thay cho 兔子, 已 thay cho 已經, 冀 thay cho 希望. Vì thế chỉ vài chữ đã kể xong cả một câu chuyện."
+        - title: Thường không nói ai làm
+          body: "“Anh ta”, “họ”, “tôi” được bỏ đi nếu đọc truyện là hiểu. Hãy tự hỏi: nãy giờ đang nói về ai? Trong câu hiện đại, từ như thế có khung nét đứt."
+        - title: Hư từ giữ khung câu
+          body: "Chúng không nhiều và lặp lại liên tục: 之 (như 的 hoặc “nó”), 者 “người mà”, 而 “và, mà”, 於 “ở, từ, đến”, 其 “của nó”, 也 ở cuối lời khẳng định. Hãy nhớ chúng trước tiên."
+        - title: Thiếu những chỗ dựa quen thuộc
+          body: "Thường không có lượng từ: 一人, chứ không phải 一個人. Thời gian thì đọc truyện mà biết, không nhờ 了. Từ “là” nhiều khi không viết ra."
+        - title: Ngày xưa không có dấu câu
+          body: "Dấu phẩy, dấu chấm, ngoặc kép trong bài là do người đời nay thêm vào. Ngày xưa người đọc tự tìm chỗ hết câu: dựa vào ý và những chữ như 也, 矣, 乎."
+        - title: Âm Hán Việt giúp bạn, nhưng cũng có lúc đánh lừa
+          body: "走 là “chạy”, như “tẩu thoát”: tiếng Việt giữ nghĩa cổ. Nhưng 行李 là “sứ giả”, không phải “hành lý”; 安 có khi là “làm sao”, không phải “yên ổn”. Hãy xem thẻ từ, kể cả khi chữ trông quen."
+    lesson: "Bài %{number}"
+    sheet:
+      names:
+        regular: Khải thư 楷書
+        clerical: Lệ thư 隸書
+        seal: Tiểu triện 小篆
+      materials:
+        bamboo: >-
+          Khi chưa có giấy, người ta viết trên thẻ tre 竹簡. Chữ viết từ trên xuống dưới, các cột đi từ phải sang trái,
+          không có dấu câu.
+        paper: >-
+          Đến thế kỷ V, giấy đã thay thế thẻ tre. Người ta dán các tờ lại rồi cuộn thành cuốn. Chữ viết từ trên xuống
+          dưới, các cột đi từ phải sang trái, không có dấu câu.
+        print: >-
+          Từ thời Tống, sách được in bằng ván gỗ khắc 雕版印刷. Các cột ngăn nhau bằng đường kẻ mảnh và đọc từ phải sang
+          trái, thường không có dấu câu.
+      scripts:
+        regular: "楷書 định hình vào thời Ngụy (thế kỷ III) và đến nay vẫn dùng."
+        clerical: "隸書 xuất hiện thời Tần, được dùng vào thời Hán và Ngụy. Phông chữ hiện đại của Bộ Giáo dục Đài Loan."
+        seal: "小篆 là kiểu chữ chính thức sau khi nhà Tần thống nhất đất nước. Phông chữ hiện đại của viện Academia Sinica."
+      composed: Một số chữ trong đó được ghép mới, vì chúng không có dạng cổ.
+      lacking: "Phông chữ không có những chữ này nên chúng được viết bằng khải thư: %{characters}."
+      letter: >-
+        Công văn theo mẫu của Viện Hành chính trông như thế này: gửi ai, ngày nào, số bao nhiêu, mức độ khẩn, rồi đến nội
+        dung chính 主旨. Các số 0 và vòng tròn có sẵn trong mẫu.
+      scroll: Bài dài, hãy kéo sang trái.
+      failed: Chưa tải được phông chữ. Hãy bấm lại.
+    phrases:
+      title: Đọc từng câu
+      lede: >-
+        Chữ to là văn ngôn, chữ nhỏ là cùng câu ấy bằng tiếng Quan thoại ngày nay. Mũi tên dẫn từ chữ cũ sang từ mới. Bấm
+        vào chữ cổ để xem nó có nghĩa gì ở đây và từ điển nói gì về nó.
+      legend: Màu sắc
+      shifts: Những từ đã đổi nghĩa
+    roles:
+      who: ai
+      does: làm gì, thế nào
+      what: cái gì, ai
+      where: ở đâu, khi nào, bằng gì
+      link: hư từ
+      added: ngày nay thêm vào
+      gone: ngày nay không cần
+    then: ngày xưa
+    today: ngày nay
+    panel_empty: Lời giải thích từ sẽ hiện ở đây.
+    close: Đóng
+    now: Ngày nay
+    now_label: "Ngày nay:"
+    grammar: Câu được xây dựng thế nào
+    usage: "Ngày nay dùng thế nào: %{idiom}"
+    entry: Mở thành ngữ trong từ điển
+    from:
+      dictionary: từ điển lớn của Bộ Giáo dục Đài Loan
+      idioms: từ điển thành ngữ của Bộ Giáo dục Đài Loan
+      handbook: sổ tay của Viện Hành chính
+    modern:
+      title: Cùng câu chuyện ấy bằng tiếng Quan thoại ngày nay
+      lede: Bản kể lại trong từ điển thành ngữ của Bộ Giáo dục Đài Loan.
+    pauses:
+      title: Ngắt câu 斷句
+      lede: >-
+        Sách cổ không có dấu câu: người đọc tự quyết định câu dừng ở đâu. Hãy bấm vào chữ mà sau nó cần ngắt.
+      check: Kiểm tra
+      reset: Làm lại
+      result: "Chỗ ngắt tìm được: %{found}/%{total}."
+      extra: "Chỗ ngắt thừa: %{extra}."
+      right: đúng
+      missed: bỏ sót
+      needless: thừa
+    tasks:
+      title: Tự kiểm tra
+      tally: "Đã làm: %{answered}/%{total}, đúng: %{correct}"
+    school:
+      title: Học sinh Đài Loan đọc những gì
+      lede: >-
+        Chương trình của Bộ Giáo dục Đài Loan khuyên các trường trung học phổ thông học 26 bài: trường thông thường, trường
+        dạy nghề và trường tổng hợp có danh sách riêng. Thêm 25 bài chỉ có trong các danh sách trước đây. Tất cả đều được
+        giải thích trong các bài học ở đây. Văn ngôn chiếm 35–45% số bài trong sách ngữ văn trung học phổ thông.
+      now: Có trong chương trình hiện nay
+      earlier: Từng có trước đây
+      kinds:
+        general:
+          short: 普
+          name: Trung học phổ thông hệ thường 普通型
+        vocational:
+          short: 技
+          name: Trung học phổ thông hệ dạy nghề 技術型
+        comprehensive:
+          short: 綜
+          name: Trung học phổ thông hệ tổng hợp 綜合型
+    where:
+      title: Gặp văn ngôn ở đâu tại Đài Loan
+      items:
+        - title: Thành ngữ
+          body: "Gần như đằng sau mỗi thành ngữ là một văn bản cổ. Trong bốn bài đầu, bạn sẽ đọc thấy 守株待兔 và các thành ngữ khác từ đâu mà ra."
+        - title: Thư của cơ quan nhà nước
+          body: "臺端 “ông/bà”, 查照 “biết và thực hiện”, 未便 “không thể”: những từ sách vở cũ quyết định việc bạn phải làm tiếp theo."
+        - title: Đền miếu
+          body: "Quẻ xăm 籤詩 là những bài thơ ngắn, thường gồm bốn câu, mỗi câu bảy chữ."
+        - title: Trường học và thi cử
+          body: "Kỳ thi 學測 để vào đại học có câu hỏi về các bài văn cổ và hư từ."

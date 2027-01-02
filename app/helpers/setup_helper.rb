@@ -5,8 +5,6 @@ module SetupHelper
 
   def language_dialog? = authenticated? && !impersonating? && current_user.language_step?
 
-  def guessed_language = Locales.known?(current_user.locale.to_s) ? current_user.locale.to_s : I18n.locale.to_s
-
   def setup_strip?
     return false unless authenticated? && !impersonating?
     return false if current_user.language_step? || !current_user.setup_pending?

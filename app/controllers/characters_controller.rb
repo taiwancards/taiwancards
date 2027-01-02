@@ -6,10 +6,13 @@ class CharactersController < ApplicationController
   include Paginated
   include Filtered
   include ProgressMarks
+  include DeferredParts
 
   filtered_by :q
+  deferred_parts :words
 
   PER_PAGE = 96
+  LAST_PAGE = 100
 
   def index
     scope = Lexeme.where(kind: :character)
@@ -37,6 +40,18 @@ class CharactersController < ApplicationController
     @word = nil if @particle&.data&.dig("sole_sense") && @particle.text == @text
     @thesaurus = Lexemes::Thesaurus.new(user: current_user).call(lexeme)
     @taught_in = Huayu::CourseLessons.taught_character(@text)
+  end
+
+  def words
+    lexeme = Lexeme.find_by!(kind: :character, text: params[:text])
+    profile = Huayu::CharacterProfile.new(lexeme, user: current_user)
+    key = params[:reading].to_s.presence_in(profile.word_keys) || raise(ActiveRecord::RecordNotFound)
+    place = params[:place].to_s.presence_in(Huayu::CharacterWords::PLACES) || "all"
+    page = params[:page].to_i.clamp(1, LAST_PAGE)
+    listing = profile.words(key).listing(place:, page:)
+
+    partial = page == 1 ? "characters/words" : "characters/word_cards"
+    render_part(helpers.character_words_frame(key, place, page), view_context.render(partial, lexeme:, key:, listing:))
   end
 
   def strokes

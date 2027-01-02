@@ -9,21 +9,18 @@
       p.pinyin.text-sm.text-muted-foreground lang="zh-Latn" = said_text(word.text, pinyin: word.pinyin)
     button.wy-close type="button" data-action="wenyan-text#close" aria-label=t("wenyan.close")
       = icon(:close, css: "size-5")
-  p.font-medium = word.ru
-  - if word.definition
-    .space-y-0.5
-      p lang="zh-TW" = word.definition
-      p.text-xs.text-muted-foreground = t("wenyan.from.#{Huayu::WenyanLessons::SOURCES.fetch(word.from)}")
+  p.wy-legend.text-sm data-wenyan-text-target="role"
+  p.font-medium = mark_script(word.gloss)
   - if word.shift
     .space-y-1
       = render("wenyan/shift", word:)
-      - if word.shift.definition
-        p.text-sm lang="zh-TW" = word.shift.definition
   - if word.note
-    p.text-sm.leading-relaxed = word.note
+    p.text-sm.leading-relaxed = mark_script(word.note)
   - if word.now.any?
     .space-y-1
       p.text-xs.font-medium.text-muted-foreground = t("wenyan.now")
       ul.space-y-1.text-sm
         - word.now.each do |text|
           li = wenyan_modern(text, entries)
+  - if word.definition
+    = render("wenyan/definition", source: word)

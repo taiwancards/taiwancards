@@ -325,8 +325,7 @@ RSpec.describe "Doors for a newcomer", :no_auth do
       get("/desk")
 
       expect(response.body).not_to(include("id=\"language-dialog\"", "id=\"setup-strip\""))
-      expect(response.body).to(include("id=\"setup-offer\"", "/en/start"))
-      expect(response.body).to(include(I18n.t("doors.setup.no_goal")))
+      expect(response.body).to(include("id=\"first-steps\"", "/en/start"))
     end
 
     it "gives a newcomer who came through no door the same card, behind the language dialog" do
@@ -334,7 +333,7 @@ RSpec.describe "Doors for a newcomer", :no_auth do
       google!
       follow_redirect!
 
-      expect(response.body).to(include("id=\"language-dialog\"", "id=\"setup-offer\""))
+      expect(response.body).to(include("id=\"language-dialog\"", "id=\"first-steps\""))
       expect(response.body).not_to(include(I18n.t("onboarding.goal_question")))
     end
 

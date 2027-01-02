@@ -47,7 +47,7 @@ RSpec.describe "The setup strip" do
     visit("/en/desk", create(:user, :undecided))
 
     expect(strip).to(be_nil)
-    expect(response.body).to(include("id=\"setup-offer\""))
+    expect(response.body).to(include("id=\"first-steps\""))
   end
 
   it "is not shown on the setup page itself" do

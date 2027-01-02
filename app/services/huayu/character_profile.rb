@@ -17,26 +17,39 @@ module Huayu
       readings.size > 1
     end
 
-    ReadingGroup = Data.define(:reading, :senses, :words)
+    REST = "rest"
+
+    ReadingGroup = Data.define(:reading, :senses, :key, :words) do
+      def words? = words.present? && words.total.positive?
+    end
 
     def reading_groups
       senses = grouped_senses
-      words = grouped_words
       listed = readings.filter_map { |reading| reading["pinyin"].presence }
 
-      groups = readings.map do |reading|
+      groups = readings.each_with_index.map do |reading, index|
         key = reading["pinyin"]
-        ReadingGroup.new(reading: reading, senses: senses.fetch(key, []), words: words[key].to_a)
+        ReadingGroup.new(reading:, senses: senses.fetch(key, []), key: index.to_s, words: words(index.to_s).listing)
       end
 
       groups += senses
         .except(nil, *listed)
-        .map { |key, extra| ReadingGroup.new(reading: {"pinyin" => key}, senses: extra, words: []) }
+        .map { |key, extra| ReadingGroup.new(reading: {"pinyin" => key}, senses: extra, key: nil, words: nil) }
 
-      rest = words[nil].to_a
-      groups += [ReadingGroup.new(reading: nil, senses: [], words: rest)] if rest.any?
-      groups.reject { |group| group.senses.empty? && group.words.empty? }
+      if several_readings? || readings.empty?
+        groups << ReadingGroup.new(reading: nil, senses: [], key: REST, words: words(REST).listing)
+      end
+      groups.reject { |group| group.senses.empty? && !group.words? }
     end
+
+    def words(key)
+      return CharacterWords.new(lexeme, user: @user) unless several_readings?
+      return CharacterWords.new(lexeme, user: @user, except: readings.filter_map { |row| row["pinyin"] }) if key == REST
+
+      CharacterWords.new(lexeme, user: @user, reading: readings.fetch(Integer(key, 10))["pinyin"])
+    end
+
+    def word_keys = several_readings? ? [*readings.each_index.map(&:to_s), REST] : ["0", REST]
 
     TOP_WORDS_LIMIT = 10
 
@@ -49,19 +62,6 @@ module Huayu
       return {readings.first&.dig("pinyin") => all} unless several_readings?
 
       all.group_by(&:reading)
-    end
-
-    def grouped_words
-      lexeme
-        .parent_links
-        .where(parent_id: Lexeme.where(kind: :word).select(:id))
-        .includes(:parent)
-        .group_by(&:reading)
-        .transform_values { |links| by_frequency(links.map(&:parent).uniq) }
-    end
-
-    def by_frequency(words)
-      words.sort_by { |word| [word.data["freq_rank"] || Float::INFINITY, word.text] }
     end
 
     SENTENCE_LIMIT = 10

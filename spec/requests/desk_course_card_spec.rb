@@ -2,7 +2,7 @@
 
 require "rails_helper"
 
-RSpec.describe "Course on the home screen" do
+RSpec.describe "Course on the home screen", :past_first_steps do
   before { use_course_fixture }
 
   def page = response.parsed_body

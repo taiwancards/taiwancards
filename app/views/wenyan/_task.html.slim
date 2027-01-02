@@ -1,6 +1,6 @@
 - task = local_assigns.fetch(:task)
 - index = local_assigns.fetch(:index)
-- option_classes = "min-h-11 w-full rounded-lg border border-border px-3 py-2 text-left text-sm transition-colors hover:bg-muted"
+- option_classes = "min-h-11 w-full rounded-lg border border-border px-3 py-2 text-left transition-colors hover:bg-muted"
 - tile_classes = "min-h-11 min-w-11 rounded-lg border border-border px-3 py-1.5 hover:bg-muted"
 
 li.min-w-0.space-y-3.rounded-xl.border.border-border.bg-card.p-4[
@@ -35,7 +35,10 @@ li.min-w-0.space-y-3.rounded-xl.border.border-border.bg-card.p-4[
     .space-y-2
       - task.options.each_with_index do |option, slot|
         button class=option_classes type="button" data-course-task-target="option" data-slot=slot data-action="course-task#choose"
-          span lang=(task.language == "zh" ? "zh-TW" : "ru") class=("text-lg" if task.language == "zh") = option
+          - if task.mandarin?
+            span.text-lg lang="zh-TW" = option
+          - else
+            span.text-sm lang=I18n.locale = mark_script(option)
   p.text-sm aria-live="polite" data-course-task-target="feedback"
   - if task.kind == "order"
     p.text-xl.font-semibold.text-emerald-600 lang="zh-TW" data-course-task-target="solution" hidden=true = task.chunks.join

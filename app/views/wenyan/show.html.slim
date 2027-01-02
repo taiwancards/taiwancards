@@ -7,10 +7,11 @@
   header.space-y-2
     p.text-xs.tabular-nums.text-muted-foreground = t("wenyan.lesson", number: @lesson.id)
     h1.text-3xl.font-bold lang="zh-TW" = @lesson.zh
-    p.text-lg.font-medium = @lesson.title
+    p.text-lg.font-medium = mark_script(@lesson.title)
     p.text-sm.text-muted-foreground
       span lang="zh-TW" = @lesson.source.zh
-      = " · #{@lesson.source.ru}"
+      =< "· "
+      = mark_script(@lesson.source.translation)
     - if @lesson.excerpt
       p.text-sm.text-muted-foreground = mark_script(@lesson.excerpt)
     .max-w-3xl.space-y-2.leading-relaxed
@@ -20,6 +21,12 @@
   = render("wenyan/sheet", lesson: @lesson)
 
   = render("wenyan/phrases", lesson: @lesson, entries: @entries)
+
+  section.space-y-3
+    h2.text-lg.font-semibold = t("wenyan.grammar")
+    .grid.gap-4 class="lg:grid-cols-2"
+      - @lesson.rules.each do |rule|
+        = render("wenyan/rule", rule:)
 
   - if @lesson.pauses.positive?
     = render("wenyan/pauses", lesson: @lesson)
@@ -31,27 +38,21 @@
         p.text-sm.text-muted-foreground = t("wenyan.modern.lede")
       = render("shared/annotated_text", lines: @retelling, known_ids: @known_ids)
 
-  section.space-y-3
-    h2.text-lg.font-semibold = t("wenyan.grammar")
-    .grid.gap-4 class="lg:grid-cols-2"
-      - @lesson.rules.each do |rule|
-        = render("wenyan/rule", rule:)
-
   - if @lesson.usage
     section.space-y-3
       h2.text-lg.font-semibold = t("wenyan.usage", idiom: @lesson.idiom)
       .max-w-3xl.space-y-3.rounded-xl.border.border-border.bg-card.p-4
         p lang="zh-TW" = @lesson.usage.zh
-        p.text-sm.leading-relaxed.text-muted-foreground = @lesson.usage.ru
+        p.text-sm.leading-relaxed.text-muted-foreground = mark_script(@lesson.usage.translation)
         ul.space-y-2
           - @lesson.usage.examples.each do |example|
             li.border-l-2.border-border.pl-3
               p.text-lg lang="zh-TW" = mandarin_text(example.zh)
-              p.text-sm.leading-relaxed.text-muted-foreground = example.ru
+              p.text-sm.leading-relaxed.text-muted-foreground = mark_script(example.translation)
         - if @entries.key?(@lesson.idiom)
           = link_to t("wenyan.entry"), dict_entry_path(text: @lesson.idiom), class: "inline-flex min-h-11 items-center text-sm text-primary underline-offset-4 hover:underline mouse:min-h-0"
 
-  section.space-y-3 data-controller="course-quiz" data-course-quiz-total-value=@lesson.tasks.size
+  section.space-y-3 data-controller="course-quiz" data-course-quiz-total-value=@lesson.tasks.size data-course-quiz-tally-value=t("wenyan.tasks.tally")
     .flex.items-center.justify-between.gap-3
       h2.text-lg.font-semibold = t("wenyan.tasks.title")
       span.text-sm.tabular-nums.text-muted-foreground data-course-quiz-target="tally"

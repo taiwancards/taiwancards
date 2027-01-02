@@ -304,7 +304,7 @@ RSpec.describe "Changelog" do
         expect(ActiveSupport::Gzip.decompress(response.body)).to(include("/en/changelog"))
       end
 
-      it "greets a newcomer with the dialog once, after the language and the goal" do
+      it "greets a newcomer with the dialog once, after the language, the goal and the first card" do
         OmniAuth.config.test_mode = true
         OmniAuth.config.mock_auth[:google_oauth2] = OmniAuth::AuthHash.new(
           provider: "google_oauth2",
@@ -327,6 +327,16 @@ RSpec.describe "Changelog" do
         expect(framed?).to(be(false))
 
         post("/start", params: {goal: User::GOALS.first, level: "zero"})
+        get("/practice")
+        expect(framed?).to(be(false))
+
+        LexemeMemory.create!(
+          user: newcomer,
+          lexeme: create(:lexeme),
+          facet: :recognition,
+          state: :learning,
+          activated_at: Time.current
+        )
         get("/practice")
         expect(response.body).to(include(FRAME))
 

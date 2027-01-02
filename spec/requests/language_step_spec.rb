@@ -19,7 +19,7 @@ RSpec.describe "Choosing a language on first entry" do
       expect(dialog.at_css("#language-dialog-title").text).to(eq(I18n.t("language_step.heading", locale: :en)))
 
       choices = dialog.css("details[name='language']")
-      expect(choices.pluck("lang")).to(eq(%w[vi en id ja de ru]))
+      expect(choices.pluck("lang")).to(eq(%w[en vi id ja de ru]))
       expect(choices.pluck("open")).to(all(be_nil))
       choices.each do |choice|
         code = choice["lang"]

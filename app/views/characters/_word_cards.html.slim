@@ -1,0 +1,7 @@
+- listing.words.each do |word|
+  = render("characters/word_card", word:)
+- if listing.left.positive? && !Offline.rendering?
+  = turbo_frame_tag(character_words_frame(key, listing.place, listing.page + 1), target: "_top", class: "contents") do
+    = link_to t("characters.more_words", count: listing.left), character_words_path(lexeme.text, reading: key, place: listing.place, page: listing.page + 1),
+      rel: "nofollow", data: {turbo_frame: character_words_frame(key, listing.place, listing.page + 1)},
+      class: "inline-flex min-h-14 items-center justify-center rounded-xl border border-dashed border-primary px-4 text-sm font-medium text-primary hover:bg-muted"

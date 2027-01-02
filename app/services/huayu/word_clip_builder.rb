@@ -26,6 +26,7 @@ module Huayu
     RISE_POINTS = 6
     GRADE_PAD_MS = 400
     CANDIDATES = 60
+    HEARD_AT_ONCE = 8
     WEAK_LEVELS = %w[red dark].freeze
     NOT_HAN = /\P{Han}/
     PHRASES = "pronunciation/corpus_cv/manifest.json"
@@ -56,7 +57,8 @@ module Huayu
       clip: nil,
       out: AppData.media_path("word_clips"),
       log: $stdout,
-      backend: Pronunciation::AcousticBackend.new
+      backend: Pronunciation::AcousticBackend.new,
+      listener: WordListener.new
     )
       @words = words
       @release = release && Pathname(release)
@@ -64,6 +66,7 @@ module Huayu
       @out = out
       @log = log
       @backend = backend
+      @listener = listener
     end
 
     def call
@@ -71,9 +74,9 @@ module Huayu
       Dir.mktmpdir do |tmp|
         @tmp = tmp
         @words.each do |word|
-          cut = best_cut(word)
+          cut, made = best_cut(word)
           @log.puts(cut ? "#{word}: #{summary(cut)}" : "#{word}: no clean recording")
-          cut ? clips[word] = publish(cut) : clips.delete(word)
+          cut ? clips[word] = publish(cut, made) : clips.delete(word)
         end
       end
 
@@ -88,7 +91,18 @@ module Huayu
       rows = target && PronunciationTarget.new(target).syllables
       return nil if rows.blank? || rows.size != word.length
 
-      sources_for(word).first(CANDIDATES).filter_map { |source| cut_from(source, word, rows) }.max_by(&:rank)
+      cuts = sources_for(word).first(CANDIDATES).filter_map { |source| cut_from(source, word, rows) }
+      recognized(word, cuts.sort_by { |cut| -cut.rank })
+    end
+
+    def recognized(word, cuts)
+      cuts.each_slice(HEARD_AT_ONCE) do |slice|
+        made = slice.index_by { |cut| render(cut) }
+        path = @listener.heard(word, made.keys).first
+        return [made[path], path] if path
+      end
+
+      nil
     end
 
     def summary(cut)
@@ -259,12 +273,15 @@ module Huayu
       ffmpeg("-i", wav, "-af", filters, target) ? target : nil
     end
 
-    def publish(cut)
+    def render(cut)
       tempo = (cut.pace / CALM_MS.min.to_f).clamp(SLOWEST_TEMPO, 1).round(3)
       filters = "atempo=#{tempo},loudnorm=I=-18:TP=-2"
-      made = File.join(@tmp, "clip.mp3")
+      made = "#{cut.wav.delete_suffix(".wav")}.mp3"
       ffmpeg("-i", cut.wav, "-af", filters, "-codec:a", "libmp3lame", "-q:a", "4", made)
+      made
+    end
 
+    def publish(cut, made)
       name = "#{Digest::SHA1.file(made).hexdigest[0, 16]}.mp3"
       audio = @out.join("audio")
       FileUtils.mkdir_p(audio)
