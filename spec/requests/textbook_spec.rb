@@ -81,6 +81,17 @@ RSpec.describe "Textbook" do
     expect(memories).to(all(be_state_review))
   end
 
+  it "marks the meaning of the lesson vocabulary without its reading" do
+    me = Current.user
+    thanks = create(:lexeme, kind: :word, text: "謝謝")
+
+    post("/textbook/1/1/known", params: {only: "meaning"})
+
+    expect(flash[:notice]).to(eq(I18n.t("textbook.marked_meaning", count: 1)))
+    memories = LexemeMemory.owned_by(me).where(lexeme: thanks)
+    expect(memories.pluck(:facet, :state)).to(contain_exactly(%w[recognition review], %w[reading unseen]))
+  end
+
   describe "a lesson with structured content" do
     let(:content) { JSON.parse(file_fixture("textbook/content.json").read) }
     let!(:structured) do

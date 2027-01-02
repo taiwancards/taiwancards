@@ -2,9 +2,10 @@
 
 module Study
   class TodayDesk
-    def initialize(user, now: Time.current)
+    def initialize(user, now: Time.current, preferences: nil)
       @user = user
       @now = now
+      @preferences = preferences || Study::Preferences.for(user)
     end
 
     def summary
@@ -19,7 +20,7 @@ module Study
 
     def own_due_count = counts[:own]
 
-    def load = @load ||= Study::DailyLoad.new(@user, now: @now, desk: self)
+    def load = @load ||= Study::DailyLoad.new(@user, now: @now, preferences: @preferences, desk: self)
 
     private
 
@@ -36,7 +37,7 @@ module Study
     end
 
     def facet_ints
-      Study::CardSet::SWIPE_FACETS.map { |facet| LexemeMemory.facets[facet] }
+      @preferences.daily_facets.map { |facet| LexemeMemory.facets[facet] }
     end
 
     def due_scope

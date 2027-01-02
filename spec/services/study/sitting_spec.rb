@@ -13,7 +13,7 @@ RSpec.describe Study::CardSet do
 
   after { Current.reset }
 
-  def picker(size: 12, limit: 500, reviews: 1_000, at: now)
+  def picker(size: 12, limit: 500, reviews: 1_000, at: now, extra: [])
     described_class.new(
       user:,
       now: at,
@@ -22,13 +22,14 @@ RSpec.describe Study::CardSet do
         session_size: size,
         learn_ahead_minutes: 0,
         daily_new_limit: limit,
-        daily_review_limit: reviews
+        daily_review_limit: reviews,
+        daily_facets: described_class::SWIPE_FACETS + extra
       )
     )
   end
 
-  def sitting(mode = "daily", size: 12, limit: 500, reviews: 1_000, at: now, **)
-    picker(size:, limit:, reviews:, at:).sitting(mode:, **)
+  def sitting(mode = "daily", size: 12, limit: 500, reviews: 1_000, at: now, extra: [], **)
+    picker(size:, limit:, reviews:, at:, extra:).sitting(mode:, **)
   end
 
   def word(text, rank = 100) = create(:lexeme, kind: :word, text:, data: {"freq_rank" => rank})
@@ -457,6 +458,36 @@ RSpec.describe Study::CardSet do
 
       expect(sitting(size: 1)).to(eq([token(learned, "reading")]))
       expect(sitting).to(include(token(placed, "production")))
+    end
+
+    it "teaches the reading of a word whose meaning alone was marked as known" do
+      seen = word("看過", 1)
+      Lexemes::KnownMarker.new(user, now:).know_meaning([seen])
+
+      expect(sitting).to(eq([token(seen, "reading")]))
+
+      answer(seen, :reading, "again")
+      expect(sitting(at: now + 2.minutes)).to(eq([token(seen, "reading")]))
+    end
+
+    it "adds tone and writing once a word is read, only for the learner who asked for them" do
+      drink = word("喝水")
+      %w[recognition reading].each { |facet| remember(drink, facet, due_at: now + 2.days, stability: 3.0) }
+      start(drink, "production", "tone", "writing")
+
+      expect(sitting).to(be_empty)
+      expect(sitting(extra: %w[tone])).to(eq([token(drink, "tone")]))
+      expect(sitting("decks", extra: %w[tone])).to(be_empty)
+
+      Collection.create!(kind: :manual, name: "Drinks", user:).add_lexemes([drink.id])
+      expect(sitting("decks", extra: %w[tone])).to(eq([token(drink, "tone")]))
+
+      remember(drink, "listening", due_at: now + 5.days)
+      LexemeMemory.find_by!(user:, lexeme: drink, facet: :tone).update!(state: :learning, due_at: now + 1.day)
+      expect(sitting(extra: %w[tone writing])).to(be_empty)
+
+      LexemeMemory.find_by!(user:, lexeme: drink, facet: :tone).update!(state: :review, due_at: now + 5.days)
+      expect(sitting(extra: %w[tone writing])).to(eq([token(drink, "writing")]))
     end
 
     it "holds the later facets back while an earlier one is learning or relearning" do

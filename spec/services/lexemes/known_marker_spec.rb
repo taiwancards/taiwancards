@@ -60,6 +60,34 @@ RSpec.describe Lexemes::KnownMarker do
     expect(other.reload).to(be_state_unseen)
   end
 
+  it "marks the meaning alone and leaves the reading to be learned" do
+    lexeme = create(:lexeme)
+
+    expect(marker.know_meaning([lexeme])).to(eq(marked: 1, lexemes: 1))
+    expect(memory(lexeme)).to(be_state_review)
+    expect(memory(lexeme, :reading)).to(have_attributes(state: "unseen", reps: 0, due_at: nil, activated_at: now))
+  end
+
+  it "takes back a reading that was only assumed, never one the learner has answered" do
+    assumed, answered = create_list(:lexeme, 2)
+    marker.call([assumed, answered])
+    learned = memory(answered, :reading)
+    LexemeReview.create!(
+      lexeme_memory: learned,
+      lexeme: answered,
+      user:,
+      facet: :reading,
+      rating: 3,
+      reviewed_at: now,
+      state_before: LexemeMemory.states[:review]
+    )
+
+    marker.know_meaning([assumed, answered])
+
+    expect(memory(assumed, :reading)).to(have_attributes(state: "unseen", stability: nil, due_at: nil))
+    expect(memory(answered, :reading)).to(have_attributes(state: "review", stability: learned.stability))
+  end
+
   it "runs a constant number of queries whatever the batch size" do
     small = create_list(:lexeme, 2)
     large = create_list(:lexeme, 20)

@@ -480,6 +480,10 @@ de:
     mark_known_hint: Die Wörter werden nur noch in großen Abständen wiederholt, verschwinden aber nicht ganz
     mark_known_confirm: Alle Wörter dieser Lektion als gut bekannt markieren?
     mark_known: Diese Lektion kann ich
+    marked_meaning: "Bedeutung als bekannt markiert, Lesung wird noch gelernt: %{count}"
+    mark_meaning: "Bedeutung ja, Lesung nein"
+    mark_meaning_hint: "Die Bedeutungen kommen erst viel später wieder, die Lesungen übst du in deinen Runden"
+    mark_meaning_confirm: "Markieren, dass du die Bedeutung aller Wörter dieser Lektion kennst, aber nicht ihre Lesung?"
     title: Lehrbuch
     empty: Hier gibt es noch keine Lektionen.
     book: Buch %{number}
@@ -1560,6 +1564,15 @@ de:
     daily_new_limit_hint: "Wie viele Wörter, Schriftzeichen oder Grammatikpunkte du pro Tag höchstens zum ersten Mal siehst – eine Obergrenze, kein Soll. Zu jedem kommen später von selbst weitere Karten dazu, etwa zur Lesung und zum Hören. 0 heißt: nichts Neues."
     session_size: Karten pro Runde
     session_size_hint: Wie viele Karten eine Runde umfasst. Wenn du sie geschafft hast, sagt dir die App Bescheid, und du kannst weitermachen.
+    extra_facets:
+      title: "Zusätzlich in der täglichen Runde"
+      tone:
+        name: "Ton"
+        hint: "Den richtigen Ton wählen oder das Wort laut sprechen"
+      writing:
+        name: "Schreiben von Hand"
+        hint: "Das Zeichen oder Wort aus dem Gedächtnis schreiben, Strich für Strich"
+      note: "Diese Karten kommen, sobald du ein Wort erkennst und lesen kannst. Sie erscheinen auch, wenn du alle deine Stapel zusammen lernst. Die Runden werden länger, vor allem mit Schreiben."
     learn_ahead_minutes: Vorlernfenster (Minuten)
     scope_hint: Diese Einstellungen gelten nur für dich. Alle anderen behalten die Standardwerte der Installation.
     as_default: Auch als Standard der Installation speichern
@@ -3227,9 +3240,12 @@ de:
     remaining: "%{count} noch nicht gesichtet"
     known: Kenne ich
     known_hint: wir fragen lange nicht mehr danach
+    meaning: "Bedeutung ja, Lesung nein"
+    meaning_hint: "die Lesung üben wir, nach der Bedeutung fragen wir lange nicht"
+    show_reading: "Lesung zeigen"
     normal: Nicht sicher
     normal_hint: kommt ganz normal dran
-    keys: "Pfeil nach rechts: „Kenne ich“, Pfeil nach links: „Nicht sicher“. Wischen geht auch."
+    keys: "Pfeil nach rechts: „Kenne ich“, nach links: „Nicht sicher“, nach unten: nur die Bedeutung, Leertaste: Lesung zeigen. Nach rechts und links kannst du auch wischen."
     done_title: Runde gesichtet
     next_batch: Nächste Runde
     empty: Alles gesichtet. Schau wieder vorbei, wenn das Wörterbuch wächst.
@@ -4364,7 +4380,7 @@ de:
     names_html: "<p>Dieser Bereich erklärt, wie ein taiwanischer Name aufgebaut ist, und zeigt, was in Taiwan tatsächlich verwendet wird – mit Zahlen. Die Familiennamen stammen aus dem Haushaltsregister, die Vornamen aus einer eigenen Liste von rund achtzehntausend realen Personen. Einen Namen denkt er sich nicht für dich aus: Die Wahl ist persönlich und wird meist mit einem taiwanischen Freund oder einer Lehrkraft getroffen.</p><p>Der <strong>Familienname</strong> besteht aus einem Zeichen, wird vererbt und steht vor dem Vornamen; Familiennamen aus zwei Zeichen gibt es, sie sind aber selten. Der <strong>Vorname</strong> hat ein oder zwei Zeichen, die die Familie aussucht, meist zwei. Die Reihenfolge ändert sich nie: Auf Mandarin steht der Familienname immer vorn, egal, was im Pass steht, und du sprichst jemanden mit Familienname und Titel an, bis er dir etwas anderes anbietet.</p><p>Im Tab „Namen finden“ werden die Zeichen nach denselben Zahlen bewertet, die der zweite Tab zeigt: Häufigkeit nach Generation, Tonmuster, wie fest ein Paar zusammengehört, und Strichzahl. Heraus kommen fünf Vorschläge mit Begründung – eine Auswahl, über die man wirklich reden kann.</p>"
     desks_html: "<p>Ein Stapel entsteht aus allem, was du einfügst: einer Liste mit einem Wort pro Zeile, einer Liste mit Kommas oder einfach Fließtext – das System erkennt es selbst. Du kannst auch eine Datei hochladen oder die Wörter aus einem Lied übernehmen.</p><p>Der entscheidende Unterschied zu Anki: <strong>Du tippst nie Übersetzungen ein</strong>. Lesung, Bedeutung, Zerlegung der Zeichen und Audio kommen alle aus unserem Wörterbuch. Du lieferst nur die Wörter.</p><p>Bevor der Stapel angelegt wird, siehst du eine Vorschau: wie viele Karten entstehen, was doppelt war und was nicht im Wörterbuch steht. Die Einträge sind nach Schwierigkeit sortiert, die leichtesten zuerst. Kennst du die ganze Liste schon, schickt ein Button sie in die Langzeitwiederholung statt in die Warteschlange für neue Karten.</p>"
     hanzi_html: Diese Seite nimmt ein Zeichen auseinander und zeigt, was du mit den Teilen anfangen kannst. Der Bedeutungsträger verweist auf ein Bedeutungsfeld, der Lautträger auf eine ungefähre Lesung. In unseren eigenen Daten trifft der Lautträger den Reim etwa in vier von fünf Fällen, ein unbekanntes Zeichen lässt sich also oft schon beim ersten Versuch lesen. Öffne die Abschnitte einzeln.
-    triage_html: "<p>Ein schneller Weg, um festzustellen, wo du stehst, wenn du schon einiges kannst. Wisch nach rechts, wenn du das Zeichen kennst, nach links, wenn du unsicher bist.</p><p><strong>Kenne ich</strong> schiebt den Eintrag in die ferne Wiederholung: etwa drei Wochen und mehr in die Zukunft, so verteilt, dass sich nichts an einem Tag staut. Verloren geht dabei nichts.</p><p><strong>Nicht sicher</strong> lässt den Eintrag in der normalen Warteschlange, wo er mit allem anderen drankommt.</p><p>Was du wirklich schon gelernt hast, bleibt außen vor und wird nicht angetastet.</p>"
+    triage_html: "<p>Ein schneller Weg, um festzustellen, wo du stehst, wenn du schon einiges kannst. Wisch nach rechts, wenn du das Zeichen kennst, nach links, wenn du unsicher bist.</p><p><strong>Kenne ich</strong> schiebt den Eintrag in die ferne Wiederholung: etwa drei Wochen und mehr in die Zukunft, so verteilt, dass sich nichts an einem Tag staut. Verloren geht dabei nichts.</p><p><strong>Bedeutung ja, Lesung nein</strong> ist für Zeichen, die du auf den ersten Blick erkennst, aber nicht laut lesen kannst: Die Bedeutung kommt erst viel später wieder, die Lesung übst du in deinen Runden. Die Lesung auf der Karte ist verdeckt, damit du dich erst selbst prüfen kannst.</p><p><strong>Nicht sicher</strong> lässt den Eintrag in der normalen Warteschlange, wo er mit allem anderen drankommt.</p><p>Was du wirklich schon gelernt hast, bleibt außen vor und wird nicht angetastet.</p>"
     zhuyin_trainer_html: "<p>Hier lernst du Zhuyin als eigenständige Schrift, ohne lateinische Krücke. Du hörst einen Laut und wählst das Zeichen – Pinyin ist absichtlich nicht zu sehen, sonst setzt sich „ㄅ ist der Buchstabe b“ fest statt „ㄅ ist dieser Laut“.</p><p>Die Zeichen kommen in Blöcken nach Artikulationsstelle, nicht der Reihe nach durch die Tabelle. Ein neuer Block öffnet sich, wenn der vorige geschafft ist. Die Antwortmöglichkeiten liegen absichtlich nah beieinander: ähnliche Formen und Laute von derselben Artikulationsstelle – zufällige Optionen würden nur Fortschritt vortäuschen.</p><p>Ein Zeichen gilt als gelernt, wenn du es dreimal hintereinander richtig erkennst, und zwar schnell: Wer richtig, aber langsam antwortet, rechnet noch, statt zu erkennen, und der Zähler bleibt stehen. Aufhören kannst du jederzeit.</p>"
     numbers_html: "<p>Für Zahlen brauchst du nur eine Handvoll Zeichen, und die brauchst du alle. Die eigentliche Schwierigkeit sind aber nicht die Zeichen, sondern die Größenordnungen.</p><p>Mandarin fasst Ziffern zu Vierergruppen zusammen: 萬 ist 10.000, und alles darüber baut darauf auf. Deshalb ist eine Million 一百萬 und eine Milliarde 十億. Die fünf Abschnitte unten führen von den Zeichen bis zu den Fallen; der letzte behandelt die 民國-Jahre, die auf jedem taiwanischen Formular stehen.</p>"
     practice_phonetics_html: "<p><strong>Zhuyin</strong> (ㄅㄆㄇㄈ, auch Bopomofo genannt) ist ein phonetisches Alphabet: 37 Zeichen, jedes fest an einen Laut des Mandarin gebunden, dazu Tonzeichen. Die Zeichen bedeuten für sich nichts, aus Gewohnheit falsch lesen kannst du sie also nicht. Mit ihnen werden in taiwanischen Wörterbüchern und Schulbüchern die Lesungen angegeben, und mit ihnen wird hier Text getippt.</p><p><strong>Pinyin</strong> ist eine Rechtschreibung – eine Art, dieselben Laute mit lateinischen Buchstaben nach eigenen Regeln zu schreiben. Diese Regeln sind auf Kürze angelegt, nicht auf Genauigkeit: Ein Buchstabe kann für verschiedene Laute stehen, und manche Vokale fallen in der Schreibung ganz weg. Als Stütze ist es nützlich, aber es führt in die Irre, sobald du es wie Deutsch liest: Pinyin z ist kein deutsches z, ch kein deutsches ch.</p><p>In den Tabellen unten steht zuerst der <strong>Anker</strong>: eine Zeile, die dir sagt, was du jetzt sprechen sollst. Dann folgt die Artikulation – wie sich die Sprechorgane bewegen. Am Ende jeder Zeile steht in Orange der Fehler, den du vermeiden solltest.</p>"

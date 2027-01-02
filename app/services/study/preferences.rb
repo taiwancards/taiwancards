@@ -15,6 +15,7 @@ module Study
     KEYS = RANGES.keys.freeze
     PACES = {"calm" => 0.87, "steady" => 0.9, "exam" => 0.95}.freeze
     EXACT = "exact"
+    EXTRA_FACETS_KEY = "extra_facets"
 
     class << self
       def for(user = Current.user, settings: Setting.instance)
@@ -34,6 +35,12 @@ module Study
           .filter_map { |key| [key, clamp(key, attributes[key])] if attributes.key?(key) }
           .to_h
           .compact
+      end
+
+      def sanitize_facets(attributes)
+        return {} unless attributes.key?(EXTRA_FACETS_KEY)
+
+        {EXTRA_FACETS_KEY => CardSet::OPT_IN_FACETS & Array(attributes[EXTRA_FACETS_KEY])}
       end
     end
 
@@ -57,6 +64,10 @@ module Study
     def session_size = resolve("session_size")
 
     def learn_ahead_minutes = resolve("learn_ahead_minutes")
+
+    def extra_facets = CardSet::OPT_IN_FACETS & Array(overrides[EXTRA_FACETS_KEY])
+
+    def daily_facets = CardSet::SWIPE_FACETS + extra_facets
 
     def overrides
       @overrides ||= @user.is_a?(User) ? (@user.prefs[PREFS_KEY] || {}) : {}

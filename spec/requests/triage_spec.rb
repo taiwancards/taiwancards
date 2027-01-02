@@ -33,6 +33,15 @@ RSpec.describe "Triage sweep" do
     expect(kept.state).to(eq("unseen"))
   end
 
+  it "keeps the reading to be learned when only the meaning is known" do
+    post("/triage", params: {meaning: [known.id]}, as: :json)
+
+    expect(response.parsed_body).to(eq("marked" => 0, "meaning" => 1, "kept" => 0))
+    expect(memories(known).pluck(:facet, :state)).to(
+      contain_exactly(%w[recognition review], %w[reading unseen])
+    )
+  end
+
   it "spreads the far-out dates instead of stacking them on one day" do
     many = Array.new(80) { |i| create(:lexeme, kind: :character, text: "験#{i}", meanings: {"en" => "x"}) }
 

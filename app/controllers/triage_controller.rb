@@ -11,13 +11,15 @@ class TriageController < ApplicationController
 
   def create
     known = lexemes_from(params[:known])
+    meaning = lexemes_from(params[:meaning])
     normal = lexemes_from(params[:normal])
 
     marker = Lexemes::KnownMarker.new(current_user)
     result = marker.call(known)
+    half = marker.know_meaning(meaning)
     marker.keep_normal(normal)
 
-    render(json: {marked: result[:marked], kept: normal.size})
+    render(json: {marked: result[:marked], meaning: half[:lexemes], kept: normal.size})
   end
 
   private

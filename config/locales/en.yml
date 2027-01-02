@@ -523,6 +523,10 @@ en:
     mark_known_hint: The words move to distant reviews without disappearing altogether
     mark_known_confirm: Mark every word in this lesson as well known?
     mark_known: I know this lesson
+    marked_meaning: "Meaning marked as known, reading still to learn: %{count}"
+    mark_meaning: "I know the meanings, not the readings"
+    mark_meaning_hint: "The meanings move to distant reviews and the readings join your sessions"
+    mark_meaning_confirm: "Mark that you know what every word in this lesson means, but not how to read it?"
     title: Textbook
     empty: No lessons here yet.
     book: Book %{number}
@@ -1615,6 +1619,15 @@ en:
     daily_new_limit_hint: "The most words, characters or grammar points you meet for the first time in a day — a ceiling, not a target. Each one later opens more cards of its own, such as reading and listening. 0 means nothing new."
     session_size: Cards per sitting
     session_size_hint: How many cards one sitting serves. Once you finish them the session says so and lets you keep going.
+    extra_facets:
+      title: "Add to the daily session"
+      tone:
+        name: "Tone"
+        hint: "Pick the right tone or say the word aloud"
+      writing:
+        name: "Writing by hand"
+        hint: "Write the character or word from memory, stroke by stroke"
+      note: "These cards come once you recognize a word and can read it. They also appear when you study all your decks together. Sessions get longer, especially with writing."
     learn_ahead_minutes: Learn-ahead window (minutes)
     scope_hint: These settings are yours alone. Everyone else keeps the installation defaults.
     as_default: Also save as the installation default
@@ -3297,9 +3310,12 @@ en:
     remaining: "%{count} still unsorted"
     known: I know it
     known_hint: we will not ask for a long while
+    meaning: "I know the meaning, not the reading"
+    meaning_hint: "we teach the reading and ask the meaning much later"
+    show_reading: "Show the reading"
     normal: Not sure
     normal_hint: keep it in the usual queue
-    keys: Right arrow for known, left to keep it. Swiping works too.
+    keys: "Right arrow for known, left for not sure, down for meaning only, space to show the reading. Swiping right and left works too."
     done_title: Batch sorted
     next_batch: Next batch
     empty: Everything is sorted. Come back when the dictionary grows.
@@ -4530,11 +4546,14 @@ en:
       syllable about four times in five, so you can often guess roughly how a new character sounds. Open the sections
       one at a time.
     triage_html: >-
-      <p>A quick way to establish where you stand if you already know some of this. Swipe right if you know it, left
-      if you are unsure.</p><p><strong>I know it</strong> pushes the entry into distant reviews: roughly three weeks
-      out and beyond, spread out so they never pile into one day. Nothing is lost for good.</p><p><strong>Not
-      sure</strong> leaves the entry in the ordinary queue, to come up with everything else.</p><p>Anything you have
-      genuinely studied is left out of the sweep and untouched.</p>
+      <p>A quick way to establish where you stand if you already know some of this. Swipe right if you know it,
+      left if you are unsure.</p><p><strong>I know it</strong> pushes the entry into distant reviews: roughly
+      three weeks out and beyond, spread out so they never pile into one day. Nothing is lost for
+      good.</p><p><strong>I know the meaning, not the reading</strong> is for characters your eye recognizes but
+      you cannot read aloud: the meaning goes to distant reviews, the reading joins your sessions. The reading
+      on the card is hidden so that you can check yourself first.</p><p><strong>Not sure</strong> leaves the
+      entry in the ordinary queue, to come up with everything else.</p><p>Anything you have genuinely studied is
+      left out of the sweep and untouched.</p>
     zhuyin_trainer_html: >-
       <p>Here zhuyin is learned as a script in its own right, with no Latin letters to lean on. You hear a sound and
       pick the symbol — there is deliberately no pinyin on screen, otherwise what sets in is “ㄅ equals the letter b”

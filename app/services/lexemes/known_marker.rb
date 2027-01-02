@@ -3,6 +3,17 @@
 module Lexemes
   class KnownMarker
     FACETS = %w[recognition reading].freeze
+    MEANING = %w[recognition].freeze
+    UNLEARNED = {
+      step: 0,
+      reps: 0,
+      stability: nil,
+      slow_stability: nil,
+      fast_stability: nil,
+      difficulty: nil,
+      last_reviewed_at: nil,
+      due_at: nil
+    }.freeze
     BASE_STABILITY = 60.0
     DIFFICULTY = 4.0
     FIRST_DUE_DAY = 21
@@ -16,7 +27,7 @@ module Lexemes
       @rng = rng
     end
 
-    def call(lexemes)
+    def call(lexemes, facets: FACETS)
       lexemes = Array(lexemes).uniq
       return {marked: 0, lexemes: 0} if lexemes.empty?
 
@@ -28,7 +39,7 @@ module Lexemes
       lexemes.each_with_index do |lexeme, index|
         due = @now + (FIRST_DUE_DAY + offset_for(index, lexemes.size, window)).days
 
-        (FACETS & Lexemes::Facets.for(lexeme)).each do |facet|
+        (facets & Lexemes::Facets.for(lexeme)).each do |facet|
           memory = held[[lexeme.id, facet]]
           key = {lexeme_id: lexeme.id, facet: LexemeMemory.facets.fetch(facet), user_id: @user.id}
 
@@ -45,6 +56,14 @@ module Lexemes
       {marked: seeded.size + postponed.size, lexemes: lexemes.size}
     end
 
+    def know_meaning(lexemes)
+      lexemes = Array(lexemes).uniq
+      LexemeMemory.transaction do
+        open_reading(lexemes)
+        call(lexemes, facets: MEANING)
+      end
+    end
+
     def keep_normal(lexemes)
       lexemes = Array(lexemes)
       Lexemes::Activator.new(user: @user, now: @now).call_many(lexemes)
@@ -53,6 +72,21 @@ module Lexemes
     end
 
     private
+
+    def open_reading(lexemes)
+      readable = lexemes.select { |lexeme| Lexemes::Facets.for(lexeme).include?("reading") }.map(&:id)
+      assumed = LexemeMemory
+        .owned_by(@user)
+        .state_review
+        .where(lexeme_id: readable, facet: :reading, reps: ..1)
+        .where
+        .not(id: LexemeReview.owned_by(@user).where(lexeme_id: readable).select(:lexeme_memory_id))
+      assumed.update_all(UNLEARNED.merge(state: LexemeMemory.states.fetch("unseen"), updated_at: @now))
+
+      Lexemes::Activator
+        .new(user: @user, now: @now)
+        .activate_pairs(readable.map { |id| [id, LexemeMemory.facets.fetch("reading")] })
+    end
 
     def memories_of(lexemes)
       LexemeMemory

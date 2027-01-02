@@ -60,7 +60,7 @@ module Study
       )
     end
 
-    def desk = @desk ||= TodayDesk.new(@user, now: @now)
+    def desk = @desk ||= TodayDesk.new(@user, now: @now, preferences: @preferences)
 
     def plan
       return @plan if defined?(@plan)

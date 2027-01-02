@@ -480,6 +480,10 @@ id:
     mark_known_hint: Kata-katanya akan jarang diulang, tetapi tidak hilang sama sekali
     mark_known_confirm: Tandai semua kata dalam pelajaran ini sebagai sudah dikuasai?
     mark_known: Aku sudah menguasai pelajaran ini
+    marked_meaning: "Arti ditandai sudah dikuasai, bacaan masih dipelajari: %{count}"
+    mark_meaning: "Tahu artinya, belum tahu bacaannya"
+    mark_meaning_hint: "Artinya akan jarang diulang, sedangkan bacaannya masuk ke sesi belajarmu"
+    mark_meaning_confirm: "Tandai bahwa kamu tahu arti semua kata dalam pelajaran ini, tetapi belum tahu bacaannya?"
     title: Buku pelajaran
     empty: Belum ada pelajaran di sini.
     book: Buku %{number}
@@ -1560,6 +1564,15 @@ id:
     daily_new_limit_hint: "Batas atas kata, hanzi, atau poin tata bahasa yang kamu temui pertama kali setiap hari — bukan target. Masing-masing nanti membuka kartu lain dengan sendirinya, misalnya membaca dan mendengarkan. 0 berarti tidak ada yang baru."
     session_size: Kartu per sesi
     session_size_hint: Berapa kartu yang disajikan dalam satu sesi. Setelah semuanya selesai, sesi memberi tahu dan kamu boleh lanjut.
+    extra_facets:
+      title: "Tambahkan ke sesi harian"
+      tone:
+        name: "Nada"
+        hint: "Pilih nada yang benar atau ucapkan katanya"
+      writing:
+        name: "Menulis tangan"
+        hint: "Tulis hanzi atau kata dari ingatan, goresan demi goresan"
+      note: "Kartu ini muncul setelah kamu mengenali suatu kata dan bisa membacanya. Kartu ini juga muncul saat kamu mempelajari semua dekmu sekaligus. Sesi jadi lebih panjang, apalagi dengan menulis."
     learn_ahead_minutes: Rentang belajar lebih awal (menit)
     scope_hint: Pengaturan ini hanya berlaku untukmu. Pengguna lain tetap memakai bawaan instalasi.
     as_default: Simpan juga sebagai bawaan instalasi
@@ -3221,9 +3234,12 @@ id:
     remaining: "%{count} belum disortir"
     known: Sudah tahu
     known_hint: tidak akan kami tanyakan untuk waktu yang lama
+    meaning: "Tahu artinya, belum tahu bacaannya"
+    meaning_hint: "bacaannya akan dilatih, artinya baru ditanyakan lama lagi"
+    show_reading: "Tampilkan bacaan"
     normal: Belum yakin
     normal_hint: tetap di antrean biasa
-    keys: Panah kanan kalau sudah tahu, panah kiri kalau belum yakin. Bisa juga dengan menggeser.
+    keys: "Panah kanan kalau sudah tahu, kiri kalau belum yakin, bawah kalau hanya tahu artinya, spasi untuk menampilkan bacaan. Ke kanan dan kiri bisa juga dengan menggeser."
     done_title: Kelompok ini sudah disortir
     next_batch: Kelompok berikutnya
     empty: Semua sudah disortir. Kembali lagi saat kamusnya bertambah.
@@ -4358,7 +4374,7 @@ id:
     names_html: "<p>Bagian ini menjelaskan cara nama Taiwan disusun dan menunjukkan nama yang benar-benar dipakai di Taiwan, lengkap dengan angkanya. Nama keluarga diambil dari catatan kependudukan, sedangkan nama diri dari daftar lain berisi sekitar delapan belas ribu orang sungguhan. Bagian ini tidak mengarang nama untukmu: memilih nama itu urusan pribadi, dan biasanya dilakukan bersama teman atau guru orang Taiwan.</p><p><strong>Nama keluarga</strong> terdiri dari satu hanzi, diwariskan, dan ditulis sebelum nama diri; nama keluarga dua hanzi memang ada, tetapi jarang. <strong>Nama diri</strong> terdiri dari satu atau dua hanzi yang dipilih keluarga, dan dua hanzi yang paling umum. Urutannya tidak pernah berubah: dalam bahasa Mandarin nama keluarga tetap di depan, apa pun yang tercetak di paspor, dan kamu menyapa orang dengan nama keluarga ditambah sebutan sampai ia mempersilakan cara lain.</p><p>Di tab “Pilih nama”, hanzi diperingkat berdasarkan angka-angka yang sama dengan yang ada di tab kedua: frekuensi per generasi, pola nada, seberapa erat dua hanzi biasa berpasangan, dan jumlah goresan. Hasilnya lima kandidat beserta alasannya, jadi daftar pendek itu benar-benar bisa kamu diskusikan.</p>"
     desks_html: "<p>Dek dibuat dari apa pun yang kamu tempelkan: daftar satu kata per baris, kata yang dipisahkan koma, atau teks biasa — sistem akan memilahnya sendiri. Kamu juga bisa mengunggah file, atau mengambil kata-kata dari sebuah lagu.</p><p>Perbedaan utamanya dengan Anki: <strong>kamu tidak pernah mengetik terjemahan</strong>. Cara baca, arti, uraian hanzi, dan audio semuanya diambil dari kamus kami. Kamu cukup memberikan katanya.</p><p>Sebelum dek dibuat, kamu mendapat pratinjau: berapa kartu yang akan jadi, mana yang duplikat, dan mana yang tidak ada di kamus. Entri diurutkan dari yang paling mudah. Kalau kamu sudah menguasai seluruh daftar, satu tombol mengirimnya ke pengulangan jangka panjang, bukan ke antrean kartu baru.</p>"
     hanzi_html: Halaman ini mengurai sebuah hanzi dan menunjukkan apa gunanya tiap bagian. Komponen makna menunjuk ke suatu bidang arti, komponen bunyi ke perkiraan cara baca. Dalam data kami sendiri, komponen bunyi menebak bagian akhir suku kata dengan benar sekitar empat dari lima kali, jadi hanzi yang belum dikenal sering bisa dibaca pada percobaan pertama. Buka bagian-bagiannya satu per satu.
-    triage_html: "<p>Cara cepat untuk menentukan posisimu kalau kamu sudah tahu sebagian materi ini. Geser ke kanan kalau kamu tahu hanzi itu, ke kiri kalau kamu ragu.</p><p><strong>Sudah tahu</strong> mendorong entri ke pengulangan jangka panjang: kira-kira tiga minggu lagi atau lebih, disebar supaya tidak menumpuk di satu hari. Tidak ada yang hilang selamanya.</p><p><strong>Belum yakin</strong> membiarkan entri di antrean biasa, untuk muncul bersama yang lainnya.</p><p>Apa pun yang sudah benar-benar kamu pelajari tidak ikut disaring dan tidak diubah.</p>"
+    triage_html: "<p>Cara cepat untuk menentukan posisimu kalau kamu sudah tahu sebagian materi ini. Geser ke kanan kalau kamu tahu hanzi itu, ke kiri kalau kamu ragu.</p><p><strong>Sudah tahu</strong> mendorong entri ke pengulangan jangka panjang: kira-kira tiga minggu lagi atau lebih, disebar supaya tidak menumpuk di satu hari. Tidak ada yang hilang selamanya.</p><p><strong>Tahu artinya, belum tahu bacaannya</strong> cocok untuk hanzi yang langsung kamu kenali tetapi tidak bisa kamu baca: artinya masuk ke pengulangan jangka panjang, sedangkan bacaannya masuk ke sesi belajarmu. Bacaan pada kartu disembunyikan supaya kamu bisa menguji diri dulu.</p><p><strong>Belum yakin</strong> membiarkan entri di antrean biasa, untuk muncul bersama yang lainnya.</p><p>Apa pun yang sudah benar-benar kamu pelajari tidak ikut disaring dan tidak diubah.</p>"
     zhuyin_trainer_html: "<p>Di sini zhuyin dipelajari sebagai aksara tersendiri, tanpa bantuan huruf Latin. Kamu mendengar bunyi lalu memilih simbolnya — sengaja tidak ada pinyin di layar, karena kalau ada, yang tertanam di kepala adalah “ㄅ sama dengan huruf b”, bukan “ㄅ adalah bunyi ini”.</p><p>Simbol muncul dalam blok menurut tempat pengucapannya, bukan berurutan dari atas ke bawah tabel. Blok baru terbuka setelah blok sebelumnya selesai. Pilihan jawabannya sengaja dibuat mirip: bentuk yang serupa dan bunyi dari tempat pengucapan yang sama — pilihan acak hanya akan memberi ilusi kemajuan.</p><p>Satu simbol dianggap dikuasai setelah tiga jawaban benar berturut-turut, dan harus cepat: menjawab benar tetapi lambat berarti kamu masih memikirkannya, belum mengenalinya, dan penghitungnya tidak bergerak. Kamu bisa berhenti kapan saja.</p>"
     numbers_html: "<p>Angka hanya butuh segelintir hanzi, dan kamu memang perlu semuanya — tetapi kesulitan sebenarnya bukan hanzinya, melainkan satuan besarnya.</p><p>Bahasa Mandarin mengelompokkan angka per empat digit: 萬 adalah 10.000 (persis “ceban” dalam bahasa pasar, yang berasal dari bahasa Hokkien), dan semua yang lebih besar dibangun di atasnya. Itulah sebabnya satu juta adalah 一百萬 dan satu miliar adalah 十億. Lima bagian di bawah bergerak dari hanzi sampai jebakannya; bagian terakhir membahas tahun 民國, yang muncul di setiap formulir Taiwan.</p>"
     practice_phonetics_html: "<p><strong>Zhuyin</strong> (ㄅㄆㄇㄈ, disebut juga bopomofo) adalah alfabet fonetik: 37 simbol, masing-masing terikat pada satu bunyi bahasa Mandarin, ditambah tanda nada. Simbol-simbol ini tidak punya arti lain, jadi tidak mungkin dibaca karena kebiasaan. Zhuyin dipakai untuk menuliskan cara baca di kamus dan buku pelajaran sekolah di Taiwan, dan dengan zhuyin pula orang di sini mengetik.</p><p><strong>Pinyin</strong> adalah ejaan — cara menulis bunyi yang sama dengan huruf Latin, dengan aturannya sendiri. Aturan itu dibuat supaya ringkas, bukan supaya akurat: satu huruf bisa mewakili beberapa bunyi, dan sebagian vokal hilang dari ejaannya. Pinyin berguna sebagai pegangan, tetapi langsung menyesatkan begitu kamu membacanya seperti ejaan bahasa Indonesia: b, d, g di pinyin adalah p, t, k kita, c bukan c, j bukan j.</p><p>Di tabel di bawah, <strong>patokan</strong> ada di depan: satu baris yang memberi tahu apa yang harus diucapkan sekarang juga. Lalu artikulasinya — bagaimana alat ucap bergerak. Di ujung setiap baris, dalam warna oranye, ada kesalahan yang perlu dihindari.</p>"

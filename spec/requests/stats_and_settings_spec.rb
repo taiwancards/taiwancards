@@ -41,6 +41,24 @@ RSpec.describe "Stats and settings" do
     expect(response.parsed_body.at_css("input[type=radio][checked]")["value"]).to(eq("exact"))
   end
 
+  it "adds tone and writing to the daily session and takes them out again" do
+    extras = -> { Study::Preferences.for(User.find(current_user.id)).extra_facets }
+
+    patch("/settings", params: {setting: {extra_facets: ["", "writing", "tone", "listening"]}})
+    expect(extras.call).to(eq(%w[tone writing]))
+
+    get("/settings/edit")
+    expect(response.parsed_body.css("input[name='setting[extra_facets][]'][checked]").pluck("value")).to(
+      eq(%w[tone writing])
+    )
+
+    patch("/settings", params: {setting: {daily_new_limit: "12"}})
+    expect(extras.call).to(eq(%w[tone writing]))
+
+    patch("/settings", params: {setting: {extra_facets: [""]}})
+    expect(extras.call).to(be_empty)
+  end
+
   it "keeps one person's study settings off everybody else's" do
     patch("/settings", params: {setting: {daily_new_limit: "77"}})
 

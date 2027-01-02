@@ -515,6 +515,10 @@ vi:
     mark_known_hint: Các từ chuyển sang lịch ôn thưa mà không biến mất hoàn toàn
     mark_known_confirm: Đánh dấu mọi từ trong bài này là đã biết rõ?
     mark_known: Tôi đã thuộc bài này
+    marked_meaning: "Đã đánh dấu biết nghĩa, còn phải học cách đọc: %{count}"
+    mark_meaning: "Biết nghĩa nhưng chưa biết cách đọc"
+    mark_meaning_hint: "Nghĩa chuyển sang lịch ôn thưa, còn cách đọc sẽ có trong các lượt học của bạn"
+    mark_meaning_confirm: "Đánh dấu rằng bạn biết nghĩa của mọi từ trong bài này nhưng chưa biết cách đọc?"
     title: Giáo trình
     empty: Chưa có bài nào ở đây.
     book: Quyển %{number}
@@ -1572,6 +1576,15 @@ vi:
     daily_new_limit_hint: "Số từ, chữ Hán hoặc điểm ngữ pháp tối đa bạn gặp lần đầu mỗi ngày — là mức trần, không phải chỉ tiêu. Về sau mỗi mục sẽ tự mở thêm thẻ khác, như đọc và nghe. Đặt 0 thì không có gì mới."
     session_size: Số thẻ mỗi lượt
     session_size_hint: Mỗi lượt học đưa ra bao nhiêu thẻ. Khi bạn làm xong, ứng dụng sẽ báo và cho phép bạn học tiếp.
+    extra_facets:
+      title: "Thêm vào lượt học hằng ngày"
+      tone:
+        name: "Thanh điệu"
+        hint: "Chọn đúng thanh điệu hoặc đọc to từ đó"
+      writing:
+        name: "Viết tay"
+        hint: "Viết chữ hoặc từ theo trí nhớ, từng nét một"
+      note: "Các thẻ này xuất hiện khi bạn đã nhận ra và đọc được từ đó. Chúng cũng có mặt khi bạn học chung tất cả bộ thẻ của mình. Lượt học sẽ dài hơn, nhất là khi có phần viết."
     learn_ahead_minutes: Học trước (phút)
     scope_hint: Những cài đặt này chỉ dành cho bạn. Người khác vẫn dùng mặc định của hệ thống.
     as_default: Đồng thời lưu làm mặc định của hệ thống
@@ -3230,9 +3243,12 @@ vi:
     remaining: "Còn %{count} mục chưa phân loại"
     known: Tôi biết
     known_hint: lâu lắm mới hỏi lại
+    meaning: "Biết nghĩa nhưng chưa biết cách đọc"
+    meaning_hint: "sẽ học cách đọc, còn nghĩa thì lâu lắm mới hỏi lại"
+    show_reading: "Hiện cách đọc"
     normal: Chưa chắc
     normal_hint: giữ trong hàng đợi bình thường
-    keys: Mũi tên phải là đã biết, mũi tên trái là giữ lại. Vuốt cũng được.
+    keys: "Mũi tên phải là đã biết, trái là chưa chắc, xuống là chỉ biết nghĩa, phím cách để hiện cách đọc. Vuốt phải và trái cũng được."
     done_title: Đã phân loại xong lượt
     next_batch: Lượt tiếp theo
     empty: Đã phân loại hết. Hãy quay lại khi từ điển có thêm từ.
@@ -4433,11 +4449,13 @@ vi:
       cho đúng vần khoảng bốn trên năm lần, nên một chữ lạ thường đọc được ngay từ lần đầu — và âm Hán Việt
       của bạn thường xác nhận điều đó. Hãy mở từng phần một.
     triage_html: >-
-      <p>Cách nhanh để xác định trình độ nếu bạn đã biết một phần. Vuốt phải nếu biết chữ đó, vuốt trái nếu
-      chưa chắc.</p><p><strong>Tôi biết</strong> đẩy mục đó sang lịch ôn xa: khoảng ba tuần trở đi, rải ra để
-      không bao giờ dồn vào một ngày. Không có gì bị mất hẳn.</p><p><strong>Chưa chắc</strong> để mục đó trong
-      hàng đợi bình thường, tới lượt cùng mọi thứ khác.</p><p>Những gì bạn đã thực sự học được để riêng, không
-      bị động tới.</p>
+      <p>Cách nhanh để xác định trình độ nếu bạn đã biết một phần. Vuốt phải nếu biết chữ đó, vuốt trái nếu chưa
+      chắc.</p><p><strong>Tôi biết</strong> đẩy mục đó sang lịch ôn xa: khoảng ba tuần trở đi, rải ra để không
+      bao giờ dồn vào một ngày. Không có gì bị mất hẳn.</p><p><strong>Biết nghĩa nhưng chưa biết cách
+      đọc</strong> dành cho những chữ bạn nhìn là nhận ra nhưng không đọc được thành tiếng: nghĩa chuyển sang
+      lịch ôn xa, còn cách đọc sẽ có trong các lượt học. Cách đọc trên thẻ được ẩn đi để bạn tự kiểm tra
+      trước.</p><p><strong>Chưa chắc</strong> để mục đó trong hàng đợi bình thường, tới lượt cùng mọi thứ
+      khác.</p><p>Những gì bạn đã thực sự học được để riêng, không bị động tới.</p>
     zhuyin_trainer_html: >-
       <p>Ở đây chú âm được học như một hệ chữ độc lập, không có chỗ dựa Latinh. Bạn nghe một âm và chọn ký hiệu — cố ý không có bính âm trên màn hình, nếu không thứ bám vào đầu sẽ là “ㄅ là chữ b” chứ không phải “ㄅ là âm này”. Với người Việt điều này càng quan trọng: chữ b của bạn là một âm khác hẳn ㄅ.</p><p>Các ký hiệu đi theo nhóm vị trí cấu âm chứ không theo thứ tự bảng. Nhóm mới mở ra khi nhóm trước đã xong. Các lựa chọn cố ý gần nhau: hình dạng giống nhau và âm cùng vị trí phát âm — lựa chọn ngẫu nhiên chỉ tạo ảo giác tiến bộ.</p><p>Một ký hiệu được tính là đã nắm sau ba lần trả lời đúng liên tiếp, và phải nhanh: đúng nhưng chậm nghĩa là bạn đang suy ra chứ chưa nhận ra, và bộ đếm không tăng. Bạn có thể rời đi bất cứ lúc nào.</p>
     numbers_html: >-

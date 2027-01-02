@@ -50,7 +50,7 @@ module Study
         .active
         .owned_by(@user)
         .joins(:lexeme)
-        .where(facet: Study::CardSet::SWIPE_FACETS.map { |facet| LexemeMemory.facets[facet] })
+        .where(facet: Study::Preferences.for(@user).daily_facets.map { |facet| LexemeMemory.facets[facet] })
         .where
         .not(state: :unseen)
         .distinct

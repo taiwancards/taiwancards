@@ -25,27 +25,37 @@
   - else
     div data-triage-target="board"
       .mx-auto class="max-w-2xl"
-        .grid.items-center.gap-3 class="grid-cols-[1fr_1.6fr_1fr]"
-          - side = "flex min-h-24 w-full flex-col items-center justify-center gap-1 rounded-2xl border border-border px-3 py-4 text-center text-sm font-semibold transition-colors"
+        .grid.gap-2 class="grid-cols-3 sm:grid-cols-[1fr_1.6fr_1fr] sm:items-center sm:gap-3"
+          - side = "flex h-full min-h-24 w-full flex-col items-center justify-center gap-1 rounded-2xl border border-border px-2 py-4 text-center text-sm font-semibold transition-colors sm:px-3"
 
-          .w-full class="col-start-1 row-start-1"
+          .w-full class="col-start-1 row-start-2 sm:row-start-1"
             button[ type="button" data-action="triage#markNormal"
               class="#{side} text-amber-500 hover:border-amber-400 hover:bg-amber-500/10" ]
               span = t("triage.normal")
               span.text-xs.font-normal.text-muted-foreground = t("triage.normal_hint")
 
           .select-none.touch-none.cursor-grab.rounded-3xl.border.border-border.bg-card.px-6.py-12.text-center.shadow-sm[
-            class="col-start-2 row-start-1"
+            class="col-span-3 row-start-1 sm:col-span-1 sm:col-start-2"
             data-triage-target="card"
             data-action="pointerdown->triage#start pointermove->triage#move pointerup->triage#end pointercancel->triage#end" ]
             .text-7xl.font-semibold.leading-none lang="zh-TW" data-triage-target="glyph"
-            .mt-4.text-xl.text-muted-foreground lang="zh-TW" data-triage-target="reading"
+            .mt-4.flex.min-h-11.items-center.justify-center
+              .text-xl.text-muted-foreground hidden=true lang="zh-TW" data-triage-target="reading"
+              button[ type="button" data-triage-target="reveal" data-action="triage#showReading"
+                class="inline-flex min-h-11 items-center rounded-md px-2 text-sm text-primary hover:underline" ]
+                = t("triage.show_reading")
 
-          .w-full class="col-start-3 row-start-1"
+          .w-full class="col-start-3 row-start-2 sm:row-start-1"
             button[ type="button" data-action="triage#markKnown"
               class="#{side} text-emerald-600 hover:border-emerald-400 hover:bg-emerald-500/10" ]
               span = t("triage.known")
               span.text-xs.font-normal.text-muted-foreground = t("triage.known_hint")
+
+          .w-full class="col-start-2 row-start-2 sm:col-span-3 sm:col-start-1"
+            button[ type="button" data-action="triage#markMeaning"
+              class="flex h-full w-full flex-col items-center justify-center gap-1 rounded-2xl border border-border px-2 py-3 text-center text-sm font-semibold text-sky-600 transition-colors hover:border-sky-400 hover:bg-sky-500/10" ]
+              span = t("triage.meaning")
+              span.text-xs.font-normal.text-muted-foreground = t("triage.meaning_hint")
 
         p.mt-4.text-center.text-xs.text-muted-foreground = t("triage.keys")
 
@@ -55,6 +65,9 @@
         span
           span.block.text-2xl.font-bold.text-emerald-600 data-triage-target="known"
           span.block.text-xs.text-muted-foreground = t("triage.known")
+        span
+          span.block.text-2xl.font-bold.text-sky-600 data-triage-target="meaning"
+          span.block.text-xs.text-muted-foreground = t("triage.meaning")
         span
           span.block.text-2xl.font-bold.text-amber-500 data-triage-target="normal"
           span.block.text-xs.text-muted-foreground = t("triage.normal")

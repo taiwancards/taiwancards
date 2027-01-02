@@ -31,11 +31,13 @@ class TextbookController < ApplicationController
       .where(text: texts.uniq)
       .to_a
 
-    result = Lexemes::KnownMarker.new(current_user).call(lexemes)
+    marker = Lexemes::KnownMarker.new(current_user)
+    meaning = params[:only] == "meaning"
+    result = meaning ? marker.know_meaning(lexemes) : marker.call(lexemes)
 
     redirect_to(
       textbook_lesson_path(book: params[:book], lesson: params[:lesson]),
-      notice: t("textbook.marked_known", count: result[:lexemes])
+      notice: t(meaning ? "textbook.marked_meaning" : "textbook.marked_known", count: result[:lexemes])
     )
   end
 

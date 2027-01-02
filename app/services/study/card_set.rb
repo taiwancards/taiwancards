@@ -6,6 +6,7 @@ module Study
     BEYOND_ALL = "all"
     SWIPE_FACETS = %w[recognition production reading listening].freeze
     OPT_IN_FACETS = %w[tone writing].freeze
+    AFTER_READING = %w[listening production].freeze
     SESSION_FACETS = (SWIPE_FACETS + OPT_IN_FACETS).freeze
     SITTING_CAP = 250
     SITTING_MODES = %w[daily today decks desk].freeze
@@ -44,8 +45,18 @@ module Study
       )
     SQL
       .squish
+    MEANING_KNOWN_SQL = <<~SQL
+      (
+        lexeme_memories.facet = :reading AND EXISTS (
+          SELECT 1 FROM lexeme_memories meant
+          WHERE meant.lexeme_id = lexeme_memories.lexeme_id AND meant.user_id = lexeme_memories.user_id
+          AND meant.facet = :recognition AND meant.state = :review
+        )
+      )
+    SQL
+      .squish
     PLACED_LAST_SQL = <<~SQL
-      lexeme_memories.lexeme_id NOT IN (
+      lexeme_memories.facet <> :reading AND lexeme_memories.lexeme_id NOT IN (
         SELECT opened.lexeme_id FROM lexeme_reviews opened
         WHERE opened.user_id = :user_id AND opened.state_before = :unseen
       )
@@ -66,6 +77,7 @@ module Study
         WHERE earlier.lexeme_id = lexeme_memories.lexeme_id AND earlier.user_id = lexeme_memories.user_id
         AND array_position(ARRAY[:ladder]::integer[], earlier.facet)
           < array_position(ARRAY[:ladder]::integer[], lexeme_memories.facet)
+        AND NOT (lexeme_memories.facet IN (:opt_in) AND earlier.facet IN (:skipped))
         AND (
           earlier.activated_at IS NULL OR earlier.state <> :review
           OR (
@@ -130,10 +142,16 @@ module Study
     def prepare(mode, collection)
       @mode = mode
       @deck = (collection if DECK_MODES.include?(mode) && collection&.desk?)
-      @facets = @deck ? @deck.study_settings.effective_facets : SWIPE_FACETS
+      @facets = facets_of(mode)
       @derive = @deck.nil?
       @recommended = RECOMMENDED_MODES.include?(mode)
       Study::Upkeep.new(@user, now: @now).refresh if @recommended && @user.is_a?(User)
+    end
+
+    def facets_of(mode)
+      return @deck.study_settings.effective_facets if @deck
+
+      LADDER_MODES.include?(mode) ? @settings.daily_facets : SWIPE_FACETS
     end
 
     def deal(lexeme_ids, facets = @facets, derive: @derive)
@@ -237,10 +255,18 @@ module Study
         .owned_by(@user)
         .joins(:lexeme)
         .where(facet: ladder, state: LexemeMemory.states[:unseen])
-        .where(ANSWERED_SQL, user_id: @user&.id)
+        .where(
+          "#{ANSWERED_SQL} OR #{MEANING_KNOWN_SQL}",
+          user_id: @user&.id,
+          reading: LexemeMemory.facets[:reading],
+          recognition: LexemeMemory.facets[:recognition],
+          review: LexemeMemory.states[:review]
+        )
         .where(
           EARLIER_SETTLED_SQL,
           ladder:,
+          opt_in: LexemeMemory.facets.values_at(*OPT_IN_FACETS),
+          skipped: LexemeMemory.facets.values_at(*AFTER_READING),
           review: LexemeMemory.states[:review],
           production: LexemeMemory.facets[:production],
           threshold: PRODUCTION_STABILITY_DAYS,
@@ -252,6 +278,7 @@ module Study
         "#{PLACED_LAST_SQL}, #{CURRICULUM_SQL}, lexeme_memories.lexeme_id, " \
           "array_position(ARRAY[:ladder]::integer[], lexeme_memories.facet)",
         user_id: @user&.id,
+        reading: LexemeMemory.facets[:reading],
         unseen: LexemeMemory.states[:unseen],
         ladder:
       )

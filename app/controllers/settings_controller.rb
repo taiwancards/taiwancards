@@ -8,7 +8,8 @@ class SettingsController < ApplicationController
 
   def update
     overrides = Study::Preferences.sanitize(with_pace(settings_params))
-    current_user.write_prefs(Study::Preferences::PREFS_KEY => stored_overrides.merge(overrides))
+    facets = Study::Preferences.sanitize_facets(settings_params)
+    current_user.write_prefs(Study::Preferences::PREFS_KEY => stored_overrides.merge(overrides, facets))
     current_user.save!
     apply_installation_defaults(overrides) if current_user.admin? && params[:as_default].present?
     redirect_to(edit_settings_path, notice: t("settings.updated"))
@@ -27,7 +28,7 @@ class SettingsController < ApplicationController
   end
 
   def settings_params
-    params.expect(setting: [:pace, *Study::Preferences::KEYS.map(&:to_sym)]).to_h
+    params.expect(setting: [:pace, *Study::Preferences::KEYS.map(&:to_sym), {extra_facets: []}]).to_h
   end
 
   def with_pace(submitted)

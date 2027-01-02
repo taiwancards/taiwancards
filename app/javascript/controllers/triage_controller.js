@@ -1,6 +1,6 @@
 import { Controller } from "@hotwired/stimulus";
 import { csrfToken } from "lib/csrf";
-import { typingElsewhere } from "lib/hotkeys";
+import { activatesFocus, typingElsewhere } from "lib/hotkeys";
 import { readingHtml } from "lib/mandarin_reading";
 
 export default class extends Controller {
@@ -8,8 +8,10 @@ export default class extends Controller {
     "card",
     "glyph",
     "reading",
+    "reveal",
     "counter",
     "known",
+    "meaning",
     "normal",
     "board",
     "summary",
@@ -31,10 +33,8 @@ export default class extends Controller {
   begin() {
     this.queue = [...this.itemsValue];
     this.planned = this.queue.length;
-    this.knownIds = [];
-    this.normalIds = [];
-    this.sentKnown = 0;
-    this.sentNormal = 0;
+    this.marked = { known: [], meaning: [], normal: [] };
+    this.sent = { known: 0, meaning: 0, normal: 0 };
     this.render();
   }
 
@@ -45,8 +45,7 @@ export default class extends Controller {
     this.glyphTarget.textContent = this.current.text;
     this.readingTarget.innerHTML = readingHtml(this.current.zhuyin || "");
     this.counterTarget.textContent = `${this.planned - this.queue.length} / ${this.planned}`;
-    this.knownTarget.textContent = this.knownIds.length;
-    this.normalTarget.textContent = this.normalIds.length;
+    this.toggleReading(false);
     this.resetCard();
   }
 
@@ -54,27 +53,44 @@ export default class extends Controller {
     if (typingElsewhere(event)) return;
     if (event.key === "ArrowRight") {
       event.preventDefault();
-      this.mark(true);
+      this.mark("known");
     } else if (event.key === "ArrowLeft") {
       event.preventDefault();
-      this.mark(false);
+      this.mark("normal");
+    } else if (event.key === "ArrowDown") {
+      event.preventDefault();
+      this.mark("meaning");
+    } else if (event.key === " " && !activatesFocus(event)) {
+      event.preventDefault();
+      this.toggleReading(true);
     }
   }
 
   markKnown() {
-    this.mark(true);
+    this.mark("known");
+  }
+
+  markMeaning() {
+    this.mark("meaning");
   }
 
   markNormal() {
-    this.mark(false);
+    this.mark("normal");
   }
 
-  mark(known) {
+  showReading() {
+    this.toggleReading(true);
+  }
+
+  toggleReading(shown) {
+    this.readingTarget.hidden = !shown;
+    this.revealTarget.hidden = shown || !this.current.zhuyin;
+  }
+
+  mark(answer) {
     if (!this.current) return;
 
-    if (known) this.knownIds.push(this.current.id);
-    else this.normalIds.push(this.current.id);
-
+    this.marked[answer].push(this.current.id);
     this.queue.shift();
     this.render();
   }
@@ -98,7 +114,7 @@ export default class extends Controller {
     const dx = event.clientX - this.startX;
 
     if (Math.abs(dx) < 40) return this.resetCard();
-    this.mark(dx > 0);
+    this.mark(dx > 0 ? "known" : "normal");
   }
 
   resetCard() {
@@ -108,6 +124,8 @@ export default class extends Controller {
 
   finish() {
     this.current = null;
+    for (const answer of Object.keys(this.marked))
+      this[`${answer}Target`].textContent = this.marked[answer].length;
     this.boardTarget.classList.add("hidden");
     this.summaryTarget.classList.remove("hidden");
     void this.flush();
@@ -115,9 +133,15 @@ export default class extends Controller {
 
   async flush({ keepalive = false } = {}) {
     if (this.flushing && !keepalive) return;
-    const known = this.knownIds.slice(this.sentKnown);
-    const normal = this.normalIds.slice(this.sentNormal);
-    if (known.length === 0 && normal.length === 0) return;
+    if (!this.marked) return;
+    const answers = Object.keys(this.marked);
+    const pending = Object.fromEntries(
+      answers.map((answer) => [
+        answer,
+        this.marked[answer].slice(this.sent[answer]),
+      ]),
+    );
+    if (answers.every((answer) => pending[answer].length === 0)) return;
 
     this.flushing = true;
     const response = await fetch(this.urlValue, {
@@ -127,12 +151,11 @@ export default class extends Controller {
         "Content-Type": "application/json",
         "X-CSRF-Token": csrfToken(),
       },
-      body: JSON.stringify({ known, normal }),
+      body: JSON.stringify(pending),
     }).catch(() => null);
     this.flushing = false;
     if (!response?.ok) return;
 
-    this.sentKnown += known.length;
-    this.sentNormal += normal.length;
+    for (const answer of answers) this.sent[answer] += pending[answer].length;
   }
 }
